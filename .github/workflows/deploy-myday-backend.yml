@@ -2,6 +2,12 @@ name: Deploy and validate MYDAY backend
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy-myday-backend.yml'
 permissions:
   contents: read
 
