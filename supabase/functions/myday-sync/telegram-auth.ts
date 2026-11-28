@@ -5,7 +5,7 @@ function hex(bytes: ArrayBuffer): string {
 }
 
 async function hmac(keyBytes: Uint8Array, message: string): Promise<ArrayBuffer> {
-  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const key = await crypto.subtle.importKey("raw", new Uint8Array(keyBytes).buffer, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return await crypto.subtle.sign("HMAC", key, encoder.encode(message));
 }
 
