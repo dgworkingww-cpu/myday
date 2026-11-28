@@ -530,6 +530,31 @@ async function handleText(chatId: number, userId: number, text: string) {
     t.status = 2; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Отметил выполненной: <b>" + escapeHtml(t.title) + "</b>."); return;
   }
 
+  // Explicit whole-app deletion is a separate destructive operation, never a fuzzy task delete.
+  if (/^(?:удали|очисти|сотри|убери)\\s+(?:всё|все данные|всё содержимое|все записи)(?:\\s+(?:из|в)\\s+(?:приложения|myday|приложении))?[.! ]*$/i.test(cmd.trim()) ||
+      /^(?:удали|очисти|сотри)\\s+(?:всё|все данные|всё содержимое)\\s+(?:в|из)\\s+(?:приложени[яеи]|myday)[.! ]*$/i.test(cmd.trim())) {
+    const count = (key: string) => Array.isArray(p.data[key]) ? p.data[key].length : 0;
+    const scheduleCount = ["odd", "even", "work", "fixed", "cycle", "dates"].reduce((sum, key) => {
+      const value = p.data.sched?.[key];
+      return sum + (value && typeof value === "object" ? Object.values(value).reduce((n: number, v: any) => n + (Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : 0), 0) : 0);
+    }, 0);
+    const summary = [
+      "задачи: " + count("tasks"),
+      "домашние задания: " + count("hw"),
+      "события: " + count("events"),
+      "предметы: " + count("subjects"),
+      "заметки: " + count("inbox"),
+      "привычки: " + count("habits"),
+      "записи расписания: " + scheduleCount
+    ].join("\\n");
+    p.data.botState = { ...(p.data.botState || {}), pending: { kind: "clear_all", createdAt: Date.now() } };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "⚠️ <b>Удалить ВСЕ данные MYDAY?</b>\\n\\nБудут удалены задачи, домашние задания, события, предметы, расписание, заметки, привычки и сохранённые данные университета. Настройки приложения останутся.\\n\\nСейчас в профиле:\\n" + summary + "\\n\\nЭто действие нельзя отменить.", [
+      [{ text: "Да, удалить всё", callback_data: "clear_all_confirm" }, { text: "Отмена", callback_data: "clear_all_cancel" }]
+    ]);
+    return;
+  }
+
   const timeRange = inferTimeRange(cmd);
   const hasSpokenTimeRange = !!timeRange;
   const eventLike = /тренировк|встреч|при[её]м|врач|экзамен|зач[её]т|консультац|день рождения|собеседован|мероприят|смен|пар[а-я]*|занят[а-я]*|поездк|вылет|приход|уход/i.test(cmd) || (/работ[а-я]*/i.test(cmd) && (hasSpokenTimeRange || /(?:в|к)\s*\d{1,2}(?::|\.)?/.test(cmd)));
@@ -854,6 +879,36 @@ async function handleCallback(q: AnyRecord) {
   if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
   if (q.message?.chat?.type !== "private") return;
   const p = await getProfile(userId), parts = data.split(":"), action = parts[0], id = parts.slice(1).join(":");
+  if (action === "clear_all_confirm" || action === "clear_all_cancel") {
+    const pending = p.data.botState?.pending;
+    if (pending?.kind !== "clear_all" || Date.now() - Number(pending.createdAt || 0) > 30 * 60 * 1000) {
+      await send(chatId, "Подтверждение удаления истекло. Данные не менял.");
+      return;
+    }
+    if (action === "clear_all_cancel") {
+      p.data.botState = { ...(p.data.botState || {}), pending: null };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, "Удаление отменено. Все данные остались на месте.");
+      return;
+    }
+    p.data.tasks = [];
+    p.data.hw = [];
+    p.data.events = [];
+    p.data.subjects = [];
+    p.data.inbox = [];
+    p.data.habits = [];
+    p.data.done = [];
+    p.data.fired = {};
+    p.data.exc = [];
+    p.data.uni = { name: "", url: "", login: "", notes: "", links: "", teachers: "" };
+    p.data.sched = { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} };
+    p.data.scheduleConfig = { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" };
+    p.data.workConfig = { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} };
+    p.data.botState = { pending: null, chatHistory: [] };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "Готово. Все данные MYDAY удалены и синхронизированы. Настройки приложения сохранены.");
+    return;
+  }
   if (action === "schedule_import_cancel" || action === "schedule_import_confirm" || action === "schedule_import_week") {
     const pending = p.data.botState?.pending;
     if (pending?.kind !== "schedule_import" || Date.now() - Number(pending.createdAt || 0) > 12 * 60 * 60 * 1000) {
