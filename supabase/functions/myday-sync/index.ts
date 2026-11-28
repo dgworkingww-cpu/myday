@@ -105,7 +105,7 @@ Deno.serve(async (req: Request) => {
     if (body.action === "save") {
       if (!body.data || typeof body.data !== "object" || Array.isArray(body.data)) return json({ error: "Некорректные данные профиля" }, 400);
       const serialized = JSON.stringify(body.data);
-      if (encoder.encode(serialized).length > 4_000_000) return json({ error: "Размер профиля превышает 1 МБ" }, 413);
+      if (encoder.encode(serialized).length > 4_000_000) return json({ error: "Размер профиля превышает 4 МБ" }, 413);
       const expectedRevision = Number(body.expectedRevision);
       if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return json({ error: "Некорректная версия профиля" }, 400);
 
