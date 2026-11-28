@@ -23,15 +23,15 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function analyzeNumericSignal(samples: number[], sampleRateHz: number): SignalAnalysis {
-  if (!Array.isArray(samples) || samples.length < 16 || samples.length > 100_000) {
+  if (!Array.isArray(samples) || samples.length < 16 || samples.length > 20_000) {
     throw new Error("SIGNAL_SAMPLE_COUNT_OUT_OF_RANGE");
   }
   if (!Number.isFinite(sampleRateHz) || sampleRateHz <= 0) throw new Error("SIGNAL_SAMPLE_RATE_INVALID");
   if (samples.some((value) => !Number.isFinite(value))) throw new Error("SIGNAL_CONTAINS_NON_FINITE_VALUES");
 
   const n = samples.length;
-  const min = Math.min(...samples);
-  const max = Math.max(...samples);
+  let min = samples[0], max = samples[0];
+  for (const value of samples) { if (value < min) min = value; if (value > max) max = value; }
   const mean = samples.reduce((sum, value) => sum + value, 0) / n;
   const variance = samples.reduce((sum, value) => sum + (value - mean) ** 2, 0) / n;
   const standardDeviation = Math.sqrt(variance);
@@ -61,7 +61,7 @@ export function analyzeNumericSignal(samples: number[], sampleRateHz: number): S
   const energy = centered.reduce((sum, value) => sum + value * value, 0);
   let dominantPeriodSamples: number | null = null;
   let periodicityStrength = 0;
-  const maxLag = Math.min(512, Math.floor(n / 3));
+  const maxLag = Math.min(256, Math.floor(n / 3));
   if (energy > 0) {
     for (let lag = 2; lag <= maxLag; lag++) {
       let covariance = 0;
