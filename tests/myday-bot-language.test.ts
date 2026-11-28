@@ -17,6 +17,7 @@ Deno.test("numeric dates are validated instead of silently accepted", () => {
   assertEquals(inferDate("сдать к 31.02", "2026-11-27"), "");
   assertEquals(validDate("2026-12-12"), true);
   assertEquals(validDate("2026-02-31"), false);
+  assertEquals(validDate("1001-12-31"), false);
 });
 
 Deno.test("spoken Russian time ranges preserve both endpoints", () => {
@@ -43,4 +44,9 @@ Deno.test("spoken half-hours and time-only follow-ups are recognized", () => {
   assertEquals(isDateOnlyReply("на выходных"), true);
   assertEquals(isDateOnlyReply("12.12"), true);
   assertEquals(isCancellation("отмена"), true);
+  assertEquals(isCancellation("пока"), true);
+  assertEquals(isCancellation("забей"), true);
+  assertEquals(isCancellation("неважно"), true);
+  assertEquals(isDateOnlyReply("какая нахуй работа"), false);
+  assertEquals(isDateOnlyReply("на день рождения Иисуса"), false);
 });
