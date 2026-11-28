@@ -879,6 +879,13 @@ async function handleCallback(q: AnyRecord) {
       ]);
       return;
     }
+    if ((pending.entries || []).some((x: AnyRecord) => x.weekType === "unknown")) {
+      await send(chatId, "Не буду сохранять пары с неизвестным типом недели, чтобы они не потерялись. Выбери тип недели:", [
+        [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
+        [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
+      ]);
+      return;
+    }
     const result = applyScheduleImport(p.data, pending.entries || []);
     p.data.botState = { ...(p.data.botState || {}), pending: null };
     await saveProfile(userId, p.data, p.baseData);
@@ -953,26 +960,76 @@ Deno.serve(async (req: Request) => {
         text = transcript;
       } else if (m.photo?.length) {
         const photoProfile = await getProfile(userId);
+        const photoToday = isoToday(photoProfile.data.settings?.timezone || TZ);
         const subjectNames = (Array.isArray(photoProfile.data.subjects) ? photoProfile.data.subjects : []).filter((x: AnyRecord) => !x.closed).map((x: AnyRecord) => String(x.name || "")).filter(Boolean);
-        const parsed = await vision(m.photo[m.photo.length - 1].file_id, userId, isoToday(photoProfile.data.settings?.timezone || TZ), subjectNames);
-        // Schedule photos take the dedicated preview/confirm import path.
-        const photoSchedule = normalizeScheduleEntries({ entries: Array.isArray(parsed?.schedule) ? parsed.schedule : [] });
-        if (photoSchedule.entries.length) {
+        const photoFileId = m.photo[m.photo.length - 1].file_id;
+        let parsed: AnyRecord = {};
+        let photoWarnings: string[] = [];
+        let photoEntries: AnyRecord[] = [];
+
+        // First pass: OCR preserves the table's readable text; the document parser
+        // then maps rows into weekday/time/week buckets. Vision is a fallback only.
+        try {
+          failureStage = "OCR распознавание фото расписания";
+          const { blob } = await telegramFile(photoFileId);
+          const extractedImage = await extractScheduleDocument(
+            new Uint8Array(await blob.arrayBuffer()),
+            "myday-telegram-schedule.jpg",
+            blob.type || "image/jpeg"
+          );
+          photoWarnings.push(...(extractedImage.warnings || []));
+          failureStage = "структурный разбор расписания после OCR";
+          const structured = await parseScheduleDocumentWithAI(extractedImage.text, photoToday, userId);
+          const normalized = normalizeScheduleEntries(structured);
+          photoEntries = normalized.entries;
+          photoWarnings.push(...normalized.warnings);
+          if (Array.isArray(structured.warnings)) photoWarnings.push(...structured.warnings.map((x: unknown) => String(x).slice(0, 220)).slice(0, 8));
+        } catch (ocrError) {
+          photoWarnings.push("Основной OCR-разбор не завершился: " + String(ocrError).slice(0, 180));
+        }
+
+        // If OCR did not yield usable lessons, inspect the original image with vision.
+        if (!photoEntries.length) {
+          failureStage = "резервное распознавание фото через vision";
+          const visionResult = await vision(photoFileId, userId, photoToday, subjectNames);
+          parsed = visionResult && typeof visionResult === "object" ? visionResult as AnyRecord : {};
+          const fallback = normalizeScheduleEntries({ entries: Array.isArray(parsed.schedule) ? parsed.schedule : [] });
+          photoEntries = fallback.entries;
+          photoWarnings.push(...fallback.warnings);
+          if (photoEntries.length) photoWarnings.push("Расписание восстановлено резервным анализом изображения после OCR.");
+        }
+
+        if (photoEntries.length) {
           const latest = await getProfile(userId);
-          const pending = { kind: "schedule_import", entries: photoSchedule.entries, warnings: photoSchedule.warnings, sourceName: "Фото расписания", createdAt: Date.now() };
+          const pending = { kind: "schedule_import", entries: photoEntries, warnings: [...new Set(photoWarnings)].slice(0, 12), sourceName: "Фото расписания", createdAt: Date.now() };
           latest.data.botState = { ...(latest.data.botState || {}), pending };
           await saveProfile(userId, latest.data, latest.baseData);
-          await send(chatId, scheduleImportMessage(pending), [
-            [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
-            [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
-          ]);
+          const unknownWeeks = pending.entries.some((x: AnyRecord) => x.weekType === "unknown");
+          if (unknownWeeks) {
+            await send(chatId, scheduleImportMessage(pending) + "\n\nНе для всех пар удалось определить тип недели. Выбери, куда добавить такие пары:", [
+              [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
+              [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
+            ]);
+          } else {
+            await send(chatId, scheduleImportMessage(pending), [
+              [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+              [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
+            ]);
+          }
           return json({ ok: true });
         }
+
+        // No schedule found: use the general image model for homework/tasks/events.
+        if (!Object.keys(parsed).length) {
+          failureStage = "резервное распознавание содержимого фото";
+          const visionResult = await vision(photoFileId, userId, photoToday, subjectNames);
+          parsed = visionResult && typeof visionResult === "object" ? visionResult as AnyRecord : {};
+        }
         const extracted: string[] = [];
-        if (Array.isArray(parsed?.homework)) extracted.push(...parsed.homework.map((x: AnyRecord) => "домашняя работа по " + String(x.subject || "") + ": " + String(x.title || "") + (x.due ? " до " + x.due : "")));
-        if (Array.isArray(parsed?.tasks)) extracted.push(...parsed.tasks.map((x: AnyRecord) => String(x.title || "") + (x.due ? " до " + x.due : "")));
-        if (Array.isArray(parsed?.events)) extracted.push(...parsed.events.map((x: AnyRecord) => "событие " + String(x.title || "") + (x.date ? " " + x.date : "") + (x.time ? " с " + x.time + (x.endTime ? " до " + x.endTime : "") : "")));
-        if (!extracted.length) { await send(chatId, "Фото получил, но не смог уверенно прочитать задание или событие. Пришли снимок чётче или отправь текстом."); return json({ ok: true }); }
+        if (Array.isArray(parsed.homework)) extracted.push(...parsed.homework.map((x: AnyRecord) => "домашняя работа по " + String(x.subject || "") + ": " + String(x.title || "") + (x.due ? " до " + x.due : "")));
+        if (Array.isArray(parsed.tasks)) extracted.push(...parsed.tasks.map((x: AnyRecord) => String(x.title || "") + (x.due ? " до " + x.due : "")));
+        if (Array.isArray(parsed.events)) extracted.push(...parsed.events.map((x: AnyRecord) => "событие " + String(x.title || "") + (x.date ? " " + x.date : "") + (x.time ? " с " + x.time + (x.endTime ? " до " + x.endTime : "") : "")));
+        if (!extracted.length) { await send(chatId, "Фото получил, но не смог уверенно прочитать расписание, задание или событие. Ничего не сохранил. Пришли фото целиком, без обрезанных краёв, ровно сверху и с хорошим светом."); return json({ ok: true }); }
         text = extracted.join("; ");
       } else if (m.document) {
         const mime = String(m.document.mime_type || "");
