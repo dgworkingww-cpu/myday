@@ -189,6 +189,32 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
 
+    // Local-first persistence must survive a full reload without losing user data.
+    const beforeReload = await page.evaluate(() => {
+      const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
+      return {
+        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY freeform note with a link https://example.com'),
+        hasTask: (profile.tasks || []).some(item => item.title === 'MYDAY UI smoke task'),
+        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY UI smoke class')
+      };
+    });
+    if (!beforeReload.hasNote || !beforeReload.hasTask || !beforeReload.hasEvent) {
+      throw new Error('Local profile was incomplete before reload: ' + JSON.stringify(beforeReload));
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#app .page-title').waitFor({timeout:10000});
+    const afterReload = await page.evaluate(() => {
+      const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
+      return {
+        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY freeform note with a link https://example.com'),
+        hasTask: (profile.tasks || []).some(item => item.title === 'MYDAY UI smoke task'),
+        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY UI smoke class')
+      };
+    });
+    if (JSON.stringify(afterReload) !== JSON.stringify(beforeReload)) {
+      throw new Error('Local profile changed across reload: ' + JSON.stringify({beforeReload,afterReload}));
+    }
+
     if(pageErrors.length) throw new Error('Page errors: '+pageErrors.join(' | '));
     if(consoleErrors.length) throw new Error('Console errors: '+consoleErrors.join(' | '));
     if(failedRequests.length) throw new Error('Failed requests: '+failedRequests.join(' | '));
