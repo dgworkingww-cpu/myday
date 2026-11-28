@@ -7,8 +7,6 @@ on:
       - 'supabase/functions/myday-bot/**'
       - 'supabase/functions/myday-sync/**'
       - 'tests/**'
-      - 'supabase/functions/myday-sync/**'
-      - 'tests/**'
       - 'supabase/functions/myday-document-analyze/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
@@ -19,6 +17,8 @@ on:
     branches: [feature/myday-telegram-assistant]
     paths:
       - 'supabase/functions/myday-bot/**'
+      - 'supabase/functions/myday-sync/**'
+      - 'tests/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
       - '.github/workflows/myday-bot-checks.yml'
