@@ -107,5 +107,9 @@ function mergeValue(latest: any, incoming: any, base: any, path: string): any {
 }
 
 export function mergeProfileChanges(latest: ProfileRecord, incoming: ProfileRecord, base: ProfileRecord): ProfileRecord {
-  return mergeValue(latest || {}, incoming || {}, base || {}, "") as ProfileRecord;
+  const merged = mergeValue(latest || {}, incoming || {}, base || {}, "") as ProfileRecord;
+  // The root-level no-conflict fast path can return the incoming profile directly,
+  // bypassing nested array merge rules. Enforce the inbox cap after every merge.
+  if (Array.isArray(merged.inbox)) merged.inbox = merged.inbox.slice(0, 300);
+  return merged;
 }
