@@ -3,6 +3,7 @@
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
+import { completeJson } from "../_shared/ai-gateway.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -106,12 +107,13 @@ function guessSpace(text: string) {
 }
 function guessCategory(space: string) { return space === "study" ? "Учёба" : space === "work" ? "Работа и проекты" : "Другое"; }
 async function aiInterpret(text: string, today: string, userId: number, mode = "text", profileContext = "", history: Array<{ role: "user" | "assistant"; content: string }> = []): Promise<AnyRecord | null> {
-  const apiKey = Deno.env.get("GROQ_API_KEY");
+  const apiKey = Deno.env.get("AI_API_KEY") || Deno.env.get("GROQ_API_KEY");
   if (!apiKey) return null;
   const prompt = [
     "Ты — внимательный, точный персональный помощник-планировщик MYDAY. Сегодня " + today + ". Общайся на русском, естественно и коротко. Понимай разговорную речь, опечатки, обрывки фраз и расшифровки голосовых сообщений.",
-    "Верни ТОЛЬКО один JSON-объект без Markdown. Схема: {intent, tasks:[{title,desc,space,cat,due,prio}], events:[{title,type,date,time,endTime}], homework:[{subject,title,desc,due}], task_query, event_query, homework_query, subject, due, title, time, endTime, prio, note, reply}.",
+    "Верни ТОЛЬКО один JSON-объект без Markdown. Схема: {intent, tasks:[{title,desc,space,cat,due,prio}], events:[{title,type,date,time,endTime}], homework:[{subject,title,desc,due}], task_query, event_query, homework_query, subject, due, title, time, endTime, prio, note, reply,understanding:{speech_act,intent_confidence,literal_meaning,implied_meaning,emotional_cues,alternative_interpretations,ambiguities,time_references,evidence_spans}}.",
     "Допустимые intent: chat, add, add_event, add_homework, list_today, list_date, list_week, list_tasks, list_events, list_homework, complete, delete, reschedule, update_task, complete_homework, delete_homework, reschedule_homework, delete_event, reschedule_event, update_event, note, help, clarify.",
+    "ИНТЕРПРЕТАЦИЯ: дополнительно заполняй understanding. speech_act — тип речевого действия (вопрос, просьба, приказ, шутка, сарказм, жалоба, рассказ, гипотеза и т.п.); intent_confidence — число 0..1; literal_meaning и implied_meaning — буквальный и вероятный подразумеваемый смысл; emotional_cues — только наблюдаемые языковые признаки, не диагноз; alternative_interpretations — до 3 разумных вариантов; ambiguities — что именно неоднозначно; time_references — упомянутые даты/периоды с типом (past/present/future/hypothetical); evidence_spans — короткие фрагменты исходного текста, на которых основана интерпретация. Не выдумывай скрытые мотивы и не делай выводов о личности по возрасту, культуре или стилю письма. Если контекста мало, снижай confidence и указывай неоднозначность. Сарказм, гиперболу, мат и дружеские подколы не считай автоматически агрессией или буквальным намерением.",
     "ДИАЛОГ: если человек просто делится мыслями, задаёт обычный вопрос, здоровается, жалуется, просит совета или хочет обсудить планы — выбирай intent=chat и отвечай в reply естественно, по-человечески, без канцелярита. Не превращай каждое сообщение в задачу. Не записывай ничего в MYDAY, если человек явно не попросил добавить, сохранить, перенести, удалить или отметить запись. Если просят помочь спланировать день, сначала обсуди реалистичный план на основе расписания и задач из контекста, предложи варианты и спроси согласие перед сохранением новых записей. Учитывай историю диалога, короткие ответы и местоимения вроде «это», «его», «тогда», но не выдумывай факты. На эмоциональные сообщения отвечай с поддержкой, без нравоучений. На обычные вопросы отвечай прямо, если информации достаточно; если нет — задай один конкретный вопрос.",
     "ИСТОРИЯ ДИАЛОГА (последние сообщения; используй для понимания контекста, не считай её новыми командами):" ,
     history.length ? history.map((m) => (m.role === "user" ? "Пользователь: " : "MYDAY: ") + m.content).join("\\n") : "История пока пуста." ,
@@ -130,14 +132,18 @@ async function aiInterpret(text: string, today: string, userId: number, mode = "
   ].join("\n");
   try {
     if (!await consumeAiQuota(userId, today)) throw new Error("MYDAY_AI_DAILY_LIMIT");
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", signal: controller.signal, headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" }, body: JSON.stringify({ model: Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b", temperature: 0.35, response_format: { type: "json_object" }, messages: [{ role: "system", content: prompt }, ...history.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })), { role: "user", content: text.slice(0, 8000) }] }) });
-    clearTimeout(timeout);
-    if (!r.ok) { console.error("MYDAY AI parsing failed:", r.status, (await r.text()).slice(0, 300)); return null; }
-    const d = await r.json();
-    const parsed = JSON.parse(d.choices?.[0]?.message?.content || "{}");
-    return parsed && typeof parsed === "object" ? parsed : null;
+    return await completeJson({
+      apiKey,
+      model: Deno.env.get("AI_CHAT_MODEL") || Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b",
+      endpoint: Deno.env.get("AI_BASE_URL") || "https://api.groq.com/openai/v1/chat/completions",
+      temperature: 0.35,
+      timeoutMs: 20_000,
+      messages: [
+        { role: "system", content: prompt },
+        ...history.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
+        { role: "user", content: text.slice(0, 8000) },
+      ],
+    });
   } catch (error) {
     if (String(error).includes("MYDAY_AI_DAILY_LIMIT")) { console.warn("MYDAY AI quota exhausted; using deterministic text fallback."); return null; }
     console.error("MYDAY AI unavailable; using safe text fallback:", error);
