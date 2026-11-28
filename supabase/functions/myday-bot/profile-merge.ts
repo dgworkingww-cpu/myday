@@ -107,9 +107,19 @@ function mergeValue(latest: any, incoming: any, base: any, path: string): any {
 }
 
 export function mergeProfileChanges(latest: ProfileRecord, incoming: ProfileRecord, base: ProfileRecord): ProfileRecord {
-  const merged = mergeValue(latest || {}, incoming || {}, base || {}, "") as ProfileRecord;
-  // The root-level no-conflict fast path can return the incoming profile directly,
-  // bypassing nested array merge rules. Enforce the inbox cap after every merge.
-  if (Array.isArray(merged.inbox)) merged.inbox = merged.inbox.slice(0, 300);
+  const latestProfile = latest || {};
+  const incomingProfile = incoming || {};
+  const baseProfile = base || {};
+  const merged = mergeValue(latestProfile, incomingProfile, baseProfile, "") as ProfileRecord;
+  // Root-level fast paths can bypass nested array rules. Re-run the inbox merge
+  // so new notes stay first and the 300-item cap is always applied.
+  if (Array.isArray(latestProfile.inbox) || Array.isArray(incomingProfile.inbox)) {
+    merged.inbox = mergeArray(
+      Array.isArray(latestProfile.inbox) ? latestProfile.inbox : [],
+      Array.isArray(incomingProfile.inbox) ? incomingProfile.inbox : [],
+      Array.isArray(baseProfile.inbox) ? baseProfile.inbox : [],
+      "inbox",
+    );
+  }
   return merged;
 }
