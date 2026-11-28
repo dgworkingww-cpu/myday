@@ -64,6 +64,16 @@ function mergeArray(latest: unknown[], incoming: unknown[], base: unknown[], pat
 }
 
 function mergeValue(latest: any, incoming: any, base: any, path: string): any {
+  // Inbox retention is a hard limit, including the no-conflict fast path.
+  // Normalize missing arrays to empty arrays so malformed/legacy profiles are bounded too.
+  if ((path === "inbox" || path.endsWith(".inbox")) && Array.isArray(incoming)) {
+    return mergeArray(
+      Array.isArray(latest) ? latest : [],
+      incoming,
+      Array.isArray(base) ? base : [],
+      path,
+    );
+  }
   if (same(incoming, base)) return latest;
   if (same(latest, base)) return incoming;
 
