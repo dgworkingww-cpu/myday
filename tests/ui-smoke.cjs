@@ -189,13 +189,19 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
 
-    // Local-first persistence must survive a full reload without losing user data.
+    // Add a fresh inbox note and verify local-first persistence after a full reload.
+    await page.locator('#nav button').nth(0).click();
+    await page.locator('#app .page-top button[onclick="capture()"]').click();
+    await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
+    await page.getByRole('button',{name:'Сохранить'}).click();
+    await page.locator('.ov').waitFor({state:'detached'});
+
     const beforeReload = await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
       return {
-        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY freeform note with a link https://example.com'),
+        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY persistent inbox note'),
         hasTask: (profile.tasks || []).some(item => item.title === 'MYDAY UI smoke task'),
-        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY UI smoke class')
+        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY searchable event')
       };
     });
     if (!beforeReload.hasNote || !beforeReload.hasTask || !beforeReload.hasEvent) {
@@ -206,9 +212,9 @@ const server = http.createServer((req,res) => {
     const afterReload = await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
       return {
-        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY freeform note with a link https://example.com'),
+        hasNote: (profile.inbox || []).some(item => item.text === 'MYDAY persistent inbox note'),
         hasTask: (profile.tasks || []).some(item => item.title === 'MYDAY UI smoke task'),
-        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY UI smoke class')
+        hasEvent: (profile.events || []).some(item => item.title === 'MYDAY searchable event')
       };
     });
     if (JSON.stringify(afterReload) !== JSON.stringify(beforeReload)) {
