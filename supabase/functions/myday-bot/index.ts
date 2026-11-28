@@ -107,7 +107,7 @@ function guessSpace(text: string) {
 }
 function guessCategory(space: string) { return space === "study" ? "Учёба" : space === "work" ? "Работа и проекты" : "Другое"; }
 async function aiInterpret(text: string, today: string, userId: number, mode = "text", profileContext = "", history: Array<{ role: "user" | "assistant"; content: string }> = []): Promise<AnyRecord | null> {
-  const apiKey = Deno.env.get("GROQ_API_KEY");
+  const apiKey = Deno.env.get("AI_API_KEY") || Deno.env.get("GROQ_API_KEY");
   if (!apiKey) return null;
   const prompt = [
     "Ты — внимательный, точный персональный помощник-планировщик MYDAY. Сегодня " + today + ". Общайся на русском, естественно и коротко. Понимай разговорную речь, опечатки, обрывки фраз и расшифровки голосовых сообщений.",
@@ -134,7 +134,8 @@ async function aiInterpret(text: string, today: string, userId: number, mode = "
     if (!await consumeAiQuota(userId, today)) throw new Error("MYDAY_AI_DAILY_LIMIT");
     return await completeJson({
       apiKey,
-      model: Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b",
+      model: Deno.env.get("AI_CHAT_MODEL") || Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b",
+      endpoint: Deno.env.get("AI_BASE_URL") || "https://api.groq.com/openai/v1/chat/completions",
       temperature: 0.35,
       timeoutMs: 20_000,
       messages: [
