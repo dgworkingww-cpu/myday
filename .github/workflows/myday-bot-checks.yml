@@ -5,6 +5,10 @@ on:
     branches: [main, test/myday-unified-schedule-v1, feature/multi-user-myday]
     paths:
       - 'supabase/functions/myday-bot/**'
+      - 'supabase/functions/myday-sync/**'
+      - 'tests/**'
+      - 'supabase/functions/myday-sync/**'
+      - 'tests/**'
       - 'supabase/functions/myday-document-analyze/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
@@ -33,10 +37,12 @@ jobs:
           deno-version: v2.x
       - name: Type-check Telegram webhook
         run: deno check supabase/functions/myday-bot/index.ts
+      - name: Type-check Telegram sync endpoint
+        run: deno check supabase/functions/myday-sync/index.ts
       - name: Type-check document analyzer
         run: deno check supabase/functions/myday-document-analyze/index.ts
       - name: Test Russian assistant date and time parsing
-        run: deno test tests/myday-bot-language.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts
+        run: deno test tests/myday-bot-language.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts
       - name: Validate bot deployment configuration
         run: |
           node <<'NODE'
