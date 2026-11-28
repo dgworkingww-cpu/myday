@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+function assertEquals(actual: unknown, expected: unknown) { if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error("Expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual)); }
 import { parseJsonObject, completeJson } from "../supabase/functions/_shared/ai-gateway.ts";
 
 Deno.test("parseJsonObject parses a JSON object", () => {
