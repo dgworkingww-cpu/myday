@@ -531,8 +531,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
 
   // Explicit whole-app deletion is a separate destructive operation, never a fuzzy task delete.
-  if (/^(?:удали|очисти|сотри|убери)\\s+(?:всё|все данные|всё содержимое|все записи)(?:\\s+(?:из|в)\\s+(?:приложения|myday|приложении))?[.! ]*$/i.test(cmd.trim()) ||
-      /^(?:удали|очисти|сотри)\\s+(?:всё|все данные|всё содержимое)\\s+(?:в|из)\\s+(?:приложени[яеи]|myday)[.! ]*$/i.test(cmd.trim())) {
+  if (/^(?:удали|очисти|сотри|убери)\s+(?:всё|все(?: данные| записи)?|всё содержимое)(?:\s+(?:из|в)\s+(?:приложения|приложении|myday))?[.! ]*$/i.test(cmd.trim())) {
     const count = (key: string) => Array.isArray(p.data[key]) ? p.data[key].length : 0;
     const scheduleCount = ["odd", "even", "work", "fixed", "cycle", "dates"].reduce((sum, key) => {
       const value = p.data.sched?.[key];
@@ -546,10 +545,10 @@ async function handleText(chatId: number, userId: number, text: string) {
       "заметки: " + count("inbox"),
       "привычки: " + count("habits"),
       "записи расписания: " + scheduleCount
-    ].join("\\n");
+    ].join("\n");
     p.data.botState = { ...(p.data.botState || {}), pending: { kind: "clear_all", createdAt: Date.now() } };
     await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, "⚠️ <b>Удалить ВСЕ данные MYDAY?</b>\\n\\nБудут удалены задачи, домашние задания, события, предметы, расписание, заметки, привычки и сохранённые данные университета. Настройки приложения останутся.\\n\\nСейчас в профиле:\\n" + summary + "\\n\\nЭто действие нельзя отменить.", [
+    await send(chatId, "⚠️ <b>Удалить ВСЕ данные MYDAY?</b>\n\nБудут удалены задачи, домашние задания, события, предметы, расписание, заметки, привычки и сохранённые данные университета. Настройки приложения останутся.\n\nСейчас в профиле:\n" + summary + "\n\nЭто действие нельзя отменить.", [
       [{ text: "Да, удалить всё", callback_data: "clear_all_confirm" }, { text: "Отмена", callback_data: "clear_all_cancel" }]
     ]);
     return;
