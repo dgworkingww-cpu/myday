@@ -936,6 +936,15 @@ Deno.serve(async (req: Request) => {
       const m = update.message, chatId = Number(m.chat?.id), userId = Number(m.from?.id);
       if (!chatId || !userId || m.chat?.type !== "private") return json({ ok: true });
       let text = String(m.text || m.caption || "").trim();
+      // Media messages start a new task. Never let an old text prompt swallow a photo,
+      // document or voice note before its dedicated parser gets a chance to inspect it.
+      if (m.photo?.length || m.document || m.voice?.file_id || m.audio?.file_id) {
+        const mediaProfile = await getProfile(userId);
+        if (mediaProfile.data.botState?.pending) {
+          mediaProfile.data.botState = { ...(mediaProfile.data.botState || {}), pending: null };
+          await saveProfile(userId, mediaProfile.data, mediaProfile.baseData);
+        }
+      }
       if (m.voice?.file_id || m.audio?.file_id) {
         const voiceProfile = await getProfile(userId);
         const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(voiceProfile.data.settings?.timezone || TZ));
