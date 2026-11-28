@@ -61,10 +61,11 @@ function mydayLessons(list, current, onClick) {
   }).join('') + '</div>';
 }
 
-function ring(pct, label, center) {
+function ring(pct, label, center, tone) {
   const c = 2 * Math.PI * 22;
   const off = c * (1 - Math.max(0, Math.min(100, pct || 0)) / 100);
-  return '<svg class="progress-ring" viewBox="0 0 56 56" role="img" aria-label="' + e(label) + '"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-3)" stroke-width="4"/><circle cx="28" cy="28" r="22" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/><text x="28" y="32" text-anchor="middle" fill="var(--ink)" font-size="12" font-family="Manrope,sans-serif" font-weight="700">' + e(center || '—') + '</text></svg>';
+  const stroke = tone === 'danger' ? 'var(--danger)' : 'var(--accent)';
+  return '<svg class="progress-ring" viewBox="0 0 56 56" role="img" aria-label="' + e(label) + '"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-3)" stroke-width="4"/><circle cx="28" cy="28" r="22" fill="none" stroke="' + stroke + '" stroke-width="4" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/><text x="28" y="32" text-anchor="middle" fill="var(--ink)" font-size="12" font-family="Manrope,sans-serif" font-weight="700">' + e(center || '—') + '</text></svg>';
 }
 
 window.vToday = function () {
@@ -78,8 +79,9 @@ window.vToday = function () {
   const due = all.filter(x => x.due == t);
   const work = due.filter(x => (x.space || 'personal') === 'work');
   const todayTasks = due.filter(x => (x.space || 'personal') !== 'work');
+  const openToday = todayTasks.length + work.length;
   const done = S.done.filter(x => x === t).length;
-  const total = todayTasks.length + done;
+  const total = openToday + done;
   const pct = total ? Math.round(done / total * 100) : 0;
   const hour = n.getHours();
   const greeting = hour < 5 ? 'Доброй ночи' : hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
@@ -89,22 +91,56 @@ window.vToday = function () {
   const weekday = n.toLocaleDateString('ru-RU', { weekday: 'long' });
   const soon = all.filter(x => x.due && x.due > t && x.due <= addDays(t, 3)).slice(0, 4);
   const next = L.find(l => l.s > hm);
-  const heroTitle = current ? e(current.subj) : (next ? 'Дальше · ' + e(next.subj) : (L.length ? 'Занятия уже позади' : 'Свободный день'));
-  const heroNote = current ? 'Сейчас идёт до ' + current.e + (roomOf(current) ? ' · ' + e(roomOf(current)) : '') : (total ? 'Закрыто ' + done + ' из ' + total + ' дел на сегодня' : 'Ничего срочного. Можно добавить одно дело и закрыть день.');
+  const first = tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.first_name;
+  let heroKicker = 'Сегодня';
+  let heroTitle = 'Свободный день';
+  let heroNote = 'День свободен. Одно дело — и он уже собран.';
+  let ringPct = total ? pct : 0;
+  let ringCenter = total ? (done + '/' + total) : '—';
+  let ringLabel = total ? pct + '% задач выполнено' : 'Нет задач на сегодня';
+  let ringTone = '';
+  if (current) {
+    heroKicker = 'Сейчас';
+    heroTitle = e(current.subj);
+    heroNote = 'Идёт до ' + current.e + (roomOf(current) ? ' · ' + e(roomOf(current)) : '');
+  } else if (overdue.length) {
+    heroKicker = 'Нужно внимание';
+    heroTitle = ruCount(overdue.length, 'долг', 'долга', 'долгов');
+    heroNote = openToday
+      ? 'И ещё ' + ruCount(openToday, 'дело на сегодня', 'дела на сегодня', 'дел на сегодня') + '.'
+      : 'Срок уже прошёл. Закройте их раньше, чем добавлять новое.';
+    if (!total) {
+      ringPct = 100;
+      ringCenter = String(overdue.length);
+      ringLabel = ruCount(overdue.length, 'просроченное дело', 'просроченных дела', 'просроченных дел');
+      ringTone = 'danger';
+    }
+  } else if (next) {
+    heroKicker = 'Дальше';
+    heroTitle = e(next.subj);
+    heroNote = 'Начало в ' + next.s + (roomOf(next) ? ' · ' + e(roomOf(next)) : '');
+  } else if (L.length) {
+    heroTitle = 'Занятия уже позади';
+    heroNote = total ? 'Закрыто ' + done + ' из ' + total : 'Пар больше нет. Вечер свободен.';
+  } else if (openToday) {
+    heroTitle = ruCount(openToday, 'дело', 'дела', 'дел');
+    heroNote = 'Закрыто ' + done + ' из ' + total + '.';
+  }
   return '<main class="page">' +
-    '<header class="page-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + '<br>' + e(month) + '</h1><p class="page-sub">' + greeting + (tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.first_name ? ', ' + e(tgApp.initDataUnsafe.user.first_name) : '') + '.</p></div><div class="page-actions"><button class="icon-btn" type="button" aria-label="Поиск" onclick="search()">' + mydayIcon('search') + '</button><button class="icon-btn" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></div></header>' +
-    '<section class="hero-card"><div class="hero-copy"><div class="hero-kicker">' + (current ? 'Сейчас' : 'Сегодня') + '</div><div class="hero-title">' + heroTitle + '</div><p class="hero-note">' + heroNote + '</p></div>' + ring(total ? pct : 0, total ? pct + '% задач выполнено' : 'Нет задач на сегодня', total ? (done + '/' + total) : '—') + '</section>' +
-    '<div class="metric-grid"><div class="metric-tile"><span class="metric-label">Пары</span><b class="metric-value">' + L.length + '</b></div><div class="metric-tile"><span class="metric-label">Дела</span><b class="metric-value">' + todayTasks.length + '</b></div><div class="metric-tile"><span class="metric-label">Долги</span><b class="metric-value ' + (overdue.length ? 'danger' : '') + '">' + overdue.length + '</b></div></div>' +
-    '<div class="today-grid"><section>' + mydaySection('Расписание', L.length ? ruCount(L.length, 'запись', 'записи', 'записей') : 'День без пар', '<button class="text-link" type="button" onclick="go(\'sched\')">Неделя</button>') +
-    (L.length ? mydayLessons(L, current, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : mydayEmpty('Пар нет', 'Расписание этого дня пустое. Это тоже план.')) +
-    excRows(t) + '</section><aside class="today-right"><section>' +
-    mydaySection('На сегодня', todayTasks.length ? 'Что стоит закрыть' : 'Список чист', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все</button>') +
+    '<header class="page-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + '<br>' + e(month) + '</h1><p class="page-sub">' + greeting + (first ? ', ' + e(first) : '') + '.</p></div><div class="page-actions"><button class="icon-btn" type="button" aria-label="Поиск" onclick="search()">' + mydayIcon('search') + '</button><button class="icon-btn" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></div></header>' +
+    '<section class="hero-card' + (ringTone ? ' warn' : '') + '"><div class="hero-copy"><div class="hero-kicker">' + heroKicker + '</div><div class="hero-title">' + heroTitle + '</div><p class="hero-note">' + heroNote + '</p></div>' + ring(ringPct, ringLabel, ringCenter, ringTone) + '</section>' +
+    '<div class="metric-grid"><div class="metric-tile"><span class="metric-label">Пары</span><b class="metric-value">' + L.length + '</b></div><div class="metric-tile"><span class="metric-label">Дела</span><b class="metric-value">' + openToday + '</b></div><div class="metric-tile"><span class="metric-label">Долги</span><b class="metric-value ' + (overdue.length ? 'danger' : '') + '">' + overdue.length + '</b></div></div>' +
+    '<div class="today-grid"><aside class="today-right">' +
+    (overdue.length ? '<section class="section">' + mydaySection('Сначала это', ruCount(overdue.length, 'просроченное дело', 'просроченных дела', 'просроченных дел')) + '<div class="task-list">' + overdue.slice(0, 6).map(mydayTask).join('') + '</div></section>' : '') +
+    '<section>' +
+    mydaySection('На сегодня', openToday ? 'Что стоит закрыть' : 'Список на эту дату чист', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все</button>') +
     '<div class="quick-add"><input id="qa" aria-label="Быстро добавить задачу" placeholder="Добавить задачу…" onkeydown="if(event.key===\'Enter\')qadd()"><button type="button" aria-label="Добавить задачу" onclick="qadd()">' + mydayIcon('plus', 18) + '</button></div>' +
-    (todayTasks.length ? '<div class="task-list">' + todayTasks.map(mydayTask).join('') + '</div>' : mydayEmpty('Пока пусто', 'Одно дело — и день уже не держится в голове.')) + '</section>' +
+    (todayTasks.length ? '<div class="task-list">' + todayTasks.map(mydayTask).join('') + '</div>' : (!openToday && !overdue.length ? mydayEmpty('Пока пусто', 'Одно дело — и день уже не держится в голове.') : '')) + '</section>' +
     (work.length ? '<section class="section">' + mydaySection('Работа') + '<div class="task-list">' + work.map(mydayTask).join('') + '</div></section>' : '') +
-    (overdue.length ? '<section class="section">' + mydaySection('Нужно внимание', ruCount(overdue.length, 'просроченное дело', 'просроченных дела', 'просроченных дел')) + '<div class="task-list">' + overdue.slice(0, 5).map(mydayTask).join('') + '</div></section>' : '') +
     (soon.length ? '<section class="section">' + mydaySection('Ближайшие три дня') + '<div class="task-list">' + soon.map(mydayTask).join('') + '</div></section>' : '') +
-    tm() + '</aside></div></main>';
+    tm() + '</aside><section class="today-schedule">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'запись', 'записи', 'записей') : 'День без пар', '<button class="text-link" type="button" onclick="go(\'sched\')">Неделя</button>') +
+    (L.length ? mydayLessons(L, current, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : '<p class="quiet-line">Пар нет. Это тоже план.</p>') +
+    excRows(t) + '</section></div></main>';
 };
 
 window.vSched = function () {
@@ -115,7 +151,14 @@ window.vSched = function () {
   const list = (bucket[sd] || []).slice().sort((a, b) => a.s.localeCompare(b.s));
   const todayDay = new Date().getDay();
   const counts = days.map(d => (bucket[d] || []).length);
-  const dayHtml = days.map(d => '<button class="day-pill ' + (sd === d ? 'on ' : '') + (todayDay === d ? 'today' : '') + '" type="button" aria-pressed="' + (sd === d) + '" onclick="sd=' + d + ';render()"><strong>' + ['', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d] + '</strong><small>' + (counts[d - 1] || '–') + '</small></button>').join('');
+  const monday = new Date();
+  monday.setHours(12, 0, 0, 0);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const dayHtml = days.map(d => {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + d - 1);
+    return '<button class="day-pill ' + (sd === d ? 'on ' : '') + (todayDay === d ? 'today' : '') + '" type="button" aria-pressed="' + (sd === d) + '" onclick="sd=' + d + ';render()"><strong>' + ['', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d] + '</strong><small>' + date.getDate() + '</small>' + (counts[d - 1] ? '<i class="day-dot" aria-hidden="true"></i>' : '') + '</button>';
+  }).join('');
   return '<main class="page">' + mydayHeader('Расписание', space === 'study' ? 'Учёба · ' + wkName(week) : 'Рабочий график, каждую неделю', true, true) +
     '<div class="segmented"><button class="seg-btn ' + (space === 'study' ? 'on' : '') + '" type="button" onclick="schedSpace=\'study\';st=null;render()">Учёба</button><button class="seg-btn ' + (space === 'work' ? 'on' : '') + '" type="button" onclick="schedSpace=\'work\';st=\'work\';render()">Работа</button></div>' +
     '<section class="schedule-control"><div class="schedule-week-label"><span>' + (space === 'study' ? 'Тип недели' : 'Повтор') + '</span><b class="week-cycle">' + (space === 'study' ? wkName(week) : 'Каждую неделю') + '</b></div>' +

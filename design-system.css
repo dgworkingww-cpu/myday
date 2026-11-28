@@ -437,6 +437,21 @@ img, svg { max-width: 100%; }
 .day-pill.on { background: var(--ink); color: var(--bg); }
 .day-pill.on small { color: var(--bg); }
 .day-pill.today:not(.on) strong { color: var(--accent); }
+.hero-card.warn { border-left-color: var(--danger); }
+.hero-card.warn .hero-kicker { color: var(--danger); }
+.quiet-line { margin: 4px 0 8px; color: var(--muted); font-size: 14px; }
+.day-pill { position: relative; }
+.day-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.day-pill.on .day-dot { background: var(--bg); }
 .schedule-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .schedule-wrap { min-width: 0; }
 
@@ -762,6 +777,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 
 @media (min-width: 860px) {
   .today-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .today-schedule { grid-column: 1; grid-row: 1; }
+  .today-right { grid-column: 2; grid-row: 1; }
   #app { padding-top: 28px; }
   #nav {
     left: max(12px, calc(50% - 280px));
