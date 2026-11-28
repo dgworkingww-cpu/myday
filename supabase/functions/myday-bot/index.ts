@@ -183,7 +183,7 @@ async function vision(fileId: string, userId: number, today: string, subjectName
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let binary = ""; for (const b of bytes) binary += String.fromCharCode(b);
   const dataUrl = "data:" + (blob.type || "image/jpeg") + ";base64," + btoa(binary);
-  const visionPrompt = "Сегодня " + today + ". Разбери изображение для планировщика MYDAY. Доступные предметы пользователя: " + (subjectNames.join("; ") || "не указаны") + ". Верни только JSON со структурой {tasks:[{title,desc,space,cat,due,prio}],homework:[{subject,title,desc,due}],events:[{title,date,time,endTime,type}],raw_text}. Извлекай только то, что действительно читается. Домашние задания связывай с предметами из списка, если совпадение уверенное. Сроки и даты записывай в YYYY-MM-DD только если они явно указаны и однозначны; иначе оставляй пусто. Для событий извлекай начало и конец времени отдельно. Не выдумывай нечитаемый текст, предметы или даты.";
+  const visionPrompt = "Сегодня " + today + ". Разбери изображение для планировщика MYDAY. ВАЖНО: если изображение является расписанием занятий/таблицей пар/сменным графиком, сначала извлеки его как расписание, а не превращай каждую строку в отдельное событие «Работа». Верни только JSON со структурой {schedule:[{weekday,start,end,subject,room,teacher,weekType,confidence}],tasks:[{title,desc,space,cat,due,prio}],homework:[{subject,title,desc,due}],events:[{title,date,time,endTime,type}],raw_text}. Для schedule weekday: 1=понедельник ... 6=суббота; start/end строго HH:MM; weekType odd=нижняя/нечётная, even=верхняя/чётная, both=каждую неделю, unknown=не удалось определить. Каждая пара отдельной записью, точно сопоставляй день, время и тип недели. Если расписание не распознано уверенно, оставь schedule пустым и перечисли сомнения в raw_text. Не придумывай даты, время, названия предметов, преподавателей или аудитории. Доступные предметы пользователя: " + (subjectNames.join("; ") || "не указаны") + ". Извлекай только то, что действительно читается. Домашние задания связывай с предметами из списка, если совпадение уверенное. Сроки записывай в YYYY-MM-DD только если они явно указаны и однозначны; иначе оставляй пусто. Для событий извлекай начало и конец времени отдельно.";
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + Deno.env.get("GROQ_API_KEY")!, "Content-Type": "application/json" }, body: JSON.stringify({ model: Deno.env.get("GROQ_VISION_MODEL") || "qwen/qwen3.8-27b", response_format: { type: "json_object" }, messages: [{ role: "system", content: visionPrompt }, { role: "user", content: [{ type: "text", text: "Разбери фото: выдели домашние задания, обычные задачи и события для MYDAY." }, { type: "image_url", image_url: { url: dataUrl } }] }] }) });
   if (!r.ok) throw new Error("Не удалось разобрать фото: " + r.status);
   const d = await r.json(); try { return JSON.parse(d.choices?.[0]?.message?.content || "{}"); } catch { return ""; }
@@ -419,10 +419,22 @@ async function handleText(chatId: number, userId: number, text: string) {
     const next = { ...pending };
     const nextDate = inferDate(cmd, today);
     const nextRange = inferTimeRange(cmd);
-    if (nextDate) next.date = nextDate;
-    if (nextRange) { next.time = nextRange.start; next.endTime = nextRange.end; }
-    else { const nextTime = inferTime(cmd); if (nextTime) next.time = nextTime; }
-    if (validDate(next.date) && validTime(next.time)) {
+    const nextTime = nextRange?.start || inferTime(cmd);
+    // A pending event prompt may consume only an actual date/time answer.
+    // Unrelated text must be reinterpreted as a fresh message instead of trapping the chat.
+    const expectedDate = !validDate(next.date);
+    const validFollowUp = expectedDate
+      ? Boolean(nextDate || isDateOnlyReply(cmd))
+      : Boolean(nextTime && validTime(nextTime));
+    if (!validFollowUp) {
+      p.data.botState = { ...(p.data.botState || {}), pending: null };
+      await saveProfile(userId, p.data, p.baseData);
+    } else {
+      if (nextDate) next.date = nextDate;
+      if (nextRange) { next.time = nextRange.start; next.endTime = nextRange.end; }
+      else if (nextTime) next.time = nextTime;
+    }
+    if (validFollowUp && validDate(next.date) && validTime(next.time)) {
       p.data.events = Array.isArray(p.data.events) ? p.data.events : [];
       const title = String(next.title || "Занятие"), endTime = validTime(next.endTime) ? next.endTime : "";
       const duplicate = p.data.events.some((x: AnyRecord) => String(x.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && x.date === next.date && String(x.time || "") === next.time && String(x.endTime || "") === endTime);
@@ -432,10 +444,13 @@ async function handleText(chatId: number, userId: number, text: string) {
       await send(chatId, duplicate ? "Такая запись уже есть в календаре. Дубликат не создавал." : "Добавил в календарь MYDAY:\n📌 <b>" + escapeHtml(title) + "</b> · " + next.date + " · " + next.time + (endTime ? "–" + endTime : ""));
       return;
     }
-    p.data.botState = { ...(p.data.botState || {}), pending: { ...next, createdAt: Date.now() } };
-    await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, !validDate(next.date) ? "На какой день поставить «" + escapeHtml(next.title || "событие") + "»?" : "Во сколько будет «" + escapeHtml(next.title || "событие") + "»?");
-    return;
+    if (validFollowUp) {
+      p.data.botState = { ...(p.data.botState || {}), pending: { ...next, createdAt: Date.now() } };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, !validDate(next.date) ? "Не распознал дату. Напиши, например, «завтра», «25 декабря» или «2026-12-25». Либо напиши «отмена»." : "Не распознал время. Напиши его, например, «18:00», или «отмена».");
+      return;
+    }
+    // Continue below: this was a new message, not an answer to the pending event.
   }
   if (pending?.kind === "event_date" || pending?.kind === "homework_subject") {
     const age = Date.now() - Number(pending.createdAt || 0);
@@ -931,6 +946,19 @@ Deno.serve(async (req: Request) => {
         const photoProfile = await getProfile(userId);
         const subjectNames = (Array.isArray(photoProfile.data.subjects) ? photoProfile.data.subjects : []).filter((x: AnyRecord) => !x.closed).map((x: AnyRecord) => String(x.name || "")).filter(Boolean);
         const parsed = await vision(m.photo[m.photo.length - 1].file_id, userId, isoToday(photoProfile.data.settings?.timezone || TZ), subjectNames);
+        // Schedule photos take the dedicated preview/confirm import path.
+        const photoSchedule = normalizeScheduleEntries({ entries: Array.isArray(parsed?.schedule) ? parsed.schedule : [] });
+        if (photoSchedule.entries.length) {
+          const latest = await getProfile(userId);
+          const pending = { kind: "schedule_import", entries: photoSchedule.entries, warnings: photoSchedule.warnings, sourceName: "Фото расписания", createdAt: Date.now() };
+          latest.data.botState = { ...(latest.data.botState || {}), pending };
+          await saveProfile(userId, latest.data, latest.baseData);
+          await send(chatId, scheduleImportMessage(pending), [
+            [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+            [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
+          ]);
+          return json({ ok: true });
+        }
         const extracted: string[] = [];
         if (Array.isArray(parsed?.homework)) extracted.push(...parsed.homework.map((x: AnyRecord) => "домашняя работа по " + String(x.subject || "") + ": " + String(x.title || "") + (x.due ? " до " + x.due : "")));
         if (Array.isArray(parsed?.tasks)) extracted.push(...parsed.tasks.map((x: AnyRecord) => String(x.title || "") + (x.due ? " до " + x.due : "")));
