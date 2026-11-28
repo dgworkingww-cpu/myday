@@ -3,6 +3,7 @@
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
+import { completeJson } from "../_shared/ai-gateway.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -130,14 +131,17 @@ async function aiInterpret(text: string, today: string, userId: number, mode = "
   ].join("\n");
   try {
     if (!await consumeAiQuota(userId, today)) throw new Error("MYDAY_AI_DAILY_LIMIT");
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", signal: controller.signal, headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" }, body: JSON.stringify({ model: Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b", temperature: 0.35, response_format: { type: "json_object" }, messages: [{ role: "system", content: prompt }, ...history.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })), { role: "user", content: text.slice(0, 8000) }] }) });
-    clearTimeout(timeout);
-    if (!r.ok) { console.error("MYDAY AI parsing failed:", r.status, (await r.text()).slice(0, 300)); return null; }
-    const d = await r.json();
-    const parsed = JSON.parse(d.choices?.[0]?.message?.content || "{}");
-    return parsed && typeof parsed === "object" ? parsed : null;
+    return await completeJson({
+      apiKey,
+      model: Deno.env.get("GROQ_CHAT_MODEL") || "openai/gpt-oss-120b",
+      temperature: 0.35,
+      timeoutMs: 20_000,
+      messages: [
+        { role: "system", content: prompt },
+        ...history.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
+        { role: "user", content: text.slice(0, 8000) },
+      ],
+    });
   } catch (error) {
     if (String(error).includes("MYDAY_AI_DAILY_LIMIT")) { console.warn("MYDAY AI quota exhausted; using deterministic text fallback."); return null; }
     console.error("MYDAY AI unavailable; using safe text fallback:", error);
