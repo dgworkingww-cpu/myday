@@ -6,7 +6,6 @@ on:
     paths:
       - 'supabase/functions/myday-bot/**'
       - 'supabase/functions/_shared/**'
-      - 'supabase/functions/_shared/**'
       - 'supabase/functions/myday-sync/**'
       - 'tests/**'
       - 'supabase/functions/myday-document-analyze/**'
@@ -16,9 +15,10 @@ on:
       - '.github/workflows/deploy-myday-bot.yml'
       - '.github/workflows/myday-bot-checks.yml'
   push:
-    branches: [feature/myday-telegram-assistant]
+    branches: [feature/myday-telegram-assistant, feature/universal-intelligence-foundation]
     paths:
       - 'supabase/functions/myday-bot/**'
+      - 'supabase/functions/_shared/**'
       - 'supabase/functions/myday-sync/**'
       - 'tests/**'
       - 'supabase/migrations/**'
