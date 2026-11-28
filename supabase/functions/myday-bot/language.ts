@@ -29,7 +29,7 @@ const HALF_HOURS: Record<string, number> = {
   одиннадцатого: 10, двенадцатого: 11,
 };
 export function validDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number(value.slice(0, 4)) < 2000 || Number(value.slice(0, 4)) > 2100) return false;
   const d = new Date(value + "T12:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
@@ -157,5 +157,5 @@ export function isDateOnlyReply(text: string): boolean {
   return /^(?:сегодня|завтра|послезавтра|через\s+неделю|через\s+\d+\s+недел[юи]|через\s+\d+\s+д(?:ень|ня|ней)|(?:в|на|к|до)\s+(?:(?:следующ(?:ий|ую|ем|его)|эту|этот)\s+)?(?:понедельник|вторник|среду?|четверг|пятниц(?:у|а)|субботу?|воскресенье|пн|вт|ср|чт|пт|сб|вс)|(?:на\s+)?\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?|на\s+выходных|к\s+концу\s+недели|в\s+начале\s+следующей\s+недели)$/i.test(t);
 }
 export function isCancellation(text: string): boolean {
-  return /^(?:отмена|отмени|не надо|забудь|стоп|нет|не добавляй)[.! ]*$/i.test(text.trim());
+  return /^(?:отмена|отмени|не надо|забудь|стоп|нет|не добавляй|пока|забей|неважно|не важно|закончить|выйти)[.! ]*$/i.test(text.trim());
 }

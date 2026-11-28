@@ -64,6 +64,16 @@ function mergeArray(latest: unknown[], incoming: unknown[], base: unknown[], pat
 }
 
 function mergeValue(latest: any, incoming: any, base: any, path: string): any {
+  // Inbox retention is a hard limit, including the no-conflict fast path.
+  // Normalize missing arrays to empty arrays so malformed/legacy profiles are bounded too.
+  if ((path === "inbox" || path.endsWith(".inbox")) && Array.isArray(incoming)) {
+    return mergeArray(
+      Array.isArray(latest) ? latest : [],
+      incoming,
+      Array.isArray(base) ? base : [],
+      path,
+    );
+  }
   if (same(incoming, base)) return latest;
   if (same(latest, base)) return incoming;
 
@@ -97,5 +107,19 @@ function mergeValue(latest: any, incoming: any, base: any, path: string): any {
 }
 
 export function mergeProfileChanges(latest: ProfileRecord, incoming: ProfileRecord, base: ProfileRecord): ProfileRecord {
-  return mergeValue(latest || {}, incoming || {}, base || {}, "") as ProfileRecord;
+  const latestProfile = latest || {};
+  const incomingProfile = incoming || {};
+  const baseProfile = base || {};
+  const merged = mergeValue(latestProfile, incomingProfile, baseProfile, "") as ProfileRecord;
+  // Root-level fast paths can bypass nested array rules. Re-run the inbox merge
+  // so new notes stay first and the 300-item cap is always applied.
+  if (Array.isArray(latestProfile.inbox) || Array.isArray(incomingProfile.inbox)) {
+    merged.inbox = mergeArray(
+      Array.isArray(latestProfile.inbox) ? latestProfile.inbox : [],
+      Array.isArray(incomingProfile.inbox) ? incomingProfile.inbox : [],
+      Array.isArray(baseProfile.inbox) ? baseProfile.inbox : [],
+      "inbox",
+    );
+  }
+  return merged;
 }
