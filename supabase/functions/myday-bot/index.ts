@@ -472,13 +472,13 @@ async function handleText(chatId: number, userId: number, text: string) {
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
   const brainPending = p.data.botState?.pending;
-  if (/^(?:\\/dump|разгрузи голову|выгрузи мысли)$/i.test(cmd)) {
+  if (/^(?:\/dump|разгрузи голову|выгрузи мысли)$/i.test(cmd)) {
     p.data.botState = { ...(p.data.botState || {}), pending: { kind: "brain_dump_input", createdAt: Date.now() } };
     await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, "🧠 <b>Разгружаем голову</b>\\n\\nОтправь одним сообщением всё, что крутится в голове. Можно списком, голосом или обычным текстом. Я разложу это на задачи, события и заметки, покажу черновик и только потом спрошу, сохранять ли его.");
+    await send(chatId, "🧠 <b>Разгружаем голову</b>\n\nОтправь одним сообщением всё, что крутится в голове. Можно списком, голосом или обычным текстом. Я разложу это на задачи, события и заметки, покажу черновик и только потом спрошу, сохранять ли его.");
     return;
   }
-  if (brainPending?.kind === "brain_dump_input" && Date.now() - Number(brainPending.createdAt || 0) < 60 * 60 * 1000 && !/^\\//.test(cmd)) {
+  if (brainPending?.kind === "brain_dump_input" && Date.now() - Number(brainPending.createdAt || 0) < 60 * 60 * 1000 && !/^\//.test(cmd)) {
     if (isCancellation(cmd)) {
       p.data.botState = { ...(p.data.botState || {}), pending: null };
       await saveProfile(userId, p.data, p.baseData);
@@ -486,11 +486,11 @@ async function handleText(chatId: number, userId: number, text: string) {
       return;
     }
     const organized = organizeBrainDump(cmd);
-    const format = (title: string, values: string[]) => values.length ? "<b>" + title + "</b>\\n" + values.map((x, i) => (i + 1) + ". " + escapeHtml(x)).join("\\n") : "";
+    const format = (title: string, values: string[]) => values.length ? "<b>" + title + "</b>\n" + values.map((x, i) => (i + 1) + ". " + escapeHtml(x)).join("\n") : "";
     const preview = [format("Задачи-кандидаты", organized.tasks), format("События-кандидаты", organized.events), format("Заметки", organized.notes)].filter(Boolean);
     p.data.botState = { ...(p.data.botState || {}), pending: { kind: "brain_dump_confirm", raw: cmd.slice(0, 5000), createdAt: Date.now() } };
     await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, "🧠 <b>Вот что получилось</b>\\n\\n" + preview.join("\\n\\n") + "\\n\\nЭто предварительная сортировка. Пока ничего не сохранено.", [
+    await send(chatId, "🧠 <b>Вот что получилось</b>\n\n" + preview.join("\n\n") + "\n\nЭто предварительная сортировка. Пока ничего не сохранено.", [
       [{ text: "Сохранить как заметку", callback_data: "brain_dump_confirm" }, { text: "Не сохранять", callback_data: "brain_dump_cancel" }]
     ]);
     return;
