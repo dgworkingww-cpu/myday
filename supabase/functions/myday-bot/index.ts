@@ -6,7 +6,7 @@ import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
-import { buildWeeklyReview, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
+import { buildWeeklyReview, getFocusTasks, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -471,6 +471,20 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
+  if (/^\/(?:focus|фокус)\b/i.test(cmd) || /^(?:что главное|на ч[её]м сосредоточиться|помоги выбрать главное)\??$/i.test(cmd)) {
+    const focus = getFocusTasks(Array.isArray(p.data.tasks) ? p.data.tasks : [], today, 3);
+    if (!focus.length) {
+      await send(chatId, "🎯 Сейчас активных задач нет. Можно спокойно выдохнуть.");
+      return;
+    }
+    const lines = focus.map((task, index) => {
+      const due = !task.due ? "без срока" : task.days < 0 ? "просрочено" : task.days === 0 ? "сегодня" : task.days === 1 ? "завтра" : "до " + task.due;
+      const priority = task.priority === 2 ? " · высокий приоритет" : "";
+      return (index + 1) + ". <b>" + escapeHtml(task.title) + "</b>\n   " + due + " · около " + task.estimateMinutes + " мин." + priority;
+    });
+    await send(chatId, "🎯 <b>Три главных дела</b>\n\n" + lines.join("\n\n") + "\n\nЭто рекомендация по срокам и приоритету. Ничего не менял.");
+    return;
+  }
   if (/^\/review\b/i.test(cmd) || /(?:итоги|обзор) недели|как прошла неделя/i.test(cmd)) {
     const review = buildWeeklyReview(Array.isArray(p.data.tasks) ? p.data.tasks : [], today);
     await send(chatId,
