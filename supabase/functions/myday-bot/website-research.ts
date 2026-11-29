@@ -91,7 +91,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       const type = page.type.toLowerCase();
       const path = new URL(page.url).pathname;
       const ext = path.split(".").pop()?.toLowerCase() || "";
-      if (/(pdf|spreadsheet|excel|wordprocessingml|msword|text\/csv)/.test(type) || ["pdf","xlsx","xls","docx","doc","csv","txt"].includes(ext)) {
+      if (/(pdf|spreadsheet|excel|wordprocessingml|msword|text\/csv)/.test(type) || ["pdf","xlsx","xlsm","xlsb","xls","docx","doc","csv","tsv","pptx","odt","rtf","txt"].includes(ext)) {
         if (!seen.has(page.url)) {
           seen.add(page.url);
           resources.push({url:page.url,filename:path.split("/").pop() || "download."+ext,mime:page.type,bytes:page.bytes});
@@ -110,7 +110,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
           const link = safePublicUrl(decodeHtml(match[3]), page.url);
           if (!link) return null;
           const pathAndLabel = (label + " " + link.pathname).toLocaleLowerCase("ru");
-          const hasDocumentExtension = /\.(?:pdf|xlsx|xlsm|xls|docx|doc|csv|tsv|odt|pptx|rtf|jpg|jpeg|png|webp)(?:$|[?#])/i.test(link.pathname + link.search);
+          const hasDocumentExtension = /\.(?:pdf|xlsx|xlsm|xlsb|xls|docx|doc|csv|tsv|odt|pptx|rtf|jpg|jpeg|png|webp)(?:$|[?#])/i.test(link.pathname + link.search);
           const scheduleRoute = /распис|schedule|timetable|учебн|групп|занят/i.test(pathAndLabel);
           const downloadAttribute = /\bdownload\b/i.test(attrs);
           const dataResource = /\b(?:data-url|data-href|data-file|data-download)=["'][^"']+/i.test(attrs);
@@ -167,7 +167,18 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       }
     } catch (error) { console.warn("MYDAY page fetch failed:", pageUrl.toString(), error); }
   }
-  // Keep the strongest resources first, but retain multiple independent formats
-  // so the caller can fall back if the first file is empty, protected, or unrelated.
+  // Put actual timetable files before generic landing pages so the caller's
+  // analysis budget is spent on the most useful material first.
+  const resourceScore = (item: typeof resources[number]) => {
+    const label = (item.filename + " " + item.url).toLocaleLowerCase("ru");
+    let score = 0;
+    if (/распис|schedule|timetable|занят|учебн/.test(label)) score += 30;
+    if (/\\.(?:xlsx?|xlsm|xlsb|csv|tsv)/.test(label)) score += 18;
+    if (/\\.(?:pdf|docx?|odt|rtf)/.test(label)) score += 12;
+    if (/\\.(?:jpe?g|png|webp|tiff?)/.test(label) || item.mime.startsWith("image/")) score += 8;
+    if (/website\\.html$/.test(item.filename)) score -= 8;
+    return score;
+  };
+  resources.sort((a, b) => resourceScore(b) - resourceScore(a));
   return resources.slice(0, 32);
 }
