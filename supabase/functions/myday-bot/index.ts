@@ -432,7 +432,8 @@ function scheduleImportMessage(pending: AnyRecord): string {
   });
   const more = entries.length > 35 ? "\n…и ещё " + (entries.length - 35) + " занятий." : "";
   const warnings = (pending.warnings || []).slice(0, 8).map((x: string) => "⚠️ " + escapeHtml(x)).join("\n");
-  return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\nФайл: " + escapeHtml(pending.sourceName || "документ") + "\n\n" + lines.join("\n") + more + (warnings ? "\n\n" + warnings : "") + "\n\nПока ничего не добавлено. Нажми кнопку только после проверки.";
+  const identity = (pending.institution || pending.group) ? "\\nПроверь, правильно ли понял: " + (pending.institution ? "сайт/вуз — " + escapeHtml(pending.institution) : "") + (pending.institution && pending.group ? "; " : "") + (pending.group ? "группа — " + escapeHtml(pending.group) : "") + "." : "";
+  return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\\nФайл: " + escapeHtml(pending.sourceName || "документ") + identity + "\\n\\n" + lines.join("\\n") + more + (warnings ? "\\n\\n" + warnings : "") + "\\n\\nЕсли вуз или группа указаны неверно, напиши исправление. Пока ничего не добавлено.";
 }
 function applyScheduleImport(data: AnyRecord, entries: AnyRecord[]) {
   data.sched = data.sched || {};
@@ -482,7 +483,13 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Reuse a saved search only for explicit follow-ups, never for a new university request.
   const followUpUrl = (cmd.split(/\\s+/).find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
   const followUpOrdinal = /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\\s*(?:ссылк|файл|документ)/i.test(cmd);
-  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal) ? storedWebsiteContext : null;
+  // Accept a corrected group code as a follow-up to a failed timetable search.
+  // "БОТ" is a common voice transcription error for "ИБО"; we normalize it
+  // only as a proposal and explicitly show the result before import.
+  const groupCorrectionMatch = cmd.match(/(\\d{2})\\s*(?:[-–.,]\\s*|\\s+)?(?:и\\s*)?(?:ибо|бот)\\s*[-– ]?\\s*([1-9])/i)
+    || cmd.match(/(\\d{2})\\s*[.,-]\\s*([1-9])/);
+  const groupCorrection = groupCorrectionMatch ? groupCorrectionMatch[1] + "-ИБО" + groupCorrectionMatch[2] : "";
+  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext : null;
   let websiteSourceUrl = followUpUrl;
   if (websiteContext && !websiteSourceUrl && followUpOrdinal) {
     const t = cmd.toLocaleLowerCase("ru");
@@ -721,14 +728,14 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   // Natural-language website requests, classified by AI with a local fallback.
   const normalizedRequest = cmd.toLocaleLowerCase("ru").replace(/ё/g, "е");
-  const inferredGroup = normalizedRequest.match(/(\d{2})\s*[-– ]?\s*ибо\s*([1-9])/i);
-  const rawTargetGroup = String(payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
+  const inferredGroup = normalizedRequest.match(/(\\d{2})\\s*[-– ]?\\s*ибо\\s*([1-9])/i);
+  const rawTargetGroup = String(groupCorrection || payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\\s+/g, "");
   // Voice transcription often turns "24-ИБО3" into the shorthand "24.3".
   const shortYargauGroup = rawTargetGroup.match(/^(\d{2})[.\-]([1-9])$/);
   const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest)
     ? shortYargauGroup[1] + "-ИБО" + shortYargauGroup[2]
     : rawTargetGroup;
-  const websiteIntent = Boolean(websiteContext && websiteSourceUrl) || payload.intent === "research_website" || payload.intent === "website_research"
+  const websiteIntent = Boolean(websiteContext && (websiteSourceUrl || groupCorrection)) || payload.intent === "research_website" || payload.intent === "website_research"
     || (/(?:распис|пары|занят|групп)/i.test(normalizedRequest)
       && /(?:сайт|интернет|страниц|онлайн|яргау|универ|посмотр|найди|обнови|проверь|открой|зайди)/i.test(normalizedRequest));
   if (websiteIntent) {
@@ -741,12 +748,35 @@ async function handleText(chatId: number, userId: number, text: string) {
     // Only explicit YARGAU names select its known page; "university" is not a domain.
     const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest + " " + siteQuery);
     const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
-    const searchQuery = [siteQuery, targetGroup, "расписание занятий"].filter(Boolean).join(" ");
+    const scheduleRequest = Boolean(targetGroup || /(?:распис|пары|занят|групп)/i.test(normalizedRequest));
+    const searchQuery = [siteQuery, targetGroup, scheduleRequest ? "расписание занятий" : ""].filter(Boolean).join(" ");
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
     failureStage = "поиск и открытие сайта";
     const directPath = explicitUrl ? new URL(explicitUrl).pathname.toLowerCase() : "";
     const directDocument = [".xlsx", ".xls", ".xlsm", ".xlsb", ".pdf", ".doc", ".docx", ".csv", ".tsv", ".pptx", ".odt", ".rtf", ".txt"].some((ext) => directPath.endsWith(ext));
     const resources = directDocument ? [await fetchWebsiteResource(explicitUrl)] : await researchWebsite(searchQuery, preferredUrl);
+    if (!scheduleRequest) {
+      const researchParts: string[] = [];
+      const researchWarnings: string[] = [];
+      for (const resource of resources.slice(0, 8)) {
+        try {
+          failureStage = "извлечение данных с рабочего сайта";
+          const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
+          if (!extracted.text.trim()) continue;
+          const summary = await analyzeGeneralDocumentWithAI(extracted.text, today, userId);
+          researchParts.push("ИСТОЧНИК: " + resource.url + "\\n" + summary);
+        } catch (error) {
+          researchWarnings.push(String(resource.filename || resource.url) + ": " + String(error).slice(0, 180));
+        }
+      }
+      if (!researchParts.length) {
+        const links = resources.slice(0, 6).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\\n");
+        await send(chatId, "Нашёл сайт, но пока не смог надёжно извлечь из него данные. Ничего не сохранял." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + (researchWarnings.length ? "\\n\\n" + researchWarnings.map(escapeHtml).join("\\n") : "") + "\\n\\nУточни, какие именно данные нужны: цены, контакты, характеристики, документы или что-то другое.");
+        return;
+      }
+      await send(chatId, "<b>Нашёл данные на сайте</b>\\n\\n" + researchParts.join("\\n\\n").slice(0, 12000) + (researchWarnings.length ? "\\n\\nНе удалось обработать:\\n" + researchWarnings.slice(0, 5).map((x) => "• " + escapeHtml(x)).join("\\n") : "") + "\\n\\nПока ничего не сохранял. Напиши, что из этого добавить в MYDAY: задачу, заметку или событие.");
+      return;
+    }
     const candidates: AnyRecord[] = [];
     const sourceWarnings: string[] = [];
     for (const resource of resources.slice(0, 12)) {
@@ -786,7 +816,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       kind: "schedule_import", entries: best.entries,
       warnings: [...sourceWarnings, ...(best.warnings || [])].slice(0, 12),
       sourceName: String(best.filename || "сайт") + (targetGroup ? " · " + targetGroup : ""),
-      sourceUrl: best.url, group: targetGroup, createdAt: Date.now()
+      sourceUrl: best.url, institution: new URL(best.url).hostname, group: targetGroup, createdAt: Date.now()
     };
     const latest = await getProfile(userId);
     latest.data.botState = { ...(latest.data.botState || {}), pending: pendingImport };
