@@ -31,7 +31,7 @@ const required = [
 for (const file of required) read(file);
 
 const config = read("supabase/config.toml");
-for (const match of config.matchAll(/^\\[functions\\.([a-z0-9-]+)\\]\\s*$/gm)) {
+for (const match of config.matchAll(/^\[functions\.([a-z0-9-]+)\]\s*$/gm)) {
   const functionName = match[1];
   if (!exists("supabase/functions/" + functionName + "/index.ts")) {
     errors.push("Configured Supabase function has no entry point: " + functionName);
@@ -41,7 +41,7 @@ for (const match of config.matchAll(/^\\[functions\\.([a-z0-9-]+)\\]\\s*$/gm)) {
 const migrationsDir = path.join(root, "supabase/migrations");
 if (fs.existsSync(migrationsDir)) {
   const migrations = fs.readdirSync(migrationsDir)
-    .filter((name) => /^\\d{3}_.+\\.sql$/.test(name))
+    .filter((name) => /^\d{3}_.+\.sql$/.test(name))
     .map((name) => Number(name.slice(0, 3)))
     .sort((a, b) => a - b);
   for (let i = 0; i < migrations.length; i++) {
@@ -53,7 +53,7 @@ if (fs.existsSync(migrationsDir)) {
 }
 
 const bot = read("supabase/functions/myday-bot/index.ts");
-for (const importPath of bot.matchAll(/^import\\s+.+?from\\s+["'](.+?)["'];?$/gm)) {
+for (const importPath of bot.matchAll(/^import\s+.+?from\s+["'](.+?)["'];?$/gm)) {
   const target = path.resolve(root, "supabase/functions/myday-bot", importPath[1]);
   if (!fs.existsSync(target)) errors.push("Broken MYDAY bot import: " + importPath[1]);
 }
@@ -67,10 +67,10 @@ for (const requiredToken of [
 
 const backendConfig = read("backend-config.js");
 for (const secretPattern of [
-  /TELEGRAM_BOT_TOKEN\\s*[:=]/i,
-  /SUPABASE_SERVICE_ROLE_KEY\\s*[:=]/i,
-  /GROQ_API_KEY\\s*[:=]/i,
-  /OPENAI_API_KEY\\s*[:=]/i
+  /TELEGRAM_BOT_TOKEN\s*[:=]/i,
+  /SUPABASE_SERVICE_ROLE_KEY\s*[:=]/i,
+  /GROQ_API_KEY\s*[:=]/i,
+  /OPENAI_API_KEY\s*[:=]/i
 ]) {
   if (secretPattern.test(backendConfig)) errors.push("A server secret appears in backend-config.js");
 }
@@ -82,7 +82,7 @@ const workflowFiles = [
 ];
 for (const file of workflowFiles) {
   const workflow = read(file);
-  for (const match of workflow.matchAll(/(?:node|deno)\\s+(?:test|check)?\\s*(tests\\/[\\w./-]+|scripts\\/[\\w./-]+|supabase\\/[\\w./-]+\\.ts)/g)) {
+  for (const match of workflow.matchAll(/(?:node|deno)\s+(?:test|check)?\s*(tests\/[\w./-]+|scripts\/[\w./-]+|supabase\/[\w./-]+\.ts)/g)) {
     if (!exists(match[1])) errors.push(file + " references a missing file: " + match[1]);
   }
 }
@@ -98,8 +98,8 @@ function checkJavaScript(label, source) {
   }
 }
 function inlineScripts(html) {
-  return [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(([, attrs, body]) => !/\\bsrc\\s*=/.test(attrs) && body.trim())
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs, body]) => !/\bsrc\s*=/.test(attrs) && body.trim())
     .map(([, , body]) => body);
 }
 for (const page of ["index.html", "ocr.html"]) {
