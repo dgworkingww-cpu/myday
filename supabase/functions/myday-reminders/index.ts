@@ -1,4 +1,5 @@
 // MYDAY server-side reminder dispatcher.
+import { buildDailyPlanMessage, buildHomeworkPromptMessage, getDailyPlanAt, getHomeworkPromptAt, getLocalDateTime, hasConfiguredStudySchedule, isStudyNotificationEnabled, shiftIsoDate, zonedDateTimeToIso } from "./schedule-digests.ts";
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
 type AnyRecord = Record<string, any>;
@@ -36,10 +37,10 @@ async function db(path: string, method = "GET", body?: unknown, extra: Record<st
   try { return JSON.parse(raw); } catch { return raw; }
 }
 
-async function telegramSend(chatId: number, task: AnyRecord, remindAt: string) {
+async function telegramSend(chatId: number, task: AnyRecord, remindAt: string, timezoneOverride = "") {
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
   if (!token) throw new Error("TELEGRAM_BOT_TOKEN is missing");
-  const timezone = String(task.reminderTimezone || "Europe/Moscow");
+  const timezone = String(task.reminderTimezone || timezoneOverride || "Europe/Moscow");
   const when = new Intl.DateTimeFormat("ru-RU", {
     timeZone: timezone,
     day: "2-digit",
@@ -63,6 +64,18 @@ async function telegramSend(chatId: number, task: AnyRecord, remindAt: string) {
         ]]
       }
     })
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error("Telegram sendMessage failed: " + (result.description || response.status));
+}
+
+async function telegramSendText(chatId: number, text: string) {
+  const token = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
+  if (!token) throw new Error("TELEGRAM_BOT_TOKEN is missing");
+  const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true })
   });
   const result = await response.json();
   if (!response.ok || !result.ok) throw new Error("Telegram sendMessage failed: " + (result.description || response.status));
@@ -106,7 +119,59 @@ Deno.serve(async (request: Request) => {
 
       for (const profile of profiles) {
         const telegramId = Number(profile.telegram_id);
-        const tasks = Array.isArray(profile.data?.tasks) ? profile.data.tasks : [];
+        if (!Number.isSafeInteger(telegramId) || telegramId <= 0) continue;
+        const data = profile.data || {};
+        const settings = data.settings || {};
+        let timezone = String(settings.timezone || "Europe/Moscow");
+        try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }); } catch { timezone = "Europe/Moscow"; }
+        const localNow = getLocalDateTime(new Date(now), timezone);
+        const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+
+        if (isStudyNotificationEnabled(data)) {
+          const dailyAt = getDailyPlanAt(data, localNow.date);
+          const dailyIso = zonedDateTimeToIso(dailyAt.date, dailyAt.time, timezone);
+          const hasUpcomingTasks = tasks.some((task: AnyRecord) =>
+            Number(task.status || 0) !== 2 && /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) &&
+            String(task.due) <= shiftIsoDate(localNow.date, 3)
+          );
+          if (Date.parse(dailyIso) <= now && (hasConfiguredStudySchedule(data) || hasUpcomingTasks)) {
+            const dailyId = "__myday_daily_plan__:" + localNow.date;
+            try {
+              if (await claim(telegramId, dailyId, dailyIso)) {
+                try {
+                  await telegramSendText(telegramId, buildDailyPlanMessage(data, localNow.date, localNow.date));
+                  await finish(telegramId, dailyId, dailyIso, true);
+                  delivered++;
+                } catch (error) {
+                  failed++;
+                  try { await finish(telegramId, dailyId, dailyIso, false, String(error)); } catch (_) {}
+                }
+              } else skipped++;
+            } catch (_) { failed++; }
+          }
+
+          // Check yesterday too for classes ending shortly before midnight.
+          for (const classDate of [localNow.date, shiftIsoDate(localNow.date, -1)]) {
+            const homeworkAt = getHomeworkPromptAt(data, classDate, localNow.date);
+            if (!homeworkAt || homeworkAt.date !== localNow.date) continue;
+            const homeworkIso = zonedDateTimeToIso(homeworkAt.date, homeworkAt.time, timezone);
+            if (Date.parse(homeworkIso) > now) continue;
+            const homeworkId = "__myday_homework_prompt__:" + classDate;
+            try {
+              if (await claim(telegramId, homeworkId, homeworkIso)) {
+                try {
+                  await telegramSendText(telegramId, buildHomeworkPromptMessage());
+                  await finish(telegramId, homeworkId, homeworkIso, true);
+                  delivered++;
+                } catch (error) {
+                  failed++;
+                  try { await finish(telegramId, homeworkId, homeworkIso, false, String(error)); } catch (_) {}
+                }
+              } else skipped++;
+            } catch (_) { failed++; }
+          }
+        }
+
         for (const task of tasks) {
           const remindAt = String(task.remindAt || "");
           const timestamp = Date.parse(remindAt);
@@ -122,7 +187,7 @@ Deno.serve(async (request: Request) => {
           if (!claimed) { skipped++; continue; }
 
           try {
-            await telegramSend(telegramId, task, new Date(timestamp).toISOString());
+            await telegramSend(telegramId, task, new Date(timestamp).toISOString(), timezone);
             await finish(telegramId, String(task.id), new Date(timestamp).toISOString(), true);
             delivered++;
           } catch (error) {
