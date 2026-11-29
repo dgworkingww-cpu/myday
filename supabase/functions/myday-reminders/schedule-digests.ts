@@ -1,4 +1,5 @@
 // Shared schedule resolution and daily Telegram digest helpers.
+import { estimateTaskMinutes, getDeadlineRisks } from "./planning-intelligence.ts";
 // Mirrors the Mini App's alternating/fixed/cycle/date-specific schedule rules.
 type AnyRecord = Record<string, any>;
 
@@ -114,6 +115,21 @@ export function buildDailyPlanMessage(data: AnyRecord, date: string, referenceDa
     if (total > tasks.length) sections.push("И ещё " + (total - tasks.length) + " задач.");
   } else {
     sections.push("Срочных задач на ближайшие дни нет.");
+  }
+
+  const risks = getDeadlineRisks(Array.isArray(data.tasks) ? data.tasks : [], date);
+  if (risks.length) {
+    sections.push("⚠️ <b>Что требует внимания</b>");
+    for (const risk of risks) {
+      const label = risk.risk === "overdue" ? "просрочено" : risk.risk === "today" ? "срок сегодня" : "скоро срок";
+      sections.push("• " + escapeHtml(risk.title) + " — " + label + " · около " + risk.estimateMinutes + " мин.");
+    }
+  }
+
+  const focus = tasks.find((task: AnyRecord) => Number(task.prio ?? 1) === 0) || tasks[0];
+  if (focus) {
+    sections.push("🎯 <b>С чего начать</b>");
+    sections.push(escapeHtml(focus.title || "Первая задача") + " · ориентир " + estimateTaskMinutes(focus) + " мин.");
   }
 
   return sections.join("\n");
