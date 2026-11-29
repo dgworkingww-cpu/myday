@@ -2,8 +2,8 @@
 // Keep these pure so voice-transcription edge cases can be regression-tested.
 export function normalizeGroupCorrection(input: string): string {
   const command = String(input || "").trim();
-  const match = command.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
-    || command.match(/(\d{2})\s*[.,-]\s*([1-9])/);
+  const match = command.match(/(?<!\d)(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])(?!\d)/i)
+    || command.match(/(?<!\d)(\d{2})\s*[.,-]\s*([1-9])(?!\d)/);
   return match ? match[1] + "-ИБО" + match[2] : "";
 }
 
