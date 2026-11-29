@@ -84,7 +84,8 @@ export async function researchWebsite(query: string, preferredUrl = "") {
   }
   const resources: Array<{url:string; filename:string; mime:string; bytes:Uint8Array}> = [];
   const seen = new Set<string>();
-  for (const pageUrl of urls.slice(0, 8)) {
+  for (const pageUrl of urls.slice(0, 6)) {
+    if (resources.length >= 32) break;
     try {
       const page = await fetchText(pageUrl);
       const type = page.type.toLowerCase();
@@ -144,12 +145,13 @@ export async function researchWebsite(query: string, preferredUrl = "") {
         .map((value) => safePublicUrl(value, page.url))
         .filter((x): x is URL => !!x && /\.(?:pdf|xlsx?|xlsm|docx?|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(x.pathname + x.search));
       const candidates = [
-        ...linkedResources.slice(0, 16).map((x) => ({link:x.link,kind:"document"})),
-        ...embeddedFrames.slice(0, 5).map((link) => ({link,kind:"page"})),
-        ...imageLinks.slice(0, 8).map((x) => ({link:x.link,kind:"image"})),
-        ...hiddenUrls.slice(0, 12).map((link) => ({link,kind:"document"}))
+        ...linkedResources.slice(0, 10).map((x) => ({link:x.link,kind:"document"})),
+        ...embeddedFrames.slice(0, 2).map((link) => ({link,kind:"page"})),
+        ...imageLinks.slice(0, 4).map((x) => ({link:x.link,kind:"image"})),
+        ...hiddenUrls.slice(0, 8).map((link) => ({link,kind:"document"}))
       ];
       for (const item of candidates) {
+        if (resources.length >= 32) break;
         const { link } = item;
         if (seen.has(link.toString())) continue;
         seen.add(link.toString());
