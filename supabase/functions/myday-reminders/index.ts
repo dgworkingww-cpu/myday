@@ -110,7 +110,6 @@ Deno.serve(async (request: Request) => {
 
     const now = Date.now();
     let scanned = 0, delivered = 0, failed = 0, skipped = 0, releaseUpdatesSent = 0;
-    const updateOptOut = new Set<number>();
     const pageSize = 500;
 
     for (let offset = 0; offset < 10000; offset += pageSize) {
@@ -124,7 +123,6 @@ Deno.serve(async (request: Request) => {
         if (!Number.isSafeInteger(telegramId) || telegramId <= 0) continue;
         const data = profile.data || {};
         const settings = data.settings || {};
-        if (settings.notifications?.updates === false) updateOptOut.add(telegramId);
         let timezone = String(settings.timezone || "Europe/Moscow");
         try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }); } catch { timezone = "Europe/Moscow"; }
         const localNow = getLocalDateTime(new Date(now), timezone);
@@ -209,11 +207,6 @@ Deno.serve(async (request: Request) => {
       for (const release of Array.isArray(releases) ? releases : []) {
         const telegramId = Number(release.telegram_id);
         try {
-          if (updateOptOut.has(telegramId)) {
-            await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: true, p_error: null });
-            skipped++;
-            continue;
-          }
           await telegramSendText(telegramId, buildReleaseNotificationMessage(String(release.title || ''), String(release.message || '')));
           await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: true, p_error: null });
           delivered++;
