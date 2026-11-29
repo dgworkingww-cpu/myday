@@ -25,10 +25,12 @@ const required = [
   "supabase/functions/myday-bot/document-parser.ts",
   "supabase/functions/myday-reminders/index.ts",
   "supabase/functions/myday-reminders/schedule-digests.ts",
+  "supabase/functions/myday-reminders/release-notifications.ts",
   "supabase/functions/myday-sync/index.ts",
   "supabase/functions/myday-document-analyze/index.ts",
   "tests/myday-bot-intents.test.ts",
-  "tests/myday-schedule-digests.test.ts"
+  "tests/myday-schedule-digests.test.ts",
+  "tests/myday-release-notifications.test.ts"
 ];
 for (const file of required) read(file);
 
