@@ -25,7 +25,6 @@ async function db(path: string, method = "GET", body?: unknown, extra: Record<st
     method,
     headers: {
       apikey: key,
-      Authorization: "Bearer " + key,
       "Content-Type": "application/json",
       ...extra
     },
