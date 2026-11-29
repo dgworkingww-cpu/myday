@@ -111,7 +111,7 @@ export async function extractScheduleDocument(
   if (["xlsx", "xlsm"].includes(ext) || /spreadsheetml|excel.sheet/i.test(mime)) {
     const workbook = xlsxToText(bytes);
     if (!workbook.text.trim()) throw new Error("В Excel-файле не найдены заполненные ячейки.");
-    return { text: workbook.text.slice(0, 45000), format: "Excel", warnings: workbook.warnings };
+    return { text: workbook.text.slice(0, 90000), format: "Excel", warnings: workbook.warnings };
   }
   if (ext === "pptx" || /presentationml\.presentation/i.test(mime)) {
     const text = pptxToText(bytes);
