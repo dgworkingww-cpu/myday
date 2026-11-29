@@ -1,4 +1,4 @@
-import { buildDailyPlanMessage, getHomeworkPromptAt, getStudyScheduleForDate } from "../supabase/functions/myday-reminders/schedule-digests.ts";
+import { buildDailyPlanMessage, getHomeworkPromptAt, getStudyScheduleForDate, isWithinDeliveryWindow } from "../supabase/functions/myday-reminders/schedule-digests.ts";
 
 function assertEquals(actual: unknown, expected: unknown) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -71,4 +71,13 @@ Deno.test("daily plan includes lessons and due tasks without exposing HTML", () 
   if (!message.includes("&lt;Теплотехника&gt;") || !message.includes("Курсовая") || message.includes("Уже готово")) {
     throw new Error("Daily plan must escape lesson text and include only open tasks.");
   }
+});
+
+
+Deno.test("digest delivery window prevents repeated database checks after the cron grace period", () => {
+  assertEquals(isWithinDeliveryWindow("2026-11-23", "07:30", "2026-11-23", "07:30"), true);
+  assertEquals(isWithinDeliveryWindow("2026-11-23", "07:32", "2026-11-23", "07:30"), true);
+  assertEquals(isWithinDeliveryWindow("2026-11-23", "07:33", "2026-11-23", "07:30"), false);
+  assertEquals(isWithinDeliveryWindow("2026-11-23", "07:29", "2026-11-23", "07:30"), false);
+  assertEquals(isWithinDeliveryWindow("2026-11-24", "00:30", "2026-11-23", "23:59"), false);
 });
