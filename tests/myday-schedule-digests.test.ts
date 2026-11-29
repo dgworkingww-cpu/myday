@@ -81,3 +81,22 @@ Deno.test("digest delivery window prevents repeated database checks after the cr
   assertEquals(isWithinDeliveryWindow("2026-11-23", "07:29", "2026-11-23", "07:30"), false);
   assertEquals(isWithinDeliveryWindow("2026-11-24", "00:30", "2026-11-23", "23:59"), false);
 });
+
+
+Deno.test("daily plan also includes work rotations and dated events", () => {
+  const profile = {
+    workConfig: {
+      mode: "rotation",
+      pattern: ["day", "night", "recovery", "off"],
+      anchorDate: "2026-11-23",
+      title: "Рабочая смена",
+      dayStart: "08:00",
+      dayEnd: "20:00"
+    },
+    events: [{ date: "2026-11-23", time: "16:00", title: "Встреча с преподавателем" }]
+  };
+  const message = buildDailyPlanMessage(profile, "2026-11-23");
+  if (!message.includes("Дневная смена") || !message.includes("Встреча с преподавателем")) {
+    throw new Error("Daily plan must include work shifts and dated events.");
+  }
+});
