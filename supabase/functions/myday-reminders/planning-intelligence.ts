@@ -99,14 +99,14 @@ export function buildPrepCard(data: AnyRecord, query: string, today: string): An
 
 export function organizeBrainDump(raw: string): AnyRecord {
   const items = String(raw || "")
-    .split(/\\n|;|(?<=[.!?])\\s+(?=[А-ЯЁ])/u)
-    .map((item) => item.replace(/^\\s*(?:[-•*]|\\d+[.)])\\s*/, "").trim())
+    .split(/\n|;|(?<=[.!?])\s+(?=[А-ЯЁ])/u)
+    .map((item) => item.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, "").trim())
     .filter(Boolean)
     .slice(0, 20);
   const result: AnyRecord = { tasks: [], events: [], notes: [] };
   for (const item of items) {
-    if (/(?:завтра|сегодня|послезавтра|в\\s*\\d{1,2}(?::\\d{2})?|\\d{1,2}\\.\\d{1,2})/i.test(item) && /(?:встреч|пара|созвон|поезд|трениров|приём|прием|экзамен|консультац)/i.test(item)) result.events.push(item);
-    else if (/^(?:надо|нужно|сделать|сдать|купить|позвонить|написать|подготовить|проверить|отправить|закончить|оплатить)\\b/i.test(item)) result.tasks.push(item);
+    if (/(?:завтра|сегодня|послезавтра|в\s*\d{1,2}(?::\d{2})?|\d{1,2}\.\d{1,2})/i.test(item) && /(?:встреч|пара|созвон|поезд|трениров|приём|прием|экзамен|консультац)/i.test(item)) result.events.push(item);
+    else if (/^(?:надо|нужно|сделать|сдать|купить|позвонить|написать|подготовить|проверить|отправить|закончить|оплатить)\b/i.test(item)) result.tasks.push(item);
     else result.notes.push(item);
   }
   return result;
