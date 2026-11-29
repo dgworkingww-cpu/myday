@@ -2,6 +2,7 @@
 -- The Mini App's browser timer is only a foreground convenience; this cron job
 -- delivers reminders even when the app is closed.
 
+create schema if not exists extensions;
 create extension if not exists pg_cron;
 create extension if not exists pg_net with schema extensions;
 
