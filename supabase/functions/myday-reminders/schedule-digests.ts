@@ -64,12 +64,55 @@ export function getStudyScheduleForDate(data: AnyRecord, date: string, reference
   return study.sort((a: AnyRecord, b: AnyRecord) => String(a.s || "").localeCompare(String(b.s || "")));
 }
 
+export function getWorkScheduleForDate(data: AnyRecord, date: string): AnyRecord[] {
+  const sched = data.sched || {};
+  const workConfig = data.workConfig || {};
+  const day = new Date(date + "T12:00:00Z").getUTCDay();
+  let work: AnyRecord[] = [];
+
+  if (workConfig.mode === "rotation") {
+    const exception = (workConfig.exceptions || {})[date];
+    if (exception && exception.off === false) {
+      work = [{
+        subj: exception.title || workConfig.title || "Рабочая смена",
+        s: exception.start || workConfig.start || "09:00",
+        e: exception.end || workConfig.end || "18:00"
+      }];
+    } else if (exception !== "off" && !(exception && exception.off === true)) {
+      const pattern = Array.isArray(workConfig.pattern) && workConfig.pattern.length
+        ? workConfig.pattern : ["work", "work", "off", "off"];
+      const anchor = workConfig.anchorDate || date;
+      const days = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 86400000);
+      if (!workConfig.endDate || date <= workConfig.endDate) {
+        const item = pattern[((days % pattern.length) + pattern.length) % pattern.length];
+        const obj = item && typeof item === "object" ? item : { type: item };
+        const kind = String(obj.type || "").toLowerCase();
+        if (kind === "day" || kind === "night" || kind === "work" || item === 1 || item === "1") {
+          const isDay = kind === "day", isNight = kind === "night";
+          work = [{
+            subj: obj.title || (isDay ? "Дневная смена" : isNight ? "Ночная смена" : workConfig.title || "Рабочая смена"),
+            s: obj.start || (isDay ? workConfig.dayStart || "08:00" : isNight ? workConfig.nightStart || "20:00" : workConfig.start || "09:00"),
+            e: obj.end || (isDay ? workConfig.dayEnd || "20:00" : isNight ? workConfig.nightEnd || "08:00" : workConfig.end || "18:00")
+          }];
+        } else if (kind === "recovery") {
+          work = [{ subj: obj.title || "Отсыпной", s: "", e: "" }];
+        }
+      }
+    }
+  } else {
+    work = [...((sched.work || {})[day] || [])];
+  }
+  return work.sort((a: AnyRecord, b: AnyRecord) => String(a.s || "").localeCompare(String(b.s || "")));
+}
+
 function escapeHtml(value: unknown): string {
   return String(value ?? "").replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char]!));
 }
 
 export function buildDailyPlanMessage(data: AnyRecord, date: string, referenceDate = date): string {
   const schedule = getStudyScheduleForDate(data, date, referenceDate);
+  const work = getWorkScheduleForDate(data, date);
+  const events = (Array.isArray(data.events) ? data.events : []).filter((event: AnyRecord) => event.date === date && Number(event.status || 0) !== 2).sort((a: AnyRecord, b: AnyRecord) => String(a.time || "").localeCompare(String(b.time || "")));
   const tasks = (Array.isArray(data.tasks) ? data.tasks : [])
     .filter((task: AnyRecord) => Number(task.status || 0) !== 2 && /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) && String(task.due) <= date)
     .sort((a: AnyRecord, b: AnyRecord) => String(a.due).localeCompare(String(b.due)))
@@ -85,6 +128,21 @@ export function buildDailyPlanMessage(data: AnyRecord, date: string, referenceDa
     }
   } else {
     sections.push("Сегодня пар по расписанию нет.");
+  }
+
+  if (work.length) {
+    sections.push("💼 <b>Работа</b>");
+    for (const item of work) {
+      const time = item.s && item.e ? String(item.s) + "–" + String(item.e) + " · " : "";
+      sections.push("• " + time + escapeHtml(item.subj || "Рабочая смена"));
+    }
+  }
+  if (events.length) {
+    sections.push("📌 <b>События</b>");
+    for (const event of events.slice(0, 6)) {
+      const time = event.time ? escapeHtml(event.time) + " · " : "";
+      sections.push("• " + time + escapeHtml(event.title || event.type || "Событие"));
+    }
   }
 
   if (tasks.length) {
