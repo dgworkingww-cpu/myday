@@ -62,15 +62,30 @@ language sql
 security definer
 set search_path = public, pg_temp
 as $$
-  with candidates as (
+  with skipped as (
+    update public.myday_release_deliveries as delivery
+    set status = 'sent', sent_at = now(), claimed_at = null, last_error = null
+    from public.myday_profiles as profile
+    where profile.telegram_id = delivery.telegram_id
+      and coalesce(profile.data #>> '{settings,notifications,updates}', 'true') = 'false'
+      and (
+        delivery.status in ('pending','failed')
+        or (delivery.status = 'sending' and delivery.claimed_at < now() - interval '10 minutes')
+      )
+    returning delivery.release_id, delivery.telegram_id
+  ),
+  candidates as (
     select delivery.release_id, delivery.telegram_id
     from public.myday_release_deliveries as delivery
     join public.myday_release_updates as release
       on release.release_id = delivery.release_id
-    where (
-      (delivery.status in ('pending','failed') and delivery.attempts < 5)
-      or (delivery.status = 'sending' and delivery.claimed_at < now() - interval '10 minutes' and delivery.attempts < 5)
-    )
+    join public.myday_profiles as profile
+      on profile.telegram_id = delivery.telegram_id
+    where coalesce(profile.data #>> '{settings,notifications,updates}', 'true') <> 'false'
+      and (
+        (delivery.status in ('pending','failed') and delivery.attempts < 5)
+        or (delivery.status = 'sending' and delivery.claimed_at < now() - interval '10 minutes' and delivery.attempts < 5)
+      )
     order by release.created_at asc, delivery.telegram_id asc
     limit greatest(1, least(coalesce(p_limit, 25), 50))
     for update of delivery skip locked
