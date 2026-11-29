@@ -139,10 +139,10 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       }).filter((x): x is {link:URL;alt:string} => !!x);
       // Some university portals put the actual file URL in data-* attributes,
       // script-generated JSON, or absolute URLs rather than normal anchors.
-      const hiddenUrls = [...html.matchAll(/(?:https?:\\/\\/[^"'\\s<>]+|(?:href|src|url|file|downloadUrl)\\s*[:=]\\s*["']([^"'<>]+))/gi)]
+      const hiddenUrls = [...html.matchAll(/(?:https?:\/\/[^"'\s<>]+|(?:href|src|url|file|downloadUrl)\s*[:=]\s*["']([^"'<>]+))/gi)]
         .map((m) => decodeHtml(m[1] || m[0]).replace(/\\\\u0026/gi, "&"))
         .map((value) => safePublicUrl(value, page.url))
-        .filter((x): x is URL => !!x && /\\.(?:pdf|xlsx?|xlsm|docx?|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(x.pathname + x.search));
+        .filter((x): x is URL => !!x && /\.(?:pdf|xlsx?|xlsm|docx?|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(x.pathname + x.search));
       const candidates = [
         ...linkedResources.slice(0, 16).map((x) => ({link:x.link,kind:"document"})),
         ...embeddedFrames.slice(0, 5).map((link) => ({link,kind:"page"})),
