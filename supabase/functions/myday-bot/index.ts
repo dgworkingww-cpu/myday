@@ -12,6 +12,59 @@ let failureStage = "запуск функции";
 type AnyRecord = Record<string, any>;
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const isoToday = (tz = TZ) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+function zonedDateTimeToIso(date: string, time: string, tz: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const guess = Date.UTC(year, month - 1, day, hour, minute);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(guess));
+  const values: Record<string, number> = {};
+  for (const part of parts) if (part.type !== "literal") values[part.type] = Number(part.value);
+  const represented = Date.UTC(values.year, values.month - 1, values.day, values.hour, values.minute, values.second);
+  return new Date(guess - (represented - guess)).toISOString();
+}
+function parseReminderAt(text: string, tz: string) {
+  const value = String(text || "").toLocaleLowerCase("ru");
+  if (!/\\bнапомни(?:ть)?\\b|\\bнапоминани[ея]\\b/i.test(value)) return "";
+  const relative = value.match(/через\\s+(полчаса|полтора\\s+часа|час|\\d+(?:[.,]\\d+)?\\s*(?:минут(?:у|ы)?|мин|м|час(?:а|ов)?|ч|день|дня|дней))/i);
+  if (relative) {
+    let minutes = 0;
+    const phrase = relative[1].replace(/\\s+/g, " ").trim();
+    if (phrase === "полчаса") minutes = 30;
+    else if (phrase === "полтора часа") minutes = 90;
+    else if (phrase === "час") minutes = 60;
+    else {
+      const amount = Number((phrase.match(/[0-9]+(?:[.,][0-9]+)?/) || ["0"])[0].replace(",", "."));
+      if (/мин|м\\b/.test(phrase)) minutes = amount;
+      else if (/день|дня|дней/.test(phrase)) minutes = amount * 1440;
+      else minutes = amount * 60;
+    }
+    if (minutes > 0 && minutes <= 60 * 24 * 30) return new Date(Date.now() + minutes * 60000).toISOString();
+  }
+  const time = inferTime(text);
+  if (!validTime(time)) return "";
+  let date = inferDate(text, isoToday(tz));
+  if (!validDate(date)) return "";
+  let result = zonedDateTimeToIso(date, time, tz);
+  if (Date.parse(result) <= Date.now() && date === isoToday(tz)) {
+    date = shiftDate(date, 1);
+    result = zonedDateTimeToIso(date, time, tz);
+  }
+  return result;
+}
+function reminderTitleFromText(text: string) {
+  return String(text || "")
+    .replace(/^.*?\\bнапомни(?:\\s+мне)?\\s*/i, "")
+    .replace(/через\\s+(?:полчаса|полтора\\s+часа|час|\\d+(?:[.,]\\d+)?\\s*(?:минут(?:у|ы)?|мин|м|час(?:а|ов)?|ч|день|дня|дней))/i, " ")
+    .replace(/\\b(?:сегодня|завтра|послезавтра)\\b/gi, " ")
+    .replace(/\\bв\\s*\\d{1,2}(?::\\d{2})?\\b/gi, " ")
+    .replace(/^[,\\s:–-]+/, "")
+    .replace(/^(?:что\\s+я\\s+(?:должен|должна)|что\\s+мне\\s+(?:нужно|надо)|что\\s+надо)\\s*/i, "")
+    .replace(/[.!?]+$/, "")
+    .trim() || "Напоминание";
+}
 function shiftDate(date: string, days: number) { const d = new Date(date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
 function parseRussianMonthDate(value: string, reference: string) {
   const match = String(value || "").toLocaleLowerCase("ru").match(/(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)/);
@@ -409,6 +462,13 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
+  const reminderTimezone = String(p.data.settings?.timezone || TZ);
+  const hasReminderRequest = /\\bнапомни(?:ть)?\\b|\\bнапоминани[ея]\\b/i.test(cmd);
+  const reminderAt = hasReminderRequest ? parseReminderAt(cmd, reminderTimezone) : "";
+  if (hasReminderRequest && !reminderAt) {
+    await send(chatId, "На какое время поставить напоминание? Например: «через полчаса», «завтра в 10:00» или «сегодня в 18:30».");
+    return;
+  }
   if (/^\/app\b/i.test(cmd)) { await send(chatId, "Открыть приложение:", [[{ text: "Запустить MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/" } }]]); return; }
 
   // Preserve structured event details between short follow-up messages.
@@ -641,6 +701,14 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   failureStage = "распознавание текста";
   const payload = await aiInterpret(cmd, today, userId, "text", profileContext, chatHistory) || fallbackPayload;
+  if (reminderAt) {
+    if (payload.intent === "chat" || !Array.isArray(payload.tasks) || !payload.tasks.length) {
+      payload.intent = "add";
+      payload.tasks = [{ title: reminderTitleFromText(cmd), desc: "", space: "personal", cat: "Другое", due: inferDate(cmd, today), prio: 1 }];
+    } else {
+      payload.intent = "add";
+    }
+  }
 
   // Deterministic guard: an explicit event with a complete time range must be saved as a calendar event,
   // even if the language model classifies it as a task or drops one of the time endpoints.
@@ -867,14 +935,24 @@ async function handleText(chatId: number, userId: number, text: string) {
     const due = validDate(raw.due) ? raw.due : inferDate(title + " " + cmd, today);
     const duplicate = p.data.tasks.some((old: AnyRecord) => Number(old.status || 0) !== 2 && String(old.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && String(old.due || "") === due);
     if (!duplicate) {
-      const task = { id: uid(), title: title.slice(0, 240), desc: String(raw.desc || "").slice(0, 2000), cat: String(raw.cat || guessCategory(space)), space, due, prio: [0,1,2].includes(Number(raw.prio)) ? Number(raw.prio) : 1, status: 0, subs: [], repeat: "", created: today };
-      p.data.tasks.push(task); created.push(task);
+      const existing = p.data.tasks.find((old: AnyRecord) => Number(old.status || 0) !== 2 && String(old.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && String(old.due || "") === due);
+      if (existing && reminderAt) {
+        existing.remindAt = reminderAt;
+        existing.reminderTimezone = reminderTimezone;
+        delete existing.reminderSentAt;
+        created.push(existing);
+      } else if (!existing) {
+        const task: AnyRecord = { id: uid(), title: title.slice(0, 240), desc: String(raw.desc || "").slice(0, 2000), cat: String(raw.cat || guessCategory(space)), space, due, prio: [0,1,2].includes(Number(raw.prio)) ? Number(raw.prio) : 1, status: 0, subs: [], repeat: "", created: today };
+        if (reminderAt) { task.remindAt = reminderAt; task.reminderTimezone = reminderTimezone; }
+        p.data.tasks.push(task); created.push(task);
+      }
     }
   }
   if (!created.length) { await send(chatId, "Такая задача уже есть в MYDAY. Повторную запись не создавал."); return; }
   await saveProfile(userId, p.data, p.baseData);
   failureStage = "отправка подтверждения в Telegram";
-  const summary = created.map((x, i) => (i + 1) + ". <b>" + escapeHtml(x.title) + "</b>" + (x.due ? " · срок " + x.due : "")).join("\n");
+  const reminderLabel = (iso: string, tz: string) => new Intl.DateTimeFormat("ru-RU", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+  const summary = created.map((x, i) => (i + 1) + ". <b>" + escapeHtml(x.title) + "</b>" + (x.due ? " · срок " + x.due : "") + (x.remindAt ? " · напомню в " + reminderLabel(x.remindAt, x.reminderTimezone || reminderTimezone) : "")).join("\n");
   await send(chatId, "Сохранил в MYDAY и синхронизировал с приложением:\n" + summary, taskKeyboard(created.map((x): [string, string] => [String(x.id), String(x.title)])));
 }
 async function handleCallback(q: AnyRecord) {
