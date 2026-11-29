@@ -1,6 +1,8 @@
 // MYDAY server-side reminder dispatcher.
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
+import { buildDailyPlanMessage, getHomeworkPromptAt } from "./schedule-digests.ts";
+
 type AnyRecord = Record<string, any>;
 
 const json = (value: unknown, status = 200) =>
@@ -36,6 +38,40 @@ async function db(path: string, method = "GET", body?: unknown, extra: Record<st
   try { return JSON.parse(raw); } catch { return raw; }
 }
 
+function localDateTimeToIso(date: string, time: string, timezone: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const guess = Date.UTC(year, month - 1, day, hour, minute);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(guess));
+  const values: Record<string, number> = {};
+  for (const part of parts) if (part.type !== "literal") values[part.type] = Number(part.value);
+  const represented = Date.UTC(values.year, values.month - 1, values.day, values.hour, values.minute, values.second);
+  return new Date(guess - (represented - guess)).toISOString();
+}
+
+function localClock(now: number, timezone: string): { date: string; time: string } {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(now));
+  const values: Record<string, string> = {};
+  for (const part of parts) if (part.type !== "literal") values[part.type] = part.value;
+  return { date: values.year + "-" + values.month + "-" + values.day, time: values.hour + ":" + values.minute };
+}
+
+function shiftDate(date: string, days: number): string {
+  const value = new Date(date + "T12:00:00Z");
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+}
+
+function validClock(value: unknown): value is string {
+  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
 async function telegramSend(chatId: number, task: AnyRecord, remindAt: string) {
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
   if (!token) throw new Error("TELEGRAM_BOT_TOKEN is missing");
@@ -49,23 +85,58 @@ async function telegramSend(chatId: number, task: AnyRecord, remindAt: string) {
     hourCycle: "h23"
   }).format(new Date(remindAt));
   const title = String(task.title || "Напоминание").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
+  const text = task.messageHtml || ("⏰ <b>Напоминание MYDAY</b>\n\n" + title + "\n\n<em>" + when + "</em>");
   const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text: "⏰ <b>Напоминание MYDAY</b>\n\n" + title + "\n\n<em>" + when + "</em>",
+      text,
       parse_mode: "HTML",
       disable_web_page_preview: true,
-      reply_markup: {
-        inline_keyboard: [[
-          { text: "✓ Готово", callback_data: "done:" + String(task.id) }
-        ]]
-      }
+      ...(task.noAction ? {} : {
+        reply_markup: {
+          inline_keyboard: [[
+            { text: "✓ Готово", callback_data: "done:" + String(task.id) }
+          ]]
+        }
+      })
     })
   });
   const result = await response.json();
   if (!response.ok || !result.ok) throw new Error("Telegram sendMessage failed: " + (result.description || response.status));
+}
+
+async function deliverDigest(
+  telegramId: number,
+  deliveryId: string,
+  remindAt: string,
+  timezone: string,
+  messageHtml: string,
+  now: number
+): Promise<"delivered" | "skipped" | "failed" | "future"> {
+  if (Date.parse(remindAt) > now) return "future";
+  let claimed = false;
+  try {
+    claimed = await claim(telegramId, deliveryId, remindAt);
+  } catch {
+    return "failed";
+  }
+  if (!claimed) return "skipped";
+  try {
+    await telegramSend(telegramId, {
+      id: deliveryId,
+      title: "",
+      reminderTimezone: timezone,
+      messageHtml,
+      noAction: true
+    }, remindAt);
+    await finish(telegramId, deliveryId, remindAt, true);
+    return "delivered";
+  } catch (error) {
+    try { await finish(telegramId, deliveryId, remindAt, false, String(error)); } catch (_) {}
+    return "failed";
+  }
 }
 
 async function claim(telegramId: number, taskId: string, remindAt: string): Promise<boolean> {
@@ -128,6 +199,43 @@ Deno.serve(async (request: Request) => {
           } catch (error) {
             failed++;
             try { await finish(telegramId, String(task.id), new Date(timestamp).toISOString(), false, String(error)); } catch (_) {}
+          }
+        }
+
+        // Daily plan and post-class homework check use the same idempotent delivery ledger
+        // as task reminders, so a cron retry cannot send duplicate messages.
+        const settings = profile.data?.settings || {};
+        const timezone = String(settings.timezone || "Europe/Moscow");
+        if (settings.notif !== false && settings.notifications?.study !== false) {
+          const local = localClock(now, timezone);
+          const morning = validClock(settings.morning) ? settings.morning : "07:30";
+          if (local.time >= morning) {
+            const morningAt = localDateTimeToIso(local.date, morning, timezone);
+            const plan = buildDailyPlanMessage(profile.data || {}, local.date, local.date);
+            const result = await deliverDigest(
+              telegramId, "daily-plan:" + local.date, morningAt, timezone, plan, now
+            );
+            if (result === "delivered") delivered++;
+            else if (result === "failed") failed++;
+            else if (result === "skipped") skipped++;
+          }
+
+          const yesterday = shiftDate(local.date, -1);
+          const homeworkCandidates = [
+            getHomeworkPromptAt(profile.data || {}, local.date, local.date),
+            getHomeworkPromptAt(profile.data || {}, yesterday, local.date)
+          ].filter((item): item is { date: string; time: string } => !!item && item.date === local.date);
+          const homeworkPrompt = homeworkCandidates.sort((a, b) => a.time.localeCompare(b.time))[0];
+          if (homeworkPrompt && local.time >= homeworkPrompt.time) {
+            const promptAt = localDateTimeToIso(homeworkPrompt.date, homeworkPrompt.time, timezone);
+            const prompt = "📝 <b>Домашнее задание после занятий</b>\n\nПрошёл установленный интервал после последней пары. Что задали? Напиши или отправь голосовое сообщение, а я помогу разнести задания по предметам.";
+            const result = await deliverDigest(
+              telegramId, "homework-check:" + homeworkPrompt.date + ":" + homeworkPrompt.time,
+              promptAt, timezone, prompt, now
+            );
+            if (result === "delivered") delivered++;
+            else if (result === "failed") failed++;
+            else if (result === "skipped") skipped++;
           }
         }
       }
