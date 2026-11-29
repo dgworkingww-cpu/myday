@@ -33,6 +33,16 @@ async function fetchText(url: URL) {
   if (bytes.byteLength > MAX_BYTES) throw new Error("Resource exceeds 20 MB");
   return { url: finalUrl.toString(), type, bytes };
 }
+
+export async function fetchWebsiteResource(rawUrl: string) {
+  const url = safePublicUrl(rawUrl);
+  if (!url) throw new Error("Недопустимая публичная ссылка");
+  const file = await fetchText(url);
+  const finalUrl = new URL(file.url);
+  const filename = decodeURIComponent(finalUrl.pathname.split("/").pop() || "document");
+  return { url: file.url, filename, mime: file.type || "application/octet-stream", bytes: file.bytes };
+}
+
 export async function researchWebsite(query: string, preferredUrl = "") {
   const urls: URL[] = [];
   if (preferredUrl) {
