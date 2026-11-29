@@ -27,7 +27,7 @@ function zonedDateTimeToIso(date: string, time: string, tz: string) {
 }
 function parseReminderAt(text: string, tz: string) {
   const value = String(text || "").toLocaleLowerCase("ru");
-  if (!/\\bнапомни(?:ть)?\\b|\\bнапоминани[ея]\\b/i.test(value)) return "";
+  if (!/напомни(?:ть)?\\b|напоминани[ея]\\b/i.test(value)) return "";
   const relative = value.match(/через\\s+(полчаса|полтора\\s+часа|час|\\d+(?:[.,]\\d+)?\\s*(?:минут(?:у|ы)?|мин|м|час(?:а|ов)?|ч|день|дня|дней))/i);
   if (relative) {
     let minutes = 0;
@@ -56,10 +56,10 @@ function parseReminderAt(text: string, tz: string) {
 }
 function reminderTitleFromText(text: string) {
   return String(text || "")
-    .replace(/^.*?\\bнапомни(?:\\s+мне)?\\s*/i, "")
+    .replace(/^.*?напомни(?:\\s+мне)?\\s*/i, "")
     .replace(/через\\s+(?:полчаса|полтора\\s+часа|час|\\d+(?:[.,]\\d+)?\\s*(?:минут(?:у|ы)?|мин|м|час(?:а|ов)?|ч|день|дня|дней))/i, " ")
     .replace(/\\b(?:сегодня|завтра|послезавтра)\\b/gi, " ")
-    .replace(/\\bв\\s*\\d{1,2}(?::\\d{2})?\\b/gi, " ")
+    .replace(/в\\s*\\d{1,2}(?::\\d{2})?\\b/gi, " ")
     .replace(/^[,\\s:–-]+/, "")
     .replace(/^(?:что\\s+я\\s+(?:должен|должна)|что\\s+мне\\s+(?:нужно|надо)|что\\s+надо)\\s*/i, "")
     .replace(/[.!?]+$/, "")
@@ -463,7 +463,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
   const reminderTimezone = String(p.data.settings?.timezone || TZ);
-  const hasReminderRequest = /\\bнапомни(?:ть)?\\b|\\bнапоминани[ея]\\b/i.test(cmd);
+  const hasReminderRequest = /напомни(?:ть)?\\b|напоминани[ея]\\b/i.test(cmd);
   const reminderAt = hasReminderRequest ? parseReminderAt(cmd, reminderTimezone) : "";
   if (hasReminderRequest && !reminderAt) {
     await send(chatId, "На какое время поставить напоминание? Например: «через полчаса», «завтра в 10:00» или «сегодня в 18:30».");
