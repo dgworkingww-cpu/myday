@@ -6,7 +6,7 @@ function safePublicUrl(raw: string, base?: string): URL | null {
     if (!["http:", "https:"].includes(url.protocol)) return null;
     const host = url.hostname.toLowerCase();
     if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal") ||
-      /^(127\\.|10\\.|192\\.168\\.|169\\.254\\.|0\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(host) ||
+      /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(host) ||
       host === "::1" || host.startsWith("fc") || host.startsWith("fd")) return null;
     return url;
   } catch { return null; }
@@ -14,14 +14,14 @@ function safePublicUrl(raw: string, base?: string): URL | null {
 function decodeHtml(value: string) {
   return value.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([\\da-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)));
+    .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 function htmlText(html: string) {
-  return decodeHtml(html.replace(/<(script|style|noscript|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, " ")
-    .replace(/<\\/(td|th)\\s*>/gi, " | ").replace(/<\\/(tr|p|div|li|h[1-6]|section)\\s*>/gi, "\\n")
-    .replace(/<br\\s*\\/?\\s*>/gi, "\\n").replace(/<[^>]+>/g, " "))
-    .replace(/[ \\t]+/g, " ").replace(/ *\\n */g, "\\n").replace(/\\n{3,}/g, "\\n\\n").trim();
+  return decodeHtml(html.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/(td|th)\s*>/gi, " | ").replace(/<\/(tr|p|div|li|h[1-6]|section)\s*>/gi, "\n")
+    .replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]+>/g, " "))
+    .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 async function fetchText(url: URL) {
   const response = await fetch(url.toString(), { redirect: "follow", headers: { "User-Agent": "MYDAY study assistant/1.0", "Accept": "text/html,application/xhtml+xml,*/*" }, signal: AbortSignal.timeout(18000) });
@@ -45,7 +45,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
     try {
       const result = await fetchText(searchUrl);
       const html = new TextDecoder().decode(result.bytes);
-      for (const match of html.matchAll(/<a\\b[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>/gi)) {
+      for (const match of html.matchAll(/<a\b[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>/gi)) {
         const href = decodeHtml(match[1]);
         let candidate = href;
         try { const u = new URL(href); candidate = u.searchParams.get("uddg") || href; } catch { /* use as-is */ }
@@ -63,7 +63,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       const type = page.type.toLowerCase();
       const path = new URL(page.url).pathname;
       const ext = path.split(".").pop()?.toLowerCase() || "";
-      if (/(pdf|spreadsheet|excel|wordprocessingml|msword|text\\/csv)/.test(type) || ["pdf","xlsx","xls","docx","doc","csv","txt"].includes(ext)) {
+      if (/(pdf|spreadsheet|excel|wordprocessingml|msword|text\/csv)/.test(type) || ["pdf","xlsx","xls","docx","doc","csv","txt"].includes(ext)) {
         if (!seen.has(page.url)) {
           seen.add(page.url);
           resources.push({url:page.url,filename:path.split("/").pop() || "download."+ext,mime:page.type,bytes:page.bytes});
@@ -75,10 +75,10 @@ export async function researchWebsite(query: string, preferredUrl = "") {
         seen.add(page.url);
         resources.push({url:page.url,filename:"website.html",mime:"text/html",bytes:page.bytes});
       }
-      for (const match of html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+      for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
         const label = htmlText(match[2]).slice(0,180);
         const link = safePublicUrl(decodeHtml(match[1]), page.url);
-        if (!link || !/\\.(?:pdf|xlsx|xls|docx|doc|csv)(?:$|[?#])/i.test(link.pathname + link.search) &&
+        if (!link || !/\.(?:pdf|xlsx|xls|docx|doc|csv)(?:$|[?#])/i.test(link.pathname + link.search) &&
           !/распис|schedule|excel|таблиц/i.test(label)) continue;
         if (seen.has(link.toString())) continue;
         seen.add(link.toString());
