@@ -40,8 +40,9 @@ async function db(path: string, method = "GET", body?: unknown, extra: Record<st
 async function telegramSend(chatId: number, task: AnyRecord, remindAt: string) {
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
   if (!token) throw new Error("TELEGRAM_BOT_TOKEN is missing");
+  const timezone = String(task.reminderTimezone || "Europe/Moscow");
   const when = new Intl.DateTimeFormat("ru-RU", {
-    timeZone: "Europe/Moscow",
+    timeZone: timezone,
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
