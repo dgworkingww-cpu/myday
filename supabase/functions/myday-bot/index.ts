@@ -5,6 +5,7 @@ import { extractScheduleDocument } from "./document-parser.ts";
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
+import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -487,11 +488,9 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Accept a corrected group code as a follow-up to a failed timetable search.
   // "БОТ" is a common voice transcription error for "ИБО"; we normalize it
   // only as a proposal and explicitly show the result before import.
-  const groupCorrectionMatch = cmd.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
-    || cmd.match(/(\d{2})\s*[.,-]\s*([1-9])/);
-  const groupCorrection = groupCorrectionMatch ? groupCorrectionMatch[1] + "-ИБО" + groupCorrectionMatch[2] : "";
+  const groupCorrection = normalizeGroupCorrection(cmd);
   const institutionCorrection = cmd.match(/^(?:вуз|университет|сайт|другой вуз)\s*[:-]\s*(.+)$/i);
-  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext
+  const websiteContext = storedWebsiteContext && isWebsiteContextFollowUp(cmd, Boolean(groupCorrection)) ? storedWebsiteContext
     : (pending?.kind === "schedule_import" && institutionCorrection
       ? { ...pending, kind: "website_context", targetGroup: pending.group || "", searchQuery: institutionCorrection[1].trim(), resourceUrls: [] }
       : null);
@@ -710,7 +709,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   else if (/^(?:покажи|какие|что).*(?:домашк|задали|домашняя работа)/i.test(cmd)) fallbackPayload = { intent: "list_homework" };
   else if (/^(?:покажи|какие|что).*(?:событ|встреч)/i.test(cmd)) fallbackPayload = { intent: "list_events" };
   else if (/^(?:запомни|сохрани заметку|заметка:|идея:)/i.test(cmd)) fallbackPayload = { intent: "note", note: cmd.replace(/^(?:запомни|сохрани заметку|заметка:|идея:)\s*/i, "") };
-  else if (/(?:зайди|открой|посмотри|найди|проверь|собери|вытащи|изучи).{0,100}(?:сайт|ссылк|страниц|интернет)/i.test(cmd) || /(?:сайт|страниц).{0,100}(?:цены|контакты|данные|информац|характеристик|документ)/i.test(cmd)) fallbackPayload = { intent: "research_website", website_query: cmd };
+  else if (isWebsiteResearchRequest(cmd)) fallbackPayload = { intent: "research_website", website_query: cmd };
   else if (fallbackHomework) fallbackPayload = { intent: "add_homework", homework: [{ subject: fallbackSubject, title: cmd, desc: "", due: inferDate(cmd, today) }] };
   else if (eventLike || hasSpokenTimeRange) fallbackPayload = { intent: "add_event", tasks: [], events: [{ title: guessEventTitle(cmd), type: guessEventTitle(cmd), date: inferDate(cmd, today), time: timeRange?.start || inferTime(cmd), endTime: timeRange?.end || "" }] };
   else if (/^(?:сдать|сделать|подготовить|купить|позвонить|отправить|оплатить|заказать|проверить|прочитать|написать|выполнить|закончить|повторить|переписать|переделать|доделать|решить|выучить|убрать|забрать|отнести|сходить|съездить)\b/i.test(cmd) || /\b(?:мне нужно|мне надо|надо не забыть|поставь задачу|добавь задачу)\b/i.test(cmd)) fallbackPayload = { intent: "add", tasks: [{ title: cmd, desc: inferTime(cmd) ? "Время дедлайна: " + inferTime(cmd) : "", space: fallbackSpace, cat: guessCategory(fallbackSpace), due: inferDate(cmd, today), prio: 1 }] };
