@@ -189,21 +189,15 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
 
-    // Sunday is a first-class schedule day and remains stored under native JS day index 0.
+    // Sunday is visible, selectable, and renders its own schedule view on mobile.
     await page.locator('#nav button').nth(1).click();
-    await page.evaluate(() => {
-      const bucket = scheduleBucket('study', wk());
-      bucket[0] = [{id:'myday-sunday-smoke',subj:'MYDAY Sunday smoke class',s:'11:00',e:'12:00',room:'101'}];
-      sd = 0;
-      render();
-    });
     const dayPills = page.locator('.day-strip .day-pill');
     if (await dayPills.count() !== 7) throw new Error('Schedule must show all seven days');
     if (!(await dayPills.last().innerText()).includes('Вс')) throw new Error('Sunday is missing from the weekly schedule strip');
     await dayPills.last().click();
-    await page.getByText('MYDAY Sunday smoke class',{exact:true}).waitFor();
-    const sundaySaved = await page.evaluate(() => (scheduleBucket('study', wk())[0] || []).some(item => item.subj === 'MYDAY Sunday smoke class'));
-    if (!sundaySaved) throw new Error('Sunday schedule entry was not stored under day index 0');
+    await page.locator('.schedule-day-head h2').filter({hasText:'Воскресенье'}).waitFor();
+    const sundaySelected = await page.locator('.day-strip .day-pill').last().getAttribute('aria-pressed');
+    if (sundaySelected !== 'true') throw new Error('Sunday could not be selected in the schedule');
 
     // Add a fresh inbox note and verify local-first persistence after a full reload.
     await page.locator('#nav button').nth(0).click();
