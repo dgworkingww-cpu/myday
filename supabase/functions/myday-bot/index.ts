@@ -936,19 +936,21 @@ async function handleText(chatId: number, userId: number, text: string) {
     if (!title) continue;
     const space = ["study", "work", "personal"].includes(raw.space) ? raw.space : guessSpace(title);
     const due = validDate(raw.due) ? raw.due : inferDate(title + " " + cmd, today);
-    const duplicate = p.data.tasks.some((old: AnyRecord) => Number(old.status || 0) !== 2 && String(old.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && String(old.due || "") === due);
-    if (!duplicate) {
-      const existing = p.data.tasks.find((old: AnyRecord) => Number(old.status || 0) !== 2 && String(old.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && String(old.due || "") === due);
-      if (existing && reminderAt) {
-        existing.remindAt = reminderAt;
-        existing.reminderTimezone = reminderTimezone;
-        delete existing.reminderSentAt;
-        created.push(existing);
-      } else if (!existing) {
-        const task: AnyRecord = { id: uid(), title: title.slice(0, 240), desc: String(raw.desc || "").slice(0, 2000), cat: String(raw.cat || guessCategory(space)), space, due, prio: [0,1,2].includes(Number(raw.prio)) ? Number(raw.prio) : 1, status: 0, subs: [], repeat: "", created: today };
-        if (reminderAt) { task.remindAt = reminderAt; task.reminderTimezone = reminderTimezone; }
-        p.data.tasks.push(task); created.push(task);
-      }
+    const normalizedTitle = title.toLocaleLowerCase("ru");
+    const existing = p.data.tasks.find((old: AnyRecord) => {
+      if (Number(old.status || 0) === 2 || String(old.due || "") !== due) return false;
+      const oldTitle = String(old.title || "").toLocaleLowerCase("ru");
+      return oldTitle === normalizedTitle || (!!reminderAt && normalizedTitle.length >= 4 && oldTitle.includes(normalizedTitle));
+    });
+    if (existing && reminderAt) {
+      existing.remindAt = reminderAt;
+      existing.reminderTimezone = reminderTimezone;
+      delete existing.reminderSentAt;
+      created.push(existing);
+    } else if (!existing) {
+      const task: AnyRecord = { id: uid(), title: title.slice(0, 240), desc: String(raw.desc || "").slice(0, 2000), cat: String(raw.cat || guessCategory(space)), space, due, prio: [0,1,2].includes(Number(raw.prio)) ? Number(raw.prio) : 1, status: 0, subs: [], repeat: "", created: today };
+      if (reminderAt) { task.remindAt = reminderAt; task.reminderTimezone = reminderTimezone; }
+      p.data.tasks.push(task); created.push(task);
     }
   }
   if (!created.length) { await send(chatId, "Такая задача уже есть в MYDAY. Повторную запись не создавал."); return; }
