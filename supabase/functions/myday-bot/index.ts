@@ -490,7 +490,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const groupCorrectionMatch = cmd.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
     || cmd.match(/(\d{2})\s*[.,-]\s*([1-9])/);
   const groupCorrection = groupCorrectionMatch ? groupCorrectionMatch[1] + "-ИБО" + groupCorrectionMatch[2] : "";
-  const institutionCorrection = cmd.match(/^(?:вуз|университет|сайт|другой вуз)\\s*[:\\-]\\s*(.+)$/i);
+  const institutionCorrection = cmd.match(/^(?:вуз|университет|сайт|другой вуз)\s*[:-]\s*(.+)$/i);
   const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext
     : (pending?.kind === "schedule_import" && institutionCorrection
       ? { ...pending, kind: "website_context", targetGroup: pending.group || "", searchQuery: institutionCorrection[1].trim(), resourceUrls: [] }
