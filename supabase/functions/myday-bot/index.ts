@@ -2,7 +2,7 @@
 // Receives private bot messages, writes into the same per-user profile as the Mini App.
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
-import { researchWebsite } from "./website-research.ts";
+import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
@@ -478,6 +478,17 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   // Preserve structured event details between short follow-up messages.
   const pending = p.data.botState?.pending;
+  const websiteContext = pending?.kind === "website_context" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 ? pending : null;
+  let websiteSourceUrl = "";
+  if (websiteContext) {
+    websiteSourceUrl = (cmd.match(/https?:\\/\\/[^\\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
+    if (!websiteSourceUrl) {
+      const t = cmd.toLocaleLowerCase("ru");
+      const urls = Array.isArray(websiteContext.resourceUrls) ? websiteContext.resourceUrls : [];
+      const index = /треть|3-я|3ю|третью/.test(t) ? 2 : /перв|1-я|1ю|первую/.test(t) ? 0 : /втор|2-я|2ю|вторую/.test(t) ? 1 : -1;
+      if (index >= 0) websiteSourceUrl = String(urls[index] || "");
+    }
+  }
   const storedHistory = Array.isArray(p.data.botState?.chatHistory) && Date.now() - Number(p.data.botState?.historyUpdatedAt || 0) < 14 * 24 * 60 * 60 * 1000 ? p.data.botState.chatHistory : [];
   const chatHistory: Array<{ role: "user" | "assistant"; content: string }> = storedHistory.filter((x: AnyRecord) => (x.role === "user" || x.role === "assistant") && typeof x.content === "string").slice(-10);
   if (pending?.kind === "event_details" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000) {
@@ -710,13 +721,13 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Natural-language website requests, classified by AI with a local fallback.
   const normalizedRequest = cmd.toLocaleLowerCase("ru").replace(/ё/g, "е");
   const inferredGroup = normalizedRequest.match(/(\d{2})\s*[-– ]?\s*ибо\s*([1-9])/i);
-  const rawTargetGroup = String(payload.target_group || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
+  const rawTargetGroup = String(payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
   // Voice transcription often turns "24-ИБО3" into the shorthand "24.3".
   const shortYargauGroup = rawTargetGroup.match(/^(\d{2})[.\-]([1-9])$/);
   const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest)
     ? shortYargauGroup[1] + "-ИБО" + shortYargauGroup[2]
     : rawTargetGroup;
-  const websiteIntent = payload.intent === "research_website" || payload.intent === "website_research"
+  const websiteIntent = Boolean(websiteContext && websiteSourceUrl) || payload.intent === "research_website" || payload.intent === "website_research"
     || (/(?:распис|пары|занят|групп)/i.test(normalizedRequest)
       && /(?:сайт|интернет|страниц|онлайн|яргау|универ|посмотр|найди|обнови|проверь|открой|зайди)/i.test(normalizedRequest));
   if (websiteIntent) {
@@ -725,13 +736,14 @@ async function handleText(chatId: number, userId: number, text: string) {
       return;
     }
     const explicitUrl = String(payload.website_url || cmd.match(/https?:\/\/[^\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
-    const siteQuery = String(payload.website_query || cmd).trim();
+    const siteQuery = String(websiteContext?.searchQuery || payload.website_query || cmd).trim();
     const isYargau = /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest + " " + siteQuery);
     const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
     const searchQuery = [siteQuery, targetGroup, "расписание занятий"].filter(Boolean).join(" ");
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
     failureStage = "поиск и открытие сайта";
-    const resources = await researchWebsite(searchQuery, preferredUrl);
+    const directDocument = /\\.(?:xlsx?|xlsm|pdf|docx?|csv|odt|rtf)(?:$|[?#])/i.test(explicitUrl);
+    const resources = directDocument ? [await fetchWebsiteResource(explicitUrl)] : await researchWebsite(searchQuery, preferredUrl);
     const candidates: AnyRecord[] = [];
     const sourceWarnings: string[] = [];
     for (const resource of resources.slice(0, 12)) {
@@ -757,7 +769,14 @@ async function handleText(chatId: number, userId: number, text: string) {
     const best = candidates[0];
     if (!best) {
       const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\n");
-      await send(chatId, "Поиск выполнил, но достоверно извлечь нужные данные" + (targetGroup ? " для " + escapeHtml(targetGroup) : "") + " не получилось. Возможно, сайт использует закрытый личный кабинет или динамическую таблицу." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + "\n\nНичего не добавлял.");
+      const latest = await getProfile(userId);
+      latest.data.botState = { ...(latest.data.botState || {}), pending: {
+        kind: "website_context", targetGroup, searchQuery, pageUrl: preferredUrl,
+        resourceUrls: resources.slice(0, 12).map((x: AnyRecord) => String(x.url)),
+        createdAt: Date.now()
+      }};
+      await saveProfile(userId, latest.data, latest.baseData);
+      await send(chatId, "Пока не удалось надёжно извлечь расписание" + (targetGroup ? " для " + escapeHtml(targetGroup) : "") + ". Но я сохранил контекст поиска. Можешь написать «открой вторую ссылку» или прислать ссылку на Excel: продолжу искать нужную группу, а не начну с нуля." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + "\n\nНичего не добавлял.");
       return;
     }
     const pendingImport = {
@@ -1174,7 +1193,7 @@ Deno.serve(async (req: Request) => {
       // document or voice note before its dedicated parser gets a chance to inspect it.
       if (m.photo?.length || m.document || m.voice?.file_id || m.audio?.file_id) {
         const mediaProfile = await getProfile(userId);
-        if (mediaProfile.data.botState?.pending) {
+        if (mediaProfile.data.botState?.pending && mediaProfile.data.botState.pending.kind !== "website_context") {
           mediaProfile.data.botState = { ...(mediaProfile.data.botState || {}), pending: null };
           await saveProfile(userId, mediaProfile.data, mediaProfile.baseData);
         }
@@ -1278,7 +1297,9 @@ Deno.serve(async (req: Request) => {
         failureStage = "распознавание расписания в документе";
         const profile = await getProfile(userId);
         const documentToday = isoToday(profile.data.settings?.timezone || TZ);
-        const parsed = await parseScheduleDocumentWithAI(extracted.text, documentToday, userId);
+        const pendingWebsite = profile.data.botState?.pending?.kind === "website_context" ? profile.data.botState.pending : null;
+        const targetGroup = String(pendingWebsite?.targetGroup || "");
+        const parsed = await parseScheduleDocumentWithAI(extracted.text, documentToday, userId, targetGroup);
         const normalized = normalizeScheduleEntries(parsed);
         const entries = normalized.entries;
         const warnings = [...extracted.warnings, ...normalized.warnings];
@@ -1290,7 +1311,7 @@ Deno.serve(async (req: Request) => {
           return json({ ok: true });
         }
         const unknownWeeks = entries.some((x: AnyRecord) => x.weekType === "unknown");
-        const pending = { kind: "schedule_import", entries, warnings, sourceName: filename.slice(0, 120), createdAt: Date.now() };
+        const pending = { kind: "schedule_import", entries, warnings, sourceName: filename.slice(0, 120) + (targetGroup ? " · " + targetGroup : ""), group: targetGroup, createdAt: Date.now() };
         const latest = await getProfile(userId);
         latest.data.botState = { ...(latest.data.botState || {}), pending };
         await saveProfile(userId, latest.data, latest.baseData);
