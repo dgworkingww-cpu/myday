@@ -54,7 +54,7 @@ as $$
 declare
   claimed boolean := false;
 begin
-  insert into public.myday_reminder_deliveries
+  insert into public.myday_reminder_deliveries as existing_delivery
     (telegram_id, task_id, remind_at, status, claimed_at, attempts)
   values
     (p_telegram_id, p_task_id, p_remind_at, 'sending', now(), 1)
@@ -62,11 +62,11 @@ begin
   do update set
     status = 'sending',
     claimed_at = now(),
-    attempts = public.myday_reminder_deliveries.attempts + 1,
+    attempts = existing_delivery.attempts + 1,
     last_error = null
-  where public.myday_reminder_deliveries.status in ('pending','failed')
-     or (public.myday_reminder_deliveries.status = 'sending'
-         and public.myday_reminder_deliveries.claimed_at < now() - interval '10 minutes')
+  where existing_delivery.status in ('pending','failed')
+     or (existing_delivery.status = 'sending'
+         and existing_delivery.claimed_at < now() - interval '10 minutes')
   returning true into claimed;
 
   return coalesce(claimed, false);
