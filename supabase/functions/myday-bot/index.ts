@@ -709,6 +709,9 @@ async function handleText(chatId: number, userId: number, text: string) {
       payload.intent = "add";
     }
   }
+  if (reminderAt && Array.isArray(payload.tasks) && payload.tasks.length === 1) {
+    payload.tasks[0] = { ...payload.tasks[0], title: reminderTitleFromText(cmd) };
+  }
 
   // Deterministic guard: an explicit event with a complete time range must be saved as a calendar event,
   // even if the language model classifies it as a task or drops one of the time endpoints.
