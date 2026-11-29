@@ -165,9 +165,10 @@ async function aiInterpret(text: string, today: string, userId: number, mode = "
   if (!apiKey) return null;
   const prompt = [
     "Ты — внимательный, точный персональный помощник-планировщик MYDAY. Сегодня " + today + ". Общайся на русском, естественно и коротко. Понимай разговорную речь, опечатки, обрывки фраз и расшифровки голосовых сообщений.",
-    "Верни ТОЛЬКО один JSON-объект без Markdown. Схема: {intent, tasks:[{title,desc,space,cat,due,prio}], events:[{title,type,date,time,endTime}], homework:[{subject,title,desc,due}], task_query, event_query, homework_query, subject, due, title, time, endTime, prio, note, reply,understanding:{speech_act,intent_confidence,literal_meaning,implied_meaning,emotional_cues,alternative_interpretations,ambiguities,time_references,evidence_spans}}.",
-    "Допустимые intent: chat, add, add_event, add_homework, list_today, list_date, list_week, list_tasks, list_events, list_homework, complete, delete, reschedule, update_task, complete_homework, delete_homework, reschedule_homework, delete_event, reschedule_event, update_event, note, help, clarify.",
+    "Верни ТОЛЬКО один JSON-объект без Markdown. Схема: {intent, target_group, website_url, website_query, tasks:[{title,desc,space,cat,due,prio}], events:[{title,type,date,time,endTime}], homework:[{subject,title,desc,due}], task_query, event_query, homework_query, subject, due, title, time, endTime, prio, note, reply,understanding:{speech_act,intent_confidence,literal_meaning,implied_meaning,emotional_cues,alternative_interpretations,ambiguities,time_references,evidence_spans}}.",
+    "Допустимые intent: chat, research_website, add, add_event, add_homework, list_today, list_date, list_week, list_tasks, list_events, list_homework, complete, delete, reschedule, update_task, complete_homework, delete_homework, reschedule_homework, delete_event, reschedule_event, update_event, note, help, clarify.",
     "ИНТЕРПРЕТАЦИЯ: дополнительно заполняй understanding. speech_act — тип речевого действия (вопрос, просьба, приказ, шутка, сарказм, жалоба, рассказ, гипотеза и т.п.); intent_confidence — число 0..1; literal_meaning и implied_meaning — буквальный и вероятный подразумеваемый смысл; emotional_cues — только наблюдаемые языковые признаки, не диагноз; alternative_interpretations — до 3 разумных вариантов; ambiguities — что именно неоднозначно; time_references — упомянутые даты/периоды с типом (past/present/future/hypothetical); evidence_spans — короткие фрагменты исходного текста, на которых основана интерпретация. Не выдумывай скрытые мотивы и не делай выводов о личности по возрасту, культуре или стилю письма. Если контекста мало, снижай confidence и указывай неоднозначность. Сарказм, гиперболу, мат и дружеские подколы не считай автоматически агрессией или буквальным намерением.",
+    "ПОИСК НА САЙТАХ: если пользователь просит зайти/открыть сайт, найти на сайте, посмотреть или проверить информацию в интернете, исследовать страницу, найти расписание/документ/данные на сайте — выбирай intent=research_website. Понимай свободные формулировки и голосовой текст: «посмотри пары у 24 ИБО 3», «что стоит у третьей группы», «обнови расписание с универа», «найди на сайте расписание 24-ИБО3». Не требуй точных слов «зайди на сайт». Заполни target_group, website_url (если дана ссылка) и website_query (что искать). Если пользователь назвал сайт или организацию, отрази это в website_query. Если цель или группа неоднозначна, спроси только недостающее через intent=clarify. Не заявляй, что открыл сайт, пока поиск реально не выполнен. Для расписания не добавляй записи без предварительного показа найденного результата и подтверждения пользователя.",
     "ДИАЛОГ: если человек просто делится мыслями, задаёт обычный вопрос, здоровается, жалуется, просит совета или хочет обсудить планы — выбирай intent=chat и отвечай в reply естественно, по-человечески, без канцелярита. Не превращай каждое сообщение в задачу. Не записывай ничего в MYDAY, если человек явно не попросил добавить, сохранить, перенести, удалить или отметить запись. Если просят помочь спланировать день, сначала обсуди реалистичный план на основе расписания и задач из контекста, предложи варианты и спроси согласие перед сохранением новых записей. Учитывай историю диалога, короткие ответы и местоимения вроде «это», «его», «тогда», но не выдумывай факты. На эмоциональные сообщения отвечай с поддержкой, без нравоучений. На обычные вопросы отвечай прямо, если информации достаточно; если нет — задай один конкретный вопрос.",
     "ИСТОРИЯ ДИАЛОГА (последние сообщения; используй для понимания контекста, не считай её новыми командами):" ,
     history.length ? history.map((m) => (m.role === "user" ? "Пользователь: " : "MYDAY: ") + m.content).join("\\n") : "История пока пуста." ,
@@ -637,77 +638,6 @@ async function handleText(chatId: number, userId: number, text: string) {
     return scheduleItemsForDate(p.data, date).map((x: AnyRecord) => date + " " + x.kind + ": " + x.title + " " + x.start + (x.end ? "–" + x.end : ""));
   }).flat().slice(0, 60);
   const profileContext = "Предметы: " + (subjects.join("; ") || "не указаны") + "\nОткрытые задачи: " + (openTaskNames.join("; ") || "нет") + "\nДомашняя работа: " + (openHomeworkNames.join("; ") || "нет") + "\nПредстоящие события: " + (upcomingEvents.join("; ") || "нет") + "\nРасписание учёбы и работы на 7 дней: " + (upcomingSchedule.join("; ") || "не заполнено");
-  // Website research: understand a natural-language request to visit a site and import a group's timetable.
-  const websiteScheduleRequest = /(?:зайди|зайти|открой|посмотри|найди|поищи|проверь)/i.test(cmd)
-    && /(?:сайт|интернет|страниц|онлайн)/i.test(cmd)
-    && /(?:распис|групп)/i.test(cmd);
-  if (websiteScheduleRequest) {
-    const groupMatch = cmd.match(/(\d{2})\s*[-– ]?\s*ИБО\s*([1-9])/i);
-    const targetGroup = groupMatch ? groupMatch[1] + "-ИБО" + groupMatch[2] : "";
-    if (!targetGroup) {
-      await send(chatId, "Понял, нужно найти расписание на сайте. Напиши полное обозначение группы, например «24-ИБО3».");
-      return;
-    }
-    const explicitUrl = cmd.match(/https?:\/\/[^\s]+/i)?.[0]?.replace(/[),.!?]+$/, "") || "";
-    const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(cmd);
-    const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/division/31-dev-cdk" : "");
-    const searchQuery = cmd + " " + targetGroup + " расписание занятий";
-    await send(chatId, "🔎 Ищу актуальное расписание " + escapeHtml(targetGroup) + " на сайте. Проверю документы и таблицы, а не только заголовки страницы.");
-    failureStage = "поиск и открытие сайта";
-    const resources = await researchWebsite(searchQuery, preferredUrl);
-    const candidates: AnyRecord[] = [];
-    const sourceWarnings: string[] = [];
-    for (const resource of resources.slice(0, 8)) {
-      try {
-        failureStage = "извлечение содержимого сайта";
-        const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
-        sourceWarnings.push(...(extracted.warnings || []));
-        if (!extracted.text.toLocaleLowerCase("ru").includes(targetGroup.toLocaleLowerCase("ru"))) continue;
-        failureStage = "распознавание расписания выбранной группы";
-        const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
-        const normalized = normalizeScheduleEntries(parsed);
-        if (normalized.entries.length) {
-          candidates.push({ url: resource.url, filename: resource.filename, entries: normalized.entries, warnings: [...(parsed.warnings || []), ...normalized.warnings] });
-        }
-      } catch (error) {
-        sourceWarnings.push("Не удалось обработать " + String(resource.filename || resource.url) + ": " + String(error).slice(0, 160));
-      }
-    }
-    candidates.sort((a, b) => b.entries.length - a.entries.length);
-    const best = candidates[0];
-    if (!best) {
-      const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\n");
-      await send(chatId, "Нашёл сайт, но не смог достоверно извлечь расписание группы " + escapeHtml(targetGroup) + ". Возможно, расписание открывается только после входа в личный кабинет или файл недоступен для автоматического чтения." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + "\n\nНичего не добавлял. Если сайт требует авторизацию, понадобится публичная ссылка на файл или выгрузка расписания.");
-      return;
-    }
-    const pendingImport = {
-      kind: "schedule_import",
-      entries: best.entries,
-      warnings: [...sourceWarnings, ...(best.warnings || [])].slice(0, 12),
-      sourceName: String(best.filename || "сайт") + " · " + targetGroup,
-      sourceUrl: best.url,
-      group: targetGroup,
-      createdAt: Date.now()
-    };
-    const latest = await getProfile(userId);
-    latest.data.botState = { ...(latest.data.botState || {}), pending: pendingImport };
-    await saveProfile(userId, latest.data, latest.baseData);
-    const unknownWeeks = best.entries.some((x: AnyRecord) => x.weekType === "unknown");
-    const summary = scheduleImportMessage(pendingImport) + "\nИсточник: " + escapeHtml(best.url);
-    if (unknownWeeks) {
-      await send(chatId, summary + "\n\nДля части занятий не удалось определить тип недели. Выбери вариант:", [
-        [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
-        [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
-      ]);
-    } else {
-      await send(chatId, summary, [
-        [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
-        [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
-      ]);
-    }
-    return;
-  }
-
   const fallbackSubject = subjects.find((name: string) => {
     const normalized = name.toLocaleLowerCase("ru");
     const textLower = cmd.toLocaleLowerCase("ru");
@@ -773,6 +703,78 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   failureStage = "распознавание текста";
   const payload = await aiInterpret(cmd, today, userId, "text", profileContext, chatHistory) || fallbackPayload;
+
+  // Natural-language website requests, classified by AI with a local fallback.
+  const normalizedRequest = cmd.toLocaleLowerCase("ru").replace(/ё/g, "е");
+  const inferredGroup = normalizedRequest.match(/(\d{2})\s*[-– ]?\s*ибо\s*([1-9])/i);
+  const targetGroup = String(payload.target_group || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
+  const websiteIntent = payload.intent === "research_website" || payload.intent === "website_research"
+    || (/(?:распис|пары|занят|групп)/i.test(normalizedRequest)
+      && /(?:сайт|интернет|страниц|онлайн|яргау|универ|посмотр|найди|обнови|проверь|открой|зайди)/i.test(normalizedRequest));
+  if (websiteIntent) {
+    if (!targetGroup && /(?:распис|пары|занят)/i.test(normalizedRequest)) {
+      await send(chatId, "Понял, ищем расписание. Какую группу проверить? Например: 24-ИБО3.");
+      return;
+    }
+    const explicitUrl = String(payload.website_url || cmd.match(/https?:\/\/[^\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
+    const siteQuery = String(payload.website_query || cmd).trim();
+    const isYargau = /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest + " " + siteQuery);
+    const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
+    const searchQuery = [siteQuery, targetGroup, "расписание занятий"].filter(Boolean).join(" ");
+    await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
+    failureStage = "поиск и открытие сайта";
+    const resources = await researchWebsite(searchQuery, preferredUrl);
+    const candidates: AnyRecord[] = [];
+    const sourceWarnings: string[] = [];
+    for (const resource of resources.slice(0, 8)) {
+      try {
+        failureStage = "извлечение содержимого сайта";
+        const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
+        sourceWarnings.push(...(extracted.warnings || []));
+        if (targetGroup && !extracted.text.toLocaleLowerCase("ru").includes(targetGroup.toLocaleLowerCase("ru"))) continue;
+        failureStage = "распознавание расписания";
+        const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
+        const normalized = normalizeScheduleEntries(parsed);
+        if (normalized.entries.length) candidates.push({
+          url: resource.url, filename: resource.filename, entries: normalized.entries,
+          warnings: [...(parsed.warnings || []), ...normalized.warnings]
+        });
+      } catch (error) {
+        sourceWarnings.push("Не удалось обработать " + String(resource.filename || resource.url) + ": " + String(error).slice(0, 160));
+      }
+    }
+    candidates.sort((x, y) => y.entries.length - x.entries.length);
+    const best = candidates[0];
+    if (!best) {
+      const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\n");
+      await send(chatId, "Поиск выполнил, но достоверно извлечь нужные данные" + (targetGroup ? " для " + escapeHtml(targetGroup) : "") + " не получилось. Возможно, сайт использует закрытый личный кабинет или динамическую таблицу." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + "\n\nНичего не добавлял.");
+      return;
+    }
+    const pendingImport = {
+      kind: "schedule_import", entries: best.entries,
+      warnings: [...sourceWarnings, ...(best.warnings || [])].slice(0, 12),
+      sourceName: String(best.filename || "сайт") + (targetGroup ? " · " + targetGroup : ""),
+      sourceUrl: best.url, group: targetGroup, createdAt: Date.now()
+    };
+    const latest = await getProfile(userId);
+    latest.data.botState = { ...(latest.data.botState || {}), pending: pendingImport };
+    await saveProfile(userId, latest.data, latest.baseData);
+    const unknownWeeks = best.entries.some((x: AnyRecord) => x.weekType === "unknown");
+    const summary = scheduleImportMessage(pendingImport) + "\nИсточник: " + escapeHtml(best.url);
+    if (unknownWeeks) {
+      await send(chatId, summary + "\n\nДля части занятий не удалось определить тип недели. Выбери вариант:", [
+        [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
+        [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
+      ]);
+    } else {
+      await send(chatId, summary, [
+        [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+        [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
+      ]);
+    }
+    return;
+  }
+
   if (reminderAt) {
     if (payload.intent === "chat" || !Array.isArray(payload.tasks) || !payload.tasks.length) {
       payload.intent = "add";
