@@ -1357,7 +1357,7 @@ Deno.serve(async (req: Request) => {
       // document or voice note before its dedicated parser gets a chance to inspect it.
       if (m.photo?.length || m.document || m.voice?.file_id || m.audio?.file_id) {
         const mediaProfile = await getProfile(userId);
-        if (mediaProfile.data.botState?.pending && mediaProfile.data.botState.pending.kind !== "website_context") {
+        if (mediaProfile.data.botState?.pending && mediaProfile.data.botState.pending.kind !== "website_context" && mediaProfile.data.botState.pending.kind !== "brain_dump_input") {
           mediaProfile.data.botState = { ...(mediaProfile.data.botState || {}), pending: null };
           await saveProfile(userId, mediaProfile.data, mediaProfile.baseData);
         }
