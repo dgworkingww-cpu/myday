@@ -707,7 +707,12 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Natural-language website requests, classified by AI with a local fallback.
   const normalizedRequest = cmd.toLocaleLowerCase("ru").replace(/ё/g, "е");
   const inferredGroup = normalizedRequest.match(/(\d{2})\s*[-– ]?\s*ибо\s*([1-9])/i);
-  const targetGroup = String(payload.target_group || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
+  const rawTargetGroup = String(payload.target_group || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
+  // Voice transcription often turns "24-ИБО3" into the shorthand "24.3".
+  const shortYargauGroup = rawTargetGroup.match(/^(\d{2})[.\-]([1-9])$/);
+  const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest)
+    ? shortYargauGroup[1] + "-ИБО" + shortYargauGroup[2]
+    : rawTargetGroup;
   const websiteIntent = payload.intent === "research_website" || payload.intent === "website_research"
     || (/(?:распис|пары|занят|групп)/i.test(normalizedRequest)
       && /(?:сайт|интернет|страниц|онлайн|яргау|универ|посмотр|найди|обнови|проверь|открой|зайди)/i.test(normalizedRequest));
@@ -731,7 +736,8 @@ async function handleText(chatId: number, userId: number, text: string) {
         failureStage = "извлечение содержимого сайта";
         const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
         sourceWarnings.push(...(extracted.warnings || []));
-        if (targetGroup && !extracted.text.toLocaleLowerCase("ru").includes(targetGroup.toLocaleLowerCase("ru"))) continue;
+        const normalizeGroupKey = (value: string) => value.toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/[^a-zа-я0-9]/gi, "");
+        if (targetGroup && !normalizeGroupKey(extracted.text).includes(normalizeGroupKey(targetGroup))) continue;
         failureStage = "распознавание расписания";
         const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
         const normalized = normalizeScheduleEntries(parsed);
