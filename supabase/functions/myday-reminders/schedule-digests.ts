@@ -126,3 +126,22 @@ export function getHomeworkPromptAt(data: AnyRecord, date: string, referenceDate
   const minute = String(totalMinutes % 60).padStart(2, "0");
   return { date: targetDate, time: hour + ":" + minute };
 }
+
+
+export function isWithinDeliveryWindow(
+  currentDate: string,
+  currentTime: string,
+  targetDate: string,
+  targetTime: string,
+  graceMinutes = 2
+): boolean {
+  if (currentDate !== targetDate) return false;
+  const parse = (value: string) => {
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return NaN;
+    return Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
+  };
+  const current = parse(currentTime);
+  const target = parse(targetTime);
+  const grace = Math.max(0, Math.min(10, Math.floor(graceMinutes)));
+  return Number.isFinite(current) && Number.isFinite(target) && current >= target && current <= target + grace;
+}
