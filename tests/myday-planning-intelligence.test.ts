@@ -1,4 +1,4 @@
-import { buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, getFocusTasks, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
+import { buildPrepCard, buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, getFocusTasks, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
 
 Deno.test("task duration uses explicit user estimate before heuristic", () => {
   if (estimateTaskMinutes({title:"Курсовая", estimateMinutes:75}) !== 75) throw new Error("Explicit estimate should win.");
@@ -47,4 +47,19 @@ Deno.test("weekly review uses doneAt and ignores unrelated updatedAt changes", (
     {title:"Edited but completed earlier",status:2,updatedAt:"2026-11-28",doneAt:"2026-11-10"}
   ], "2026-11-29");
   if (review.completed !== 1) throw new Error("Weekly review should count completion dates, not arbitrary edit timestamps.");
+});
+
+Deno.test("preparation card gathers homework and related tasks by subject", () => {
+  const card = buildPrepCard({
+    subjects: [{id:"s1",name:"Теплотехника"}],
+    hw: [
+      {subj:"s1",title:"Решить задачу",due:"2026-11-30",status:0},
+      {subj:"s2",title:"Чужой предмет",status:0}
+    ],
+    tasks: [{title:"Повторить теплотехнику",due:"2026-12-01",status:0}],
+    events: [{title:"Консультация по теплотехнике",date:"2026-12-02",time:"12:00"}]
+  }, "Теплотехника", "2026-11-29");
+  if (card.homework.length !== 1 || card.tasks.length !== 1 || card.events.length !== 1) {
+    throw new Error("Preparation card should collect relevant homework, tasks and upcoming events.");
+  }
 });
