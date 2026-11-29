@@ -1,4 +1,4 @@
-import { buildPrepCard, buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, getFocusTasks, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
+import { buildPrepCard, buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
 
 Deno.test("task duration uses explicit user estimate before heuristic", () => {
   if (estimateTaskMinutes({title:"Курсовая", estimateMinutes:75}) !== 75) throw new Error("Explicit estimate should win.");
@@ -61,5 +61,12 @@ Deno.test("preparation card gathers homework and related tasks by subject", () =
   }, "Теплотехника", "2026-11-29");
   if (card.homework.length !== 1 || card.tasks.length !== 1 || card.events.length !== 1) {
     throw new Error("Preparation card should collect relevant homework, tasks and upcoming events.");
+  }
+});
+
+Deno.test("brain dump separates likely tasks events and notes without persisting", () => {
+  const result = organizeBrainDump("Сдать лабораторную до пятницы\\nВстреча завтра в 15:00\\nИдея для проекта");
+  if (result.tasks.length !== 1 || result.events.length !== 1 || result.notes.length !== 1) {
+    throw new Error("Brain dump should classify lines into three preview groups.");
   }
 });
