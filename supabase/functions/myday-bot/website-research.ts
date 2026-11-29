@@ -52,22 +52,39 @@ export async function researchWebsite(query: string, preferredUrl = "") {
   if (!urls.length || !preferredUrl) {
     const searchUrl = new URL("https://html.duckduckgo.com/html/");
     searchUrl.searchParams.set("q", query);
+    const addSearchResults = (html: string) => {
+      // Search engines change markup frequently. Extract result anchors without
+      // depending on the order of class/href attributes or quote style.
+      for (const match of html.matchAll(/<a\b([^>]*?)href\s*=\s*(["'])(.*?)\2([^>]*)>/gis)) {
+        const attrs = match[1] + " " + match[4];
+        if (!/(result__a|result|b_algo|organic)/i.test(attrs)) continue;
+        const href = decodeHtml(match[3]);
+        let candidate = href;
+        try { const u = new URL(href); candidate = u.searchParams.get("uddg") || u.searchParams.get("url") || href; } catch { /* relative result links are ignored */ }
+        const parsed = safePublicUrl(candidate);
+        if (parsed && !/duckduckgo|bing\.com|google\./i.test(parsed.hostname) &&
+          !urls.some((x) => x.hostname === parsed.hostname && x.pathname === parsed.pathname)) urls.push(parsed);
+        if (urls.length >= 8) break;
+      }
+    };
     try {
       const result = await fetchText(searchUrl);
-      const html = new TextDecoder().decode(result.bytes);
-      for (const match of html.matchAll(/<a\b[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>/gi)) {
-        const href = decodeHtml(match[1]);
-        let candidate = href;
-        try { const u = new URL(href); candidate = u.searchParams.get("uddg") || href; } catch { /* use as-is */ }
-        const parsed = safePublicUrl(candidate);
-        if (parsed && !urls.some((x) => x.hostname === parsed.hostname && x.pathname === parsed.pathname)) urls.push(parsed);
-        if (urls.length >= 5) break;
-      }
-    } catch (error) { console.warn("MYDAY web search unavailable:", error); }
+      addSearchResults(new TextDecoder().decode(result.bytes));
+    } catch (error) { console.warn("MYDAY DuckDuckGo search unavailable:", error); }
+    // A second independent search source helps when a university blocks or changes
+    // DuckDuckGo's HTML response.
+    if (urls.length < 2) {
+      try {
+        const bing = new URL("https://www.bing.com/search");
+        bing.searchParams.set("q", query);
+        const result = await fetchText(bing);
+        addSearchResults(new TextDecoder().decode(result.bytes));
+      } catch (error) { console.warn("MYDAY Bing search unavailable:", error); }
+    }
   }
   const resources: Array<{url:string; filename:string; mime:string; bytes:Uint8Array}> = [];
   const seen = new Set<string>();
-  for (const pageUrl of urls.slice(0, 4)) {
+  for (const pageUrl of urls.slice(0, 8)) {
     try {
       const page = await fetchText(pageUrl);
       const type = page.type.toLowerCase();
@@ -85,15 +102,18 @@ export async function researchWebsite(query: string, preferredUrl = "") {
         seen.add(page.url);
         resources.push({url:page.url,filename:"website.html",mime:"text/html",bytes:page.bytes});
       }
-      const linkedResources = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+      const linkedResources = [...html.matchAll(/<a\b([^>]*?)href\s*=\s*(["'])(.*?)\2([^>]*)>([\s\S]*?)<\/a>/gi)]
         .map((match) => {
-          const label = (htmlText(match[2]) + " " + (match[0].match(/\btitle=["']([^"']+)["']/i)?.[1] || "")).slice(0,240);
-          const link = safePublicUrl(decodeHtml(match[1]), page.url);
+          const attrs = match[1] + " " + match[4];
+          const label = (htmlText(match[5]) + " " + (attrs.match(/\b(?:title|aria-label|download)=["']([^"']+)["']/i)?.[1] || "")).slice(0,300);
+          const link = safePublicUrl(decodeHtml(match[3]), page.url);
           if (!link) return null;
           const pathAndLabel = (label + " " + link.pathname).toLocaleLowerCase("ru");
-          const hasDocumentExtension = /\.(?:pdf|xlsx|xlsm|xls|docx|doc|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(link.pathname + link.search);
-          const scheduleRoute = /распис|schedule|timetable/i.test(pathAndLabel);
-          if (!hasDocumentExtension && !scheduleRoute) return null;
+          const hasDocumentExtension = /\.(?:pdf|xlsx|xlsm|xls|docx|doc|csv|tsv|odt|pptx|rtf|jpg|jpeg|png|webp)(?:$|[?#])/i.test(link.pathname + link.search);
+          const scheduleRoute = /распис|schedule|timetable|учебн|групп|занят/i.test(pathAndLabel);
+          const downloadAttribute = /\bdownload\b/i.test(attrs);
+          const dataResource = /\b(?:data-url|data-href|data-file|data-download)=["'][^"']+/i.test(attrs);
+          if (!hasDocumentExtension && !scheduleRoute && !downloadAttribute && !dataResource) return null;
           let score = 0;
           if (/расписание учебных занятий|расписание занятий|учебное расписание/.test(pathAndLabel)) score += 35;
           if (/очная форма|очно форма|для очной/.test(pathAndLabel)) score += 25;
@@ -101,6 +121,8 @@ export async function researchWebsite(query: string, preferredUrl = "") {
           if (/\.(?:xlsx?|xlsm)(?:$|[?#])/i.test(link.pathname + link.search)) score += 22;
           if (/электронное расписание|schedule-public|timetable/.test(pathAndLabel)) score += 18;
           if (/промежуточн|аттестаци|консультац|практик/.test(pathAndLabel)) score -= 45;
+          if (/\b(?:download|скачать|файл|документ)\b/i.test(label + " " + attrs)) score += 12;
+          if (/\.(?:pdf|docx?|xlsx?|xlsm|csv|tsv)$/i.test(link.pathname)) score += 8;
           return { link, score };
         })
         .filter((item): item is {link:URL;score:number} => !!item)
@@ -115,10 +137,17 @@ export async function researchWebsite(query: string, preferredUrl = "") {
         const link = src ? safePublicUrl(decodeHtml(src), page.url) : null;
         return link ? {link,alt} : null;
       }).filter((x): x is {link:URL;alt:string} => !!x);
+      // Some university portals put the actual file URL in data-* attributes,
+      // script-generated JSON, or absolute URLs rather than normal anchors.
+      const hiddenUrls = [...html.matchAll(/(?:https?:\\/\\/[^"'\\s<>]+|(?:href|src|url|file|downloadUrl)\\s*[:=]\\s*["']([^"'<>]+))/gi)]
+        .map((m) => decodeHtml(m[1] || m[0]).replace(/\\\\u0026/gi, "&"))
+        .map((value) => safePublicUrl(value, page.url))
+        .filter((x): x is URL => !!x && /\\.(?:pdf|xlsx?|xlsm|docx?|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(x.pathname + x.search));
       const candidates = [
-        ...linkedResources.slice(0, 10).map((x) => ({link:x.link,kind:"document"})),
-        ...embeddedFrames.slice(0, 3).map((link) => ({link,kind:"page"})),
-        ...imageLinks.slice(0, 5).map((x) => ({link:x.link,kind:"image"}))
+        ...linkedResources.slice(0, 16).map((x) => ({link:x.link,kind:"document"})),
+        ...embeddedFrames.slice(0, 5).map((link) => ({link,kind:"page"})),
+        ...imageLinks.slice(0, 8).map((x) => ({link:x.link,kind:"image"})),
+        ...hiddenUrls.slice(0, 12).map((link) => ({link,kind:"document"}))
       ];
       for (const item of candidates) {
         const { link } = item;
@@ -136,5 +165,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       }
     } catch (error) { console.warn("MYDAY page fetch failed:", pageUrl.toString(), error); }
   }
-  return resources;
+  // Keep the strongest resources first, but retain multiple independent formats
+  // so the caller can fall back if the first file is empty, protected, or unrelated.
+  return resources.slice(0, 32);
 }
