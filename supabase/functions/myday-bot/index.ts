@@ -471,16 +471,16 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
-  const prepRequest = cmd.match(/^(?:\/prepare\\s+|подготовь\\s+к\\s+|подготовка\\s+к\\s+)(.+)$/i);
+  const prepRequest = cmd.match(/^(?:\/prepare\s+|подготовь\s+к\s+|подготовка\s+к\s+)(.+)$/i);
   if (prepRequest) {
     const card = buildPrepCard(p.data, prepRequest[1], today);
     const lines = ["📚 <b>Подготовка: " + escapeHtml(card.subject) + "</b>"];
-    if (card.homework.length) lines.push("<b>Домашняя работа</b>\\n" + card.homework.map((x: AnyRecord, i: number) => (i + 1) + ". " + escapeHtml(x.title) + (x.due ? " · до " + x.due : "")).join("\\n"));
-    if (card.tasks.length) lines.push("<b>Связанные задачи</b>\\n" + card.tasks.map((x: AnyRecord, i: number) => (i + 1) + ". " + escapeHtml(x.title) + (x.due ? " · до " + x.due : "")).join("\\n"));
-    if (card.events.length) lines.push("<b>Ближайшие события</b>\\n" + card.events.map((x: AnyRecord) => "• " + escapeHtml(x.title) + " · " + x.date + (x.time ? " в " + x.time : "")).join("\\n"));
+    if (card.homework.length) lines.push("<b>Домашняя работа</b>\n" + card.homework.map((x: AnyRecord, i: number) => (i + 1) + ". " + escapeHtml(x.title) + (x.due ? " · до " + x.due : "")).join("\n"));
+    if (card.tasks.length) lines.push("<b>Связанные задачи</b>\n" + card.tasks.map((x: AnyRecord, i: number) => (i + 1) + ". " + escapeHtml(x.title) + (x.due ? " · до " + x.due : "")).join("\n"));
+    if (card.events.length) lines.push("<b>Ближайшие события</b>\n" + card.events.map((x: AnyRecord) => "• " + escapeHtml(x.title) + " · " + x.date + (x.time ? " в " + x.time : "")).join("\n"));
     if (lines.length === 1) lines.push("В сохранённых данных пока нет связанных заданий или событий.");
     lines.push("Карточка собрана из MYDAY. Ничего не менял.");
-    await send(chatId, lines.join("\\n\\n"));
+    await send(chatId, lines.join("\n\n"));
     return;
   }
   if (/^\/(?:focus|фокус)\b/i.test(cmd) || /^(?:что главное|на ч[её]м сосредоточиться|помоги выбрать главное)\??$/i.test(cmd)) {
