@@ -180,7 +180,7 @@ export async function extractScheduleDocument(
     return { text: text.slice(0, 45000), format: "PowerPoint", warnings: [] };
   }
   if (ext === "html" || ext === "htm" || /text\/html/i.test(mime)) {
-    const raw = decodeText(bytes).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|div|li|tr|h[1-6])\s*>/gi, "\n").replace(/<[^>]+>/g, " ");
+    const raw = decodeText(bytes).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<\/(td|th)\s*>/gi, "\t").replace(/<\/(p|div|li|tr|h[1-6])\s*>/gi, "\n").replace(/<[^>]+>/g, " ");
     const text = decodeXml(raw).replace(/&nbsp;/g, " ").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
     if (!text) throw new Error("В HTML-файле не найден текст.");
     return { text: text.slice(0, 45000), format: "HTML", warnings: [] };
