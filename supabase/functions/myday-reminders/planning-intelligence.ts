@@ -37,6 +37,20 @@ export function splitTaskIntoSteps(title: string): string[] {
   return ["Уточнить результат и требования", "Выполнить основную часть", "Проверить и завершить"];
 }
 
+export function getFocusTasks(tasks: AnyRecord[], today: string, limit = 3): AnyRecord[] {
+  return (Array.isArray(tasks) ? tasks : [])
+    .filter((task) => Number(task.status || 0) !== 2)
+    .map((task) => {
+      const due = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(task.due || "")) ? String(task.due) : "";
+      const days = due ? Math.round((Date.parse(due + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / 86400000) : 999;
+      const priority = Math.max(0, Math.min(2, Number(task.prio ?? 1)));
+      const score = (days < 0 ? 100 : days === 0 ? 80 : days <= 2 ? 55 : days <= 7 ? 30 : 0) + priority * 12;
+      return { title: String(task.title || "Задача"), due, days, priority, score, estimateMinutes: estimateTaskMinutes(task) };
+    })
+    .sort((a, b) => b.score - a.score || a.estimateMinutes - b.estimateMinutes)
+    .slice(0, Math.max(1, Math.min(5, limit)));
+}
+
 export function buildWeeklyReview(tasks: AnyRecord[], today: string): AnyRecord {
   const weekStart = new Date(today + "T12:00:00Z");
   weekStart.setUTCDate(weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7));
@@ -45,7 +59,7 @@ export function buildWeeklyReview(tasks: AnyRecord[], today: string): AnyRecord 
   endDate.setUTCDate(endDate.getUTCDate() + 6);
   const end = endDate.toISOString().slice(0, 10);
   const list = Array.isArray(tasks) ? tasks : [];
-  const completed = list.filter((task) => Number(task.status || 0) === 2 && String(task.completedAt || task.updatedAt || "").slice(0, 10) >= start && String(task.completedAt || task.updatedAt || "").slice(0, 10) <= end);
+  const completed = list.filter((task) => Number(task.status || 0) === 2 && String(task.doneAt || task.completedAt || "").slice(0, 10) >= start && String(task.completedAt || task.updatedAt || "").slice(0, 10) <= end);
   const open = list.filter((task) => Number(task.status || 0) !== 2);
   const overdue = open.filter((task) => /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) && String(task.due) < today);
   const upcoming = open.filter((task) => /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) && String(task.due) >= today && String(task.due) <= end);
