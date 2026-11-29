@@ -68,6 +68,16 @@ function shiftDate(date: string, days: number): string {
   return value.toISOString().slice(0, 10);
 }
 
+function safeTimezone(value: unknown): string {
+  const timezone = String(value || "Europe/Moscow");
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: timezone });
+    return timezone;
+  } catch {
+    return "Europe/Moscow";
+  }
+}
+
 function validClock(value: unknown): value is string {
   return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
@@ -205,7 +215,7 @@ Deno.serve(async (request: Request) => {
         // Daily plan and post-class homework check use the same idempotent delivery ledger
         // as task reminders, so a cron retry cannot send duplicate messages.
         const settings = profile.data?.settings || {};
-        const timezone = String(settings.timezone || "Europe/Moscow");
+        const timezone = safeTimezone(settings.timezone);
         if (settings.notif !== false && settings.notifications?.study !== false) {
           const local = localClock(now, timezone);
           const morning = validClock(settings.morning) ? settings.morning : "07:30";
