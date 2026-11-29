@@ -481,7 +481,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const websiteContext = pending?.kind === "website_context" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 ? pending : null;
   let websiteSourceUrl = "";
   if (websiteContext) {
-    websiteSourceUrl = (cmd.match(/https?:\\/\\/[^\\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
+    websiteSourceUrl = (cmd.split(/\\s+/).find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
     if (!websiteSourceUrl) {
       const t = cmd.toLocaleLowerCase("ru");
       const urls = Array.isArray(websiteContext.resourceUrls) ? websiteContext.resourceUrls : [];
