@@ -500,6 +500,36 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const storedHistory = Array.isArray(p.data.botState?.chatHistory) && Date.now() - Number(p.data.botState?.historyUpdatedAt || 0) < 14 * 24 * 60 * 60 * 1000 ? p.data.botState.chatHistory : [];
   const chatHistory: Array<{ role: "user" | "assistant"; content: string }> = storedHistory.filter((x: AnyRecord) => (x.role === "user" || x.role === "assistant") && typeof x.content === "string").slice(-10);
+  if (pending?.kind === "schedule_import" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 && groupCorrection) {
+    try {
+      const sourceUrl = String(pending.sourceUrl || "");
+      if (!sourceUrl) throw new Error("Не сохранилась ссылка на исходный файл.");
+      await send(chatId, "Понял исправление. Перепроверяю расписание для группы " + escapeHtml(groupCorrection) + "…");
+      const resource = await fetchWebsiteResource(sourceUrl);
+      const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
+      const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, groupCorrection);
+      const normalized = normalizeScheduleEntries(parsed);
+      if (!normalized.entries.length) {
+        await send(chatId, "В этом источнике не нашёл расписание группы " + escapeHtml(groupCorrection) + ". Старый вариант пока не добавлен. Напиши правильный вуз или пришли другую ссылку.");
+        return;
+      }
+      pending.entries = normalized.entries;
+      pending.group = groupCorrection;
+      pending.sourceName = String(resource.filename || pending.sourceName || "сайт") + " · " + groupCorrection;
+      pending.warnings = [...(extracted.warnings || []), ...(parsed.warnings || []), ...(normalized.warnings || [])].slice(0, 12);
+      pending.createdAt = Date.now();
+      p.data.botState = { ...(p.data.botState || {}), pending };
+      await saveProfile(userId, p.data, p.baseData);
+      const weekUnknown = pending.entries.some((x: AnyRecord) => x.weekType === "unknown");
+      await send(chatId, scheduleImportMessage(pending), weekUnknown
+        ? [[{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }], [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]]
+        : [[{ text: "Да, верно, добавить", callback_data: "schedule_import_confirm" }], [{ text: "Отмена", callback_data: "schedule_import_cancel" }]]);
+    } catch (error) {
+      console.error("MYDAY schedule group correction failed:", error);
+      await send(chatId, "Не смог перепроверить эту группу в исходном файле. Ничего не добавлял. Можешь указать другой вуз или отправить ссылку на расписание.");
+    }
+    return;
+  }
   if (pending?.kind === "event_details" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000) {
     if (isCancellation(cmd)) {
       p.data.botState = { ...(p.data.botState || {}), pending: null };
@@ -833,7 +863,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       ]);
     } else {
       await send(chatId, summary, [
-        [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+        [{ text: "Да, верно, добавить", callback_data: "schedule_import_confirm" }],
         [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
       ]);
     }
