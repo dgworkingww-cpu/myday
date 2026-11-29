@@ -727,7 +727,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     const id = cmd.replace(/^\/done\s+/i, "").trim();
     const t = (p.data.tasks || []).find((x: AnyRecord) => String(x.id) === id);
     if (!t) { await send(chatId, "Не нашёл такую задачу."); return; }
-    t.status = 2; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Отметил выполненной: <b>" + escapeHtml(t.title) + "</b>."); return;
+    t.status = 2; t.doneAt = today; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Отметил выполненной: <b>" + escapeHtml(t.title) + "</b>."); return;
   }
 
   // Explicit whole-app deletion is a separate destructive operation, never a fuzzy task delete.
@@ -1077,7 +1077,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     }
     const task = candidates[0];
     if (payload.intent === "complete") {
-      task.status = 2; await saveProfile(userId, p.data, p.baseData);
+      task.status = 2; task.doneAt = today; await saveProfile(userId, p.data, p.baseData);
       await send(chatId, "✓ Отметил выполненной: <b>" + escapeHtml(task.title) + "</b>."); return;
     }
     if (payload.intent === "delete") {
@@ -1107,7 +1107,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     const candidates = items.filter((x: AnyRecord) => Number(x.status || 0) !== 2 && String(x.title || "").toLocaleLowerCase("ru").includes(query));
     if (candidates.length !== 1) { await send(chatId, candidates.length ? "Нашёл несколько похожих заданий: " + candidates.slice(0, 8).map((x: AnyRecord) => "«" + escapeHtml(x.title) + "»").join(", ") : "Не нашёл такое домашнее задание. Проверь /homework."); return; }
     const hw = candidates[0];
-    if (payload.intent === "complete_homework") { hw.status = 2; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Отметил домашнюю работу выполненной: <b>" + escapeHtml(hw.title) + "</b>."); return; }
+    if (payload.intent === "complete_homework") { hw.status = 2; hw.doneAt = today; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Отметил домашнюю работу выполненной: <b>" + escapeHtml(hw.title) + "</b>."); return; }
     if (payload.intent === "delete_homework") {
       await send(chatId, "Удалить домашнее задание <b>" + escapeHtml(hw.title) + "</b>?", [[{ text: "Удалить задание", callback_data: "homework_delete_confirm:" + hw.id }, { text: "Отмена", callback_data: "homework_delete_cancel:" + hw.id }]]);
       return;
@@ -1324,7 +1324,7 @@ async function handleCallback(q: AnyRecord) {
   }
   const task = (p.data.tasks || []).find((x: AnyRecord) => String(x.id) === id);
   if (!task) { await send(chatId, "Эта задача уже не найдена."); return; }
-  if (action === "done" || action === "complete") { task.status = 2; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
+  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = today; await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
   else if (action === "tomorrow") { task.due = shiftDate(isoToday(p.data.settings?.timezone || TZ), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
   else if (action === "delete") { await send(chatId, "Точно удалить <b>" + escapeHtml(task.title) + "</b>?", [[{ text: "Да, удалить", callback_data: "delete_confirm:" + id }, { text: "Не удалять", callback_data: "delete_cancel:" + id }]]); }
   else if (action === "delete_confirm") { p.data.tasks = (p.data.tasks || []).filter((x: AnyRecord) => String(x.id) !== id); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Удалил задачу: <b>" + escapeHtml(task.title) + "</b>"); }
