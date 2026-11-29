@@ -478,16 +478,17 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   // Preserve structured event details between short follow-up messages.
   const pending = p.data.botState?.pending;
-  const websiteContext = pending?.kind === "website_context" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 ? pending : null;
-  let websiteSourceUrl = "";
-  if (websiteContext) {
-    websiteSourceUrl = (cmd.split(" ").find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
-    if (!websiteSourceUrl) {
-      const t = cmd.toLocaleLowerCase("ru");
-      const urls = Array.isArray(websiteContext.resourceUrls) ? websiteContext.resourceUrls : [];
-      const index = /треть|3-я|3ю|третью/.test(t) ? 2 : /перв|1-я|1ю|первую/.test(t) ? 0 : /втор|2-я|2ю|вторую/.test(t) ? 1 : -1;
-      if (index >= 0) websiteSourceUrl = String(urls[index] || "");
-    }
+  const storedWebsiteContext = pending?.kind === "website_context" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 ? pending : null;
+  // Reuse a saved search only for explicit follow-ups, never for a new university request.
+  const followUpUrl = (cmd.split(/\\s+/).find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
+  const followUpOrdinal = /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\\s*(?:ссылк|файл|документ)/i.test(cmd);
+  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal) ? storedWebsiteContext : null;
+  let websiteSourceUrl = followUpUrl;
+  if (websiteContext && !websiteSourceUrl && followUpOrdinal) {
+    const t = cmd.toLocaleLowerCase("ru");
+    const urls = Array.isArray(websiteContext.resourceUrls) ? websiteContext.resourceUrls : [];
+    const index = /треть|3-ю|3ю/.test(t) ? 2 : /четверт|4-ю/.test(t) ? 3 : /перв|1-ю/.test(t) ? 0 : /втор|2-ю/.test(t) ? 1 : -1;
+    if (index >= 0) websiteSourceUrl = String(urls[index] || "");
   }
   const storedHistory = Array.isArray(p.data.botState?.chatHistory) && Date.now() - Number(p.data.botState?.historyUpdatedAt || 0) < 14 * 24 * 60 * 60 * 1000 ? p.data.botState.chatHistory : [];
   const chatHistory: Array<{ role: "user" | "assistant"; content: string }> = storedHistory.filter((x: AnyRecord) => (x.role === "user" || x.role === "assistant") && typeof x.content === "string").slice(-10);
@@ -736,8 +737,9 @@ async function handleText(chatId: number, userId: number, text: string) {
       return;
     }
     const explicitUrl = String(payload.website_url || cmd.match(/https?:\/\/[^\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
-    const siteQuery = String(websiteContext?.searchQuery || payload.website_query || cmd).trim();
-    const isYargau = /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest + " " + siteQuery);
+    const siteQuery = String(websiteContext?.searchQuery || cmd || payload.website_query || "").trim();
+    // Only explicit YARGAU names select its known page; "university" is not a domain.
+    const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest + " " + siteQuery);
     const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
     const searchQuery = [siteQuery, targetGroup, "расписание занятий"].filter(Boolean).join(" ");
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
