@@ -1,7 +1,7 @@
 // MYDAY server-side reminder dispatcher.
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
-import { buildDailyPlanMessage, getHomeworkPromptAt } from "./schedule-digests.ts";
+import { buildDailyPlanMessage, getHomeworkPromptAt, isWithinDeliveryWindow } from "./schedule-digests.ts";
 
 type AnyRecord = Record<string, any>;
 
@@ -219,7 +219,7 @@ Deno.serve(async (request: Request) => {
         if (settings.notif !== false && settings.notifications?.study !== false) {
           const local = localClock(now, timezone);
           const morning = validClock(settings.morning) ? settings.morning : "07:30";
-          if (local.time >= morning) {
+          if (isWithinDeliveryWindow(local.date, local.time, local.date, morning)) {
             const morningAt = localDateTimeToIso(local.date, morning, timezone);
             const plan = buildDailyPlanMessage(profile.data || {}, local.date, local.date);
             const result = await deliverDigest(
@@ -236,7 +236,7 @@ Deno.serve(async (request: Request) => {
             getHomeworkPromptAt(profile.data || {}, yesterday, local.date)
           ].filter((item): item is { date: string; time: string } => !!item && item.date === local.date);
           const homeworkPrompt = homeworkCandidates.sort((a, b) => a.time.localeCompare(b.time))[0];
-          if (homeworkPrompt && local.time >= homeworkPrompt.time) {
+          if (homeworkPrompt && isWithinDeliveryWindow(local.date, local.time, homeworkPrompt.date, homeworkPrompt.time)) {
             const promptAt = localDateTimeToIso(homeworkPrompt.date, homeworkPrompt.time, timezone);
             const prompt = "📝 <b>Домашнее задание после занятий</b>\n\nПрошёл установленный интервал после последней пары. Что задали? Напиши или отправь голосовое сообщение, а я помогу разнести задания по предметам.";
             const result = await deliverDigest(
