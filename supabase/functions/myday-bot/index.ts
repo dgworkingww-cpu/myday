@@ -463,7 +463,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
   const reminderTimezone = String(p.data.settings?.timezone || TZ);
-  const hasReminderRequest = /напомни(?:ть)?\\b|напоминани[ея]\\b/i.test(cmd);
+  const hasReminderRequest = /напомни(?:ть)?|напоминани[ея]/i.test(cmd);
   const reminderAt = hasReminderRequest ? parseReminderAt(cmd, reminderTimezone) : "";
   if (hasReminderRequest && !reminderAt) {
     await send(chatId, "На какое время поставить напоминание? Например: «через полчаса», «завтра в 10:00» или «сегодня в 18:30».");
