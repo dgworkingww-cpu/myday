@@ -490,7 +490,11 @@ async function handleText(chatId: number, userId: number, text: string) {
   const groupCorrectionMatch = cmd.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
     || cmd.match(/(\d{2})\s*[.,-]\s*([1-9])/);
   const groupCorrection = groupCorrectionMatch ? groupCorrectionMatch[1] + "-ИБО" + groupCorrectionMatch[2] : "";
-  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext : null;
+  const institutionCorrection = cmd.match(/^(?:вуз|университет|сайт|другой вуз)\\s*[:\\-]\\s*(.+)$/i);
+  const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext
+    : (pending?.kind === "schedule_import" && institutionCorrection
+      ? { ...pending, kind: "website_context", targetGroup: pending.group || "", searchQuery: institutionCorrection[1].trim(), resourceUrls: [] }
+      : null);
   let websiteSourceUrl = followUpUrl;
   if (websiteContext && !websiteSourceUrl && followUpOrdinal) {
     const t = cmd.toLocaleLowerCase("ru");
@@ -767,7 +771,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest)
     ? shortYargauGroup[1] + "-ИБО" + shortYargauGroup[2]
     : rawTargetGroup;
-  const websiteIntent = Boolean(websiteContext && (websiteSourceUrl || groupCorrection)) || payload.intent === "research_website" || payload.intent === "website_research"
+  const websiteIntent = Boolean(websiteContext && (websiteSourceUrl || groupCorrection || institutionCorrection)) || payload.intent === "research_website" || payload.intent === "website_research"
     || (/(?:распис|пары|занят|групп)/i.test(normalizedRequest)
       && /(?:сайт|интернет|страниц|онлайн|яргау|универ|посмотр|найди|обнови|проверь|открой|зайди)/i.test(normalizedRequest));
   if (websiteIntent) {
