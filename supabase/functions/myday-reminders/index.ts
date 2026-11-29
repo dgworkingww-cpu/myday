@@ -1,5 +1,6 @@
 // MYDAY server-side reminder dispatcher.
 import { buildDailyPlanMessage, buildHomeworkPromptMessage, getDailyPlanAt, getHomeworkPromptAt, getLocalDateTime, hasConfiguredStudySchedule, isStudyNotificationEnabled, shiftIsoDate, zonedDateTimeToIso } from "./schedule-digests.ts";
+import { buildReleaseNotificationMessage } from "./release-notifications.ts";
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
 type AnyRecord = Record<string, any>;
@@ -108,7 +109,8 @@ Deno.serve(async (request: Request) => {
     if (!expected || supplied.length < 32 || supplied !== expected) return json({ error: "Unauthorized" }, 401);
 
     const now = Date.now();
-    let scanned = 0, delivered = 0, failed = 0, skipped = 0;
+    let scanned = 0, delivered = 0, failed = 0, skipped = 0, releaseUpdatesSent = 0;
+    const updateOptOut = new Set<number>();
     const pageSize = 500;
 
     for (let offset = 0; offset < 10000; offset += pageSize) {
@@ -122,6 +124,7 @@ Deno.serve(async (request: Request) => {
         if (!Number.isSafeInteger(telegramId) || telegramId <= 0) continue;
         const data = profile.data || {};
         const settings = data.settings || {};
+        if (settings.notifications?.updates === false) updateOptOut.add(telegramId);
         let timezone = String(settings.timezone || "Europe/Moscow");
         try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }); } catch { timezone = "Europe/Moscow"; }
         const localNow = getLocalDateTime(new Date(now), timezone);
@@ -199,7 +202,35 @@ Deno.serve(async (request: Request) => {
       if (profiles.length < pageSize) break;
     }
 
-    return json({ ok: true, scanned, delivered, failed, skipped, checkedAt: new Date().toISOString() });
+    // User-facing release notes are queued by the database migration trigger.
+    // Send in small batches to respect Telegram's broadcast rate limits.
+    try {
+      const releases = await db("rpc/myday_claim_release_deliveries", "POST", { p_limit: 25 }) as AnyRecord[];
+      for (const release of Array.isArray(releases) ? releases : []) {
+        const telegramId = Number(release.telegram_id);
+        try {
+          if (updateOptOut.has(telegramId)) {
+            await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: true, p_error: null });
+            skipped++;
+            continue;
+          }
+          await telegramSendText(telegramId, buildReleaseNotificationMessage(String(release.title || ''), String(release.message || '')));
+          await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: true, p_error: null });
+          delivered++;
+          releaseUpdatesSent++;
+          await new Promise((resolve) => setTimeout(resolve, 40));
+        } catch (error) {
+          failed++;
+          try {
+            await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: false, p_error: String(error) });
+          } catch (_) {}
+        }
+      }
+    } catch (_) {
+      failed++;
+    }
+
+    return json({ ok: true, scanned, delivered, failed, skipped, releaseUpdatesSent, checkedAt: new Date().toISOString() });
   } catch (error) {
     return json({ error: String(error).slice(0, 800) }, 500);
   }
