@@ -75,18 +75,33 @@ export async function researchWebsite(query: string, preferredUrl = "") {
         seen.add(page.url);
         resources.push({url:page.url,filename:"website.html",mime:"text/html",bytes:page.bytes});
       }
-      for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-        const label = htmlText(match[2]).slice(0,180);
-        const link = safePublicUrl(decodeHtml(match[1]), page.url);
-        if (!link || !/\.(?:pdf|xlsx|xls|docx|doc|csv)(?:$|[?#])/i.test(link.pathname + link.search) &&
-          !/распис|schedule|excel|таблиц/i.test(label)) continue;
+      const linkedResources = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+        .map((match) => {
+          const label = htmlText(match[2]).slice(0,180);
+          const link = safePublicUrl(decodeHtml(match[1]), page.url);
+          if (!link) return null;
+          const pathAndLabel = (label + " " + link.pathname).toLocaleLowerCase("ru");
+          const hasDocumentExtension = /\.(?:pdf|xlsx|xls|docx|doc|csv)(?:$|[?#])/i.test(link.pathname + link.search);
+          if (!hasDocumentExtension && !/распис|schedule|excel|таблиц/i.test(label)) return null;
+          let score = 0;
+          if (/расписание учебных занятий|расписание занятий/.test(pathAndLabel)) score += 30;
+          if (/очная форма|очно форма|для очной/.test(pathAndLabel)) score += 25;
+          if (/2026.?2027|26.?27/.test(pathAndLabel)) score += 18;
+          if (/\.xlsx?(?:$|[?#])/.test(link.pathname + link.search)) score += 22;
+          if (/электронное расписание|schedule-public/.test(pathAndLabel)) score += 16;
+          if (/промежуточн|аттестаци|консультац|практик/.test(pathAndLabel)) score -= 45;
+          return { link, score };
+        })
+        .filter((item): item is {link:URL;score:number} => !!item)
+        .sort((a,b) => b.score - a.score);
+      for (const item of linkedResources.slice(0, 8)) {
+        const { link } = item;
         if (seen.has(link.toString())) continue;
         seen.add(link.toString());
         try {
           const file = await fetchText(link);
           resources.push({url:file.url,filename:new URL(file.url).pathname.split("/").pop() || "document",mime:file.type,bytes:file.bytes});
         } catch { /* inaccessible link: continue with other resources */ }
-        if (resources.length >= 8) break;
       }
     } catch (error) { console.warn("MYDAY page fetch failed:", pageUrl.toString(), error); }
   }
