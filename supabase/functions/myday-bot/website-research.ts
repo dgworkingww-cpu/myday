@@ -88,7 +88,7 @@ export async function researchWebsite(query: string, preferredUrl = "") {
           if (/расписание учебных занятий|расписание занятий|учебное расписание/.test(pathAndLabel)) score += 35;
           if (/очная форма|очно форма|для очной/.test(pathAndLabel)) score += 25;
           if (/2026.?2027|26.?27/.test(pathAndLabel)) score += 18;
-          if /\.(?:xlsx?|xlsm)(?:$|[?#])/i.test(link.pathname + link.search)) score += 22;
+          if (/\.(?:xlsx?|xlsm)(?:$|[?#])/i.test(link.pathname + link.search)) score += 22;
           if (/электронное расписание|schedule-public|timetable/.test(pathAndLabel)) score += 18;
           if (/промежуточн|аттестаци|консультац|практик/.test(pathAndLabel)) score -= 45;
           return { link, score };
