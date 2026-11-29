@@ -122,7 +122,7 @@ export function buildDailyPlanMessage(data: AnyRecord, date: string, referenceDa
   if (schedule.length) {
     sections.push("📚 <b>Занятия</b>");
     for (const item of schedule) {
-      const time = item.s && item.e ? String(item.s) + "–" + String(item.e) + " · " : "";
+      const time = item.s && item.e ? escapeHtml(item.s) + "–" + escapeHtml(item.e) + " · " : "";
       const room = item.room ? " · ауд. " + escapeHtml(item.room) : "";
       sections.push("• " + time + escapeHtml(item.subj || "Занятие") + room);
     }
