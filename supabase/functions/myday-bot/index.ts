@@ -736,7 +736,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       await send(chatId, "Понял, ищем расписание. Какую группу проверить? Например: 24-ИБО3.");
       return;
     }
-    const explicitUrl = String(payload.website_url || cmd.match(/https?:\/\/[^\s]+/i)?.[0] || "").replace(/[),.!?]+$/, "");
+    const explicitUrl = String(cmd.match(/https?:\/\/[^\s]+/i)?.[0] || (websiteContext ? payload.website_url || "" : "")).replace(/[),.!?]+$/, "");
     const siteQuery = String(websiteContext?.searchQuery || cmd || payload.website_query || "").trim();
     // Only explicit YARGAU names select its known page; "university" is not a domain.
     const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest + " " + siteQuery);
