@@ -725,7 +725,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   const rawTargetGroup = String(payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
   // Voice transcription often turns "24-ИБО3" into the shorthand "24.3".
   const shortYargauGroup = rawTargetGroup.match(/^(\d{2})[.\-]([1-9])$/);
-  const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz|универ/i.test(normalizedRequest)
+  const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest)
     ? shortYargauGroup[1] + "-ИБО" + shortYargauGroup[2]
     : rawTargetGroup;
   const websiteIntent = Boolean(websiteContext && websiteSourceUrl) || payload.intent === "research_website" || payload.intent === "website_research"
