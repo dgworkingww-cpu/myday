@@ -147,17 +147,17 @@ window.vSched = function () {
   const space = schedSpace === 'work' ? 'work' : 'study';
   const week = space === 'work' ? 'work' : (st === 'odd' || st === 'even' ? st : wk());
   const bucket = scheduleBucket(space, week);
-  const days = [1, 2, 3, 4, 5, 6];
+  const days = [1, 2, 3, 4, 5, 6, 0];
   const list = (bucket[sd] || []).slice().sort((a, b) => a.s.localeCompare(b.s));
   const todayDay = new Date().getDay();
-  const counts = days.map(d => (bucket[d] || []).length);
   const monday = new Date();
   monday.setHours(12, 0, 0, 0);
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  const dayHtml = days.map(d => {
+  const dayHtml = days.map((d, index) => {
     const date = new Date(monday);
-    date.setDate(monday.getDate() + d - 1);
-    return '<button class="day-pill ' + (sd === d ? 'on ' : '') + (todayDay === d ? 'today' : '') + '" type="button" aria-pressed="' + (sd === d) + '" onclick="sd=' + d + ';render()"><strong>' + ['', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d] + '</strong><small>' + date.getDate() + '</small>' + (counts[d - 1] ? '<i class="day-dot" aria-hidden="true"></i>' : '') + '</button>';
+    date.setDate(monday.getDate() + index);
+    const count = (bucket[d] || []).length;
+    return '<button class="day-pill ' + (sd === d ? 'on ' : '') + (todayDay === d ? 'today' : '') + '" type="button" aria-pressed="' + (sd === d) + '" aria-label="' + DAYS[d] + ', ' + count + ' записей" onclick="sd=' + d + ';render()"><strong>' + ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d] + '</strong><small>' + date.getDate() + '</small>' + (count ? '<i class="day-dot" aria-hidden="true"></i>' : '') + '</button>';
   }).join('');
   return '<main class="page">' + mydayHeader('Расписание', space === 'study' ? 'Учёба · ' + wkName(week) : 'Рабочий график, каждую неделю', true, true) +
     '<div class="segmented"><button class="seg-btn ' + (space === 'study' ? 'on' : '') + '" type="button" onclick="schedSpace=\'study\';st=null;render()">Учёба</button><button class="seg-btn ' + (space === 'work' ? 'on' : '') + '" type="button" onclick="schedSpace=\'work\';st=\'work\';render()">Работа</button></div>' +
