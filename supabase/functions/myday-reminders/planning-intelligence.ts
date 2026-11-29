@@ -65,3 +65,33 @@ export function buildWeeklyReview(tasks: AnyRecord[], today: string): AnyRecord 
   const upcoming = open.filter((task) => /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) && String(task.due) >= today && String(task.due) <= end);
   return { start, end, completed: completed.length, open: open.length, overdue: overdue.length, upcoming: upcoming.length };
 }
+
+export function buildPrepCard(data: AnyRecord, query: string, today: string): AnyRecord {
+  const needle = String(query || "").trim().toLocaleLowerCase("ru");
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  const subject = subjects.find((item) => {
+    const name = String(item.name || "").toLocaleLowerCase("ru");
+    return name && (name.includes(needle) || needle.includes(name));
+  });
+  const subjectId = subject ? String(subject.id) : "";
+  const matches = (value: unknown) => {
+    const title = String(value || "").toLocaleLowerCase("ru");
+    return needle.length >= 3 && title.includes(needle);
+  };
+  const homework = (Array.isArray(data.hw) ? data.hw : [])
+    .filter((item) => Number(item.status || 0) !== 2 && ((subjectId && String(item.subj) === subjectId) || matches(item.title)))
+    .sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")))
+    .slice(0, 8)
+    .map((item) => ({ title: String(item.title || "Задание"), due: String(item.due || "") }));
+  const tasks = (Array.isArray(data.tasks) ? data.tasks : [])
+    .filter((item) => Number(item.status || 0) !== 2 && (matches(item.title) || matches(item.cat)))
+    .sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")))
+    .slice(0, 6)
+    .map((item) => ({ title: String(item.title || "Задача"), due: String(item.due || "") }));
+  const events = (Array.isArray(data.events) ? data.events : [])
+    .filter((item) => String(item.date || "") >= today && (matches(item.title) || matches(item.type)))
+    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")) || String(a.time || "").localeCompare(String(b.time || "")))
+    .slice(0, 4)
+    .map((item) => ({ title: String(item.title || "Событие"), date: String(item.date || ""), time: String(item.time || "") }));
+  return { subject: subject ? String(subject.name) : String(query).trim(), homework, tasks, events };
+}
