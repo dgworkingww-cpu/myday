@@ -642,13 +642,13 @@ async function handleText(chatId: number, userId: number, text: string) {
     && /(?:сайт|интернет|страниц|онлайн)/i.test(cmd)
     && /(?:распис|групп)/i.test(cmd);
   if (websiteScheduleRequest) {
-    const groupMatch = cmd.match(/(\\d{2})\\s*[-– ]?\\s*ИБО\\s*([1-9])/i);
+    const groupMatch = cmd.match(/(\d{2})\s*[-– ]?\s*ИБО\s*([1-9])/i);
     const targetGroup = groupMatch ? groupMatch[1] + "-ИБО" + groupMatch[2] : "";
     if (!targetGroup) {
       await send(chatId, "Понял, нужно найти расписание на сайте. Напиши полное обозначение группы, например «24-ИБО3».");
       return;
     }
-    const explicitUrl = cmd.match(/https?:\\/\\/[^\\s]+/i)?.[0]?.replace(/[),.!?]+$/, "") || "";
+    const explicitUrl = cmd.match(/https?:\/\/[^\s]+/i)?.[0]?.replace(/[),.!?]+$/, "") || "";
     const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(cmd);
     const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/division/31-dev-cdk" : "");
     const searchQuery = cmd + " " + targetGroup + " расписание занятий";
@@ -676,8 +676,8 @@ async function handleText(chatId: number, userId: number, text: string) {
     candidates.sort((a, b) => b.entries.length - a.entries.length);
     const best = candidates[0];
     if (!best) {
-      const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\\n");
-      await send(chatId, "Нашёл сайт, но не смог достоверно извлечь расписание группы " + escapeHtml(targetGroup) + ". Возможно, расписание открывается только после входа в личный кабинет или файл недоступен для автоматического чтения." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + "\\n\\nНичего не добавлял. Если сайт требует авторизацию, понадобится публичная ссылка на файл или выгрузка расписания.");
+      const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\n");
+      await send(chatId, "Нашёл сайт, но не смог достоверно извлечь расписание группы " + escapeHtml(targetGroup) + ". Возможно, расписание открывается только после входа в личный кабинет или файл недоступен для автоматического чтения." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + "\n\nНичего не добавлял. Если сайт требует авторизацию, понадобится публичная ссылка на файл или выгрузка расписания.");
       return;
     }
     const pendingImport = {
@@ -693,9 +693,9 @@ async function handleText(chatId: number, userId: number, text: string) {
     latest.data.botState = { ...(latest.data.botState || {}), pending: pendingImport };
     await saveProfile(userId, latest.data, latest.baseData);
     const unknownWeeks = best.entries.some((x: AnyRecord) => x.weekType === "unknown");
-    const summary = scheduleImportMessage(pendingImport) + "\\nИсточник: " + escapeHtml(best.url);
+    const summary = scheduleImportMessage(pendingImport) + "\nИсточник: " + escapeHtml(best.url);
     if (unknownWeeks) {
-      await send(chatId, summary + "\\n\\nДля части занятий не удалось определить тип недели. Выбери вариант:", [
+      await send(chatId, summary + "\n\nДля части занятий не удалось определить тип недели. Выбери вариант:", [
         [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
         [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
       ]);
