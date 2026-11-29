@@ -77,30 +77,51 @@ export async function researchWebsite(query: string, preferredUrl = "") {
       }
       const linkedResources = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
         .map((match) => {
-          const label = htmlText(match[2]).slice(0,180);
+          const label = (htmlText(match[2]) + " " + (match[0].match(/\btitle=["']([^"']+)["']/i)?.[1] || "")).slice(0,240);
           const link = safePublicUrl(decodeHtml(match[1]), page.url);
           if (!link) return null;
           const pathAndLabel = (label + " " + link.pathname).toLocaleLowerCase("ru");
-          const hasDocumentExtension = /\.(?:pdf|xlsx|xls|docx|doc|csv)(?:$|[?#])/i.test(link.pathname + link.search);
-          if (!hasDocumentExtension && !/распис|schedule|excel|таблиц/i.test(label)) return null;
+          const hasDocumentExtension = /\.(?:pdf|xlsx|xlsm|xls|docx|doc|csv|tsv|odt|pptx|rtf)(?:$|[?#])/i.test(link.pathname + link.search);
+          const scheduleRoute = /распис|schedule|timetable/i.test(pathAndLabel);
+          if (!hasDocumentExtension && !scheduleRoute) return null;
           let score = 0;
-          if (/расписание учебных занятий|расписание занятий/.test(pathAndLabel)) score += 30;
+          if (/расписание учебных занятий|расписание занятий|учебное расписание/.test(pathAndLabel)) score += 35;
           if (/очная форма|очно форма|для очной/.test(pathAndLabel)) score += 25;
           if (/2026.?2027|26.?27/.test(pathAndLabel)) score += 18;
-          if (/\.xlsx?(?:$|[?#])/.test(link.pathname + link.search)) score += 22;
-          if (/электронное расписание|schedule-public/.test(pathAndLabel)) score += 16;
+          if /\.(?:xlsx?|xlsm)(?:$|[?#])/i.test(link.pathname + link.search)) score += 22;
+          if (/электронное расписание|schedule-public|timetable/.test(pathAndLabel)) score += 18;
           if (/промежуточн|аттестаци|консультац|практик/.test(pathAndLabel)) score -= 45;
           return { link, score };
         })
         .filter((item): item is {link:URL;score:number} => !!item)
         .sort((a,b) => b.score - a.score);
-      for (const item of linkedResources.slice(0, 8)) {
+      const embeddedFrames = [...html.matchAll(/<(?:iframe|frame)\b[^>]*src=["']([^"']+)["']/gi)]
+        .map((m) => safePublicUrl(decodeHtml(m[1]), page.url))
+        .filter((x): x is URL => !!x);
+      const imageLinks = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => {
+        const tag = m[0];
+        const src = tag.match(/\b(?:src|data-src|data-original)=["']([^"']+)["']/i)?.[1];
+        const alt = tag.match(/\b(?:alt|title)=["']([^"']+)["']/i)?.[1] || "";
+        const link = src ? safePublicUrl(decodeHtml(src), page.url) : null;
+        return link ? {link,alt} : null;
+      }).filter((x): x is {link:URL;alt:string} => !!x);
+      const candidates = [
+        ...linkedResources.slice(0, 10).map((x) => ({link:x.link,kind:"document"})),
+        ...embeddedFrames.slice(0, 3).map((link) => ({link,kind:"page"})),
+        ...imageLinks.slice(0, 5).map((x) => ({link:x.link,kind:"image"}))
+      ];
+      for (const item of candidates) {
         const { link } = item;
         if (seen.has(link.toString())) continue;
         seen.add(link.toString());
         try {
           const file = await fetchText(link);
-          resources.push({url:file.url,filename:new URL(file.url).pathname.split("/").pop() || "document",mime:file.type,bytes:file.bytes});
+          const finalUrl = new URL(file.url);
+          const ext = finalUrl.pathname.split(".").pop()?.toLowerCase() || "";
+          const mime = file.type.toLowerCase();
+          const isImage = mime.startsWith("image/") || ["jpg","jpeg","png","webp","tif","tiff","bmp"].includes(ext);
+          const filename = finalUrl.pathname.split("/").pop() || (isImage ? "schedule-image.jpg" : "document");
+          resources.push({url:file.url,filename,mime:file.type,bytes:file.bytes});
         } catch { /* inaccessible link: continue with other resources */ }
       }
     } catch (error) { console.warn("MYDAY page fetch failed:", pageUrl.toString(), error); }
