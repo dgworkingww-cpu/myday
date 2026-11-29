@@ -6,6 +6,7 @@ import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
+import { buildWeeklyReview, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -470,6 +471,31 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
+  if (/^\\/review\\b/i.test(cmd) || /(?:итоги|обзор) недели|как прошла неделя/i.test(cmd)) {
+    const review = buildWeeklyReview(Array.isArray(p.data.tasks) ? p.data.tasks : [], today);
+    await send(chatId,
+      "📊 <b>Твой обзор недели</b>\\n" +
+      "🗓 " + review.start + " — " + review.end + "\\n\\n" +
+      "✅ Выполнено за неделю: <b>" + review.completed + "</b>\\n" +
+      "📌 Открытых задач: <b>" + review.open + "</b>\\n" +
+      "⚠️ Просрочено: <b>" + review.overdue + "</b>\\n" +
+      "⏳ Срок на этой неделе: <b>" + review.upcoming + "</b>\\n\\n" +
+      "Это обзор текущих записей, без оценок и нравоучений."
+    );
+    return;
+  }
+  const splitRequest = cmd.match(/^(?:разбей|разложи|распиши по шагам)\\s+(.+)$/i);
+  if (splitRequest) {
+    const steps = splitTaskIntoSteps(splitRequest[1]);
+    if (!steps.length) {
+      await send(chatId, "Напиши, какую задачу нужно разбить на этапы.");
+      return;
+    }
+    await send(chatId, "🧩 <b>План выполнения</b>\\n<b>" + escapeHtml(splitRequest[1]) + "</b>\\n\\n" +
+      steps.map((step, index) => (index + 1) + ". " + escapeHtml(step)).join("\\n") +
+      "\\n\\nПока это предложение. В список задач ничего не добавлял.");
+    return;
+  }
   const reminderTimezone = String(p.data.settings?.timezone || TZ);
   const hasReminderRequest = /напомни(?:ть)?|напоминани[ея]/i.test(cmd);
   const reminderAt = hasReminderRequest ? parseReminderAt(cmd, reminderTimezone) : "";
