@@ -77,7 +77,7 @@ function escapeHtml(value: unknown): string {
 
 export function hasConfiguredStudySchedule(data: AnyRecord): boolean {
   const sched = data.sched || {};
-  const buckets = [sched.odd, sched.even, sched.fixed, sched.work, ...(Object.values(sched.cycle || {})), ...(Object.values(sched.dates || {}))];
+  const buckets = [sched.odd, sched.even, sched.fixed, ...(Object.values(sched.cycle || {})), ...(Object.values(sched.dates || {}))];
   return buckets.some((bucket: any) => bucket && Object.values(bucket).some((day: any) => Array.isArray(day) && day.length > 0));
 }
 
