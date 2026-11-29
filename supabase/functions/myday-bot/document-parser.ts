@@ -168,7 +168,7 @@ export async function extractScheduleDocument(
     const book = XLSX.read(bytes, { type: "array", cellDates: true, dense: false });
     const chunks = book.SheetNames.slice(0, 30).map((name) => {
       const sheet = book.Sheets[name];
-      return "ЛИСТ: " + name + "\n" + XLSX.utils.sheet_to_csv(sheet, { FS: "\t", RS: "\n", blankrows: false, defval: "" });
+      return "ЛИСТ: " + name + "\n" + XLSX.utils.sheet_to_csv(sheet, { FS: "\t", RS: "\n", blankrows: false });
     }).filter((part) => part.trim());
     if (!chunks.length) throw new Error("В Excel-файле не найдены заполненные ячейки.");
     if (book.SheetNames.length > 30) warnings.push("Обработаны первые 30 листов Excel.");
