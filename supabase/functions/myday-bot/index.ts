@@ -433,8 +433,8 @@ function scheduleImportMessage(pending: AnyRecord): string {
   });
   const more = entries.length > 35 ? "\n…и ещё " + (entries.length - 35) + " занятий." : "";
   const warnings = (pending.warnings || []).slice(0, 8).map((x: string) => "⚠️ " + escapeHtml(x)).join("\n");
-  const identity = (pending.institution || pending.group) ? "\\nПроверь, правильно ли понял: " + (pending.institution ? "сайт/вуз — " + escapeHtml(pending.institution) : "") + (pending.institution && pending.group ? "; " : "") + (pending.group ? "группа — " + escapeHtml(pending.group) : "") + "." : "";
-  return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\\nФайл: " + escapeHtml(pending.sourceName || "документ") + identity + "\\n\\n" + lines.join("\\n") + more + (warnings ? "\\n\\n" + warnings : "") + "\\n\\nЕсли вуз или группа указаны неверно, напиши исправление. Пока ничего не добавлено.";
+  const identity = (pending.institution || pending.group) ? "\nПроверь, правильно ли понял: " + (pending.institution ? "сайт/вуз — " + escapeHtml(pending.institution) : "") + (pending.institution && pending.group ? "; " : "") + (pending.group ? "группа — " + escapeHtml(pending.group) : "") + "." : "";
+  return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\nФайл: " + escapeHtml(pending.sourceName || "документ") + identity + "\n\n" + lines.join("\n") + more + (warnings ? "\n\n" + warnings : "") + "\n\nЕсли вуз или группа указаны неверно, напиши исправление. Пока ничего не добавлено.";
 }
 function applyScheduleImport(data: AnyRecord, entries: AnyRecord[]) {
   data.sched = data.sched || {};
@@ -487,8 +487,8 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Accept a corrected group code as a follow-up to a failed timetable search.
   // "БОТ" is a common voice transcription error for "ИБО"; we normalize it
   // only as a proposal and explicitly show the result before import.
-  const groupCorrectionMatch = cmd.match(/(\\d{2})\\s*(?:[-–.,]\\s*|\\s+)?(?:и\\s*)?(?:ибо|бот)\\s*[-– ]?\\s*([1-9])/i)
-    || cmd.match(/(\\d{2})\\s*[.,-]\\s*([1-9])/);
+  const groupCorrectionMatch = cmd.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
+    || cmd.match(/(\d{2})\s*[.,-]\s*([1-9])/);
   const groupCorrection = groupCorrectionMatch ? groupCorrectionMatch[1] + "-ИБО" + groupCorrectionMatch[2] : "";
   const websiteContext = storedWebsiteContext && (followUpUrl || followUpOrdinal || groupCorrection) ? storedWebsiteContext : null;
   let websiteSourceUrl = followUpUrl;
@@ -730,8 +730,8 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   // Natural-language website requests, classified by AI with a local fallback.
   const normalizedRequest = cmd.toLocaleLowerCase("ru").replace(/ё/g, "е");
-  const inferredGroup = normalizedRequest.match(/(\\d{2})\\s*[-– ]?\\s*ибо\\s*([1-9])/i);
-  const rawTargetGroup = String(groupCorrection || payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\\s+/g, "");
+  const inferredGroup = normalizedRequest.match(/(\d{2})\s*[-– ]?\s*ибо\s*([1-9])/i);
+  const rawTargetGroup = String(groupCorrection || payload.target_group || websiteContext?.targetGroup || (inferredGroup ? inferredGroup[1] + "-ИБО" + inferredGroup[2] : "")).toUpperCase().replace(/\s+/g, "");
   // Voice transcription often turns "24-ИБО3" into the shorthand "24.3".
   const shortYargauGroup = rawTargetGroup.match(/^(\d{2})[.\-]([1-9])$/);
   const targetGroup = shortYargauGroup && /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest)
@@ -765,19 +765,19 @@ async function handleText(chatId: number, userId: number, text: string) {
           failureStage = "извлечение данных с рабочего сайта";
           const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
           if (!extracted.text.trim()) continue;
-          researchParts.push("ИСТОЧНИК: " + resource.url + "\\n" + extracted.text.slice(0, 14000));
+          researchParts.push("ИСТОЧНИК: " + resource.url + "\n" + extracted.text.slice(0, 14000));
         } catch (error) {
           researchWarnings.push(String(resource.filename || resource.url) + ": " + String(error).slice(0, 180));
         }
       }
       if (!researchParts.length) {
-        const links = resources.slice(0, 6).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\\n");
-        await send(chatId, "Нашёл сайт, но пока не смог извлечь из него данные. Ничего не сохранял." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + (researchWarnings.length ? "\\n\\n" + researchWarnings.map(escapeHtml).join("\\n") : "") + "\\n\\nУточни, какие именно данные нужны: цены, контакты, характеристики, документы или что-то другое.");
+        const links = resources.slice(0, 6).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\n");
+        await send(chatId, "Нашёл сайт, но пока не смог извлечь из него данные. Ничего не сохранял." + (links ? "\n\nЧто удалось открыть:\n" + links : "") + (researchWarnings.length ? "\n\n" + researchWarnings.map(escapeHtml).join("\n") : "") + "\n\nУточни, какие именно данные нужны: цены, контакты, характеристики, документы или что-то другое.");
         return;
       }
       failureStage = "анализ данных рабочего сайта";
-      const summary = await analyzeGeneralDocumentWithAI(researchParts.join("\\n\\n").slice(0, 65000), today, userId, cmd);
-      await send(chatId, "<b>Нашёл данные на сайте</b>\\n\\n" + escapeHtml(summary) + (researchWarnings.length ? "\\n\\nНе удалось обработать:\\n" + researchWarnings.slice(0, 5).map((x) => "• " + escapeHtml(x)).join("\\n") : "") + "\\n\\nИсточники:\\n" + resources.slice(0, 8).map((x: AnyRecord) => "• " + escapeHtml(String(x.url))).join("\\n") + "\\n\\nПока ничего не сохранял. Напиши, что из этого добавить в MYDAY: задачу или заметку.");
+      const summary = await analyzeGeneralDocumentWithAI(researchParts.join("\n\n").slice(0, 65000), today, userId, cmd);
+      await send(chatId, "<b>Нашёл данные на сайте</b>\n\n" + escapeHtml(summary) + (researchWarnings.length ? "\n\nНе удалось обработать:\n" + researchWarnings.slice(0, 5).map((x) => "• " + escapeHtml(x)).join("\n") : "") + "\n\nИсточники:\n" + resources.slice(0, 8).map((x: AnyRecord) => "• " + escapeHtml(String(x.url))).join("\n") + "\n\nПока ничего не сохранял. Напиши, что из этого добавить в MYDAY: задачу или заметку.");
       return;
     }
     const candidates: AnyRecord[] = [];
