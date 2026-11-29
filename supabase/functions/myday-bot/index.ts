@@ -474,26 +474,26 @@ async function handleText(chatId: number, userId: number, text: string) {
   if (/^\/review\b/i.test(cmd) || /(?:итоги|обзор) недели|как прошла неделя/i.test(cmd)) {
     const review = buildWeeklyReview(Array.isArray(p.data.tasks) ? p.data.tasks : [], today);
     await send(chatId,
-      "📊 <b>Твой обзор недели</b>\\n" +
-      "🗓 " + review.start + " — " + review.end + "\\n\\n" +
-      "✅ Выполнено за неделю: <b>" + review.completed + "</b>\\n" +
-      "📌 Открытых задач: <b>" + review.open + "</b>\\n" +
-      "⚠️ Просрочено: <b>" + review.overdue + "</b>\\n" +
-      "⏳ Срок на этой неделе: <b>" + review.upcoming + "</b>\\n\\n" +
+      "📊 <b>Твой обзор недели</b>\n" +
+      "🗓 " + review.start + " — " + review.end + "\n\n" +
+      "✅ Выполнено за неделю: <b>" + review.completed + "</b>\n" +
+      "📌 Открытых задач: <b>" + review.open + "</b>\n" +
+      "⚠️ Просрочено: <b>" + review.overdue + "</b>\n" +
+      "⏳ Срок на этой неделе: <b>" + review.upcoming + "</b>\n\n" +
       "Это обзор текущих записей, без оценок и нравоучений."
     );
     return;
   }
-  const splitRequest = cmd.match(/^(?:разбей|разложи|распиши по шагам)\\s+(.+)$/i);
+  const splitRequest = cmd.match(/^(?:разбей|разложи|распиши по шагам)\s+(.+)$/i);
   if (splitRequest) {
     const steps = splitTaskIntoSteps(splitRequest[1]);
     if (!steps.length) {
       await send(chatId, "Напиши, какую задачу нужно разбить на этапы.");
       return;
     }
-    await send(chatId, "🧩 <b>План выполнения</b>\\n<b>" + escapeHtml(splitRequest[1]) + "</b>\\n\\n" +
+    await send(chatId, "🧩 <b>План выполнения</b>\n<b>" + escapeHtml(splitRequest[1]) + "</b>\n\n" +
       steps.map((step, index) => (index + 1) + ". " + escapeHtml(step)).join("\n") +
-      "\\n\\nПока это предложение. В список задач ничего не добавлял.");
+      "\n\nПока это предложение. В список задач ничего не добавлял.");
     return;
   }
   const reminderTimezone = String(p.data.settings?.timezone || TZ);
@@ -509,8 +509,8 @@ async function handleText(chatId: number, userId: number, text: string) {
   const pending = p.data.botState?.pending;
   const storedWebsiteContext = pending?.kind === "website_context" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 ? pending : null;
   // Reuse a saved search only for explicit follow-ups, never for a new university request.
-  const followUpUrl = (cmd.split(/\\s+/).find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
-  const followUpOrdinal = /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\\s*(?:ссылк|файл|документ)/i.test(cmd);
+  const followUpUrl = (cmd.split(/\s+/).find((part) => part.startsWith("http://") || part.startsWith("https://")) || "").replace(/[),.!?]+$/, "");
+  const followUpOrdinal = /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\s*(?:ссылк|файл|документ)/i.test(cmd);
   // Accept a corrected group code as a follow-up to a failed timetable search.
   // "БОТ" is a common voice transcription error for "ИБО"; we normalize it
   // only as a proposal and explicitly show the result before import.
@@ -746,8 +746,8 @@ async function handleText(chatId: number, userId: number, text: string) {
     && /(?:работ|смен|график|простав|постав|добав|запиш)/i.test(cmd);
   if (asksForRotation) {
     const months = "января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря";
-    const anchorMatch = cmd.match(new RegExp("(?:с|начиная с|старт)\\s+(\\d{1,2}\\s+(?:" + months + "))", "i"));
-    const endMatch = cmd.match(new RegExp("до\\s+(\\d{1,2}\\s+(?:" + months + "))", "i"));
+    const anchorMatch = cmd.match(new RegExp("(?:с|начиная с|старт)\s+(\\d{1,2}\s+(?:" + months + "))", "i"));
+    const endMatch = cmd.match(new RegExp("до\s+(\\d{1,2}\s+(?:" + months + "))", "i"));
     const anchorDate = anchorMatch ? parseRussianMonthDate(anchorMatch[1], today) : shiftDate(today, 1);
     const endDate = endMatch ? parseRussianMonthDate(endMatch[1], today) : "";
     if (!validDate(anchorDate) || !validDate(endDate) || endDate < anchorDate) {
