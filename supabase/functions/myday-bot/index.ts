@@ -745,7 +745,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
     failureStage = "поиск и открытие сайта";
     const directPath = explicitUrl ? new URL(explicitUrl).pathname.toLowerCase() : "";
-    const directDocument = [".xlsx", ".xls", ".xlsm", ".pdf", ".doc", ".docx", ".csv", ".odt", ".rtf"].some((ext) => directPath.endsWith(ext));
+    const directDocument = [".xlsx", ".xls", ".xlsm", ".xlsb", ".pdf", ".doc", ".docx", ".csv", ".tsv", ".pptx", ".odt", ".rtf", ".txt"].some((ext) => directPath.endsWith(ext));
     const resources = directDocument ? [await fetchWebsiteResource(explicitUrl)] : await researchWebsite(searchQuery, preferredUrl);
     const candidates: AnyRecord[] = [];
     const sourceWarnings: string[] = [];
