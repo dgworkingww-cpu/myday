@@ -6,7 +6,7 @@ import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
-import { buildPrepCard, buildWeeklyReview, getFocusTasks, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
+import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -471,6 +471,30 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const p = await getProfile(userId);
   const today = isoToday(p.data.settings?.timezone || TZ);
+  const brainPending = p.data.botState?.pending;
+  if (/^(?:\\/dump|разгрузи голову|выгрузи мысли)$/i.test(cmd)) {
+    p.data.botState = { ...(p.data.botState || {}), pending: { kind: "brain_dump_input", createdAt: Date.now() } };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "🧠 <b>Разгружаем голову</b>\\n\\nОтправь одним сообщением всё, что крутится в голове. Можно списком, голосом или обычным текстом. Я разложу это на задачи, события и заметки, покажу черновик и только потом спрошу, сохранять ли его.");
+    return;
+  }
+  if (brainPending?.kind === "brain_dump_input" && Date.now() - Number(brainPending.createdAt || 0) < 60 * 60 * 1000 && !/^\\//.test(cmd)) {
+    if (isCancellation(cmd)) {
+      p.data.botState = { ...(p.data.botState || {}), pending: null };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, "Остановил. Ничего не сохранял.");
+      return;
+    }
+    const organized = organizeBrainDump(cmd);
+    const format = (title: string, values: string[]) => values.length ? "<b>" + title + "</b>\\n" + values.map((x, i) => (i + 1) + ". " + escapeHtml(x)).join("\\n") : "";
+    const preview = [format("Задачи-кандидаты", organized.tasks), format("События-кандидаты", organized.events), format("Заметки", organized.notes)].filter(Boolean);
+    p.data.botState = { ...(p.data.botState || {}), pending: { kind: "brain_dump_confirm", raw: cmd.slice(0, 5000), createdAt: Date.now() } };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "🧠 <b>Вот что получилось</b>\\n\\n" + preview.join("\\n\\n") + "\\n\\nЭто предварительная сортировка. Пока ничего не сохранено.", [
+      [{ text: "Сохранить как заметку", callback_data: "brain_dump_confirm" }, { text: "Не сохранять", callback_data: "brain_dump_cancel" }]
+    ]);
+    return;
+  }
   const prepRequest = cmd.match(/^(?:\/prepare\s+|подготовь\s+к\s+|подготовка\s+к\s+)(.+)$/i);
   if (prepRequest) {
     const card = buildPrepCard(p.data, prepRequest[1], today);
@@ -1191,6 +1215,25 @@ async function handleCallback(q: AnyRecord) {
   if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
   if (q.message?.chat?.type !== "private") return;
   const p = await getProfile(userId), parts = data.split(":"), action = parts[0], id = parts.slice(1).join(":");
+  if (action === "brain_dump_confirm" || action === "brain_dump_cancel") {
+    const pending = p.data.botState?.pending;
+    if (pending?.kind !== "brain_dump_confirm" || Date.now() - Number(pending.createdAt || 0) > 60 * 60 * 1000) {
+      await send(chatId, "Черновик уже истёк. Ничего не сохранял.");
+      return;
+    }
+    if (action === "brain_dump_cancel") {
+      p.data.botState = { ...(p.data.botState || {}), pending: null };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, "Черновик удалён. Ничего не сохранено.");
+      return;
+    }
+    p.data.inbox = Array.isArray(p.data.inbox) ? p.data.inbox : [];
+    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(p.data.settings?.timezone || TZ) });
+    p.data.botState = { ...(p.data.botState || {}), pending: null };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "✓ Сохранил исходный список в заметки MYDAY. Задачи и события автоматически не создавал.");
+    return;
+  }
   if (action === "clear_all_confirm" || action === "clear_all_cancel") {
     const pending = p.data.botState?.pending;
     if (pending?.kind !== "clear_all" || Date.now() - Number(pending.createdAt || 0) > 30 * 60 * 1000) {
