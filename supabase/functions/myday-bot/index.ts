@@ -2,6 +2,7 @@
 // Receives private bot messages, writes into the same per-user profile as the Mini App.
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
+import { researchWebsite } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
@@ -390,12 +391,12 @@ async function analyzeGeneralDocumentWithAI(documentText: string, today: string,
     return String(data.choices?.[0]?.message?.content || "Не удалось получить анализ документа.").slice(0, 6000);
   } finally { clearTimeout(timeout); }
 }
-async function parseScheduleDocumentWithAI(documentText: string, today: string, userId: number): Promise<AnyRecord> {
+async function parseScheduleDocumentWithAI(documentText: string, today: string, userId: number, targetGroup = ""): Promise<AnyRecord> {
   const apiKey = Deno.env.get("GROQ_API_KEY");
   if (!apiKey) throw new Error("Для разбора расписания из документов не настроен GROQ_API_KEY.");
   if (!await consumeAiQuota(userId, today)) throw new Error("MYDAY_AI_DAILY_LIMIT");
   const prompt = [
-    "Ты — модуль точного извлечения расписания занятий из документа для MYDAY. Сегодня " + today + ".",
+    "Ты — модуль точного извлечения расписания занятий из документа для MYDAY. Сегодня " + today + "." + (targetGroup ? " Извлеки ТОЛЬКО расписание учебной группы " + targetGroup + "; полностью игнорируй строки и блоки других групп." : ""),
     "Верни только JSON: {entries:[{weekday,start,end,subject,room,teacher,weekType,confidence}],warnings:[...]}",
     "weekday — число: 1 понедельник, 2 вторник, 3 среда, 4 четверг, 5 пятница, 6 суббота. Воскресенье не добавляй, если в документе оно не указано как учебный день.",
     "start и end — строго HH:MM в 24-часовом формате. Если время не читается или неполное, не добавляй эту строку. Не выдумывай длительность пары.",
@@ -636,6 +637,77 @@ async function handleText(chatId: number, userId: number, text: string) {
     return scheduleItemsForDate(p.data, date).map((x: AnyRecord) => date + " " + x.kind + ": " + x.title + " " + x.start + (x.end ? "–" + x.end : ""));
   }).flat().slice(0, 60);
   const profileContext = "Предметы: " + (subjects.join("; ") || "не указаны") + "\nОткрытые задачи: " + (openTaskNames.join("; ") || "нет") + "\nДомашняя работа: " + (openHomeworkNames.join("; ") || "нет") + "\nПредстоящие события: " + (upcomingEvents.join("; ") || "нет") + "\nРасписание учёбы и работы на 7 дней: " + (upcomingSchedule.join("; ") || "не заполнено");
+  // Website research: understand a natural-language request to visit a site and import a group's timetable.
+  const websiteScheduleRequest = /(?:зайди|зайти|открой|посмотри|найди|поищи|проверь)/i.test(cmd)
+    && /(?:сайт|интернет|страниц|онлайн)/i.test(cmd)
+    && /(?:распис|групп)/i.test(cmd);
+  if (websiteScheduleRequest) {
+    const groupMatch = cmd.match(/(\\d{2})\\s*[-– ]?\\s*ИБО\\s*([1-9])/i);
+    const targetGroup = groupMatch ? groupMatch[1] + "-ИБО" + groupMatch[2] : "";
+    if (!targetGroup) {
+      await send(chatId, "Понял, нужно найти расписание на сайте. Напиши полное обозначение группы, например «24-ИБО3».");
+      return;
+    }
+    const explicitUrl = cmd.match(/https?:\\/\\/[^\\s]+/i)?.[0]?.replace(/[),.!?]+$/, "") || "";
+    const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(cmd);
+    const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/division/31-dev-cdk" : "");
+    const searchQuery = cmd + " " + targetGroup + " расписание занятий";
+    await send(chatId, "🔎 Ищу актуальное расписание " + escapeHtml(targetGroup) + " на сайте. Проверю документы и таблицы, а не только заголовки страницы.");
+    failureStage = "поиск и открытие сайта";
+    const resources = await researchWebsite(searchQuery, preferredUrl);
+    const candidates: AnyRecord[] = [];
+    const sourceWarnings: string[] = [];
+    for (const resource of resources.slice(0, 8)) {
+      try {
+        failureStage = "извлечение содержимого сайта";
+        const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
+        sourceWarnings.push(...(extracted.warnings || []));
+        if (!extracted.text.toLocaleLowerCase("ru").includes(targetGroup.toLocaleLowerCase("ru"))) continue;
+        failureStage = "распознавание расписания выбранной группы";
+        const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
+        const normalized = normalizeScheduleEntries(parsed);
+        if (normalized.entries.length) {
+          candidates.push({ url: resource.url, filename: resource.filename, entries: normalized.entries, warnings: [...(parsed.warnings || []), ...normalized.warnings] });
+        }
+      } catch (error) {
+        sourceWarnings.push("Не удалось обработать " + String(resource.filename || resource.url) + ": " + String(error).slice(0, 160));
+      }
+    }
+    candidates.sort((a, b) => b.entries.length - a.entries.length);
+    const best = candidates[0];
+    if (!best) {
+      const links = resources.slice(0, 5).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\\n");
+      await send(chatId, "Нашёл сайт, но не смог достоверно извлечь расписание группы " + escapeHtml(targetGroup) + ". Возможно, расписание открывается только после входа в личный кабинет или файл недоступен для автоматического чтения." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + "\\n\\nНичего не добавлял. Если сайт требует авторизацию, понадобится публичная ссылка на файл или выгрузка расписания.");
+      return;
+    }
+    const pendingImport = {
+      kind: "schedule_import",
+      entries: best.entries,
+      warnings: [...sourceWarnings, ...(best.warnings || [])].slice(0, 12),
+      sourceName: String(best.filename || "сайт") + " · " + targetGroup,
+      sourceUrl: best.url,
+      group: targetGroup,
+      createdAt: Date.now()
+    };
+    const latest = await getProfile(userId);
+    latest.data.botState = { ...(latest.data.botState || {}), pending: pendingImport };
+    await saveProfile(userId, latest.data, latest.baseData);
+    const unknownWeeks = best.entries.some((x: AnyRecord) => x.weekType === "unknown");
+    const summary = scheduleImportMessage(pendingImport) + "\\nИсточник: " + escapeHtml(best.url);
+    if (unknownWeeks) {
+      await send(chatId, summary + "\\n\\nДля части занятий не удалось определить тип недели. Выбери вариант:", [
+        [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
+        [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
+      ]);
+    } else {
+      await send(chatId, summary, [
+        [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+        [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
+      ]);
+    }
+    return;
+  }
+
   const fallbackSubject = subjects.find((name: string) => {
     const normalized = name.toLocaleLowerCase("ru");
     const textLower = cmd.toLocaleLowerCase("ru");
