@@ -1,0 +1,38 @@
+name: MYDAY quality gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "ocr.html"
+      - "apple-ui.js"
+      - "schedule-lab.js"
+      - "design-system.css"
+      - "backend-config.js"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "supabase/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myday-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Static integrity and syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run MYDAY quality gate
+        run: node scripts/myday-quality-check.mjs
