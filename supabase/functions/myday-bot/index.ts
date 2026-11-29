@@ -168,7 +168,7 @@ async function aiInterpret(text: string, today: string, userId: number, mode = "
     "Верни ТОЛЬКО один JSON-объект без Markdown. Схема: {intent, target_group, website_url, website_query, tasks:[{title,desc,space,cat,due,prio}], events:[{title,type,date,time,endTime}], homework:[{subject,title,desc,due}], task_query, event_query, homework_query, subject, due, title, time, endTime, prio, note, reply,understanding:{speech_act,intent_confidence,literal_meaning,implied_meaning,emotional_cues,alternative_interpretations,ambiguities,time_references,evidence_spans}}.",
     "Допустимые intent: chat, research_website, add, add_event, add_homework, list_today, list_date, list_week, list_tasks, list_events, list_homework, complete, delete, reschedule, update_task, complete_homework, delete_homework, reschedule_homework, delete_event, reschedule_event, update_event, note, help, clarify.",
     "ИНТЕРПРЕТАЦИЯ: дополнительно заполняй understanding. speech_act — тип речевого действия (вопрос, просьба, приказ, шутка, сарказм, жалоба, рассказ, гипотеза и т.п.); intent_confidence — число 0..1; literal_meaning и implied_meaning — буквальный и вероятный подразумеваемый смысл; emotional_cues — только наблюдаемые языковые признаки, не диагноз; alternative_interpretations — до 3 разумных вариантов; ambiguities — что именно неоднозначно; time_references — упомянутые даты/периоды с типом (past/present/future/hypothetical); evidence_spans — короткие фрагменты исходного текста, на которых основана интерпретация. Не выдумывай скрытые мотивы и не делай выводов о личности по возрасту, культуре или стилю письма. Если контекста мало, снижай confidence и указывай неоднозначность. Сарказм, гиперболу, мат и дружеские подколы не считай автоматически агрессией или буквальным намерением.",
-    "ПОИСК НА САЙТАХ: если пользователь просит зайти/открыть сайт, найти на сайте, посмотреть или проверить информацию в интернете, исследовать страницу, найти расписание/документ/данные на сайте — выбирай intent=research_website. Понимай свободные формулировки и голосовой текст: «посмотри пары у 24 ИБО 3», «что стоит у третьей группы», «обнови расписание с универа», «найди на сайте расписание 24-ИБО3». Не требуй точных слов «зайди на сайт». Заполни target_group, website_url (если дана ссылка) и website_query (что искать). Если пользователь назвал сайт или организацию, отрази это в website_query. Если цель или группа неоднозначна, спроси только недостающее через intent=clarify. Не заявляй, что открыл сайт, пока поиск реально не выполнен. Для расписания не добавляй записи без предварительного показа найденного результата и подтверждения пользователя.",
+    "ПОИСК НА САЙТАХ: если пользователь просит зайти/открыть сайт, найти на сайте, посмотреть или проверить информацию в интернете, исследовать страницу, найти расписание/документ/данные на сайте — выбирай intent=research_website. Это относится не только к университетам: поддерживай рабочие сайты, поставщиков, магазины, компании, личные кабинеты и справочные порталы. Для рабочего запроса выясни цель сбора (например цены, контакты, характеристики, наличие, условия, документы); если сайт или нужные данные не названы, задай один короткий уточняющий вопрос, не показывай набор кнопок. Если цель ясна, собери данные, укажи источники и не сохраняй ничего без отдельного подтверждения. Понимай свободные формулировки и голосовой текст: «посмотри пары у 24 ИБО 3», «что стоит у третьей группы», «обнови расписание с универа», «найди на сайте расписание 24-ИБО3». Не требуй точных слов «зайди на сайт». Заполни target_group, website_url (если дана ссылка) и website_query (что искать). Если пользователь назвал сайт или организацию, отрази это в website_query. Если цель или группа неоднозначна, спроси только недостающее через intent=clarify. Не заявляй, что открыл сайт, пока поиск реально не выполнен. Для расписания не добавляй записи без предварительного показа найденного результата и подтверждения пользователя.",
     "ДИАЛОГ: если человек просто делится мыслями, задаёт обычный вопрос, здоровается, жалуется, просит совета или хочет обсудить планы — выбирай intent=chat и отвечай в reply естественно, по-человечески, без канцелярита. Не превращай каждое сообщение в задачу. Не записывай ничего в MYDAY, если человек явно не попросил добавить, сохранить, перенести, удалить или отметить запись. Если просят помочь спланировать день, сначала обсуди реалистичный план на основе расписания и задач из контекста, предложи варианты и спроси согласие перед сохранением новых записей. Учитывай историю диалога, короткие ответы и местоимения вроде «это», «его», «тогда», но не выдумывай факты. На эмоциональные сообщения отвечай с поддержкой, без нравоучений. На обычные вопросы отвечай прямо, если информации достаточно; если нет — задай один конкретный вопрос.",
     "ИСТОРИЯ ДИАЛОГА (последние сообщения; используй для понимания контекста, не считай её новыми командами):" ,
     history.length ? history.map((m) => (m.role === "user" ? "Пользователь: " : "MYDAY: ") + m.content).join("\\n") : "История пока пуста." ,
@@ -369,13 +369,14 @@ function normalizeScheduleEntries(raw: AnyRecord): { entries: AnyRecord[]; warni
   if (source.length > 80) warnings.push("Для предварительного просмотра взяты первые 80 занятий.");
   return { entries, warnings };
 }
-async function analyzeGeneralDocumentWithAI(documentText: string, today: string, userId: number): Promise<string> {
+async function analyzeGeneralDocumentWithAI(documentText: string, today: string, userId: number, userGoal = ""): Promise<string> {
   const apiKey = Deno.env.get("GROQ_API_KEY");
   if (!apiKey) throw new Error("Для анализа файлов не настроен GROQ_API_KEY.");
   if (!await consumeAiQuota(userId, today)) throw new Error("MYDAY_AI_DAILY_LIMIT");
   const prompt = [
     "Ты — универсальный анализатор документов MYDAY. Сегодня " + today + ". Прочитай содержимое и определи тип документа: учебный материал, список задач, домашняя работа, расписание, инструкция, договор, таблица, заметка или другое.",
-    "Верни короткий и полезный ответ на русском: что это за документ, краткое содержание, важные даты/сроки/суммы/имена/действия (только если они явно есть), какие задачи или домашние задания можно извлечь. Не выдумывай факты и не делай юридических/медицинских выводов.",
+    "ЦЕЛЬ ПОЛЬЗОВАТЕЛЯ: " + (userGoal || "Общий обзор источника") + ". Сначала ответь именно на эту цель, затем кратко перечисли дополнительные полезные факты.",
+    "Верни короткий и полезный ответ на русском: что это за документ/страница, конкретные данные по запросу, краткое содержание, важные даты/сроки/суммы/имена/действия (только если они явно есть), какие задачи можно извлечь. Разделяй подтверждённые факты и то, чего в источнике нет. Не выдумывай факты и не делай юридических/медицинских выводов.",
     "Если документ содержит задания, перечисли их отдельными пунктами с предметом и сроком, если они указаны. В конце напиши, что именно MYDAY может сохранить после подтверждения пользователя. Не сохраняй ничего автоматически.",
     "ТЕКСТ ДОКУМЕНТА:\n" + documentText.slice(0, 42000)
   ].join("\n");
@@ -675,6 +676,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   else if (/^(?:покажи|какие|что).*(?:домашк|задали|домашняя работа)/i.test(cmd)) fallbackPayload = { intent: "list_homework" };
   else if (/^(?:покажи|какие|что).*(?:событ|встреч)/i.test(cmd)) fallbackPayload = { intent: "list_events" };
   else if (/^(?:запомни|сохрани заметку|заметка:|идея:)/i.test(cmd)) fallbackPayload = { intent: "note", note: cmd.replace(/^(?:запомни|сохрани заметку|заметка:|идея:)\s*/i, "") };
+  else if (/(?:зайди|открой|посмотри|найди|проверь|собери|вытащи|изучи).{0,100}(?:сайт|ссылк|страниц|интернет)/i.test(cmd) || /(?:сайт|страниц).{0,100}(?:цены|контакты|данные|информац|характеристик|документ)/i.test(cmd)) fallbackPayload = { intent: "research_website", website_query: cmd };
   else if (fallbackHomework) fallbackPayload = { intent: "add_homework", homework: [{ subject: fallbackSubject, title: cmd, desc: "", due: inferDate(cmd, today) }] };
   else if (eventLike || hasSpokenTimeRange) fallbackPayload = { intent: "add_event", tasks: [], events: [{ title: guessEventTitle(cmd), type: guessEventTitle(cmd), date: inferDate(cmd, today), time: timeRange?.start || inferTime(cmd), endTime: timeRange?.end || "" }] };
   else if (/^(?:сдать|сделать|подготовить|купить|позвонить|отправить|оплатить|заказать|проверить|прочитать|написать|выполнить|закончить|повторить|переписать|переделать|доделать|решить|выучить|убрать|забрать|отнести|сходить|съездить)\b/i.test(cmd) || /\b(?:мне нужно|мне надо|надо не забыть|поставь задачу|добавь задачу)\b/i.test(cmd)) fallbackPayload = { intent: "add", tasks: [{ title: cmd, desc: inferTime(cmd) ? "Время дедлайна: " + inferTime(cmd) : "", space: fallbackSpace, cat: guessCategory(fallbackSpace), due: inferDate(cmd, today), prio: 1 }] };
@@ -748,7 +750,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     // Only explicit YARGAU names select its known page; "university" is not a domain.
     const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest + " " + siteQuery);
     const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
-    const scheduleRequest = Boolean(targetGroup || /(?:распис|пары|занят|групп)/i.test(normalizedRequest));
+    const scheduleRequest = Boolean(targetGroup || /(?:распис|пары|занят)/i.test(normalizedRequest));
     const searchQuery = [siteQuery, targetGroup, scheduleRequest ? "расписание занятий" : ""].filter(Boolean).join(" ");
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
     failureStage = "поиск и открытие сайта";
@@ -763,18 +765,19 @@ async function handleText(chatId: number, userId: number, text: string) {
           failureStage = "извлечение данных с рабочего сайта";
           const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
           if (!extracted.text.trim()) continue;
-          const summary = await analyzeGeneralDocumentWithAI(extracted.text, today, userId);
-          researchParts.push("ИСТОЧНИК: " + resource.url + "\\n" + summary);
+          researchParts.push("ИСТОЧНИК: " + resource.url + "\\n" + extracted.text.slice(0, 14000));
         } catch (error) {
           researchWarnings.push(String(resource.filename || resource.url) + ": " + String(error).slice(0, 180));
         }
       }
       if (!researchParts.length) {
         const links = resources.slice(0, 6).map((x: AnyRecord) => "• " + escapeHtml(String(x.filename || "страница")) + ": " + escapeHtml(String(x.url))).join("\\n");
-        await send(chatId, "Нашёл сайт, но пока не смог надёжно извлечь из него данные. Ничего не сохранял." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + (researchWarnings.length ? "\\n\\n" + researchWarnings.map(escapeHtml).join("\\n") : "") + "\\n\\nУточни, какие именно данные нужны: цены, контакты, характеристики, документы или что-то другое.");
+        await send(chatId, "Нашёл сайт, но пока не смог извлечь из него данные. Ничего не сохранял." + (links ? "\\n\\nЧто удалось открыть:\\n" + links : "") + (researchWarnings.length ? "\\n\\n" + researchWarnings.map(escapeHtml).join("\\n") : "") + "\\n\\nУточни, какие именно данные нужны: цены, контакты, характеристики, документы или что-то другое.");
         return;
       }
-      await send(chatId, "<b>Нашёл данные на сайте</b>\\n\\n" + researchParts.join("\\n\\n").slice(0, 12000) + (researchWarnings.length ? "\\n\\nНе удалось обработать:\\n" + researchWarnings.slice(0, 5).map((x) => "• " + escapeHtml(x)).join("\\n") : "") + "\\n\\nПока ничего не сохранял. Напиши, что из этого добавить в MYDAY: задачу, заметку или событие.");
+      failureStage = "анализ данных рабочего сайта";
+      const summary = await analyzeGeneralDocumentWithAI(researchParts.join("\\n\\n").slice(0, 65000), today, userId, cmd);
+      await send(chatId, "<b>Нашёл данные на сайте</b>\\n\\n" + escapeHtml(summary) + (researchWarnings.length ? "\\n\\nНе удалось обработать:\\n" + researchWarnings.slice(0, 5).map((x) => "• " + escapeHtml(x)).join("\\n") : "") + "\\n\\nИсточники:\\n" + resources.slice(0, 8).map((x: AnyRecord) => "• " + escapeHtml(String(x.url))).join("\\n") + "\\n\\nПока ничего не сохранял. Напиши, что из этого добавить в MYDAY: задачу или заметку.");
       return;
     }
     const candidates: AnyRecord[] = [];
