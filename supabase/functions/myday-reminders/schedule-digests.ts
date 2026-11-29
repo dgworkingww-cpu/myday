@@ -126,7 +126,7 @@ export function buildDailyPlanMessage(data: AnyRecord, date: string, referenceDa
     }
   }
 
-  const focus = tasks.find((task: AnyRecord) => Number(task.prio ?? 1) === 0) || tasks[0];
+  const focus = tasks.find((task: AnyRecord) => Number(task.prio ?? 1) === 2) || tasks[0];
   if (focus) {
     sections.push("🎯 <b>С чего начать</b>");
     sections.push(escapeHtml(focus.title || "Первая задача") + " · ориентир " + estimateTaskMinutes(focus) + " мин.");
