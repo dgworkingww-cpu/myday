@@ -72,8 +72,8 @@ as $$
       or (delivery.status = 'sending' and delivery.claimed_at < now() - interval '10 minutes' and delivery.attempts < 5)
     )
     order by release.created_at asc, delivery.telegram_id asc
-    for update of delivery skip locked
     limit greatest(1, least(coalesce(p_limit, 25), 50))
+    for update of delivery skip locked
   ),
   claimed as (
     update public.myday_release_deliveries as delivery
