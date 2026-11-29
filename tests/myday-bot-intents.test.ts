@@ -12,6 +12,7 @@ Deno.test("voice-transcribed YARGAU group variants normalize to one canonical co
   }
   assertEquals(normalizeGroupCorrection("группа 24"), "");
   assertEquals(normalizeGroupCorrection("2024-2025 учебный год"), "");
+  assertEquals(normalizeGroupCorrection("2026 год, группа 24"), "");
 });
 
 Deno.test("website research is recognized without depending on an AI response", () => {
@@ -30,7 +31,6 @@ Deno.test("website research is recognized without depending on an AI response", 
 
 Deno.test("website context is reused only for an explicit follow-up", () => {
   assertEquals(isWebsiteContextFollowUp("24-ИБО3", true), true);
-  assertEquals(isWebsiteContextFollowUp("Открой вторую ссылку"), false);
   assertEquals(isWebsiteContextFollowUp("Открой вторую ссылку"), true);
   assertEquals(isWebsiteContextFollowUp("https://example.com/schedule.xlsx"), true);
   assertEquals(isWebsiteContextFollowUp("А какая погода завтра?"), false);
