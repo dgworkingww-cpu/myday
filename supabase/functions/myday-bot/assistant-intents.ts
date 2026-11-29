@@ -2,8 +2,8 @@
 // Keep these pure so voice-transcription edge cases can be regression-tested.
 export function normalizeGroupCorrection(input: string): string {
   const command = String(input || "").trim();
-  const match = command.match(/(\\d{2})\\s*(?:[-–.,]\\s*|\\s+)?(?:и\\s*)?(?:ибо|бот)\\s*[-– ]?\\s*([1-9])/i)
-    || command.match(/(\\d{2})\\s*[.,-]\\s*([1-9])/);
+  const match = command.match(/(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])/i)
+    || command.match(/(\d{2})\s*[.,-]\s*([1-9])/);
   return match ? match[1] + "-ИБО" + match[2] : "";
 }
 
@@ -17,6 +17,6 @@ export function isWebsiteResearchRequest(input: string): boolean {
 
 export function isWebsiteContextFollowUp(input: string, hasGroupCorrection = false): boolean {
   const command = String(input || "").trim();
-  if (hasGroupCorrection || /https?:\\/\\//i.test(command)) return true;
-  return /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\\s*(?:ссылк|файл|документ)/i.test(command);
+  if (hasGroupCorrection || /https?:\/\//i.test(command)) return true;
+  return /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\s*(?:ссылк|файл|документ)/i.test(command);
 }
