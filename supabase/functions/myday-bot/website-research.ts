@@ -173,10 +173,10 @@ export async function researchWebsite(query: string, preferredUrl = "") {
     const label = (item.filename + " " + item.url).toLocaleLowerCase("ru");
     let score = 0;
     if (/распис|schedule|timetable|занят|учебн/.test(label)) score += 30;
-    if (/\\.(?:xlsx?|xlsm|xlsb|csv|tsv)/.test(label)) score += 18;
-    if (/\\.(?:pdf|docx?|odt|rtf)/.test(label)) score += 12;
-    if (/\\.(?:jpe?g|png|webp|tiff?)/.test(label) || item.mime.startsWith("image/")) score += 8;
-    if (/website\\.html$/.test(item.filename)) score -= 8;
+    if (/\.(?:xlsx?|xlsm|xlsb|csv|tsv)/.test(label)) score += 18;
+    if (/\.(?:pdf|docx?|odt|rtf)/.test(label)) score += 12;
+    if (/\.(?:jpe?g|png|webp|tiff?)/.test(label) || item.mime.startsWith("image/")) score += 8;
+    if (/website\.html$/.test(item.filename)) score -= 8;
     return score;
   };
   resources.sort((a, b) => resourceScore(b) - resourceScore(a));
