@@ -25,10 +25,14 @@ const required = [
   "supabase/functions/myday-bot/document-parser.ts",
   "supabase/functions/myday-reminders/index.ts",
   "supabase/functions/myday-reminders/schedule-digests.ts",
+  "supabase/functions/myday-reminders/release-notifications.ts",
+  "supabase/migrations/010_myday_release_notifications.sql",
   "supabase/functions/myday-sync/index.ts",
   "supabase/functions/myday-document-analyze/index.ts",
   "tests/myday-bot-intents.test.ts",
-  "tests/myday-schedule-digests.test.ts"
+  "tests/myday-schedule-digests.test.ts",
+  "tests/myday-release-notifications.test.ts",
+  "scripts/require-release-note.mjs",
 ];
 for (const file of required) read(file);
 
@@ -67,6 +71,12 @@ for (const requiredToken of [
   if (!bot.includes(requiredToken)) errors.push("Bot reliability contract missing: " + requiredToken);
 }
 
+const releaseMigration = read("supabase/migrations/010_myday_release_notifications.sql");
+for (const contract of ["myday_release_updates", "myday_release_deliveries", "myday_claim_release_deliveries", "myday_finish_release_delivery"]) {
+  if (!releaseMigration.includes(contract)) errors.push("Release notification migration contract missing: " + contract);
+}
+const releaseFormatter = read("supabase/functions/myday-reminders/release-notifications.ts");
+if (!releaseFormatter.includes("MYDAY обновился")) errors.push("User-facing release announcement header is missing");
 const backendConfig = read("backend-config.js");
 for (const secretPattern of [
   /TELEGRAM_BOT_TOKEN\s*[:=]/i,
