@@ -32,6 +32,7 @@ const required = [
   "tests/myday-bot-intents.test.ts",
   "tests/myday-schedule-digests.test.ts",
   "tests/myday-release-notifications.test.ts",
+  "scripts/require-release-note.mjs",
 ];
 for (const file of required) read(file);
 
