@@ -29,52 +29,100 @@ function wordXmlToText(xml: string): string {
 function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
   const files = unzipSync(bytes);
   const warnings: string[] = [];
-  const sharedXml = files["xl/sharedStrings.xml"] ? strFromU8(files["xl/sharedStrings.xml"]) : "";
+  const xml = (path: string) => files[path] ? strFromU8(files[path]) : "";
+  const attr = (source: string, name: string) => source.match(new RegExp("\\b" + name + "=\"([^\"]*)\""))?.[1] || "";
+  const sharedXml = xml("xl/sharedStrings.xml");
   const sharedStrings = [...sharedXml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map((m) =>
     [...m[1].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((x) => decodeXml(x[1])).join("")
   );
-  const sheetPaths = Object.keys(files).filter((name) => /^xl\/worksheets\/sheet\d+\.xml$/.test(name)).sort((a, b) => {
-    const na = Number(a.match(/sheet(\d+)/)?.[1] || 0), nb = Number(b.match(/sheet(\d+)/)?.[1] || 0);
-    return na - nb;
-  });
+
+  // Resolve sheet names through workbook relationships; sheet order is not always file order.
+  const relTargets = new Map<string, string>();
+  for (const match of xml("xl/_rels/workbook.xml.rels").matchAll(/<Relationship\b([^>]*)\/?>/g)) {
+    const id = attr(match[1], "Id");
+    let target = attr(match[1], "Target").replace(/^\//, "");
+    if (target.startsWith("xl/")) target = target.slice(3);
+    else if (!target.startsWith("worksheets/")) target = "worksheets/" + target;
+    if (id && target) relTargets.set(id, "xl/" + target);
+  }
+  const workbookSheets = [...xml("xl/workbook.xml").matchAll(/<sheet\b([^>]*)\/?>/g)].map((m, i) => ({
+    name: decodeXml(attr(m[1], "name")) || "Лист " + (i + 1),
+    path: relTargets.get(attr(m[1], "r:id")) || "xl/worksheets/sheet" + (i + 1) + ".xml"
+  })).filter((x) => !!files[x.path]);
+  const sheets = workbookSheets.length ? workbookSheets : Object.keys(files)
+    .filter((name) => /^xl\/worksheets\/sheet\d+\.xml$/.test(name))
+    .sort((x, y) => Number(x.match(/sheet(\d+)/)?.[1] || 0) - Number(y.match(/sheet(\d+)/)?.[1] || 0))
+    .map((path, i) => ({ name: "Лист " + (i + 1), path }));
+
+  const colIndex = (letters: string) => {
+    let n = 0;
+    for (const char of letters.toUpperCase()) n = n * 26 + char.charCodeAt(0) - 64;
+    return n - 1;
+  };
+  const cellRef = (ref: string) => {
+    const m = ref.match(/^([A-Z]+)(\d+)$/i);
+    return m ? { col: colIndex(m[1]), row: Number(m[2]) } : null;
+  };
   const chunks: string[] = [];
-  for (const [sheetIndex, path] of sheetPaths.slice(0, 12).entries()) {
-    const xml = strFromU8(files[path]);
-    const rows: string[] = [];
-    for (const rowMatch of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
-      const cells = new Map<number, string>();
-      for (const cellMatch of rowMatch[1].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>|<c\b([^>]*)\/>/g)) {
+  for (const sheet of sheets.slice(0, 30)) {
+    const sheetXml = xml(sheet.path);
+    const grid = new Map<number, Map<number, string>>();
+    for (const rowMatch of sheetXml.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)) {
+      const rowFallback = Number(attr(rowMatch[1], "r")) || 0;
+      for (const cellMatch of rowMatch[2].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>|<c\b([^>]*)\/>/g)) {
         const attrs = cellMatch[1] || cellMatch[3] || "";
         const body = cellMatch[2] || "";
-        const ref = attrs.match(/\br="([A-Z]+)\d+"/i)?.[1] || "";
-        if (!ref) continue;
-        let column = 0;
-        for (const char of ref) column = column * 26 + char.charCodeAt(0) - 64;
-        column--;
-        const type = attrs.match(/\bt="([^"]+)"/)?.[1] || "";
+        const ref = cellRef(attr(attrs, "r"));
+        if (!ref || ref.col < 0 || ref.col > 250) continue;
+        const row = ref.row || rowFallback;
+        if (!row) continue;
+        const type = attr(attrs, "t");
         const value = body.match(/<v\b[^>]*>([\s\S]*?)<\/v>/)?.[1] ?? "";
         let text = "";
         if (type === "s" && value !== "") text = sharedStrings[Number(value)] || "";
         else if (type === "inlineStr") text = [...body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((x) => decodeXml(x[1])).join("");
+        else if (type === "str") text = decodeXml(value);
         else if (value !== "") {
           const number = Number(value);
-          text = Number.isFinite(number) && number > 0 && number < 1 && /\./.test(value)
-            ? (() => { const minutes = Math.round(number * 1440); return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0"); })()
+          text = Number.isFinite(number) && number >= 0 && number < 1 && /\./.test(value)
+            ? (() => { const mins = Math.round(number * 1440); return String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"); })()
             : decodeXml(value);
         }
-        if (text) cells.set(column, text);
-      }
-      if (cells.size) {
-        const max = Math.max(...cells.keys());
-        rows.push(Array.from({ length: max + 1 }, (_, i) => cells.get(i) || "").join("\t"));
+        if (text) {
+          if (!grid.has(row)) grid.set(row, new Map());
+          grid.get(row)!.set(ref.col, text);
+        }
       }
     }
-    if (rows.length) chunks.push("ЛИСТ " + (sheetIndex + 1) + "\n" + rows.join("\n"));
+
+    // Repeat merged-cell labels across their ranges so group/day headers survive extraction.
+    let mergeCount = 0;
+    for (const merge of sheetXml.matchAll(/<mergeCell\b[^>]*\bref="([A-Z]+\d+):([A-Z]+\d+)"[^>]*\/?>/g)) {
+      const start = cellRef(merge[1]), end = cellRef(merge[2]);
+      if (!start || !end || end.row - start.row > 250 || end.col - start.col > 80) continue;
+      const label = grid.get(start.row)?.get(start.col) || "";
+      if (!label) continue;
+      for (let row = start.row; row <= end.row; row++) {
+        if (!grid.has(row)) grid.set(row, new Map());
+        for (let col = start.col; col <= end.col; col++) {
+          const cells = grid.get(row)!;
+          if (!cells.has(col)) cells.set(col, label);
+        }
+      }
+      mergeCount++;
+    }
+
+    const rows = [...grid.keys()].sort((x, y) => x - y).map((row) => {
+      const cells = grid.get(row)!;
+      const max = Math.min(250, Math.max(...cells.keys()));
+      return Array.from({ length: max + 1 }, (_, col) => cells.get(col) || "").join("\t");
+    });
+    if (rows.length) chunks.push("ЛИСТ: " + sheet.name + "\n" + rows.join("\n"));
+    if (mergeCount) warnings.push(sheet.name + ": сохранены подписи в " + mergeCount + " объединённых диапазонах.");
   }
-  if (sheetPaths.length > 12) warnings.push("Обработаны первые 12 листов Excel.");
+  if (sheets.length > 30) warnings.push("Обработаны первые 30 листов Excel.");
   return { text: chunks.join("\n\n"), warnings };
 }
-
 function pptxToText(bytes: Uint8Array): string {
   const files = unzipSync(bytes);
   const slides = Object.keys(files).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name)).sort((a, b) => Number(a.match(/slide(\d+)/)?.[1] || 0) - Number(b.match(/slide(\d+)/)?.[1] || 0));
