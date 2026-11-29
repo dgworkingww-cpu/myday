@@ -1,4 +1,4 @@
-import { buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
+import { buildWeeklyReview, estimateTaskMinutes, getDeadlineRisks, getFocusTasks, splitTaskIntoSteps } from "../supabase/functions/myday-reminders/planning-intelligence.ts";
 
 Deno.test("task duration uses explicit user estimate before heuristic", () => {
   if (estimateTaskMinutes({title:"Курсовая", estimateMinutes:75}) !== 75) throw new Error("Explicit estimate should win.");
@@ -23,9 +23,28 @@ Deno.test("large tasks are split into practical steps", () => {
 
 Deno.test("weekly review summarizes completed, open, overdue and upcoming work", () => {
   const review = buildWeeklyReview([
-    {title:"Сдано",status:2,completedAt:"2026-11-27"},
+    {title:"Сдано",status:2,doneAt:"2026-11-27"},
     {title:"Просрочено",status:0,due:"2026-11-20"},
     {title:"На неделе",status:0,due:"2026-11-30"}
   ], "2026-11-29");
   if (review.completed !== 1 || review.overdue !== 1 || review.upcoming !== 1) throw new Error("Weekly review counts are incorrect.");
+});
+Deno.test("focus ranking respects MYDAY priority scale and due dates", () => {
+  const focus = getFocusTasks([
+    {title:"Обычная задача",status:0,prio:1,due:"2026-12-10"},
+    {title:"Высокий приоритет",status:0,prio:2,due:"2026-12-10"},
+    {title:"Срочная задача",status:0,prio:0,due:"2026-11-29"},
+    {title:"Готово",status:2,prio:2,due:"2026-11-29"}
+  ], "2026-11-29", 3);
+  if (focus.length !== 3 || focus[0].title !== "Срочная задача" || focus[1].title !== "Высокий приоритет") {
+    throw new Error("Focus ranking should prioritize due dates and high priority without including completed tasks.");
+  }
+});
+
+Deno.test("weekly review uses doneAt and ignores unrelated updatedAt changes", () => {
+  const review = buildWeeklyReview([
+    {title:"Done",status:2,doneAt:"2026-11-27"},
+    {title:"Edited but completed earlier",status:2,updatedAt:"2026-11-28",doneAt:"2026-11-10"}
+  ], "2026-11-29");
+  if (review.completed !== 1) throw new Error("Weekly review should count completion dates, not arbitrary edit timestamps.");
 });
