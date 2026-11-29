@@ -1,4 +1,5 @@
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
+import * as XLSX from "npm:xlsx@0.18.5";
 
 export type ExtractedScheduleDocument = {
   text: string;
@@ -161,6 +162,18 @@ export async function extractScheduleDocument(
     if (!workbook.text.trim()) throw new Error("В Excel-файле не найдены заполненные ячейки.");
     return { text: workbook.text.slice(0, 90000), format: "Excel", warnings: workbook.warnings };
   }
+  if (["xls", "xlsb"].includes(ext) || /application\/vnd\.ms-excel/i.test(mime)) {
+    // The XLSX parser above intentionally handles OOXML workbooks itself so it can
+    // preserve merged cells. Legacy BIFF/XLS and XLSB need a dedicated reader.
+    const book = XLSX.read(bytes, { type: "array", cellDates: true, dense: false });
+    const chunks = book.SheetNames.slice(0, 30).map((name) => {
+      const sheet = book.Sheets[name];
+      return "ЛИСТ: " + name + "\n" + XLSX.utils.sheet_to_csv(sheet, { FS: "\t", RS: "\n", blankrows: false, defval: "" });
+    }).filter((part) => part.trim());
+    if (!chunks.length) throw new Error("В Excel-файле не найдены заполненные ячейки.");
+    if (book.SheetNames.length > 30) warnings.push("Обработаны первые 30 листов Excel.");
+    return { text: chunks.join("\n\n").slice(0, 90000), format: ext.toUpperCase(), warnings };
+  }
   if (ext === "pptx" || /presentationml\.presentation/i.test(mime)) {
     const text = pptxToText(bytes);
     if (!text.trim()) throw new Error("В презентации не найден текст на слайдах.");
@@ -190,8 +203,6 @@ export async function extractScheduleDocument(
     if (!response.ok || !result?.text) throw new Error(String(result?.error || "Не удалось распознать изображение."));
     return { text: String(result.text).slice(0, 45000), format: "Изображение/OCR", warnings: Array.isArray(result.warnings) ? result.warnings : [] };
   }
-  if (ext === "xls" || ext === "xlsb") throw new Error("Старый формат Excel не поддерживается напрямую. Сохрани файл как XLSX и отправь ещё раз.");
-
   if (ext === "docx" || /wordprocessingml\.document/i.test(mime)) {
     const files = unzipSync(bytes);
     const document = files["word/document.xml"];
