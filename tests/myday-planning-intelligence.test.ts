@@ -65,7 +65,7 @@ Deno.test("preparation card gathers homework and related tasks by subject", () =
 });
 
 Deno.test("brain dump separates likely tasks events and notes without persisting", () => {
-  const result = organizeBrainDump("Сдать лабораторную до пятницы\\nВстреча завтра в 15:00\\nИдея для проекта");
+  const result = organizeBrainDump("Сдать лабораторную до пятницы\nВстреча завтра в 15:00\nИдея для проекта");
   if (result.tasks.length !== 1 || result.events.length !== 1 || result.notes.length !== 1) {
     throw new Error("Brain dump should classify lines into three preview groups.");
   }
