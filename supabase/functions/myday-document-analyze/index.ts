@@ -144,6 +144,7 @@ Deno.serve(async (req: Request) => {
     const profileRows = await profileResponse.json();
     const timezone = cleanString(profileRows[0]?.data?.settings?.timezone, 80) || "Europe/Moscow";
     const targetGroup = body.ignoreTargetGroup === true ? "" : cleanString(body.targetGroup, 100) || cleanString(profileRows[0]?.data?.settings?.studyGroup, 100);
+    const scheduleOnly = body.scheduleOnly === true;
     let today: string;
     try {
       today = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -159,6 +160,7 @@ Deno.serve(async (req: Request) => {
     const prompt = [
       "Ты — точный анализатор документов внутри приложения MYDAY. Текущая дата: " + today + ".",
       "Определи тип документа, кратко и полезно объясни содержание, выдели ключевые факты и предложи только те записи, которые действительно подтверждаются текстом.",
+      "Режим запроса: " + (scheduleOnly ? "только расписание; остальные массивы proposals оставь пустыми" : "полный разбор документа") + ".",
       "Верни только валидный JSON следующей формы: {documentType:string,title:string,summary:string,keyPoints:string[],warnings:string[],matchedGroup:string,groupEvidence:string,proposals:{tasks:[{title,description,dueDate,priority,category}],homework:[{subject,title,description,dueDate}],events:[{title,date,time,endTime,type}],schedule:[{group,weekday,start,end,subject,room,teacher,weekType,confidence,evidence}]}}.",
       "Для неизвестных дат используй null. Никогда не придумывай сроки, время, аудитории, преподавателей или предметы. weekday: 0=воскресенье, 1=понедельник ... 6=суббота. weekType: odd=нижняя/нечётная, even=верхняя/чётная, both=каждую неделю, unknown=не удалось определить. Время HH:MM. Если документ не содержит расписания, массив schedule пустой.",
       "Не дублируй одну запись в нескольких массивах. Не добавляй общие советы как задачи. Не создавай события без явной даты. Если OCR-текст сомнительный или неполный, добавь это в warnings и не делай предположений.",
