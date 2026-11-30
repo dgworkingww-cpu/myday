@@ -49,9 +49,9 @@ jobs:
           if [[ -z "$changed_files" ]]; then
             changed_files="Изменения в конфигурации или истории коммитов"
           fi
-          subject="${COMMIT_MESSAGE%%$'\\n'*}"
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
           if [[ -z "$subject" ]]; then subject="Вышло новое обновление MYDAY"; fi
-          message="$(printf '🛠 MYDAY обновлён\\n\\n%s\\n\\nИзменённые файлы:\\n%s\\n\\nКоммит: %s' "$subject" "$changed_files" "$COMMIT_URL")"
+          message="$(printf '🛠 MYDAY обновлён\n\n%s\n\nИзменённые файлы:\n%s\n\nКоммит: %s' "$subject" "$changed_files" "$COMMIT_URL")"
 
           payload="$(jq -n --arg chat_id "$MYDAY_UPDATE_CHAT_ID" --arg text "$message" '{chat_id:$chat_id,text:$text,disable_web_page_preview:true}')"
           response="$(curl --fail --silent --show-error \
