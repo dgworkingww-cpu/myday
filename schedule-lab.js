@@ -572,12 +572,17 @@
     save();st=null;render();
   }
   function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay();save();render()}
+  let activeDate=today();
   function syncToday() {
     const current=today();
-    let changed=false;
-    if(cfg().selectedDate!==current){cfg().selectedDate=current;sd=fromIso(current).getDay();st=null;changed=true;}
-    if(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate!==current){S.workConfig.selectedDate=current;changed=true;}
-    if(changed){save();if(tab==='sched')render();}
+    if(current===activeDate)return;
+    activeDate=current;
+    cfg().selectedDate=current;
+    sd=fromIso(current).getDay();
+    st=null;
+    if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=current;
+    save();
+    if(tab==='sched')render();
   }
   function toggleWorkException(date){
     const c=S.workConfig,has=!!workShiftForDate(date);
@@ -628,9 +633,10 @@
   };
 
   // A stale date is a navigation choice, not a new default. Start every fresh app session on today.
-  cfg().selectedDate=today();
-  sd=fromIso(today()).getDay();
-  if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=today();
+  activeDate=today();
+  cfg().selectedDate=activeDate;
+  sd=fromIso(activeDate).getDay();
+  if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=activeDate;
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncToday();});
   window.addEventListener('pageshow',syncToday);
 
