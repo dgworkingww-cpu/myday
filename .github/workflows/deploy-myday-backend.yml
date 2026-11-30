@@ -124,11 +124,25 @@ jobs:
           (async () => {
             const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
             if (!token) throw new Error('TELEGRAM_BOT_TOKEN secret is empty.');
-            const response = await fetch('https://api.telegram.org/bot' + token + '/getMe');
-            const result = await response.json();
-            if (!response.ok || !result.ok) {
-              throw new Error('Telegram getMe rejected TELEGRAM_BOT_TOKEN: ' + (result.description || 'HTTP ' + response.status));
+            const url = 'https://api.telegram.org/bot' + token + '/getMe';
+            const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+            let result = null;
+            for (let attempt = 1; attempt <= 5; attempt++) {
+              try {
+                const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+                result = await response.json().catch(() => ({}));
+                if (response.ok && result.ok) break;
+                if (response.status === 401 || result.error_code === 401) {
+                  throw new Error('Telegram rejected TELEGRAM_BOT_TOKEN: ' + (result.description || 'unauthorized'));
+                }
+                throw new Error(result.description || 'HTTP ' + response.status);
+              } catch (error) {
+                if (attempt === 5 || /unauthorized|rejected TELEGRAM_BOT_TOKEN/i.test(String(error))) throw error;
+                console.warn('Telegram getMe attempt ' + attempt + ' failed: ' + error.message);
+                await wait(attempt * 2500);
+              }
             }
+            if (!result?.ok) throw new Error('Telegram getMe could not be verified after retries.');
             const actualUsername = String(result.result?.username || '');
             if (actualUsername.toLowerCase() !== 'myday20_bot') {
               throw new Error('TELEGRAM_BOT_TOKEN currently belongs to @' + (actualUsername || 'unknown') + ', but MYDAY requires @MYDAY20_BOT. Update this GitHub secret with the token from @BotFather for @MYDAY20_BOT.');
@@ -145,20 +159,20 @@ jobs:
         run: |
           set -euo pipefail
           webhook_secret="$(cat "$RUNNER_TEMP/myday-webhook-secret")"
-          response="$(curl --fail --silent --show-error \
+          response="$(curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 30 \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
             -H 'Content-Type: application/json' \
             --data "$(jq -n --arg url "https://$SUPABASE_PROJECT_REF.supabase.co/functions/v1/myday-bot" --arg secret "$webhook_secret" '{url:$url,secret_token:$secret,allowed_updates:["message","callback_query"],drop_pending_updates:false}')")"
           echo "$response" | jq -e '.ok == true' >/dev/null
-          menu_response="$(curl --fail --silent --show-error \
+          menu_response="$(curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 30 \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" \
             -H 'Content-Type: application/json' \
             --data '{"menu_button":{"type":"web_app","text":"Открыть MYDAY","web_app":{"url":"https://dgworkingww-cpu.github.io/myday/"}}}')"
           echo "$menu_response" | jq -e '.ok == true' >/dev/null
-          commands_response="$(curl --fail --silent --show-error \
+          commands_response="$(curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 10 --max-time 30 \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setMyCommands" \
             -H 'Content-Type: application/json' \
-            --data '{"commands":[{"command":"today","description":"План на сегодня"},{"command":"week","description":"План на 7 дней"},{"command":"tasks","description":"Все открытые задачи"},{"command":"app","description":"Открыть MYDAY"},{"command":"help","description":"Как пользоваться ботом"},{"command":"id","description":"Показать ID чата для уведомлений"}]}')"
+            --data '{"commands":[{"command":"start","description":"Приветствие и быстрый старт"},{"command":"today","description":"План на сегодня"},{"command":"tomorrow","description":"План на завтра"},{"command":"week","description":"План на 7 дней"},{"command":"tasks","description":"Все открытые задачи"},{"command":"homework","description":"Домашние задания"},{"command":"focus","description":"Три главных дела"},{"command":"dump","description":"Разгрузить голову"},{"command":"prepare","description":"Подготовка к предмету"},{"command":"app","description":"Открыть MYDAY"},{"command":"help","description":"Как пользоваться ботом"},{"command":"id","description":"Показать ID чата для уведомлений"}]}')"
           echo "$commands_response" | jq -e '.ok == true' >/dev/null
           echo "MYDAY webhook, Mini App menu button and bot commands registered successfully."
 
