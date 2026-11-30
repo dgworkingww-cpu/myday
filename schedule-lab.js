@@ -25,8 +25,8 @@
   const shiftDate = (s,n) => { const d=fromIso(s); d.setDate(d.getDate()+n); return iso(d); };
   const mondayOf = s => { const d=fromIso(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); };
   const dayDiff = (a,b) => Math.round((fromIso(a)-fromIso(b))/86400000);
-  const selectedDate = () => { const v=cfg().selectedDate || today(); return fromIso(v).getDay()===0 ? shiftDate(v,1) : v; };
-  const setSelectedDate = s => { cfg().selectedDate=s; const d=fromIso(s); sd=d.getDay()||1; save(); };
+  const selectedDate = () => cfg().selectedDate || today();
+  const setSelectedDate = s => { cfg().selectedDate=s; const d=fromIso(s); sd=d.getDay(); save(); };
   const id = () => Math.random().toString(36).slice(2,10);
 
   function cycleIndex(date) {
@@ -57,7 +57,7 @@
   }
   function selectedWeekDates(date) {
     const monday=mondayOf(date);
-    return [1,2,3,4,5,6].map(day => shiftDate(monday,day-1));
+    return [1,2,3,4,5,6,7].map(day => shiftDate(monday,day-1));
   }
   function updateSelectedDay(day) {
     sd=day;
@@ -138,7 +138,7 @@
       '<button class="btn g" type="button" style="width:100%" onclick="st=null;render()">Назад</button></main>';
   }
   function renderWorkWeeklyPage() {
-    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||selectedDate(),day=fromIso(date).getDay()||1,bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||selectedDate(),day=fromIso(date).getDay(),bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
     const dates=selectedWeekDates(date);
     return '<main class="page">'+mydayHeader('Рабочее расписание',rotation?'Смены рассчитываются по циклу и выбранной дате.':'Повторяющийся график по дням недели.',true,true)+'<div class="row lab-date-row"><label for="lab-date">Дата просмотра</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectWorkDate(this.value)"></div><section class="schedule-control"><div class="day-strip">'+dates.map(x=>{const n=fromIso(x).getDay();return '<button class="day-pill '+(n===day?'on ':'')+(x===today()?'today':'')+'" onclick="MYDAY_LAB.selectWorkDate(\''+x+'\')"><strong>'+DAYS_SHORT[n]+'</strong><small>'+x.slice(8,10)+'</small></button>'}).join('')+'</div></section><div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' записей</p></div><button class="btn" onclick="lessonForm(\'work\')">'+mydayIcon('plus',16)+' Добавить</button></div>'+(rotation?(shift?(shift._shiftKind==='recovery'?'<div class="work-shift-card"><span class="eyebrow">ВОССТАНОВЛЕНИЕ</span><b>Отсыпной</b><strong>Без рабочей смены</strong></div>':'<div class="work-shift-card"><span class="eyebrow">'+(shift._shiftKind==='night'?'НОЧНАЯ СМЕНА':'РАБОЧАЯ СМЕНА')+'</span><b>'+esc(shift.subj)+'</b><strong>'+shift.s+'–'+shift.e+'</strong></div>'):mydayEmpty('Выходной','По циклу смена не запланирована.')):(list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\'work\',\''+l.id+'\')')+'</section>':mydayEmpty('На этот день записей нет','Добавь рабочее время, встречу или смену.')))+'<div class="schedule-actions"><button class="btn g" onclick="go(\'more\');st=\'work-shifts\';render()">Настроить смены</button><button class="btn g" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт файла</button></div></main>';
   }
@@ -146,7 +146,7 @@
   function renderSchedulePage() {
     if(schedSpace==='work')return renderWorkWeeklyPage();
     const c=cfg(),date=selectedDate(),mode=c.studyMode||'alternating';
-    const d=fromIso(date),day=d.getDay()||1;
+    const d=fromIso(date),day=d.getDay();
     const bucketKey=editorKey(date);
     const bucket=scheduleBucket('study',bucketKey);
     const list=(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
@@ -505,13 +505,13 @@
   
   function editDraft(index) {
     const r=importDraft&&importDraft.records[index];if(!r)return;
-    sheet('<h1>Проверить занятие</h1><label for="di-subj">Предмет / название</label><input id="di-subj" value="'+esc(r.subj)+'"><label for="di-day">День недели</label><select id="di-day"><option value="0" '+(r.day==null?'selected':'')+'>Выбрать день</option>'+[1,2,3,4,5,6].map(d=>'<option value="'+d+'" '+(Number(r.day)===d?'selected':'')+'>'+DAYS_SHORT[d]+'</option>').join('')+'</select><label for="di-week">Неделя</label><select id="di-week"><option value="" '+(!r.week?'selected':'')+'>По умолчанию</option><option value="odd" '+(r.week==='odd'?'selected':'')+'>Нижняя / нечётная</option><option value="even" '+(r.week==='even'?'selected':'')+'>Верхняя / чётная</option><option value="fixed" '+(r.week==='fixed'?'selected':'')+'>Постоянная</option></select><label for="di-cycle">Неделя цикла</label><select id="di-cycle">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(Number(r.cycleIndex||0)===n?'selected':'')+'>Неделя '+(n+1)+'</option>').join('')+'</select><div class="row"><div class="grow"><label for="di-start">Начало</label><input id="di-start" type="time" value="'+esc(r.s)+'"></div><div class="grow"><label for="di-end">Конец</label><input id="di-end" type="time" value="'+esc(r.e)+'"></div></div><label for="di-room">Аудитория / место</label><input id="di-room" value="'+esc(r.room)+'"><label for="di-teacher">Преподаватель / заметка</label><input id="di-teacher" value="'+esc(r.teacher)+'"><label for="di-date">Конкретная дата (если есть)</label><input id="di-date" type="date" value="'+esc(r.date||'')+'"><div class="schedule-actions"><button class="btn" onclick="MYDAY_LAB.saveDraftItem('+index+')">Сохранить</button><button class="btn g" onclick="MYDAY_LAB.removeDraftItem('+index+')">Убрать строку</button></div>');
+    sheet('<h1>Проверить занятие</h1><label for="di-subj">Предмет / название</label><input id="di-subj" value="'+esc(r.subj)+'"><label for="di-day">День недели</label><select id="di-day"><option value="" '+(r.day==null?'selected':'')+'>Выбрать день</option>'+[0,1,2,3,4,5,6].map(d=>'<option value="'+d+'" '+(Number(r.day)===d?'selected':'')+'>'+DAYS_SHORT[d]+'</option>').join('')+'</select><label for="di-week">Неделя</label><select id="di-week"><option value="" '+(!r.week?'selected':'')+'>По умолчанию</option><option value="odd" '+(r.week==='odd'?'selected':'')+'>Нижняя / нечётная</option><option value="even" '+(r.week==='even'?'selected':'')+'>Верхняя / чётная</option><option value="fixed" '+(r.week==='fixed'?'selected':'')+'>Постоянная</option></select><label for="di-cycle">Неделя цикла</label><select id="di-cycle">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(Number(r.cycleIndex||0)===n?'selected':'')+'>Неделя '+(n+1)+'</option>').join('')+'</select><div class="row"><div class="grow"><label for="di-start">Начало</label><input id="di-start" type="time" value="'+esc(r.s)+'"></div><div class="grow"><label for="di-end">Конец</label><input id="di-end" type="time" value="'+esc(r.e)+'"></div></div><label for="di-room">Аудитория / место</label><input id="di-room" value="'+esc(r.room)+'"><label for="di-teacher">Преподаватель / заметка</label><input id="di-teacher" value="'+esc(r.teacher)+'"><label for="di-date">Конкретная дата (если есть)</label><input id="di-date" type="date" value="'+esc(r.date||'')+'"><div class="schedule-actions"><button class="btn" onclick="MYDAY_LAB.saveDraftItem('+index+')">Сохранить</button><button class="btn g" onclick="MYDAY_LAB.removeDraftItem('+index+')">Убрать строку</button></div>');
   }
   function saveDraftItem(i) {
     const r=importDraft.records[i];if(!r)return;
     const s=document.querySelector('#di-start').value,eTime=document.querySelector('#di-end').value;
     if(!s||!eTime||eTime<=s){alert('Проверь время начала и окончания.');return}
-    Object.assign(r,{subj:document.querySelector('#di-subj').value.trim(),day:Number(document.querySelector('#di-day').value),week:document.querySelector('#di-week').value,cycleIndex:Number(document.querySelector('#di-cycle').value),s,e:eTime,room:document.querySelector('#di-room').value.trim(),teacher:document.querySelector('#di-teacher').value.trim(),date:document.querySelector('#di-date').value});
+    Object.assign(r,{subj:document.querySelector('#di-subj').value.trim(),day:document.querySelector('#di-day').value===''?null:Number(document.querySelector('#di-day').value),week:document.querySelector('#di-week').value,cycleIndex:Number(document.querySelector('#di-cycle').value),s,e:eTime,room:document.querySelector('#di-room').value.trim(),teacher:document.querySelector('#di-teacher').value.trim(),date:document.querySelector('#di-date').value});
     close_();render();
   }
   function removeDraftItem(i){importDraft.records.splice(i,1);close_();render()}
@@ -521,7 +521,7 @@
     if((!d.groups||!d.groups.length)&&d.sourceType!=='personal'){alert('Сначала подтверди, что это личное расписание. Если это общее расписание университета, выбери тип «Общее» и загрузи файл с распознаваемыми группами.');return}
     const selectedRecords=d.groups&&d.groups.length?d.records.filter(r=>r.group===d.selectedGroup):d.records;
     if(!selectedRecords.length){alert('Для выбранной группы не найдено занятий. Выбери другую группу или проверь файл.');return}
-    if(selectedRecords.some(x=>!Number.isInteger(Number(x.day))||Number(x.day)<1||Number(x.day)>6)){alert('Укажи день недели для каждой распознанной записи. Нераспознанные строки не будут добавлены наугад.');return}
+    if(selectedRecords.some(x=>x.day==null||!Number.isInteger(Number(x.day))||Number(x.day)<0||Number(x.day)>6)){alert('Укажи день недели для каждой распознанной записи. Нераспознанные строки не будут добавлены наугад.');return}
     const target=d.target||'study',mode=d.mode==='auto'?(selectedRecords.some(x=>x.week)?'alternating':'fixed'):d.mode;
     if(target==='study'&&mode==='dates'&&selectedRecords.some(x=>!x.date)){alert('В режиме конкретных дат у каждой записи должна быть дата. Открой строки без даты и укажи её.');return}
     if(d.replace&&!confirm('Заменить существующие записи в выбранных днях? Это действие нельзя отменить.'))return;
@@ -554,7 +554,7 @@
   function setCycleWeeks(n){cfg().cycleWeeks=Math.max(2,Math.min(4,Number(n)||2));save();render()}
   function setCycleAnchor(d){if(d)cfg().cycleAnchor=mondayOf(d);save();render()}
   function setLayer(layer){st=layer;render()}
-  function selectDate(date){if(!date)return;const d=fromIso(date);cfg().selectedDate=d.getDay()===0?shiftDate(date,1):date;sd=fromIso(cfg().selectedDate).getDay()||1;st=null;save();render()}
+  function selectDate(date){if(!date)return;const d=fromIso(date);cfg().selectedDate=date;sd=fromIso(date).getDay();st=null;save();render()}
   function setWorkMode(mode){S.workConfig.mode=mode==='rotation'?'rotation':'weekly';save();render()}
   function setWorkPreset(pattern){const el=document.querySelector('#work-pattern');if(el)el.value=pattern}
   function saveWorkSettings(){
@@ -568,7 +568,7 @@
     Object.assign(S.workConfig,{mode:'rotation',pattern:[...raw].map(x=>map[x]),anchorDate:document.querySelector('#work-anchor').value||today(),endDate:document.querySelector('#work-until')?.value||'',title:'Рабочая смена',dayStart,dayEnd,nightStart,nightEnd,start:dayStart,end:dayEnd,exceptions:S.workConfig.exceptions||{}});
     save();st=null;render();
   }
-  function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay()||1;save();render()}
+  function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay();save();render()}
   function toggleWorkException(date){
     const c=S.workConfig,has=!!workShiftForDate(date);
     c.exceptions[date]=has?'off':{off:false,title:c.title||'Рабочая смена',start:c.start||'09:00',end:c.end||'18:00'};
