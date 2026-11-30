@@ -660,8 +660,10 @@
     const selectedRecords=d.groups&&d.groups.length?d.records.filter(r=>r.group===d.selectedGroup):d.records;
     if(!selectedRecords.length){alert('Для выбранной группы не найдено занятий. Выбери другую группу или проверь файл.');return}
     if(selectedRecords.some(x=>x.day==null||!Number.isInteger(Number(x.day))||Number(x.day)<0||Number(x.day)>6)){alert('Укажи день недели для каждой распознанной записи. Нераспознанные строки не будут добавлены наугад.');return}
-    const target=d.target||'study',mode=d.mode==='auto'?(selectedRecords.some(x=>x.week)?'alternating':'fixed'):d.mode;
+    const target=d.target||'study',hasAlternating=selectedRecords.some(x=>x.week==='odd'||x.week==='even'),hasFixed=selectedRecords.some(x=>x.week==='fixed'),hasUnknown=selectedRecords.some(x=>!x.week),mode=d.mode==='auto'?(hasAlternating&&hasFixed?'hybrid':hasAlternating?'alternating':hasFixed?(hasUnknown?'hybrid':'fixed'):hasUnknown?'alternating':'fixed'):d.mode;
     if(target==='study'&&mode==='dates'&&selectedRecords.some(x=>!x.date)){alert('В режиме конкретных дат у каждой записи должна быть дата. Открой строки без даты и укажи её.');return}
+    if(target==='study'&&mode==='alternating'&&selectedRecords.some(x=>x.week!=='odd'&&x.week!=='even')){alert('Для каждой пары выбери нижнюю или верхнюю неделю. Открой строки без указанной недели и исправь их, либо выбери режим «Постоянное».');return}
+    if(target==='study'&&mode==='hybrid'&&selectedRecords.some(x=>!['odd','even','fixed'].includes(x.week))){alert('В смешанном расписании для каждой пары нужно определить неделю: нижняя, верхняя или постоянная.');return}
     if(d.replace&&!confirm('Заменить существующие записи в выбранных днях? Это действие нельзя отменить.'))return;
     if(target==='study'){
       cfg().studyMode=mode;
