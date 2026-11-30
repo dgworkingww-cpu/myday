@@ -56,11 +56,12 @@ const server = http.createServer((req,res) => {
         const node = document.querySelector(selector);
         if (!node) return { selector, missing: true };
         const style = getComputedStyle(node);
-        return { selector, radius: parseFloat(style.borderTopLeftRadius), borderWidth: parseFloat(style.borderTopWidth), background: style.backgroundColor, borderStyle: style.borderTopStyle };
+        return { selector, radius: parseFloat(style.borderTopLeftRadius), borderWidth: parseFloat(style.borderTopWidth), paddingX: parseFloat(style.paddingLeft) + parseFloat(style.paddingRight), background: style.backgroundColor, borderStyle: style.borderTopStyle };
       });
     });
     for (const item of componentStyles) {
-      if (item.missing || item.radius < 5 || item.borderWidth < 1 || item.borderStyle === 'none') {
+      const needsBorder = !item.selector.endsWith('.seg-btn');
+      if (item.missing || item.radius < 5 || (needsBorder && (item.borderWidth < 1 || item.borderStyle === 'none')) || (!needsBorder && item.paddingX < 12)) {
         throw new Error('A designed schedule control lost its component styling: ' + JSON.stringify(item));
       }
     }
