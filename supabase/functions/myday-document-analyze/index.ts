@@ -143,7 +143,7 @@ Deno.serve(async (req: Request) => {
     if (!profileResponse.ok) throw new Error("Не удалось загрузить настройки пользователя.");
     const profileRows = await profileResponse.json();
     const timezone = cleanString(profileRows[0]?.data?.settings?.timezone, 80) || "Europe/Moscow";
-    const targetGroup = cleanString(body.targetGroup, 100) || cleanString(profileRows[0]?.data?.settings?.studyGroup, 100);
+    const targetGroup = body.ignoreTargetGroup === true ? "" : cleanString(body.targetGroup, 100) || cleanString(profileRows[0]?.data?.settings?.studyGroup, 100);
     let today: string;
     try {
       today = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
