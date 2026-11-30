@@ -38,7 +38,7 @@ const server = http.createServer((req,res) => {
       throw new Error('Initial MYDAY screen did not render ('+(process.env.BROWSER||'chromium')+'): '+JSON.stringify({pageErrors,consoleErrors,state}));
     }
     await page.locator('#app .page-title').waitFor({timeout:5000});
-    await page.locator('#app .hero-card').waitFor({timeout:5000});
+    await page.locator('#app .today-section').first().waitFor({timeout:5000});
     if(await page.locator('#nav button svg').count()!==5) throw new Error('New SVG navigation icons did not render');
     await page.locator('#app .page-top').waitFor();
     const quickCapture=page.locator('#app .page-top button[onclick="capture()"]');
@@ -190,12 +190,13 @@ const server = http.createServer((req,res) => {
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
 
     // Sunday is visible, selectable, and renders its own schedule view on mobile.
+    await page.evaluate(()=>{schedSpace='study';st=null;render()});
     await page.locator('#nav button').nth(1).click();
     const dayPills = page.locator('.day-strip .day-pill');
     if (await dayPills.count() !== 7) throw new Error('Schedule must show all seven days');
     if (!(await dayPills.last().innerText()).includes('Вс')) throw new Error('Sunday is missing from the weekly schedule strip');
     await dayPills.last().click();
-    await page.locator('.schedule-day-head h2').filter({hasText:'Воскресенье'}).waitFor();
+    await page.locator('.schedule-day-head h2').filter({hasText:'Вс'}).waitFor();
     const sundaySelected = await page.locator('.day-strip .day-pill').last().getAttribute('aria-pressed');
     if (sundaySelected !== 'true') throw new Error('Sunday could not be selected in the schedule');
 

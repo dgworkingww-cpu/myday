@@ -76,7 +76,7 @@ for (const contract of ["myday_release_updates", "myday_release_deliveries", "my
   if (!releaseMigration.includes(contract)) errors.push("Release notification migration contract missing: " + contract);
 }
 const releaseFormatter = read("supabase/functions/myday-reminders/release-notifications.ts");
-if (!releaseFormatter.includes("MYDAY обновился")) errors.push("User-facing release announcement header is missing");
+if (!releaseFormatter.includes("Обновление MYDAY")) errors.push("User-facing release announcement header is missing");
 const backendConfig = read("backend-config.js");
 for (const secretPattern of [
   /TELEGRAM_BOT_TOKEN\s*[:=]/i,
