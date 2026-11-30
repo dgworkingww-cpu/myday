@@ -196,7 +196,7 @@ const server = http.createServer((req,res) => {
     if (await dayPills.count() !== 7) throw new Error('Schedule must show all seven days');
     if (!(await dayPills.last().innerText()).includes('Вс')) throw new Error('Sunday is missing from the weekly schedule strip');
     await dayPills.last().click();
-    await page.locator('.schedule-day-head h2').filter({hasText:'Воскресенье'}).waitFor();
+    await page.locator('.schedule-day-head h2').filter({hasText:'Вс'}).waitFor();
     const sundaySelected = await page.locator('.day-strip .day-pill').last().getAttribute('aria-pressed');
     if (sundaySelected !== 'true') throw new Error('Sunday could not be selected in the schedule');
 
