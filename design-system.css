@@ -978,3 +978,63 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #app.in { animation: none; }
 }
+
+/* Quiet agenda: information first, decoration last */
+.today-page .today-summary {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.today-page .today-section { margin: 22px 0 26px; }
+.today-page .section-head { margin-bottom: 8px; }
+.today-page .section-head h2 { font-size: 19px; font-weight: 650; }
+.today-page .section-caption { margin-top: 2px; font-size: 12px; }
+.today-page .task-list,
+.today-page .timeline-list {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.today-page .task-item,
+.today-page .timeline-item {
+  min-height: 54px;
+  padding-left: 2px;
+  padding-right: 2px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+.today-page .timeline-item:last-child,
+.today-page .task-item:last-child { border-bottom: 0; }
+.today-page .timeline-item.current { background: transparent; }
+.today-page .quick-add {
+  margin: 2px 0 8px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.today-page .quick-add input { min-height: 38px; font-size: 14px; }
+.today-page .quick-add button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.today-page .quiet-line { padding: 8px 0; color: var(--muted); font-size: 13px; }
+.today-page .empty-state { padding: 10px 0; border: 0; background: transparent; text-align: left; }
+.today-page .empty-state b { font-size: 14px; font-weight: 500; }
+.today-page .empty-state span { display: none; }
+.today-page .section-head .text-link { font-size: 13px; font-weight: 600; }
+.today-page .task-title { font-weight: 550; }
+.today-page .task-meta { color: var(--muted); }
+.today-page .task-chevron { opacity: .35; }
+.today-page .dashboard-lab-card { padding: 12px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
