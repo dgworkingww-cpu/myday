@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>MYDAY — твой день</title>
-<link rel="stylesheet" href="./design-system.css?v=20261130.14"></head><body>
+<link rel="stylesheet" href="./design-system.css?v=20261130.15"></head><body>
 <div id="app"></div>
 <nav id="nav" aria-label="Основная навигация"></nav>
 <script src="./backend-config.js"></script>
@@ -324,7 +324,15 @@ function lessons(d=new Date(),t=wk(d)){
  else if(mode==='hybrid'){base=[...((S.sched.fixed||{})[day]||[]),...((S.sched[t]||{})[day]||[])].map(x=>({...x}))}
  else base=((S.sched[t]||{})[day]||[]).slice();
  let L=base.map(l=>{const z=X.find(z=>z.date==k&&z.lid==l.id);return z?(z.type==='cancel'?null:{...l,...z.o,chg:1}):l}).filter(Boolean);
- L=L.concat(X.filter(z=>z.date==k&&z.type==='add').map(z=>({id:z.id,...z.o,chg:1})));return L.sort((a,b)=>a.s.localeCompare(b.s));
+ L=L.concat(X.filter(z=>z.date==k&&z.type==='add').map(z=>({id:z.id,...z.o,chg:1})));return uniqueLessonList(L).sort((a,b)=>a.s.localeCompare(b.s));
+}
+function uniqueLessonList(items){
+ const seen=new Set();
+ return (Array.isArray(items)?items:[]).filter(item=>{
+  const key=[item.subj,item.s,item.e,item.room,item.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\\s+/g,' ')).join('|');
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ });
 }
 const subj=i=>(S.subjects.find(s=>s.id==i)||{}).name||'—';
 const ruCount=(n,one,few,many)=>`${n} ${n%100>=11&&n%100<=14?many:n%10==1?one:n%10>=2&&n%10<=4?few:many}`;
@@ -617,5 +625,5 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Заня
 function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht'),'Опишите задание');S.hw.push({id:id(),subj:$('#hp').value,title:t,desc:'',due:$('#hd').value,status:0,subs:[],photos:[]});S.fired[today()+'h']=1;save();close_();render()}
 function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},fixed:{},cycle:{},dates:{}};['odd','even','work','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261130.14',{updateViaCache:'none'}).catch(()=>{});
-</script><script src="./apple-ui.js?v=20261130.14" defer></script><script src="./schedule-lab.js?v=20261130.14" defer></script></body></html>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261130.15',{updateViaCache:'none'}).catch(()=>{});
+</script><script src="./apple-ui.js?v=20261130.15" defer></script><script src="./schedule-lab.js?v=20261130.15" defer></script></body></html>
