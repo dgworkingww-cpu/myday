@@ -465,6 +465,10 @@ async function handleText(chatId: number, userId: number, text: string) {
   failureStage = "разбор команды";
   let cmd = text.trim();
   if (!cmd) return;
+  if (/^\/id(?:\s|$)/i.test(cmd)) {
+    await send(chatId, "ID этого чата: <code>" + chatId + "</code>\\nОн нужен один раз для настройки уведомлений MYDAY об обновлениях.");
+    return;
+  }
   if (/^\/(start|help)(\s|$)/i.test(cmd)) {
     await send(chatId, "Привет! Я <b>MYDAY Assistant</b> — твой личный планировщик. Пиши как человеку, не нужно запоминать команды.\n\nПримеры:\n• «Сдать лабораторную по теплотехнике до пятницы»\n• «Завтра работа с 19:00 до 23:30»\n• «Запиши домашку по теплотехнике: решить задачу»\n• «Перенеси курсовую на понедельник»\n• «Что у меня сегодня?»\n• «Какие пары завтра?»\n• «Покажи расписание на следующую пятницу»\n• «Отметь лабораторную выполненной»\n• «Запомни: преподаватель перенёс пару»\n\nНовые возможности: «разгрузи голову», «что главное», «подготовь к Теплотехнике», «разбей курсовую на этапы», «итоги недели». Команды: /today, /tomorrow, /day дата, /week, /tasks, /events, /homework, /focus, /review, /dump, /prepare предмет, /app, /help", [[{ text: "Сегодня", callback_data: "view:today" }, { text: "Мои задачи", callback_data: "view:tasks" }], [{ text: "Открыть MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/" } }]]);
     return;
