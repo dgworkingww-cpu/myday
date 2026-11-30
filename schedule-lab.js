@@ -611,15 +611,16 @@
     const d=importDraft;if(!d||!d.rawText||d.rawText.length<20){alert('Сначала извлеки текст из файла.');return}
     const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp,initData=tg&&tg.initData||'';
     if(!initData||!cfg.supabaseUrl||!cfg.supabaseAnonKey){d.status='ИИ-разбор доступен при открытии MYDAY внутри Telegram.';render();return}
-    const targetGroup=d.selectedGroup||S.settings.studyGroup||'';
-    if(d.groups&&d.groups.length&&!targetGroup){d.status='Сначала выбери свою группу, затем запускай ИИ-разбор.';render();return}
+    const previousSelected=d.selectedGroup||'';
+    if(d.groups&&d.groups.length&&!previousSelected){d.status='Сначала выбери свою группу, затем запускай ИИ-разбор.';render();return}
+    const targetGroup=d.target==='study'?(previousSelected||(d.sourceType==='university'?S.settings.studyGroup||'':'')):'';
     const prepared=buildScheduleAiText(d.rawText,targetGroup);
     d.aiBusy=true;d.status='ИИ анализирует таблицы, группу, дни и время…';render();
     try{
       const response=await fetch(String(cfg.supabaseUrl).replace(/\/+$/,'')+'/functions/v1/myday-document-analyze',{
         method:'POST',
         headers:{'Content-Type':'application/json','apikey':cfg.supabaseAnonKey},
-        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup})
+        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup,ignoreTargetGroup:!targetGroup})
       });
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw new Error(data.error||'Не удалось выполнить ИИ-разбор.');
@@ -633,7 +634,7 @@
       const mapped=mapAiScheduleToImportRecords(analysis,targetGroup),records=mapped.records,groups=mapped.groups,matchedGroup=mapped.matchedGroup;
       d.records=records;d.groups=groups;
       if(targetGroup){d.selectedGroup=groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(targetGroup))||groups[0]||'';d.sourceType='university'}
-      else {d.selectedGroup=groups.length===1?groups[0]:'';if(groups.length)d.sourceType='university'}
+      else {d.selectedGroup=previousSelected?(groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(previousSelected))||''):groups.length===1?groups[0]:'';if(groups.length)d.sourceType='university'}
       const hasAlternating=records.some(x=>x.week==='odd'||x.week==='even'),hasFixed=records.some(x=>x.week==='fixed'),hasUnknown=records.some(x=>!x.week);
       d.mode=hasAlternating?(hasFixed?'hybrid':'alternating'):hasFixed?(hasUnknown?'hybrid':'fixed'):'alternating';
       d.aiBusy=false;d.aiUsed=true;
