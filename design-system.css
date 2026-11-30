@@ -46,7 +46,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 /* MYDAY layout compatibility: neutralize browser defaults and style the real screens */
 :root{--line-strong:var(--line-2)}
-button{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:inherit;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Component styles above own button appearance; do not reset them again here. */
 button:disabled{opacity:.45;cursor:not-allowed}
 .today-page,.schedule-page,.settings-page{width:100%;min-width:0}
 .today-section{margin-top:20px}
