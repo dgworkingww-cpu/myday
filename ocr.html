@@ -229,7 +229,7 @@ function listItems(title,items,kind,format){
   const label=document.createElement("label");label.className="proposal";
   const check=document.createElement("input");check.type="checkbox";check.checked=true;check.dataset.kind=kind;check.dataset.index=String(index);
   const body=document.createElement("div");const titleEl=document.createElement("b");titleEl.textContent=format(item);body.appendChild(titleEl);
-  const meta=[item.dueDate||item.date,item.time,item.endTime,item.subject,item.room,item.teacher].filter(Boolean).join(" · ");
+  const meta=[item.dueDate||item.date,item.time,item.endTime,item.subject,item.room,item.teacher,kind==="schedule"?item.group:"",kind==="schedule"?String(item.evidence||"").slice(0,120):""].filter(Boolean).join(" · ");
   if(meta){const small=document.createElement("small");small.textContent=meta;body.appendChild(small)}
   if(kind==="schedule"&&item.weekType==="unknown"){
    const select=document.createElement("select");select.dataset.weekIndex=String(index);
@@ -245,11 +245,12 @@ function renderAnalysis(a){
  const points=$("keyPoints");points.replaceChildren();if(a.keyPoints&&a.keyPoints.length){const h=document.createElement("h3");h.textContent="Главное";h.style.cssText="font-size:15px;margin:16px 0 6px";points.appendChild(h);const ul=document.createElement("ul");ul.style.cssText="padding-left:20px;line-height:1.5;font-size:14px";a.keyPoints.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});points.appendChild(ul)}
  const warnings=$("warnings");warnings.replaceChildren();if(a.warnings&&a.warnings.length){const box=document.createElement("p");box.className="note";box.textContent="Проверь: "+a.warnings.join(" · ");warnings.appendChild(box)}
  const p=$("proposals");p.replaceChildren();
+ const dayNames=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
  const groups=[
   ["Задачи",a.proposals.tasks,"tasks",x=>x.title],
   ["Домашние задания",a.proposals.homework,"homework",x=>(x.subject?x.subject+": ":"")+x.title],
   ["События",a.proposals.events,"events",x=>x.title],
-  ["Занятия расписания",a.proposals.schedule,"schedule",x=>x.weekday+" · "+x.start+"–"+x.end+" · "+x.subject]
+  ["Занятия расписания",a.proposals.schedule,"schedule",x=>(dayNames[x.weekday]||"День?")+" · "+x.start+"–"+x.end+" · "+x.subject]
  ];
  let count=0;groups.forEach(([title,items,kind,format])=>{count+=items.length;const section=listItems(title,items,kind,format);if(section)p.appendChild(section)});
  if(!count){const msg=document.createElement("p");msg.className="muted";msg.textContent="Подходящих записей для импорта не найдено. Сам анализ документа доступен выше.";p.appendChild(msg);$("save").disabled=true}else $("save").disabled=false;
