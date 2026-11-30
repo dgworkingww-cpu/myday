@@ -118,9 +118,8 @@ function makePdf(lines) {
     await page.locator('#back').click();
     await page.locator('#app .page-title').waitFor({timeout:15000});
     await page.locator('#nav button').nth(4).click();
-    const toolsList=page.locator('.settings-list').first();
-    await toolsList.waitFor({timeout:15000});
-    const documentTool=toolsList.locator('.settings-card').filter({hasText:'Разбор документов'});
+    await page.locator('.advanced-disclosure > summary').click();
+    const documentTool=page.locator('.advanced-content .settings-card').filter({hasText:'Разбор документов'});
     if(await documentTool.count()!==1) throw new Error('Document analyzer shortcut is missing from the More menu');
     await documentTool.click();
     await page.locator('#file').waitFor({timeout:15000});
