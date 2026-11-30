@@ -1,0 +1,62 @@
+name: Notify MYDAY Telegram about updates
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Send update to MYDAY Telegram
+        shell: bash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MYDAY_UPDATE_CHAT_ID: ${{ secrets.MYDAY_UPDATE_CHAT_ID }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
+            echo "::error::Missing GitHub Actions secret TELEGRAM_BOT_TOKEN"
+            exit 1
+          fi
+
+          if [[ -z "${MYDAY_UPDATE_CHAT_ID:-}" ]]; then
+            echo "::warning::MYDAY_UPDATE_CHAT_ID is not configured. Send /id to @MYDAY20_BOT, then add the returned chat ID as a GitHub Actions secret named MYDAY_UPDATE_CHAT_ID."
+            exit 0
+          fi
+
+          bot_info="$(curl --fail --silent --show-error "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe")"
+          bot_username="$(jq -r '.result.username // ""' <<< "$bot_info")"
+          if [[ "$(tr '[:upper:]' '[:lower:]' <<< "$bot_username")" != "myday20_bot" ]]; then
+            echo "::error::TELEGRAM_BOT_TOKEN does not belong to @MYDAY20_BOT"
+            exit 1
+          fi
+
+          changed_files="$(git diff-tree --no-commit-id --name-only -r "$COMMIT_SHA" | head -n 8 || true)"
+          if [[ -z "$changed_files" ]]; then
+            changed_files="Изменения в конфигурации или истории коммитов"
+          fi
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
+          if [[ -z "$subject" ]]; then subject="Вышло новое обновление MYDAY"; fi
+          message="$(printf '🛠 MYDAY обновлён\n\n%s\n\nИзменённые файлы:\n%s\n\nКоммит: %s' "$subject" "$changed_files" "$COMMIT_URL")"
+
+          payload="$(jq -n --arg chat_id "$MYDAY_UPDATE_CHAT_ID" --arg text "$message" '{chat_id:$chat_id,text:$text,disable_web_page_preview:true}')"
+          response="$(curl --fail --silent --show-error \
+            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H 'Content-Type: application/json' \
+            --data "$payload")"
+          jq -e '.ok == true' <<< "$response" >/dev/null
+          echo "MYDAY update notification sent to Telegram."
