@@ -243,7 +243,7 @@ function listItems(title,items,kind,format){
 function renderAnalysis(a){
  $("resultPanel").classList.remove("hidden");$("docType").textContent=a.documentType||"Документ";$("docTitle").textContent=a.title||"Разбор документа";$("summary").textContent=a.summary||"";
  const points=$("keyPoints");points.replaceChildren();if(a.keyPoints&&a.keyPoints.length){const h=document.createElement("h3");h.textContent="Главное";h.style.cssText="font-size:15px;margin:16px 0 6px";points.appendChild(h);const ul=document.createElement("ul");ul.style.cssText="padding-left:20px;line-height:1.5;font-size:14px";a.keyPoints.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});points.appendChild(ul)}
- const warnings=$("warnings");warnings.replaceChildren();if(a.warnings&&a.warnings.length){const box=document.createElement("p");box.className="note";box.textContent="Проверь: "+a.warnings.join(" · ");warnings.appendChild(box)}
+ const warnings=$("warnings");warnings.replaceChildren();if(a.warnings&&a.warnings.length){const box=document.createElement("p");box.className="note";box.textContent="Проверь: "+a.warnings.join(" · ");warnings.appendChild(box)}if(a.matchedGroup){const groupNote=document.createElement("p");groupNote.className="note";groupNote.textContent="Группа подтверждена: "+a.matchedGroup+(a.groupEvidence?" · "+a.groupEvidence:"");warnings.appendChild(groupNote)}
  const p=$("proposals");p.replaceChildren();
  const dayNames=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
  const groups=[
