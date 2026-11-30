@@ -73,74 +73,28 @@ window.vToday = function () {
   const t = today();
   const L = lessons(n);
   const all = allOpen();
-  const hm = pad(n.getHours()) + ':' + pad(n.getMinutes());
-  const current = L.find(l => l.s <= hm && l.e > hm);
   const overdue = all.filter(x => x.due && x.due < t);
   const due = all.filter(x => x.due == t);
   const work = due.filter(x => (x.space || 'personal') === 'work');
   const todayTasks = due.filter(x => (x.space || 'personal') !== 'work');
   const openToday = todayTasks.length + work.length;
-  const done = S.done.filter(x => x === t).length;
-  const total = openToday + done;
-  const pct = total ? Math.round(done / total * 100) : 0;
-  const hour = n.getHours();
-  const greeting = hour < 5 ? 'Доброй ночи' : hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
   const parts = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).formatToParts(n);
   const dayNum = parts.find(p => p.type === 'day').value;
   const month = parts.find(p => p.type === 'month').value;
   const weekday = n.toLocaleDateString('ru-RU', { weekday: 'long' });
-  const soon = all.filter(x => x.due && x.due > t && x.due <= addDays(t, 3)).slice(0, 4);
-  const next = L.find(l => l.s > hm);
   const first = tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.first_name;
-  let heroKicker = 'Сегодня';
-  let heroTitle = 'Свободный день';
-  let heroNote = 'День свободен. Одно дело — и он уже собран.';
-  let ringPct = total ? pct : 0;
-  let ringCenter = total ? (done + '/' + total) : '—';
-  let ringLabel = total ? pct + '% задач выполнено' : 'Нет задач на сегодня';
-  let ringTone = '';
-  if (current) {
-    heroKicker = 'Сейчас';
-    heroTitle = e(current.subj);
-    heroNote = 'Идёт до ' + current.e + (roomOf(current) ? ' · ' + e(roomOf(current)) : '');
-  } else if (overdue.length) {
-    heroKicker = 'Нужно внимание';
-    heroTitle = ruCount(overdue.length, 'долг', 'долга', 'долгов');
-    heroNote = openToday
-      ? 'И ещё ' + ruCount(openToday, 'дело на сегодня', 'дела на сегодня', 'дел на сегодня') + '.'
-      : 'Срок уже прошёл. Закройте их раньше, чем добавлять новое.';
-    if (!total) {
-      ringPct = 100;
-      ringCenter = String(overdue.length);
-      ringLabel = ruCount(overdue.length, 'просроченное дело', 'просроченных дела', 'просроченных дел');
-      ringTone = 'danger';
-    }
-  } else if (next) {
-    heroKicker = 'Дальше';
-    heroTitle = e(next.subj);
-    heroNote = 'Начало в ' + next.s + (roomOf(next) ? ' · ' + e(roomOf(next)) : '');
-  } else if (L.length) {
-    heroTitle = 'Занятия уже позади';
-    heroNote = total ? 'Закрыто ' + done + ' из ' + total : 'Пар больше нет. Вечер свободен.';
-  } else if (openToday) {
-    heroTitle = ruCount(openToday, 'дело', 'дела', 'дел');
-    heroNote = 'Закрыто ' + done + ' из ' + total + '.';
-  }
-  return '<main class="page">' +
+  const taskList = overdue.concat(todayTasks);
+  const summary = [L.length ? ruCount(L.length, 'пара', 'пары', 'пар') : '', openToday ? ruCount(openToday, 'дело', 'дела', 'дел') : '', overdue.length ? ruCount(overdue.length, 'просрочено', 'просрочено', 'просрочено') : ''].filter(Boolean).join(' · ');
+  return '<main class="page today-page">' +
     '<header class="page-top today-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + ' ' + e(month) + '</h1></div><div class="page-actions"><button class="icon-btn" type="button" aria-label="Поиск" onclick="search()">' + mydayIcon('search') + '</button><button class="icon-btn" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></div></header>' +
-    '<section class="hero-card' + (ringTone ? ' warn' : '') + '"><div class="hero-copy"><div class="hero-kicker">' + heroKicker + '</div><div class="hero-title">' + heroTitle + '</div><p class="hero-note">' + heroNote + '</p></div>' + ring(ringPct, ringLabel, ringCenter, ringTone) + '</section>' +
-    '<div class="metric-grid"><div class="metric-tile"><span class="metric-symbol">' + mydayIcon('calendar', 16) + '</span><span class="metric-label">Пары</span><b class="metric-value">' + L.length + '</b></div><div class="metric-tile"><span class="metric-symbol">' + mydayIcon('check', 16) + '</span><span class="metric-label">Дела</span><b class="metric-value">' + openToday + '</b></div><div class="metric-tile"><span class="metric-symbol">' + mydayIcon('clock', 16) + '</span><span class="metric-label">Долги</span><b class="metric-value ' + (overdue.length ? 'danger' : '') + '">' + overdue.length + '</b></div></div>' +
-    '<div class="today-grid"><aside class="today-right">' +
-    (overdue.length ? '<section class="section">' + mydaySection('Сначала это', ruCount(overdue.length, 'просроченное дело', 'просроченных дела', 'просроченных дел')) + '<div class="task-list">' + overdue.slice(0, 6).map(mydayTask).join('') + '</div></section>' : '') +
-    '<section>' +
-    mydaySection('На сегодня', openToday ? 'Что стоит закрыть' : 'Список на эту дату чист', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все</button>') +
-    '<div class="quick-add"><input id="qa" aria-label="Быстро добавить задачу" placeholder="Добавить задачу…" onkeydown="if(event.key===\'Enter\')qadd()"><button type="button" aria-label="Добавить задачу" onclick="qadd()">' + mydayIcon('plus', 18) + '</button></div>' +
-    (todayTasks.length ? '<div class="task-list">' + todayTasks.map(mydayTask).join('') + '</div>' : (!openToday && !overdue.length ? mydayEmpty('Пока пусто', 'Одно дело — и день уже не держится в голове.') : '')) + '</section>' +
-    (work.length ? '<section class="section">' + mydaySection('Работа') + '<div class="task-list">' + work.map(mydayTask).join('') + '</div></section>' : '') +
-    (soon.length ? '<section class="section">' + mydaySection('Ближайшие три дня') + '<div class="task-list">' + soon.map(mydayTask).join('') + '</div></section>' : '') +
-    tm() + '</aside><section class="today-schedule">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'запись', 'записи', 'записей') : 'День без пар', '<button class="text-link" type="button" onclick="go(\'sched\')">Неделя</button>') +
-    (L.length ? mydayLessons(L, current, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : '<p class="quiet-line">Пар нет. Это тоже план.</p>') +
-    excRows(t) + '</section></div></main>';
+    (summary ? '<p class="today-summary">' + summary + '</p>' : '') +
+    '<section class="section today-section">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'занятие', 'занятия', 'занятий') : 'Свободный день', '<button class="text-link" type="button" onclick="go(\'sched\')">Вся неделя</button>') +
+    (L.length ? mydayLessons(L, null, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : '<p class="quiet-line">Занятий нет</p>') + excRows(t) + '</section>' +
+    '<section class="section today-section">' + mydaySection('Задачи', taskList.length ? ruCount(taskList.length, 'открытое дело', 'открытых дела', 'открытых дел') : 'На сегодня всё чисто', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все задачи</button>') +
+    '<div class="quick-add"><input id="qa" aria-label="Быстро добавить задачу" placeholder="Новая задача…" onkeydown="if(event.key===\'Enter\')qadd()"><button type="button" aria-label="Добавить задачу" onclick="qadd()">' + mydayIcon('plus', 18) + '</button></div>' +
+    (taskList.length ? '<div class="task-list">' + taskList.map(mydayTask).join('') + '</div>' : '<p class="quiet-line">Нет задач с дедлайном на сегодня</p>') + '</section>' +
+    (work.length ? '<section class="section today-section">' + mydaySection('Работа') + '<div class="task-list">' + work.map(mydayTask).join('') + '</div></section>' : '') +
+    tm() + '</main>';
 };
 
 window.vSched = function () {
