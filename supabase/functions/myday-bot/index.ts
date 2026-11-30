@@ -541,7 +541,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, groupCorrection);
       const normalized = normalizeScheduleEntries(parsed, groupCorrection);
       if (!normalized.entries.length) {
-        await send(chatId, "В этом источнике не нашёл расписание группы " + escapeHtml(groupCorrection) + ". Старый вариант пока не добавлен. Напиши правильный вуз или пришли другую ссылку.");
+        await send(chatId, "В этом источнике не удалось подтвердить расписание группы " + escapeHtml(groupCorrection) + ". Старый вариант пока не добавлен." + (normalized.warnings.length ? "\n\n" + normalized.warnings.map(escapeHtml).join("\n") : "") + "\n\nНапиши правильный вуз или пришли другую ссылку.");
         return;
       }
       pending.entries = normalized.entries;
@@ -854,6 +854,7 @@ async function handleText(chatId: number, userId: number, text: string) {
         failureStage = "распознавание расписания";
         const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
         const normalized = normalizeScheduleEntries(parsed, targetGroup);
+        sourceWarnings.push(...normalized.warnings);
         if (normalized.entries.length) candidates.push({
           url: resource.url, filename: resource.filename, entries: normalized.entries,
           warnings: [...(parsed.warnings || []), ...normalized.warnings]
