@@ -91,11 +91,7 @@ jobs:
           for (const asset of ['./design-system.css', './backend-config.js', 'manifest.webmanifest']) {
             if (!html.includes(asset)) throw new Error('Missing app-shell reference: ' + asset);
           }
-          const shellHas = (asset) => sw.includes("'./" + asset + "'") ||
-            new RegExp("'\\\\./" + asset.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\          if (!sw.includes("'./index.html'") || !sw.includes("'./design-system.css'") || !sw.includes("'./apple-ui.js'")) {
-            throw new Error('Service worker shell is missing required assets');
-          }
-') + "\\\\?v=[^']+'").test(sw);
+          const shellHas = (asset) => sw.includes("'./" + asset + "'") || sw.includes("'./" + asset + "?v=");
           if (!sw.includes("'./index.html'") || !shellHas('design-system.css') || !shellHas('apple-ui.js')) {
             throw new Error('Service worker shell is missing required assets');
           }
