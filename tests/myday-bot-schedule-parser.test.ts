@@ -42,6 +42,12 @@ Deno.test("schedule parser rejects a different or unverified group", () => {
     entries: [{ weekday: 1, start: "09:00", end: "10:00", subject: "Неизвестная группа", confidence: 0.99, evidence: "..." }],
   }, "24.3");
   equal(missing.entries.length, 0, "missing matched group");
+  const noEvidence = normalizeScheduleEntries({
+    matchedGroup: "24.3",
+    entries: [{ weekday: 1, start: "09:00", end: "10:00", subject: "Без подтверждения", confidence: 0.99, evidence: "Пн 09:00–10:00" }],
+  }, "24.3");
+  equal(noEvidence.entries.length, 0, "missing group evidence");
+  if (!noEvidence.warnings.some(x => x.includes("подтверждающий группу"))) throw new Error("Missing group evidence warning");
 });
 
 Deno.test("low-confidence and evidence-free rows are not silently accepted", () => {
