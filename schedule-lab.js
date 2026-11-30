@@ -620,7 +620,7 @@
       const response=await fetch(String(cfg.supabaseUrl).replace(/\/+$/,'')+'/functions/v1/myday-document-analyze',{
         method:'POST',
         headers:{'Content-Type':'application/json','apikey':cfg.supabaseAnonKey},
-        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup,ignoreTargetGroup:!targetGroup})
+        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup,ignoreTargetGroup:!targetGroup,scheduleOnly:true})
       });
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw new Error(data.error||'Не удалось выполнить ИИ-разбор.');
