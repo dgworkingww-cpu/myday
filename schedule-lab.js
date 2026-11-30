@@ -201,9 +201,9 @@
     const groupPicker=groups.length
       ? '<section class="surface-panel"><div class="section-head"><div><h2>Выбери свою группу</h2><p class="section-caption">В файле найдено групп: '+groups.length+'. В MYDAY попадут только занятия выбранной группы.</p></div></div><label for="import-group">Учебная группа</label><select id="import-group" onchange="MYDAY_LAB.setDraft(\'selectedGroup\',this.value)"><option value="">Выбрать группу…</option>'+groups.map(g=>'<option value="'+esc(g)+'" '+(d.selectedGroup===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></section>'
       : '';
-    const formats='Excel XLSX/XLS · PDF · Word DOCX · CSV/TXT · JPG/PNG';
+    const formats='Excel XLSX/XLS/XLSM · PDF и сканы · Word DOCX · CSV/TXT · JPG/PNG/WEBP/TIFF';
     return '<main class="page">'+mydayHeader('Импорт расписания','Загрузи личный файл или общее расписание университета, выбери свою группу и проверь результат.',false,true)+
-      '<section class="surface-panel"><div class="import-drop"><span class="settings-icon">'+mydayIcon('inbox',22)+'</span><b>Выбрать файл</b><span class="page-sub">'+formats+'</span><input id="schedule-file" type="file" accept=".xlsx,.xls,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png" onchange="MYDAY_LAB.readFile(this)"><a href="./sample-university-schedule.csv" download>Скачать пример общего расписания</a><button class="btn g" type="button" onclick="MYDAY_LAB.loadSample()">Загрузить тестовый пример</button></div>'+
+      '<section class="surface-panel"><div class="import-drop"><span class="settings-icon">'+mydayIcon('inbox',22)+'</span><b>Выбрать файл</b><span class="page-sub">'+formats+'</span><input id="schedule-file" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp" onchange="MYDAY_LAB.readFile(this)"><a href="./sample-university-schedule.csv" download>Скачать пример общего расписания</a><button class="btn g" type="button" onclick="MYDAY_LAB.loadSample()">Загрузить тестовый пример</button></div>'+
       '<p class="page-sub" role="status" aria-live="polite">'+esc(d.status)+'</p><label for="import-target">Куда импортировать</label><select id="import-target" onchange="MYDAY_LAB.setDraft(\'target\',this.value)"><option value="study" '+(d.target==='study'?'selected':'')+'>Учебное расписание</option><option value="work" '+(d.target==='work'?'selected':'')+'>Рабочий график (неделя)</option></select>'+
       '<label for="import-mode">Тип учебного расписания</label><select id="import-mode" onchange="MYDAY_LAB.setDraft(\'mode\',this.value)"><option value="auto" '+(d.mode==='auto'?'selected':'')+'>Определить по файлу</option><option value="alternating" '+(d.mode==='alternating'?'selected':'')+'>Нечётная / чётная</option><option value="fixed" '+(d.mode==='fixed'?'selected':'')+'>Постоянное</option><option value="cycle" '+(d.mode==='cycle'?'selected':'')+'>Цикл 2–4 недели</option><option value="dates" '+(d.mode==='dates'?'selected':'')+'>Конкретные даты</option><option value="hybrid" '+(d.mode==='hybrid'?'selected':'')+'>Смешанное</option></select>'+
       '<label for="import-replace" class="lab-check"><input id="import-replace" type="checkbox" '+(d.replace?'checked':'')+' onchange="MYDAY_LAB.setDraft(\'replace\',this.checked)"> Заменить занятия в выбранных днях (вместо добавления)</label>'+
@@ -450,46 +450,91 @@
 
   async function extractFile(file) {
     const name=file.name||'schedule',ext=(name.split('.').pop()||'').toLowerCase();
-    let records=[];
+    let records=[],rawText='',warnings=[];
     if(['csv','txt'].includes(ext)){
-      const text=await file.text(),first=text.split(/\r?\n/).find(x=>x.trim())||'',delimiter=first.includes(';')?';':first.includes('\t')?'\t':',';
-      const rows=text.split(/\r?\n/).map(line=>splitCsvLine(line,delimiter));
+      rawText=await file.text();
+      const first=rawText.split(/\r?\n/).find(x=>x.trim())||'',delimiter=first.includes(';')?';':first.includes('\t')?'\t':',';
+      const rows=rawText.split(/\r?\n/).map(line=>splitCsvLine(line,delimiter));
       records=parseRows(rows);
-      if(!records.length)records=text.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
-    } else if(['xlsx','xls'].includes(ext)){
+      if(!records.length)records=rawText.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+    } else if(['xlsx','xls','xlsm','xlsb'].includes(ext)){
       await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>!!window.XLSX);
       const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+      const sheetsText=[];
       wb.SheetNames.forEach(sheetName=>{
-        const defaultGroup=groupLabel(sheetName);
-        records.push(...parseRows(XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:''}),{defaultGroup}));
+        const sheet=wb.Sheets[sheetName],defaultGroup=groupLabel(sheetName);
+        const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
+        records.push(...parseRows(rows,{defaultGroup}));
+        const csv=XLSX.utils.sheet_to_csv(sheet,{FS:'\t',RS:'\n',blankrows:false});
+        sheetsText.push('ЛИСТ: '+sheetName+'\n'+csv);
       });
+      rawText=sheetsText.join('\n\n');
     } else if(ext==='docx'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',()=>!!window.mammoth);
-      const res=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-      records=parseRows(res.value.split(/\r?\n/).map(x=>[x]));
-      if(!records.length)records=res.value.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+      const arrayBuffer=await file.arrayBuffer();
+      const [res,html]=await Promise.all([
+        mammoth.extractRawText({arrayBuffer}),
+        mammoth.convertToHtml({arrayBuffer})
+      ]);
+      const doc=new DOMParser().parseFromString(html.value||'','text/html');
+      const tableText=[...doc.querySelectorAll('table')].map(table=>[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(cell=>(cell.textContent||'').trim()).join('\t')).join('\n')).join('\n\n');
+      rawText=[tableText,res.value||''].filter(Boolean).join('\n\n');
+      if(tableText)records=parseRows(tableText.split(/\r?\n/).map(line=>line.split('\t')));
+      if(!records.length)records=parseRows((res.value||'').split(/\r?\n/).map(x=>[x]));
+      if(!records.length)records=(res.value||'').split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
     } else if(ext==='pdf'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>!!window.pdfjsLib);
       pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let rows=[],fallback=[];
-      for(let p=1;p<=pdf.numPages;p++){
-        const page=await pdf.getPage(p),tc=await page.getTextContent();
-        fallback.push(tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').split(/\r?\n/).filter(Boolean).join('\n'));
-        rows.push(...positionedItemsToRows(tc.items.map(x=>({x:x.transform&&x.transform[4],y:x.transform&&x.transform[5],width:x.width,text:x.str}))));
-      }
+      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+      const rows=[],fallback=[],rawParts=[];
+      let ocrWorker=null,ocrPages=0;
+      const pageLimit=80;
+      try{
+        for(let p=1;p<=Math.min(pdf.numPages,pageLimit);p++){
+          const page=await pdf.getPage(p),tc=await page.getTextContent();
+          const pageRows=positionedItemsToRows(tc.items.map(x=>({x:x.transform&&x.transform[4],y:x.transform&&x.transform[5],width:x.width,text:x.str})));
+          const pageText=pageRows.map(row=>row.join('\t')).join('\n')||tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').trim();
+          if(pageText.replace(/\s/g,'').length<45){
+            if(!ocrWorker){
+              await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',()=>!!window.Tesseract);
+              ocrWorker=await Tesseract.createWorker('rus+eng',1,{logger:m=>{
+                if(importDraft)importDraft.status=m.status==='recognizing text'?'Распознаю скан PDF…':'Подготавливаю OCR…';
+              }});
+            }
+            const viewport=page.getViewport({scale:1.65}),canvas=document.createElement('canvas');
+            canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+            const context=canvas.getContext('2d',{willReadFrequently:true});
+            await page.render({canvasContext:context,viewport}).promise;
+            const ocr=await ocrWorker.recognize(canvas);
+            const ocrRows=positionedItemsToRows((ocr.data.words||[]).map(x=>({x:x.bbox&&x.bbox.x0,y:x.bbox&&x.bbox.y0,width:x.bbox?x.bbox.x1-x.bbox.x0:0,text:x.text})));
+            rows.push(...ocrRows);
+            fallback.push(ocr.data.text||'');
+            rawParts.push([pageText,ocr.data.text||''].filter(Boolean).join('\n'));
+            ocrPages++;
+          }else{
+            rows.push(...pageRows);
+            fallback.push(pageText);
+            rawParts.push(pageText);
+          }
+        }
+      }finally{if(ocrWorker)await ocrWorker.terminate()}
+      if(pdf.numPages>pageLimit)warnings.push('Обработаны первые '+pageLimit+' страниц PDF из '+pdf.numPages+'.');
+      if(ocrPages)warnings.push('Сканированные страницы распознаны локально на устройстве: '+ocrPages+'.');
+      rawText=rawParts.join('\n\n');
       records=parseRows(rows);
-      if(!records.length)records=parseRows(fallback.map(x=>[x]));
-    } else if(['jpg','jpeg','png'].includes(ext)){
+      if(!records.length)records=parseRows(fallback.filter(Boolean).map(x=>[x]));
+      if(!records.length)records=fallback.join('\n').split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+    } else if(['jpg','jpeg','png','webp','tif','tiff','bmp'].includes(ext)){
       await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',()=>!!window.Tesseract);
       const result=await Tesseract.recognize(file,'rus+eng',{logger:m=>{if(importDraft)importDraft.status=m.status==='recognizing text'?'Распознаю изображение…':'Подготавливаю распознавание…';}});
+      rawText=result.data.text||'';
       const rows=positionedItemsToRows((result.data.words||[]).map(x=>({x:x.bbox&&x.bbox.x0,y:x.bbox&&x.bbox.y0,width:x.bbox?x.bbox.x1-x.bbox.x0:0,text:x.text})));
       records=parseRows(rows);
-      if(!records.length)records=parseRows(result.data.text.split(/\r?\n/).map(x=>[x]));
+      if(!records.length)records=parseRows(rawText.split(/\r?\n/).map(x=>[x]));
     } else throw new Error('Формат файла не поддерживается.');
     const groups=[...new Set(records.map(r=>r.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
-    return {records,groups};
+    return {records,groups,rawText,warnings};
   }
-
   function renderImportPreview() {
     return window.vMore();
   }
