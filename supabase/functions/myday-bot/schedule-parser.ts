@@ -75,8 +75,8 @@ export function normalizeScheduleEntries(raw: AnyRecord, targetGroup = ""): { en
     else if (/обе|все|общ|кажд|both|all|fixed|weekly/.test(weekType)) weekType = "both";
     else weekType = "unknown";
     const rawConfidence = Number(item.confidence);
-    const confidence = Number.isFinite(rawConfidence) ? Math.max(0, Math.min(1, rawConfidence)) : (evidence ? 0.65 : 0.4);
-    if (!evidence) missingEvidence++;
+    let confidence = Number.isFinite(rawConfidence) ? Math.max(0, Math.min(1, rawConfidence)) : (evidence ? 0.65 : 0.4);
+    if (!evidence) { missingEvidence++; confidence = Math.min(confidence, 0.49); }
     if (requestedKey && item.group && normalizeGroupCode(group) !== requestedKey) { rejected++; continue; }
     if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6 || !start || !end || end <= start || !subject || confidence < 0.5) {
       rejected++;
