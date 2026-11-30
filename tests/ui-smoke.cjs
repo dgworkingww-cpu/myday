@@ -215,6 +215,7 @@ const server = http.createServer((req,res) => {
 
     // Exercise the day -> night -> recovery -> off work rotation.
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Сменный график/}).click();
     await page.locator('#work-mode').selectOption('rotation');
     await page.locator('#work-pattern').fill('ДНОВ');
@@ -225,6 +226,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#work-night-end').fill('08:00');
     await page.getByRole('button',{name:'Сохранить цикл'}).click();
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Сменный график/}).click();
     await page.getByRole('button',{name:/Открыть рабочий план/}).click();
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-11-28'));
