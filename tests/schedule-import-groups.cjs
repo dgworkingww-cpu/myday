@@ -91,6 +91,10 @@ assert.equal(selectedAiText.truncated,true);
 assert.ok(selectedAiText.text.length<=41000);
 assert.ok(selectedAiText.text.includes('ЛИСТ: 24.3'));
 assert.ok(selectedAiText.text.includes('Теплотехника'));
+const noGroupAiText = aiHelpers.buildScheduleAiText(longScheduleText,'');
+assert.equal(noGroupAiText.truncated,true);
+assert.ok(noGroupAiText.text.startsWith('СЛУЖЕБНАЯ СТРОКА 0'));
+assert.ok(noGroupAiText.text.length<=41000);
 const aiMapped = aiHelpers.mapAiScheduleToImportRecords({
   matchedGroup:'24.3',
   proposals:{schedule:[
