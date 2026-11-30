@@ -316,6 +316,6 @@ const server = http.createServer((req,res) => {
     if(pageErrors.length) throw new Error('Page errors: '+pageErrors.join(' | '));
     if(consoleErrors.length) throw new Error('Console errors: '+consoleErrors.join(' | '));
     if(failedRequests.length) throw new Error('Failed requests: '+failedRequests.join(' | '));
-    console.log(JSON.stringify({result:'passed',viewport:'390x844',testedWidths:widths,layout,screens,themes:['light','dark','system'],dialogs:['quick capture','task editor'],pageErrors,consoleErrors,failedRequests},null,2));
+    console.log(JSON.stringify({result:'passed',viewport:'390x844',testedViewports:viewports,layout,screens,themes:['light','dark','system'],dialogs:['quick capture','task editor'],pageErrors,consoleErrors,failedRequests},null,2));
   } finally { await context.close(); await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});
