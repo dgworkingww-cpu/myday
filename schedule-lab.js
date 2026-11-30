@@ -591,6 +591,20 @@
     const selected=chosen.join('\n');
     return {text:selected.length>=500?selected:text.slice(0,limit),truncated:true};
   }
+  function mapAiScheduleToImportRecords(analysis,targetGroup){
+    const matchedGroup=String(analysis&&analysis.matchedGroup||targetGroup||'').trim();
+    if(targetGroup&&normalizeGroupLabel(matchedGroup)!==normalizeGroupLabel(targetGroup))throw new Error('ИИ не подтвердил совпадение группы «'+targetGroup+'». Существующее расписание не затронуто.');
+    const items=analysis&&analysis.proposals&&Array.isArray(analysis.proposals.schedule)?analysis.proposals.schedule:[];
+    const records=items.map((x,i)=>{
+      const rawGroup=String(x.group||matchedGroup||targetGroup||'').trim();
+      const group=normalizeGroupLabel(rawGroup)||rawGroup;
+      const week=x.weekType==='odd'?'odd':x.weekType==='even'?'even':x.weekType==='both'?'fixed':'';
+      return {id:'ai-'+i,group,day:Number(x.weekday),week,subj:String(x.subject||'').trim(),s:String(x.start||''),e:String(x.end||''),room:String(x.room||''),teacher:String(x.teacher||''),confidence:Number(x.confidence)||0,evidence:String(x.evidence||'')};
+    }).filter(x=>x.subj&&Number.isInteger(x.day)&&x.day>=0&&x.day<=6&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.s)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.e)&&x.e>x.s&&x.confidence>=0.5&&x.evidence);
+    if(!records.length)throw new Error('ИИ вернул строки без подтверждения, корректного дня, предмета или времени. Ничего не сохранено.');
+    const groups=[...new Set(records.map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    return {records,groups,matchedGroup};
+  }
   async function analyzeWithAI(){
     const d=importDraft;if(!d||!d.rawText||d.rawText.length<20){alert('Сначала извлеки текст из файла.');return}
     const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp,initData=tg&&tg.initData||'';
@@ -614,16 +628,7 @@
         d.status='ИИ не смог подтвердить пары для выбранной группы.'+(d.aiWarnings.length?' '+d.aiWarnings.join(' '):' Проверь заголовки и качество документа.');
         render();return;
       }
-      const matchedGroup=String(analysis.matchedGroup||targetGroup||'').trim();
-      if(targetGroup&&normalizeGroupLabel(matchedGroup)!==normalizeGroupLabel(targetGroup))throw new Error('ИИ не подтвердил совпадение группы «'+targetGroup+'». Существующее расписание не затронуто.');
-      const records=items.map((x,i)=>{
-        const rawGroup=String(x.group||matchedGroup||targetGroup||'').trim();
-        const group=normalizeGroupLabel(rawGroup)||rawGroup;
-        const week=x.weekType==='odd'?'odd':x.weekType==='even'?'even':x.weekType==='both'?'fixed':'';
-        return {id:'ai-'+i,group,day:Number(x.weekday),week,subj:String(x.subject||'').trim(),s:String(x.start||''),e:String(x.end||''),room:String(x.room||''),teacher:String(x.teacher||''),confidence:Number(x.confidence)||0,evidence:String(x.evidence||'')};
-      }).filter(x=>x.subj&&Number.isInteger(x.day)&&x.day>=0&&x.day<=6&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.s)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.e)&&x.e>x.s);
-      if(!records.length)throw new Error('ИИ вернул строки без корректного дня, предмета или времени. Ничего не сохранено.');
-      const groups=[...new Set(records.map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+      const mapped=mapAiScheduleToImportRecords(analysis,targetGroup),records=mapped.records,groups=mapped.groups,matchedGroup=mapped.matchedGroup;
       d.records=records;d.groups=groups;
       if(targetGroup){d.selectedGroup=groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(targetGroup))||groups[0]||'';d.sourceType='university'}
       else {d.selectedGroup=groups.length===1?groups[0]:'';if(groups.length)d.sourceType='university'}
@@ -784,7 +789,7 @@
   window.addEventListener('pageshow',syncToday);
 
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, analyzeWithAI, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, analyzeWithAI, mapAiScheduleToImportRecords, buildScheduleAiText, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
