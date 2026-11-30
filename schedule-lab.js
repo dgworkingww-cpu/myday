@@ -646,7 +646,7 @@
   window.addEventListener('pageshow',syncToday);
 
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
