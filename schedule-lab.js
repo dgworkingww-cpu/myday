@@ -191,7 +191,7 @@
   }
 
   function renderImportPage() {
-    if (!importDraft) importDraft={records:[],groups:[],selectedGroup:'',sourceType:'',target:'study',mode:'auto',replace:false,filename:'',status:'Выбери файл. Исходное расписание пока не меняется.'};
+    if (!importDraft) importDraft={records:[],groups:[],selectedGroup:'',sourceType:'',target:'study',mode:'auto',replace:false,filename:'',status:'Выбери файл. Исходное расписание пока не меняется.',rawText:'',aiWarnings:[],aiBusy:false};
     const d=importDraft,records=d.records||[],groups=d.groups||[];
     const selected=groups.length?records.filter(r=>r.group===d.selectedGroup):records;
     const canPreview=groups.length?!!d.selectedGroup:d.sourceType==='personal';
@@ -201,6 +201,10 @@
     const groupPicker=groups.length
       ? '<section class="surface-panel"><div class="section-head"><div><h2>Выбери свою группу</h2><p class="section-caption">В файле найдено групп: '+groups.length+'. В MYDAY попадут только занятия выбранной группы.</p></div></div><label for="import-group">Учебная группа</label><select id="import-group" onchange="MYDAY_LAB.setDraft(\'selectedGroup\',this.value)"><option value="">Выбрать группу…</option>'+groups.map(g=>'<option value="'+esc(g)+'" '+(d.selectedGroup===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></section>'
       : '';
+    const aiAvailable=scheduleAiAvailable(),aiDisabled=d.aiBusy||!aiAvailable||(groups.length&&!d.selectedGroup);
+    const aiSection=d.rawText&&d.rawText.length>=20
+      ? '<section class="surface-panel"><div class="section-head"><div><h2>Умный разбор</h2><p class="section-caption">ИИ проверит структуру таблиц, группу, дни, время и чётность недель. Ничего не сохранится без твоего подтверждения.</p></div></div><button class="btn" '+(aiDisabled?'disabled':'')+' onclick="MYDAY_LAB.analyzeWithAI()">'+(d.aiBusy?'Анализирую документ…':'Разобрать с ИИ')+'</button><p class="page-sub">'+(!aiAvailable?'Открой MYDAY внутри Telegram, чтобы запустить защищённый ИИ-разбор.':'Используется текущий ИИ MYDAY. Дневной лимит общий с другими AI-функциями.')+'</p>'+(d.aiWarnings&&d.aiWarnings.length?'<p class="page-sub">'+d.aiWarnings.map(esc).join(' · ')+'</p>':'')+'</section>'
+      : '';
     const formats='Excel XLSX/XLS/XLSM · PDF и сканы · Word DOCX · CSV/TXT · JPG/PNG/WEBP/TIFF';
     return '<main class="page">'+mydayHeader('Импорт расписания','Загрузи личный файл или общее расписание университета, выбери свою группу и проверь результат.',false,true)+
       '<section class="surface-panel"><div class="import-drop"><span class="settings-icon">'+mydayIcon('inbox',22)+'</span><b>Выбрать файл</b><span class="page-sub">'+formats+'</span><input id="schedule-file" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp" onchange="MYDAY_LAB.readFile(this)"><a href="./sample-university-schedule.csv" download>Скачать пример общего расписания</a><button class="btn g" type="button" onclick="MYDAY_LAB.loadSample()">Загрузить тестовый пример</button></div>'+
@@ -208,7 +212,7 @@
       '<label for="import-mode">Тип учебного расписания</label><select id="import-mode" onchange="MYDAY_LAB.setDraft(\'mode\',this.value)"><option value="auto" '+(d.mode==='auto'?'selected':'')+'>Определить по файлу</option><option value="alternating" '+(d.mode==='alternating'?'selected':'')+'>Нечётная / чётная</option><option value="fixed" '+(d.mode==='fixed'?'selected':'')+'>Постоянное</option><option value="cycle" '+(d.mode==='cycle'?'selected':'')+'>Цикл 2–4 недели</option><option value="dates" '+(d.mode==='dates'?'selected':'')+'>Конкретные даты</option><option value="hybrid" '+(d.mode==='hybrid'?'selected':'')+'>Смешанное</option></select>'+
       '<label for="import-replace" class="lab-check"><input id="import-replace" type="checkbox" '+(d.replace?'checked':'')+' onchange="MYDAY_LAB.setDraft(\'replace\',this.checked)"> Заменить занятия в выбранных днях (вместо добавления)</label>'+
       '<div class="page-sub">Старое расписание не меняется до подтверждения. В общий календарь попадут только записи из выбранной группы.</div></section>'+
-      sourcePicker+groupPicker+
+      sourcePicker+groupPicker+aiSection+
       (groups.length&&!d.selectedGroup?'<div class="empty-state"><b>Сначала выбери свою группу</b><span>Пока группа не выбрана, сохранить расписание нельзя.</span></div>':'')+
       (!groups.length&&d.sourceType==='university'?'<div class="empty-state"><b>Группы не распознаны</b><span>Импорт заблокирован, чтобы случайно не добавить расписание всего университета. Нужен файл, где названия групп находятся в заголовках столбцов, в колонке «Группа» или в названиях листов Excel.</span></div>':'')+
       (canPreview&&selected.length?'<section class="section"><div class="section-head"><div><h2>Предпросмотр · '+selected.length+'</h2><p class="section-caption">'+(d.selectedGroup?'Группа '+esc(d.selectedGroup)+' · ':'Личное расписание · ')+'Нажми на строку, чтобы исправить распознавание.</p></div></div><div class="task-list">'+selected.map(r=>({r,i:records.indexOf(r)})).map(({r,i})=>'<button class="task-item import-row" onclick="MYDAY_LAB.editDraft('+i+')"><span class="settings-icon">'+mydayIcon('calendar',16)+'</span><span class="task-main"><span class="task-title">'+esc(r.subj||'Без названия')+'</span><span class="task-meta">'+esc(r.group?r.group+' · ':'')+esc(r.date||((r.day!=null?DAYS_SHORT[r.day]:'День не распознан')+' · '+(r.week||'неделя не указана'))) +' · '+esc((r.s||'--:--')+'–'+(r.e||'--:--'))+'</span></span><span class="task-chevron">›</span></button>').join('')+'</div><div class="schedule-actions"><button class="btn" onclick="MYDAY_LAB.applyImport()">Сохранить расписание</button><button class="btn g" onclick="MYDAY_LAB.clearDraft()">Очистить</button></div></section>':'<div class="empty-state"><b>Предпросмотр появится здесь</b><span>'+(groups.length?'Выбери группу, чтобы увидеть только её занятия.':d.sourceType==='personal'?'Проверь распознанные строки перед сохранением.':'Сначала укажи, личное это расписание или общее расписание университета.')+'</span></div>')+
@@ -778,7 +782,7 @@
   window.addEventListener('pageshow',syncToday);
 
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, analyzeWithAI, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
