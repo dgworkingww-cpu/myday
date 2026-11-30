@@ -2,6 +2,7 @@
 // Receives private bot messages, writes into the same per-user profile as the Mini App.
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
+import { buildMydayHelpText, buildMydayWelcomeKeyboard, buildMydayWelcomeText } from "./onboarding.ts";
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
@@ -469,8 +470,12 @@ async function handleText(chatId: number, userId: number, text: string) {
     await send(chatId, "ID этого чата: <code>" + chatId + "</code>\nОн нужен один раз для настройки уведомлений MYDAY об обновлениях.");
     return;
   }
-  if (/^\/(start|help)(\s|$)/i.test(cmd)) {
-    await send(chatId, "Привет! Я <b>MYDAY Assistant</b> — твой личный планировщик. Пиши как человеку, не нужно запоминать команды.\n\nПримеры:\n• «Сдать лабораторную по теплотехнике до пятницы»\n• «Завтра работа с 19:00 до 23:30»\n• «Запиши домашку по теплотехнике: решить задачу»\n• «Перенеси курсовую на понедельник»\n• «Что у меня сегодня?»\n• «Какие пары завтра?»\n• «Покажи расписание на следующую пятницу»\n• «Отметь лабораторную выполненной»\n• «Запомни: преподаватель перенёс пару»\n\nНовые возможности: «разгрузи голову», «что главное», «подготовь к Теплотехнике», «разбей курсовую на этапы», «итоги недели». Команды: /today, /tomorrow, /day дата, /week, /tasks, /events, /homework, /focus, /review, /dump, /prepare предмет, /app, /help, /id", [[{ text: "Сегодня", callback_data: "view:today" }, { text: "Мои задачи", callback_data: "view:tasks" }], [{ text: "Открыть MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/" } }]]);
+  if (/^\/start(?:@[a-z0-9_]+)?(?:\s|$)/i.test(cmd)) {
+    await send(chatId, buildMydayWelcomeText(), buildMydayWelcomeKeyboard());
+    return;
+  }
+  if (/^\/help(?:@[a-z0-9_]+)?(?:\s|$)/i.test(cmd)) {
+    await send(chatId, buildMydayHelpText(), buildMydayWelcomeKeyboard());
     return;
   }
   const p = await getProfile(userId);
