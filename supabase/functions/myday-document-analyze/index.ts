@@ -193,7 +193,7 @@ Deno.serve(async (req: Request) => {
       let parsed: Record<string, unknown>;
       try { parsed = JSON.parse(content); } catch { throw new Error("ИИ вернул некорректный формат анализа. Повторите запрос."); }
       const analysis = normalizeAnalysis(parsed, targetGroup);
-      if (!analysis.summary && !analysis.keyPoints.length && !Object.values(analysis.proposals).some((items) => items.length)) {
+      if (!analysis.summary && !analysis.keyPoints.length && !analysis.warnings.length && !Object.values(analysis.proposals).some((items) => items.length)) {
         throw new Error("В документе не удалось найти достаточно полезной информации.");
       }
       return json({ ok: true, filename, analysis, usage: { textCharacters: text.length } });
