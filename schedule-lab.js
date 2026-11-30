@@ -158,12 +158,15 @@
     if(mode==='cycle') layer='<div class="chip-row">'+Array.from({length:Math.max(2,Math.min(4,Number(c.cycleWeeks)||2))},(_,i)=>'<button class="chip '+(bucketKey==='cycle:'+i?'on':'')+'" onclick="MYDAY_LAB.setLayer(\'cycle:'+i+'\')">Неделя '+(i+1)+'</button>').join('')+'</div>';
     const weekLabel=mode==='alternating'?wkName(bucketKey):mode==='fixed'?'Постоянное расписание':mode==='cycle'?'Цикл · неделя '+(cycleIndex(date)+1):mode==='dates'?'Отдельная дата':'Смешанное расписание';
     const title=mode==='dates'?'Занятия на дату':'Расписание';
-    return '<main class="page">'+mydayHeader(title,weekLabel,true,true)+
-      '<div class="row lab-date-row"><label for="lab-date">Дата просмотра</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectDate(this.value)"></div>'+
-      layer+'<section class="schedule-control"><div class="day-strip">'+dayHtml+'</div></section>'+
-      '<div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' '+ruCount(list.length,'занятие','занятия','занятий')+'</p></div><button class="btn" type="button" onclick="lessonForm(\''+bucketKey+'\')">'+mydayIcon('plus',16)+' Добавить</button></div>'+
-      (list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\''+bucketKey+'\',\''+l.id+'\')')+'</section>':mydayEmpty('На эту дату записей нет','Добавь занятие вручную или загрузи файл с расписанием.'))+
-      '<div class="schedule-actions"><button class="btn g" type="button" onclick="go(\'more\');st=\'schedule-import\';render()">'+mydayIcon('inbox',16)+' Импорт файла</button><button class="btn g" type="button" onclick="go(\'more\');st=\'schedule-settings\';render()">Тип расписания</button></div></main>';
+    const advanced='<details class="schedule-advanced"><summary><span>Параметры расписания</span><small>Дата, тип недели и импорт</small></summary><div class="schedule-advanced-content">'+
+      '<label for="lab-date">Перейти к дате</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectDate(this.value)">'+
+      (layer?'<div class="schedule-layer-settings"><span class="advanced-label">Какую неделю смотреть</span>'+layer+'</div>':'')+
+      '<div class="schedule-actions"><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт расписания</button><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-settings\';render()">Тип расписания</button></div></div></details>';
+    return '<main class="page schedule-page">'+mydayHeader(title,weekLabel,false,true)+
+      '<section class="schedule-control"><div class="day-strip">'+dayHtml+'</div></section>'+
+      '<div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' '+ruCount(list.length,'занятие','занятия','занятий')+'</p></div><button class="icon-btn schedule-add" type="button" aria-label="Добавить занятие" onclick="lessonForm(\''+bucketKey+'\')">'+mydayIcon('plus',18)+'</button></div>'+
+      (list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\''+bucketKey+'\',\''+l.id+'\')')+'</section>':mydayEmpty('Пока свободно','Нажми плюс, чтобы добавить занятие.'))+
+      advanced+'</main>';
   }
 
   function renderWorkRotationPage() {
@@ -569,6 +572,13 @@
     save();st=null;render();
   }
   function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay();save();render()}
+  function syncToday() {
+    const current=today();
+    let changed=false;
+    if(cfg().selectedDate!==current){cfg().selectedDate=current;sd=fromIso(current).getDay();st=null;changed=true;}
+    if(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate!==current){S.workConfig.selectedDate=current;changed=true;}
+    if(changed){save();if(tab==='sched')render();}
+  }
   function toggleWorkException(date){
     const c=S.workConfig,has=!!workShiftForDate(date);
     c.exceptions[date]=has?'off':{off:false,title:c.title||'Рабочая смена',start:c.start||'09:00',end:c.end||'18:00'};
@@ -617,8 +627,15 @@
     return injectTools(baseMore());
   };
 
+  // A stale date is a navigation choice, not a new default. Start every fresh app session on today.
+  cfg().selectedDate=today();
+  sd=fromIso(today()).getDay();
+  if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=today();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncToday();});
+  window.addEventListener('pageshow',syncToday);
+
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
