@@ -21,6 +21,7 @@ Deno.test("group aliases are normalized without confusing adjacent groups", () =
 Deno.test("schedule parser accepts Sunday and normalizes imperfect clock formatting", () => {
   const result = normalizeScheduleEntries({
     matchedGroup: "24.3",
+    groupEvidence: "Заголовок листа: 24.3",
     entries: [
       { weekday: 0, start: "8:30", end: "10.00", subject: "Воскресная пара", group: "24-ИБО3", evidence: "Вс 8:30–10.00", confidence: 0.98, weekType: "both" },
       { weekday: 7, start: "11:00", end: "12:00", subject: "Вторая пара", evidence: "Вс 11:00–12:00", confidence: 0.9 },
@@ -33,6 +34,7 @@ Deno.test("schedule parser accepts Sunday and normalizes imperfect clock formatt
 Deno.test("schedule parser rejects a different or unverified group", () => {
   const mismatch = normalizeScheduleEntries({
     matchedGroup: "24-ИБО2",
+    groupEvidence: "Заголовок листа: 24-ИБО2",
     entries: [{ weekday: 1, start: "09:00", end: "10:00", subject: "Чужая пара", confidence: 0.99, evidence: "..." }],
   }, "24.3");
   equal(mismatch.entries.length, 0, "different group");
@@ -45,6 +47,7 @@ Deno.test("schedule parser rejects a different or unverified group", () => {
 Deno.test("low-confidence and evidence-free rows are not silently accepted", () => {
   const result = normalizeScheduleEntries({
     matchedGroup: "24.3",
+    groupEvidence: "Заголовок листа: 24.3",
     entries: [
       { weekday: 1, start: "09:00", end: "10:00", subject: "Без основания", confidence: 0.99 },
       { weekday: 2, start: "09:00", end: "10:00", subject: "Сомнительная", confidence: 0.2, evidence: "weak" },
@@ -60,6 +63,7 @@ Deno.test("conflicting timetable rows are skipped instead of being imported", ()
   };
   const entry = normalizeScheduleEntries({
     matchedGroup: "24.3",
+    groupEvidence: "Заголовок листа: 24.3",
     entries: [{ weekday: 1, start: "10:00", end: "11:00", subject: "Пересечение", weekType: "odd", confidence: 0.99, evidence: "Пн 10:00–11:00" }],
   }, "24.3").entries;
   const result = applyScheduleImport(profile, entry, () => "new-id");
@@ -71,6 +75,7 @@ Deno.test("identical rows are deduplicated and both-week rows go to both buckets
   const profile: any = { sched: { odd: {}, even: {} } };
   const entries = normalizeScheduleEntries({
     matchedGroup: "24.3",
+    groupEvidence: "Заголовок листа: 24.3",
     entries: [{ weekday: 0, start: "09:00", end: "10:00", subject: "Воскресная", weekType: "both", confidence: 0.99, evidence: "Вс 09:00–10:00" }],
   }, "24.3").entries;
   const first = applyScheduleImport(profile, entries, () => "id-1");
