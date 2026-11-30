@@ -85,8 +85,8 @@ jobs:
           const fs = require('node:fs');
           for (const file of ['index.html', 'apple-ui.js']) {
             const source = fs.readFileSync(file, 'utf8');
-            const buttons = [...source.matchAll(/<button\\b([^>]*)>/gi)];
-            const missing = buttons.filter(([, attrs]) => !/\\btype\\s*=/.test(attrs));
+            const buttons = [...source.matchAll(/<button[^>]*>/gi)];
+            const missing = buttons.filter(([tag]) => !/type[ \t]*=/i.test(tag));
             if (missing.length) {
               throw new Error(file + ' contains buttons without explicit type="button": ' + missing.length + '\\n' + missing.slice(0, 10).map(x => x[0]).join('\\n'));
             }
