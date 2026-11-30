@@ -1,0 +1,82 @@
+import {
+  applyScheduleImport,
+  normalizeGroupCode,
+  normalizeScheduleEntries,
+} from "../supabase/functions/myday-bot/schedule-parser.ts";
+
+function equal(actual: unknown, expected: unknown, label: string) {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error(label + ": expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
+  }
+}
+
+Deno.test("group aliases are normalized without confusing adjacent groups", () => {
+  equal(normalizeGroupCode("24 ИБО 3"), "24.3", "spaced group code");
+  equal(normalizeGroupCode("24-ИБО3"), "24.3", "hyphenated group code");
+  equal(normalizeGroupCode("24.3"), "24.3", "numeric group code");
+  equal(normalizeGroupCode("24-ИБО2"), "24.2", "adjacent group");
+  equal(normalizeGroupCode("MM41"), "mm-41", "latin group code");
+});
+
+Deno.test("schedule parser accepts Sunday and normalizes imperfect clock formatting", () => {
+  const result = normalizeScheduleEntries({
+    matchedGroup: "24.3",
+    entries: [
+      { weekday: 0, start: "8:30", end: "10.00", subject: "Воскресная пара", group: "24-ИБО3", evidence: "Вс 8:30–10.00", confidence: 0.98, weekType: "both" },
+      { weekday: 7, start: "11:00", end: "12:00", subject: "Вторая пара", evidence: "Вс 11:00–12:00", confidence: 0.9 },
+    ],
+  }, "24 ИБО 3");
+  equal(result.entries.map(x => [x.weekday, x.start, x.end]), [[0, "08:30", "10:00"], [0, "11:00", "12:00"]], "Sunday and clock values");
+  equal(result.matchedGroup, "24.3", "matched group");
+});
+
+Deno.test("schedule parser rejects a different or unverified group", () => {
+  const mismatch = normalizeScheduleEntries({
+    matchedGroup: "24-ИБО2",
+    entries: [{ weekday: 1, start: "09:00", end: "10:00", subject: "Чужая пара", confidence: 0.99, evidence: "..." }],
+  }, "24.3");
+  equal(mismatch.entries.length, 0, "different group");
+  const missing = normalizeScheduleEntries({
+    entries: [{ weekday: 1, start: "09:00", end: "10:00", subject: "Неизвестная группа", confidence: 0.99, evidence: "..." }],
+  }, "24.3");
+  equal(missing.entries.length, 0, "missing matched group");
+});
+
+Deno.test("low-confidence and evidence-free rows are not silently accepted", () => {
+  const result = normalizeScheduleEntries({
+    matchedGroup: "24.3",
+    entries: [
+      { weekday: 1, start: "09:00", end: "10:00", subject: "Без основания", confidence: 0.99 },
+      { weekday: 2, start: "09:00", end: "10:00", subject: "Сомнительная", confidence: 0.2, evidence: "weak" },
+    ],
+  }, "24.3");
+  equal(result.entries.length, 0, "unverified entries");
+  if (!result.warnings.some(x => x.includes("фрагмент-основание"))) throw new Error("Missing evidence warning");
+});
+
+Deno.test("conflicting timetable rows are skipped instead of being imported", () => {
+  const profile = {
+    sched: { odd: { 1: [{ id: "existing", subj: "Существующая", s: "09:30", e: "10:30", room: "", teacher: "" }] }, even: {} },
+  };
+  const entry = normalizeScheduleEntries({
+    matchedGroup: "24.3",
+    entries: [{ weekday: 1, start: "10:00", end: "11:00", subject: "Пересечение", weekType: "odd", confidence: 0.99, evidence: "Пн 10:00–11:00" }],
+  }, "24.3").entries;
+  const result = applyScheduleImport(profile, entry, () => "new-id");
+  equal(result, { added: 0, duplicates: 0, conflicts: 1 }, "conflict result");
+  equal(profile.sched.odd[1].map(x => x.id), ["existing"], "stored schedule remains unchanged");
+});
+
+Deno.test("identical rows are deduplicated and both-week rows go to both buckets", () => {
+  const profile: any = { sched: { odd: {}, even: {} } };
+  const entries = normalizeScheduleEntries({
+    matchedGroup: "24.3",
+    entries: [{ weekday: 0, start: "09:00", end: "10:00", subject: "Воскресная", weekType: "both", confidence: 0.99, evidence: "Вс 09:00–10:00" }],
+  }, "24.3").entries;
+  const first = applyScheduleImport(profile, entries, () => "id-1");
+  const second = applyScheduleImport(profile, entries, () => "id-2");
+  equal(first.added, 2, "both week inserts");
+  equal(second.duplicates, 2, "repeat import");
+  equal(profile.sched.odd[0].length, 1, "odd Sunday");
+  equal(profile.sched.even[0].length, 1, "even Sunday");
+});
