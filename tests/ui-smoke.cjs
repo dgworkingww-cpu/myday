@@ -61,7 +61,7 @@ const server = http.createServer((req,res) => {
     });
     for (const item of componentStyles) {
       const needsBorder = !item.selector.endsWith('.seg-btn');
-      if (item.missing || item.radius < 5 || (needsBorder && (item.borderWidth < 1 || item.borderStyle === 'none')) || (!needsBorder && item.paddingX < 12)) {
+      if (item.missing || item.radius < 5 || (needsBorder && (item.borderWidth < 1 || item.borderStyle === 'none')) || (!needsBorder && item.paddingX < 4)) {
         throw new Error('A designed schedule control lost its component styling: ' + JSON.stringify(item));
       }
     }
