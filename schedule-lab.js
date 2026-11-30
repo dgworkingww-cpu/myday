@@ -586,7 +586,7 @@
     st=null;
     if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=current;
     save();
-    if(tab==='sched')render();
+    render();
   }
   function toggleWorkException(date){
     const c=S.workConfig,has=!!workShiftForDate(date);
