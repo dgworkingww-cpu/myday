@@ -79,6 +79,33 @@ assert.equal(parser.groupLabel('24-ИБО2'),'24.2');
 assert.equal(parser.normalizeGroupLabel('24 ИБО 3'),parser.normalizeGroupLabel('24.3'));
 assert.equal(parser.groupLabel('MM41'),'MM-41');
 
+const aiStart = source.indexOf('function buildScheduleAiText');
+const aiEnd = source.indexOf('async function analyzeWithAI', aiStart);
+assert.ok(aiStart >= 0 && aiEnd > aiStart, 'AI schedule helpers should exist');
+const aiHelpers = new Function('normalizeGroupLabel', source.slice(aiStart, aiEnd) + '\\nreturn {buildScheduleAiText,mapAiScheduleToImportRecords};')(parser.normalizeGroupLabel);
+const longScheduleText = Array.from({length:1500},(_,i)=>'СЛУЖЕБНАЯ СТРОКА '+i+' '+ 'x'.repeat(28)).join('\\n') +
+  '\\nЛИСТ: 24.3\\nПонедельник\\t09:00–10:30\\tТеплотехника\\n' +
+  Array.from({length:1500},(_,i)=>'ДРУГАЯ СТРОКА '+i+' '+ 'y'.repeat(28)).join('\\n');
+const selectedAiText = aiHelpers.buildScheduleAiText(longScheduleText,'24 ИБО 3');
+assert.equal(selectedAiText.truncated,true);
+assert.ok(selectedAiText.text.length<=41000);
+assert.ok(selectedAiText.text.includes('ЛИСТ: 24.3'));
+assert.ok(selectedAiText.text.includes('Теплотехника'));
+const aiMapped = aiHelpers.mapAiScheduleToImportRecords({
+  matchedGroup:'24.3',
+  proposals:{schedule:[
+    {group:'24.3',weekday:0,start:'08:30',end:'10:00',subject:'Воскресная пара',weekType:'both',confidence:0.98,evidence:'Вс 08:30–10:00'},
+    {group:'24.3',weekday:1,start:'09:00',end:'10:00',subject:'Нижняя неделя',weekType:'odd',confidence:0.9,evidence:'Пн 09:00–10:00'},
+    {group:'24.3',weekday:2,start:'09:00',end:'10:00',subject:'Без основания',weekType:'even',confidence:0.99,evidence:''}
+  ]}
+},'24 ИБО 3');
+assert.equal(aiMapped.records.length,2);
+assert.equal(aiMapped.records[0].day,0);
+assert.equal(aiMapped.records[0].week,'fixed');
+assert.equal(aiMapped.records[1].week,'odd');
+assert.deepEqual(aiMapped.groups,['24.3']);
+assert.throws(()=>aiHelpers.mapAiScheduleToImportRecords({matchedGroup:'24.2',proposals:{schedule:[]}},'24.3'));
+
 const personal = parser.parseRows(sheetRows);
 assert.equal(personal.length,1);
 assert.equal(personal[0].group,'');
