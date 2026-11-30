@@ -536,7 +536,8 @@
       cfg().studyMode=mode;
       if(d.selectedGroup)S.settings.studyGroup=d.selectedGroup;
     }
-    const changed=new Set(),cleared=new Set();
+    const changed=new Set(),cleared=new Set();let added=0,duplicates=0;
+    const fingerprint=x=>[x.subj,x.s,x.e,x.room,x.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\\s+/g,' ')).join('|');
     selectedRecords.forEach(r=>{
       if(!r.subj||!r.s||!r.e||r.e<=r.s)return;
       let key='work';
@@ -550,11 +551,12 @@
       const bucket=scheduleBucket(target,key),day=Number(r.day),slot=key+'|'+day;
       if(!bucket[day])bucket[day]=[];
       if(d.replace&&!cleared.has(slot)){bucket[day]=[];cleared.add(slot)}
-      bucket[day].push({id:id(),subj:r.subj,s:r.s,e:r.e,room:r.room||'',teacher:r.teacher||''});
-      changed.add(key+'|'+day);
+      const item={id:id(),subj:r.subj,s:r.s,e:r.e,room:r.room||'',teacher:r.teacher||''};
+      if(bucket[day].some(x=>fingerprint(x)===fingerprint(item))){duplicates++;return}
+      bucket[day].push(item);added++;changed.add(key+'|'+day);
     });
-    if(!changed.size){alert('В выбранной группе нет готовых строк с предметом, днём и временем. Проверь предпросмотр.');return}
-    save();importDraft.status='Импортировано записей: '+selectedRecords.length+' · группа: '+(d.selectedGroup||'личное расписание');importDraft=null;st=null;tab='sched';schedSpace=target;render();
+    if(!added){alert(duplicates?'Все выбранные пары уже есть в расписании. Ничего повторно не добавлено.':'В выбранной группе нет готовых строк с предметом, днём и временем. Проверь предпросмотр.');return}
+    save();importDraft.status='Добавлено новых пар: '+added+(duplicates?' · пропущено повторов: '+duplicates:'')+' · группа: '+(d.selectedGroup||'личное расписание');importDraft=null;st=null;tab='sched';schedSpace=target;render();
   }
 
   function setStudyMode(mode){if(!['alternating','fixed','cycle','dates','hybrid'].includes(mode))return;cfg().studyMode=mode;if(mode==='cycle'&&!cfg().cycleAnchor)cfg().cycleAnchor=mondayOf(today());save();render()}
