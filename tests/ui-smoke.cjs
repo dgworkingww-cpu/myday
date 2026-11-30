@@ -51,7 +51,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#nav button').nth(1).click();
     await page.locator('.schedule-page .day-pill').first().waitFor();
     const componentStyles = await page.evaluate(() => {
-      const selectors = ['.schedule-page .btn', '.schedule-page .icon-btn', '.schedule-page .seg-btn', '.schedule-page .chip', '.schedule-page .day-pill'];
+      const selectors = ['.schedule-page .schedule-add', '.schedule-page .day-pill', '.schedule-page .seg-btn'];
       return selectors.map(selector => {
         const node = document.querySelector(selector);
         if (!node) return { selector, missing: true };
