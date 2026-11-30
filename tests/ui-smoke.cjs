@@ -124,22 +124,52 @@ const server = http.createServer((req,res) => {
     await page.locator('.ov').waitFor({state:'detached'});
 
     await page.waitForTimeout(150);
-    const widths=[320,360,375,390,393,414,430],layout=[];
-    for (const width of widths) {
-      await page.setViewportSize({width,height:844});
+    const viewports=[
+      {width:320,height:740,label:'small phone'},
+      {width:360,height:667,label:'compact phone'},
+      {width:375,height:812,label:'iPhone size'},
+      {width:390,height:844,label:'modern phone'},
+      {width:393,height:852,label:'large phone'},
+      {width:414,height:896,label:'large phone'},
+      {width:430,height:932,label:'max phone'},
+      {width:667,height:375,label:'phone landscape'},
+      {width:844,height:390,label:'wide phone landscape'},
+      {width:768,height:1024,label:'tablet portrait'},
+      {width:820,height:1180,label:'large tablet portrait'},
+      {width:1024,height:768,label:'tablet landscape'},
+      {width:1280,height:800,label:'laptop'},
+      {width:1440,height:900,label:'desktop'}
+    ],layout=[];
+    for (const viewport of viewports) {
+      const {width,height,label}=viewport;
+      await page.setViewportSize({width,height});
       await page.waitForTimeout(40);
-      const m=await page.evaluate(()=>({
-        viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,
-        appRight:Math.round(document.querySelector('#app').getBoundingClientRect().right),
-        navLeft:Math.round(document.querySelector('#nav').getBoundingClientRect().left),
-        navRight:Math.round(document.querySelector('#nav').getBoundingClientRect().right),
-        navHeight:Math.round(document.querySelector('#nav').getBoundingClientRect().height),
-        navWidth:Math.round(document.querySelector('#nav').getBoundingClientRect().width),
-        navRadius:parseFloat(getComputedStyle(document.querySelector('#nav')).borderBottomLeftRadius)
-      }));
-      layout.push(m);
-      if(m.document>width || m.body>width) throw new Error('Horizontal overflow at '+width+'px: '+JSON.stringify(m));
-      if(m.navLeft<8 || m.navRight>width-8 || m.navWidth>width-16 || m.navHeight<48 || m.navRadius<16) throw new Error('Floating navigation is not inset or pill-shaped at '+width+'px: '+JSON.stringify(m));
+      for (let tab=0;tab<5;tab++) {
+        await page.locator('#nav button').nth(tab).click();
+        await page.locator('#app .page-title').waitFor();
+        const m=await page.evaluate(()=>({
+          viewport:innerWidth,viewportHeight:innerHeight,
+          document:document.documentElement.scrollWidth,body:document.body.scrollWidth,
+          appLeft:Math.round(document.querySelector('#app').getBoundingClientRect().left),
+          appRight:Math.round(document.querySelector('#app').getBoundingClientRect().right),
+          appWidth:Math.round(document.querySelector('#app').getBoundingClientRect().width),
+          navLeft:Math.round(document.querySelector('#nav').getBoundingClientRect().left),
+          navRight:Math.round(document.querySelector('#nav').getBoundingClientRect().right),
+          navTop:Math.round(document.querySelector('#nav').getBoundingClientRect().top),
+          navBottom:Math.round(document.querySelector('#nav').getBoundingClientRect().bottom),
+          navHeight:Math.round(document.querySelector('#nav').getBoundingClientRect().height),
+          navWidth:Math.round(document.querySelector('#nav').getBoundingClientRect().width),
+          navRadius:parseFloat(getComputedStyle(document.querySelector('#nav')).borderBottomLeftRadius),
+          titleRight:Math.round(document.querySelector('#app .page-title').getBoundingClientRect().right)
+        }));
+        layout.push({...m,label,tab});
+        if(m.document>width || m.body>width || m.appLeft<0 || m.appRight>width+1 || m.titleRight>width+1) {
+          throw new Error('Content overflow at '+label+' / tab '+tab+': '+JSON.stringify(m));
+        }
+        if(m.navLeft<8 || m.navRight>width-8 || m.navWidth>width-16 || m.navHeight<48 || m.navRadius<16 || m.navTop<0 || m.navBottom>height+1) {
+          throw new Error('Navigation is clipped or misplaced at '+label+' / tab '+tab+': '+JSON.stringify(m));
+        }
+      }
     }
     await page.setViewportSize({width:390,height:844});
     const nav=page.locator('#nav button');
