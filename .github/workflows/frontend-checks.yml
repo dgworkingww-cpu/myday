@@ -79,6 +79,20 @@ jobs:
           node --check schedule-lab.js
           node --check sw.js
           node --check backend-config.js
+      - name: Enforce explicit button behavior
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          for (const file of ['index.html', 'apple-ui.js']) {
+            const source = fs.readFileSync(file, 'utf8');
+            const buttons = [...source.matchAll(/<button[^>]*>/gi)];
+            const missing = buttons.filter(([tag]) => !/type[ \t]*=/i.test(tag));
+            if (missing.length) {
+              throw new Error(file + ' contains buttons without explicit type="button": ' + missing.length + '\\n' + missing.slice(0, 10).map(x => x[0]).join('\\n'));
+            }
+          }
+          console.log('All source-defined buttons have explicit non-submitting behavior.');
+          NODE
       - name: Validate manifest and app shell
         run: |
           node <<'NODE'
