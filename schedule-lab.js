@@ -6,6 +6,7 @@
   const DAY_NAMES = { 'вс':0,'воскресенье':0,'пн':1,'понедельник':1,'вт':2,'вторник':2,'ср':3,'среда':3,'ср.':3,'чт':4,'четверг':4,'пт':5,'пятница':5,'сб':6,'суббота':6 };
   let importDraft = null;
   let selectedDateValue = today();
+  let workViewDateValue = selectedDateValue;
   let activeDate = selectedDateValue;
 
   function cfg() {
@@ -141,7 +142,7 @@
       '<button class="btn g" type="button" style="width:100%" onclick="st=null;render()">Назад</button></main>';
   }
   function renderWorkWeeklyPage() {
-    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||selectedDate(),day=fromIso(date).getDay(),bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||workViewDateValue||selectedDate(),day=fromIso(date).getDay(),bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
     const dates=selectedWeekDates(date);
     return '<main class="page">'+mydayHeader('Рабочее расписание',rotation?'Смены рассчитываются по циклу и выбранной дате.':'Повторяющийся график по дням недели.',true,true)+'<div class="row lab-date-row"><label for="lab-date">Дата просмотра</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectWorkDate(this.value)"></div><section class="schedule-control"><div class="day-strip">'+dates.map(x=>{const n=fromIso(x).getDay();return '<button class="day-pill '+(n===day?'on ':'')+(x===today()?'today':'')+'" onclick="MYDAY_LAB.selectWorkDate(\''+x+'\')"><strong>'+DAYS_SHORT[n]+'</strong><small>'+x.slice(8,10)+'</small></button>'}).join('')+'</div></section><div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' записей</p></div><button class="btn" onclick="lessonForm(\'work\')">'+mydayIcon('plus',16)+' Добавить</button></div>'+(rotation?(shift?(shift._shiftKind==='recovery'?'<div class="work-shift-card"><span class="eyebrow">ВОССТАНОВЛЕНИЕ</span><b>Отсыпной</b><strong>Без рабочей смены</strong></div>':'<div class="work-shift-card"><span class="eyebrow">'+(shift._shiftKind==='night'?'НОЧНАЯ СМЕНА':'РАБОЧАЯ СМЕНА')+'</span><b>'+esc(shift.subj)+'</b><strong>'+shift.s+'–'+shift.e+'</strong></div>'):mydayEmpty('Выходной','По циклу смена не запланирована.')):(list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\'work\',\''+l.id+'\')')+'</section>':mydayEmpty('На этот день записей нет','Добавь рабочее время, встречу или смену.')))+'<div class="schedule-actions"><button class="btn g" onclick="go(\'more\');st=\'work-shifts\';render()">Настроить смены</button><button class="btn g" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт файла</button></div></main>';
   }
@@ -574,12 +575,13 @@
     Object.assign(S.workConfig,{mode:'rotation',pattern:[...raw].map(x=>map[x]),anchorDate:document.querySelector('#work-anchor').value||today(),endDate:document.querySelector('#work-until')?.value||'',title:'Рабочая смена',dayStart,dayEnd,nightStart,nightEnd,start:dayStart,end:dayEnd,exceptions:S.workConfig.exceptions||{}});
     save();st=null;render();
   }
-  function selectWorkDate(date){S.workConfig.selectedDate=date;selectedDateValue=date;sd=fromIso(date).getDay();save();render()}
+  function selectWorkDate(date){S.workConfig.selectedDate=date;workViewDateValue=date;sd=fromIso(date).getDay();save();render()}
   function syncToday() {
     const current=today();
     if(current===activeDate)return;
     activeDate=current;
     selectedDateValue=current;
+    workViewDateValue=current;
     sd=fromIso(current).getDay();
     st=null;
     if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=current;
@@ -638,6 +640,7 @@
   const hadLegacySelectedDate=!!(S.scheduleConfig&&Object.prototype.hasOwnProperty.call(S.scheduleConfig,'selectedDate'));
   activeDate=today();
   selectedDateValue=activeDate;
+  workViewDateValue=activeDate;
   sd=fromIso(activeDate).getDay();
   delete cfg().selectedDate;
   if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=activeDate;
