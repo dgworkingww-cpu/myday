@@ -20,8 +20,33 @@ const runtimePrefixes = [
 const runtimeChanged = changed.filter((file) => runtimePrefixes.some((prefix) =>
   prefix.endsWith("/") ? file.startsWith(prefix) : file === prefix
 ));
-if (!runtimeChanged.length) {
-  console.log("No user-facing runtime files changed; no release announcement is needed.");
+
+// Pure cache-busting edits do not change app behavior and should not create a
+// user-facing release announcement. Keep the release-note requirement for all
+// actual frontend/backend runtime changes.
+const cacheOnlyPatterns = {
+  "index.html": [
+    /<link rel="stylesheet" href="\.\/design-system\.css(?:\?v=[^"]+)?">/,
+    /<script src="\.\/(?:apple-ui|schedule-lab)\.js(?:\?v=[^"]+)?"/,
+    /navigator\.serviceWorker\.register\('\.\/sw\.js(?:\?v=[^']+)?'(?:,\{updateViaCache:'none'\})?\)/
+  ],
+  "design-system.css": [
+    /@import "\.\/fonts\/faces\.css(?:\?v=[^"]+)?";/
+  ],
+  "sw.js": [
+    /const CACHE = 'myday-shell-v\d+';/,
+    /const SHELL = \[.*(?:design-system\.css|apple-ui\.js|schedule-lab\.js).*(?:\?v=[^']+)? .*\];/
+  ]
+};
+const meaningfulRuntimeChanged = runtimeChanged.filter((file) => {
+  const patterns = cacheOnlyPatterns[file];
+  if (!patterns) return true;
+  const diff = execFileSync("git", ["diff", "--unified=0", base, head, "--", file], { encoding: "utf8" });
+  const changedLines = diff.split(/\r?\n/).filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
+  return changedLines.some((line) => !patterns.some((pattern) => pattern.test(line.slice(1))));
+});
+if (!meaningfulRuntimeChanged.length) {
+  console.log("Only app-shell cache invalidation changed; no release announcement is needed.");
   process.exit(0);
 }
 
