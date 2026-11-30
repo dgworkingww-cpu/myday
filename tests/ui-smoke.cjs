@@ -49,6 +49,21 @@ const server = http.createServer((req,res) => {
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#app .today-section').first().waitFor({timeout:5000});
     await page.locator('#nav button').nth(1).click();
+    await page.locator('.schedule-page .day-pill').first().waitFor();
+    const componentStyles = await page.evaluate(() => {
+      const selectors = ['.schedule-page .btn', '.schedule-page .icon-btn', '.schedule-page .seg-btn', '.schedule-page .chip', '.schedule-page .day-pill'];
+      return selectors.map(selector => {
+        const node = document.querySelector(selector);
+        if (!node) return { selector, missing: true };
+        const style = getComputedStyle(node);
+        return { selector, radius: parseFloat(style.borderTopLeftRadius), paddingX: parseFloat(style.paddingLeft) + parseFloat(style.paddingRight), background: style.backgroundColor, borderStyle: style.borderTopStyle };
+      });
+    });
+    for (const item of componentStyles) {
+      if (item.missing || item.radius < 5 || item.paddingX < 4 || item.borderStyle === 'none') {
+        throw new Error('A designed schedule control lost its component styling: ' + JSON.stringify(item));
+      }
+    }
     const todayPill = page.locator('.schedule-page .day-pill.today');
     await todayPill.waitFor();
     if (await todayPill.getAttribute('aria-pressed') !== 'true') {
