@@ -190,6 +190,7 @@ const server = http.createServer((req,res) => {
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
 
     // Sunday is visible, selectable, and renders its own schedule view on mobile.
+    await page.evaluate(()=>{schedSpace='study';st=null;render()});
     await page.locator('#nav button').nth(1).click();
     const dayPills = page.locator('.day-strip .day-pill');
     if (await dayPills.count() !== 7) throw new Error('Schedule must show all seven days');
