@@ -68,6 +68,26 @@ function ring(pct, label, center, tone) {
   return '<svg class="progress-ring" viewBox="0 0 56 56" role="img" aria-label="' + e(label) + '"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-3)" stroke-width="4"/><circle cx="28" cy="28" r="22" fill="none" stroke="' + stroke + '" stroke-width="4" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/><text x="28" y="32" text-anchor="middle" fill="var(--ink)" font-size="12" font-family="Manrope,sans-serif" font-weight="700">' + e(center || '—') + '</text></svg>';
 }
 
+function mydayNowCard(list, current, minute) {
+  if (!list.length) return '';
+  const toMinute = value => Number(String(value || '0:0').split(':')[0]) * 60 + Number(String(value || '0:0').split(':')[1]);
+  const duration = value => {
+    const n = Math.max(0, value);
+    return n >= 60 ? Math.floor(n / 60) + ' ч ' + (n % 60 ? n % 60 + ' мин' : '') : n + ' мин';
+  };
+  if (current) {
+    const start = toMinute(current.s), end = toMinute(current.e);
+    const pct = Math.max(0, Math.min(100, Math.round((minute - start) / Math.max(1, end - start) * 100)));
+    return '<section class="now-card is-live" aria-label="Текущее занятие"><div class="now-card-top"><span class="now-status"><i></i>СЕЙЧАС</span><span class="now-time">до конца ' + duration(end - minute) + '</span></div><b class="now-title">' + e(current.subj) + '</b><span class="now-meta">' + current.s + '–' + current.e + (roomOf(current) ? ' · ' + e(roomOf(current)) : '') + '</span><div class="now-progress" role="progressbar" aria-label="Ход занятия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></section>';
+  }
+  const next = list.find(item => toMinute(item.s) > minute);
+  if (next) {
+    const until = toMinute(next.s) - minute;
+    return '<section class="now-card" aria-label="Следующее занятие"><div class="now-card-top"><span class="now-status">ДАЛЬШЕ</span><span class="now-time">через ' + duration(until) + '</span></div><b class="now-title">' + e(next.subj) + '</b><span class="now-meta">' + next.s + '–' + next.e + (roomOf(next) ? ' · ' + e(roomOf(next)) : '') + '</span></section>';
+  }
+  return '<section class="now-card is-done" aria-label="Занятия на сегодня закончились"><div class="now-card-top"><span class="now-status">НА СЕГОДНЯ</span></div><b class="now-title">Занятия закончились</b><span class="now-meta">Остаток дня свободен</span></section>';
+}
+
 window.vToday = function () {
   const n = new Date();
   const t = today();
@@ -91,9 +111,10 @@ window.vToday = function () {
   const minute = n.getHours() * 60 + n.getMinutes();
   const toMinute = value => Number(String(value || '0:0').split(':')[0]) * 60 + Number(String(value || '0:0').split(':')[1]);
   const currentLesson = L.find(item => toMinute(item.s) <= minute && minute < toMinute(item.e));
+  const nowCard = mydayNowCard(L, currentLesson, minute);
   return '<main class="page today-page">' +
     '<header class="page-top today-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + ' ' + e(month) + '</h1><p class="today-summary">' + (summary || 'Твой день, без лишнего шума') + '</p></div>' + progressMarkup + '<button class="icon-btn today-capture" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></header>' +
-    '<section class="section today-section">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'занятие', 'занятия', 'занятий') : 'Свободный день', '<button class="text-link" type="button" onclick="go(\'sched\')">Весь план</button>') +
+    nowCard + '<section class="section today-section">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'занятие', 'занятия', 'занятий') : 'Свободный день', '<button class="text-link" type="button" onclick="go(\'sched\')">Весь план</button>') +
     (L.length ? mydayLessons(L, currentLesson, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : '<p class="quiet-line">Занятий нет</p>') + excRows(t) + '</section>' +
     '<section class="section today-section">' + mydaySection('Задачи', taskList.length ? ruCount(taskList.length, 'открытое дело', 'открытых дела', 'открытых дел') : 'На сегодня всё чисто', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все задачи</button>') +
     (taskList.length ? '<div class="task-list">' + taskList.map(mydayTask).join('') + '</div>' : '<p class="quiet-line">Нет задач с дедлайном на сегодня</p>') + '</section>' +
