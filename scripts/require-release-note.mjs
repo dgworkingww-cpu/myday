@@ -35,7 +35,7 @@ const cacheOnlyPatterns = {
   ],
   "sw.js": [
     /const CACHE = 'myday-shell-v\d+';/,
-    /const SHELL = \\[.*\\];/
+    /const SHELL = \[.*\];/
   ]
 };
 const meaningfulRuntimeChanged = runtimeChanged.filter((file) => {
