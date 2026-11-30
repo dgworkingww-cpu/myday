@@ -572,15 +572,17 @@
     const text=String(rawText||''),limit=41000;
     if(text.length<=limit)return {text,truncated:false};
     const lines=text.split(/\r?\n/),key=normalizeGroupLabel(targetGroup),indices=new Set();
-    if(key){
-      const pattern=/\d{1,3}(?:[.\s-]+(?:ИБО|IBO)?[.\s-]*)\d{1,3}/gi;
-      lines.forEach((line,i)=>{
-        const cells=line.split(/[\t|;,]/),codes=line.match(pattern)||[];
-        if(cells.some(cell=>normalizeGroupLabel(cell)===key)||codes.some(code=>normalizeGroupLabel(code)===key)||line.toLocaleLowerCase('ru').includes(String(targetGroup).toLocaleLowerCase('ru'))){
-          for(let n=Math.max(0,i-18);n<=Math.min(lines.length-1,i+90);n++)indices.add(n);
-        }
-      });
-    }
+    if(!key)return {text:text.slice(0,limit),truncated:true};
+    const pattern=/\d{1,3}(?:[.\s-]+(?:ИБО|IBO)?[.\s-]*)\d{1,3}/gi;
+    let hits=0;
+    lines.forEach((line,i)=>{
+      const cells=line.split(/[\t|;,]/),codes=line.match(pattern)||[];
+      if(cells.some(cell=>normalizeGroupLabel(cell)===key)||codes.some(code=>normalizeGroupLabel(code)===key)||line.toLocaleLowerCase('ru').includes(String(targetGroup).toLocaleLowerCase('ru'))){
+        hits++;
+        for(let n=Math.max(0,i-18);n<=Math.min(lines.length-1,i+90);n++)indices.add(n);
+      }
+    });
+    if(!hits)return {text:text.slice(0,limit),truncated:true};
     for(let i=0;i<Math.min(lines.length,24);i++)indices.add(i);
     const chosen=[];let size=0;
     for(const i of [...indices].sort((a,b)=>a-b)){
