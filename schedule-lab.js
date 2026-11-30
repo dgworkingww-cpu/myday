@@ -624,7 +624,7 @@
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw new Error(data.error||'Не удалось выполнить ИИ-разбор.');
       const analysis=data.analysis||{},items=analysis.proposals&&Array.isArray(analysis.proposals.schedule)?analysis.proposals.schedule:[];
-      d.aiWarnings=Array.isArray(analysis.warnings)?analysis.warnings:[];
+      d.aiWarnings=[...new Set([...(d.aiWarnings||[]),...(Array.isArray(analysis.warnings)?analysis.warnings:[])])];
       if(!items.length){
         d.aiBusy=false;
         d.status='ИИ не смог подтвердить пары для выбранной группы.'+(d.aiWarnings.length?' '+d.aiWarnings.join(' '):' Проверь заголовки и качество документа.');
