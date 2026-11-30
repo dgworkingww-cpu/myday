@@ -100,19 +100,19 @@
   function injectTools(html) {
     if(st!==null)return html;
     const N=S.settings.notifications||{study:true,work:true,personal:true};
-    const notificationPanel='<section class="section"><div class="section-head"><div><h2>Уведомления по разделам</h2><p class="section-caption">Можно отключать независимо друг от друга.</p></div></div><div class="surface-panel">'+
+    const notificationPanel='<section class="advanced-group"><h3>Уведомления по разделам</h3>'+
       '<label class="lab-check"><input type="checkbox" '+(N.study===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'study\',this.checked)"> Учёба: пары и домашние задания</label>'+
       '<label class="lab-check"><input type="checkbox" '+(N.work===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'work\',this.checked)"> Работа: смены и рабочие задачи</label>'+
       '<label class="lab-check"><input type="checkbox" '+(N.personal===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'personal\',this.checked)"> Личное: задачи и напоминания</label>'+
-      '<p class="page-sub">Напоминания работают, пока приложение активно. iOS может приостанавливать их в фоне.</p></div></section>';
-    const extra = '<section class="section lab-tools"><div class="section-head"><div><h2>Расширенные возможности</h2><p class="section-caption">Импорт, графики и личная настройка</p></div></div><div class="settings-list">' +
-      labTool('schedule-settings','Тип расписания','Фиксированное, сменное по неделям, цикл или даты','calendar') +
-      labTool('schedule-import','Импорт расписания','Excel, PDF, Word, CSV и фотографии','inbox') +
-      labTool('work-shifts','Сменный график','2/2, 5/2, 1/3 или свой цикл','calendar') +
-      labTool('personalize','Главный экран','Виджеты и порядок блоков','settings') +
-      labTool('habits','Привычки','Небольшой трекер ежедневных действий','stats') +
+      '<p class="page-sub">Напоминания работают, пока приложение активно. iOS может приостанавливать их в фоне.</p></section>';
+    const extra='<section class="advanced-group"><h3>Расширенные инструменты</h3><div class="settings-list">'+
+      labTool('schedule-settings','Тип расписания','Фиксированное, по неделям, цикл или даты','calendar')+
+      labTool('schedule-import','Импорт расписания','Excel, PDF, Word, CSV и фотографии','inbox')+
+      labTool('work-shifts','Сменный график','2/2, 5/2, 1/3 или свой цикл','calendar')+
+      labTool('personalize','Главный экран','Дополнительные блоки и их порядок','settings')+
+      labTool('habits','Привычки','Трекер ежедневных действий','stats')+
       '</div></section>';
-    return html.replace('</main>', notificationPanel + extra + '</main>');
+    return html.replace('<!--MYDAY_ADVANCED_SLOT-->',notificationPanel+extra);
   }
   function labTool(route,title,desc,icon) {
     return '<button class="settings-card" type="button" onclick="st=\''+route+'\';render()"><span class="settings-icon">'+mydayIcon(icon,16)+'</span><span class="settings-copy"><b>'+title+'</b><small>'+desc+'</small></span><span class="settings-arrow">'+mydayIcon('chevron',16)+'</span></button>';
