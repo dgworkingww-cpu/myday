@@ -23,7 +23,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           MYDAY_UPDATE_CHAT_ID: ${{ secrets.MYDAY_UPDATE_CHAT_ID }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
+          COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
           COMMIT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
