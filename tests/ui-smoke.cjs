@@ -163,7 +163,7 @@ const server = http.createServer((req,res) => {
           titleRight:Math.round(document.querySelector('#app .page-title').getBoundingClientRect().right),
           unnamedButtons:[...document.querySelectorAll('#app button, #nav button')].filter(el=>{
             const r=el.getBoundingClientRect();
-            return r.width>0 && r.height>0 && !el.disabled && !((el.getAttribute('aria-label')||el.innerText||el.title||'').trim());
+            return r.width>0 && r.height>0 && !el.disabled && !((el.getAttribute('aria-label')||el.textContent||el.title||'').trim());
           }).map(el=>el.outerHTML.slice(0,180))
         }));
         layout.push({...m,label,tab});
