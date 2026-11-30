@@ -241,6 +241,26 @@ const server = http.createServer((req,res) => {
 
     await page.locator('#nav button').nth(1).click();
     await page.getByRole('button',{name:/Добавить занятие/}).click();
+    const lessonSheet=page.locator('#ov .sheet');
+    await lessonSheet.waitFor();
+    for (const width of [320,360,390,430]) {
+      await page.setViewportSize({width,height:844});
+      await page.waitForTimeout(80);
+      const bounds=await page.evaluate(()=>{
+        const sheet=document.querySelector('#ov .sheet');
+        const row=sheet?.querySelector('.row');
+        const fields=[...row.querySelectorAll('input')].map(el=>{
+          const r=el.getBoundingClientRect();
+          return {left:r.left,right:r.right,width:r.width};
+        });
+        const s=sheet.getBoundingClientRect();
+        return {sheet:{left:s.left,right:s.right,width:s.width},fields,scroll:document.documentElement.scrollWidth};
+      });
+      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80)) {
+        throw new Error('Lesson editor fields overflow at '+width+'px: '+JSON.stringify(bounds));
+      }
+    }
+    await page.setViewportSize({width:390,height:844});
     await page.locator('#ov #f1').fill('MYDAY UI smoke class');
     await page.locator('#ov #f2').fill('09:00');
     await page.locator('#ov #f3').fill('10:00');
