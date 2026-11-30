@@ -82,10 +82,10 @@ assert.equal(parser.groupLabel('MM41'),'MM-41');
 const aiStart = source.indexOf('function buildScheduleAiText');
 const aiEnd = source.indexOf('async function analyzeWithAI', aiStart);
 assert.ok(aiStart >= 0 && aiEnd > aiStart, 'AI schedule helpers should exist');
-const aiHelpers = new Function('normalizeGroupLabel', source.slice(aiStart, aiEnd) + '\\nreturn {buildScheduleAiText,mapAiScheduleToImportRecords};')(parser.normalizeGroupLabel);
-const longScheduleText = Array.from({length:1500},(_,i)=>'СЛУЖЕБНАЯ СТРОКА '+i+' '+ 'x'.repeat(28)).join('\\n') +
-  '\\nЛИСТ: 24.3\\nПонедельник\\t09:00–10:30\\tТеплотехника\\n' +
-  Array.from({length:1500},(_,i)=>'ДРУГАЯ СТРОКА '+i+' '+ 'y'.repeat(28)).join('\\n');
+const aiHelpers = new Function('normalizeGroupLabel', source.slice(aiStart, aiEnd) + '\nreturn {buildScheduleAiText,mapAiScheduleToImportRecords};')(parser.normalizeGroupLabel);
+const longScheduleText = Array.from({length:1500},(_,i)=>'СЛУЖЕБНАЯ СТРОКА '+i+' '+ 'x'.repeat(28)).join('\n') +
+  '\nЛИСТ: 24.3\nПонедельник\t09:00–10:30\tТеплотехника\n' +
+  Array.from({length:1500},(_,i)=>'ДРУГАЯ СТРОКА '+i+' '+ 'y'.repeat(28)).join('\n');
 const selectedAiText = aiHelpers.buildScheduleAiText(longScheduleText,'24 ИБО 3');
 assert.equal(selectedAiText.truncated,true);
 assert.ok(selectedAiText.text.length<=41000);
