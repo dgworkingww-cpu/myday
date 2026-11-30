@@ -1081,7 +1081,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     }
     const task = candidates[0];
     if (payload.intent === "complete") {
-      task.status = 2; task.doneAt = today; await saveProfile(userId, p.data, p.baseData);
+      task.status = 2; task.doneAt = isoToday(p.data.settings?.timezone || TZ); await saveProfile(userId, p.data, p.baseData);
       await send(chatId, "✓ Отметил выполненной: <b>" + escapeHtml(task.title) + "</b>."); return;
     }
     if (payload.intent === "delete") {
