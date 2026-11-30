@@ -1394,3 +1394,37 @@ body {
   .now-card, .now-card.is-live .now-status i { animation: none !important; }
   .now-progress i, #nav button b { transition: none !important; }
 }
+
+/* Responsive bottom sheets: keep paired fields inside the sheet on narrow phones. */
+.sheet {
+  width: min(560px, 100%);
+  max-width: 100vw;
+  min-width: 0;
+  max-height: min(88vh, 760px);
+  max-height: min(88dvh, 760px);
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.sheet input, .sheet select, .sheet textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.sheet .row {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.sheet .row > .grow {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+}
+.sheet .row > .grow input,
+.sheet .row > .grow select,
+.sheet .row > .grow textarea {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .sheet { padding-left: 18px; padding-right: 18px; }
+  .sheet .row > .grow { flex-basis: 100%; }
+}
