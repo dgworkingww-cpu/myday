@@ -207,7 +207,18 @@ const server = http.createServer((req,res) => {
     await advanced.locator('summary').click();
     await page.locator('.advanced-content').waitFor();
     if (!(await page.locator('.advanced-content').isVisible())) throw new Error('Advanced settings did not expand');
-    await advanced.locator('summary').click();
+    await page.getByRole('button', { name: /Импорт расписания/ }).click();
+    await page.locator('#schedule-file').waitFor();
+    await page.getByRole('button', { name: /Загрузить тестовый пример/ }).click();
+    const groupSelect = page.locator('#import-group');
+    await groupSelect.waitFor();
+    const groupOptions = await groupSelect.locator('option').allTextContents();
+    if (!groupOptions.some(x => x.trim() === '24.3')) throw new Error('Dotted group alias 24.3 was not recognized in the import UI');
+    await groupSelect.selectOption('24.3');
+    const aiButton = page.getByRole('button', { name: /Разобрать с ИИ/ });
+    await aiButton.waitFor();
+    if (await aiButton.isEnabled()) throw new Error('AI import must stay disabled outside an authenticated Telegram Mini App');
+    await page.locator('#nav button').nth(4).click();
 
     // Exercise the rebuilt secondary screens from the More tab.
     await page.locator('#nav button').nth(4).click();
