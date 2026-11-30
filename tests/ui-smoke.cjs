@@ -160,9 +160,14 @@ const server = http.createServer((req,res) => {
           navHeight:Math.round(document.querySelector('#nav').getBoundingClientRect().height),
           navWidth:Math.round(document.querySelector('#nav').getBoundingClientRect().width),
           navRadius:parseFloat(getComputedStyle(document.querySelector('#nav')).borderBottomLeftRadius),
-          titleRight:Math.round(document.querySelector('#app .page-title').getBoundingClientRect().right)
+          titleRight:Math.round(document.querySelector('#app .page-title').getBoundingClientRect().right),
+          unnamedButtons:[...document.querySelectorAll('#app button, #nav button')].filter(el=>{
+            const r=el.getBoundingClientRect();
+            return r.width>0 && r.height>0 && !el.disabled && !((el.getAttribute('aria-label')||el.innerText||el.title||'').trim());
+          }).map(el=>el.outerHTML.slice(0,180))
         }));
         layout.push({...m,label,tab});
+        if(m.unnamedButtons.length) throw new Error('Visible buttons lack accessible names at '+label+' / tab '+tab+': '+JSON.stringify(m.unnamedButtons));
         if(m.document>width || m.body>width || m.appLeft<0 || m.appRight>width+1 || m.titleRight>width+1) {
           throw new Error('Content overflow at '+label+' / tab '+tab+': '+JSON.stringify(m));
         }
