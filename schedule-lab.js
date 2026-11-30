@@ -191,7 +191,7 @@
   }
 
   function renderImportPage() {
-    if (!importDraft) importDraft={records:[],groups:[],selectedGroup:'',sourceType:'',target:'study',mode:'auto',replace:false,filename:'',status:'Выбери файл. Исходное расписание пока не меняется.'};
+    if (!importDraft) importDraft={records:[],groups:[],selectedGroup:'',sourceType:'',target:'study',mode:'auto',replace:false,filename:'',status:'Выбери файл. Исходное расписание пока не меняется.',rawText:'',aiWarnings:[],aiBusy:false};
     const d=importDraft,records=d.records||[],groups=d.groups||[];
     const selected=groups.length?records.filter(r=>r.group===d.selectedGroup):records;
     const canPreview=groups.length?!!d.selectedGroup:d.sourceType==='personal';
@@ -201,17 +201,21 @@
     const groupPicker=groups.length
       ? '<section class="surface-panel"><div class="section-head"><div><h2>Выбери свою группу</h2><p class="section-caption">В файле найдено групп: '+groups.length+'. В MYDAY попадут только занятия выбранной группы.</p></div></div><label for="import-group">Учебная группа</label><select id="import-group" onchange="MYDAY_LAB.setDraft(\'selectedGroup\',this.value)"><option value="">Выбрать группу…</option>'+groups.map(g=>'<option value="'+esc(g)+'" '+(d.selectedGroup===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></section>'
       : '';
-    const formats='Excel XLSX/XLS · PDF · Word DOCX · CSV/TXT · JPG/PNG';
+    const aiAvailable=scheduleAiAvailable(),aiDisabled=d.aiBusy||!aiAvailable||(groups.length&&!d.selectedGroup);
+    const aiSection=d.rawText&&d.rawText.length>=20
+      ? '<section class="surface-panel"><div class="section-head"><div><h2>Умный разбор</h2><p class="section-caption">ИИ проверит структуру таблиц, группу, дни, время и чётность недель. Ничего не сохранится без твоего подтверждения.</p></div></div><button class="btn" '+(aiDisabled?'disabled':'')+' onclick="MYDAY_LAB.analyzeWithAI()">'+(d.aiBusy?'Анализирую документ…':'Разобрать с ИИ')+'</button><p class="page-sub">'+(!aiAvailable?'Открой MYDAY внутри Telegram, чтобы запустить защищённый ИИ-разбор.':'Используется текущий ИИ MYDAY. Дневной лимит общий с другими AI-функциями.')+'</p>'+(d.aiWarnings&&d.aiWarnings.length?'<p class="page-sub">'+d.aiWarnings.map(esc).join(' · ')+'</p>':'')+'</section>'
+      : '';
+    const formats='Excel XLSX/XLS/XLSM · PDF и сканы · Word DOCX · CSV/TXT · JPG/PNG/WEBP/TIFF';
     return '<main class="page">'+mydayHeader('Импорт расписания','Загрузи личный файл или общее расписание университета, выбери свою группу и проверь результат.',false,true)+
-      '<section class="surface-panel"><div class="import-drop"><span class="settings-icon">'+mydayIcon('inbox',22)+'</span><b>Выбрать файл</b><span class="page-sub">'+formats+'</span><input id="schedule-file" type="file" accept=".xlsx,.xls,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png" onchange="MYDAY_LAB.readFile(this)"><a href="./sample-university-schedule.csv" download>Скачать пример общего расписания</a><button class="btn g" type="button" onclick="MYDAY_LAB.loadSample()">Загрузить тестовый пример</button></div>'+
+      '<section class="surface-panel"><div class="import-drop"><span class="settings-icon">'+mydayIcon('inbox',22)+'</span><b>Выбрать файл</b><span class="page-sub">'+formats+'</span><input id="schedule-file" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp" onchange="MYDAY_LAB.readFile(this)"><a href="./sample-university-schedule.csv" download>Скачать пример общего расписания</a><button class="btn g" type="button" onclick="MYDAY_LAB.loadSample()">Загрузить тестовый пример</button></div>'+
       '<p class="page-sub" role="status" aria-live="polite">'+esc(d.status)+'</p><label for="import-target">Куда импортировать</label><select id="import-target" onchange="MYDAY_LAB.setDraft(\'target\',this.value)"><option value="study" '+(d.target==='study'?'selected':'')+'>Учебное расписание</option><option value="work" '+(d.target==='work'?'selected':'')+'>Рабочий график (неделя)</option></select>'+
       '<label for="import-mode">Тип учебного расписания</label><select id="import-mode" onchange="MYDAY_LAB.setDraft(\'mode\',this.value)"><option value="auto" '+(d.mode==='auto'?'selected':'')+'>Определить по файлу</option><option value="alternating" '+(d.mode==='alternating'?'selected':'')+'>Нечётная / чётная</option><option value="fixed" '+(d.mode==='fixed'?'selected':'')+'>Постоянное</option><option value="cycle" '+(d.mode==='cycle'?'selected':'')+'>Цикл 2–4 недели</option><option value="dates" '+(d.mode==='dates'?'selected':'')+'>Конкретные даты</option><option value="hybrid" '+(d.mode==='hybrid'?'selected':'')+'>Смешанное</option></select>'+
       '<label for="import-replace" class="lab-check"><input id="import-replace" type="checkbox" '+(d.replace?'checked':'')+' onchange="MYDAY_LAB.setDraft(\'replace\',this.checked)"> Заменить занятия в выбранных днях (вместо добавления)</label>'+
       '<div class="page-sub">Старое расписание не меняется до подтверждения. В общий календарь попадут только записи из выбранной группы.</div></section>'+
-      sourcePicker+groupPicker+
+      sourcePicker+groupPicker+aiSection+
       (groups.length&&!d.selectedGroup?'<div class="empty-state"><b>Сначала выбери свою группу</b><span>Пока группа не выбрана, сохранить расписание нельзя.</span></div>':'')+
       (!groups.length&&d.sourceType==='university'?'<div class="empty-state"><b>Группы не распознаны</b><span>Импорт заблокирован, чтобы случайно не добавить расписание всего университета. Нужен файл, где названия групп находятся в заголовках столбцов, в колонке «Группа» или в названиях листов Excel.</span></div>':'')+
-      (canPreview&&selected.length?'<section class="section"><div class="section-head"><div><h2>Предпросмотр · '+selected.length+'</h2><p class="section-caption">'+(d.selectedGroup?'Группа '+esc(d.selectedGroup)+' · ':'Личное расписание · ')+'Нажми на строку, чтобы исправить распознавание.</p></div></div><div class="task-list">'+selected.map(r=>({r,i:records.indexOf(r)})).map(({r,i})=>'<button class="task-item import-row" onclick="MYDAY_LAB.editDraft('+i+')"><span class="settings-icon">'+mydayIcon('calendar',16)+'</span><span class="task-main"><span class="task-title">'+esc(r.subj||'Без названия')+'</span><span class="task-meta">'+esc(r.group?r.group+' · ':'')+esc(r.date||((r.day!=null?DAYS_SHORT[r.day]:'День не распознан')+' · '+(r.week||'неделя не указана'))) +' · '+esc((r.s||'--:--')+'–'+(r.e||'--:--'))+'</span></span><span class="task-chevron">›</span></button>').join('')+'</div><div class="schedule-actions"><button class="btn" onclick="MYDAY_LAB.applyImport()">Сохранить расписание</button><button class="btn g" onclick="MYDAY_LAB.clearDraft()">Очистить</button></div></section>':'<div class="empty-state"><b>Предпросмотр появится здесь</b><span>'+(groups.length?'Выбери группу, чтобы увидеть только её занятия.':d.sourceType==='personal'?'Проверь распознанные строки перед сохранением.':'Сначала укажи, личное это расписание или общее расписание университета.')+'</span></div>')+
+      (canPreview&&selected.length?'<section class="section"><div class="section-head"><div><h2>Предпросмотр · '+selected.length+'</h2><p class="section-caption">'+(d.selectedGroup?'Группа '+esc(d.selectedGroup)+' · ':'Личное расписание · ')+'Нажми на строку, чтобы исправить распознавание.</p></div></div><div class="task-list">'+selected.map(r=>({r,i:records.indexOf(r)})).map(({r,i})=>'<button class="task-item import-row" onclick="MYDAY_LAB.editDraft('+i+')"><span class="settings-icon">'+mydayIcon('calendar',16)+'</span><span class="task-main"><span class="task-title">'+esc(r.subj||'Без названия')+'</span><span class="task-meta">'+esc(r.group?r.group+' · ':'')+esc(r.date||((r.day!=null?DAYS_SHORT[r.day]:'День не распознан')+' · '+(r.week||'неделя не указана'))) +' · '+esc((r.s||'--:--')+'–'+(r.e||'--:--'))+(r.confidence!=null?' · ИИ '+Math.round(Number(r.confidence)*100)+'%':'')+(r.evidence?' · '+esc(String(r.evidence).slice(0,100)):'')+'</span></span><span class="task-chevron">›</span></button>').join('')+'</div><div class="schedule-actions"><button class="btn" onclick="MYDAY_LAB.applyImport()">Сохранить расписание</button><button class="btn g" onclick="MYDAY_LAB.clearDraft()">Очистить</button></div></section>':'<div class="empty-state"><b>Предпросмотр появится здесь</b><span>'+(groups.length?'Выбери группу, чтобы увидеть только её занятия.':d.sourceType==='personal'?'Проверь распознанные строки перед сохранением.':'Сначала укажи, личное это расписание или общее расписание университета.')+'</span></div>')+
       '<button class="btn g" style="width:100%" onclick="st=null;render()">Назад</button></main>';
   }
 
@@ -450,64 +454,194 @@
 
   async function extractFile(file) {
     const name=file.name||'schedule',ext=(name.split('.').pop()||'').toLowerCase();
-    let records=[];
+    let records=[],rawText='',warnings=[];
     if(['csv','txt'].includes(ext)){
-      const text=await file.text(),first=text.split(/\r?\n/).find(x=>x.trim())||'',delimiter=first.includes(';')?';':first.includes('\t')?'\t':',';
-      const rows=text.split(/\r?\n/).map(line=>splitCsvLine(line,delimiter));
+      rawText=await file.text();
+      const first=rawText.split(/\r?\n/).find(x=>x.trim())||'',delimiter=first.includes(';')?';':first.includes('\t')?'\t':',';
+      const rows=rawText.split(/\r?\n/).map(line=>splitCsvLine(line,delimiter));
       records=parseRows(rows);
-      if(!records.length)records=text.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
-    } else if(['xlsx','xls'].includes(ext)){
+      if(!records.length)records=rawText.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+    } else if(['xlsx','xls','xlsm','xlsb'].includes(ext)){
       await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>!!window.XLSX);
       const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+      const sheetsText=[];
       wb.SheetNames.forEach(sheetName=>{
-        const defaultGroup=groupLabel(sheetName);
-        records.push(...parseRows(XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:''}),{defaultGroup}));
+        const sheet=wb.Sheets[sheetName],defaultGroup=groupLabel(sheetName);
+        const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
+        records.push(...parseRows(rows,{defaultGroup}));
+        const csv=XLSX.utils.sheet_to_csv(sheet,{FS:'\t',RS:'\n',blankrows:false});
+        sheetsText.push('ЛИСТ: '+sheetName+'\n'+csv);
       });
+      rawText=sheetsText.join('\n\n');
     } else if(ext==='docx'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',()=>!!window.mammoth);
-      const res=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-      records=parseRows(res.value.split(/\r?\n/).map(x=>[x]));
-      if(!records.length)records=res.value.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+      const arrayBuffer=await file.arrayBuffer();
+      const [res,html]=await Promise.all([
+        mammoth.extractRawText({arrayBuffer}),
+        mammoth.convertToHtml({arrayBuffer})
+      ]);
+      const doc=new DOMParser().parseFromString(html.value||'','text/html');
+      const tableText=[...doc.querySelectorAll('table')].map(table=>[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(cell=>(cell.textContent||'').trim()).join('\t')).join('\n')).join('\n\n');
+      rawText=[tableText,res.value||''].filter(Boolean).join('\n\n');
+      if(tableText)records=parseRows(tableText.split(/\r?\n/).map(line=>line.split('\t')));
+      if(!records.length)records=parseRows((res.value||'').split(/\r?\n/).map(x=>[x]));
+      if(!records.length)records=(res.value||'').split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
     } else if(ext==='pdf'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>!!window.pdfjsLib);
       pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let rows=[],fallback=[];
-      for(let p=1;p<=pdf.numPages;p++){
-        const page=await pdf.getPage(p),tc=await page.getTextContent();
-        fallback.push(tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').split(/\r?\n/).filter(Boolean).join('\n'));
-        rows.push(...positionedItemsToRows(tc.items.map(x=>({x:x.transform&&x.transform[4],y:x.transform&&x.transform[5],width:x.width,text:x.str}))));
-      }
+      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+      const rows=[],fallback=[],rawParts=[];
+      let ocrWorker=null,ocrPages=0;
+      const pageLimit=80;
+      try{
+        for(let p=1;p<=Math.min(pdf.numPages,pageLimit);p++){
+          const page=await pdf.getPage(p),tc=await page.getTextContent();
+          const pageRows=positionedItemsToRows(tc.items.map(x=>({x:x.transform&&x.transform[4],y:x.transform&&x.transform[5],width:x.width,text:x.str})));
+          const pageText=pageRows.map(row=>row.join('\t')).join('\n')||tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').trim();
+          if(pageText.replace(/\s/g,'').length<45){
+            if(!ocrWorker){
+              await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',()=>!!window.Tesseract);
+              ocrWorker=await Tesseract.createWorker('rus+eng',1,{logger:m=>{
+                if(importDraft)importDraft.status=m.status==='recognizing text'?'Распознаю скан PDF…':'Подготавливаю OCR…';
+              }});
+            }
+            const viewport=page.getViewport({scale:1.65}),canvas=document.createElement('canvas');
+            canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+            const context=canvas.getContext('2d',{willReadFrequently:true});
+            await page.render({canvasContext:context,viewport}).promise;
+            const ocr=await ocrWorker.recognize(canvas);
+            const ocrRows=positionedItemsToRows((ocr.data.words||[]).map(x=>({x:x.bbox&&x.bbox.x0,y:x.bbox&&x.bbox.y0,width:x.bbox?x.bbox.x1-x.bbox.x0:0,text:x.text})));
+            rows.push(...ocrRows);
+            fallback.push(ocr.data.text||'');
+            rawParts.push([pageText,ocr.data.text||''].filter(Boolean).join('\n'));
+            ocrPages++;
+          }else{
+            rows.push(...pageRows);
+            fallback.push(pageText);
+            rawParts.push(pageText);
+          }
+        }
+      }finally{if(ocrWorker)await ocrWorker.terminate()}
+      if(pdf.numPages>pageLimit)warnings.push('Обработаны первые '+pageLimit+' страниц PDF из '+pdf.numPages+'.');
+      if(ocrPages)warnings.push('Сканированные страницы распознаны локально на устройстве: '+ocrPages+'.');
+      rawText=rawParts.join('\n\n');
       records=parseRows(rows);
-      if(!records.length)records=parseRows(fallback.map(x=>[x]));
-    } else if(['jpg','jpeg','png'].includes(ext)){
+      if(!records.length)records=parseRows(fallback.filter(Boolean).map(x=>[x]));
+      if(!records.length)records=fallback.join('\n').split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
+    } else if(['jpg','jpeg','png','webp','tif','tiff','bmp'].includes(ext)){
       await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',()=>!!window.Tesseract);
       const result=await Tesseract.recognize(file,'rus+eng',{logger:m=>{if(importDraft)importDraft.status=m.status==='recognizing text'?'Распознаю изображение…':'Подготавливаю распознавание…';}});
+      rawText=result.data.text||'';
       const rows=positionedItemsToRows((result.data.words||[]).map(x=>({x:x.bbox&&x.bbox.x0,y:x.bbox&&x.bbox.y0,width:x.bbox?x.bbox.x1-x.bbox.x0:0,text:x.text})));
       records=parseRows(rows);
-      if(!records.length)records=parseRows(result.data.text.split(/\r?\n/).map(x=>[x]));
+      if(!records.length)records=parseRows(rawText.split(/\r?\n/).map(x=>[x]));
     } else throw new Error('Формат файла не поддерживается.');
     const groups=[...new Set(records.map(r=>r.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
-    return {records,groups};
+    return {records,groups,rawText,warnings};
   }
-
   function renderImportPreview() {
     return window.vMore();
   }
   async function readFile(input) {
     const file=input&&input.files&&input.files[0];if(!file)return;
+    importDraft=importDraft||{records:[],groups:[],selectedGroup:'',target:'study',mode:'auto',replace:false,filename:'',status:'',rawText:'',aiWarnings:[]};
     if(file.size>15*1024*1024){importDraft.status='Файл больше 15 МБ. Уменьши его или выбери более лёгкую копию.';render();return}
-    importDraft=importDraft||{records:[],groups:[],selectedGroup:'',target:'study',mode:'auto',replace:false,filename:'',status:''};
-    importDraft.filename=file.name;importDraft.status='Читаю файл и ищу расписания групп…';importDraft.records=[];importDraft.groups=[];importDraft.selectedGroup='';render();
+    importDraft.filename=file.name;importDraft.status='Читаю файл и ищу расписания групп…';importDraft.records=[];importDraft.groups=[];importDraft.selectedGroup='';importDraft.rawText='';importDraft.aiWarnings=[];importDraft.aiBusy=false;importDraft.aiUsed=false;render();
     try{
       const result=await extractFile(file);
       importDraft.records=result.records.slice(0,2000);
       importDraft.groups=result.groups;
+      importDraft.rawText=result.rawText||'';
+      importDraft.aiWarnings=result.warnings||[];
       const wantedGroup=normalizeGroupLabel(S.settings.studyGroup||'');importDraft.selectedGroup=result.groups.find(group=>normalizeGroupLabel(group)===wantedGroup)||'';
       importDraft.sourceType=result.groups.length?'university':'';
-      if(result.groups.length)importDraft.status='Найдено групп: '+result.groups.length+'. Выбери свою группу: чужие занятия в импорт не попадут.';
-      else importDraft.status=result.records.length?'Группы не обнаружены. Похоже, файл содержит личное расписание. Проверь предпросмотр.':'Не удалось уверенно распознать расписание. Проверь формат файла или используй Excel/CSV с названиями групп в заголовках.';
+      const note=importDraft.aiWarnings.length?' '+importDraft.aiWarnings.join(' '):'';
+      if(result.groups.length)importDraft.status='Найдено групп: '+result.groups.length+'. Выбери свою группу: чужие занятия в импорт не попадут.'+note;
+      else if(result.records.length)importDraft.status='Группы не обнаружены. Похоже, файл содержит личное расписание. Проверь предпросмотр.'+note;
+      else if(importDraft.rawText.length>=20)importDraft.status='Текст документа извлечён, но локальный разбор не справился. Попробуй улучшенный ИИ-разбор.'+note;
+      else importDraft.status='Не удалось уверенно распознать расписание. Проверь качество файла или выбери другой формат.'+note;
       if(result.records.some(x=>x.week))importDraft.mode='alternating';
     }catch(err){importDraft.status='Ошибка чтения: '+(err&&err.message||'неизвестная ошибка');}
+    render();
+  }
+  function scheduleAiAvailable(){
+    const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp;
+    return !!(tg&&tg.initData&&cfg.supabaseUrl&&cfg.supabaseAnonKey);
+  }
+  function buildScheduleAiText(rawText,targetGroup){
+    const text=String(rawText||''),limit=41000;
+    if(text.length<=limit)return {text,truncated:false};
+    const lines=text.split(/\r?\n/),key=normalizeGroupLabel(targetGroup),indices=new Set();
+    if(!key)return {text:text.slice(0,limit),truncated:true};
+    const pattern=/\d{1,3}(?:[.\s-]+(?:ИБО|IBO)?[.\s-]*)\d{1,3}/gi;
+    let hits=0;
+    lines.forEach((line,i)=>{
+      const cells=line.split(/[\t|;,]/),codes=line.match(pattern)||[];
+      if(cells.some(cell=>normalizeGroupLabel(cell)===key)||codes.some(code=>normalizeGroupLabel(code)===key)||line.toLocaleLowerCase('ru').includes(String(targetGroup).toLocaleLowerCase('ru'))){
+        hits++;
+        for(let n=Math.max(0,i-18);n<=Math.min(lines.length-1,i+90);n++)indices.add(n);
+      }
+    });
+    if(!hits)return {text:text.slice(0,limit),truncated:true};
+    for(let i=0;i<Math.min(lines.length,24);i++)indices.add(i);
+    const chosen=[];let size=0;
+    for(const i of [...indices].sort((a,b)=>a-b)){
+      const line=lines[i]||'';
+      if(size+line.length+1>limit)break;
+      chosen.push(line);size+=line.length+1;
+    }
+    const selected=chosen.join('\n');
+    return {text:selected.length>=500?selected:text.slice(0,limit),truncated:true};
+  }
+  function mapAiScheduleToImportRecords(analysis,targetGroup){
+    const matchedGroup=String(analysis&&analysis.matchedGroup||targetGroup||'').trim();
+    if(targetGroup&&normalizeGroupLabel(matchedGroup)!==normalizeGroupLabel(targetGroup))throw new Error('ИИ не подтвердил совпадение группы «'+targetGroup+'». Существующее расписание не затронуто.');
+    const items=analysis&&analysis.proposals&&Array.isArray(analysis.proposals.schedule)?analysis.proposals.schedule:[];
+    const records=items.map((x,i)=>{
+      const rawGroup=String(x.group||matchedGroup||targetGroup||'').trim();
+      const group=normalizeGroupLabel(rawGroup)||rawGroup;
+      const week=x.weekType==='odd'?'odd':x.weekType==='even'?'even':x.weekType==='both'?'fixed':'';
+      return {id:'ai-'+i,group,day:Number(x.weekday),week,subj:String(x.subject||'').trim(),s:String(x.start||''),e:String(x.end||''),room:String(x.room||''),teacher:String(x.teacher||''),confidence:Number(x.confidence)||0,evidence:String(x.evidence||'')};
+    }).filter(x=>x.subj&&Number.isInteger(x.day)&&x.day>=0&&x.day<=6&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.s)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.e)&&x.e>x.s&&x.confidence>=0.5&&x.evidence);
+    if(!records.length)throw new Error('ИИ вернул строки без подтверждения, корректного дня, предмета или времени. Ничего не сохранено.');
+    const groups=[...new Set(records.map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    return {records,groups,matchedGroup};
+  }
+  async function analyzeWithAI(){
+    const d=importDraft;if(!d||!d.rawText||d.rawText.length<20){alert('Сначала извлеки текст из файла.');return}
+    const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp,initData=tg&&tg.initData||'';
+    if(!initData||!cfg.supabaseUrl||!cfg.supabaseAnonKey){d.status='ИИ-разбор доступен при открытии MYDAY внутри Telegram.';render();return}
+    const previousSelected=d.selectedGroup||'';
+    if(d.groups&&d.groups.length&&!previousSelected){d.status='Сначала выбери свою группу, затем запускай ИИ-разбор.';render();return}
+    const targetGroup=d.target==='study'?(previousSelected||(d.sourceType==='university'?S.settings.studyGroup||'':'')):'';
+    const prepared=buildScheduleAiText(d.rawText,targetGroup);
+    d.aiBusy=true;d.status='ИИ анализирует таблицы, группу, дни и время…';render();
+    try{
+      const response=await fetch(String(cfg.supabaseUrl).replace(/\/+$/,'')+'/functions/v1/myday-document-analyze',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':cfg.supabaseAnonKey},
+        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup,ignoreTargetGroup:!targetGroup,scheduleOnly:true})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.ok)throw new Error(data.error||'Не удалось выполнить ИИ-разбор.');
+      const analysis=data.analysis||{},items=analysis.proposals&&Array.isArray(analysis.proposals.schedule)?analysis.proposals.schedule:[];
+      d.aiWarnings=[...new Set([...(d.aiWarnings||[]),...(Array.isArray(analysis.warnings)?analysis.warnings:[])])];
+      if(!items.length){
+        d.aiBusy=false;
+        d.status='ИИ не смог подтвердить пары для выбранной группы.'+(d.aiWarnings.length?' '+d.aiWarnings.join(' '):' Проверь заголовки и качество документа.');
+        render();return;
+      }
+      const mapped=mapAiScheduleToImportRecords(analysis,targetGroup),records=mapped.records,groups=mapped.groups,matchedGroup=mapped.matchedGroup;
+      d.records=records;d.groups=groups;
+      if(targetGroup){d.selectedGroup=groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(targetGroup))||groups[0]||'';d.sourceType='university'}
+      else {d.selectedGroup=previousSelected?(groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(previousSelected))||''):groups.length===1?groups[0]:'';if(groups.length)d.sourceType='university'}
+      const hasAlternating=records.some(x=>x.week==='odd'||x.week==='even'),hasFixed=records.some(x=>x.week==='fixed'),hasUnknown=records.some(x=>!x.week);
+      d.mode=hasAlternating?(hasFixed?'hybrid':'alternating'):hasFixed?(hasUnknown?'hybrid':'fixed'):'alternating';
+      d.aiBusy=false;d.aiUsed=true;
+      d.status='ИИ разобрал '+records.length+' занятий'+(matchedGroup?' для группы '+matchedGroup:'')+'. Проверь строки перед сохранением.';
+      if(hasUnknown)d.status+=' Для части пар неделя не определена: открой эти строки и укажи её вручную.';
+      if(prepared.truncated)d.status+=' Большой документ был сокращён с сохранением фрагментов выбранной группы.';
+    }catch(err){d.aiBusy=false;d.status='ИИ-разбор не завершён: '+(err&&err.message||'ошибка анализа');}
     render();
   }
 
@@ -534,8 +668,10 @@
     const selectedRecords=d.groups&&d.groups.length?d.records.filter(r=>r.group===d.selectedGroup):d.records;
     if(!selectedRecords.length){alert('Для выбранной группы не найдено занятий. Выбери другую группу или проверь файл.');return}
     if(selectedRecords.some(x=>x.day==null||!Number.isInteger(Number(x.day))||Number(x.day)<0||Number(x.day)>6)){alert('Укажи день недели для каждой распознанной записи. Нераспознанные строки не будут добавлены наугад.');return}
-    const target=d.target||'study',mode=d.mode==='auto'?(selectedRecords.some(x=>x.week)?'alternating':'fixed'):d.mode;
+    const target=d.target||'study',hasAlternating=selectedRecords.some(x=>x.week==='odd'||x.week==='even'),hasFixed=selectedRecords.some(x=>x.week==='fixed'),hasUnknown=selectedRecords.some(x=>!x.week),mode=d.mode==='auto'?(hasAlternating&&hasFixed?'hybrid':hasAlternating?'alternating':hasFixed?(hasUnknown?'hybrid':'fixed'):hasUnknown?'alternating':'fixed'):d.mode;
     if(target==='study'&&mode==='dates'&&selectedRecords.some(x=>!x.date)){alert('В режиме конкретных дат у каждой записи должна быть дата. Открой строки без даты и укажи её.');return}
+    if(target==='study'&&mode==='alternating'&&selectedRecords.some(x=>x.week!=='odd'&&x.week!=='even')){alert('Для каждой пары выбери нижнюю или верхнюю неделю. Открой строки без указанной недели и исправь их, либо выбери режим «Постоянное».');return}
+    if(target==='study'&&mode==='hybrid'&&selectedRecords.some(x=>!['odd','even','fixed'].includes(x.week))){alert('В смешанном расписании для каждой пары нужно определить неделю: нижняя, верхняя или постоянная.');return}
     if(d.replace&&!confirm('Заменить существующие записи в выбранных днях? Это действие нельзя отменить.'))return;
     if(target==='study'){
       cfg().studyMode=mode;
@@ -656,7 +792,7 @@
   window.addEventListener('pageshow',syncToday);
 
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, analyzeWithAI, mapAiScheduleToImportRecords, buildScheduleAiText, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
