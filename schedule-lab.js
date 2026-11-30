@@ -540,22 +540,26 @@
   }
   async function readFile(input) {
     const file=input&&input.files&&input.files[0];if(!file)return;
+    importDraft=importDraft||{records:[],groups:[],selectedGroup:'',target:'study',mode:'auto',replace:false,filename:'',status:'',rawText:'',aiWarnings:[]};
     if(file.size>15*1024*1024){importDraft.status='Файл больше 15 МБ. Уменьши его или выбери более лёгкую копию.';render();return}
-    importDraft=importDraft||{records:[],groups:[],selectedGroup:'',target:'study',mode:'auto',replace:false,filename:'',status:''};
-    importDraft.filename=file.name;importDraft.status='Читаю файл и ищу расписания групп…';importDraft.records=[];importDraft.groups=[];importDraft.selectedGroup='';render();
+    importDraft.filename=file.name;importDraft.status='Читаю файл и ищу расписания групп…';importDraft.records=[];importDraft.groups=[];importDraft.selectedGroup='';importDraft.rawText='';importDraft.aiWarnings=[];importDraft.aiBusy=false;importDraft.aiUsed=false;render();
     try{
       const result=await extractFile(file);
       importDraft.records=result.records.slice(0,2000);
       importDraft.groups=result.groups;
+      importDraft.rawText=result.rawText||'';
+      importDraft.aiWarnings=result.warnings||[];
       const wantedGroup=normalizeGroupLabel(S.settings.studyGroup||'');importDraft.selectedGroup=result.groups.find(group=>normalizeGroupLabel(group)===wantedGroup)||'';
       importDraft.sourceType=result.groups.length?'university':'';
-      if(result.groups.length)importDraft.status='Найдено групп: '+result.groups.length+'. Выбери свою группу: чужие занятия в импорт не попадут.';
-      else importDraft.status=result.records.length?'Группы не обнаружены. Похоже, файл содержит личное расписание. Проверь предпросмотр.':'Не удалось уверенно распознать расписание. Проверь формат файла или используй Excel/CSV с названиями групп в заголовках.';
+      const note=importDraft.aiWarnings.length?' '+importDraft.aiWarnings.join(' '):'';
+      if(result.groups.length)importDraft.status='Найдено групп: '+result.groups.length+'. Выбери свою группу: чужие занятия в импорт не попадут.'+note;
+      else if(result.records.length)importDraft.status='Группы не обнаружены. Похоже, файл содержит личное расписание. Проверь предпросмотр.'+note;
+      else if(importDraft.rawText.length>=20)importDraft.status='Текст документа извлечён, но локальный разбор не справился. Попробуй улучшенный ИИ-разбор.'+note;
+      else importDraft.status='Не удалось уверенно распознать расписание. Проверь качество файла или выбери другой формат.'+note;
       if(result.records.some(x=>x.week))importDraft.mode='alternating';
     }catch(err){importDraft.status='Ошибка чтения: '+(err&&err.message||'неизвестная ошибка');}
     render();
   }
-
   function setDraft(key,value){if(importDraft){importDraft[key]=value;if(key==='selectedGroup')render()}}
   async function loadSample(){try{const response=await fetch('./sample-university-schedule.csv',{cache:'no-store'});if(!response.ok)throw new Error('Не удалось загрузить тестовый файл.');const blob=await response.blob();const file=new File([blob],'sample-university-schedule.csv',{type:'text/csv'});await readFile({files:[file]})}catch(err){alert(err.message||'Ошибка загрузки примера.')}}
 
