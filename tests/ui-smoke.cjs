@@ -157,6 +157,7 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/План недели/}).click();
     await page.locator('.week-list').waitFor();
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Статистика/}).click();
     await page.locator('.stats-bars').waitFor();
     await page.locator('#nav button').nth(4).click();
