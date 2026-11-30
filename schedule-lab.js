@@ -5,9 +5,12 @@
   const DAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const DAY_NAMES = { 'вс':0,'воскресенье':0,'пн':1,'понедельник':1,'вт':2,'вторник':2,'ср':3,'среда':3,'ср.':3,'чт':4,'четверг':4,'пт':5,'пятница':5,'сб':6,'суббота':6 };
   let importDraft = null;
+  let selectedDateValue = today();
+  let activeDate = selectedDateValue;
 
   function cfg() {
-    S.scheduleConfig = S.scheduleConfig || { studyMode:'alternating', cycleWeeks:2, cycleAnchor:'', selectedDate:'' };
+    S.scheduleConfig = S.scheduleConfig || { studyMode:'alternating', cycleWeeks:2, cycleAnchor:'' };
+    delete S.scheduleConfig.selectedDate;
     S.workConfig = S.workConfig || { mode:'weekly', pattern:['work','work','off','off'], anchorDate:'', start:'09:00', end:'18:00', title:'Рабочая смена', exceptions:{} };
     S.workConfig.exceptions = S.workConfig.exceptions || {};
     S.settings.notifications = { study:true, work:true, personal:true, ...(S.settings.notifications||{}) };
@@ -25,8 +28,8 @@
   const shiftDate = (s,n) => { const d=fromIso(s); d.setDate(d.getDate()+n); return iso(d); };
   const mondayOf = s => { const d=fromIso(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); };
   const dayDiff = (a,b) => Math.round((fromIso(a)-fromIso(b))/86400000);
-  const selectedDate = () => cfg().selectedDate || today();
-  const setSelectedDate = s => { cfg().selectedDate=s; const d=fromIso(s); sd=d.getDay(); save(); };
+  const selectedDate = () => selectedDateValue || today();
+  const setSelectedDate = s => { selectedDateValue=s; const d=fromIso(s); sd=d.getDay(); };
   const id = () => Math.random().toString(36).slice(2,10);
 
   function cycleIndex(date) {
@@ -63,8 +66,8 @@
     sd=day;
     const dates=selectedWeekDates(selectedDate());
     const d=dates.find(x=>fromIso(x).getDay()===day);
-    if (d) cfg().selectedDate=d;
-    save(); render();
+    if (d) selectedDateValue=d;
+    render();
   }
 
   function workShiftForDate(date) {
@@ -557,7 +560,7 @@
   function setCycleWeeks(n){cfg().cycleWeeks=Math.max(2,Math.min(4,Number(n)||2));save();render()}
   function setCycleAnchor(d){if(d)cfg().cycleAnchor=mondayOf(d);save();render()}
   function setLayer(layer){st=layer;render()}
-  function selectDate(date){if(!date)return;const d=fromIso(date);cfg().selectedDate=date;sd=fromIso(date).getDay();st=null;save();render()}
+  function selectDate(date){if(!date)return;selectedDateValue=date;sd=fromIso(date).getDay();st=null;render()}
   function setWorkMode(mode){S.workConfig.mode=mode==='rotation'?'rotation':'weekly';save();render()}
   function setWorkPreset(pattern){const el=document.querySelector('#work-pattern');if(el)el.value=pattern}
   function saveWorkSettings(){
@@ -571,13 +574,12 @@
     Object.assign(S.workConfig,{mode:'rotation',pattern:[...raw].map(x=>map[x]),anchorDate:document.querySelector('#work-anchor').value||today(),endDate:document.querySelector('#work-until')?.value||'',title:'Рабочая смена',dayStart,dayEnd,nightStart,nightEnd,start:dayStart,end:dayEnd,exceptions:S.workConfig.exceptions||{}});
     save();st=null;render();
   }
-  function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay();save();render()}
-  let activeDate=today();
+  function selectWorkDate(date){S.workConfig.selectedDate=date;selectedDateValue=date;sd=fromIso(date).getDay();save();render()}
   function syncToday() {
     const current=today();
     if(current===activeDate)return;
     activeDate=current;
-    cfg().selectedDate=current;
+    selectedDateValue=current;
     sd=fromIso(current).getDay();
     st=null;
     if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=current;
@@ -632,11 +634,14 @@
     return injectTools(baseMore());
   };
 
-  // A stale date is a navigation choice, not a new default. Start every fresh app session on today.
+  // The viewed day is transient UI state. Never trust a stale date restored from local or cloud data.
+  const hadLegacySelectedDate=!!(S.scheduleConfig&&Object.prototype.hasOwnProperty.call(S.scheduleConfig,'selectedDate'));
   activeDate=today();
-  cfg().selectedDate=activeDate;
+  selectedDateValue=activeDate;
   sd=fromIso(activeDate).getDay();
+  delete cfg().selectedDate;
   if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=activeDate;
+  if(hadLegacySelectedDate)save();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncToday();});
   window.addEventListener('pageshow',syncToday);
 
