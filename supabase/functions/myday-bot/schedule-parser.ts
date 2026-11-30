@@ -109,12 +109,12 @@ export function applyScheduleImport(
       const duplicate = day.some((x: AnyRecord) =>
         String(x.subj || "").trim().toLocaleLowerCase("ru") === entry.subject.toLocaleLowerCase("ru") &&
         String(x.s || "") === entry.start && String(x.e || "") === entry.end &&
-        String(x.room || "") === entry.room && String(x.teacher || "") === entry.teacher
+        String(x.room || "") === String(entry.room || "") && String(x.teacher || "") === String(entry.teacher || "")
       );
       if (duplicate) { duplicates++; continue; }
       const overlaps = day.some((x: AnyRecord) => String(x.s || "") < entry.end && String(x.e || "") > entry.start);
       if (overlaps) { conflicts++; continue; }
-      day.push({ id: makeId(), subj: entry.subject, s: entry.start, e: entry.end, room: entry.room, teacher: entry.teacher });
+      day.push({ id: makeId(), subj: entry.subject, s: entry.start, e: entry.end, room: entry.room || "", teacher: entry.teacher || "" });
       day.sort((a: AnyRecord, b: AnyRecord) => String(a.s).localeCompare(String(b.s)));
       added++;
     }
