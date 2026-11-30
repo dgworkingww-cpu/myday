@@ -560,6 +560,79 @@
     }catch(err){importDraft.status='Ошибка чтения: '+(err&&err.message||'неизвестная ошибка');}
     render();
   }
+  function scheduleAiAvailable(){
+    const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp;
+    return !!(tg&&tg.initData&&cfg.supabaseUrl&&cfg.supabaseAnonKey);
+  }
+  function buildScheduleAiText(rawText,targetGroup){
+    const text=String(rawText||''),limit=41000;
+    if(text.length<=limit)return {text,truncated:false};
+    const lines=text.split(/\r?\n/),key=normalizeGroupLabel(targetGroup),indices=new Set();
+    if(key){
+      const pattern=/\d{1,3}(?:[.\s-]+(?:ИБО|IBO)?[.\s-]*)\d{1,3}/gi;
+      lines.forEach((line,i)=>{
+        const cells=line.split(/[\t|;,]/),codes=line.match(pattern)||[];
+        if(cells.some(cell=>normalizeGroupLabel(cell)===key)||codes.some(code=>normalizeGroupLabel(code)===key)||line.toLocaleLowerCase('ru').includes(String(targetGroup).toLocaleLowerCase('ru'))){
+          for(let n=Math.max(0,i-18);n<=Math.min(lines.length-1,i+90);n++)indices.add(n);
+        }
+      });
+    }
+    for(let i=0;i<Math.min(lines.length,24);i++)indices.add(i);
+    const chosen=[];let size=0;
+    for(const i of [...indices].sort((a,b)=>a-b)){
+      const line=lines[i]||'';
+      if(size+line.length+1>limit)break;
+      chosen.push(line);size+=line.length+1;
+    }
+    const selected=chosen.join('\n');
+    return {text:selected.length>=500?selected:text.slice(0,limit),truncated:true};
+  }
+  async function analyzeWithAI(){
+    const d=importDraft;if(!d||!d.rawText||d.rawText.length<20){alert('Сначала извлеки текст из файла.');return}
+    const cfg=window.MYDAY_CONFIG||{},tg=window.Telegram&&window.Telegram.WebApp,initData=tg&&tg.initData||'';
+    if(!initData||!cfg.supabaseUrl||!cfg.supabaseAnonKey){d.status='ИИ-разбор доступен при открытии MYDAY внутри Telegram.';render();return}
+    const targetGroup=d.selectedGroup||S.settings.studyGroup||'';
+    if(d.groups&&d.groups.length&&!targetGroup){d.status='Сначала выбери свою группу, затем запускай ИИ-разбор.';render();return}
+    const prepared=buildScheduleAiText(d.rawText,targetGroup);
+    d.aiBusy=true;d.status='ИИ анализирует таблицы, группу, дни и время…';render();
+    try{
+      const response=await fetch(String(cfg.supabaseUrl).replace(/\/+$/,'')+'/functions/v1/myday-document-analyze',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':cfg.supabaseAnonKey},
+        body:JSON.stringify({initData,filename:d.filename||'Расписание',text:prepared.text,targetGroup})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.ok)throw new Error(data.error||'Не удалось выполнить ИИ-разбор.');
+      const analysis=data.analysis||{},items=analysis.proposals&&Array.isArray(analysis.proposals.schedule)?analysis.proposals.schedule:[];
+      d.aiWarnings=Array.isArray(analysis.warnings)?analysis.warnings:[];
+      if(!items.length){
+        d.aiBusy=false;
+        d.status='ИИ не смог подтвердить пары для выбранной группы.'+(d.aiWarnings.length?' '+d.aiWarnings.join(' '):' Проверь заголовки и качество документа.');
+        render();return;
+      }
+      const matchedGroup=String(analysis.matchedGroup||targetGroup||'').trim();
+      if(targetGroup&&normalizeGroupLabel(matchedGroup)!==normalizeGroupLabel(targetGroup))throw new Error('ИИ не подтвердил совпадение группы «'+targetGroup+'». Существующее расписание не затронуто.');
+      const records=items.map((x,i)=>{
+        const rawGroup=String(x.group||matchedGroup||targetGroup||'').trim();
+        const group=normalizeGroupLabel(rawGroup)||rawGroup;
+        const week=x.weekType==='odd'?'odd':x.weekType==='even'?'even':x.weekType==='both'?'fixed':'';
+        return {id:'ai-'+i,group,day:Number(x.weekday),week,subj:String(x.subject||'').trim(),s:String(x.start||''),e:String(x.end||''),room:String(x.room||''),teacher:String(x.teacher||''),confidence:Number(x.confidence)||0,evidence:String(x.evidence||'')};
+      }).filter(x=>x.subj&&Number.isInteger(x.day)&&x.day>=0&&x.day<=6&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.s)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.e)&&x.e>x.s);
+      if(!records.length)throw new Error('ИИ вернул строки без корректного дня, предмета или времени. Ничего не сохранено.');
+      const groups=[...new Set(records.map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+      d.records=records;d.groups=groups;
+      if(targetGroup){d.selectedGroup=groups.find(g=>normalizeGroupLabel(g)===normalizeGroupLabel(targetGroup))||groups[0]||'';d.sourceType='university'}
+      else {d.selectedGroup=groups.length===1?groups[0]:'';if(groups.length)d.sourceType='university'}
+      const hasAlternating=records.some(x=>x.week==='odd'||x.week==='even'),hasFixed=records.some(x=>x.week==='fixed'),hasUnknown=records.some(x=>!x.week);
+      d.mode=hasAlternating?(hasFixed?'hybrid':'alternating'):hasFixed?(hasUnknown?'hybrid':'fixed'):'alternating';
+      d.aiBusy=false;d.aiUsed=true;
+      d.status='ИИ разобрал '+records.length+' занятий'+(matchedGroup?' для группы '+matchedGroup:'')+'. Проверь строки перед сохранением.';
+      if(hasUnknown)d.status+=' Для части пар неделя не определена: открой эти строки и укажи её вручную.';
+      if(prepared.truncated)d.status+=' Большой документ был сокращён с сохранением фрагментов выбранной группы.';
+    }catch(err){d.aiBusy=false;d.status='ИИ-разбор не завершён: '+(err&&err.message||'ошибка анализа');}
+    render();
+  }
+
   function setDraft(key,value){if(importDraft){importDraft[key]=value;if(key==='selectedGroup')render()}}
   async function loadSample(){try{const response=await fetch('./sample-university-schedule.csv',{cache:'no-store'});if(!response.ok)throw new Error('Не удалось загрузить тестовый файл.');const blob=await response.blob();const file=new File([blob],'sample-university-schedule.csv',{type:'text/csv'});await readFile({files:[file]})}catch(err){alert(err.message||'Ошибка загрузки примера.')}}
 
