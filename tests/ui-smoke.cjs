@@ -63,6 +63,16 @@ const server = http.createServer((req,res) => {
       throw new Error('Saved stale schedule date was not reset to today');
     }
     await page.locator('.schedule-advanced > summary').click();
+    const previousDay = page.locator('.schedule-page .day-pill').nth((
+      (await page.locator('.schedule-page .day-pill.today').evaluate(el => [...el.parentElement.children].indexOf(el)) + 6) % 7
+    ));
+    await previousDay.click();
+    const selectedBeforeResume = await page.locator('.schedule-page .day-pill[aria-pressed="true"]').innerText();
+    await page.evaluate(() => MYDAY_LAB.syncToday());
+    const selectedAfterResume = await page.locator('.schedule-page .day-pill[aria-pressed="true"]').innerText();
+    if (selectedAfterResume !== selectedBeforeResume) {
+      throw new Error('Returning to MYDAY on the same date should preserve a manually selected day');
+    }
     await page.locator('#nav button').nth(0).click();
     if (await page.locator('.today-page .quick-add').count()) {
       throw new Error('Redundant inline add control should be hidden on the Today screen');
