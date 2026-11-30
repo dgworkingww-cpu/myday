@@ -58,8 +58,10 @@ jobs:
         run: deno check supabase/functions/myday-sync/index.ts
       - name: Type-check document analyzer
         run: deno check supabase/functions/myday-document-analyze/index.ts
+      - name: Type-check schedule parser and validator
+        run: deno check supabase/functions/myday-bot/schedule-parser.ts
       - name: Test Russian assistant date and time parsing
-        run: deno test tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts
+        run: deno test tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts
       - name: Validate bot deployment configuration
         run: |
           node <<'NODE'

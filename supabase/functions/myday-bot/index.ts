@@ -2,6 +2,7 @@
 // Receives private bot messages, writes into the same per-user profile as the Mini App.
 import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
+import { applyScheduleImport, normalizeScheduleEntries } from "./schedule-parser.ts";
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
@@ -339,38 +340,6 @@ function guessEventTitle(text: string) {
 }
 function taskKeyboard(tasks: Array<[string, string]>) { return tasks.map(([id, title]) => [{ text: "✓ " + String(title).slice(0, 28), callback_data: "done:" + id }, { text: "Завтра", callback_data: "tomorrow:" + id }, { text: "Удалить", callback_data: "delete:" + id }]); }
 
-const SCHEDULE_DAYS: Record<string, number> = {
-  "воскресенье": 0, "вс": 0, "понедельник": 1, "пн": 1, "вторник": 2, "вт": 2,
-  "среда": 3, "ср": 3, "четверг": 4, "чт": 4, "пятница": 5, "пт": 5, "суббота": 6, "сб": 6
-};
-function normalizeScheduleEntries(raw: AnyRecord): { entries: AnyRecord[]; warnings: string[] } {
-  const warnings = Array.isArray(raw.warnings) ? raw.warnings.map((x: unknown) => String(x).slice(0, 220)).slice(0, 8) : [];
-  const source = Array.isArray(raw.entries) ? raw.entries : Array.isArray(raw.lessons) ? raw.lessons : [];
-  const entries: AnyRecord[] = [];
-  let rejected = 0;
-  for (const item of source.slice(0, 80)) {
-    if (!item || typeof item !== "object") { rejected++; continue; }
-    const dayRaw = String(item.weekday ?? item.day ?? "").toLocaleLowerCase("ru").replace(/ё/g, "е").trim();
-    const day = /^\d+$/.test(dayRaw) ? Number(dayRaw) : SCHEDULE_DAYS[dayRaw.replace(/[^а-яa-z]/g, "")];
-    const start = String(item.start ?? item.time ?? "").trim();
-    const end = String(item.end ?? item.endTime ?? "").trim();
-    const subject = String(item.subject ?? item.title ?? item.name ?? "").trim().slice(0, 180);
-    const room = String(item.room ?? item.classroom ?? "").trim().slice(0, 80);
-    const teacher = String(item.teacher ?? "").trim().slice(0, 120);
-    let weekType = String(item.weekType ?? item.week ?? "unknown").toLocaleLowerCase("ru").trim();
-    if (/нижн|нечет|нечёт|odd/.test(weekType)) weekType = "odd";
-    else if (/верхн|четн|чётн|even/.test(weekType)) weekType = "even";
-    else if (/обе|все|общ|кажд|both|all|fixed/.test(weekType)) weekType = "both";
-    else weekType = "unknown";
-    const confidence = Number.isFinite(Number(item.confidence)) ? Math.max(0, Math.min(1, Number(item.confidence))) : 0.75;
-    const validClock = (v: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
-    if (!Number.isInteger(day) || day < 1 || day > 6 || !validClock(start) || !validClock(end) || end <= start || !subject || confidence < 0.5) { rejected++; continue; }
-    entries.push({ weekday: day, start, end, subject, room, teacher, weekType, confidence });
-  }
-  if (rejected) warnings.push("Не включено строк с неполным или сомнительным временем/днём: " + rejected + ".");
-  if (source.length > 80) warnings.push("Для предварительного просмотра взяты первые 80 занятий.");
-  return { entries, warnings };
-}
 async function analyzeGeneralDocumentWithAI(documentText: string, today: string, userId: number, userGoal = ""): Promise<string> {
   const apiKey = Deno.env.get("GROQ_API_KEY");
   if (!apiKey) throw new Error("Для анализа файлов не настроен GROQ_API_KEY.");
@@ -402,12 +371,14 @@ async function parseScheduleDocumentWithAI(documentText: string, today: string, 
   const prompt = [
     "Ты — универсальный модуль извлечения расписания занятий из любого документа или страницы вуза для MYDAY. Сегодня " + today + "." + (targetGroup ? " Пользователь ищет группу: " + targetGroup + ". Найди именно её, даже если код записан иначе, разбит на соседние ячейки, находится в заголовке объединённой ячейки или дан как сокращение." : ""),
     "Сначала самостоятельно определи, является ли содержимое расписанием занятий. Оно может выглядеть как Excel-матрица, календарь, таблица по группам, таблица по дням, список пар, текст HTML, скан или OCR. Не ориентируйся только на имя файла или слово «расписание».",
-    "Верни только JSON: {entries:[{weekday,start,end,subject,room,teacher,weekType,confidence}],warnings:[...]}. Если это не расписание или нужной группы действительно нет, верни entries: [].",
+    "Верни только JSON: {matchedGroup:string,groupEvidence:string,entries:[{group,weekday,start,end,subject,room,teacher,weekType,confidence,evidence}],warnings:[...]}. Если это не расписание или запрошенной группы нет, matchedGroup должен быть пустой строкой, entries: [].",
     "Поиск группы: учитывай варианты написания с пробелами, дефисами, точками, кириллицей/латиницей и разделёнными ячейками. Например 24-ИБО3, 24 ИБО 3, 24.3, 24-3 могут быть вариантами одной группы, если контекст документа это подтверждает. Не путай с группой 24-ИБО2 или просто номером аудитории.",
     "Разберись со структурой таблицы до извлечения: заголовки строк и столбцов, объединённые ячейки, повторяющиеся блоки, отдельные листы Excel, названия листов, легенды, подписи дней/недель. Значение группы может быть указано один раз для целого блока и не повторяться в каждой строке.",
     "Поддерживай разные схемы: строки = дни и столбцы = группы; строки = группы и столбцы = дни; отдельный лист на каждую группу; отдельные таблицы для каждого курса; горизонтальная сетка по времени; вертикальный список пар. Сохраняй связь каждой пары с нужной группой.",
-    "weekday — число: 1 понедельник, 2 вторник, 3 среда, 4 четверг, 5 пятница, 6 суббота. Воскресенье добавляй только если оно явно указано.",
+    "weekday — число: 0 воскресенье, 1 понедельник, 2 вторник, 3 среда, 4 четверг, 5 пятница, 6 суббота. Если в источнике есть воскресенье, обязательно включи его.",
     "start и end — строго HH:MM в 24-часовом формате. Используй расписание звонков или явные интервалы из таблицы; не выдумывай длительность пары. Если время не удаётся определить, пропусти запись и объясни это в warnings.",
+    "Проверка группы обязательна: верни matchedGroup как точное обозначение найденной группы в исходнике и groupEvidence как короткую цитату/заголовок, где она указана. Если пользователь просит конкретную группу, не возвращай занятия соседних групп. Если не можешь подтвердить совпадение, верни пустые matchedGroup и entries.",
+    "Для каждой пары укажи group (если виден в таблице) и evidence — короткий фрагмент исходника, подтверждающий предмет, день и время. Не выдумывай evidence. confidence должен отражать реальную уверенность 0..1; при сомнении ниже 0.5.",
     "subject — название дисциплины. room — аудитория, teacher — преподаватель. Не смешивай их. Сокращения предметов сохраняй как в источнике, если полное название нельзя надёжно восстановить.",
     "weekType: odd для нижней/нечётной недели, even для верхней/чётной, both если явно каждую неделю или общая сетка. Если определить нельзя — unknown. Не считай верхнюю и нижнюю недели синонимами.",
     "Каждая пара — отдельная запись. Не дублируй пару из-за повторяющихся заголовков. confidence — число 0..1. В warnings укажи неоднозначности и неполные данные. Не заполняй пробелы догадками.",
@@ -428,7 +399,7 @@ async function parseScheduleDocumentWithAI(documentText: string, today: string, 
 }
 function scheduleImportMessage(pending: AnyRecord): string {
   const entries = Array.isArray(pending.entries) ? pending.entries : [];
-  const dayNames = ["", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   const lines = entries.slice(0, 35).map((x: AnyRecord, i: number) => {
     const week = x.weekType === "odd" ? " · нижняя" : x.weekType === "even" ? " · верхняя" : x.weekType === "both" ? " · каждую неделю" : " · неделя ?";
     return (i + 1) + ". " + dayNames[Number(x.weekday)] + " " + x.start + "–" + x.end + " · " + escapeHtml(x.subject) + (x.room ? " · ауд. " + escapeHtml(x.room) : "") + week + (Number(x.confidence) < 0.75 ? " ⚠️" : "");
@@ -437,29 +408,6 @@ function scheduleImportMessage(pending: AnyRecord): string {
   const warnings = (pending.warnings || []).slice(0, 8).map((x: string) => "⚠️ " + escapeHtml(x)).join("\n");
   const identity = (pending.institution || pending.group) ? "\nПроверь, правильно ли понял: " + (pending.institution ? "сайт/вуз — " + escapeHtml(pending.institution) : "") + (pending.institution && pending.group ? "; " : "") + (pending.group ? "группа — " + escapeHtml(pending.group) : "") + "." : "";
   return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\nФайл: " + escapeHtml(pending.sourceName || "документ") + identity + "\n\n" + lines.join("\n") + more + (warnings ? "\n\n" + warnings : "") + "\n\nЕсли вуз или группа указаны неверно, напиши исправление. Пока ничего не добавлено.";
-}
-function applyScheduleImport(data: AnyRecord, entries: AnyRecord[]) {
-  data.sched = data.sched || {};
-  data.sched.odd = data.sched.odd || {};
-  data.sched.even = data.sched.even || {};
-  let added = 0, duplicates = 0, conflicts = 0;
-  for (const entry of entries) {
-    const targets = entry.weekType === "both" ? ["odd", "even"] : [entry.weekType];
-    for (const week of targets) {
-      if (week !== "odd" && week !== "even") continue;
-      const bucket = data.sched[week];
-      bucket[entry.weekday] = Array.isArray(bucket[entry.weekday]) ? bucket[entry.weekday] : [];
-      const day = bucket[entry.weekday] as AnyRecord[];
-      const duplicate = day.some((x: AnyRecord) => String(x.subj || "").toLocaleLowerCase("ru") === String(entry.subject).toLocaleLowerCase("ru") && String(x.s || "") === entry.start && String(x.e || "") === entry.end && String(x.room || "") === String(entry.room || ""));
-      if (duplicate) { duplicates++; continue; }
-      if (day.some((x: AnyRecord) => String(x.s || "") < entry.end && String(x.e || "") > entry.start)) conflicts++;
-      day.push({ id: uid(), subj: entry.subject, s: entry.start, e: entry.end, room: entry.room || "", teacher: entry.teacher || "" });
-      day.sort((a: AnyRecord, b: AnyRecord) => String(a.s).localeCompare(String(b.s)));
-      added++;
-    }
-  }
-  data.scheduleConfig = { ...(data.scheduleConfig || {}), studyMode: "alternating" };
-  return { added, duplicates, conflicts };
 }
 async function handleText(chatId: number, userId: number, text: string) {
   failureStage = "разбор команды";
@@ -591,9 +539,9 @@ async function handleText(chatId: number, userId: number, text: string) {
       const resource = await fetchWebsiteResource(sourceUrl);
       const extracted = await extractScheduleDocument(resource.bytes, resource.filename, resource.mime);
       const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, groupCorrection);
-      const normalized = normalizeScheduleEntries(parsed);
+      const normalized = normalizeScheduleEntries(parsed, groupCorrection);
       if (!normalized.entries.length) {
-        await send(chatId, "В этом источнике не нашёл расписание группы " + escapeHtml(groupCorrection) + ". Старый вариант пока не добавлен. Напиши правильный вуз или пришли другую ссылку.");
+        await send(chatId, "В этом источнике не удалось подтвердить расписание группы " + escapeHtml(groupCorrection) + ". Старый вариант пока не добавлен." + (normalized.warnings.length ? "\n\n" + normalized.warnings.map(escapeHtml).join("\n") : "") + "\n\nНапиши правильный вуз или пришли другую ссылку.");
         return;
       }
       pending.entries = normalized.entries;
@@ -905,7 +853,8 @@ async function handleText(chatId: number, userId: number, text: string) {
         // document model inspect the complete workbook and resolve the requested group.
         failureStage = "распознавание расписания";
         const parsed = await parseScheduleDocumentWithAI(extracted.text, today, userId, targetGroup);
-        const normalized = normalizeScheduleEntries(parsed);
+        const normalized = normalizeScheduleEntries(parsed, targetGroup);
+        sourceWarnings.push(...normalized.warnings);
         if (normalized.entries.length) candidates.push({
           url: resource.url, filename: resource.filename, entries: normalized.entries,
           warnings: [...(parsed.warnings || []), ...normalized.warnings]
@@ -1300,7 +1249,7 @@ async function handleCallback(q: AnyRecord) {
       ]);
       return;
     }
-    const result = applyScheduleImport(p.data, pending.entries || []);
+    const result = applyScheduleImport(p.data, pending.entries || [], uid);
     p.data.botState = { ...(p.data.botState || {}), pending: null };
     await saveProfile(userId, p.data, p.baseData);
     await send(chatId, "Готово, расписание добавлено и синхронизировано с MYDAY.\nДобавлено: " + result.added + "\nУже было: " + result.duplicates + "\nПересечений по времени с существующими парами: " + result.conflicts + (result.conflicts ? "\nПроверь отмеченные дни: в них есть накладки." : ""));
@@ -1468,7 +1417,7 @@ Deno.serve(async (req: Request) => {
         const pendingWebsite = profile.data.botState?.pending?.kind === "website_context" ? profile.data.botState.pending : null;
         const targetGroup = String(pendingWebsite?.targetGroup || "");
         const parsed = await parseScheduleDocumentWithAI(extracted.text, documentToday, userId, targetGroup);
-        const normalized = normalizeScheduleEntries(parsed);
+        const normalized = normalizeScheduleEntries(parsed, targetGroup);
         const entries = normalized.entries;
         const warnings = [...extracted.warnings, ...normalized.warnings];
         if (!entries.length) {

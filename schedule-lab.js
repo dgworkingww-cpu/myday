@@ -303,15 +303,20 @@
     }
     out.push(value.trim());return out;
   }
+  function normalizeGroupLabel(value) {
+    let raw=String(value||'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+    const explicit=raw.match(/^(?:группа|гр\.?)\s*[:№#-]?\s*(.+)$/i);
+    if(explicit&&explicit[1])raw=explicit[1].trim();
+    if(!raw)return '';
+    const numeric=raw.match(/^(\d{1,3})\s*[-–—._/ ]*\s*(?:(?:и\s*)?(?:ибо|ibo|бот|bot)\s*[-–—._/ ]*)?(\d{1,3})$/i);
+    if(numeric)return String(Number(numeric[1]))+'.'+String(Number(numeric[2]));
+    const alpha=raw.match(/^([A-ZА-ЯЁ]{1,7})\s*[-–—._/ ]*\s*(\d{1,3})(?:\s*[-–—._/ ]*\s*(\d{1,3}))?([A-ZА-ЯЁ]?)$/i);
+    if(alpha)return alpha[1].toLocaleUpperCase('ru')+'-'+String(Number(alpha[2]))+(alpha[3]?'-'+String(Number(alpha[3])):'')+alpha[4].toLocaleUpperCase('ru');
+    return '';
+  }
   function groupLabel(value) {
     const raw=String(value||'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
-    if(!raw)return '';
-    const explicit=raw.match(/^(?:группа|гр\.?)\s*[:№#-]?\s*(.+)$/i);
-    if(explicit&&explicit[1])return explicit[1].trim();
-    if(/^[A-ZА-ЯЁ]{1,7}\s*[-– ]\s*\d{1,3}(?:\s*[-– ]\s*\d{1,3})?[A-ZА-ЯЁ]?$/i.test(raw))return raw.replace(/\s+/g,'').replace(/–/g,'-').replace(/([A-ZА-ЯЁ]+)(\d)/i,'$1-$2');
-    if(/^\d{1,3}\s*[-– ]\s*[A-ZА-ЯЁ]{1,7}(?:\s*[-– ]\s*\d{1,3})?$/i.test(raw))return raw.replace(/\s+/g,'').replace(/–/g,'-');
-    if(/^[A-ZА-ЯЁ]{1,5}\d{2,4}[A-ZА-ЯЁ]?(?:[-–]\d{1,3})?$/i.test(raw))return raw.replace(/([A-ZА-ЯЁ]+)(\d)/i,'$1-$2');
-    return '';
+    return normalizeGroupLabel(raw);
   }
   function parseRows(rows,options) {
     options=options||{};
@@ -497,7 +502,7 @@
       const result=await extractFile(file);
       importDraft.records=result.records.slice(0,2000);
       importDraft.groups=result.groups;
-      importDraft.selectedGroup=result.groups.includes(S.settings.studyGroup||'')?(S.settings.studyGroup||''):'';
+      const wantedGroup=normalizeGroupLabel(S.settings.studyGroup||'');importDraft.selectedGroup=result.groups.find(group=>normalizeGroupLabel(group)===wantedGroup)||'';
       importDraft.sourceType=result.groups.length?'university':'';
       if(result.groups.length)importDraft.status='Найдено групп: '+result.groups.length+'. Выбери свою группу: чужие занятия в импорт не попадут.';
       else importDraft.status=result.records.length?'Группы не обнаружены. Похоже, файл содержит личное расписание. Проверь предпросмотр.':'Не удалось уверенно распознать расписание. Проверь формат файла или используй Excel/CSV с названиями групп в заголовках.';
@@ -651,7 +656,7 @@
   window.addEventListener('pageshow',syncToday);
 
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, normalizeGroupLabel, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };

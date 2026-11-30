@@ -26,7 +26,7 @@ const parseDate = value => {
 };
 let nextId=0;
 const id=()=>String(++nextId);
-const parser = new Function('DAY_NAMES','timeRegex','normalizeTime','normalizeClock','parseDate','id', parserSource + '\nreturn {parseRows,groupLabel};')(
+const parser = new Function('DAY_NAMES','timeRegex','normalizeTime','normalizeClock','parseDate','id', parserSource + '\nreturn {parseRows,groupLabel,normalizeGroupLabel};')(
   DAY_NAMES,timeRegex,normalizeTime,normalizeClock,parseDate,id
 );
 
@@ -66,6 +66,18 @@ const sheetRows = [['День','Время','Предмет'],['Понедель
 const sheet = parser.parseRows(sheetRows,{defaultGroup:'ПИ-21'});
 assert.equal(sheet.length,1);
 assert.equal(sheet[0].group,'ПИ-21');
+
+const numericGroups = parser.parseRows([
+  ['День и время','24.3','24.2'],
+  ['Понедельник 09:00-10:30','Математика','Физика']
+]);
+assert.deepEqual([...new Set(numericGroups.map(x=>x.group))].sort(), ['24.2','24.3']);
+assert.equal(parser.groupLabel('24 ИБО 3'),'24.3');
+assert.equal(parser.groupLabel('24-ИБО3'),'24.3');
+assert.equal(parser.groupLabel('24.3'),'24.3');
+assert.equal(parser.groupLabel('24-ИБО2'),'24.2');
+assert.equal(parser.normalizeGroupLabel('24 ИБО 3'),parser.normalizeGroupLabel('24.3'));
+assert.equal(parser.groupLabel('MM41'),'MM-41');
 
 const personal = parser.parseRows(sheetRows);
 assert.equal(personal.length,1);

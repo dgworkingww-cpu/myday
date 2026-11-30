@@ -49,7 +49,9 @@ export async function researchWebsite(query: string, preferredUrl = "") {
     const direct = safePublicUrl(preferredUrl);
     if (direct) urls.push(direct);
   }
-  if (!urls.length || !preferredUrl) {
+  {
+    // Search as well as opening a preferred landing page: university timetable links
+    // are often published on a second page or a separate document host.
     const searchUrl = new URL("https://html.duckduckgo.com/html/");
     searchUrl.searchParams.set("q", query);
     const addSearchResults = (html: string) => {
