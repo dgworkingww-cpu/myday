@@ -1,4 +1,4 @@
-name: Notify MYDAY Telegram about updates
+name: Notify all MYDAY users about updates
 
 on:
   push:
@@ -8,35 +8,37 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: myday-release-broadcast
+  cancel-in-progress: false
+
 jobs:
   notify:
     runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      SUPABASE_URL: https://rzgsctbvgzerqizfjhuq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+      COMMIT_SHA: ${{ github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 2
 
-      - name: Send update to MYDAY Telegram
+      - name: Queue and broadcast update to all registered users
         shell: bash
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MYDAY_UPDATE_CHAT_ID: ${{ secrets.MYDAY_UPDATE_CHAT_ID }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
-          COMMIT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
 
-          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
-            echo "::error::Missing GitHub Actions secret TELEGRAM_BOT_TOKEN"
-            exit 1
-          fi
-
-          if [[ -z "${MYDAY_UPDATE_CHAT_ID:-}" ]]; then
-            echo "::warning::MYDAY_UPDATE_CHAT_ID is not configured. Send /id to @MYDAY20_BOT, then add the returned chat ID as a GitHub Actions secret named MYDAY_UPDATE_CHAT_ID."
-            exit 0
-          fi
+          for name in TELEGRAM_BOT_TOKEN SUPABASE_SERVICE_ROLE_KEY; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
 
           bot_info="$(curl --fail --silent --show-error "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe")"
           bot_username="$(jq -r '.result.username // ""' <<< "$bot_info")"
@@ -45,18 +47,49 @@ jobs:
             exit 1
           fi
 
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
+          if [[ -z "$subject" ]]; then subject="Вышло новое обновление MYDAY"; fi
+          subject="$(printf '%s' "$subject" | cut -c1-140)"
           changed_files="$(git diff-tree --no-commit-id --name-only -r "$COMMIT_SHA" | head -n 8 || true)"
           if [[ -z "$changed_files" ]]; then
             changed_files="Изменения в конфигурации или истории коммитов"
           fi
-          subject="${COMMIT_MESSAGE%%$'\n'*}"
-          if [[ -z "$subject" ]]; then subject="Вышло новое обновление MYDAY"; fi
-          message="$(printf '🛠 MYDAY обновлён\n\n%s\n\nИзменённые файлы:\n%s\n\nКоммит: %s' "$subject" "$changed_files" "$COMMIT_URL")"
+          release_message="$(printf 'Вышло обновление MYDAY.\n\n%s\n\nИзменённые файлы:\n%s\n\nПодробности: %s' "$subject" "$changed_files" "$COMMIT_URL")"
 
-          payload="$(jq -n --arg chat_id "$MYDAY_UPDATE_CHAT_ID" --arg text "$message" '{chat_id:$chat_id,text:$text,disable_web_page_preview:true}')"
-          response="$(curl --fail --silent --show-error \
-            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            -H 'Content-Type: application/json' \
-            --data "$payload")"
-          jq -e '.ok == true' <<< "$response" >/dev/null
-          echo "MYDAY update notification sent to Telegram."
+          headers=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: application/json')
+          release_payload="$(jq -n --arg id "$COMMIT_SHA" --arg title "$subject" --arg message "$release_message" '{release_id:$id,title:$title,message:$message}')"
+          curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/myday_release_updates?on_conflict=release_id" "${headers[@]}" -H 'Prefer: resolution=ignore-duplicates,return=minimal' --data "$release_payload" >/dev/null
+
+          # The database trigger creates one delivery per registered Telegram profile.
+          # The queue respects each user's updates notification preference.
+          claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":50}')"
+          total="$(jq 'length' <<< "$claimed")"
+          sent=0
+          failed=0
+
+          while IFS= read -r item; do
+            [[ -z "$item" ]] && continue
+            release_id="$(jq -r '.release_id' <<< "$item")"
+            telegram_id="$(jq -r '.telegram_id' <<< "$item")"
+            title="$(jq -r '.title' <<< "$item")"
+            body="$(jq -r '.message' <<< "$item")"
+            text="$(printf '🛠 <b>%s</b>\n\n%s' "$title" "$body")"
+            payload="$(jq -n --argjson chat_id "$telegram_id" --arg text "$text" '{chat_id:$chat_id,text:$text,parse_mode:"HTML",disable_web_page_preview:true}')"
+
+            response="$(curl --silent --show-error -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'Content-Type: application/json' --data "$payload")"
+            if [[ "$(jq -r '.ok // false' <<< "$response")" == "true" ]]; then
+              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" '{p_release_id:$id,p_telegram_id:$user,p_success:true,p_error:null}')"
+              sent=$((sent + 1))
+            else
+              error="$(jq -r '.description // "Telegram delivery failed"' <<< "$response")"
+              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" --arg error "$error" '{p_release_id:$id,p_telegram_id:$user,p_success:false,p_error:$error}')"
+              failed=$((failed + 1))
+              echo "::warning::Could not deliver MYDAY update to Telegram user $telegram_id: $error"
+            fi
+            curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_finish_release_delivery" "${headers[@]}" --data "$finish_payload" >/dev/null
+          done < <(jq -c '.[]' <<< "$claimed")
+
+          echo "MYDAY release broadcast finished. Claimed: $total; sent: $sent; failed: $failed."
+          if (( total == 0 )); then
+            echo "No pending registered users were found for this release."
+          fi
