@@ -39,6 +39,44 @@ const server = http.createServer((req,res) => {
     }
     await page.locator('#app .page-title').waitFor({timeout:5000});
     await page.locator('#app .today-section').first().waitFor({timeout:5000});
+
+    // A previous manual date must never become the default when MYDAY is opened again.
+    await page.evaluate(() => {
+      const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
+      profile.scheduleConfig = { ...(profile.scheduleConfig || {}), selectedDate: '2026-11-28' };
+      localStorage.setItem('myday2', JSON.stringify(profile));
+    });
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#app .today-section').first().waitFor({timeout:5000});
+    await page.locator('#nav button').nth(1).click();
+    const todayPill = page.locator('.schedule-page .day-pill.today');
+    await todayPill.waitFor();
+    if (await todayPill.getAttribute('aria-pressed') !== 'true') {
+      throw new Error('Schedule did not select the actual current weekday after reopening');
+    }
+    const expectedDate = await page.evaluate(() => {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    });
+    await page.locator('.schedule-advanced > summary').click();
+    if (await page.locator('#lab-date').inputValue() !== expectedDate) {
+      throw new Error('Saved stale schedule date was not reset to today');
+    }
+    await page.locator('.schedule-advanced > summary').click();
+    const previousDay = page.locator('.schedule-page .day-pill').nth((
+      (await page.locator('.schedule-page .day-pill.today').evaluate(el => [...el.parentElement.children].indexOf(el)) + 6) % 7
+    ));
+    await previousDay.click();
+    const selectedBeforeResume = await page.locator('.schedule-page .day-pill[aria-pressed="true"]').innerText();
+    await page.evaluate(() => MYDAY_LAB.syncToday());
+    const selectedAfterResume = await page.locator('.schedule-page .day-pill[aria-pressed="true"]').innerText();
+    if (selectedAfterResume !== selectedBeforeResume) {
+      throw new Error('Returning to MYDAY on the same date should preserve a manually selected day');
+    }
+    await page.locator('#nav button').nth(0).click();
+    if (await page.locator('.today-page .quick-add').count()) {
+      throw new Error('Redundant inline add control should be hidden on the Today screen');
+    }
     if(await page.locator('#nav button svg').count()!==5) throw new Error('New SVG navigation icons did not render');
     await page.locator('#app .page-top').waitFor();
     const quickCapture=page.locator('#app .page-top button[onclick="capture()"]');
@@ -110,6 +148,16 @@ const server = http.createServer((req,res) => {
     for(let i=0;i<5;i++){await nav.nth(i).click();await page.locator('#app .page-title').waitFor();screens.push(await page.locator('#app .page-title').first().innerText());}
     if(!screens[1].includes('Расписание') || !screens[2].includes('Задачи') || !screens[3].includes('Учёба') || !screens[4].includes('Настройки')) throw new Error('Unexpected screen navigation: '+screens.join(' | '));
 
+    // Advanced settings are hidden until requested, keeping the default screen quiet.
+    const advanced = page.locator('.advanced-disclosure');
+    if (await advanced.count() !== 1 || await advanced.evaluate(el => el.open)) {
+      throw new Error('Advanced settings must be collapsed by default');
+    }
+    await advanced.locator('summary').click();
+    await page.locator('.advanced-content').waitFor();
+    if (!(await page.locator('.advanced-content').isVisible())) throw new Error('Advanced settings did not expand');
+    await advanced.locator('summary').click();
+
     // Exercise the rebuilt secondary screens from the More tab.
     await page.locator('#nav button').nth(4).click();
     await page.getByRole('button',{name:/Календарь/}).click();
@@ -119,6 +167,7 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/План недели/}).click();
     await page.locator('.week-list').waitFor();
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Статистика/}).click();
     await page.locator('.stats-bars').waitFor();
     await page.locator('#nav button').nth(4).click();
@@ -156,7 +205,7 @@ const server = http.createServer((req,res) => {
     await page.getByText('MYDAY UI smoke task',{exact:true}).waitFor();
 
     await page.locator('#nav button').nth(1).click();
-    await page.getByRole('button',{name:'Добавить',exact:true}).click();
+    await page.getByRole('button',{name:/Добавить занятие/}).click();
     await page.locator('#ov #f1').fill('MYDAY UI smoke class');
     await page.locator('#ov #f2').fill('09:00');
     await page.locator('#ov #f3').fill('10:00');
@@ -166,6 +215,7 @@ const server = http.createServer((req,res) => {
 
     // Exercise the day -> night -> recovery -> off work rotation.
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Сменный график/}).click();
     await page.locator('#work-mode').selectOption('rotation');
     await page.locator('#work-pattern').fill('ДНОВ');
@@ -176,6 +226,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#work-night-end').fill('08:00');
     await page.getByRole('button',{name:'Сохранить цикл'}).click();
     await page.locator('#nav button').nth(4).click();
+    await page.locator('.advanced-disclosure > summary').click();
     await page.getByRole('button',{name:/Сменный график/}).click();
     await page.getByRole('button',{name:/Открыть рабочий план/}).click();
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-11-28'));

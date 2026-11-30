@@ -5,9 +5,13 @@
   const DAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const DAY_NAMES = { 'вс':0,'воскресенье':0,'пн':1,'понедельник':1,'вт':2,'вторник':2,'ср':3,'среда':3,'ср.':3,'чт':4,'четверг':4,'пт':5,'пятница':5,'сб':6,'суббота':6 };
   let importDraft = null;
+  let selectedDateValue = today();
+  let workViewDateValue = selectedDateValue;
+  let activeDate = selectedDateValue;
 
   function cfg() {
-    S.scheduleConfig = S.scheduleConfig || { studyMode:'alternating', cycleWeeks:2, cycleAnchor:'', selectedDate:'' };
+    S.scheduleConfig = S.scheduleConfig || { studyMode:'alternating', cycleWeeks:2, cycleAnchor:'' };
+    delete S.scheduleConfig.selectedDate;
     S.workConfig = S.workConfig || { mode:'weekly', pattern:['work','work','off','off'], anchorDate:'', start:'09:00', end:'18:00', title:'Рабочая смена', exceptions:{} };
     S.workConfig.exceptions = S.workConfig.exceptions || {};
     S.settings.notifications = { study:true, work:true, personal:true, ...(S.settings.notifications||{}) };
@@ -25,8 +29,8 @@
   const shiftDate = (s,n) => { const d=fromIso(s); d.setDate(d.getDate()+n); return iso(d); };
   const mondayOf = s => { const d=fromIso(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); };
   const dayDiff = (a,b) => Math.round((fromIso(a)-fromIso(b))/86400000);
-  const selectedDate = () => cfg().selectedDate || today();
-  const setSelectedDate = s => { cfg().selectedDate=s; const d=fromIso(s); sd=d.getDay(); save(); };
+  const selectedDate = () => selectedDateValue || today();
+  const setSelectedDate = s => { selectedDateValue=s; const d=fromIso(s); sd=d.getDay(); };
   const id = () => Math.random().toString(36).slice(2,10);
 
   function cycleIndex(date) {
@@ -63,8 +67,8 @@
     sd=day;
     const dates=selectedWeekDates(selectedDate());
     const d=dates.find(x=>fromIso(x).getDay()===day);
-    if (d) cfg().selectedDate=d;
-    save(); render();
+    if (d) selectedDateValue=d;
+    render();
   }
 
   function workShiftForDate(date) {
@@ -100,19 +104,19 @@
   function injectTools(html) {
     if(st!==null)return html;
     const N=S.settings.notifications||{study:true,work:true,personal:true};
-    const notificationPanel='<section class="section"><div class="section-head"><div><h2>Уведомления по разделам</h2><p class="section-caption">Можно отключать независимо друг от друга.</p></div></div><div class="surface-panel">'+
+    const notificationPanel='<section class="advanced-group"><h3>Уведомления по разделам</h3>'+
       '<label class="lab-check"><input type="checkbox" '+(N.study===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'study\',this.checked)"> Учёба: пары и домашние задания</label>'+
       '<label class="lab-check"><input type="checkbox" '+(N.work===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'work\',this.checked)"> Работа: смены и рабочие задачи</label>'+
       '<label class="lab-check"><input type="checkbox" '+(N.personal===false?'':'checked')+' onchange="MYDAY_LAB.toggleNotification(\'personal\',this.checked)"> Личное: задачи и напоминания</label>'+
-      '<p class="page-sub">Напоминания работают, пока приложение активно. iOS может приостанавливать их в фоне.</p></div></section>';
-    const extra = '<section class="section lab-tools"><div class="section-head"><div><h2>Расширенные возможности</h2><p class="section-caption">Импорт, графики и личная настройка</p></div></div><div class="settings-list">' +
-      labTool('schedule-settings','Тип расписания','Фиксированное, сменное по неделям, цикл или даты','calendar') +
-      labTool('schedule-import','Импорт расписания','Excel, PDF, Word, CSV и фотографии','inbox') +
-      labTool('work-shifts','Сменный график','2/2, 5/2, 1/3 или свой цикл','calendar') +
-      labTool('personalize','Главный экран','Виджеты и порядок блоков','settings') +
-      labTool('habits','Привычки','Небольшой трекер ежедневных действий','stats') +
+      '<p class="page-sub">Напоминания работают, пока приложение активно. iOS может приостанавливать их в фоне.</p></section>';
+    const extra='<section class="advanced-group"><h3>Расширенные инструменты</h3><div class="settings-list">'+
+      labTool('schedule-settings','Тип расписания','Фиксированное, по неделям, цикл или даты','calendar')+
+      labTool('schedule-import','Импорт расписания','Excel, PDF, Word, CSV и фотографии','inbox')+
+      labTool('work-shifts','Сменный график','2/2, 5/2, 1/3 или свой цикл','calendar')+
+      labTool('personalize','Главный экран','Дополнительные блоки и их порядок','settings')+
+      labTool('habits','Привычки','Трекер ежедневных действий','stats')+
       '</div></section>';
-    return html.replace('</main>', notificationPanel + extra + '</main>');
+    return html.replace('<!--MYDAY_ADVANCED_SLOT-->',notificationPanel+extra);
   }
   function labTool(route,title,desc,icon) {
     return '<button class="settings-card" type="button" onclick="st=\''+route+'\';render()"><span class="settings-icon">'+mydayIcon(icon,16)+'</span><span class="settings-copy"><b>'+title+'</b><small>'+desc+'</small></span><span class="settings-arrow">'+mydayIcon('chevron',16)+'</span></button>';
@@ -138,7 +142,7 @@
       '<button class="btn g" type="button" style="width:100%" onclick="st=null;render()">Назад</button></main>';
   }
   function renderWorkWeeklyPage() {
-    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||selectedDate(),day=fromIso(date).getDay(),bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+    const date=(S.workConfig&&S.workConfig.mode==='rotation'&&S.workConfig.selectedDate)||workViewDateValue||selectedDate(),day=fromIso(date).getDay(),bucket=scheduleBucket('work','work'),rotation=S.workConfig&&S.workConfig.mode==='rotation',shift=rotation?workShiftForDate(date):null,list=rotation?(shift?[shift]:[]):(bucket[day]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
     const dates=selectedWeekDates(date);
     return '<main class="page">'+mydayHeader('Рабочее расписание',rotation?'Смены рассчитываются по циклу и выбранной дате.':'Повторяющийся график по дням недели.',true,true)+'<div class="row lab-date-row"><label for="lab-date">Дата просмотра</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectWorkDate(this.value)"></div><section class="schedule-control"><div class="day-strip">'+dates.map(x=>{const n=fromIso(x).getDay();return '<button class="day-pill '+(n===day?'on ':'')+(x===today()?'today':'')+'" onclick="MYDAY_LAB.selectWorkDate(\''+x+'\')"><strong>'+DAYS_SHORT[n]+'</strong><small>'+x.slice(8,10)+'</small></button>'}).join('')+'</div></section><div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' записей</p></div><button class="btn" onclick="lessonForm(\'work\')">'+mydayIcon('plus',16)+' Добавить</button></div>'+(rotation?(shift?(shift._shiftKind==='recovery'?'<div class="work-shift-card"><span class="eyebrow">ВОССТАНОВЛЕНИЕ</span><b>Отсыпной</b><strong>Без рабочей смены</strong></div>':'<div class="work-shift-card"><span class="eyebrow">'+(shift._shiftKind==='night'?'НОЧНАЯ СМЕНА':'РАБОЧАЯ СМЕНА')+'</span><b>'+esc(shift.subj)+'</b><strong>'+shift.s+'–'+shift.e+'</strong></div>'):mydayEmpty('Выходной','По циклу смена не запланирована.')):(list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\'work\',\''+l.id+'\')')+'</section>':mydayEmpty('На этот день записей нет','Добавь рабочее время, встречу или смену.')))+'<div class="schedule-actions"><button class="btn g" onclick="go(\'more\');st=\'work-shifts\';render()">Настроить смены</button><button class="btn g" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт файла</button></div></main>';
   }
@@ -158,12 +162,15 @@
     if(mode==='cycle') layer='<div class="chip-row">'+Array.from({length:Math.max(2,Math.min(4,Number(c.cycleWeeks)||2))},(_,i)=>'<button class="chip '+(bucketKey==='cycle:'+i?'on':'')+'" onclick="MYDAY_LAB.setLayer(\'cycle:'+i+'\')">Неделя '+(i+1)+'</button>').join('')+'</div>';
     const weekLabel=mode==='alternating'?wkName(bucketKey):mode==='fixed'?'Постоянное расписание':mode==='cycle'?'Цикл · неделя '+(cycleIndex(date)+1):mode==='dates'?'Отдельная дата':'Смешанное расписание';
     const title=mode==='dates'?'Занятия на дату':'Расписание';
-    return '<main class="page">'+mydayHeader(title,weekLabel,true,true)+
-      '<div class="row lab-date-row"><label for="lab-date">Дата просмотра</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectDate(this.value)"></div>'+
-      layer+'<section class="schedule-control"><div class="day-strip">'+dayHtml+'</div></section>'+
-      '<div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' '+ruCount(list.length,'занятие','занятия','занятий')+'</p></div><button class="btn" type="button" onclick="lessonForm(\''+bucketKey+'\')">'+mydayIcon('plus',16)+' Добавить</button></div>'+
-      (list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\''+bucketKey+'\',\''+l.id+'\')')+'</section>':mydayEmpty('На эту дату записей нет','Добавь занятие вручную или загрузи файл с расписанием.'))+
-      '<div class="schedule-actions"><button class="btn g" type="button" onclick="go(\'more\');st=\'schedule-import\';render()">'+mydayIcon('inbox',16)+' Импорт файла</button><button class="btn g" type="button" onclick="go(\'more\');st=\'schedule-settings\';render()">Тип расписания</button></div></main>';
+    const advanced='<details class="schedule-advanced"><summary><span>Параметры расписания</span><small>Дата, тип недели и импорт</small></summary><div class="schedule-advanced-content">'+
+      '<label for="lab-date">Перейти к дате</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectDate(this.value)">'+
+      (layer?'<div class="schedule-layer-settings"><span class="advanced-label">Какую неделю смотреть</span>'+layer+'</div>':'')+
+      '<div class="schedule-actions"><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт расписания</button><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-settings\';render()">Тип расписания</button></div></div></details>';
+    return '<main class="page schedule-page">'+mydayHeader(title,weekLabel,false,true)+
+      '<section class="schedule-control"><div class="day-strip">'+dayHtml+'</div></section>'+
+      '<div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' '+ruCount(list.length,'занятие','занятия','занятий')+'</p></div><button class="icon-btn schedule-add" type="button" aria-label="Добавить занятие" onclick="lessonForm(\''+bucketKey+'\')">'+mydayIcon('plus',18)+'</button></div>'+
+      (list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\''+bucketKey+'\',\''+l.id+'\')')+'</section>':mydayEmpty('Пока свободно','Нажми плюс, чтобы добавить занятие.'))+
+      advanced+'</main>';
   }
 
   function renderWorkRotationPage() {
@@ -554,7 +561,7 @@
   function setCycleWeeks(n){cfg().cycleWeeks=Math.max(2,Math.min(4,Number(n)||2));save();render()}
   function setCycleAnchor(d){if(d)cfg().cycleAnchor=mondayOf(d);save();render()}
   function setLayer(layer){st=layer;render()}
-  function selectDate(date){if(!date)return;const d=fromIso(date);cfg().selectedDate=date;sd=fromIso(date).getDay();st=null;save();render()}
+  function selectDate(date){if(!date)return;selectedDateValue=date;sd=fromIso(date).getDay();st=null;render()}
   function setWorkMode(mode){S.workConfig.mode=mode==='rotation'?'rotation':'weekly';save();render()}
   function setWorkPreset(pattern){const el=document.querySelector('#work-pattern');if(el)el.value=pattern}
   function saveWorkSettings(){
@@ -568,7 +575,19 @@
     Object.assign(S.workConfig,{mode:'rotation',pattern:[...raw].map(x=>map[x]),anchorDate:document.querySelector('#work-anchor').value||today(),endDate:document.querySelector('#work-until')?.value||'',title:'Рабочая смена',dayStart,dayEnd,nightStart,nightEnd,start:dayStart,end:dayEnd,exceptions:S.workConfig.exceptions||{}});
     save();st=null;render();
   }
-  function selectWorkDate(date){S.workConfig.selectedDate=date;cfg().selectedDate=date;sd=fromIso(date).getDay();save();render()}
+  function selectWorkDate(date){S.workConfig.selectedDate=date;workViewDateValue=date;sd=fromIso(date).getDay();save();render()}
+  function syncToday() {
+    const current=today();
+    if(current===activeDate)return;
+    activeDate=current;
+    selectedDateValue=current;
+    workViewDateValue=current;
+    sd=fromIso(current).getDay();
+    st=null;
+    if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=current;
+    save();
+    render();
+  }
   function toggleWorkException(date){
     const c=S.workConfig,has=!!workShiftForDate(date);
     c.exceptions[date]=has?'off':{off:false,title:c.title||'Рабочая смена',start:c.start||'09:00',end:c.end||'18:00'};
@@ -617,8 +636,20 @@
     return injectTools(baseMore());
   };
 
+  // The viewed day is transient UI state. Never trust a stale date restored from local or cloud data.
+  const hadLegacySelectedDate=!!(S.scheduleConfig&&Object.prototype.hasOwnProperty.call(S.scheduleConfig,'selectedDate'));
+  activeDate=today();
+  selectedDateValue=activeDate;
+  workViewDateValue=activeDate;
+  sd=fromIso(activeDate).getDay();
+  delete cfg().selectedDate;
+  if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=activeDate;
+  if(hadLegacySelectedDate)save();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncToday();});
+  window.addEventListener('pageshow',syncToday);
+
   window.MYDAY_LAB={
-    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, clearDraft(){importDraft=null;render()},
+    readFile, setDraft, loadSample, editDraft, saveDraftItem, removeDraftItem, applyImport, syncToday, selectedDate:()=>selectedDateValue, clearDraft(){importDraft=null;render()},
     setStudyMode,setCycleWeeks,setCycleAnchor,setLayer,selectDate,selectWorkDate,setWorkMode,setWorkPreset,saveWorkSettings,toggleWorkException,
     toggleNotification,toggleWidget,moveWidget,addHabit,toggleHabit,deleteHabit,workShiftForDate,workShiftList,parseRows,parseLine
   };
