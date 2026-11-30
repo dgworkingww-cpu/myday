@@ -304,18 +304,18 @@
     out.push(value.trim());return out;
   }
   function normalizeGroupLabel(value) {
-    let raw=String(value||'').replace(/\\s*\\([^)]*\\)\\s*$/,'').replace(/\\s+/g,' ').trim();
-    const explicit=raw.match(/^(?:группа|гр\\.?)\\s*[:№#-]?\\s*(.+)$/i);
+    let raw=String(value||'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+    const explicit=raw.match(/^(?:группа|гр\.?)\s*[:№#-]?\s*(.+)$/i);
     if(explicit&&explicit[1])raw=explicit[1].trim();
     if(!raw)return '';
-    const numeric=raw.match(/^(\\d{1,3})\\s*[-–—._/ ]*\\s*(?:(?:и\\s*)?(?:ибо|ibo|бот|bot)\\s*[-–—._/ ]*)?(\\d{1,3})$/i);
+    const numeric=raw.match(/^(\d{1,3})\s*[-–—._/ ]*\s*(?:(?:и\s*)?(?:ибо|ibo|бот|bot)\s*[-–—._/ ]*)?(\d{1,3})$/i);
     if(numeric)return String(Number(numeric[1]))+'.'+String(Number(numeric[2]));
-    const alpha=raw.match(/^([A-ZА-ЯЁ]{1,7})\\s*[-–—._/ ]*\\s*(\\d{1,3})(?:\\s*[-–—._/ ]*\\s*(\\d{1,3}))?([A-ZА-ЯЁ]?)$/i);
+    const alpha=raw.match(/^([A-ZА-ЯЁ]{1,7})\s*[-–—._/ ]*\s*(\d{1,3})(?:\s*[-–—._/ ]*\s*(\d{1,3}))?([A-ZА-ЯЁ]?)$/i);
     if(alpha)return alpha[1].toLocaleUpperCase('ru')+'-'+String(Number(alpha[2]))+(alpha[3]?'-'+String(Number(alpha[3])):'')+alpha[4].toLocaleUpperCase('ru');
     return '';
   }
   function groupLabel(value) {
-    const raw=String(value||'').replace(/\\s*\\([^)]*\\)\\s*$/,'').replace(/\\s+/g,' ').trim();
+    const raw=String(value||'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
     return normalizeGroupLabel(raw);
   }
   function parseRows(rows,options) {
