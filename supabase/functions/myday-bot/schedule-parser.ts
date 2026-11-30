@@ -45,10 +45,15 @@ export function normalizeScheduleEntries(raw: AnyRecord, targetGroup = ""): { en
   const warnings = Array.isArray(raw?.warnings) ? raw.warnings.map((x: unknown) => String(x).slice(0, 220)).slice(0, 8) : [];
   const source = Array.isArray(raw?.entries) ? raw.entries : Array.isArray(raw?.lessons) ? raw.lessons : [];
   const matchedGroup = String(raw?.matchedGroup ?? raw?.group ?? raw?.targetGroup ?? "").trim().slice(0, 100);
+  const groupEvidence = String(raw?.groupEvidence ?? "").trim().slice(0, 300);
   const requestedKey = normalizeGroupCode(targetGroup);
   if (requestedKey && !matchedGroup) {
     warnings.unshift("ИИ не указал, какую группу нашёл в источнике. Расписание не принято.");
     return { entries: [], warnings: warnings.slice(0, 8), matchedGroup: "" };
+  }
+  if (requestedKey && !groupEvidence) {
+    warnings.unshift("ИИ не указал фрагмент источника, подтверждающий группу. Расписание не принято.");
+    return { entries: [], warnings: warnings.slice(0, 8), matchedGroup };
   }
   if (requestedKey && normalizeGroupCode(matchedGroup) !== requestedKey) {
     warnings.unshift("Найденная группа «" + matchedGroup + "» не совпадает с запрошенной «" + targetGroup + "». Расписание не принято.");
