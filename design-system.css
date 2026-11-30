@@ -1472,3 +1472,60 @@ body {
   #ov > .sheet { width: 100%; max-height: 90vh; max-height: 90dvh; }
   #ov .sheet .row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Telegram/iOS WebView sizing reset: inputs use border-box, not content-box. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+#ov {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+#ov > .sheet {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#ov > .sheet .row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#ov > .sheet .row > *,
+#ov > .sheet .row > .grow {
+  display: block;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+#ov > .sheet input,
+#ov > .sheet select,
+#ov > .sheet textarea,
+#ov > .sheet button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+@media (min-width: 561px) {
+  #ov { align-items: center; padding: 24px; }
+  #ov > .sheet { border-radius: 24px !important; max-height: calc(100dvh - 48px) !important; }
+}
