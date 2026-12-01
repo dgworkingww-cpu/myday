@@ -167,6 +167,25 @@ const server = http.createServer((req,res) => {
       throw new Error('Concurrent sync resurrected a deleted task or lost an independent bot edit: '+JSON.stringify(remoteData.tasks.map(task=>task.title)));
     }
 
+    // The opposite race matters too: a bot deletion must not be resurrected
+    // just because the Mini App adds a different task before its next pull.
+    remoteData.tasks.push({id:'delete-on-bot-task',title:'Task deleted in Telegram',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+    revision++;
+    await page.evaluate(()=>cloudPull());
+    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.id==='delete-on-bot-task'),null,{timeout:5000});
+    remoteData.tasks=remoteData.tasks.filter(task=>task.id!=='delete-on-bot-task');
+    revision++;
+    injectConflictOnce=true;
+    await page.evaluate(()=>{
+      S.tasks.push({id:'local-after-bot-delete',title:'Local task after bot deletion',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing&&!cloudConflict,{timeout:10000});
+    if(remoteData.tasks.some(task=>task.id==='delete-on-bot-task')
+      || !remoteData.tasks.some(task=>task.id==='local-after-bot-delete')) {
+      throw new Error('Concurrent sync resurrected a Telegram deletion or lost the local addition: '+JSON.stringify(remoteData.tasks.map(task=>task.title)));
+    }
+
     await page.locator('#nav button').nth(4).click();
     const settingsDisclosure=page.locator('.advanced-disclosure').first();
     if(!(await settingsDisclosure.evaluate(el=>el.open))) await settingsDisclosure.locator('summary').click();
