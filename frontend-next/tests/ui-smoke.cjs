@@ -217,6 +217,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
+    await page.getByText("Теплотехника", { exact: true }).waitFor();
     await page.getByRole("button", { name: /Событие/ }).click();
     await page.locator("#event-title").fill("Событие из React smoke test");
     await page.locator("#event-time").fill("14:30");
