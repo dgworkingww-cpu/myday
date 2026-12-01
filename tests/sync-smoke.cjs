@@ -118,7 +118,9 @@ const server = http.createServer((req,res) => {
     remoteData.tasks.push({id:'bot-task-1',title:'Task from Telegram bot',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
     // Do not call cloudPull manually: verify the real 5-second background poll
-    // receives bot-side writes and replaces stale clean cache state.
+    // receives bot-side writes and replaces stale clean cache state. Blur any
+    // previously edited field so the client is genuinely idle and may safely pull.
+    await page.evaluate(()=>document.activeElement?.blur());
     await page.waitForFunction(id=>{
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
       return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
