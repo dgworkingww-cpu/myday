@@ -1,5 +1,5 @@
 const { spawn } = require("node:child_process");
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 
 const port = 4175;
 const baseUrl = "http://127.0.0.1:" + port;
@@ -65,7 +65,8 @@ async function waitForServer(child) {
   const preview = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
     cwd: __dirname + "/..", stdio: "ignore",
   });
-  const browser = await chromium.launch({ headless: true });
+  const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
+  const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
   const pageErrors = [], consoleErrors = [];
