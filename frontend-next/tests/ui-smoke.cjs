@@ -170,6 +170,10 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить задание" }).click();
     await page.getByText("Тестовое домашнее задание").waitFor();
     await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Поиск" }).click();
+    await page.locator(".search-modal input").fill("Тестовое домашнее задание");
+    await page.getByRole("button", { name: /Тестовое домашнее задание/ }).click();
+    await page.getByRole("heading", { name: "Учёба" }).waitFor();
     await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
     await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
@@ -224,6 +228,10 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить событие" }).click();
     await page.getByText("Событие из React smoke test").waitFor();
     await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Поиск" }).click();
+    await page.locator(".search-modal input").fill("Событие из React smoke test");
+    await page.getByRole("button", { name: /Событие из React smoke test/ }).click();
+    await page.getByRole("heading", { name: "Календарь" }).waitFor();
     await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
     await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
 
