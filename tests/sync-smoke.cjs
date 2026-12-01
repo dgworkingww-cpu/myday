@@ -42,6 +42,7 @@ const server = http.createServer((req,res) => {
   const cloudRequests = [];
   let delayFirstCloudLoad = true;
   let injectConflictOnce = false;
+  let injectInboxConflictOnce = false;
   const browserDiagnostics = [];
   try {
     await page.route('https://telegram.org/**',route=>route.fulfill({
@@ -65,6 +66,7 @@ const server = http.createServer((req,res) => {
         if(injectConflictOnce){
           injectConflictOnce=false;
           remoteData.tasks.push({id:'bot-race-task-'+saves.length,title:'Task from Telegram during local save',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+          if(injectInboxConflictOnce){injectInboxConflictOnce=false;remoteData.inbox.push({text:'Note from Telegram during local delete',d:'2026-12-01'});}
           revision++;
           return route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({conflict:true,data:remoteData,revision})});
         }
@@ -186,6 +188,26 @@ const server = http.createServer((req,res) => {
     if(remoteData.tasks.some(task=>task.id==='delete-on-bot-task')
       || !remoteData.tasks.some(task=>task.id==='local-after-bot-delete')) {
       throw new Error('Concurrent sync resurrected a Telegram deletion or lost the local addition: '+JSON.stringify(remoteData.tasks.map(task=>task.title)));
+    }
+
+    // Inbox notes must support deletion across a concurrent Telegram write.
+    // Legacy notes have no id, so their date+text identity must remain stable.
+    remoteData.inbox=[{text:'Note deleted in Mini App',d:'2026-12-01'}];
+    revision++;
+    await page.evaluate(()=>cloudPull());
+    await page.waitForFunction(()=>window.S?.inbox?.some(note=>note.text==='Note deleted in Mini App'),null,{timeout:5000});
+    injectConflictOnce=true;
+    injectInboxConflictOnce=true;
+    await page.evaluate(()=>{
+      S.inbox=S.inbox.filter(note=>note.text!=='Note deleted in Mini App');
+      S.tasks.push({id:'local-after-inbox-delete',title:'Local task after inbox deletion',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing&&!cloudConflict,{timeout:10000});
+    if(remoteData.inbox.some(note=>note.text==='Note deleted in Mini App')
+      || !remoteData.inbox.some(note=>note.text==='Note from Telegram during local delete')
+      || !remoteData.tasks.some(task=>task.id==='local-after-inbox-delete')) {
+      throw new Error('Inbox deletion sync resurrected a deleted note or lost a concurrent Telegram note: '+JSON.stringify({inbox:remoteData.inbox,tasks:remoteData.tasks.map(task=>task.title)}));
     }
 
     await page.locator('#nav button').nth(4).click();
