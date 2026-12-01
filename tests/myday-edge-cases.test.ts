@@ -42,6 +42,9 @@ Deno.test("time ranges preserve explicit periods and ordinary numeric ranges", (
   equal(inferTimeRange("Смена с 8 вечера до 12 ночи"), { start: "20:00", end: "00:00" }, "overnight shift");
   equal(inferTimeRange("Работа с 7 до 9 вечера"), { start: "19:00", end: "21:00" }, "period propagation");
   equal(inferTimeRange("Пара 09:00-10:30"), { start: "09:00", end: "10:30" }, "numeric range");
+  equal(inferTimeRange("Работа 7–11:30"), { start: "07:00", end: "11:30" }, "hour-only start with minute end");
+  equal(inferTimeRange("Работа 7-11:30"), { start: "07:00", end: "11:30" }, "hyphenated shift range");
+  equal(inferTimeRange("Смена 19:00–23:30"), { start: "19:00", end: "23:30" }, "evening numeric range");
   equal(inferTimeRange("непонятный интервал"), null, "unparseable range");
   equal(inferTime("в 25:90"), "", "invalid inferred time");
 });
