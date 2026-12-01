@@ -93,3 +93,40 @@ test("writes a lesson into the configured cycle bucket", () => {
   assert.equal(cycleBuckets.length, 1);
   assert.equal(cycleBuckets[0]["4"][0].id, "cycle-lesson");
 });
+
+
+import { hasMeaningfulProfileData } from "../src/types/profile.ts";
+
+test("preserves one-off work shifts during first cloud sync", () => {
+  const profile = createEmptyProfile();
+  profile.sched.workDates["2026-12-03"] = [{ id: "once", subj: "Доставка", s: "17:00", e: "22:00" }];
+  assert.equal(hasMeaningfulProfileData(profile), true);
+});
+
+test("preserves fixed, cycle and date-based study schedules during first cloud sync", () => {
+  for (const [bucket, value] of [
+    ["fixed", { "1": [{ id: "fixed", subj: "Теплотехника", s: "08:00", e: "09:30" }] }],
+    ["cycle", { "0": { "1": [{ id: "cycle", subj: "Детали машин", s: "10:00", e: "11:30" }] } }],
+    ["dates", { "2026-12-03": { "1": [{ id: "dated", subj: "Электротехника", s: "12:00", e: "13:30" }] } }],
+  ]) {
+    const profile = createEmptyProfile();
+    profile.sched[bucket] = value;
+    assert.equal(hasMeaningfulProfileData(profile), true, bucket);
+  }
+});
+
+test("does not mistake a new empty profile for existing user data", () => {
+  assert.equal(hasMeaningfulProfileData(createEmptyProfile()), false);
+});
+
+test("preserves user-entered subjects, exceptions, habits and university details", () => {
+  const profile = createEmptyProfile();
+  profile.subjects.push({ id: "subject", name: "Теплотехника" });
+  assert.equal(hasMeaningfulProfileData(profile), true);
+  const withException = createEmptyProfile();
+  withException.exc.push({ id: "exception", date: "2026-12-03", type: "cancel" });
+  assert.equal(hasMeaningfulProfileData(withException), true);
+  const withUniversity = createEmptyProfile();
+  withUniversity.uni.name = "ЯрГАУ";
+  assert.equal(hasMeaningfulProfileData(withUniversity), true);
+});
