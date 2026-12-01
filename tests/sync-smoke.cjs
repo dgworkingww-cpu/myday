@@ -22,6 +22,9 @@ const server = http.createServer((req,res) => {
   const browser = await browserType.launch({headless:true});
   const context = await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   const page = await context.newPage();
+  page.on('console', message => { if (message.type() === 'error' || /MYDAY cloud|синхронизац/i.test(message.text())) browserDiagnostics.push('console: ' + message.text()); });
+  page.on('pageerror', error => browserDiagnostics.push('pageerror: ' + error.message));
+  page.on('requestfailed', request => browserDiagnostics.push('requestfailed: ' + request.url() + ' · ' + (request.failure()?.errorText || 'unknown')));
   const userId = 42424242;
   const cloudUrl = 'https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync';
   const remoteData = {
@@ -36,12 +39,15 @@ const server = http.createServer((req,res) => {
   };
   let revision = 7;
   const saves = [];
+  const cloudRequests = [];
+  const browserDiagnostics = [];
   try {
     await page.route('https://telegram.org/**',route=>route.fulfill({
       status:200,contentType:'application/javascript',
       body:'window.Telegram={WebApp:{initData:"signed-test-init-data",initDataUnsafe:{user:{id:'+userId+'}},ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){}}};'
     }));
     await page.route(cloudUrl,async route=>{
+      cloudRequests.push({method:route.request().method(),url:route.request().url(),body:route.request().postData() || ''});
       if(route.request().method()==='OPTIONS'){
         return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info'}});
       }
@@ -63,10 +69,15 @@ const server = http.createServer((req,res) => {
     });
     await page.goto('http://127.0.0.1:4174/',{waitUntil:'domcontentloaded'});
     await page.locator('#app .page-title').waitFor({timeout:10000});
-    await page.waitForFunction(id=>{
-      const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
-      return profile?.tasks?.some(task=>task.title==='Task from Telegram');
-    },userId,{timeout:10000});
+    try {
+      await page.waitForFunction(id=>{
+        const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
+        return profile?.tasks?.some(task=>task.title==='Task from Telegram');
+      },userId,{timeout:10000});
+    } catch (error) {
+      const state=await page.evaluate(id=>({profile:localStorage.getItem('myday2:user:'+id),legacy:localStorage.getItem('myday2'),status:document.querySelector('[data-cloud-status]')?.textContent||'',telegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)}),userId);
+      throw new Error('Initial cloud profile was not loaded. State='+JSON.stringify(state)+' requests='+JSON.stringify(cloudRequests)+' diagnostics='+JSON.stringify(browserDiagnostics)+'; '+error.message);
+    }
 
     await page.evaluate(()=>{
       S.tasks.push({id:'miniapp-task-1',title:'Task from Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
@@ -91,7 +102,7 @@ const server = http.createServer((req,res) => {
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'{}');
       return {taskTitles:profile.tasks.map(task=>task.title),cloudStatus:document.querySelector('[data-cloud-status]')?.textContent||''};
     },userId);
-    console.log(JSON.stringify({result:'passed',browser:process.env.BROWSER||'chromium',revision,saves:saves.length,...result},null,2));
+    console.log(JSON.stringify({result:'passed',browser:process.env.BROWSER||'chromium',revision,saves:saves.length,cloudRequests:cloudRequests.map(x=>({method:x.method,body:x.body.slice(0,180)})),...result},null,2));
   } finally {
     await context.close();
     await browser.close();
