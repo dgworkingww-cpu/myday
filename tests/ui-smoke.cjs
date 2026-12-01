@@ -154,7 +154,14 @@ const server = http.createServer((req,res) => {
     const captureDefault=await page.locator('#ov #capture-kind').inputValue();
     if(captureDefault!=='i') throw new Error('Freeform capture must default to the inbox; got '+JSON.stringify(captureDefault));
     await page.getByRole('button',{name:'Сохранить'}).click();
-    await page.locator('.ov').waitFor({state:'detached'});
+    await page.waitForTimeout(350);
+    const captureState=await page.evaluate(()=>({
+      inboxText:window.S?.inbox?.[0]?.text||null,
+      storedText:JSON.parse(localStorage.getItem('myday2')||'{}').inbox?.[0]?.text||null,
+      dialog:!!document.querySelector('#ov'),
+      toast:document.querySelector('.toast')?.innerText||''
+    }));
+    if(captureState.dialog)throw new Error('Quick capture did not close after save: '+JSON.stringify(captureState));
     const inboxText=await page.evaluate(()=>JSON.parse(localStorage.getItem('myday2')).inbox[0].text);
     if(inboxText!=='MYDAY freeform note with a link https://example.com') throw new Error('Freeform text was not preserved in the inbox');
 
