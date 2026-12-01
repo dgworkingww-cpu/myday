@@ -6,6 +6,7 @@ import {
   Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
+import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
 import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
 
@@ -144,6 +145,7 @@ function App() {
   const [scheduleTeacher, setScheduleTeacher] = useState("");
   const [repeatWeekly, setRepeatWeekly] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [notificationPermission, setNotificationPermission] = useState(() => typeof Notification === "undefined" ? "unsupported" : Notification.permission);
   const theme = String(profile.settings.theme || "auto");
   const today = new Date();
   const heading = headings[activeTab];
@@ -242,6 +244,44 @@ function App() {
   };
   const setAppTheme = (next: string) => {
     updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
+  };
+  const setStudySetting = (key: string, value: unknown) => updateProfile((current) => ({
+    ...current, scheduleConfig: { ...current.scheduleConfig, [key]: value },
+  }));
+  const setProfileSetting = (key: string, value: unknown) => updateProfile((current) => ({
+    ...current, settings: { ...current.settings, [key]: value },
+  }));
+  const setNotificationSetting = (key: string, value: boolean) => updateProfile((current) => ({
+    ...current, settings: { ...current.settings, notifications: { ...current.settings.notifications, [key]: value } },
+  }));
+  const requestNotifications = async () => {
+    if (typeof Notification === "undefined") { setNotificationPermission("unsupported"); return; }
+    if (!window.isSecureContext) { setNotificationPermission("unsupported"); return; }
+    try { setNotificationPermission(await Notification.requestPermission()); }
+    catch { setNotificationPermission("denied"); }
+  };
+  const exportBackup = () => {
+    const blob = new Blob([JSON.stringify(profile, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "myday-backup-" + todayKey() + ".json";
+    document.body.appendChild(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const importBackup = async (file?: File) => {
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) { window.alert("Файл больше 4 МБ. Выбери резервную копию поменьше."); return; }
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !Array.isArray((parsed as Record<string, unknown>).tasks) || !Array.isArray((parsed as Record<string, unknown>).hw)) {
+        throw new Error("Файл не похож на резервную копию MYDAY.");
+      }
+      if (!window.confirm("Заменить текущий профиль данными из резервной копии? Текущие данные сначала сохрани отдельно.")) return;
+      updateProfile(() => normalizeProfile(parsed));
+      window.alert("Резервная копия импортирована. Синхронизация началась.");
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Не удалось прочитать резервную копию.");
+    }
   };
   const monthDays = useMemo(() => {
     const first = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
