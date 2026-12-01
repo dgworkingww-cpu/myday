@@ -9,7 +9,7 @@ import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
-import { extractEventTitle, inferEventType, workItemsForDate } from "./event-helpers.ts";
+import { extractEventTitle, inferEventType, uniqueWorkItems, workItemsForDate } from "./event-helpers.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -322,6 +322,7 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
       }
     }
   } else work = workItemsForDate(data, date);
+  if (workConfig.mode === "rotation") work = uniqueWorkItems([...work, ...workItemsForDate(data, date, false)]);
   work.sort((a: AnyRecord, b: AnyRecord) => String(a.s || "").localeCompare(String(b.s || "")));
   return [
     ...study.map((x: AnyRecord) => ({ kind: "Учёба", title: String(x.subj || "Занятие"), start: String(x.s || ""), end: String(x.e || ""), room: String(x.room || "") })),
