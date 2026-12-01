@@ -148,7 +148,10 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
   const hasEntries = (value: unknown): boolean => {
     if (Array.isArray(value)) return value.length > 0;
     if (isRecord(value)) return Object.values(value).some(hasEntries);
-    return typeof value === "string" ? value.trim().length > 0 : value !== undefined && value !== null;
+    if (typeof value === "string") return value.trim().length > 0;
+    if (typeof value === "number") return value !== 0;
+    if (typeof value === "boolean") return value;
+    return value !== undefined && value !== null;
   };
   const schedule = profile.sched;
   const settings = profile.settings;
