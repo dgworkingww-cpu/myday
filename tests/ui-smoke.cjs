@@ -506,6 +506,7 @@ const server = http.createServer((req,res) => {
     // Add a fresh inbox note and verify local-first persistence after a full reload.
     await page.locator('#nav button').nth(0).click();
     await page.locator('#app .page-top button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]').click();
+    await page.getByRole('button',{name:/Записать заметку/}).click();
     await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
     await page.getByRole('button',{name:'Сохранить'}).click();
     await page.locator('.ov').waitFor({state:'detached'});
