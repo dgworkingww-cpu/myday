@@ -140,7 +140,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#ov #f2').fill('09:00');
     await page.locator('#ov #f3').fill('10:30');
     await page.locator('#ov .btn').filter({hasText:'Сохранить'}).click();
-    await page.locator('#ov #cq').waitFor({state:'detached'});
+    await page.locator('#f1').waitFor({state:'detached'});
     const lessonAdded=await page.evaluate(()=>Object.values(S.sched).some(bucket=>bucket&&typeof bucket==='object'&&Object.values(bucket).flat().some(x=>x.subj==='MYDAY plus button lesson')));
     if(!lessonAdded) throw new Error('The main plus button did not persist the new lesson');
 
