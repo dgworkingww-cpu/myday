@@ -108,15 +108,24 @@ const server = http.createServer((req,res) => {
       throw new Error('Mini App changes were not written to the cloud profile');
     }
 
+    // Simulate an out-of-band local cache mutation (for example, an old schema
+    // default) without a user save. A clean client must still accept the newer
+    // Telegram profile instead of unioning stale local records into it.
+    await page.evaluate(()=>{
+      S.tasks.push({id:'stale-local-cache',title:'Stale local cache record',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      localStorage.setItem('myday2:user:42424242',JSON.stringify(S));
+    });
     remoteData.tasks.push({id:'bot-task-1',title:'Task from Telegram bot',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
     // Do not call cloudPull manually: verify the real 5-second background poll
-    // receives bot-side writes and updates the live app state on its own.
+    // receives bot-side writes and replaces stale clean cache state.
     await page.waitForFunction(id=>{
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
       return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
         && profile?.tasks?.some(task=>task.title==='Task from Mini App')
-        && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot');
+        && !profile?.tasks?.some(task=>task.title==='Stale local cache record')
+        && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot')
+        && !window.S?.tasks?.some(task=>task.title==='Stale local cache record');
     },userId,{timeout:12000});
 
     await page.locator('#nav button').nth(2).click();
