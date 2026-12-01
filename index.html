@@ -401,7 +401,7 @@ function scheduleBucket(space='study',week=wk()){
 }
 function selectedWorkDate(){
  const selected=window.MYDAY_LAB&&window.MYDAY_LAB.selectedDate&&window.MYDAY_LAB.selectedDate();
- if(selected&&new Date(selected+'T12:00:00').getDay()===sd)return selected;
+ if(selected)return selected;
  const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay()+sd);return ds(d);
 }
 function workDateBucket(date){
