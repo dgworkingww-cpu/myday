@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>MYDAY — твой день</title>
-<link rel="stylesheet" href="./design-system.css?v=20261201.21"></head><body>
+<link rel="stylesheet" href="./design-system.css?v=20261201.22"></head><body>
 <div id="app"></div>
 <nav id="nav" aria-label="Основная навигация"></nav>
 <script src="./backend-config.js"></script>
@@ -121,7 +121,7 @@ function normalizeProfile(data){
  return {...base,...d,
   settings:{...base.settings,...(d.settings&&typeof d.settings==='object'?d.settings:{})},
   uni:{...base.uni,...(d.uni&&typeof d.uni==='object'?d.uni:{})},
-  sched:{odd:d.sched&&d.sched.odd&&typeof d.sched.odd==='object'?d.sched.odd:{},even:d.sched&&d.sched.even&&typeof d.sched.even==='object'?d.sched.even:{},work:d.sched&&d.sched.work&&typeof d.sched.work==='object'?d.sched.work:{},fixed:d.sched&&d.sched.fixed&&typeof d.sched.fixed==='object'?d.sched.fixed:{},cycle:d.sched&&d.sched.cycle&&typeof d.sched.cycle==='object'?d.sched.cycle:{},dates:d.sched&&d.sched.dates&&typeof d.sched.dates==='object'?d.sched.dates:{}},
+  sched:{odd:d.sched&&d.sched.odd&&typeof d.sched.odd==='object'?d.sched.odd:{},even:d.sched&&d.sched.even&&typeof d.sched.even==='object'?d.sched.even:{},work:d.sched&&d.sched.work&&typeof d.sched.work==='object'?d.sched.work:{},workDates:d.sched&&d.sched.workDates&&typeof d.sched.workDates==='object'?d.sched.workDates:{},fixed:d.sched&&d.sched.fixed&&typeof d.sched.fixed==='object'?d.sched.fixed:{},cycle:d.sched&&d.sched.cycle&&typeof d.sched.cycle==='object'?d.sched.cycle:{},dates:d.sched&&d.sched.dates&&typeof d.sched.dates==='object'?d.sched.dates:{}},
   scheduleConfig:{...base.scheduleConfig,...(d.scheduleConfig&&typeof d.scheduleConfig==='object'?d.scheduleConfig:{})},
   workConfig:{...base.workConfig,...(d.workConfig&&typeof d.workConfig==='object'?d.workConfig:{})},
   habits:Array.isArray(d.habits)?d.habits:[],
@@ -399,6 +399,15 @@ function scheduleBucket(space='study',week=wk()){
  if(mode==='dates'){const k=(window.MYDAY_LAB&&window.MYDAY_LAB.selectedDate&&window.MYDAY_LAB.selectedDate())||today();return S.sched.dates[k]||(S.sched.dates[k]={})}
  const key=(week==='odd'||week==='even')?week:wk();return S.sched[key]||(S.sched[key]={});
 }
+function selectedWorkDate(){
+ const selected=window.MYDAY_LAB&&window.MYDAY_LAB.selectedDate&&window.MYDAY_LAB.selectedDate();
+ if(selected&&new Date(selected+'T12:00:00').getDay()===sd)return selected;
+ const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay()+sd);return ds(d);
+}
+function workDateBucket(date){
+ S.sched.workDates=S.sched.workDates||{};
+ return S.sched.workDates[date]||(S.sched.workDates[date]=[]);
+}
 function lessons(d=new Date(),t=wk(d)){
  const k=ds(d),day=d.getDay(),X=S.exc||[],mode=(S.scheduleConfig&&S.scheduleConfig.studyMode)||'alternating';let base=[];
  if(mode==='fixed')base=(S.sched.fixed&&S.sched.fixed[day]||[]).slice();
@@ -481,16 +490,50 @@ function vSched(){
  `<div class="chips workspace-switch"><button class="${schedSpace==='study'?'on':''}" onclick="schedSpace='study';st=null;render()">Учёба</button><button class="${schedSpace==='work'?'on':''}" onclick="schedSpace='work';st='work';render()">Работа</button></div><section class="schedule-control"><div class="schedule-week-label"><span>${schedSpace==='study'?'Учебная неделя':'Рабочий график'}</span><span class="week-cycle">${schedSpace==='study'?wkName(t):'Повторяется каждую неделю'}</span></div>${schedSpace==='study'?`<div class="chips"><button class="${t==='odd'?'on':''}" onclick="st='odd';render()">Нижняя · нечётная</button><button class="${t==='even'?'on':''}" onclick="st='even';render()">Верхняя · чётная</button></div>`:''}<div class="days">${buttons}</div></section><div class="schedule-day-head"><div><div class="schedule-date-kicker">${DAYS[sd].toUpperCase()}</div><h2>${DAYS[sd]}</h2><p>${list.length?list.length+' записей в расписании':'Пока свободный день'}</p></div><button class="btn" onclick="lessonForm('${t}')">+ Добавить</button></div>${list.length?`<section class="schedule-wrap"><div class="timeline">${list.map(l=>`<div class="lesson-row" role="button" tabindex="0" aria-label="Изменить ${e(l.subj)}, ${l.s}–${l.e}" onclick="lessonForm('${t}','${l.id}')"><div class="lesson-time">${l.s}</div><span class="lesson-node"></span><div class="lesson-main"><span class="lesson-title">${e(l.subj)}</span><div class="lesson-meta">${schedSpace==='study'?tyP(l):''}<span>${l.s}–${l.e}</span>${l.teacher?`<span>${e(l.teacher)}</span>`:''}</div></div><span class="lesson-room">${e(roomOf(l))}</span></div>`).join('')}</div></section>`:'<div class="empty-state"><b>День свободен</b><span>Добавьте занятие, смену или встречу. Новая запись появится только в этом пространстве.</span><button class="btn" style="margin-top:8px" onclick="lessonForm(\''+t+'\')">Создать запись</button></div>'}<div class="schedule-actions"><button class="btn g" onclick="bulkForm('${t}')">Добавить списком</button>${schedSpace==='study'?`<button class="btn g" onclick="copyForm('${t}')">Копировать день</button>`:''}</div>`;
 }
 function lessonForm(t,lid){
- const bucket=scheduleBucket(schedSpace,t),l=lid?bucket[sd].find(x=>x.id==lid):{subj:'',s:'09:00',e:'10:30',room:'',teacher:''};
- sheet(`<h1>${schedSpace==='study'?(lid?'Занятие':'Новая пара'):(lid?'Рабочее событие':'Новое событие')} · ${DAYS[sd]}</h1><label>${schedSpace==='study'?'Предмет':'Название'}</label><input id="f1" list="sl" value="${e(l.subj)}"><datalist id="sl">${S.subjects.map(s=>`<option value="${e(s.name)}">`).join('')}</datalist>
+ const isWork=schedSpace==='work',workDate=isWork?selectedWorkDate():'';
+ const recurringBucket=isWork?scheduleBucket('work','work'):null;
+ let l={subj:'',s:'09:00',e:'10:30',room:'',teacher:''},repeat=false;
+ if(lid){
+  if(isWork){
+   const foundRecurring=Object.values(recurringBucket).flat().find(x=>x.id===lid);
+   const foundDated=Object.values(S.sched.workDates||{}).flat().find(x=>x.id===lid);
+   l=foundRecurring||foundDated||l;repeat=!!foundRecurring;
+  }else{const bucket=scheduleBucket(schedSpace,t);l=(bucket[sd]||[]).find(x=>x.id==lid)||l}
+ }
+ sheet(`<h1>${schedSpace==='study'?(lid?'Занятие':'Новая пара'):'Рабочее событие'} · ${DAYS[sd]}</h1><label>${schedSpace==='study'?'Предмет':'Название'}</label><input id="f1" list="sl" value="${e(l.subj)}"><datalist id="sl">${S.subjects.map(s=>`<option value="${e(s.name)}">`).join('')}</datalist>
  <div class="time-fields"><div class="grow"><label for="f2">Начало</label>${timeControl('f2',l.s,'Начало')}</div><div class="grow"><label for="f3">Конец</label>${timeControl('f3',l.e,'Конец')}</div></div>
  <label>${schedSpace==='study'?'Аудитория':'Место / ссылка'}</label><input id="f4" value="${e(l.room)}"><label>${schedSpace==='study'?'Преподаватель (необязательно)':'Заметка (необязательно)'}</label><input id="f5" value="${e(l.teacher)}">
- <div class="row"><button class="btn grow" onclick="saveLesson('${t}','${lid||''}')">Сохранить</button>${lid?`<button class="btn r" onclick="delLesson('${t}','${lid}')">Удалить</button>`:''}</div>`)}
-function saveLesson(t,lid){const o={subj:$('#f1').value.trim(),s:$('#f2').value,e:$('#f3').value,room:$('#f4').value.trim(),teacher:$('#f5').value.trim()};
+ ${isWork?`<label for="f6">Повторение</label><select id="f6"><option value="once" ${repeat?'':'selected'}>Только ${workDate}</option><option value="weekly" ${repeat?'selected':''}>Каждую неделю в этот день</option></select>`:''}
+ <div class="row"><button class="btn grow" onclick="saveLesson('${t}','${lid||''}')">Сохранить</button>${lid?`<button class="btn r" onclick="delLesson('${t}','${lid}')">Удалить</button>`:''}</div>`);
+}
+function saveLesson(t,lid){
+ const o={subj:$('#f1').value.trim(),s:$('#f2').value,e:$('#f3').value,room:$('#f4').value.trim(),teacher:$('#f5').value.trim()};
  if(!o.subj){fieldError($('#f1'),'Укажите название записи');return}if(!o.s){fieldError($('#f2'),'Укажите время начала');return}if(!o.e){fieldError($('#f3'),'Укажите время окончания');return}if(o.e<=o.s){fieldError($('#f3'),'Время окончания должно быть позже начала');return}
- const bucket=scheduleBucket(schedSpace,t),a=(bucket[sd]=bucket[sd]||[]);if(lid)Object.assign(a.find(x=>x.id==lid),o);else a.push({id:id(),...o});save();close_();render()}
-function delLesson(t,lid){if(!confirm('Удалить запись?'))return;const bucket=scheduleBucket(schedSpace,t);bucket[sd]=bucket[sd].filter(x=>x.id!=lid);save();close_();render()}
-
+ if(schedSpace==='work'){
+  const date=selectedWorkDate(),weekly=scheduleBucket('work','work'),dated=S.sched.workDates=S.sched.workDates||{};
+  let old=null;
+  if(lid){
+   for(const arr of Object.values(weekly)){const i=arr.findIndex(x=>x.id===lid);if(i>=0){old=arr.splice(i,1)[0];break}}
+   if(!old)for(const arr of Object.values(dated)){const i=arr.findIndex(x=>x.id===lid);if(i>=0){old=arr.splice(i,1)[0];break}}
+  }
+  const record={...(old||{}),id:lid||id(),...o};
+  if($('#f6')&&$('#f6').value==='weekly'){const a=weekly[sd]=weekly[sd]||[];a.push(record)}
+  else{const a=dated[date]=dated[date]||[];a.push(record)}
+ }else{
+  const bucket=scheduleBucket(schedSpace,t),a=(bucket[sd]=bucket[sd]||[]);
+  if(lid){const found=a.find(x=>x.id==lid);if(found)Object.assign(found,o);else a.push({id:lid,...o})}else a.push({id:id(),...o});
+ }
+ save();close_();render();
+}
+function delLesson(t,lid){
+ if(!confirm('Удалить запись?'))return;
+ if(schedSpace==='work'){
+  const weekly=scheduleBucket('work','work'),dated=S.sched.workDates||{};
+  for(const arr of Object.values(weekly)){const i=arr.findIndex(x=>x.id===lid);if(i>=0){arr.splice(i,1);break}}
+  for(const arr of Object.values(dated)){const i=arr.findIndex(x=>x.id===lid);if(i>=0){arr.splice(i,1);break}}
+ }else{const bucket=scheduleBucket(schedSpace,t);bucket[sd]=(bucket[sd]||[]).filter(x=>x.id!=lid)}
+ save();close_();render();
+}
 function vTasks(){
  let L=S.tasks.filter(t=>(taskSpace==='all'||(t.space||'personal')===taskSpace)&&(tf.show==='done'?t.status==2:t.status!=2)&&(!tf.cat||t.cat===tf.cat));
  L.sort((a,b)=>tf.show==='done'?(b.doneAt||'').localeCompare(a.doneAt||''):(a.due||'9999').localeCompare(b.due||'9999')||b.prio-a.prio);
@@ -713,4 +756,4 @@ function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht')
 function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},fixed:{},cycle:{},dates:{}};['odd','even','work','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});window.addEventListener('focus',()=>cloudPull());window.addEventListener('online',()=>{if(cloudReady&&!cloudConflict){cloudDirty?queueCloudSave(0):cloudPull()}});window.addEventListener('pageshow',()=>{if(!document.hidden)cloudPull()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261201.25',{updateViaCache:'none'}).catch(()=>{});
-</script><script src="./apple-ui.js?v=20261201.18" defer></script><script src="./schedule-lab.js?v=20261201.10" defer></script></body></html>
+</script><script src="./apple-ui.js?v=20261201.19" defer></script><script src="./schedule-lab.js?v=20261201.11" defer></script></body></html>
