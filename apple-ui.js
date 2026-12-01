@@ -149,13 +149,13 @@ window.vSched = function () {
 };
 
 window.vTasks = function () {
-  const all = S.tasks.filter(t => (t.space || 'personal') === taskSpace);
+  const all = S.tasks.filter(t => taskSpace === 'all' || (t.space || 'personal') === taskSpace);
   let items = all.filter(t => (tf.show === 'done' ? t.status == 2 : t.status != 2) && (!tf.cat || t.cat === tf.cat));
   items.sort((a, b) => tf.show === 'done' ? (b.doneAt || '').localeCompare(a.doneAt || '') : (a.due || '9999').localeCompare(b.due || '9999') || b.prio - a.prio);
-  const name = taskSpace === 'study' ? 'Учёба' : taskSpace === 'work' ? 'Работа' : 'Личное';
+  const name = taskSpace === 'all' ? 'Все задачи' : taskSpace === 'study' ? 'Учёба' : taskSpace === 'work' ? 'Работа' : 'Личное';
   const active = all.filter(t => t.status != 2).length;
   const done = all.length - active;
-  const spaces = [['study', 'Учёба'], ['work', 'Работа'], ['personal', 'Личное']];
+  const spaces = [['all', 'Все'], ['study', 'Учёба'], ['work', 'Работа'], ['personal', 'Личное']];
   const groups = tf.show === 'done' ? [['done', 'Выполненные', items]] : [
     ['late', 'Просрочено', items.filter(t => t.due && t.due < today())],
     ['today', 'Сегодня', items.filter(t => t.due === today())],
