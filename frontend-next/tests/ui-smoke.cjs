@@ -143,6 +143,24 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift did not reach cloud profile");
     if (Object.values(remoteData.sched.work || {}).flat().some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift leaked into weekly schedule");
 
+    await page.locator(".schedule-space-switch button").nth(0).click();
+    await page.getByRole("button", { name: "Добавить предмет" }).click();
+    await page.locator("#subject-name").fill("Тестовый предмет");
+    await page.getByRole("button", { name: "Сохранить предмет" }).click();
+    await page.getByText("Тестовый предмет", { exact: true }).waitFor();
+    await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "New subject did not synchronize to the cloud profile");
+
+    await page.getByRole("button", { name: "Добавить домашнее задание" }).click();
+    await page.locator("#homework-title").fill("Тестовое домашнее задание");
+    await page.locator("#homework-subject").selectOption({ label: "Тестовый предмет" });
+    await page.getByRole("button", { name: "Сохранить задание" }).click();
+    await page.getByText("Тестовое домашнее задание").waitFor();
+    await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
+    await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
+    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
+
     await page.locator(".bottom-nav .nav-item").nth(2).click();
     await page.getByRole("button", { name: "Добавить задачу" }).click();
     await page.locator("#task-title").fill("Задача из React smoke test");
