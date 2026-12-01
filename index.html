@@ -199,7 +199,7 @@ function isProfileRecord(value){return !!value&&typeof value==='object'&&!Array.
 function profileMergeItemKey(value,path){
  if(!isProfileRecord(value))return '';
  if(path==='exc'||path.endsWith('.exc')){const date=String(value.date||''),key=String(value.lid||value.id||'');return date&&key?date+':'+key:''}
- if(path==='inbox'||path.endsWith('.inbox')){const text=String(value.text||'').trim(),date=String(value.d||value.date||'');return text?'note:'+date+':'+text:(value.id==null?'':'note-id:'+value.id)}
+ if(path==='inbox'||path.endsWith('.inbox')){if(value.id!=null&&value.id!=='')return 'note-id:'+value.id;const text=String(value.text||'').trim(),date=String(value.d||value.date||'');return text?'note:'+date+':'+text:''}
  return value.id==null||value.id===''?'':String(value.id)
 }
 function mergeProfileArray(latest,incoming,base,path){
@@ -770,7 +770,7 @@ function capture(){
 function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,r=new SR();r.lang='ru-RU';r.onresult=ev=>{$('#cq').value+=(ev.results[0][0].transcript)+' '};r.onerror=()=>alert('Не удалось распознать речь. Проверьте доступ к микрофону.');try{r.start()}catch(_){}}
 function capSave(){const v=$('#cq').value.trim();if(!v){toast('Напиши хотя бы пару слов, и я сохраню запись.');$('#cq').focus();return}const d=$('#cd').value;
  const target=$('#capture-kind').value;
- if(target==='i')S.inbox.unshift({text:v,d:today()});
+ if(target==='i')S.inbox.unshift({id:id(),text:v,d:today()});
  else{const parts=$('#cs').checked?v.split(/;|\s+и\s+|\n/).map(s=>s.trim()).filter(Boolean):[v];parts.forEach(p=>S.tasks.push(mk({title:p,due:d||guess(p)||guess(v),cat:catGuess(p)||catGuess(v)||'Другое'})))}
  if(!save()){toast('Не удалось сохранить. Запись осталась в форме, попробуй освободить память или экспортировать данные.');return}
  close_();render()}
