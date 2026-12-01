@@ -1,6 +1,11 @@
 name: Publish MYDAY React preview
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend-next/**"
+      - ".github/workflows/publish-myday-react-preview.yml"
   workflow_dispatch:
 
 permissions:
