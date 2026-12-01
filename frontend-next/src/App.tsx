@@ -286,10 +286,10 @@ function App() {
     const entry: MydayLesson = { id: uid(), subj: title, s: scheduleStart, e: scheduleEnd, room: scheduleRoom.trim(), teacher: scheduleTeacher.trim() };
     updateProfile((current) => {
       if (scheduleSpace === "study" && scheduleException !== "none") {
+        const target = scheduleException === "add" ? (exceptionLessonId || entry.id) : exceptionLessonId;
         const exception = scheduleException === "add"
-          ? { date: selectedScheduleDate, id: entry.id, type: "add", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } }
-          : { date: selectedScheduleDate, lid: exceptionLessonId, type: "mod", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } };
-        const target = scheduleException === "add" ? entry.id : exceptionLessonId;
+          ? { date: selectedScheduleDate, id: target, type: "add", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } }
+          : { date: selectedScheduleDate, lid: target, type: "mod", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } };
         return { ...current, exc: [...current.exc.filter((item) => !(item.date === selectedScheduleDate && (item.lid === target || item.id === target))), exception] };
       }
       return scheduleSpace === "work"
@@ -304,8 +304,9 @@ function App() {
   };
   const openLessonException = (lesson: MydayLesson) => {
     setScheduleSpace("study");
-    setScheduleException("edit");
-    setExceptionLessonId(lesson.id);
+    const isOneDayExtra = profile.exc.some((item) => item.date === selectedScheduleDate && item.type === "add" && item.id === lesson.id);
+    setScheduleException(isOneDayExtra ? "add" : "edit");
+    setExceptionLessonId(isOneDayExtra ? lesson.id : lesson.id);
     setScheduleTitle(lesson.subj);
     setScheduleStart(lesson.s);
     setScheduleEnd(lesson.e);
@@ -327,7 +328,9 @@ function App() {
   };
   const cancelLessonForDate = (lesson: MydayLesson) => updateProfile((current) => ({
     ...current,
-    exc: [...current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === lesson.id)), { date: selectedScheduleDate, lid: lesson.id, type: "cancel", o: {} }],
+    exc: current.exc.some((item) => item.date === selectedScheduleDate && item.type === "add" && item.id === lesson.id)
+      ? current.exc.filter((item) => !(item.date === selectedScheduleDate && item.type === "add" && item.id === lesson.id))
+      : [...current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === lesson.id)), { date: selectedScheduleDate, lid: lesson.id, type: "cancel", o: {} }],
   }));
   const restoreLessonForDate = (lesson: MydayLesson) => updateProfile((current) => ({
     ...current,
@@ -335,6 +338,9 @@ function App() {
   }));
   const removeScheduleEntry = (id: string) => {
     updateProfile((current) => {
+      if (scheduleSpace === "study" && current.exc.some((item) => item.date === selectedScheduleDate && item.type === "add" && item.id === id)) {
+        return { ...current, exc: current.exc.filter((item) => !(item.date === selectedScheduleDate && item.type === "add" && item.id === id)) };
+      }
       if (scheduleSpace === "study") {
         const week: StudyWeekKey = scheduleWeek === "auto"
           ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
