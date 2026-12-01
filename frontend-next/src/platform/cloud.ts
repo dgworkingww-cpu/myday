@@ -25,7 +25,7 @@ export class CloudSyncError extends Error {
 function endpoint(): string | null {
   const config = window.MYDAY_CONFIG;
   if (!config?.supabaseUrl || !config.supabaseAnonKey || !config.edgeFunctionName) return null;
-  return config.supabaseUrl.replace(/\\/+$/, "") + "/functions/v1/" + config.edgeFunctionName;
+  return config.supabaseUrl.replace(/\/+$/, "") + "/functions/v1/" + config.edgeFunctionName;
 }
 
 async function request(action: "load" | "save", data?: MydayProfile, expectedRevision?: number): Promise<Record<string, unknown>> {
