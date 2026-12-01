@@ -354,7 +354,9 @@ window.render = function () {
     tgApp && tgApp.setBottomBarColor && tgApp.setBottomBarColor(pageColor);
   } catch (_) {}
   const tabs = [['today', 'today', 'Сегодня'], ['sched', 'sched', 'План'], ['tasks', 'tasks', 'Задачи'], ['study', 'study', 'Учёба'], ['more', 'more', 'Ещё']];
-  document.querySelector('#nav').innerHTML = tabs.map(([key, icon, label]) => '<button class="' + (tab === key ? 'on' : '') + '" type="button" aria-current="' + (tab === key ? 'page' : 'false') + '" aria-label="' + label + '" onclick="go(\'' + key + '\')"><b>' + mydayIcon(icon, 22) + '</b><span>' + label + '</span></button>').join('');
+  const nav = document.querySelector('#nav');
+  nav.setAttribute('aria-label', 'Основная навигация');
+  nav.innerHTML = tabs.map(([key, icon, label]) => '<button class="' + (tab === key ? 'on' : '') + '" type="button" aria-current="' + (tab === key ? 'page' : 'false') + '" aria-label="' + label + '" onclick="go(\'' + key + '\')"><b>' + mydayIcon(icon, 22) + '</b><span>' + label + '</span></button>').join('');
   document.querySelector('#app').innerHTML = ({ today: window.vToday, sched: window.vSched, tasks: window.vTasks, study: window.vStudy, more: window.vMore })[tab]();
   if (typeof enhanceActionSemantics === 'function') enhanceActionSemantics();
   const vk = tab + '|' + st + '|' + openSubj + '|' + sd + '|' + (cdsel || '');

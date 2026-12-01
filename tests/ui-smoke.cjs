@@ -94,6 +94,19 @@ const server = http.createServer((req,res) => {
       throw new Error('Redundant inline add control should be hidden on the Today screen');
     }
     if(await page.locator('#nav button svg').count()!==5) throw new Error('New SVG navigation icons did not render');
+    const navStructure = await page.evaluate(() => {
+      const nav = document.querySelector('#nav');
+      const box = nav.getBoundingClientRect();
+      const buttons = [...nav.querySelectorAll(':scope > button')].map(button => {
+        const r = button.getBoundingClientRect();
+        return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+      });
+      return {children:nav.children.length,buttons:buttons.length,box:{left:box.left,right:box.right,top:box.top,bottom:box.bottom},buttons};
+    });
+    if(navStructure.children!==5 || navStructure.buttons!==5) throw new Error('Bottom navigation must contain exactly five direct tab buttons: '+JSON.stringify(navStructure));
+    if(navStructure.buttons.some(b=>b.width<40 || b.height<44 || b.left<navStructure.box.left || b.right>navStructure.box.right || b.top<navStructure.box.top || b.bottom>navStructure.box.bottom)) {
+      throw new Error('Bottom navigation contains clipped or undersized tap targets: '+JSON.stringify(navStructure));
+    }
     await page.locator('#app .page-top').waitFor();
     const quickCapture=page.locator('#app .page-top button[onclick="capture()"]');
     if(await quickCapture.count()!==1) throw new Error('Today screen did not expose the quick-capture action: '+JSON.stringify(await page.locator('#app').innerText()));
