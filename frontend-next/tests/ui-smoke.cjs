@@ -139,7 +139,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson"), "Restoring a cancelled lesson did not synchronize");
     await page.getByText("08:30").waitFor();
 
-    await page.getByRole("button", { name: "Только сегодня" }).click();
+    await page.getByRole("button", { name: "На эту дату" }).click();
     await page.locator("#schedule-title").fill("Тестовая дополнительная пара");
     await page.locator("#schedule-start").fill("14:00");
     await page.locator("#schedule-end").fill("15:00");
