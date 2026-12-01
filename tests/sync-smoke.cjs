@@ -122,7 +122,13 @@ const server = http.createServer((req,res) => {
     // Do not call cloudPull manually: verify the real 5-second background poll
     // receives bot-side writes and replaces stale clean cache state. Blur any
     // previously edited field so the client is genuinely idle and may safely pull.
-    await page.evaluate(()=>document.activeElement?.blur());
+    await page.evaluate(()=>{
+      document.activeElement?.blur();
+      // A scheduled after-class prompt is a real modal and intentionally pauses
+      // background pulls; dismiss it so this test models an idle app session.
+      document.querySelector("#ov .sheet-close")?.click();
+    });
+    await page.locator("#ov").waitFor({state:"detached"});
     await page.waitForFunction(id=>{
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
       return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
