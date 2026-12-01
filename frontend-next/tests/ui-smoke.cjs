@@ -128,6 +128,26 @@ async function waitForServer(child) {
     await page.getByText("Подготовить лабораторную").waitFor();
     await page.getByText("08:30").waitFor();
 
+    await page.getByRole("button", { name: "Изменить пару только на " + todayKey }).first().click();
+    await page.locator("#schedule-start").fill("08:45");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson" && item.type === "mod" && item.o?.s === "08:45"), "One-day lesson edit did not synchronize");
+    await page.getByText("08:45").waitFor();
+    await page.getByRole("button", { name: "Отменить пару только на " + todayKey }).first().click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson" && item.type === "cancel"), "One-day lesson cancellation did not synchronize");
+    await page.getByRole("button", { name: "Вернуть", exact: true }).click();
+    await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson"), "Restoring a cancelled lesson did not synchronize");
+    await page.getByText("08:30").waitFor();
+
+    await page.getByRole("button", { name: "Только сегодня" }).click();
+    await page.locator("#schedule-title").fill("Тестовая дополнительная пара");
+    await page.locator("#schedule-start").fill("14:00");
+    await page.locator("#schedule-end").fill("15:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Тестовая дополнительная пара"), "One-day extra lesson did not synchronize");
+    await page.locator(".schedule-entry").filter({ hasText: "Тестовая дополнительная пара" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Тестовая дополнительная пара"), "Removing one-day extra lesson did not synchronize");
+
     await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
     await page.locator("#schedule-title").fill("Тестовая новая пара");
     await page.locator("#schedule-start").fill("12:00");
