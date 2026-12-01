@@ -624,7 +624,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       ? Boolean(nextDate || isDateOnlyReply(cmd))
       : Boolean(nextTime && validTime(nextTime));
     if (!validFollowUp) {
-      const startsNewRequest = cmd.trim().startsWith("/") || /^(?:добавь|добавить|создай|создать|поставь|поставить|запиши|записать|напомни|напомнить|покажи|показать|удали|удалить|перенеси|перенести|отметь|также|ещ[её]\s+|и\s+ещ[её])/i.test(cmd.trim());
+      const startsNewRequest = cmd.trim().startsWith("/") || /^(?:добавь|добавить|создай|создать|поставь|поставить|запиши|записать|напомни|напомнить|покажи|показать|удали|удалить|перенеси|перенести|отметь|также|ещё |и ещё)/i.test(cmd.trim());
       if (!startsNewRequest) {
         p.data.botState = { ...(p.data.botState || {}), pending: { ...next, createdAt: Date.now() } };
         await saveProfile(userId, p.data, p.baseData);
