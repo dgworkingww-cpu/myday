@@ -148,6 +148,17 @@ async function waitForServer(child) {
     await page.locator(".schedule-entry").filter({ hasText: "Тестовая дополнительная пара" }).getByRole("button", { name: "Удалить запись" }).click();
     await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Тестовая дополнительная пара"), "Removing one-day extra lesson did not synchronize");
 
+    await page.getByRole("button", { name: "На эту дату" }).click();
+    await page.getByRole("button", { name: "Закрыть" }).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Обычная пара после закрытия исключения");
+    await page.locator("#schedule-start").fill("15:00");
+    await page.locator("#schedule-end").fill("16:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Обычная пара после закрытия исключения"), "Closing an exception form did not reset the next regular lesson form");
+    await page.locator(".schedule-entry").filter({ hasText: "Обычная пара после закрытия исключения" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Обычная пара после закрытия исключения"), "Regular lesson after exception reset did not delete");
+
     await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
     await page.locator("#schedule-title").fill("Тестовая новая пара");
     await page.locator("#schedule-start").fill("12:00");
