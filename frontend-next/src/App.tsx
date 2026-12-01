@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
-  GraduationCap, House, Layers3, Plus, Search, Settings2,
+  GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
   Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
@@ -291,7 +291,7 @@ function App() {
         <button className={scheduleSpace === "work" ? "active" : ""} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
       </div>
       {scheduleSpace === "study" ? (
-        <section className="study-banner"><BookOpen size={22} /><div><strong>{resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "Тип недели определяется автоматически" : "Выбранный вариант расписания"}</span></div></section>
+        <section className="study-banner"><BookOpen size={22} /><div><strong>{String(profile.scheduleConfig.studyMode || "alternating") === "cycle" ? "Циклическое расписание" : String(profile.scheduleConfig.studyMode || "alternating") === "dates" ? "Расписание по датам" : resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "Тип недели определяется настройками MYDAY" : "Выбранный вариант расписания"}</span></div></section>
       ) : (
         <section className="study-banner"><BriefcaseBusiness size={22} /><div><strong>Рабочее расписание</strong><span>Новые смены по умолчанию разовые, без еженедельного повтора</span></div></section>
       )}
@@ -302,7 +302,7 @@ function App() {
         const count = scheduleSpace === "work" ? workForDate(profile, key).length : lessonsForDate(profile, date, scheduleWeek === "auto" ? undefined : scheduleWeek).length;
         return <button key={key} className={active ? "schedule-day active" : "schedule-day"} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
       })}</div>
-      {scheduleSpace === "study" && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
+      {scheduleSpace === "study" && !["fixed", "cycle", "dates"].includes(String(profile.scheduleConfig.studyMode || "alternating")) && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
         {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
       </div>}
       <section className="section-block">
