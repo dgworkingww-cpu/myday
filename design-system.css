@@ -257,3 +257,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .advanced-actions{grid-template-columns:minmax(0,1fr)}
  .sheet .time-fields{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Time controls: keep native clock affordances compact and inside every field */
+input[type="time"]{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-inline-size:0;
+  padding:8px 7px;
+  font-size:13px;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+  overflow:hidden;
+}
+input[type="time"]::-webkit-datetime-edit{
+  min-width:0;
+  padding:0;
+}
+input[type="time"]::-webkit-datetime-edit-fields-wrapper{
+  min-width:0;
+  padding:0;
+}
+input[type="time"]::-webkit-calendar-picker-indicator{
+  box-sizing:border-box;
+  width:16px;
+  min-width:16px;
+  max-width:16px;
+  height:16px;
+  margin:0 0 0 4px;
+  padding:0;
+  flex:0 0 16px;
+  opacity:.72;
+}
+.time-fields,
+.time-fields>*,
+.advanced-group,
+.advanced-content,
+.settings-body{
+  min-width:0;
+  max-width:100%;
+}
+.time-fields input[type="time"]{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+@media(max-width:390px){
+  input[type="time"]{padding-inline:6px;font-size:12px}
+  input[type="time"]::-webkit-calendar-picker-indicator{
+    width:15px;min-width:15px;max-width:15px;height:15px;flex-basis:15px;margin-left:3px
+  }
+}
