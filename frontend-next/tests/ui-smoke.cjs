@@ -218,6 +218,7 @@ async function waitForServer(child) {
     const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
     await smokeTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
     await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    await page.getByRole("button", { name: "Готово", exact: true }).click();
     await smokeTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
     await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
 
