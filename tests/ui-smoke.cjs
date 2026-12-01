@@ -307,6 +307,12 @@ const server = http.createServer((req,res) => {
     const settingsState=await page.evaluate(()=>({morning:S.settings.morning,hwDelay:S.settings.hwDelay}));
     if(settingsState.morning!=='09:15' || settingsState.hwDelay!==35) throw new Error('Advanced setting controls did not save their values: '+JSON.stringify(settingsState));
     if((await page.locator('#ui-morning').evaluate(el=>el.parentElement.querySelector('.time-control-value').textContent))!=='09:15') throw new Error('Visible custom time label did not update after changing the value');
+    // Changing the week causes a full render; the expanded settings panel must stay open.
+    const originalWeek=await page.locator('#ui-week').inputValue();
+    await page.locator('#ui-week').selectOption(originalWeek==='odd'?'even':'odd');
+    if(!(await advanced.evaluate(el=>el.open))) throw new Error('Expanded settings collapsed after changing the study week');
+    await page.locator('#ui-week').selectOption(originalWeek);
+    if(!(await advanced.evaluate(el=>el.open))) throw new Error('Expanded settings collapsed after restoring the study week');
     await advanced.locator('summary').click();
 
     // Exercise the rebuilt secondary screens from the More tab.
