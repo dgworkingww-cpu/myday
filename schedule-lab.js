@@ -644,14 +644,13 @@
   };
 
   // The viewed day is transient UI state. Never trust a stale date restored from local or cloud data.
-  const hadLegacySelectedDate=!!(S.scheduleConfig&&Object.prototype.hasOwnProperty.call(S.scheduleConfig,'selectedDate'));
   activeDate=today();
   selectedDateValue=activeDate;
   workViewDateValue=activeDate;
   sd=fromIso(activeDate).getDay();
   delete cfg().selectedDate;
   if(S.workConfig&&S.workConfig.mode==='rotation')S.workConfig.selectedDate=activeDate;
-  if(hadLegacySelectedDate)save();
+
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncToday();});
   window.addEventListener('pageshow',syncToday);
 
