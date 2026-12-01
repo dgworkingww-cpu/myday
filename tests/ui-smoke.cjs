@@ -480,6 +480,16 @@ const server = http.createServer((req,res) => {
     await page.locator('.work-shift-card b').filter({hasText:'Отсыпной'}).waitFor();
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
     await page.locator('.empty-state b').filter({hasText:'Выходной'}).first().waitFor();
+    await page.locator('#nav button').nth(1).click();
+    await page.locator('.schedule-space-switch button').nth(1).click();
+    await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
+    await page.locator('.schedule-day-head button').click();
+    await page.locator('#ov #f1').fill('MYDAY rotation date override');
+    await page.locator('#ov #f2').fill('14:00');
+    await page.locator('#ov #f3').fill('15:00');
+    await page.getByRole('button',{name:'Сохранить'}).click();
+    await page.locator('.ov').waitFor({state:'detached'});
+    await page.getByText('MYDAY rotation date override',{exact:true}).waitFor();
 
     // Sunday is visible, selectable, and renders its own schedule view on mobile.
     await page.evaluate(()=>{schedSpace='study';st=null;render()});
