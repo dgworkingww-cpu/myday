@@ -426,3 +426,13 @@ input[type="time"]::-webkit-datetime-edit-fields-wrapper{
 .text-link,.now-status,.day-pill.on,.cal-day.is-today,.subject-icon,.settings-icon,.subject-mark,#nav button.active,#nav button.on{color:var(--accent-2)}
 .today-capture,.brandmark,.nav-brand-mark,.chk.on,.cal-day.selected{color:var(--accent-ink)}
 .event-mark,.now-status i,.now-progress i,.progress-fill,.stats-bar-track i{background:var(--accent-2)}
+
+
+/* Compact, custom-rendered time control with a transparent native picker layer */
+.time-control{position:relative;display:block;width:100%;min-width:0;height:42px}
+.time-control-display{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:42px;padding:7px 10px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;pointer-events:none}
+.time-control-icon{flex:0 0 auto;color:var(--muted);font-size:17px;line-height:1}
+.time-control input[type=time]{position:absolute!important;inset:0!important;z-index:2;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;opacity:0!important;cursor:pointer!important;pointer-events:auto!important}
+.time-control:focus-within .time-control-display{outline:3px solid color-mix(in srgb,var(--accent-2) 32%,transparent);outline-offset:2px}
+.time-control:active .time-control-display{background:var(--surface-2)}
+#app .advanced-group .time-control{margin:4px 0 12px}
