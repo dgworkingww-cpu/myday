@@ -87,8 +87,10 @@ const server = http.createServer((req,res) => {
       const state=await page.evaluate(id=>({profile:localStorage.getItem('myday2:user:'+id),legacy:localStorage.getItem('myday2'),status:document.querySelector('[data-cloud-status]')?.textContent||'',telegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)}),userId);
       throw new Error('Initial cloud profile was not loaded. State='+JSON.stringify(state)+' requests='+JSON.stringify(cloudRequests)+' diagnostics='+JSON.stringify(browserDiagnostics)+'; '+error.message);
     }
-    if(saves.length) throw new Error('The local seed profile was uploaded before the initial cloud profile finished loading: '+JSON.stringify(saves.map(x=>({revision:x.expectedRevision,tasks:x.data?.tasks?.length||0}))));
-    if(cloudRequests.filter(x=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}}).length!==1) throw new Error('Initial cloud load should happen exactly once before local edits');
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing,{timeout:10000});
+    const initialMergeSave=saves.find(item=>item.data.tasks.some(task=>task.title==='Task from Telegram')&&item.data.tasks.some(task=>task.title==='Local edit during cloud load'));
+    if(!initialMergeSave) throw new Error('A local edit made during startup was not merged with the Telegram profile before saving: '+JSON.stringify(saves.map(x=>({revision:x.expectedRevision,tasks:x.data?.tasks?.map(t=>t.title)||[]}))));
+    if(cloudRequests.filter(x=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}}).length!==1) throw new Error('Initial cloud load should happen exactly once before subsequent sync operations');
 
     await page.evaluate(()=>{
       S.tasks.push({id:'miniapp-task-1',title:'Task from Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
