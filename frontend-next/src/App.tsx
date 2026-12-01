@@ -156,6 +156,7 @@ function App() {
   });
   const matchingSearch = searchText.trim() ? [
     ...tasks.filter((task) => (task.title + " " + (task.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((task) => ({ title: task.title, detail: dueLabel(task.due), id: task.id })),
+    ...profile.hw.filter((item) => (String(item.title || "") + " " + String(item.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((item) => ({ title: String(item.title || "Учебное задание"), detail: dueLabel(String(item.due || "")), id: String(item.id || uid()) })),
     ...profile.events.filter((event) => (event.title + " " + (event.note || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((event) => ({ title: event.title, detail: dueLabel(event.date), id: event.id })),
   ] : [];
   const saveTask = () => {
@@ -170,6 +171,7 @@ function App() {
     tasks: current.tasks.map((task) => task.id === id ? { ...task, status: task.status === 2 ? 0 : 2 } : task),
   }));
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
+  const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item) => String(item.id) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
   const openScheduleForm = () => {
     setScheduleTitle("");
     setScheduleStart("09:00");
@@ -212,6 +214,7 @@ function App() {
     return [...Array(offset).fill(null), ...Array.from({ length: count }, (_, i) => dateKey(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), i + 1)))];
   }, [calendarMonth]);
   const selectedTasks = tasks.filter((task) => task.due === selectedDate);
+  const selectedHomework = profile.hw.filter((item) => item.due === selectedDate);
   const selectedEvents = profile.events.filter((event) => event.date === selectedDate);
   const selectedWorkShifts = workForDate(profile, selectedDate);
 
@@ -262,15 +265,15 @@ function App() {
         <div className="calendar-grid">{["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((day) => <span className="calendar-weekday" key={day}>{day}</span>)}
           {monthDays.map((key, index) => {
             if (!key) return <span key={"blank-" + index} />;
-            const count = tasks.filter((task) => task.due === key && task.status !== 2).length + profile.events.filter((event) => event.date === key).length + workForDate(profile, key).length;
+            const count = tasks.filter((task) => task.due === key && task.status !== 2).length + profile.hw.filter((item) => item.due === key && item.status !== 2).length + profile.events.filter((event) => event.date === key).length + workForDate(profile, key).length;
             return <button key={key} className={`calendar-day ${key === selectedDate ? "selected" : ""} ${key === todayKey() ? "today" : ""}`} onClick={() => setSelectedDate(key)}><span>{Number(key.slice(-2))}</span>{count > 0 && <i />}</button>;
           })}
         </div>
       </section>
       <section className="section-block">
         <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи и события на выбранную дату</p></div><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button></div>
-        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
-          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div></div>)}</div>
+        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
+          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div></div>)}</div>
         ) : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>На эту дату записей нет</strong><span>Добавь задачу, чтобы не держать её в голове.</span></div></div>}
       </section>
     </div>
@@ -317,6 +320,9 @@ function App() {
       </section>}
       {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
         {tasks.filter((task) => task.space === "study" && task.status !== 2).length ? <div className="task-list">{tasks.filter((task) => task.space === "study" && task.status !== 2).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Учебных задач нет</strong><span>Добавь работу или подготовку к занятию.</span></div></div>}
+      </section>}
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Домашние задания</h2><p>{profile.hw.length} в учебном профиле</p></div></div>
+        {profile.hw.length ? <div className="task-list">{profile.hw.map((item, index) => { const id = String(item.id || index); const done = Number(item.status || 0) === 2; const subject = String(subjects.find((entry) => entry.id === item.subj)?.name || "Предмет"); return <article className={done ? "task-card completed" : "task-card"} key={id}><button type="button" className={done ? "task-check checked" : "task-check"} aria-label={done ? "Вернуть задание в работу" : "Отметить задание выполненным"} onClick={() => toggleHomework(id)}>{done ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{subject}: {String(item.title || "Задание")}</div><div className="task-meta"><span>{dueLabel(String(item.due || ""))}</span><span className="meta-dot" /><span>{done ? "Выполнено" : "В работе"}</span></div></div></article>; })}</div> : <div className="quiet-empty"><BookOpen size={18} /><div><strong>Домашних заданий пока нет</strong><span>Старые задания из профиля сохраняются и будут доступны здесь.</span></div></div>}
       </section>}
     </div>;
   };
