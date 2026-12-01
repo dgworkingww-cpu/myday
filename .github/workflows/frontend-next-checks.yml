@@ -7,7 +7,7 @@ on:
       - "frontend-next/**"
       - ".github/workflows/frontend-next-checks.yml"
   push:
-    branches: ["feat/react-typescript-migration"]
+    branches: ["feat/react-typescript-migration", "feat/react-typescript-migration-current"]
     paths:
       - "frontend-next/**"
       - ".github/workflows/frontend-next-checks.yml"
