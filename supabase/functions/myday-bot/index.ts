@@ -9,6 +9,7 @@ import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
+import { extractEventTitle, inferEventType } from "./event-helpers.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -574,6 +575,45 @@ async function handleText(chatId: number, userId: number, text: string) {
       return;
     }
     const next = { ...pending };
+    // A correction such as "это не пара" changes the event category; it is
+    // not a new event and must not restart the clarification flow.
+    if (/^(?:это\s+)?не\s+(?:пара|занятие|урок)[.!?]*$/i.test(cmd.trim())) {
+      next.type = "Личное";
+      next.createdAt = Date.now();
+      p.data.botState = { ...(p.data.botState || {}), pending: next };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, !validDate(next.date)
+        ? "Понял, это личное событие. На какой день поставить «" + escapeHtml(next.title || "Встреча") + "»?"
+        : "Понял, это личное событие. Во сколько оно будет?");
+      return;
+    }
+    // A corrected full utterance replaces the partial voice draft.
+    const freshTitle = extractEventTitle(cmd);
+    const freshDate = inferDate(cmd, today);
+    const freshRange = inferTimeRange(cmd);
+    const freshTime = freshRange?.start || inferTime(cmd);
+    if (freshTitle && (freshDate || freshTime)) {
+      next.title = freshTitle;
+      next.type = inferEventType(cmd);
+      if (freshDate) next.date = freshDate;
+      if (freshRange) { next.time = freshRange.start; next.endTime = freshRange.end; }
+      else if (freshTime) next.time = freshTime;
+      if (validDate(next.date) && validTime(next.time)) {
+        p.data.events = Array.isArray(p.data.events) ? p.data.events : [];
+        const endTime = validTime(next.endTime) ? next.endTime : "";
+        const duplicate = p.data.events.some((x: AnyRecord) => String(x.title || "").toLocaleLowerCase("ru") === String(next.title).toLocaleLowerCase("ru") && x.date === next.date && String(x.time || "") === next.time && String(x.endTime || "") === endTime);
+        p.data.botState = { ...(p.data.botState || {}), pending: null };
+        if (!duplicate) p.data.events.push({ id: uid(), title: next.title, type: next.type, date: next.date, time: next.time, endTime });
+        await saveProfile(userId, p.data, p.baseData);
+        await send(chatId, duplicate ? "Такая запись уже есть в календаре. Дубликат не создавал." : "Сохранил событие в MYDAY:\n📌 <b>" + escapeHtml(next.title) + "</b> · " + next.date + " · " + next.time + (endTime ? "–" + endTime : ""));
+        return;
+      }
+      next.createdAt = Date.now();
+      p.data.botState = { ...(p.data.botState || {}), pending: next };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, !validDate(next.date) ? "Название и время сохранил. На какой день поставить событие?" : "Название и дату сохранил. Во сколько будет событие?");
+      return;
+    }
     const nextDate = inferDate(cmd, today);
     const nextRange = inferTimeRange(cmd);
     const nextTime = nextRange?.start || inferTime(cmd);
@@ -593,10 +633,10 @@ async function handleText(chatId: number, userId: number, text: string) {
     }
     if (validFollowUp && validDate(next.date) && validTime(next.time)) {
       p.data.events = Array.isArray(p.data.events) ? p.data.events : [];
-      const title = String(next.title || "Занятие"), endTime = validTime(next.endTime) ? next.endTime : "";
+      const title = String(next.title || "Событие"), endTime = validTime(next.endTime) ? next.endTime : "";
       const duplicate = p.data.events.some((x: AnyRecord) => String(x.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && x.date === next.date && String(x.time || "") === next.time && String(x.endTime || "") === endTime);
       p.data.botState = { ...(p.data.botState || {}), pending: null };
-      if (!duplicate) p.data.events.push({ id: uid(), title, type: "Занятие", date: next.date, time: next.time, endTime });
+      if (!duplicate) p.data.events.push({ id: uid(), title, type: String(next.type || "Личное"), date: next.date, time: next.time, endTime });
       await saveProfile(userId, p.data, p.baseData);
       await send(chatId, duplicate ? "Такая запись уже есть в календаре. Дубликат не создавал." : "Добавил в календарь MYDAY:\n📌 <b>" + escapeHtml(title) + "</b> · " + next.date + " · " + next.time + (endTime ? "–" + endTime : ""));
       return;
@@ -744,7 +784,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   else if (/^(?:запомни|сохрани заметку|заметка:|идея:)/i.test(cmd)) fallbackPayload = { intent: "note", note: cmd.replace(/^(?:запомни|сохрани заметку|заметка:|идея:)\s*/i, "") };
   else if (isWebsiteResearchRequest(cmd)) fallbackPayload = { intent: "research_website", website_query: cmd };
   else if (fallbackHomework) fallbackPayload = { intent: "add_homework", homework: [{ subject: fallbackSubject, title: cmd, desc: "", due: inferDate(cmd, today) }] };
-  else if (eventLike || hasSpokenTimeRange) fallbackPayload = { intent: "add_event", tasks: [], events: [{ title: guessEventTitle(cmd), type: guessEventTitle(cmd), date: inferDate(cmd, today), time: timeRange?.start || inferTime(cmd), endTime: timeRange?.end || "" }] };
+  else if (eventLike || hasSpokenTimeRange) fallbackPayload = { intent: "add_event", tasks: [], events: [{ title: extractEventTitle(cmd) || guessEventTitle(cmd), type: inferEventType(cmd), date: inferDate(cmd, today), time: timeRange?.start || inferTime(cmd), endTime: timeRange?.end || "" }] };
   else if (/^(?:сдать|сделать|подготовить|купить|позвонить|отправить|оплатить|заказать|проверить|прочитать|написать|выполнить|закончить|повторить|переписать|переделать|доделать|решить|выучить|убрать|забрать|отнести|сходить|съездить)\b/i.test(cmd) || /\b(?:мне нужно|мне надо|надо не забыть|поставь задачу|добавь задачу)\b/i.test(cmd)) fallbackPayload = { intent: "add", tasks: [{ title: cmd, desc: inferTime(cmd) ? "Время дедлайна: " + inferTime(cmd) : "", space: fallbackSpace, cat: guessCategory(fallbackSpace), due: inferDate(cmd, today), prio: 1 }] };
   else fallbackPayload = { intent: "chat", reply: "Похоже, ты хочешь просто обсудить это, а не записать задачу. Сейчас ИИ временно недоступен, поэтому не буду ничего добавлять в MYDAY наугад. Попробуй ещё раз чуть позже." };
   // Deterministic parser for rotating work shifts. This must run before generic event parsing:
@@ -925,12 +965,12 @@ async function handleText(chatId: number, userId: number, text: string) {
     const namedTitle = cmd.match(/(?:называется|под\s+названием|название)\s*[«"']?(.+?)[»"']?$/i)?.[1]?.trim();
     const aiEvent = Array.isArray(payload.events) && payload.events.length ? payload.events[0] : {};
     const aiTitle = String(aiEvent.title || payload.title || "").trim();
-    const title = namedTitle || (aiTitle && !/^(?:событие|занятие|пара)$/i.test(aiTitle) ? aiTitle : guessEventTitle(cmd));
+    const title = namedTitle || extractEventTitle(cmd) || (aiTitle && !/^(?:событие|занятие|пара)$/i.test(aiTitle) ? aiTitle : guessEventTitle(cmd));
     payload.intent = "add_event";
     payload.events = [{
       ...aiEvent,
       title,
-      type: String(aiEvent.type || "Занятие"),
+      type: inferEventType(cmd),
       date: inferDate(cmd, today) || (validDate(aiEvent.date) ? aiEvent.date : ""),
       time: timeRange.start,
       endTime: timeRange.end
@@ -946,13 +986,13 @@ async function handleText(chatId: number, userId: number, text: string) {
 
   const candidateEvent = Array.isArray(payload.events) && payload.events.length ? payload.events[0] : {};
   const candidateDate = inferDate(cmd, today) || (validDate(candidateEvent.date) ? candidateEvent.date : "");
-  const candidateRange = timeRange || (validTime(candidateEvent.time) ? { start: candidateEvent.time, end: validTime(candidateEvent.endTime) ? candidateEvent.endTime : "" } : null);
+  const candidateRange = timeRange || (validTime(candidateEvent.time) ? { start: candidateEvent.time, end: validTime(candidateEvent.endTime) ? candidateEvent.endTime : "" } : (validTime(inferTime(cmd)) ? { start: inferTime(cmd), end: "" } : null));
   if (eventLike && (payload.intent === "add_event" || payload.intent === "clarify") && (!candidateDate || !candidateRange?.start)) {
     const aiTitle = String(candidateEvent.title || payload.title || "").trim();
-    const title = fallbackSubject || (aiTitle && !/^(?:событие|занятие|пара)$/i.test(aiTitle) ? aiTitle : guessEventTitle(cmd));
-    p.data.botState = { ...(p.data.botState || {}), pending: { kind: "event_details", title: String(title || "Занятие"), date: candidateDate, time: candidateRange?.start || "", endTime: candidateRange?.end || "", createdAt: Date.now() } };
+    const title = extractEventTitle(cmd) || fallbackSubject || (aiTitle && !/^(?:событие|занятие|пара)$/i.test(aiTitle) ? aiTitle : guessEventTitle(cmd));
+    p.data.botState = { ...(p.data.botState || {}), pending: { kind: "event_details", title: String(title || "Событие"), type: inferEventType(cmd), date: candidateDate, time: candidateRange?.start || "", endTime: candidateRange?.end || "", createdAt: Date.now() } };
     await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, !candidateDate ? "На какой день поставить «" + escapeHtml(title) + "»?" : "Во сколько будет пара по " + escapeHtml(title) + "?");
+    await send(chatId, !candidateDate ? "На какой день поставить событие «" + escapeHtml(title) + "»?" : "Во сколько будет «" + escapeHtml(title) + "»?");
     return;
   }
   if ((payload.intent === "add_event" || (eventLike && (hasSpokenTimeRange || payload.intent === "clarify"))) && !inferDate(cmd, today) && !(Array.isArray(payload.events) && payload.events.some((x: AnyRecord) => validDate(x.date)))) {
@@ -1109,15 +1149,15 @@ async function handleText(chatId: number, userId: number, text: string) {
       if (!date) continue;
       const time = validTime(x.time) ? x.time : (timeRange?.start || inferTime(cmd));
       const endTime = validTime(x.endTime) ? x.endTime : (timeRange?.end || "");
-      const title = String(x.title || (/работ|смен/i.test(cmd) ? "Работа" : cmd)).trim().slice(0, 240);
+      const title = (extractEventTitle(cmd) || String(x.title || (/работ|смен/i.test(cmd) ? "Работа" : cmd))).trim().slice(0, 240);
       const isWorkEvent = /работ|смен/i.test(title) || /работ|смен/i.test(String(x.type || ""));
-      const isLesson = !isWorkEvent && (/пар|заняти|лекци|семинар/i.test(cmd) || /^(?:пара|занятие|лекция|семинар)$/i.test(String(x.type || "")));
+      const isLesson = !isWorkEvent && !/не\s+(?:пара|занятие)/i.test(cmd) && /пар[а-я]*|занят[а-я]*|лекци[а-я]*|семинар[а-я]*/i.test(cmd);
       if (isLesson && validTime(time) && validTime(endTime)) {
         const duplicate = p.data.exc.some((old: AnyRecord) => old.date === date && old.type === "add" && String(old.o?.subj || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && String(old.o?.s || "") === time && String(old.o?.e || "") === endTime);
         if (!duplicate) createdLessons.push({ date, id: uid(), type: "add", o: { s: time, e: endTime, room: "", subj: title } });
       } else {
         const duplicate = p.data.events.some((old: AnyRecord) => String(old.title || "").toLocaleLowerCase("ru") === title.toLocaleLowerCase("ru") && old.date === date && String(old.time || "") === time && String(old.endTime || "") === endTime);
-        if (!duplicate) createdEvents.push({ id: uid(), title, type: String(x.type || "Событие"), date, time, endTime });
+        if (!duplicate) createdEvents.push({ id: uid(), title, type: inferEventType(cmd), date, time, endTime });
       }
     }
     if (!createdEvents.length && !createdLessons.length) { await send(chatId, "Такая запись уже есть в MYDAY. Дубликат не создавал."); return; }
