@@ -553,6 +553,11 @@ function App() {
         <button className="sync-retry" type="button" onClick={() => void requestNotifications()}>Разрешить уведомления</button>
       </section>
       <section className="settings-card">
+        <div className="section-heading"><div><h2>Документы и импорт</h2><p>Расписание, задания и учебные материалы</p></div></div>
+        <div className="settings-footnote">Загрузи PDF или фотографию. MYDAY распознает текст, подготовит предложения по расписанию и задачам, а ты выберешь, что сохранить.</div>
+        <button className="sync-retry" type="button" onClick={() => { window.location.href = "../ocr.html?from=next"; }}><BookOpen size={15} /> Разобрать документ</button>
+      </section>
+      <section className="settings-card">
         <div className="section-heading"><div><h2>Резервная копия</h2><p>Сохранить или восстановить данные MYDAY</p></div></div>
         <div className="settings-footnote">Экспорт включает задачи, расписание, предметы, домашние задания, события и настройки.</div>
         <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
