@@ -40,6 +40,7 @@ const server = http.createServer((req,res) => {
   let revision = 7;
   const saves = [];
   const cloudRequests = [];
+  let delayFirstCloudLoad = true;
   const browserDiagnostics = [];
   try {
     await page.route('https://telegram.org/**',route=>route.fulfill({
@@ -53,6 +54,9 @@ const server = http.createServer((req,res) => {
       }
       const body=route.request().postDataJSON();
       if(body.action==='load'){
+        // Keep the first authenticated read in flight long enough to simulate a user edit
+        // while startup is still waiting for the Telegram profile.
+        if(delayFirstCloudLoad){delayFirstCloudLoad=false;await new Promise(resolve=>setTimeout(resolve,700));}
         return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({data:remoteData,revision})});
       }
       if(body.action==='save'){
@@ -69,10 +73,15 @@ const server = http.createServer((req,res) => {
     });
     await page.goto('http://127.0.0.1:4174/',{waitUntil:'domcontentloaded'});
     await page.locator('#app .page-title').waitFor({timeout:10000});
+    // Simulate a genuine local edit before the initial cloud response returns.
+    await page.evaluate(()=>{
+      S.tasks.push({id:'local-during-load',title:'Local edit during cloud load',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
     try {
       await page.waitForFunction(id=>{
         const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
-        return profile?.tasks?.some(task=>task.title==='Task from Telegram');
+        return profile?.tasks?.some(task=>task.title==='Task from Telegram') && profile?.tasks?.some(task=>task.title==='Local edit during cloud load');
       },userId,{timeout:10000});
     } catch (error) {
       const state=await page.evaluate(id=>({profile:localStorage.getItem('myday2:user:'+id),legacy:localStorage.getItem('myday2'),status:document.querySelector('[data-cloud-status]')?.textContent||'',telegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)}),userId);
@@ -86,7 +95,7 @@ const server = http.createServer((req,res) => {
       save();
     });
     await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing,{timeout:10000});
-    if(!saves.length || !saves.some(item=>item.data.tasks.some(task=>task.title==='Task from Mini App'))){
+    if(!saves.length || !saves.some(item=>item.data.tasks.some(task=>task.title==='Task from Mini App') && item.data.tasks.some(task=>task.title==='Task from Telegram') && item.data.tasks.some(task=>task.title==='Local edit during cloud load'))){
       throw new Error('Mini App changes were not written to the cloud profile');
     }
 
