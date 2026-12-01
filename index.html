@@ -220,7 +220,7 @@ function mergeProfileArray(latest,incoming,base,path){
  for(const item of incoming){
   const key=profileMergeItemKey(item,path),baseItem=baseByKey.get(key),latestItem=latestByKey.get(key);
   if(baseItem===undefined){if(latestItem===undefined)result.push(item);continue}
-  if(latestItem===undefined){result.push(item);continue}
+  if(latestItem===undefined){if(!sameProfileValue(item,baseItem))result.push(item);continue}
   const merged=mergeProfileValue(latestItem,item,baseItem,path+'[]'),index=result.findIndex(entry=>profileMergeItemKey(entry,path)===key);
   if(index>=0)result[index]=merged
  }
