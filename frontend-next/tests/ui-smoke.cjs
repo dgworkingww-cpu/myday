@@ -3,6 +3,7 @@ const { chromium, webkit } = require("playwright");
 
 const port = process.env.BROWSER === "webkit" ? 4176 : 4175;
 const baseUrl = "http://127.0.0.1:" + port;
+let previewOutput = "";
 const userId = 42424242;
 const cloudUrl = "https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync";
 const pad = (n) => String(n).padStart(2, "0");
@@ -24,7 +25,7 @@ async function waitForCondition(predicate, message) {
 
 async function waitForServer(child) {
   for (let i = 0; i < 80; i += 1) {
-    if (child.exitCode !== null) throw new Error("Vite preview exited before starting");
+    if (child.exitCode !== null) throw new Error("Vite preview exited before starting. Output: " + previewOutput);
     try {
       const response = await fetch(baseUrl + "/myday/next/");
       if (response.ok) return;
@@ -62,9 +63,11 @@ async function waitForServer(child) {
   };
   let revision = 4;
   const cloudActions = [];
-  const preview = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
-    cwd: __dirname + "/..", stdio: "ignore",
+  const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+    cwd: __dirname + "/..", stdio: ["ignore", "pipe", "pipe"],
   });
+  preview.stdout.on("data", (chunk) => { previewOutput += chunk.toString(); });
+  preview.stderr.on("data", (chunk) => { previewOutput += chunk.toString(); });
   const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
   const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
@@ -172,6 +175,11 @@ async function waitForServer(child) {
   } finally {
     await context.close();
     await browser.close();
-    preview.kill("SIGTERM");
+    if (preview.exitCode === null && preview.signalCode === null) {
+      const stopped = new Promise((resolve) => preview.once("close", resolve));
+      preview.kill("SIGTERM");
+      await Promise.race([stopped, new Promise((resolve) => setTimeout(resolve, 2500))]);
+      if (preview.exitCode === null && preview.signalCode === null) preview.kill("SIGKILL");
+    }
   }
 })().catch((error) => { console.error(error); process.exitCode = 1; });
