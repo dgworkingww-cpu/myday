@@ -220,6 +220,31 @@ const server = http.createServer((req,res) => {
     await advanced.locator('summary').click();
     await page.locator('.advanced-content').waitFor();
     if (!(await page.locator('.advanced-content').isVisible())) throw new Error('Advanced settings did not expand');
+    for (const width of [320,360,390,430]) {
+      await page.setViewportSize({width,height:844});
+      const layout = await page.evaluate(() => {
+        const panel=document.querySelector('.advanced-disclosure');
+        const content=document.querySelector('.advanced-content');
+        const controls=[...content.querySelectorAll('input,select,.advanced-actions button')];
+        const bounds=controls.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}});
+        return {panel:panel.getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,bounds};
+      });
+      if(layout.scroll>width || layout.panel.left<0 || layout.panel.right>width+1 || layout.bounds.some(b=>b.left<0 || b.right>width+1 || b.width<24)) {
+        throw new Error('Advanced settings overflow at '+width+'px: '+JSON.stringify(layout));
+      }
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#ui-accent').selectOption('1');
+    if(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim())!=='#9180c8') {
+      throw new Error('The lavender accent did not apply');
+    }
+    await page.locator('#ui-accent').selectOption('0');
+    await page.locator('#ui-morning').fill('09:15');
+    await page.locator('#ui-morning').dispatchEvent('change');
+    await page.locator('#ui-delay').fill('35');
+    await page.locator('#ui-delay').dispatchEvent('change');
+    const settingsState=await page.evaluate(()=>({morning:S.settings.morning,hwDelay:S.settings.hwDelay}));
+    if(settingsState.morning!=='09:15' || settingsState.hwDelay!==35) throw new Error('Advanced setting controls did not save their values: '+JSON.stringify(settingsState));
     await advanced.locator('summary').click();
 
     // Exercise the rebuilt secondary screens from the More tab.
@@ -282,10 +307,14 @@ const server = http.createServer((req,res) => {
           const r=el.getBoundingClientRect();
           return {left:r.left,right:r.right,width:r.width};
         });
+        const timeFields=[...sheet.querySelectorAll('.time-fields input')].map(el=>{
+          const r=el.getBoundingClientRect();
+          return {left:r.left,right:r.right,width:r.width};
+        });
         const s=sheet.getBoundingClientRect();
-        return {sheet:{left:s.left,right:s.right,width:s.width},fields,scroll:document.documentElement.scrollWidth};
+        return {sheet:{left:s.left,right:s.right,width:s.width},fields,timeFields,scroll:document.documentElement.scrollWidth};
       });
-      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80)) {
+      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80) || bounds.timeFields.length!==2 || bounds.timeFields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<100)) {
         throw new Error('Lesson editor fields overflow at '+width+'px: '+JSON.stringify(bounds));
       }
     }
