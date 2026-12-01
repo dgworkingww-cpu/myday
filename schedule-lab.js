@@ -247,7 +247,7 @@
   function calendarItems(date) {
     const out=[],d=fromIso(date),L=lessons(d);
     L.forEach(x=>out.push({title:x.subj,meta:'Учёба · '+x.s+'–'+x.e+(x.room?' · '+x.room:'' )}));
-    if(S.workConfig&&S.workConfig.mode==='rotation'){const shift=workShiftForDate(date);if(shift)out.push({title:shift.subj,meta:'Работа · '+shift.s+'–'+shift.e})}else{[...((((S.sched||{}).workDates||{})[date]||[]),...((((S.sched||{}).work||{})[d.getDay()]||[]))].forEach(x=>out.push({title:x.subj,meta:'Работа · '+x.s+'–'+x.e}))}
+    if(S.workConfig&&S.workConfig.mode==='rotation'){const shift=workShiftForDate(date);if(shift)out.push({title:shift.subj,meta:'Работа · '+shift.s+'–'+shift.e})}else{[...(((S.sched||{}).workDates||{})[date]||[]),...(((S.sched||{}).work||{})[d.getDay()]||[])].forEach(x=>out.push({title:x.subj,meta:'Работа · '+x.s+'–'+x.e}))}
     S.tasks.filter(x=>x.due===date&&x.status!==2).forEach(x=>out.push({title:x.title,meta:(x.space==='work'?'Работа':'Задача')+(x.cat?' · '+x.cat:'')}));
     S.hw.filter(x=>x.due===date&&x.status!==2).forEach(x=>out.push({title:subj(x.subj)+': '+x.title,meta:'Домашнее задание'}));
     (S.events||[]).filter(x=>x.date===date).forEach(x=>out.push({title:x.title,meta:x.type||'Событие'}));
