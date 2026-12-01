@@ -22,3 +22,26 @@ export function extractEventTitle(text: string): string {
   if (!title) return "";
   return title.charAt(0).toLocaleUpperCase("ru") + title.slice(1);
 }
+
+/** Returns weekly work entries plus date-scoped overrides for one calendar day. */
+export function workItemsForDate(data: Record<string, any>, date: string): Record<string, any>[] {
+  const day = new Date(date + "T12:00:00Z").getUTCDay();
+  const schedule = data?.sched || {};
+  const weekly = Array.isArray(schedule.work?.[day]) ? schedule.work[day] : [];
+  const dated = Array.isArray(schedule.workDates?.[date]) ? schedule.workDates[date] : [];
+  const seen = new Set<string>();
+  return [...weekly, ...dated]
+    .filter((item) => item && typeof item === "object")
+    .filter((item) => {
+      const signature = [item.subj, item.s, item.e, item.room, item.teacher]
+        .map((value) => String(value || "").trim().toLocaleLowerCase("ru"))
+        .join("|");
+      const idKey = item.id == null || item.id === "" ? "" : "id:" + String(item.id);
+      const contentKey = "content:" + signature;
+      if ((idKey && seen.has(idKey)) || seen.has(contentKey)) return false;
+      if (idKey) seen.add(idKey);
+      seen.add(contentKey);
+      return true;
+    })
+    .sort((a, b) => String(a.s || "").localeCompare(String(b.s || "")));
+}
