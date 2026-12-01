@@ -128,6 +128,8 @@ async function waitForServer(child) {
       return Object.values(profile.sched?.odd || {}).some((items) => Array.isArray(items) && items.some((item) => item.subj === "Тестовая новая пара"));
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "New study lesson was not synchronized into the active lower-week bucket");
+    await page.getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "Study lesson deletion did not synchronize");
 
     await page.locator(".schedule-space-switch button").nth(1).click();
     await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
@@ -142,6 +144,8 @@ async function waitForServer(child) {
     }, todayKey, { timeout: 8000 });
     await waitForCondition(() => remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift did not reach cloud profile");
     if (Object.values(remoteData.sched.work || {}).flat().some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift leaked into weekly schedule");
+    await page.getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift deletion did not synchronize");
 
     await page.locator(".schedule-space-switch button").nth(0).click();
     await page.getByRole("button", { name: "Добавить предмет" }).click();
@@ -196,6 +200,11 @@ async function waitForServer(child) {
       return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
+    const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
+    await smokeTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
+    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    await smokeTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await page.getByRole("button", { name: /Событие/ }).click();
