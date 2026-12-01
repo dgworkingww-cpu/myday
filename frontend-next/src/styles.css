@@ -181,3 +181,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.sync-retry { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--accent-strong); background: color-mix(in srgb, var(--accent-soft) 65%, transparent); font-size: 10px; font-weight: 650; cursor: pointer; }
+.sync-retry:disabled { opacity: .55; cursor: wait; }
