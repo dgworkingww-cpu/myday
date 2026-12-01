@@ -153,7 +153,7 @@ jobs:
           menu_response="$(curl --fail --silent --show-error \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" \
             -H 'Content-Type: application/json' \
-            --data '{"menu_button":{"type":"web_app","text":"Открыть MYDAY","web_app":{"url":"https://dgworkingww-cpu.github.io/myday/?v=20261201.10"}}}')"
+            --data '{"menu_button":{"type":"web_app","text":"Открыть MYDAY","web_app":{"url":"https://dgworkingww-cpu.github.io/myday/?v=20261201.11"}}}')"
           echo "$menu_response" | jq -e '.ok == true' >/dev/null
           commands_response="$(curl --fail --silent --show-error \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setMyCommands" \
