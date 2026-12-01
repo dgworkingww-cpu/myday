@@ -29,7 +29,7 @@ function mydayIcon(name, size) {
 }
 
 function mydayHeader(title, subtitle, actions, plain) {
-  const tools = actions === false ? '' : '<div class="page-actions"><button class="icon-btn" type="button" aria-label="Поиск" onclick="search()">' + mydayIcon('search') + '</button><button class="icon-btn" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></div>';
+  const tools = actions === false ? '' : '<div class="page-actions"><button class="icon-btn" type="button" aria-label="Поиск" onclick="search()">' + mydayIcon('search') + '</button><button class="icon-btn" type="button" aria-label="Быстрое добавление" onclick="window.MYDAY_OPEN_QUICK_ADD()">' + mydayIcon('plus') + '</button></div>';
   return '<header class="page-top"><div class="page-top-copy"><h1 class="page-title' + (plain ? ' plain' : '') + '">' + title + '</h1>' + (subtitle ? '<p class="page-sub">' + subtitle + '</p>' : '') + '</div>' + tools + '</header>';
 }
 
@@ -113,7 +113,7 @@ window.vToday = function () {
   const currentLesson = L.find(item => toMinute(item.s) <= minute && minute < toMinute(item.e));
   const nowCard = mydayNowCard(L, currentLesson, minute);
   return '<main class="page today-page">' +
-    '<header class="page-top today-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + ' ' + e(month) + '</h1><p class="today-summary">' + (summary || 'Твой день, без лишнего шума') + '</p></div>' + progressMarkup + '<button class="icon-btn today-capture" type="button" aria-label="Быстрая запись" onclick="capture()">' + mydayIcon('plus') + '</button></header>' +
+    '<header class="page-top today-top"><div class="page-top-copy"><p class="eyebrow">' + e(weekday) + ' · ' + e(wkName(wk())) + '</p><h1 class="page-title">' + dayNum + ' ' + e(month) + '</h1><p class="today-summary">' + (summary || 'Твой день, без лишнего шума') + '</p></div>' + progressMarkup + '<button class="icon-btn today-capture" type="button" aria-label="Быстрое добавление" onclick="window.MYDAY_OPEN_QUICK_ADD()">' + mydayIcon('plus') + '</button></header>' +
     nowCard + '<section class="section today-section">' + mydaySection('Расписание', L.length ? ruCount(L.length, 'занятие', 'занятия', 'занятий') : 'Свободный день', '<button class="text-link" type="button" onclick="go(\'sched\')">Весь план</button>') +
     (L.length ? mydayLessons(L, currentLesson, l => 'lessonDay(\'' + l.id + '\',\'' + t + '\')') : '<p class="quiet-line">Занятий нет</p>') + excRows(t) + '</section>' +
     '<section class="section today-section">' + mydaySection('Задачи', taskList.length ? ruCount(taskList.length, 'открытое дело', 'открытых дела', 'открытых дел') : 'На сегодня всё чисто', '<button class="text-link" type="button" onclick="go(\'tasks\')">Все задачи</button>') +
@@ -231,7 +231,7 @@ window.vMore = function () {
   if (st === 'inbox') {
     return '<main class="page">' + mydayHeader('Идеи и заметки', 'Сначала записать, разобрать потом', false, true) +
       (S.inbox.length ? '<div class="task-list">' + S.inbox.map((n, i) => '<div class="task-item"><span class="settings-icon">' + mydayIcon('inbox', 16) + '</span><button class="task-main" type="button" onclick="toTask(' + i + ')"><span class="task-title">' + e(n.text) + '</span><span class="task-meta">' + e(n.d || 'без даты') + ' · сделать задачей</span></button><button class="icon-btn" type="button" aria-label="Удалить заметку" onclick="S.inbox.splice(' + i + ',1);save();render()">' + mydayIcon('close', 15) + '</button></div>').join('') + '</div>' : mydayEmpty('Входящие пусты', 'Быстрая запись сохранит мысль, не превращая её в обязательство.')) +
-      '<div class="schedule-actions"><button class="btn" type="button" onclick="capture()">Записать</button><button class="btn g" type="button" onclick="st=null;render()">Настройки</button></div></main>';
+      '<div class="schedule-actions"><button class="btn" type="button" onclick="window.MYDAY_OPEN_QUICK_ADD()">Записать</button><button class="btn g" type="button" onclick="st=null;render()">Настройки</button></div></main>';
   }
   if (st === 'uni') {
     const u = S.uni || {};
@@ -441,14 +441,15 @@ window.close_ = function () {
   }, 180);
 };
 
-window.addLessonToday = function () {
-  // Replace the quick-action sheet directly. Closing it first created a timing race
-  // with the next dialog on slower Telegram/iOS devices.
+window.MYDAY_ADD_LESSON_TODAY = function () {
+  // Use a namespaced global action so Telegram's WebView cannot resolve an older
+  // same-named handler from the legacy app layer.
   schedSpace = 'study';
   sd = new Date().getDay();
   st = wk();
   lessonForm(wk());
 };
+window.addLessonToday = window.MYDAY_ADD_LESSON_TODAY;
 
 window.openCaptureForm = function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -458,9 +459,10 @@ window.openCaptureForm = function () {
   if (kind) kind.value = 'i';
 };
 
-window.capture = function () {
-  sheet('<h1>Добавить в MYDAY</h1><p class="page-sub">Выбери, что нужно записать. Пара попадёт в расписание на сегодня.</p><div class="quick-add-actions"><button class="btn" type="button" style="width:100%;margin-bottom:8px" onclick="addLessonToday()">＋ Добавить пару</button><button class="btn g" type="button" style="width:100%;margin-bottom:8px" onclick="close_();setTimeout(function(){taskForm()},210)">＋ Добавить задачу</button><button class="btn g" type="button" style="width:100%" onclick="close_();setTimeout(function(){openCaptureForm()},210)">＋ Записать заметку</button></div>');
+window.MYDAY_OPEN_QUICK_ADD = function () {
+  sheet('<h1>Добавить в MYDAY</h1><p class="page-sub">Выбери, что нужно записать. Пара попадёт в расписание на сегодня.</p><div class="quick-add-actions"><button class="btn" type="button" style="width:100%;margin-bottom:8px" onclick="window.MYDAY_ADD_LESSON_TODAY()">＋ Добавить пару</button><button class="btn g" type="button" style="width:100%;margin-bottom:8px" onclick="close_();setTimeout(function(){taskForm()},210)">＋ Добавить задачу</button><button class="btn g" type="button" style="width:100%" onclick="close_();setTimeout(function(){openCaptureForm()},210)">＋ Записать заметку</button></div>');
 };
+window.capture = window.MYDAY_OPEN_QUICK_ADD;
 
 window.MYDAY_APPLE_UI_PENDING = false;
 window.render();
