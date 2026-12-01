@@ -202,7 +202,7 @@ const server = http.createServer((req,res) => {
         await page.locator('#nav button').nth(tab).click();
         await page.locator('#app .page-title').waitFor();
         const m=await page.evaluate(()=>({
-          viewport:innerWidth,viewportHeight:innerHeight,
+          viewport:window.innerWidth,viewportHeight:innerHeight,
           document:document.documentElement.scrollWidth,body:document.body.scrollWidth,
           appLeft:Math.round(document.querySelector('#app').getBoundingClientRect().left),
           appRight:Math.round(document.querySelector('#app').getBoundingClientRect().right),
@@ -322,7 +322,7 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/Календарь/}).click();
     await page.locator('.calendar-grid').nth(1).waitFor();
     if(!(await page.locator('#app .page-title').innerText()).includes('Календарь')) throw new Error('Calendar screen did not open');
-    const calendarNav=await page.locator('#nav').evaluate(el=>{const r=el.getBoundingClientRect(),buttons=[...el.querySelectorAll('button')].map(b=>{const x=b.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}});return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,viewport:innerWidth,buttons,scroll:document.documentElement.scrollWidth}});
+    const calendarNav=await page.locator('#nav').evaluate(el=>{const r=el.getBoundingClientRect(),buttons=[...el.querySelectorAll('button')].map(b=>{const x=b.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}});return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,viewport:window.innerWidth,buttons,scroll:document.documentElement.scrollWidth}});
     if(calendarNav.buttons.length!==5||calendarNav.scroll>calendarNav.viewport||calendarNav.left<4||calendarNav.right>calendarNav.viewport-4||calendarNav.buttons.some(b=>b.left<calendarNav.left||b.right>calendarNav.right||b.width<40||b.height<42)) throw new Error('Bottom navigation is misaligned on Calendar: '+JSON.stringify(calendarNav));
     await page.locator('#nav button').first().click();
     await page.getByRole('button',{name:'Быстрое добавление'}).click();
@@ -345,7 +345,7 @@ const server = http.createServer((req,res) => {
 
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
-    const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+    const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
     if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>afterMotion.viewport+1||afterMotion.scroll>afterMotion.viewport) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
     // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
@@ -409,7 +409,7 @@ const server = http.createServer((req,res) => {
       const taskLayout=await page.evaluate(()=>{
         const root=document.querySelector('#app'),selectors=['.task-overview','.segmented','#task-cat','.task-list','.task-item'];
         const boxes=selectors.map(selector=>{const el=root.querySelector(selector);if(!el)return {selector,missing:true};const r=el.getBoundingClientRect();return {selector,left:r.left,right:r.right,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}});
-        return {viewport:innerWidth,scroll:document.documentElement.scrollWidth,boxes};
+        return {viewport:window.innerWidth,scroll:document.documentElement.scrollWidth,boxes};
       });
       if(taskLayout.scroll>width || taskLayout.boxes.some(b=>!b.missing&&(b.left<0||b.right>width+1||b.scrollWidth>b.clientWidth+2))) throw new Error('Task layout is misaligned at '+width+'px: '+JSON.stringify(taskLayout));
     }
