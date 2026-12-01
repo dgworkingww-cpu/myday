@@ -282,10 +282,8 @@ async function alignLocalCache(data,revision){
  const snapshot=JSON.stringify(data);
  try{
   localStorage.setItem("myday2:user:"+userId,snapshot);
-  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(snapshot));
-  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
-  localStorage.setItem("myday2:sync-base:"+userId,hash);
-  localStorage.setItem("myday2:sync-revision:"+userId,String(revision));
+  localStorage.setItem("myday2:user:"+userId+":sync-base",snapshot);
+  localStorage.setItem("myday2:user:"+userId+":sync-revision",String(revision));
  }catch(err){console.warn("MYDAY local cache alignment skipped:",err)}
 }
 async function saveSelected(){
@@ -342,7 +340,7 @@ async function saveSelected(){
  }catch(err){$("saveStatus").textContent=err&&err.message||"Не удалось сохранить. Данные не удалены, можно повторить попытку.";$("saveStatus").className="status error";$("save").disabled=false}
  finally{$("discard").disabled=false}
 }
-$("back").addEventListener("click",()=>{window.location.href="./index.html"});
+$("back").addEventListener("click",()=>{window.location.href=new URLSearchParams(location.search).get("from")==="next"?"./next/":"./index.html"});
 $("file").addEventListener("change",showFile);
 $("extract").addEventListener("click",extractText);
 $("cancel").addEventListener("click",()=>{cancelRequested=true;if(activeWorker){try{activeWorker.terminate()}catch(_){}}status("Останавливаю обработку…")});
