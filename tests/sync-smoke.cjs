@@ -75,9 +75,11 @@ const server = http.createServer((req,res) => {
         return profile?.tasks?.some(task=>task.title==='Task from Telegram');
       },userId,{timeout:10000});
     } catch (error) {
-      const state=await page.evaluate(id=>({profile:localStorage.getItem('myday2:user:'+id),legacy:localStorage.getItem('myday2'),status:document.querySelector('[data-cloud-status]')?.textContent||'',telegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)}),userId);
+      const state=await page.evaluate(id=>({profile:localStorage.getItem('myday:user:'+id),legacy:localStorage.getItem('myday2'),status:document.querySelector('[data-cloud-status]')?.textContent||'',telegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)}),userId);
       throw new Error('Initial cloud profile was not loaded. State='+JSON.stringify(state)+' requests='+JSON.stringify(cloudRequests)+' diagnostics='+JSON.stringify(browserDiagnostics)+'; '+error.message);
     }
+    if(saves.length) throw new Error('The local seed profile was uploaded before the initial cloud profile finished loading: '+JSON.stringify(saves.map(x=>({revision:x.expectedRevision,tasks:x.data?.tasks?.length||0}))));
+    if(cloudRequests.filter(x=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}}).length!==1) throw new Error('Initial cloud load should happen exactly once before local edits');
 
     await page.evaluate(()=>{
       S.tasks.push({id:'miniapp-task-1',title:'Task from Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
