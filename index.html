@@ -202,16 +202,30 @@ async function setCloudBase(snapshot,revision){
 }
 async function cloudPush(){
  if(!cloudReady||!cloudConfigured||!tgInitData||cloudConflict)return false;
- const snapshot=JSON.stringify(S);
- try{
-  const result=await cloudRequest('save',JSON.parse(snapshot),cloudRevision);
-  if(result.conflict){setCloudConflict(result.data,result.revision);render();return false}
-  cloudRevision=Number(result.revision)||cloudRevision+1;
-  await setCloudBase(snapshot,cloudRevision);
-  if(JSON.stringify(S)===snapshot){cloudDirty=false;cloudStatus='Синхронизация включена'}
-  else{cloudDirty=true;cloudStatus='Сохраняю последние изменения…'}
-  updateCloudStatus();return true;
- }catch(err){console.warn('MYDAY cloud save:',err);cloudDirty=true;cloudStatus='Ошибка синхронизации: '+err.message;updateCloudStatus();return false}
+ for(let attempt=0;attempt<3;attempt++){
+  const snapshot=JSON.stringify(S);
+  try{
+   const result=await cloudRequest('save',JSON.parse(snapshot),cloudRevision);
+   if(result.conflict){
+    // Telegram bot and Mini App can write within the same second. Merge
+    // independent changes and retry against the newest cloud revision rather
+    // than stopping sync at a conflict screen on the first collision.
+    const remoteRevision=Number(result.revision);
+    S=mergeUnbasedProfiles(S,result.data||{});
+    localStorage.setItem(localStoreKey,JSON.stringify(S));
+    cloudRevision=Number.isFinite(remoteRevision)?remoteRevision:cloudRevision;
+    cloudDirty=true;cloudStatus='Объединяю изменения бота и приложения…';updateCloudStatus();
+    if(attempt<2)continue;
+    setCloudConflict(result.data||{},cloudRevision);render();return false;
+   }
+   cloudRevision=Number(result.revision)||cloudRevision+1;
+   await setCloudBase(snapshot,cloudRevision);
+   if(JSON.stringify(S)===snapshot){cloudDirty=false;cloudStatus='Синхронизация включена'}
+   else{cloudDirty=true;cloudStatus='Сохраняю последние изменения…'}
+   updateCloudStatus();return true;
+  }catch(err){console.warn('MYDAY cloud save:',err);cloudDirty=true;cloudStatus='Ошибка синхронизации: '+err.message;updateCloudStatus();return false}
+ }
+ return false;
 }
 function queueCloudSave(delay=900){
  if(!cloudReady||!cloudConfigured||!tgInitData||cloudConflict)return;
