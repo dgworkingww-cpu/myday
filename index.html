@@ -629,6 +629,9 @@ function capSave(){const v=$('#cq').value.trim();if(!v){toast('Напиши хо
 
 function notify(title,body){try{if(!('Notification' in window)||Notification.permission!='granted')return false;const opts={body,tag:'myday-'+title,renotify:false};if('serviceWorker' in navigator&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,opts)).catch(()=>{try{new Notification(title,opts)}catch(_){}})}else new Notification(title,opts);return true}catch(_){return false}}
 function tick(){
+ // Do not let startup reminders mutate the local seed before the authenticated cloud profile arrives.
+ // Otherwise initCloud() can mistake this background write for a user edit and upload an empty profile.
+ if(tgInitData&&cloudConfigured&&!cloudReady)return;
  if(window.MYDAY_LAB&&window.MYDAY_LAB.syncToday)window.MYDAY_LAB.syncToday();
  const n=new Date(),t=today(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),F=S.fired;
  const N={study:true,work:true,personal:true,...(S.settings.notifications||{})};
