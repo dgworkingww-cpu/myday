@@ -422,6 +422,7 @@ const server = http.createServer((req,res) => {
     await page.setViewportSize({width:390,height:844});
 
     await page.locator('#nav button').nth(1).click();
+    await page.locator('.schedule-space-switch button').first().click();
     await page.getByRole('button',{name:/Добавить занятие/}).click();
     const lessonSheet=page.locator('#ov .sheet');
     await lessonSheet.waitFor();
