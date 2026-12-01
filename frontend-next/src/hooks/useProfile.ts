@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CloudSyncError, getLocalProfileKey, isCloudAvailable, loadCloudProfile, saveCloudProfile } from "../platform/cloud";
-import { createEmptyProfile, mergeProfileChanges, normalizeProfile, type MydayProfile } from "../types/profile";
+import { createEmptyProfile, hasMeaningfulProfileData, mergeProfileChanges, normalizeProfile, type MydayProfile } from "../types/profile";
 
 type SyncState = "loading" | "synced" | "local" | "syncing" | "error";
 const baseKey = () => getLocalProfileKey() + ":sync-base";
@@ -23,12 +23,7 @@ function readBase(): MydayProfile {
   } catch { return createEmptyProfile(); }
 }
 
-function hasMeaningfulData(profile: MydayProfile): boolean {
-  return profile.tasks.length > 0 || profile.hw.length > 0 || profile.subjects.length > 0 ||
-    profile.events.length > 0 || Object.keys(profile.sched.odd).length > 0 ||
-    Object.keys(profile.sched.even).length > 0 || Object.keys(profile.sched.work).length > 0;
-}
-
+const hasMeaningfulData = hasMeaningfulProfileData;
 export function useProfile() {
   const [profile, setProfile] = useState<MydayProfile>(() => readLocal());
   const [syncState, setSyncState] = useState<SyncState>("loading");
