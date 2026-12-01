@@ -54,6 +54,14 @@ Deno.test("bot deletions apply without deleting a record changed concurrently", 
   assertEquals(merged.events[0].title, "Параллельное изменение");
 });
 
+Deno.test("separate notes with identical text keep distinct stable ids", () => {
+  const base = { inbox: [] as Array<{ id: string; text: string; d: string }> };
+  const incoming = { inbox: [{ id: "app-note-1", text: "Одинаковая заметка", d: "2026-12-01" }] };
+  const latest = { inbox: [{ id: "bot-note-1", text: "Одинаковая заметка", d: "2026-12-01" }] };
+  const merged = mergeProfileChanges(latest, incoming, base);
+  assertEquals(merged.inbox.map((x: any) => x.id), ["app-note-1", "bot-note-1"]);
+});
+
 Deno.test("inbox deletion is preserved while a concurrent Telegram note survives", () => {
   const base = { inbox: [{ text: "Удалить эту заметку", d: "2026-12-01" }] };
   const incoming = { inbox: [] as Array<{ text: string; d: string }> };
