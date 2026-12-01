@@ -122,7 +122,7 @@ const server = http.createServer((req,res) => {
       throw new Error('Bottom navigation contains clipped or undersized tap targets: '+JSON.stringify(navStructure));
     }
     await page.locator('#app .page-top').waitFor();
-    const quickCapture=page.locator('#app .page-top button[onclick="capture()"]');
+    const quickCapture=page.locator('#app .page-top button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]');
     if(await quickCapture.count()!==1) throw new Error('Today screen did not expose the quick-capture action: '+JSON.stringify(await page.locator('#app').innerText()));
     await quickCapture.click();
     const sheet=page.locator('#ov .sheet');
@@ -142,8 +142,10 @@ const server = http.createServer((req,res) => {
     const lessonAdded=await page.evaluate(()=>Object.values(S.sched).some(bucket=>bucket&&typeof bucket==='object'&&Object.values(bucket).flat().some(x=>x.subj==='MYDAY plus button lesson')));
     if(!lessonAdded) throw new Error('The main plus button did not persist the new lesson');
 
+    if(await page.locator('#app button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]').count()!==1) throw new Error('Quick add must use the dedicated namespaced handler');
+
     // The same plus menu must also open the note composer.
-    await page.locator('#app .page-top button[onclick="capture()"]').click();
+    await page.locator('#app .page-top button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]').click();
     await page.getByRole('button',{name:'＋ Записать заметку'}).click();
     await page.locator('#ov #cq').waitFor();
     await page.locator('#ov #cq').fill('MYDAY freeform note with a link https://example.com');
@@ -360,6 +362,19 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:'Сохранить'}).click();
     await page.locator('.ov').waitFor({state:'detached'});
     await page.getByText('MYDAY UI smoke task',{exact:true}).waitFor();
+    // Check task-screen alignment at common phone widths; no card, filter or task row may overflow.
+    await page.locator('#nav button').nth(2).click();
+    for (const width of [320,360,390,430]) {
+      await page.setViewportSize({width,height:844});
+      await page.waitForTimeout(50);
+      const taskLayout=await page.evaluate(()=>{
+        const root=document.querySelector('#app'),selectors=['.task-overview','.segmented','#task-cat','.task-list','.task-item'];
+        const boxes=selectors.map(selector=>{const el=root.querySelector(selector);if(!el)return {selector,missing:true};const r=el.getBoundingClientRect();return {selector,left:r.left,right:r.right,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}});
+        return {viewport:innerWidth,scroll:document.documentElement.scrollWidth,boxes};
+      });
+      if(taskLayout.scroll>width || taskLayout.boxes.some(b=>!b.missing&&(b.left<0||b.right>width+1||b.scrollWidth>b.clientWidth+2))) throw new Error('Task layout is misaligned at '+width+'px: '+JSON.stringify(taskLayout));
+    }
+    await page.setViewportSize({width:390,height:844});
 
     await page.locator('#nav button').nth(1).click();
     await page.getByRole('button',{name:/Добавить занятие/}).click();
@@ -434,7 +449,7 @@ const server = http.createServer((req,res) => {
 
     // Add a fresh inbox note and verify local-first persistence after a full reload.
     await page.locator('#nav button').nth(0).click();
-    await page.locator('#app .page-top button[onclick="capture()"]').click();
+    await page.locator('#app .page-top button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]').click();
     await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
     await page.getByRole('button',{name:'Сохранить'}).click();
     await page.locator('.ov').waitFor({state:'detached'});
