@@ -291,7 +291,7 @@ async function waitForServer(child) {
     await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
     if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
     await page.goBack();
-    await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    await page.getByRole("heading", { name: "Твой день" }).waitFor();
 
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
