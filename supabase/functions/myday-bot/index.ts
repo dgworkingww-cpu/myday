@@ -1074,7 +1074,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   if (payload.intent === "note") {
     p.data.inbox = Array.isArray(p.data.inbox) ? p.data.inbox : [];
-    p.data.inbox.unshift({ text: String(payload.note || cmd), d: today });
+    p.data.inbox.unshift({ id: uid(), text: String(payload.note || cmd), d: today });
     await saveProfile(userId, p.data, p.baseData);
     await send(chatId, "Сохранил в заметки MYDAY.");
     return;
