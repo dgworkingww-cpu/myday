@@ -172,7 +172,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
     await page.getByRole("button", { name: "Поиск" }).click();
     await page.locator(".search-modal input").fill("Тестовое домашнее задание");
-    await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
+    await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Учёба" }).waitFor();
     await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
