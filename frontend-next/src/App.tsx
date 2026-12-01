@@ -6,7 +6,7 @@ import {
   Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
-import type { MydayLesson, MydayTask } from "./types/profile";
+import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
 import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
@@ -125,6 +125,12 @@ function App() {
   const [selectedScheduleDate, setSelectedScheduleDate] = useState(todayKey());
   const [scheduleWeek, setScheduleWeek] = useState<"auto" | StudyWeekKey>("auto");
   const [showScheduleForm, setShowScheduleForm] = useState(false);
+  const [showEventForm, setShowEventForm] = useState(false);
+  const [eventTitle, setEventTitle] = useState("");
+  const [eventTime, setEventTime] = useState("12:00");
+  const [eventEndTime, setEventEndTime] = useState("");
+  const [eventType, setEventType] = useState("Событие");
+  const [eventNote, setEventNote] = useState("");
   const [scheduleTitle, setScheduleTitle] = useState("");
   const [scheduleStart, setScheduleStart] = useState("09:00");
   const [scheduleEnd, setScheduleEnd] = useState("10:30");
@@ -172,6 +178,14 @@ function App() {
   }));
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
+  const saveEvent = () => {
+    const title = eventTitle.trim();
+    if (!title) return;
+    const event: MydayEvent = { id: uid(), title, date: selectedDate, time: eventTime, ...(eventEndTime ? { endTime: eventEndTime } : {}), type: eventType, note: eventNote.trim() };
+    updateProfile((current) => ({ ...current, events: [...current.events, event] }));
+    setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(false);
+  };
+  const deleteEvent = (id: string) => updateProfile((current) => ({ ...current, events: current.events.filter((event) => event.id !== id) }));
   const openScheduleForm = () => {
     setScheduleTitle("");
     setScheduleStart("09:00");
@@ -271,9 +285,9 @@ function App() {
         </div>
       </section>
       <section className="section-block">
-        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи и события на выбранную дату</p></div><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button></div>
-        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item, index) => ({ id: String(item.id || "homework-" + index), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
-          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div></div>)}</div>
+        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи, события и планы на выбранную дату</p></div><div className="calendar-actions"><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button><button className="text-action" onClick={() => { setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(true); }}><Plus size={14} /> Событие</button></div></div>
+        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item, index) => ({ id: String(item.id || "homework-" + index), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
+          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div>{"onDelete" in item && item.onDelete && <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + item.title} onClick={item.onDelete}><Trash2 size={15} /></button>}</div>)}</div>
         ) : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>На эту дату записей нет</strong><span>Добавь задачу, чтобы не держать её в голове.</span></div></div>}
       </section>
     </div>
@@ -371,6 +385,17 @@ function App() {
         </motion.div>}
       </AnimatePresence>
       <AnimatePresence>
+        {showEventForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowEventForm(false); }}>
+          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2>Новое событие</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => setShowEventForm(false)}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" autoFocus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
+            <label className="field-label" htmlFor="event-date">Дата</label><input id="event-date" className="text-field" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><input id="event-time" className="text-field" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><input id="event-end-time" className="text-field" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
+            <label className="field-label" htmlFor="event-type">Тип</label><select id="event-type" className="text-field" value={eventType} onChange={(event) => setEventType(event.target.value)}><option>Событие</option><option>Встреча</option><option>Дедлайн</option><option>Личное</option><option>Работа</option><option>Учёба</option></select>
+            <label className="field-label" htmlFor="event-note">Заметка</label><input id="event-note" className="text-field" value={eventNote} onChange={(event) => setEventNote(event.target.value)} placeholder="Необязательно" maxLength={300} />
+            <button className="primary-button modal-submit" type="submit" disabled={!eventTitle.trim() || (!!eventEndTime && eventEndTime < eventTime)}><Plus size={17} /> Сохранить событие</button>
+          </motion.form>
+        </motion.div>}
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">НОВАЯ ЗАПИСЬ</span><h2>Добавить задачу</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
