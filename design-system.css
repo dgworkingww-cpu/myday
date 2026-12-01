@@ -314,7 +314,7 @@ input[type="time"]::-webkit-calendar-picker-indicator{
 
 
 /* Final compact layout for native time controls and appearance choices */
-#app input[type="time"]{
+input[type="time"]{
   -webkit-appearance:none!important;
   appearance:none!important;
   box-sizing:border-box!important;
@@ -331,7 +331,7 @@ input[type="time"]::-webkit-calendar-picker-indicator{
   font-variant-numeric:tabular-nums;
   overflow:hidden!important;
 }
-#app input[type="time"]::-webkit-calendar-picker-indicator{
+input[type="time"]::-webkit-calendar-picker-indicator{
   display:none!important;
   -webkit-appearance:none!important;
   width:0!important;
@@ -341,12 +341,12 @@ input[type="time"]::-webkit-calendar-picker-indicator{
   margin:0!important;
   padding:0!important;
 }
-#app input[type="time"]::-webkit-datetime-edit,
-#app input[type="time"]::-webkit-datetime-edit-fields-wrapper{
+input[type="time"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit-fields-wrapper{
   min-width:0!important;
   padding:0!important;
 }
-#app .time-fields{
+.time-fields{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
   align-items:end;
@@ -354,8 +354,8 @@ input[type="time"]::-webkit-calendar-picker-indicator{
   width:100%!important;
   min-width:0!important;
 }
-#app .time-fields>*,
-#app .time-fields .grow{
+.time-fields>*,
+.time-fields .grow{
   width:100%!important;
   min-width:0!important;
   max-width:100%!important;
@@ -405,7 +405,7 @@ input[type="time"]::-webkit-calendar-picker-indicator{
   border-radius:0!important;
 }
 @media(max-width:350px){
-  #app .time-fields{grid-template-columns:minmax(0,1fr)!important}
+  .time-fields{grid-template-columns:minmax(0,1fr)!important}
   #app .theme-options{gap:5px!important}
   #app .theme-options>button{min-height:68px!important;padding:8px 3px!important;font-size:11px!important}
 }
