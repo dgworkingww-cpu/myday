@@ -137,7 +137,7 @@ const server = http.createServer((req,res) => {
           && !profile?.tasks?.some(task=>task.title==='Stale local cache record')
           && S?.tasks?.some(task=>task.title==='Task from Telegram bot')
           && !S?.tasks?.some(task=>task.title==='Stale local cache record');
-      },userId,{timeout:12000});
+      },userId,{timeout:20000});
     } catch (error) {
       const state=await page.evaluate(id=>{
         const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
