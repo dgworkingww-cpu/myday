@@ -1,40 +1,47 @@
 # MYDAY React + TypeScript migration
 
-This workspace is intentionally isolated from the production Mini App. The existing app remains the production entry point while screens and contracts are migrated and verified in stages.
+This workspace is isolated from the production Mini App. The existing app remains the production entry point while the replacement is migrated and verified in stages.
 
 ## Stack
 
-- React 19 + TypeScript (strict mode)
-- Vite for development and production builds
-- Framer Motion for restrained, accessible transitions
+- React 19 + TypeScript strict mode
+- Vite 8 for development and production builds
+- Motion for restrained, accessible transitions
 - Lucide React for consistent icons
-- Existing Supabase Edge Functions and Telegram bot remain the backend
+- Existing Supabase Edge Functions, database, Telegram bot and Groq integration remain the backend
 
 ## Run locally
 
 ```sh
+cd frontend-next
 npm install
+npm test
 npm run dev
 ```
 
-Open the Vite URL in a browser. The Telegram WebApp adapter safely degrades outside Telegram.
+Open the Vite URL in a browser. The Telegram WebApp adapter safely degrades outside Telegram. The app uses the existing public `backend-config.js` and the existing server-side Telegram initData validation.
 
 ## Migration rules
 
 1. Do not change the production URL or Telegram menu button until the new app passes acceptance tests.
 2. Do not rewrite or migrate Supabase tables as part of the frontend migration.
-3. Preserve the existing profile payload, revision-based conflict handling, Telegram initData verification, and bot identity.
-4. Port one feature area at a time: app shell, profile/sync, tasks, calendar/schedule, study, work, reminders, imports, settings.
+3. Preserve the existing profile payload, revision-based conflict handling, Telegram initData verification and bot identity.
+4. Port one feature area at a time: profile/sync, tasks, calendar, study schedule, work shifts, reminders, imports and settings.
 5. Keep the legacy frontend available until parity tests pass. No destructive data migration.
-6. Keep the app usable at 320–430px, respect safe areas, keyboard access, light/dark themes, and reduced motion.
-7. Do not use mock profile data as if it were the user's real data. The current screen is a design/architecture shell only.
+6. Keep the app usable at 320–430px, respect safe areas, keyboard access, light/dark themes and reduced motion.
+7. Do not present mock profile data as real data. The current screens use the real authenticated profile when opened in Telegram.
 
 ## Current milestone
 
 - React app shell and five-tab navigation
-- Strict TypeScript setup
-- Telegram WebApp adapter
-- Transitional types for the existing profile/sync contract
-- Responsive visual foundation
+- Strict TypeScript and Vite production build
+- Telegram WebApp adapter and shared Supabase config
+- Real profile loading, local cache and automatic cloud saves
+- Revision-aware conflict merge and manual sync retry
+- Tasks: create, complete, delete, filter and search
+- Calendar for tasks/events/work shifts
+- Study and work schedule view
+- Add/remove lessons and shifts; one-off work shifts are the default, weekly repetition is explicit
+- Profile merge tests, including no-duplicate concurrent task additions and one-off work shift isolation
 
-Not migrated yet: real profile loading, saves, revision conflict resolution, tasks, calendar data, schedule editing, bot commands, notifications, OCR/import flows. The production app continues to provide those features.
+Still to migrate: full schedule import/OCR, reminder delivery and settings parity, richer subject/homework management, complete browser/WebView acceptance coverage. The production app remains unchanged until those checks pass.
