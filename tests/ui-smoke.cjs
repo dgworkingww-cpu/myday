@@ -273,8 +273,8 @@ const server = http.createServer((req,res) => {
     await notifications.waitFor();
     for(const width of [320,360,390,430]){
       await page.setViewportSize({width,height:844});
-      const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {left:r.left,right:r.right,width:r.width,height:r.height,appearance:s.appearance,webkitAppearance:s.webkitAppearance,fontSize:s.fontSize}});
-      if(timeBox.left<0 || timeBox.right>width+1 || timeBox.width>width || timeBox.height!==42 || timeBox.appearance!=='none' || timeBox.webkitAppearance!=='none') throw new Error('Time control is oversized, overflows, or retains native appearance at '+width+'px: '+JSON.stringify(timeBox));
+      const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el),d=el.parentElement.querySelector('.time-control-display'),dr=d.getBoundingClientRect(),ds=getComputedStyle(d);return {left:r.left,right:r.right,width:r.width,height:r.height,opacity:s.opacity,position:s.position,pointerEvents:s.pointerEvents,display:{left:dr.left,right:dr.right,width:dr.width,height:dr.height,visibility:ds.visibility,text:d.querySelector('.time-control-value').textContent}}});
+      if(timeBox.left<0 || timeBox.right>width+1 || timeBox.width>width || timeBox.height!==42 || timeBox.opacity!=='0' || timeBox.position!=='absolute' || timeBox.pointerEvents!=='auto' || timeBox.display.width>width || timeBox.display.height!==42 || timeBox.display.visibility!=='visible') throw new Error('Custom time control is oversized, invisible, or not interactive at '+width+'px: '+JSON.stringify(timeBox));
     }
     await page.setViewportSize({width:390,height:844});
     await page.locator('#ui-morning').fill('09:15');
@@ -283,6 +283,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#ui-delay').dispatchEvent('change');
     const settingsState=await page.evaluate(()=>({morning:S.settings.morning,hwDelay:S.settings.hwDelay}));
     if(settingsState.morning!=='09:15' || settingsState.hwDelay!==35) throw new Error('Advanced setting controls did not save their values: '+JSON.stringify(settingsState));
+    if((await page.locator('#ui-morning').evaluate(el=>el.parentElement.querySelector('.time-control-value').textContent))!=='09:15') throw new Error('Visible custom time label did not update after changing the value');
     await advanced.locator('summary').click();
 
     // Exercise the rebuilt secondary screens from the More tab.
@@ -346,13 +347,13 @@ const server = http.createServer((req,res) => {
           return {left:r.left,right:r.right,width:r.width};
         });
         const timeFields=[...sheet.querySelectorAll('.time-fields input')].map(el=>{
-          const r=el.getBoundingClientRect();
-          const cs=getComputedStyle(el);return {left:r.left,right:r.right,width:r.width,appearance:cs.appearance,webkitAppearance:cs.webkitAppearance};
+          const r=el.getBoundingClientRect(),cs=getComputedStyle(el),d=el.parentElement.querySelector('.time-control-display'),dr=d.getBoundingClientRect();
+          return {left:r.left,right:r.right,width:r.width,opacity:cs.opacity,position:cs.position,pointerEvents:cs.pointerEvents,displayLeft:dr.left,displayRight:dr.right,displayWidth:dr.width,displayHeight:dr.height};
         });
         const s=sheet.getBoundingClientRect();
         return {sheet:{left:s.left,right:s.right,width:s.width},fields,timeFields,scroll:document.documentElement.scrollWidth};
       });
-      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80) || bounds.timeFields.length!==2 || bounds.timeFields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<100 || f.appearance!=='none' || f.webkitAppearance!=='none')) {
+      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80) || bounds.timeFields.length!==2 || bounds.timeFields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<100 || f.opacity!=='0' || f.position!=='absolute' || f.pointerEvents!=='auto' || f.displayLeft<bounds.sheet.left || f.displayRight>bounds.sheet.right+1 || f.displayWidth<100 || f.displayHeight!==42)) {
         throw new Error('Lesson editor fields overflow at '+width+'px: '+JSON.stringify(bounds));
       }
     }
