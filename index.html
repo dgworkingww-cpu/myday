@@ -400,7 +400,7 @@ function scheduleBucket(space='study',week=wk()){
  const key=(week==='odd'||week==='even')?week:wk();return S.sched[key]||(S.sched[key]={});
 }
 function selectedWorkDate(){
- const selected=window.MYDAY_LAB&&window.MYDAY_LAB.selectedDate&&window.MYDAY_LAB.selectedDate();
+ const selected=window.MYDAY_LAB&&window.MYDAY_LAB.selectedWorkDate&&window.MYDAY_LAB.selectedWorkDate();
  if(selected)return selected;
  const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay()+sd);return ds(d);
 }
