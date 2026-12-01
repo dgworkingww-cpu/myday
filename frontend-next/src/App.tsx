@@ -1,0 +1,297 @@
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
+  GraduationCap, House, Layers3, Plus, Search, Settings2,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, Trash2,
+} from "lucide-react";
+import { useProfile } from "./hooks/useProfile";
+import type { MydayTask } from "./types/profile";
+
+type TabId = "today" | "plan" | "tasks" | "study" | "more";
+type TaskFilter = "all" | "open" | "done";
+const tabs: Array<{ id: TabId; label: string; Icon: typeof House }> = [
+  { id: "today", label: "Сегодня", Icon: House },
+  { id: "plan", label: "План", Icon: CalendarDays },
+  { id: "tasks", label: "Задачи", Icon: CheckCircle2 },
+  { id: "study", label: "Учёба", Icon: GraduationCap },
+  { id: "more", label: "Ещё", Icon: Layers3 },
+];
+const headings: Record<TabId, { title: string; description: string }> = {
+  today: { title: "Твой день", description: "Всё важное сегодня, в одном спокойном месте." },
+  plan: { title: "Календарь", description: "Дедлайны, события и планы." },
+  tasks: { title: "Задачи", description: "Дела, которые не должны потеряться." },
+  study: { title: "Учёба", description: "Предметы, пары и учебные задания." },
+  more: { title: "Настройки", description: "Твоё пространство MYDAY." },
+};
+const pad = (n: number) => String(n).padStart(2, "0");
+const dateKey = (date: Date) => date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+const todayKey = () => dateKey(new Date());
+const plusDays = (date: Date, count: number) => { const next = new Date(date); next.setDate(next.getDate() + count); return next; };
+const formatDate = (key: string) => key ? new Date(key + "T12:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "";
+const uid = () => globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2, 11);
+const weekStart = (date: Date) => { const d = new Date(date); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dateKey(d); };
+const isoWeek = (date: Date) => {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+};
+const dueLabel = (key?: string) => {
+  if (!key) return "Без срока";
+  if (key === todayKey()) return "Сегодня";
+  if (key === dateKey(plusDays(new Date(), 1))) return "Завтра";
+  return formatDate(key);
+};
+
+function currentWeekType(profile: ReturnType<typeof useProfile>["profile"], date: Date): "odd" | "even" {
+  const anchor = String(profile.settings.weekAnchor || weekStart(new Date()));
+  const base = String(profile.settings.weekAnchorType || (((isoWeek(new Date()) + Number(profile.settings.shift || 0)) % 2) === 1 ? "odd" : "even"));
+  const [ay, am, ad] = anchor.split("-").map(Number);
+  const [by, bm, bd] = weekStart(date).split("-").map(Number);
+  const weeks = Math.floor((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 604800000);
+  return ((base === "odd" ? 0 : 1) + weeks % 2 + 2) % 2 === 0 ? "odd" : "even";
+}
+
+function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date: Date) {
+  const key = dateKey(date), day = date.getDay(), sched = profile.sched, mode = String(profile.scheduleConfig.studyMode || "alternating");
+  let base: Array<Record<string, unknown>> = [];
+  if (mode === "fixed") base = [...(sched.fixed[day] || [])];
+  else if (mode === "cycle") {
+    const anchor = String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(date));
+    const a = new Date(anchor + "T12:00:00"), b = new Date(weekStart(date) + "T12:00:00");
+    const weeks = Math.floor((b.getTime() - a.getTime()) / 604800000);
+    const length = Math.max(2, Math.min(4, Number(profile.scheduleConfig.cycleWeeks) || 2));
+    const index = ((weeks % length) + length) % length;
+    base = [...((sched.cycle[index] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
+  } else if (mode === "dates") base = [...((sched.dates[key] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
+  else if (mode === "hybrid") base = [...(sched.fixed[day] || []), ...(sched[currentWeekType(profile, date)][day] || [])];
+  else base = [...(sched[currentWeekType(profile, date)][day] || [])];
+  const changes = profile.exc.filter((entry) => entry.date === key);
+  const changed = base.map((lesson) => {
+    const change = changes.find((item) => item.lid === lesson.id);
+    return change ? (change.type === "cancel" ? null : { ...lesson, ...(change.o as object), changed: true }) : lesson;
+  }).filter(Boolean) as Array<Record<string, unknown>>;
+  changes.filter((item) => item.type === "add").forEach((item) => changed.push({ id: item.id, ...(item.o as object), changed: true }));
+  const unique = new Map<string, Record<string, unknown>>();
+  changed.forEach((lesson) => {
+    const key = [lesson.subj, lesson.s, lesson.e, lesson.room, lesson.teacher].map((x) => String(x || "").trim().toLowerCase()).join("|");
+    if (!unique.has(key)) unique.set(key, lesson);
+  });
+  return [...unique.values()].sort((a, b) => String(a.s || "").localeCompare(String(b.s || "")));
+}
+
+function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () => void; onDelete: () => void }) {
+  const completed = task.status === 2;
+  const late = !!task.due && task.due < todayKey() && !completed;
+  return (
+    <motion.article layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
+      <button type="button" className={`task-check ${completed ? "checked" : ""}`} onClick={onToggle} aria-label={completed ? "Вернуть задачу в работу" : "Отметить выполненной"} aria-pressed={completed}>
+        {completed ? <Check size={16} /> : <Circle size={19} />}
+      </button>
+      <div className="task-copy">
+        <div className="task-title">{task.title}</div>
+        <div className="task-meta">
+          <span className={late ? "late" : ""}>{dueLabel(task.due)}</span>
+          <span className="meta-dot" />
+          <span>{task.space === "study" ? "Учёба" : task.space === "work" ? "Работа" : task.cat || "Личное"}</span>
+          {task.prio === 2 && <span className="priority">Важно</span>}
+        </div>
+      </div>
+      <button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
+    </motion.article>
+  );
+}
+
+function App() {
+  const { profile, updateProfile, syncState, syncMessage } = useProfile();
+  const [activeTab, setActiveTab] = useState<TabId>("today");
+  const [showTaskForm, setShowTaskForm] = useState(false);
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDue, setTaskDue] = useState(todayKey());
+  const [taskCategory, setTaskCategory] = useState("Личные дела");
+  const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
+  const [taskPriority, setTaskPriority] = useState(1);
+  const [filter, setFilter] = useState<TaskFilter>("open");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const [selectedDate, setSelectedDate] = useState(todayKey());
+  const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const theme = String(profile.settings.theme || "auto");
+  const today = new Date();
+  const heading = headings[activeTab];
+  useEffect(() => {
+    const telegramScheme = window.Telegram?.WebApp?.colorScheme;
+    const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
+    document.documentElement.dataset.theme = resolved;
+    const color = resolved === "dark" ? "#171815" : "#f3f0e9";
+    window.Telegram?.WebApp?.setHeaderColor?.(color);
+    window.Telegram?.WebApp?.setBackgroundColor?.(color);
+  }, [theme]);
+  const tasks = profile.tasks;
+  const openTasks = tasks.filter((task) => task.status !== 2);
+  const doneTasks = tasks.filter((task) => task.status === 2);
+  const todayLessons = lessonsForDate(profile, new Date());
+  const todayEvents = profile.events.filter((event) => event.date === todayKey());
+  const upcoming = tasks.filter((task) => task.status !== 2 && task.due && task.due >= todayKey()).sort((a, b) => String(a.due).localeCompare(String(b.due)));
+  const visibleTasks = tasks.filter((task) => filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)).sort((a, b) => {
+    if (a.status !== b.status) return Number(a.status === 2) - Number(b.status === 2);
+    return String(a.due || "9999").localeCompare(String(b.due || "9999"));
+  });
+  const matchingSearch = searchText.trim() ? [
+    ...tasks.filter((task) => (task.title + " " + (task.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((task) => ({ title: task.title, detail: dueLabel(task.due), id: task.id })),
+    ...profile.events.filter((event) => (event.title + " " + (event.note || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((event) => ({ title: event.title, detail: dueLabel(event.date), id: event.id })),
+  ] : [];
+  const saveTask = () => {
+    const title = taskTitle.trim();
+    if (!title) return;
+    const task: MydayTask = { id: uid(), title, desc: "", space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
+    updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
+    setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setShowTaskForm(false); setActiveTab("tasks");
+  };
+  const toggleTask = (id: string) => updateProfile((current) => ({
+    ...current,
+    tasks: current.tasks.map((task) => task.id === id ? { ...task, status: task.status === 2 ? 0 : 2 } : task),
+  }));
+  const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
+  const setAppTheme = (next: string) => {
+    updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
+  };
+  const monthDays = useMemo(() => {
+    const first = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
+    const offset = (first.getDay() + 6) % 7;
+    const count = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+    return [...Array(offset).fill(null), ...Array.from({ length: count }, (_, i) => dateKey(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), i + 1)))];
+  }, [calendarMonth]);
+  const selectedTasks = tasks.filter((task) => task.due === selectedDate);
+  const selectedEvents = profile.events.filter((event) => event.date === selectedDate);
+
+  const renderToday = () => (
+    <div className="screen-stack">
+      <section className="hero-card">
+        <div className="hero-overline"><Sun size={14} /> {new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
+        <h2>{new Date().getHours() < 12 ? "Доброе утро." : new Date().getHours() < 18 ? "Хорошего дня." : "Добрый вечер."}<br /><span>Разберём всё по порядку.</span></h2>
+        <div className="hero-stats">
+          <div><strong>{openTasks.length}</strong><span>активных задач</span></div>
+          <div><strong>{todayLessons.length}</strong><span>пар сегодня</span></div>
+          <div><strong>{todayEvents.length}</strong><span>событий</span></div>
+        </div>
+      </section>
+      <section className="section-block">
+        <div className="section-heading"><div><h2>Сегодня</h2><p>План на текущий день</p></div><button className="text-action" onClick={() => setActiveTab("plan")}>Календарь <ChevronRight size={15} /></button></div>
+        {todayLessons.length ? <div className="lesson-list">{todayLessons.map((lesson, index) => (
+          <div className="lesson-item" key={String(lesson.id || index)}>
+            <div className="lesson-clock">{String(lesson.s || "")}<span>{String(lesson.e || "")}</span></div>
+            <div className="lesson-line" />
+            <div className="lesson-content"><strong>{String(lesson.subj || "Занятие")}</strong><span>{String(lesson.room || "Аудитория не указана")}{lesson.teacher ? " · " + String(lesson.teacher) : ""}</span></div>
+          </div>
+        ))}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>Пар на сегодня нет</strong><span>Свободное время тоже часть хорошего плана.</span></div></div>}
+        {todayEvents.map((event) => <div className="event-row" key={event.id}><CalendarDays size={16} /><div><strong>{event.title}</strong><span>{event.time || "Сегодня"} · {event.type || "Событие"}</span></div></div>)}
+      </section>
+      <section className="section-block">
+        <div className="section-heading"><div><h2>Ближайшие задачи</h2><p>То, что ещё предстоит сделать</p></div><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} /></button></div>
+        {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
+      </section>
+    </div>
+  );
+
+  const renderTasks = () => (
+    <div className="screen-stack">
+      <div className="task-summary"><div><strong>{openTasks.length}</strong><span>в работе</span></div><div><strong>{doneTasks.length}</strong><span>выполнено</span></div><div><strong>{tasks.length}</strong><span>всего</span></div></div>
+      <div className="filter-row" role="group" aria-label="Фильтр задач">
+        {(["open", "all", "done"] as TaskFilter[]).map((value) => <button key={value} className={filter === value ? "selected" : ""} onClick={() => setFilter(value)}>{value === "open" ? "Активные" : value === "all" ? "Все" : "Готово"}</button>)}
+      </div>
+      {visibleTasks.length ? <div className="task-list"><AnimatePresence>{visibleTasks.map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} /></div><h3>{filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><p>{filter === "done" ? "Отмечай завершённые дела, и они появятся здесь." : "Добавь первое дело. Оно сохранится в профиле MYDAY и синхронизируется с ботом."}</p><button className="primary-button" onClick={() => setShowTaskForm(true)}><Plus size={17} /> Добавить задачу</button></div>}
+    </div>
+  );
+
+  const renderCalendar = () => (
+    <div className="screen-stack">
+      <section className="calendar-card">
+        <div className="calendar-head"><button className="quiet-icon" aria-label="Предыдущий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}><ChevronLeft size={19} /></button><strong>{calendarMonth.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</strong><button className="quiet-icon" aria-label="Следующий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}><ChevronRight size={19} /></button></div>
+        <div className="calendar-grid">{["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((day) => <span className="calendar-weekday" key={day}>{day}</span>)}
+          {monthDays.map((key, index) => {
+            if (!key) return <span key={"blank-" + index} />;
+            const count = tasks.filter((task) => task.due === key && task.status !== 2).length + profile.events.filter((event) => event.date === key).length;
+            return <button key={key} className={`calendar-day ${key === selectedDate ? "selected" : ""} ${key === todayKey() ? "today" : ""}`} onClick={() => setSelectedDate(key)}><span>{Number(key.slice(-2))}</span>{count > 0 && <i />}</button>;
+          })}
+        </div>
+      </section>
+      <section className="section-block">
+        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи и события на выбранную дату</p></div><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button></div>
+        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" }))].length ? (
+          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "" }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div></div>)}</div>
+        ) : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>На эту дату записей нет</strong><span>Добавь задачу, чтобы не держать её в голове.</span></div></div>}
+      </section>
+    </div>
+  );
+
+  const renderStudy = () => {
+    const weekType = currentWeekType(profile, new Date());
+    const subjects = profile.subjects;
+    return <div className="screen-stack">
+      <section className="study-banner"><BookOpen size={22} /><div><strong>{weekType === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>Определяется по настройкам цикла MYDAY</span></div></section>
+      <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div></div>
+        {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><strong>{String(subject.name || "Предмет")}</strong></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Твой список предметов сохранён в профиле, если он уже был создан в старой версии.</span></div></div>}
+      </section>
+      <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
+        {tasks.filter((task) => task.space === "study" && task.status !== 2).length ? <div className="task-list">{tasks.filter((task) => task.space === "study" && task.status !== 2).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Учебных задач нет</strong><span>Добавь работу или подготовку к занятию.</span></div></div>}
+      </section>
+      <p className="migration-caption">Перенос редактора расписания и импорта учебного графика идёт отдельным этапом. Существующие данные не изменяются.</p>
+    </div>;
+  };
+
+  const renderMore = () => (
+    <div className="screen-stack">
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div><div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div></section>
+      <section className="settings-card"><div className="section-heading"><div><h2>Внешний вид</h2><p>Тема приложения</p></div></div><div className="theme-options">
+        {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
+      </div></section>
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>Новая архитектура · React + TypeScript</span></div></div><div className="settings-footnote">Новая версия переносится по частям. Бот, профиль и существующая база остаются общими.</div></section>
+    </div>
+  );
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <button className="wordmark" onClick={() => setActiveTab("today")} aria-label="На главную"><span className="wordmark-mark">m.</span><span>MYDAY</span></button>
+        <div className="topbar-actions">
+          <button className="icon-button" type="button" aria-label="Поиск" onClick={() => setSearchOpen(true)}><Search size={18} /></button>
+          <button className="icon-button" type="button" aria-label="Настройки" onClick={() => setActiveTab("more")}><Settings2 size={18} /></button>
+        </div>
+      </header>
+      <main className="main-content">
+        <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
+        <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
+          <button className="add-button" type="button" aria-label="Добавить задачу" onClick={() => { setTaskSpace(activeTab === "study" ? "study" : "personal"); setTaskCategory(activeTab === "study" ? "Учёба" : "Личные дела"); setShowTaskForm(true); }}><Plus size={20} /></button>
+        </div>
+        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
+          {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
+        </motion.section></AnimatePresence>
+      </main>
+      <nav className="bottom-nav" aria-label="Основная навигация">{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}><Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
+
+      <AnimatePresence>
+        {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
+          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">НОВАЯ ЗАПИСЬ</span><h2>Добавить задачу</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" autoFocus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+            <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
+            <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> Сохранить задачу</button>
+          </motion.form>
+        </motion.div>}
+        {searchOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
+          <motion.div className="search-modal" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
+            <div className="modal-head"><h2>Поиск по MYDAY</h2><button className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
+            <input className="text-field" autoFocus value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
+            <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); setActiveTab("tasks"); }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
+              {searchText.trim() && !matchingSearch.length && <p>Ничего не найдено</p>}</div>
+          </motion.div>
+        </motion.div>}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,39 @@
+name: MYDAY React frontend checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "frontend-next/**"
+      - ".github/workflows/frontend-next-checks.yml"
+  push:
+    branches: ["feat/react-typescript-migration"]
+    paths:
+      - "frontend-next/**"
+      - ".github/workflows/frontend-next-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myday-react-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-next
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-package-lock
+      - name: Profile normalization and merge tests
+        run: npm test
+      - name: Typecheck and production build
+        run: npm run build
