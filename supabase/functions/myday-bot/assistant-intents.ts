@@ -20,3 +20,18 @@ export function isWebsiteContextFollowUp(input: string, hasGroupCorrection = fal
   if (hasGroupCorrection || /https?:\/\//i.test(command)) return true;
   return /(?:открой|открыв|перейди|скачай|разбери|посмотри)?\s*(?:первую|вторую|третью|четвертую|1-ю|2-ю|3-ю|4-ю|первая|вторая|третья|четвертая)\s*(?:ссылк|файл|документ)/i.test(command);
 }
+
+
+export function isWholeAppClearRequest(input: string): boolean {
+  const command = String(input || "").trim().toLocaleLowerCase("ru").replace(/ё/g, "е");
+  return /^(?:пожалуйста\s+)?(?:удали|очисти|сотри|убери)\s+(?:(?:пока|сейчас|вообще|полностью)\s+)?(?:все(?:\s+(?:данные|записи|приложение|приложения|содержимое))?|все\s+приложение|приложение)(?:\s+(?:из|в)\s+(?:приложения|приложении|myday))?[.! ]*$/i.test(command);
+}
+
+export function isAffirmativeReply(input: string): boolean {
+  return /^(?:да|давай|подтверждаю|подтвердить|верно|точно|удаляй|согласен|согласна)[.! ]*$/i.test(String(input || "").trim());
+}
+
+export function isClearAllConfirmationContext(input: string): boolean {
+  const message = String(input || "").toLocaleLowerCase("ru").replace(/ё/g, "е");
+  return /удалить\s+все\s+задачи[\s\S]{0,120}события[\s\S]{0,120}домашк/.test(message);
+}
