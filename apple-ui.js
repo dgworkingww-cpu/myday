@@ -444,14 +444,14 @@ window.close_ = function () {
 window.MYDAY_ADD_LESSON_TODAY = function () {
   const openLesson = function () {
     schedSpace = 'study';
-    sd = new Date().getDay();
-    st = wk();
+    if (window.MYDAY_LAB && typeof window.MYDAY_LAB.selectDate === 'function') window.MYDAY_LAB.selectDate(today());
+    else { sd = new Date().getDay(); st = wk(); }
     if (typeof window.lessonForm !== 'function') { toast('Форма добавления пары пока недоступна'); return; }
     window.lessonForm(wk());
   };
   if (document.querySelector('#ov')) {
     window.close_();
-    setTimeout(openLesson, 210);
+    setTimeout(openLesson, 260);
   } else openLesson();
 };
 window.addLessonToday = window.MYDAY_ADD_LESSON_TODAY;
@@ -465,7 +465,7 @@ window.openCaptureForm = function () {
 };
 
 window.MYDAY_OPEN_QUICK_ADD = function () {
-  sheet('<h1>Добавить в MYDAY</h1><p class="page-sub">Выбери, что нужно записать. Пара попадёт в расписание на сегодня.</p><div class="quick-add-actions"><button class="btn" type="button" style="width:100%;margin-bottom:8px" onclick="window.MYDAY_ADD_LESSON_TODAY()">＋ Добавить пару</button><button class="btn g" type="button" style="width:100%;margin-bottom:8px" onclick="close_();setTimeout(function(){taskForm()},210)">＋ Добавить задачу</button><button class="btn g" type="button" style="width:100%" onclick="close_();setTimeout(function(){openCaptureForm()},210)">＋ Записать заметку</button></div>');
+  sheet('<h1>Добавить в MYDAY</h1><p class="page-sub">Выбери, что нужно записать. Пара попадёт в расписание на сегодня.</p><div class="quick-add-actions"><button class="btn" type="button" style="width:100%;margin-bottom:8px" onclick="window.MYDAY_ADD_LESSON_TODAY()">＋ Добавить пару</button><button class="btn g" type="button" style="width:100%;margin-bottom:8px" onclick="close_();setTimeout(function(){taskForm()},260)">＋ Добавить задачу</button><button class="btn g" type="button" style="width:100%" onclick="close_();setTimeout(function(){openCaptureForm()},260)">＋ Записать заметку</button></div>');
 };
 window.capture = window.MYDAY_OPEN_QUICK_ADD;
 
