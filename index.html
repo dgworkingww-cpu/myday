@@ -203,6 +203,14 @@ function profileMergeItemKey(value,path){
  return value.id==null||value.id===''?'':String(value.id)
 }
 function mergeProfileArray(latest,incoming,base,path){
+ if(path==='inbox'||path.endsWith('.inbox')){
+  const baseKeys=new Set(base.map(item=>profileMergeItemKey(item,path))),incomingKeys=new Set(incoming.map(item=>profileMergeItemKey(item,path))),latestKeys=new Set(latest.map(item=>profileMergeItemKey(item,path)));
+  const deletedKeys=new Set([...baseKeys].filter(key=>key&&!incomingKeys.has(key)));
+  const additions=incoming.filter(item=>{const key=profileMergeItemKey(item,path);return !!key&&!baseKeys.has(key)&&!latestKeys.has(key)});
+  const retained=[],seen=new Set();
+  for(const item of latest){const key=profileMergeItemKey(item,path);if(key&&(deletedKeys.has(key)||seen.has(key)))continue;if(key)seen.add(key);retained.push(item)}
+  return [...additions,...retained].slice(0,300)
+ }
  const all=[...latest,...incoming,...base],keyed=all.length>0&&all.every(item=>!!profileMergeItemKey(item,path));
  if(!keyed)return incoming;
  const result=[...latest],baseByKey=new Map(base.map(item=>[profileMergeItemKey(item,path),item])),incomingByKey=new Map(incoming.map(item=>[profileMergeItemKey(item,path),item])),latestByKey=new Map(latest.map(item=>[profileMergeItemKey(item,path),item]));
@@ -224,6 +232,7 @@ function mergeProfileArray(latest,incoming,base,path){
  return result
 }
 function mergeProfileValue(latest,incoming,base,path){
+ if((path==='inbox'||path.endsWith('.inbox'))&&Array.isArray(incoming))return mergeProfileArray(Array.isArray(latest)?latest:[],incoming,Array.isArray(base)?base:[],path);
  if(sameProfileValue(incoming,base))return latest;
  if(sameProfileValue(latest,base))return incoming;
  if(Array.isArray(latest)&&Array.isArray(incoming)&&Array.isArray(base))return mergeProfileArray(latest,incoming,base,path);
