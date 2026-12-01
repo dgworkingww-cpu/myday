@@ -341,7 +341,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
     // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
     await page.locator('#nav button').nth(1).click();
-    await page.locator('.segmented button').nth(1).click();
+    await page.locator('.schedule-space-switch button').nth(1).click();
     await page.locator('.schedule-day-head button').click();
     await page.locator('#f1').fill('Тестовая разовая смена');
     await page.locator('#f2').fill('12:00');await page.locator('#f3').fill('16:00');
