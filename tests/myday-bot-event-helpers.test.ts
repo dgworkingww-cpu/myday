@@ -28,7 +28,9 @@ Deno.test("date-scoped work entries appear only on their selected date", () => {
   const firstDay = workItemsForDate(profile, "2026-12-01");
   const nextTuesday = workItemsForDate(profile, "2026-12-08");
   const nextDay = workItemsForDate(profile, "2026-12-02");
+  const rotationEntries = workItemsForDate(profile, "2026-12-01", false);
   assertEquals(firstDay.map(x => x.subj), ["Обычная смена", "Разовая смена"]);
   assertEquals(nextTuesday.map(x => x.subj), ["Обычная смена"]);
   assertEquals(nextDay.length, 0);
+  assertEquals(rotationEntries.map(x => x.subj), ["Обычная   смена", "Разовая смена"]);
 });
