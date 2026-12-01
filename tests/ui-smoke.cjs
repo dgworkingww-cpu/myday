@@ -346,7 +346,7 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
     const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
-    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>innerWidth+1||afterMotion.scroll>innerWidth) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
+    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>afterMotion.viewport+1||afterMotion.scroll>afterMotion.viewport) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
     // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
     await page.locator('#nav button').nth(1).click();
