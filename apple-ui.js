@@ -429,13 +429,27 @@ window.close_ = function () {
   }, 180);
 };
 
-window.capture = function () {
+window.addLessonToday = function () {
+  close_();
+  setTimeout(function () {
+    schedSpace = 'study';
+    sd = new Date().getDay();
+    st = wk();
+    lessonForm(wk());
+  }, 210);
+};
+
+window.openCaptureForm = function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const voiceButton = SR ? '<button class="btn g" type="button" onclick="voice()">' + mydayIcon('mic', 16) + ' Голос</button>' : '';
   sheet('<h1>Быстрая запись</h1><p class="page-sub">Любой текст можно сохранить во входящие и разобрать позже.</p><textarea id="cq" oninput="capHint()" placeholder="Напиши что угодно: мысль, просьбу, идею, ссылку, черновик…"></textarea><div id="chint" style="min-height:22px;margin:6px 0"></div><div id="tpl" style="margin-bottom:8px">' + tplHtml() + '</div><label for="cd">Срок (необязательно)</label><input type="date" id="cd">' + dch('cd') + '<label for="capture-kind">Сохранить как</label><select id="capture-kind"><option value="i" selected>Входящие · любой текст</option><option value="t">Задача</option></select><div class="row">' + voiceButton + '<button class="btn g" type="button" onclick="tplAdd()">В шаблоны</button><button class="btn grow" type="button" onclick="capSave()">Сохранить</button></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cs" style="width:auto" onchange="capHint()"> Разбить на отдельные задачи</label>');
   const kind = document.querySelector('#capture-kind');
   if (kind) kind.value = 'i';
-}
+};
+
+window.capture = function () {
+  sheet('<h1>Добавить в MYDAY</h1><p class="page-sub">Выбери, что нужно записать. Пара попадёт в расписание на сегодня.</p><div class="quick-add-actions"><button class="btn" type="button" style="width:100%;margin-bottom:8px" onclick="addLessonToday()">＋ Добавить пару</button><button class="btn g" type="button" style="width:100%;margin-bottom:8px" onclick="close_();setTimeout(function(){taskForm()},210)">＋ Добавить задачу</button><button class="btn g" type="button" style="width:100%" onclick="close_();setTimeout(function(){openCaptureForm()},210)">＋ Записать заметку</button></div>');
+};
 
 window.MYDAY_APPLE_UI_PENDING = false;
 window.render();
