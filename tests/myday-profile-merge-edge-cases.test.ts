@@ -45,3 +45,11 @@ Deno.test("unrelated profile settings survive a concurrent task update", () => {
   assertEqual(merged.settings, { theme: "dark", morning: "08:00" }, "settings merge");
   assertEqual(merged.tasks.length, 1, "task addition");
 });
+
+Deno.test("remote deletion wins when the local copy is unchanged", () => {
+  const base = { tasks: [{ id: "removed", title: "Remove from bot" }, { id: "keep", title: "Keep" }] };
+  const incoming = { tasks: [...base.tasks, { id: "local-add", title: "Local addition" }] };
+  const latest = { tasks: [{ id: "keep", title: "Keep" }, { id: "bot-add", title: "Bot addition" }] };
+  const merged = mergeProfileChanges(latest, incoming, base);
+  assertEqual(merged.tasks.map((task: any) => task.id), ["keep", "bot-add", "local-add"], "remote deletion and independent additions");
+});
