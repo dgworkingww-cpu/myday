@@ -144,6 +144,8 @@ function App() {
   const [scheduleRoom, setScheduleRoom] = useState("");
   const [scheduleTeacher, setScheduleTeacher] = useState("");
   const [repeatWeekly, setRepeatWeekly] = useState(false);
+  const [scheduleException, setScheduleException] = useState<"none" | "edit" | "add">("none");
+  const [exceptionLessonId, setExceptionLessonId] = useState<string | null>(null);
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [notificationPermission, setNotificationPermission] = useState(() => typeof Notification === "undefined" ? "unsupported" : Notification.permission);
   const theme = String(profile.settings.theme || "auto");
@@ -282,13 +284,55 @@ function App() {
     const title = scheduleTitle.trim();
     if (!title || scheduleEnd <= scheduleStart) return;
     const entry: MydayLesson = { id: uid(), subj: title, s: scheduleStart, e: scheduleEnd, room: scheduleRoom.trim(), teacher: scheduleTeacher.trim() };
-    updateProfile((current) => scheduleSpace === "work"
-      ? addWorkShift(current, selectedScheduleDate, entry, repeatWeekly)
-      : addStudyLesson(current, selectedScheduleDate, scheduleWeek === "auto"
-        ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
-        : scheduleWeek, entry));
+    updateProfile((current) => {
+      if (scheduleSpace === "study" && scheduleException !== "none") {
+        const exception = scheduleException === "add"
+          ? { date: selectedScheduleDate, id: entry.id, type: "add", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } }
+          : { date: selectedScheduleDate, lid: exceptionLessonId, type: "mod", o: { subj: entry.subj, s: entry.s, e: entry.e, room: entry.room, teacher: entry.teacher } };
+        const target = scheduleException === "add" ? entry.id : exceptionLessonId;
+        return { ...current, exc: [...current.exc.filter((item) => !(item.date === selectedScheduleDate && (item.lid === target || item.id === target))), exception] };
+      }
+      return scheduleSpace === "work"
+        ? addWorkShift(current, selectedScheduleDate, entry, repeatWeekly)
+        : addStudyLesson(current, selectedScheduleDate, scheduleWeek === "auto"
+          ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
+          : scheduleWeek, entry);
+    });
+    setScheduleException("none");
+    setExceptionLessonId(null);
     setShowScheduleForm(false);
   };
+  const openLessonException = (lesson: MydayLesson) => {
+    setScheduleSpace("study");
+    setScheduleException("edit");
+    setExceptionLessonId(lesson.id);
+    setScheduleTitle(lesson.subj);
+    setScheduleStart(lesson.s);
+    setScheduleEnd(lesson.e);
+    setScheduleRoom(lesson.room || "");
+    setScheduleTeacher(lesson.teacher || "");
+    setRepeatWeekly(false);
+    setShowScheduleForm(true);
+  };
+  const addOneDayLesson = () => {
+    setScheduleSpace("study");
+    setScheduleException("add");
+    setExceptionLessonId(null);
+    setScheduleTitle("");
+    setScheduleStart("09:00");
+    setScheduleEnd("10:30");
+    setScheduleRoom("");
+    setScheduleTeacher("");
+    setShowScheduleForm(true);
+  };
+  const cancelLessonForDate = (lesson: MydayLesson) => updateProfile((current) => ({
+    ...current,
+    exc: [...current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === lesson.id)), { date: selectedScheduleDate, lid: lesson.id, type: "cancel", o: {} }],
+  }));
+  const restoreLessonForDate = (lesson: MydayLesson) => updateProfile((current) => ({
+    ...current,
+    exc: current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === lesson.id)),
+  }));
   const removeScheduleEntry = (id: string) => {
     updateProfile((current) => {
       if (scheduleSpace === "study") {
@@ -448,8 +492,8 @@ function App() {
         {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
       </div>}
       <section className="section-block">
-        <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleItems.length + (scheduleSpace === "work" ? " смены" : " занятий") : "Пока нет записей"}</p></div><button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div>
-        {scheduleItems.length ? <div className="schedule-entry-list">{scheduleItems.map((item) => <div className="schedule-entry" key={String(item.id)}><div className="schedule-entry-time"><strong>{String(item.s)}</strong><span>{String(item.e)}</span></div><div className="schedule-entry-copy"><strong>{String(item.subj)}</strong><span>{String(item.room || (scheduleSpace === "work" ? "Рабочая смена" : "Аудитория не указана"))}{item.teacher ? " · " + String(item.teacher) : ""}</span></div><button className="quiet-icon schedule-delete" aria-label="Удалить запись" onClick={() => removeScheduleEntry(String(item.id))}><Trash2 size={15} /></button></div>)}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>{scheduleSpace === "work" ? "Смен на эту дату нет" : "Пар на этот день нет"}</strong><span>{scheduleSpace === "work" ? "Добавь разовую смену или настрой еженедельный график." : "Добавь занятие. Оно сохранится в нужном типе недели."}</span></div></div>}
+        <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleItems.length + (scheduleSpace === "work" ? " смены" : " занятий") : "Пока нет записей"}</p></div><div className="calendar-actions">{scheduleSpace === "study" && <button className="text-action" onClick={addOneDayLesson}><Plus size={14} /> Только сегодня</button>}<button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div></div>
+        {scheduleItems.length ? <div className="schedule-entry-list">{scheduleItems.map((item) => <div className="schedule-entry" key={String(item.id)}><div className="schedule-entry-time"><strong>{String(item.s)}</strong><span>{String(item.e)}</span></div><div className="schedule-entry-copy"><strong>{String(item.subj)}</strong><span>{String(item.room || (scheduleSpace === "work" ? "Рабочая смена" : "Аудитория не указана"))}{item.teacher ? " · " + String(item.teacher) : ""}{item.changed ? " · Изменено на эту дату" : ""}</span></div>{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Изменить пару только на " + selectedScheduleDate} onClick={() => openLessonException(item as MydayLesson)}><Settings2 size={15} /></button>}{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Отменить пару только на " + selectedScheduleDate} onClick={() => cancelLessonForDate(item as MydayLesson)}><X size={15} /></button>}{scheduleSpace === "study" && item.changed && <button className="quiet-icon" type="button" aria-label={"Вернуть пару как в расписании"} onClick={() => restoreLessonForDate(item as MydayLesson)}><RefreshCw size={14} /></button>}<button className="quiet-icon schedule-delete" aria-label="Удалить запись" onClick={() => removeScheduleEntry(String(item.id))}><Trash2 size={15} /></button></div>)}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>{scheduleSpace === "work" ? "Смен на эту дату нет" : "Пар на этот день нет"}</strong><span>{scheduleSpace === "work" ? "Добавь разовую смену или настрой еженедельный график." : "Добавь занятие. Оно сохранится в нужном типе недели."}</span></div></div>}
       </section>
       {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div><button className="text-action" aria-label="Добавить предмет" onClick={() => { setSubjectName(""); setShowSubjectForm(true); }}><Plus size={14} /> Добавить</button></div>
         {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><strong>{String(subject.name || "Предмет")}</strong><button className="quiet-icon schedule-delete" aria-label={"Удалить предмет " + String(subject.name || "Предмет")} onClick={() => deleteSubject(String(subject.id || ""))}><Trash2 size={14} /></button></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Список предметов из старой версии сохранится в профиле.</span></div></div>}
@@ -533,12 +577,12 @@ function App() {
       <AnimatePresence>
         {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowScheduleForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2>{scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowScheduleForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleException !== "none" ? "ИЗМЕНЕНИЕ НА ОДИН ДЕНЬ" : scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2>{scheduleException === "edit" ? "Изменить пару" : scheduleException === "add" ? "Дополнительная пара" : scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowScheduleForm(false)}><X size={19} /></button></div>
             <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" autoFocus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
             <label className="field-label" htmlFor="schedule-date">Дата</label><input id="schedule-date" className="text-field" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><input id="schedule-start" className="text-field" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><input id="schedule-end" className="text-field" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-room">{scheduleSpace === "work" ? "Место / район" : "Аудитория"}</label><input id="schedule-room" className="text-field" value={scheduleRoom} onChange={(event) => setScheduleRoom(event.target.value)} placeholder="Необязательно" /></div><div><label className="field-label" htmlFor="schedule-teacher">{scheduleSpace === "work" ? "Примечание" : "Преподаватель"}</label><input id="schedule-teacher" className="text-field" value={scheduleTeacher} onChange={(event) => setScheduleTeacher(event.target.value)} placeholder="Необязательно" /></div></div>
-            {scheduleSpace === "work" ? <label className="repeat-choice"><input type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} /><span><strong>Повторять каждую неделю</strong><small>Если не включать, смена останется только на выбранную дату.</small></span></label> : <p className="modal-hint">Пара сохранится в выбранном варианте недели: {scheduleWeek === "auto" ? (resolvedStudyWeekForModal(profile, selectedScheduleDate) === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)") : scheduleWeek === "fixed" ? "постоянное расписание" : scheduleWeek === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)"}.</p>}
+            {scheduleSpace === "work" ? <label className="repeat-choice"><input type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} /><span><strong>Повторять каждую неделю</strong><small>Если не включать, смена останется только на выбранную дату.</small></span></label> : <p className="modal-hint">{scheduleException !== "none" ? "Изменение коснётся только выбранной даты. Основная сетка расписания останется без изменений." : "Пара сохранится в выбранном варианте недели: {scheduleWeek === "auto" ? (resolvedStudyWeekForModal(profile, selectedScheduleDate) === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)") : scheduleWeek === "fixed" ? "постоянное расписание" : scheduleWeek === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)"}.</p>}
             <button className="primary-button modal-submit" type="submit" disabled={!scheduleTitle.trim() || scheduleEnd <= scheduleStart}><Plus size={17} /> Сохранить</button>
           </motion.form>
         </motion.div>}
