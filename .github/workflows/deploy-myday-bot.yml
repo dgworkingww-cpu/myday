@@ -42,3 +42,16 @@ jobs:
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
       - name: Deploy MYDAY Telegram assistant
         run: supabase functions deploy myday-bot --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Refresh Telegram Mini App menu URL
+        shell: bash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" \
+            -H 'Content-Type: application/json' \
+            --data '{"menu_button":{"type":"web_app","text":"Открыть MYDAY","web_app":{"url":"https://dgworkingww-cpu.github.io/myday/?v=20261201.8"}}}' \
+            | jq -e '.ok == true' >/dev/null
+          echo "Telegram Mini App menu now points to the cache-busted production URL."
