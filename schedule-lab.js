@@ -544,7 +544,7 @@
       if(d.selectedGroup)S.settings.studyGroup=d.selectedGroup;
     }
     const changed=new Set(),cleared=new Set();let added=0,duplicates=0;
-    const fingerprint=x=>[x.subj,x.s,x.e,x.room,x.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\\s+/g,' ')).join('|');
+    const fingerprint=x=>[x.subj,x.s,x.e,x.room,x.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\s+/g,' ')).join('|');
     selectedRecords.forEach(r=>{
       if(!r.subj||!r.s||!r.e||r.e<=r.s)return;
       let key='work';
