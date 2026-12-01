@@ -112,8 +112,8 @@ const server = http.createServer((req,res) => {
     // default) without a user save. A clean client must still accept the newer
     // Telegram profile instead of unioning stale local records into it.
     await page.evaluate(()=>{
-      S.tasks.push({id:'stale-local-cache',title:'Stale local cache record',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
-      localStorage.setItem('myday2:user:42424242',JSON.stringify(S));
+      const stale={...S,tasks:[...S.tasks,{id:'stale-local-cache',title:'Stale local cache record',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0}]};
+      localStorage.setItem('myday2:user:42424242',JSON.stringify(stale));
     });
     remoteData.tasks.push({id:'bot-task-1',title:'Task from Telegram bot',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
