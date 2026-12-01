@@ -257,6 +257,15 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
     await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
 
+    await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    await page.getByRole("button", { name: "Разобрать документ" }).click();
+    await page.waitForURL(/\\/ocr\\.html\\?from=next$/);
+    if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
+    await page.goBack();
+    await page.getByRole("heading", { name: "Настройки" }).waitFor();
+
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
       const layout = await page.evaluate(() => {
