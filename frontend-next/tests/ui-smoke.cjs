@@ -153,6 +153,16 @@ async function waitForServer(child) {
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
 
+    await page.locator(".bottom-nav .nav-item").nth(1).click();
+    await page.getByRole("button", { name: /Событие/ }).click();
+    await page.locator("#event-title").fill("Событие из React smoke test");
+    await page.locator("#event-time").fill("14:30");
+    await page.getByRole("button", { name: "Сохранить событие" }).click();
+    await page.getByText("Событие из React smoke test").waitFor();
+    await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
+    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
+
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
       const layout = await page.evaluate(() => {
