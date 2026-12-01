@@ -72,6 +72,15 @@ async function waitForServer(child) {
   const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    window.__mydayNotifications = [];
+    class MockNotification {
+      static permission = "granted";
+      constructor(title, options) { window.__mydayNotifications.push({ title, body: options?.body || "" }); }
+      static requestPermission() { return Promise.resolve("granted"); }
+    }
+    Object.defineProperty(window, "Notification", { configurable: true, value: MockNotification });
+  });
   const pageErrors = [], consoleErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
@@ -113,6 +122,7 @@ async function waitForServer(child) {
     await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
     await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
+    await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
     await page.getByText("Подготовить лабораторную").waitFor();
