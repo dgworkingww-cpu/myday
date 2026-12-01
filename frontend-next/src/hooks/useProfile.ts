@@ -64,6 +64,7 @@ export function useProfile() {
     saving.current = true;
     setSyncState("syncing");
     setSyncMessage("Синхронизируем с Telegram…");
+    let savedSnapshot = false;
     try {
       for (let attempt = 0; attempt < 3; attempt += 1) {
         const snapshot = profileRef.current;
@@ -71,6 +72,7 @@ export function useProfile() {
           const nextRevision = await saveCloudProfile(snapshot, revision.current);
           revision.current = nextRevision;
           baseProfile.current = snapshot;
+          savedSnapshot = true;
           localStorage.setItem(baseKey(), JSON.stringify(snapshot));
           localStorage.setItem(revisionKey(), String(nextRevision));
           if (JSON.stringify(profileRef.current) === JSON.stringify(snapshot)) {
@@ -103,7 +105,7 @@ export function useProfile() {
       }
     } finally {
       saving.current = false;
-      if (dirty.current && mounted.current && timer.current === undefined) {
+      if (savedSnapshot && dirty.current && mounted.current && timer.current === undefined) {
         timer.current = window.setTimeout(() => {
           timer.current = undefined;
           void pushLatest();
@@ -125,6 +127,34 @@ export function useProfile() {
       timer.current = undefined;
       void pushLatest();
     }, 850);
+  }, [persistLocal, pushLatest]);
+
+  const retrySync = useCallback(async () => {
+    if (dirty.current) {
+      await pushLatest();
+      return;
+    }
+    if (!isCloudAvailable()) {
+      setSyncState("local");
+      setSyncMessage("Открой MYDAY через Telegram, чтобы проверить облако");
+      return;
+    }
+    setSyncState("loading");
+    setSyncMessage("Проверяем облачный профиль…");
+    try {
+      const remote = await loadCloudProfile();
+      const normalized = normalizeProfile(remote.data || createEmptyProfile());
+      revision.current = remote.revision;
+      baseProfile.current = normalized;
+      localStorage.setItem(baseKey(), JSON.stringify(normalized));
+      localStorage.setItem(revisionKey(), String(remote.revision));
+      persistLocal(normalized);
+      setSyncState("synced");
+      setSyncMessage("Синхронизация включена");
+    } catch (error) {
+      setSyncState("error");
+      setSyncMessage(error instanceof Error ? error.message : "Не удалось подключиться к облаку");
+    }
   }, [persistLocal, pushLatest]);
 
   useEffect(() => {
@@ -212,5 +242,5 @@ export function useProfile() {
     return () => window.removeEventListener("online", onOnline);
   }, [pushLatest]);
 
-  return { profile, updateProfile, syncState, syncMessage };
+  return { profile, updateProfile, syncState, syncMessage, retrySync };
 }
