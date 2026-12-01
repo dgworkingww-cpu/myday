@@ -145,30 +145,39 @@ export function normalizeProfile(value: unknown): MydayProfile {
 
 /** True when a local profile contains user-owned data worth preserving during first cloud sync. */
 export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
-  const hasValues = (value: unknown): boolean => {
+  const hasEntries = (value: unknown): boolean => {
     if (Array.isArray(value)) return value.length > 0;
-    if (isRecord(value)) return Object.values(value).some(hasValues);
-    if (typeof value === "string") return value.trim().length > 0;
-    return value !== undefined && value !== null && value !== false && value !== 0;
+    if (isRecord(value)) return Object.values(value).some(hasEntries);
+    return typeof value === "string" ? value.trim().length > 0 : value !== undefined && value !== null;
   };
   const schedule = profile.sched;
-  return profile.tasks.length > 0 ||
-    profile.hw.length > 0 ||
-    profile.subjects.length > 0 ||
-    profile.events.length > 0 ||
-    profile.inbox.length > 0 ||
-    profile.habits.length > 0 ||
-    profile.done.length > 0 ||
-    Object.keys(profile.fired).length > 0 ||
-    profile.exc.length > 0 ||
-    Object.values(schedule).some(hasValues) ||
-    hasValues(profile.uni) ||
-    hasValues(profile.scheduleConfig) ||
-    hasValues(profile.workConfig) ||
-    Object.entries(profile.settings).some(([key, value]) =>
-      key !== "notifications" && key !== "timezone" && key !== "morning" &&
-      key !== "theme" && key !== "shift" && key !== "notif" && key !== "hwDelay" &&
-      value !== undefined && value !== null && value !== false && value !== 0 && value !== "");
+  const settings = profile.settings;
+  const scheduleConfig = profile.scheduleConfig;
+  const workConfig = profile.workConfig;
+  const defaultNotifications = { study: true, work: true, personal: true, updates: true };
+  const notificationsChanged = Object.entries(defaultNotifications).some(([key, value]) =>
+    settings.notifications[key] !== value);
+  const knownSettingsChanged =
+    settings.theme !== "auto" || settings.morning !== "07:30" ||
+    settings.notif !== true || settings.hwDelay !== 60 || Number(settings.shift || 0) !== 0 ||
+    notificationsChanged || hasEntries(settings.weekAnchor) || hasEntries(settings.weekAnchorType);
+  const studyConfigChanged =
+    String(scheduleConfig.studyMode || "alternating") !== "alternating" ||
+    Number(scheduleConfig.cycleWeeks || 2) !== 2 ||
+    hasEntries(scheduleConfig.cycleAnchor) || hasEntries(scheduleConfig.selectedDate);
+  const workConfigChanged =
+    String(workConfig.mode || "weekly") !== "weekly" ||
+    JSON.stringify(workConfig.pattern || ["work", "work", "off", "off"]) !== JSON.stringify(["work", "work", "off", "off"]) ||
+    hasEntries(workConfig.anchorDate) || hasEntries(workConfig.exceptions) ||
+    String(workConfig.start || "09:00") !== "09:00" ||
+    String(workConfig.end || "18:00") !== "18:00" ||
+    String(workConfig.title || "Рабочая смена") !== "Рабочая смена";
+
+  return profile.tasks.length > 0 || profile.hw.length > 0 || profile.subjects.length > 0 ||
+    profile.events.length > 0 || profile.inbox.length > 0 || profile.habits.length > 0 ||
+    profile.done.length > 0 || Object.keys(profile.fired).length > 0 || profile.exc.length > 0 ||
+    Object.values(schedule).some(hasEntries) || hasEntries(profile.uni) ||
+    knownSettingsChanged || studyConfigChanged || workConfigChanged;
 }
 
 function record(value: unknown): value is Record<string, unknown> {
