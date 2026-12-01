@@ -139,6 +139,7 @@ export function normalizeProfile(value: unknown): MydayProfile {
     subjects: Array.isArray(data.subjects) ? data.subjects as Array<Record<string, unknown>> : [],
     hw: Array.isArray(data.hw) ? data.hw as Array<Record<string, unknown>> : [],
     exc: Array.isArray(data.exc) ? data.exc as Array<Record<string, unknown>> : [],
+    exc: Array.isArray(data.exc) ? data.exc as Array<Record<string, unknown>> : [],
     events: Array.isArray(data.events) ? data.events as MydayEvent[] : [],
   } as MydayProfile;
 }
