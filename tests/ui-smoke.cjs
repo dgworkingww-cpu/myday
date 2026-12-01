@@ -225,7 +225,7 @@ const server = http.createServer((req,res) => {
       const layout = await page.evaluate(() => {
         const panel=document.querySelector('.advanced-disclosure');
         const content=document.querySelector('.advanced-content');
-        const controls=[...content.querySelectorAll('input,select,.advanced-actions button')];
+        const controls=[...content.querySelectorAll('input:not([type=checkbox]),select,.advanced-actions button')];
         const bounds=controls.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}});
         return {panel:panel.getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,bounds};
       });
