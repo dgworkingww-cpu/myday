@@ -143,6 +143,34 @@ export function normalizeProfile(value: unknown): MydayProfile {
   } as MydayProfile;
 }
 
+/** True when a local profile contains user-owned data worth preserving during first cloud sync. */
+export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
+  const hasValues = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.length > 0;
+    if (isRecord(value)) return Object.values(value).some(hasValues);
+    if (typeof value === "string") return value.trim().length > 0;
+    return value !== undefined && value !== null && value !== false && value !== 0;
+  };
+  const schedule = profile.sched;
+  return profile.tasks.length > 0 ||
+    profile.hw.length > 0 ||
+    profile.subjects.length > 0 ||
+    profile.events.length > 0 ||
+    profile.inbox.length > 0 ||
+    profile.habits.length > 0 ||
+    profile.done.length > 0 ||
+    Object.keys(profile.fired).length > 0 ||
+    profile.exc.length > 0 ||
+    Object.values(schedule).some(hasValues) ||
+    hasValues(profile.uni) ||
+    hasValues(profile.scheduleConfig) ||
+    hasValues(profile.workConfig) ||
+    Object.entries(profile.settings).some(([key, value]) =>
+      key !== "notifications" && key !== "timezone" && key !== "morning" &&
+      key !== "theme" && key !== "shift" && key !== "notif" && key !== "hwDelay" &&
+      value !== undefined && value !== null && value !== false && value !== 0 && value !== "");
+}
+
 function record(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
