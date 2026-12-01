@@ -54,8 +54,7 @@ jobs:
             fi
           done
 
-          # Retrieve the server-only Supabase key from the existing project access token.
-          # The key value is masked immediately and never printed to the workflow log.
+          # Retrieve and mask the server-only Supabase key using the existing project token.
           api_keys="$(curl --fail --silent --show-error \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/api-keys?reveal=true")"
@@ -73,88 +72,10 @@ jobs:
             exit 1
           fi
 
-          subject="${COMMIT_MESSAGE%%
-
-          headers=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: application/json')
-          release_payload="$(jq -n --arg id "$COMMIT_SHA" --arg title "$subject" --arg message "$release_message" '{release_id:$id,title:$title,message:$message}')"
-          curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/myday_release_updates?on_conflict=release_id" "${headers[@]}" -H 'Prefer: resolution=ignore-duplicates,return=minimal' --data "$release_payload" >/dev/null
-
-          # The database trigger creates one delivery per registered Telegram profile.
-          # The queue respects each user's updates notification preference.
-          claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":50}')"
-          total="$(jq 'length' <<< "$claimed")"
-          sent=0
-          failed=0
-
-          while IFS= read -r item; do
-            [[ -z "$item" ]] && continue
-            release_id="$(jq -r '.release_id' <<< "$item")"
-            telegram_id="$(jq -r '.telegram_id' <<< "$item")"
-            title="$(jq -r '.title' <<< "$item")"
-            body="$(jq -r '.message' <<< "$item")"
-            text="$(printf '🛠 <b>%s</b>\n\n%s' "$title" "$body")"
-            payload="$(jq -n --argjson chat_id "$telegram_id" --arg text "$text" '{chat_id:$chat_id,text:$text,parse_mode:"HTML",disable_web_page_preview:true}')"
-
-            response="$(curl --silent --show-error -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'Content-Type: application/json' --data "$payload")"
-            if [[ "$(jq -r '.ok // false' <<< "$response")" == "true" ]]; then
-              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" '{p_release_id:$id,p_telegram_id:$user,p_success:true,p_error:null}')"
-              sent=$((sent + 1))
-            else
-              error="$(jq -r '.description // "Telegram delivery failed"' <<< "$response")"
-              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" --arg error "$error" '{p_release_id:$id,p_telegram_id:$user,p_success:false,p_error:$error}')"
-              failed=$((failed + 1))
-              echo "::warning::Could not deliver MYDAY update to Telegram user $telegram_id: $error"
-            fi
-            curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_finish_release_delivery" "${headers[@]}" --data "$finish_payload" >/dev/null
-          done < <(jq -c '.[]' <<< "$claimed")
-
-          echo "MYDAY release broadcast finished. Claimed: $total; sent: $sent; failed: $failed."
-          if (( total == 0 )); then
-            echo "No pending registered users were found for this release."
-          fi
-\n'*}"
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
           subject="${subject#release: }"
           subject="$(printf '%s' "$subject" | cut -c1-140)"
-          release_body="${COMMIT_MESSAGE#*
-
-          headers=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: application/json')
-          release_payload="$(jq -n --arg id "$COMMIT_SHA" --arg title "$subject" --arg message "$release_message" '{release_id:$id,title:$title,message:$message}')"
-          curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/myday_release_updates?on_conflict=release_id" "${headers[@]}" -H 'Prefer: resolution=ignore-duplicates,return=minimal' --data "$release_payload" >/dev/null
-
-          # The database trigger creates one delivery per registered Telegram profile.
-          # The queue respects each user's updates notification preference.
-          claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":50}')"
-          total="$(jq 'length' <<< "$claimed")"
-          sent=0
-          failed=0
-
-          while IFS= read -r item; do
-            [[ -z "$item" ]] && continue
-            release_id="$(jq -r '.release_id' <<< "$item")"
-            telegram_id="$(jq -r '.telegram_id' <<< "$item")"
-            title="$(jq -r '.title' <<< "$item")"
-            body="$(jq -r '.message' <<< "$item")"
-            text="$(printf '🛠 <b>%s</b>\n\n%s' "$title" "$body")"
-            payload="$(jq -n --argjson chat_id "$telegram_id" --arg text "$text" '{chat_id:$chat_id,text:$text,parse_mode:"HTML",disable_web_page_preview:true}')"
-
-            response="$(curl --silent --show-error -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'Content-Type: application/json' --data "$payload")"
-            if [[ "$(jq -r '.ok // false' <<< "$response")" == "true" ]]; then
-              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" '{p_release_id:$id,p_telegram_id:$user,p_success:true,p_error:null}')"
-              sent=$((sent + 1))
-            else
-              error="$(jq -r '.description // "Telegram delivery failed"' <<< "$response")"
-              finish_payload="$(jq -n --arg id "$release_id" --argjson user "$telegram_id" --arg error "$error" '{p_release_id:$id,p_telegram_id:$user,p_success:false,p_error:$error}')"
-              failed=$((failed + 1))
-              echo "::warning::Could not deliver MYDAY update to Telegram user $telegram_id: $error"
-            fi
-            curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_finish_release_delivery" "${headers[@]}" --data "$finish_payload" >/dev/null
-          done < <(jq -c '.[]' <<< "$claimed")
-
-          echo "MYDAY release broadcast finished. Claimed: $total; sent: $sent; failed: $failed."
-          if (( total == 0 )); then
-            echo "No pending registered users were found for this release."
-          fi
-\n'}"
+          release_body="${COMMIT_MESSAGE#*$'\n'}"
           if [[ -z "$subject" || "$release_body" == "$COMMIT_MESSAGE" || -z "$release_body" ]]; then
             echo "::error::A release commit must use 'release: title' and include a user-facing message in its body."
             exit 1
@@ -165,8 +86,6 @@ jobs:
           release_payload="$(jq -n --arg id "$COMMIT_SHA" --arg title "$subject" --arg message "$release_message" '{release_id:$id,title:$title,message:$message}')"
           curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/myday_release_updates?on_conflict=release_id" "${headers[@]}" -H 'Prefer: resolution=ignore-duplicates,return=minimal' --data "$release_payload" >/dev/null
 
-          # The database trigger creates one delivery per registered Telegram profile.
-          # The queue respects each user's updates notification preference.
           claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":50}')"
           total="$(jq 'length' <<< "$claimed")"
           sent=0
