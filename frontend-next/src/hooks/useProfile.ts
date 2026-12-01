@@ -41,7 +41,7 @@ export function useProfile() {
   const timer = useRef<number | undefined>(undefined);
   const saving = useRef(false);
   const mounted = useRef(true);
-  const localExists = useRef(!!localStorage.getItem(getLocalProfileKey()));
+  const localExists = useRef(!!localStorage.getItem(getLocalProfileKey()) || !!(window.Telegram?.WebApp?.initDataUnsafe?.user?.id && localStorage.getItem("myday2")));
 
   const persistLocal = useCallback((next: MydayProfile) => {
     profileRef.current = next;
