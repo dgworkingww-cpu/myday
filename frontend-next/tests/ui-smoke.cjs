@@ -138,7 +138,7 @@ async function waitForServer(child) {
       return Object.values(profile.sched?.odd || {}).some((items) => Array.isArray(items) && items.some((item) => item.subj === "Тестовая новая пара"));
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "New study lesson was not synchronized into the active lower-week bucket");
-    await page.getByRole("button", { name: "Удалить запись" }).click();
+    await page.getByRole("button", { name: "Удалить запись" }).last().click();
     await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "Study lesson deletion did not synchronize");
 
     await page.locator(".schedule-space-switch button").nth(1).click();
