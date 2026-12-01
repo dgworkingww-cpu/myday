@@ -99,11 +99,11 @@ const server = http.createServer((req,res) => {
     },userId,{timeout:5000});
 
     await page.locator('#nav button').nth(4).click();
-    const settingsDisclosure=page.locator('.settings-section details.settings-group').first();
+    const settingsDisclosure=page.locator('.advanced-disclosure').first();
     if(!(await settingsDisclosure.evaluate(el=>el.open))) await settingsDisclosure.locator('summary').click();
     const loadCountBeforeCheck=cloudRequests.filter(x=>x.method==='POST'&&(()=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}})()).length;
     await page.locator('[data-cloud-check]').click();
-    await page.waitForFunction(()=>/Связь с облаком работает/.test(document.querySelector('[data-cloud-status]')?.textContent||''),{timeout:5000});
+    await page.waitForFunction(()=>/Связь с облаком работает/.test(document.querySelector('[data-cloud-status]')?.textContent||''),null,{timeout:5000});
     const disclosureStillOpen=await settingsDisclosure.evaluate(el=>el.open);
     if(!disclosureStillOpen) throw new Error('Checking cloud connection collapsed the expanded settings');
     const loadCountAfterCheck=cloudRequests.filter(x=>x.method==='POST'&&(()=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}})()).length;
