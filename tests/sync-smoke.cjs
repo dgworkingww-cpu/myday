@@ -119,6 +119,9 @@ const server = http.createServer((req,res) => {
         && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot');
     },userId,{timeout:12000});
 
+    await page.locator('#nav button').nth(2).click();
+    await page.locator('.task-title').filter({hasText:'Task from Telegram bot'}).waitFor({timeout:5000});
+
     // Simulate a Telegram write landing between a Mini App edit and its cloud save.
     // The app should merge both changes and retry instead of leaving a conflict.
     injectConflictOnce=true;
@@ -132,6 +135,9 @@ const server = http.createServer((req,res) => {
       throw new Error('Concurrent bot/app writes were not automatically merged: '+JSON.stringify(remoteData.tasks.map(x=>x.title)));
     }
     await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.title==='Task from Telegram during local save'),null,{timeout:5000});
+
+    await page.locator('.task-title').filter({hasText:'Task from Mini App during bot save'}).waitFor({timeout:5000});
+    await page.locator('.task-title').filter({hasText:'Task from Telegram during local save'}).waitFor({timeout:5000});
 
     await page.locator('#nav button').nth(4).click();
     const settingsDisclosure=page.locator('.advanced-disclosure').first();
