@@ -357,7 +357,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#nav button').nth(1).click();
     await page.locator('.schedule-space-switch button').nth(1).click();
     await page.locator('#lab-date').fill('2026-12-03');await page.locator('#lab-date').dispatchEvent('change');
-    await page.locator('.schedule-day-head button').click();
+    await page.getByRole('button',{name:'Добавить рабочую запись'}).click();
     await page.locator('#f1').fill('Тестовая разовая смена');
     await page.locator('#f2').fill('12:00');await page.locator('#f3').fill('16:00');
     await page.locator('#f6').waitFor();
@@ -484,7 +484,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#nav button').nth(1).click();
     await page.locator('.schedule-space-switch button').nth(1).click();
     await page.evaluate(()=>MYDAY_LAB.selectWorkDate('2026-12-01'));
-    await page.locator('.schedule-day-head button').click();
+    await page.getByRole('button',{name:'Добавить рабочую запись'}).click();
     await page.locator('#ov #f1').fill('MYDAY rotation date override');
     await page.locator('#ov #f2').fill('14:00');
     await page.locator('#ov #f3').fill('15:00');
