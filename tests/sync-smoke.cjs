@@ -41,6 +41,7 @@ const server = http.createServer((req,res) => {
   const saves = [];
   const cloudRequests = [];
   let delayFirstCloudLoad = true;
+  let injectConflictOnce = false;
   const browserDiagnostics = [];
   try {
     await page.route('https://telegram.org/**',route=>route.fulfill({
@@ -61,6 +62,12 @@ const server = http.createServer((req,res) => {
       }
       if(body.action==='save'){
         saves.push(body);
+        if(injectConflictOnce){
+          injectConflictOnce=false;
+          remoteData.tasks.push({id:'bot-race-task',title:'Task from Telegram during local save',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+          revision++;
+          return route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({conflict:true,data:remoteData,revision})});
+        }
         if(Number(body.expectedRevision)!==revision){
           return route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({conflict:true,data:remoteData,revision})});
         }
@@ -111,6 +118,20 @@ const server = http.createServer((req,res) => {
         && profile?.tasks?.some(task=>task.title==='Task from Mini App')
         && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot');
     },userId,{timeout:12000});
+
+    // Simulate a Telegram write landing between a Mini App edit and its cloud save.
+    // The app should merge both changes and retry instead of leaving a conflict.
+    injectConflictOnce=true;
+    await page.evaluate(()=>{
+      S.tasks.push({id:'app-race-task',title:'Task from Mini App during bot save',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing&&!cloudConflict,{timeout:10000});
+    if(!remoteData.tasks.some(task=>task.title==='Task from Mini App during bot save')
+      || !remoteData.tasks.some(task=>task.title==='Task from Telegram during local save')){
+      throw new Error('Concurrent bot/app writes were not automatically merged: '+JSON.stringify(remoteData.tasks.map(x=>x.title)));
+    }
+    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.title==='Task from Telegram during local save'),null,{timeout:5000});
 
     await page.locator('#nav button').nth(4).click();
     const settingsDisclosure=page.locator('.advanced-disclosure').first();
