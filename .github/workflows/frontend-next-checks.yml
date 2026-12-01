@@ -40,6 +40,9 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
-          npx playwright install chromium
+          npx playwright install chromium webkit
+          npx playwright install-deps webkit
       - name: Run Telegram profile and mobile layout smoke test
-        run: node tests/ui-smoke.cjs
+        run: |
+          node tests/ui-smoke.cjs
+          BROWSER=webkit node tests/ui-smoke.cjs
