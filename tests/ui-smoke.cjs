@@ -116,12 +116,21 @@ const server = http.createServer((req,res) => {
     await page.waitForTimeout(260);
     const sheetBounds=await sheet.boundingBox();
     const vh=await page.evaluate(()=>innerHeight);
-    if(!sheetBounds || sheetBounds.x<0 || sheetBounds.x+sheetBounds.width>390 || sheetBounds.y+sheetBounds.height>vh+1) throw new Error('Quick capture sheet exceeds phone viewport: '+JSON.stringify({sheetBounds,vh}));
-    await page.locator('#ov .sheet-close').click();
+    if(!sheetBounds || sheetBounds.x<0 || sheetBounds.x+sheetBounds.width>390 || sheetBounds.y+sheetBounds.height>vh+1) throw new Error('Quick action sheet exceeds phone viewport: '+JSON.stringify({sheetBounds,vh}));
+    await page.getByRole('button',{name:'＋ Добавить пару'}).click();
+    await page.locator('#ov #f1').waitFor();
+    if(!(await page.locator('#ov h1').innerText()).includes('Новая пара')) throw new Error('The main plus action did not open the new lesson form');
+    await page.locator('#ov #f1').fill('MYDAY plus button lesson');
+    await page.locator('#ov #f2').fill('09:00');
+    await page.locator('#ov #f3').fill('10:30');
+    await page.locator('#ov .btn').filter({hasText:'Сохранить'}).click();
     await page.locator('.ov').waitFor({state:'detached'});
+    const lessonAdded=await page.evaluate(()=>Object.values(S.sched).some(bucket=>bucket&&typeof bucket==='object'&&Object.values(bucket).flat().some(x=>x.subj==='MYDAY plus button lesson')));
+    if(!lessonAdded) throw new Error('The main plus button did not persist the new lesson');
 
-    // Arbitrary text is captured as an inbox note by default, without forcing a task category.
+    // The same plus menu must also open the note composer.
     await page.locator('#app .page-top button[onclick="capture()"]').click();
+    await page.getByRole('button',{name:'＋ Записать заметку'}).click();
     await page.locator('#ov #cq').waitFor();
     await page.locator('#ov #cq').fill('MYDAY freeform note with a link https://example.com');
     const captureDefault=await page.locator('#ov #capture-kind').inputValue();
