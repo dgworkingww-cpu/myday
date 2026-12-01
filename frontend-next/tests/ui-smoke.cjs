@@ -14,6 +14,14 @@ const weekStart = (d) => {
   return key(x);
 };
 
+async function waitForCondition(predicate, message) {
+  for (let i = 0; i < 60; i += 1) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error(message);
+}
+
 async function waitForServer(child) {
   for (let i = 0; i < 80; i += 1) {
     if (child.exitCode !== null) throw new Error("Vite preview exited before starting");
@@ -115,9 +123,7 @@ async function waitForServer(child) {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
       return Object.values(profile.sched?.odd || {}).some((items) => Array.isArray(items) && items.some((item) => item.subj === "Тестовая новая пара"));
     }, null, { timeout: 8000 });
-    if (!remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара")) {
-      throw new Error("New study lesson was not synchronized into the active lower-week bucket");
-    }
+    await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "New study lesson was not synchronized into the active lower-week bucket");
 
     await page.locator(".schedule-space-switch button").nth(1).click();
     await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
@@ -130,7 +136,7 @@ async function waitForServer(child) {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
       return (profile.sched?.workDates?.[date] || []).some((item) => item.subj === "Тестовая разовая смена");
     }, todayKey, { timeout: 8000 });
-    if (!remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift did not reach cloud profile");
+    await waitForCondition(() => remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift did not reach cloud profile");
     if (Object.values(remoteData.sched.work || {}).flat().some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift leaked into weekly schedule");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
@@ -141,7 +147,7 @@ async function waitForServer(child) {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
       return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
     }, null, { timeout: 8000 });
-    if (!remoteData.tasks.some((task) => task.title === "Задача из React smoke test")) throw new Error("New task did not synchronize to the cloud profile");
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
 
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
