@@ -68,3 +68,28 @@ test("stores a repeating work shift only in the selected weekday bucket", () => 
   assert.deepEqual(next.sched.workDates, {});
   assert.equal(workForDate(next, "2026-12-10").length, 1);
 });
+
+import { addStudyLesson, removeStudyLesson } from "../src/domain/schedule.ts";
+
+test("writes a lesson into the active date-based schedule bucket", () => {
+  const profile = createEmptyProfile();
+  profile.scheduleConfig.studyMode = "dates";
+  const lesson = { id: "date-lesson", subj: "Теплотехника", s: "08:00", e: "09:30" };
+  const next = addStudyLesson(profile, "2026-12-03", "odd", lesson);
+  assert.equal(next.sched.dates["2026-12-03"]["4"][0].id, "date-lesson");
+  assert.deepEqual(next.sched.odd, {});
+  const removed = removeStudyLesson(next, "2026-12-03", "odd", "date-lesson");
+  assert.deepEqual(removed.sched.dates["2026-12-03"]["4"], []);
+});
+
+test("writes a lesson into the configured cycle bucket", () => {
+  const profile = createEmptyProfile();
+  profile.scheduleConfig.studyMode = "cycle";
+  profile.scheduleConfig.cycleAnchor = "2026-11-30";
+  profile.scheduleConfig.cycleWeeks = 2;
+  const lesson = { id: "cycle-lesson", subj: "Машины", s: "10:00", e: "11:30" };
+  const next = addStudyLesson(profile, "2026-12-03", "odd", lesson);
+  const cycleBuckets = Object.values(next.sched.cycle);
+  assert.equal(cycleBuckets.length, 1);
+  assert.equal(cycleBuckets[0]["4"][0].id, "cycle-lesson");
+});
