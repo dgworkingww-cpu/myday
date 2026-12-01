@@ -47,7 +47,7 @@ const server = http.createServer((req,res) => {
       }
       const body=route.request().postDataJSON();
       if(body.action==='load'){
-        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:remoteData,revision})});
+        return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({data:remoteData,revision})});
       }
       if(body.action==='save'){
         saves.push(body);
@@ -57,9 +57,9 @@ const server = http.createServer((req,res) => {
         Object.keys(remoteData).forEach(key=>delete remoteData[key]);
         Object.assign(remoteData,JSON.parse(JSON.stringify(body.data)));
         revision++;
-        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,revision})});
+        return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({ok:true,revision})});
       }
-      return route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({error:'Unknown action'})});
+      return route.fulfill({status:400,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({error:'Unknown action'})});
     });
     await page.goto('http://127.0.0.1:4174/',{waitUntil:'domcontentloaded'});
     await page.locator('#app .page-title').waitFor({timeout:10000});
