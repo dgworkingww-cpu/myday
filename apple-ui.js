@@ -300,11 +300,11 @@ window.vMore = function () {
   ];
   const accentNames = ['Хвоя', 'Чернила', 'Глина', 'Песок', 'Слива'];
   const palette = [
-    ['#1f6a4d', '#164e39'],
-    ['#3d4f66', '#2c3b4e'],
-    ['#a24b2d', '#7d3820'],
-    ['#8d6a2f', '#6d5122'],
-    ['#6e4c72', '#523858']
+    ['#c97962', '#a95e49'],
+    ['#7e9a87', '#587661'],
+    ['#9b8bc7', '#74649f'],
+    ['#d6ae5d', '#a98339'],
+    ['#789db2', '#52788f']
   ];
   return '<main class="page settings-page">' + mydayHeader('Настройки', 'Основное всегда рядом. Редкое спрятано глубже.', false, true) +
     '<section class="section settings-shortcuts"><div class="settings-list">' + tools.map(([id, title, desc, icon]) => '<button class="settings-card" type="button" onclick="st=\'' + id + '\';render()"><span class="settings-icon">' + mydayIcon(icon) + '</span><span class="settings-copy"><b>' + title + '</b><small>' + desc + '</small></span><span class="settings-arrow">' + mydayIcon('chevron', 16) + '</span></button>').join('') + '</div></section>' +
@@ -326,11 +326,11 @@ window.render = function () {
   const root = document.documentElement;
   root.dataset.theme = th;
   const light = [
-    ['#1f6a4d', '#164e39'],
-    ['#3d4f66', '#2c3b4e'],
-    ['#a24b2d', '#7d3820'],
-    ['#8d6a2f', '#6d5122'],
-    ['#6e4c72', '#523858']
+    ['#c97962', '#a95e49'],
+    ['#7e9a87', '#587661'],
+    ['#9b8bc7', '#74649f'],
+    ['#d6ae5d', '#a98339'],
+    ['#789db2', '#52788f']
   ];
   const dark = [
     ['#8dceb0', '#b7e4cf'],
@@ -345,7 +345,7 @@ window.render = function () {
   root.style.setProperty('--ac', accent[0]);
   root.style.setProperty('--ac2', accent[1]);
   root.style.setProperty('--accent-soft', 'color-mix(in srgb, ' + accent[0] + ' 16%, var(--surface))');
-  const pageColor = th === 'light' ? '#efeae2' : '#12110f';
+  const pageColor = th === 'light' ? '#fbf7f0' : '#171512';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = pageColor;
   try {
