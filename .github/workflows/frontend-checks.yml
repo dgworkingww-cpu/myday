@@ -52,6 +52,8 @@ jobs:
         run: |
           node tests/ui-smoke.cjs
           BROWSER=webkit node tests/ui-smoke.cjs
+          node tests/sync-smoke.cjs
+          BROWSER=webkit node tests/sync-smoke.cjs
           node tests/ocr-smoke.cjs
           BROWSER=webkit node tests/ocr-smoke.cjs
           node tests/schedule-import-groups.cjs
