@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, Trash2,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import type { MydayTask } from "./types/profile";
@@ -104,7 +104,7 @@ function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () 
 }
 
 function App() {
-  const { profile, updateProfile, syncState, syncMessage } = useProfile();
+  const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [taskTitle, setTaskTitle] = useState("");
@@ -243,7 +243,7 @@ function App() {
 
   const renderMore = () => (
     <div className="screen-stack">
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div><div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div></section>
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div><div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div><button className="sync-retry" type="button" onClick={() => void retrySync()} disabled={syncState === "loading" || syncState === "syncing"}><RefreshCw size={14} /> {syncState === "loading" || syncState === "syncing" ? "Проверяем…" : "Проверить синхронизацию"}</button></section>
       <section className="settings-card"><div className="section-heading"><div><h2>Внешний вид</h2><p>Тема приложения</p></div></div><div className="theme-options">
         {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
       </div></section>
