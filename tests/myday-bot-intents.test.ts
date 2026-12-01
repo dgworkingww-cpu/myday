@@ -1,4 +1,4 @@
-import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "../supabase/functions/myday-bot/assistant-intents.ts";
+import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "../supabase/functions/myday-bot/assistant-intents.ts";
 
 function assertEquals(actual: unknown, expected: unknown) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -34,4 +34,25 @@ Deno.test("website context is reused only for an explicit follow-up", () => {
   assertEquals(isWebsiteContextFollowUp("Открой вторую ссылку"), true);
   assertEquals(isWebsiteContextFollowUp("https://example.com/schedule.xlsx"), true);
   assertEquals(isWebsiteContextFollowUp("А какая погода завтра?"), false);
+});
+
+
+Deno.test("whole-app clear requests include natural voice fillers and app wording", () => {
+  for (const phrase of [
+    "Очисти пока все приложение",
+    "Очисти всё приложение",
+    "Удали все данные из MYDAY",
+    "Сотри все записи",
+    "Убери приложение"
+  ]) assertEquals(isWholeAppClearRequest(phrase), true);
+  assertEquals(isWholeAppClearRequest("Очисти задачу на завтра"), false);
+  assertEquals(isWholeAppClearRequest("Удали домашку по теплотехнике"), false);
+});
+
+Deno.test("short yes is accepted only with an explicit whole-app deletion question", () => {
+  assertEquals(isAffirmativeReply("Да"), true);
+  assertEquals(isAffirmativeReply("Да, удаляй!"), false);
+  assertEquals(isAffirmativeReply("Не надо"), false);
+  assertEquals(isClearAllConfirmationContext("Хочешь удалить все задачи, события и домашку из MYDAY?"), true);
+  assertEquals(isClearAllConfirmationContext("Хочешь удалить задачу по теплотехнике?"), false);
 });
