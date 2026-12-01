@@ -1,6 +1,6 @@
 // MYDAY Telegram assistant webhook.
 // Receives private bot messages, writes into the same per-user profile as the Mini App.
-import { inferDate, inferTime, inferTimeRange, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
+import { inferDate, inferTime, inferTimeRange, inferFollowUpTime, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
 import { applyScheduleImport, normalizeScheduleEntries } from "./schedule-parser.ts";
 import { buildMydayHelpText, buildMydayWelcomeKeyboard, buildMydayWelcomeText } from "./onboarding.ts";
@@ -616,7 +616,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     }
     const nextDate = inferDate(cmd, today);
     const nextRange = inferTimeRange(cmd);
-    const nextTime = nextRange?.start || inferTime(cmd);
+    const nextTime = nextRange?.start || inferTime(cmd) || inferFollowUpTime(cmd);
     // A pending event prompt may consume only an actual date/time answer.
     // Unrelated text must be reinterpreted as a fresh message instead of trapping the chat.
     const expectedDate = !validDate(next.date);
@@ -624,6 +624,15 @@ async function handleText(chatId: number, userId: number, text: string) {
       ? Boolean(nextDate || isDateOnlyReply(cmd))
       : Boolean(nextTime && validTime(nextTime));
     if (!validFollowUp) {
+      const startsNewRequest = /^(?:\\/|добавь|добавить|создай|создать|поставь|поставить|запиши|записать|напомни|напомнить|покажи|показать|удали|удалить|перенеси|перенести|отметь|также|ещ[её]\\s+|и\\s+ещ[её])/i.test(cmd.trim());
+      if (!startsNewRequest) {
+        p.data.botState = { ...(p.data.botState || {}), pending: { ...next, createdAt: Date.now() } };
+        await saveProfile(userId, p.data, p.baseData);
+        await send(chatId, expectedDate
+          ? "Не распознал дату. Напиши «сегодня», «завтра», день недели или дату, например 25.12. Либо «отмена»."
+          : "Не распознал время. Напиши, например, «16», «16:30» или «четыре вечера». Либо «отмена».");
+        return;
+      }
       p.data.botState = { ...(p.data.botState || {}), pending: null };
       await saveProfile(userId, p.data, p.baseData);
     } else {
