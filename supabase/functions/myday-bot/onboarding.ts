@@ -1,4 +1,4 @@
-export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/";
+export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/?v=20261201.8";
 
 export function buildMydayWelcomeText(): string {
   return [
