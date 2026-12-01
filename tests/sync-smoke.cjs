@@ -1,0 +1,97 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium, webkit } = require('playwright');
+
+const root = process.cwd();
+const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png' };
+const server = http.createServer((req,res) => {
+  const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+  const file = path.resolve(root,relative);
+  if (!file.startsWith(root + path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403).end(); return; }
+  fs.readFile(file,(err,data) => {
+    if (err) { res.writeHead(404).end('Not found'); return; }
+    res.writeHead(200,{'content-type':mime[path.extname(file)] || 'application/octet-stream'}); res.end(data);
+  });
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(4174,'127.0.0.1',resolve));
+  const browserType = process.env.BROWSER === 'webkit' ? webkit : chromium;
+  const browser = await browserType.launch({headless:true});
+  const context = await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+  const page = await context.newPage();
+  const userId = 42424242;
+  const cloudUrl = 'https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync';
+  const remoteData = {
+    v:2,
+    settings:{theme:'auto',morning:'07:30',timezone:'Europe/Moscow',shift:0,notif:true,hwDelay:60,notifications:{study:true,work:true,personal:true}},
+    sched:{odd:{},even:{},work:{},fixed:{},cycle:{},dates:{}},
+    scheduleConfig:{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''},
+    workConfig:{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}},
+    habits:[],tasks:[{id:'cloud-task-1',title:'Task from Telegram',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0}],
+    inbox:[],fired:{},done:[],uni:{name:'',url:'',login:'',notes:'',links:'',teachers:''},
+    subjects:[],hw:[],exc:[],events:[],botState:{pending:null}
+  };
+  let revision = 7;
+  const saves = [];
+  try {
+    await page.route('https://telegram.org/**',route=>route.fulfill({
+      status:200,contentType:'application/javascript',
+      body:'window.Telegram={WebApp:{initData:"signed-test-init-data",initDataUnsafe:{user:{id:'+userId+'}},ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){}}};'
+    }));
+    await page.route(cloudUrl,async route=>{
+      const body=route.request().postDataJSON();
+      if(body.action==='load'){
+        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:remoteData,revision})});
+      }
+      if(body.action==='save'){
+        saves.push(body);
+        if(Number(body.expectedRevision)!==revision){
+          return route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({conflict:true,data:remoteData,revision})});
+        }
+        Object.keys(remoteData).forEach(key=>delete remoteData[key]);
+        Object.assign(remoteData,JSON.parse(JSON.stringify(body.data)));
+        revision++;
+        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,revision})});
+      }
+      return route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({error:'Unknown action'})});
+    });
+    await page.goto('http://127.0.0.1:4174/',{waitUntil:'domcontentloaded'});
+    await page.locator('#app .page-title').waitFor({timeout:10000});
+    await page.waitForFunction(id=>{
+      const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
+      return profile?.tasks?.some(task=>task.title==='Task from Telegram');
+    },userId,{timeout:10000});
+
+    await page.evaluate(()=>{
+      S.tasks.push({id:'miniapp-task-1',title:'Task from Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing,{timeout:10000});
+    if(!saves.length || !saves.some(item=>item.data.tasks.some(task=>task.title==='Task from Mini App'))){
+      throw new Error('Mini App changes were not written to the cloud profile');
+    }
+
+    remoteData.tasks.push({id:'bot-task-1',title:'Task from Telegram bot',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+    revision++;
+    const pulled=await page.evaluate(()=>cloudPull());
+    if(!pulled) throw new Error('Mini App did not accept a newer Telegram bot profile revision');
+    await page.waitForFunction(id=>{
+      const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
+      return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
+        && profile?.tasks?.some(task=>task.title==='Task from Mini App');
+    },userId,{timeout:5000});
+
+    const result=await page.evaluate(id=>{
+      const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'{}');
+      return {taskTitles:profile.tasks.map(task=>task.title),cloudStatus:document.querySelector('[data-cloud-status]')?.textContent||''};
+    },userId);
+    console.log(JSON.stringify({result:'passed',browser:process.env.BROWSER||'chromium',revision,saves:saves.length,...result},null,2));
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;server.close();});
