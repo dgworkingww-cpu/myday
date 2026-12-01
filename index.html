@@ -257,7 +257,14 @@ async function cloudPull(){
      await cloudPush();render();return false;
     }
     if(knownRevision!==remoteRevision){
-     setCloudConflict(result.data,remoteRevision);render();return false;
+     // A second device or Telegram bot may have advanced the cloud profile
+     // while this device still has unsynced local edits. Preserve both sides
+     // and retry against the current revision before asking the user to choose.
+     S=mergeUnbasedProfiles(S,result.data);
+     localStorage.setItem(localStoreKey,JSON.stringify(S));
+     cloudRevision=remoteRevision;cloudDirty=true;
+     cloudStatus='Объединяю изменения с другого устройства…';
+     await cloudPush();render();return false;
     }
     cloudRevision=remoteRevision;cloudDirty=true;await cloudPush();render();return false;
    }
