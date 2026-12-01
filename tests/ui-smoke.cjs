@@ -234,11 +234,28 @@ const server = http.createServer((req,res) => {
       }
     }
     await page.setViewportSize({width:390,height:844});
+    const appearanceGroup=page.locator('.settings-group').filter({hasText:'Внешний вид'});
+    if(!(await appearanceGroup.evaluate(el=>el.open))) await appearanceGroup.locator('summary').click();
     await page.getByRole('button',{name:'Акцентный цвет Лавандовый'}).click();
     const appliedAccent=await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim());
     if(!['#9b8bc7','#74649f'].includes(appliedAccent)) {
       throw new Error('The lavender accent did not apply in the active theme: '+appliedAccent);
     }
+    const themeRow=await page.locator('.theme-options').evaluate(el=>{
+      const p=el.getBoundingClientRect(),items=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+      return {left:p.left,right:p.right,items:items.map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}))};
+    });
+    if(themeRow.items.length!==3 || themeRow.items.some(r=>r.top>themeRow.items[0].top+2 || r.left<themeRow.left || r.right>themeRow.right+1)) {
+      throw new Error('Theme choices are not aligned in one row: '+JSON.stringify(themeRow));
+    }
+    const notifications=page.locator('.settings-group').filter({hasText:'Напоминания'});
+    if(!(await notifications.evaluate(el=>el.open))) await notifications.locator('summary').click();
+    for(const width of [320,360,390,430]){
+      await page.setViewportSize({width,height:844});
+      const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,indicator:getComputedStyle(el,'::-webkit-calendar-picker-indicator').display}});
+      if(timeBox.left<0 || timeBox.right>width+1 || timeBox.width>width || timeBox.indicator!=='none') throw new Error('Time control overflow or oversized native icon at '+width+'px: '+JSON.stringify(timeBox));
+    }
+    await page.setViewportSize({width:390,height:844});
     await page.locator('#ui-morning').fill('09:15');
     await page.locator('#ui-morning').dispatchEvent('change');
     await page.locator('#ui-delay').fill('35');
