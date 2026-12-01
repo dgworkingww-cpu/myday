@@ -129,14 +129,31 @@ const server = http.createServer((req,res) => {
       document.querySelector("#ov .sheet-close")?.click();
     });
     await page.locator("#ov").waitFor({state:"detached"});
-    await page.waitForFunction(id=>{
-      const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
-      return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
-        && profile?.tasks?.some(task=>task.title==='Task from Mini App')
-        && !profile?.tasks?.some(task=>task.title==='Stale local cache record')
-        && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot')
-        && !window.S?.tasks?.some(task=>task.title==='Stale local cache record');
-    },userId,{timeout:12000});
+    try {
+      await page.waitForFunction(id=>{
+        const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
+        return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
+          && profile?.tasks?.some(task=>task.title==='Task from Mini App')
+          && !profile?.tasks?.some(task=>task.title==='Stale local cache record')
+          && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot')
+          && !window.S?.tasks?.some(task=>task.title==='Stale local cache record');
+      },userId,{timeout:12000});
+    } catch (error) {
+      const state=await page.evaluate(id=>{
+        const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
+        return {
+          hidden:document.hidden,activeElement:document.activeElement?.outerHTML?.slice(0,240)||'',
+          sheet:!!document.querySelector('.sheet'),cloudReady,cloudDirty,cloudSyncing,cloudPulling,cloudConflict,
+          cloudRevision,cloudStatus,profileTasks:profile?.tasks?.map(task=>task.title)||[],
+          memoryTasks:S.tasks.map(task=>task.title)
+        };
+      },userId);
+      throw new Error('Background Telegram sync did not replace stale cache: '+JSON.stringify({
+        state,revision,remoteTasks:remoteData.tasks.map(task=>task.title),
+        loadRequests:cloudRequests.filter(x=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}}).length,
+        lastRequests:cloudRequests.slice(-5).map(x=>({action:JSON.parse(x.body).action,revision:JSON.parse(x.body).expectedRevision}))
+      })+'; '+error.message);
+    }
 
     await page.locator('#nav button').nth(2).click();
     await page.locator('.task-title').filter({hasText:'Task from Telegram bot'}).waitFor({timeout:5000});
