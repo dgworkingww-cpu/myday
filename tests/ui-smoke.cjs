@@ -234,12 +234,11 @@ const server = http.createServer((req,res) => {
       }
     }
     await page.setViewportSize({width:390,height:844});
-    await page.locator('#ui-accent').selectOption('1');
+    await page.getByRole('button',{name:'Акцентный цвет Лавандовый'}).click();
     const appliedAccent=await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim());
-    if(!['#9180c8','#b8a8ed'].includes(appliedAccent)) {
+    if(!['#9b8bc7','#74649f'].includes(appliedAccent)) {
       throw new Error('The lavender accent did not apply in the active theme: '+appliedAccent);
     }
-    await page.locator('#ui-accent').selectOption('0');
     await page.locator('#ui-morning').fill('09:15');
     await page.locator('#ui-morning').dispatchEvent('change');
     await page.locator('#ui-delay').fill('35');
