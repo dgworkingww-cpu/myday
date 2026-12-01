@@ -64,7 +64,7 @@ const server = http.createServer((req,res) => {
         saves.push(body);
         if(injectConflictOnce){
           injectConflictOnce=false;
-          remoteData.tasks.push({id:'bot-race-task',title:'Task from Telegram during local save',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+          remoteData.tasks.push({id:'bot-race-task-'+saves.length,title:'Task from Telegram during local save',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
           revision++;
           return route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({conflict:true,data:remoteData,revision})});
         }
