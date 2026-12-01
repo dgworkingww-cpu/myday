@@ -42,6 +42,9 @@ const server = http.createServer((req,res) => {
       body:'window.Telegram={WebApp:{initData:"signed-test-init-data",initDataUnsafe:{user:{id:'+userId+'}},ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){}}};'
     }));
     await page.route(cloudUrl,async route=>{
+      if(route.request().method()==='OPTIONS'){
+        return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info'}});
+      }
       const body=route.request().postDataJSON();
       if(body.action==='load'){
         return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:remoteData,revision})});
