@@ -34,7 +34,7 @@ export function workItemsForDate(data: Record<string, any>, date: string): Recor
     .filter((item) => item && typeof item === "object")
     .filter((item) => {
       const signature = [item.subj, item.s, item.e, item.room, item.teacher]
-        .map((value) => String(value || "").trim().toLocaleLowerCase("ru"))
+        .map((value) => String(value || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("ru"))
         .join("|");
       const idKey = item.id == null || item.id === "" ? "" : "id:" + String(item.id);
       const contentKey = "content:" + signature;
