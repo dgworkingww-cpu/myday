@@ -121,6 +121,13 @@ export function parseClock(text: string): string {
   }
   return "";
 }
+export function inferFollowUpTime(text: string): string {
+  const value = String(text || "").toLocaleLowerCase("ru").trim().replace(/[.!?]+$/, "");
+  // In a clarification turn the user commonly answers with just "16" or "16:30".
+  // Accept a bare clock value here, without making ordinary free-form messages look like times.
+  if (!/^(?:в\\s*)?(?:\\d{1,2}(?:[:.]\\d{2})?|[а-яё]+(?:\\s+[а-яё]+){0,2})$/i.test(value)) return "";
+  return parseClock(value.replace(/^в\\s*/i, ""));
+}
 export function inferTime(text: string): string {
   const m = text.toLocaleLowerCase("ru").match(/(?:в|к|на|с|до)\s*((?:\d{1,2}(?:[:.]\d{2})?\s*(?:утра|дня|вечера|ночи)?)|(?:пол(?:овина)?\s*[а-яе]+)|(?:[а-яе]+\s*(?:утра|дня|вечера|ночи)))/i);
   return m ? parseClock(m[1]) : "";
