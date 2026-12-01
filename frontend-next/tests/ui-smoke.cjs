@@ -178,12 +178,14 @@ async function waitForServer(child) {
     if (!backupDownload.suggestedFilename().startsWith("myday-backup-")) throw new Error("Backup export returned an unexpected filename");
 
     page.on("dialog", (dialog) => { void dialog.accept(); });
+    const backupData = JSON.parse(JSON.stringify(remoteData));
+    backupData.settings.morning = "06:45";
     await page.locator(".backup-import input").setInputFiles({
       name: "myday-smoke-backup.json",
       mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(remoteData)),
+      buffer: Buffer.from(JSON.stringify(backupData)),
     });
-    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Backup import did not preserve the profile");
+    await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
     await page.getByRole("button", { name: "Добавить задачу" }).click();
