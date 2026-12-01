@@ -284,6 +284,10 @@ async function alignLocalCache(data,revision){
   localStorage.setItem("myday2:user:"+userId,snapshot);
   localStorage.setItem("myday2:user:"+userId+":sync-base",snapshot);
   localStorage.setItem("myday2:user:"+userId+":sync-revision",String(revision));
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(snapshot));
+  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+  localStorage.setItem("myday2:sync-base:"+userId,hash);
+  localStorage.setItem("myday2:sync-revision:"+userId,String(revision));
  }catch(err){console.warn("MYDAY local cache alignment skipped:",err)}
 }
 async function saveSelected(){
