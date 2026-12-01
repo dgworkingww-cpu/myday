@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'supabase/functions/myday-bot/**'
+      - '.github/workflows/deploy-myday-bot.yml'
   workflow_dispatch:
 
 permissions:
@@ -52,6 +53,6 @@ jobs:
           curl --fail --silent --show-error \
             -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" \
             -H 'Content-Type: application/json' \
-            --data '{"menu_button":{"type":"web_app","text":"Открыть MYDAY","web_app":{"url":"https://dgworkingww-cpu.github.io/myday/?v=20261201.12"}}}' \
+            --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" \
             | jq -e '.ok == true' >/dev/null
           echo "Telegram Mini App menu now points to the cache-busted production URL."
