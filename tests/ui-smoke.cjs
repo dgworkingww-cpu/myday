@@ -40,6 +40,20 @@ const server = http.createServer((req,res) => {
     await page.locator('#app .page-title').waitFor({timeout:5000});
     await page.locator('#app .today-section').first().waitFor({timeout:5000});
 
+    // The Mini App must not pinch-zoom or pan sideways on mobile, while vertical scrolling remains available.
+    const viewportLock = await page.evaluate(() => ({
+      viewport: document.querySelector('meta[name="viewport"]')?.content || '',
+      htmlTouch: getComputedStyle(document.documentElement).touchAction,
+      bodyTouch: getComputedStyle(document.body).touchAction,
+      htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
+      bodyOverflowX: getComputedStyle(document.body).overflowX
+    }));
+    if(!/maximum-scale=1/.test(viewportLock.viewport) || !/user-scalable=no/.test(viewportLock.viewport)
+      || viewportLock.htmlTouch!=='pan-y' || viewportLock.bodyTouch!=='pan-y'
+      || viewportLock.htmlOverflowX!=='hidden' || viewportLock.bodyOverflowX!=='hidden') {
+      throw new Error('Mobile viewport lock is not active: '+JSON.stringify(viewportLock));
+    }
+
     // A previous manual date must never become the default when MYDAY is opened again.
     await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
