@@ -202,6 +202,7 @@ async function setCloudBase(snapshot,revision){
 }
 async function cloudPush(){
  if(!cloudReady||!cloudConfigured||!tgInitData||cloudConflict)return false;
+ let mergedConflict=false;
  for(let attempt=0;attempt<3;attempt++){
   const snapshot=JSON.stringify(S);
   try{
@@ -212,6 +213,7 @@ async function cloudPush(){
     // than stopping sync at a conflict screen on the first collision.
     const remoteRevision=Number(result.revision);
     S=mergeUnbasedProfiles(S,result.data||{});
+    mergedConflict=true;
     localStorage.setItem(localStoreKey,JSON.stringify(S));
     cloudRevision=Number.isFinite(remoteRevision)?remoteRevision:cloudRevision;
     cloudDirty=true;cloudStatus='Объединяю изменения бота и приложения…';updateCloudStatus();
@@ -222,7 +224,7 @@ async function cloudPush(){
    await setCloudBase(snapshot,cloudRevision);
    if(JSON.stringify(S)===snapshot){cloudDirty=false;cloudStatus='Синхронизация включена'}
    else{cloudDirty=true;cloudStatus='Сохраняю последние изменения…'}
-   updateCloudStatus();return true;
+   updateCloudStatus();if(mergedConflict&&!document.querySelector('.sheet'))render();return true;
   }catch(err){console.warn('MYDAY cloud save:',err);cloudDirty=true;cloudStatus='Ошибка синхронизации: '+err.message;updateCloudStatus();return false}
  }
  return false;
