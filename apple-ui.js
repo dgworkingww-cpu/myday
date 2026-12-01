@@ -442,12 +442,17 @@ window.close_ = function () {
 };
 
 window.MYDAY_ADD_LESSON_TODAY = function () {
-  // Use a namespaced global action so Telegram's WebView cannot resolve an older
-  // same-named handler from the legacy app layer.
-  schedSpace = 'study';
-  sd = new Date().getDay();
-  st = wk();
-  lessonForm(wk());
+  const openLesson = function () {
+    schedSpace = 'study';
+    sd = new Date().getDay();
+    st = wk();
+    if (typeof window.lessonForm !== 'function') { toast('Форма добавления пары пока недоступна'); return; }
+    window.lessonForm(wk());
+  };
+  if (document.querySelector('#ov')) {
+    window.close_();
+    setTimeout(openLesson, 210);
+  } else openLesson();
 };
 window.addLessonToday = window.MYDAY_ADD_LESSON_TODAY;
 
