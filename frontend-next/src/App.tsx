@@ -262,7 +262,11 @@ function App() {
     setSubjectName(""); setShowSubjectForm(false);
   };
   const deleteSubject = (id: string) => {
-    updateProfile((current) => ({ ...current, subjects: current.subjects.filter((subject) => String(subject.id) !== id) }));
+    updateProfile((current) => ({
+      ...current,
+      subjects: current.subjects.filter((subject) => String(subject.id) !== id),
+      hw: current.hw.map((item) => String(item.subj || "") === id ? { ...item, subj: "" } : item),
+    }));
   };
   const saveHomework = () => {
     const title = homeworkTitle.trim();
