@@ -327,8 +327,21 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
     const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth}));
-    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>afterMotion.viewport+1||afterMotion.scroll>afterMotion.viewport) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
+    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>innerWidth+1||afterMotion.scroll>innerWidth) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
+    // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
+    await page.locator('#nav button').nth(1).click();
+    await page.locator('.segmented button').nth(1).click();
+    await page.locator('.schedule-day-head button').click();
+    await page.locator('#f1').fill('Тестовая разовая смена');
+    await page.locator('#f2').fill('12:00');await page.locator('#f3').fill('16:00');
+    await page.locator('#f6').waitFor();
+    if(await page.locator('#f6').inputValue()!=='once') throw new Error('New work entry must default to one-off');
+    await page.locator('.sheet .btn.grow').click();
+    const workCheck=await page.evaluate(()=>({date:MYDAY_LAB.selectedDate(),dated:S.sched.workDates,weekly:S.sched.work}));
+    const savedDate=(workCheck.dated[workCheck.date]||[]).some(x=>x.subj==='Тестовая разовая смена');
+    const leaked=Object.values(workCheck.weekly||{}).flat().some(x=>x.subj==='Тестовая разовая смена');
+    if(!savedDate||leaked)throw new Error('One-off work event leaked into weekly schedule: '+JSON.stringify(workCheck));
     await page.locator('#nav button').nth(4).click();
     await page.getByRole('button',{name:/План недели/}).click();
     await page.locator('.week-list').waitFor();
