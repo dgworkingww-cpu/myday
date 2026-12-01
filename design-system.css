@@ -409,3 +409,12 @@ input[type="time"]::-webkit-datetime-edit-fields-wrapper{
   #app .theme-options{gap:5px!important}
   #app .theme-options>button{min-height:68px!important;padding:8px 3px!important;font-size:11px!important}
 }
+
+
+/* Active MYDAY appearance controls */
+#app .settings-appearance{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important}
+#app .settings-appearance>.section-head{width:100%;margin-bottom:0!important}
+#app .settings-swatches{display:flex!important;align-items:center;flex-wrap:wrap;gap:9px!important;width:100%;min-width:0}
+#app .settings-swatches>.accent-swatch{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:4px!important;border:1px solid var(--line)!important;border-radius:50%!important;background:var(--surface)!important}
+#app .settings-swatches>.accent-swatch>span{display:block;width:23px;height:23px;border-radius:50%;background:var(--swatch-color)}
+#app .settings-swatches>.accent-swatch.on{border:2px solid var(--accent)!important;box-shadow:0 0 0 2px var(--accent-soft)!important}
