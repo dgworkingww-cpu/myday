@@ -44,21 +44,37 @@ export function addWorkShift(profile: MydayProfile, date: string, shift: MydayLe
   };
 }
 
+function weekStartKey(date: string): string {
+  const d = new Date(date + "T12:00:00");
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function cycleIndex(profile: MydayProfile, date: string): number {
+  const anchor = String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStartKey(date));
+  const [ay, am, ad] = anchor.split("-").map(Number);
+  const [by, bm, bd] = weekStartKey(date).split("-").map(Number);
+  const weeks = Math.floor((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 604800000);
+  const length = Math.max(2, Math.min(4, Number(profile.scheduleConfig.cycleWeeks) || 2));
+  return ((weeks % length) + length) % length;
+}
+
 export function addStudyLesson(profile: MydayProfile, date: string, week: StudyWeekKey, lesson: MydayLesson): MydayProfile {
   const day = dayOf(date);
-  if (week === "fixed") {
-    return {
-      ...profile,
-      sched: { ...profile.sched, fixed: { ...profile.sched.fixed, [day]: [...(profile.sched.fixed[day] || []), lesson] } },
-    };
+  const mode = String(profile.scheduleConfig.studyMode || "alternating");
+  if (mode === "fixed" || week === "fixed") {
+    return { ...profile, sched: { ...profile.sched, fixed: { ...profile.sched.fixed, [day]: [...(profile.sched.fixed[day] || []), lesson] } } };
   }
-  return {
-    ...profile,
-    sched: {
-      ...profile.sched,
-      [week]: { ...profile.sched[week], [day]: [...(profile.sched[week][day] || []), lesson] },
-    },
-  };
+  if (mode === "cycle") {
+    const index = String(cycleIndex(profile, date));
+    const bucket = profile.sched.cycle[index] || {};
+    return { ...profile, sched: { ...profile.sched, cycle: { ...profile.sched.cycle, [index]: { ...bucket, [day]: [...(bucket[day] || []), lesson] } } } };
+  }
+  if (mode === "dates") {
+    const bucket = profile.sched.dates[date] || {};
+    return { ...profile, sched: { ...profile.sched, dates: { ...profile.sched.dates, [date]: { ...bucket, [day]: [...(bucket[day] || []), lesson] } } } };
+  }
+  return { ...profile, sched: { ...profile.sched, [week]: { ...profile.sched[week], [day]: [...(profile.sched[week][day] || []), lesson] } } };
 }
 
 export function removeWorkShift(profile: MydayProfile, date: string, id: string, repeatWeekly = false): MydayProfile {
@@ -71,8 +87,17 @@ export function removeWorkShift(profile: MydayProfile, date: string, id: string,
 
 export function removeStudyLesson(profile: MydayProfile, date: string, week: StudyWeekKey, id: string): MydayProfile {
   const day = dayOf(date);
-  if (week === "fixed") {
+  const mode = String(profile.scheduleConfig.studyMode || "alternating");
+  if (mode === "fixed" || week === "fixed") {
     return { ...profile, sched: { ...profile.sched, fixed: { ...profile.sched.fixed, [day]: (profile.sched.fixed[day] || []).filter((lesson) => lesson.id !== id) } } };
+  }
+  if (mode === "cycle") {
+    const index = String(cycleIndex(profile, date)), bucket = profile.sched.cycle[index] || {};
+    return { ...profile, sched: { ...profile.sched, cycle: { ...profile.sched.cycle, [index]: { ...bucket, [day]: (bucket[day] || []).filter((lesson) => lesson.id !== id) } } } };
+  }
+  if (mode === "dates") {
+    const bucket = profile.sched.dates[date] || {};
+    return { ...profile, sched: { ...profile.sched, dates: { ...profile.sched.dates, [date]: { ...bucket, [day]: (bucket[day] || []).filter((lesson) => lesson.id !== id) } } } };
   }
   return { ...profile, sched: { ...profile.sched, [week]: { ...profile.sched[week], [day]: (profile.sched[week][day] || []).filter((lesson) => lesson.id !== id) } } };
 }
