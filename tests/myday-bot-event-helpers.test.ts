@@ -1,7 +1,8 @@
 import { extractEventTitle, inferEventType, workItemsForDate } from "../supabase/functions/myday-bot/event-helpers.ts";
 
 function assertEquals(actual: unknown, expected: unknown) {
-  if (actual !== expected) throw new Error("Expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
+  if (Object.is(actual, expected) || JSON.stringify(actual) === JSON.stringify(expected)) return;
+  throw new Error("Expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
 }
 
 Deno.test("personal voice events keep the complete spoken title", () => {
