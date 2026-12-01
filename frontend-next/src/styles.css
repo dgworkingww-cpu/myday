@@ -216,3 +216,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .schedule-day { min-height: 61px; }
   .schedule-day strong { font-size: 15px; }
 }
+
+.calendar-actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+@media (max-width: 360px) { .calendar-actions { gap: 7px; } .calendar-actions .text-action { font-size: 9px; } }
