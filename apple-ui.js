@@ -330,23 +330,24 @@ window.render = function () {
   const root = document.documentElement;
   root.dataset.theme = th;
   const light = [
-    ['#9b8bc7', '#74649f', '#f0ebf8'],
-    ['#466c7d', '#31546b', '#e6eef1'],
-    ['#b56b52', '#98513d', '#f7e9e3'],
-    ['#a17b3d', '#80602d', '#f4ecdc'],
-    ['#85708e', '#6b5876', '#efeaf1']
+    ['#9b8bc7', '#74649f', '#f0ebf8', '#171512'],
+    ['#466c7d', '#31546b', '#e6eef1', '#ffffff'],
+    ['#b56b52', '#98513d', '#f7e9e3', '#111111'],
+    ['#a17b3d', '#80602d', '#f4ecdc', '#111111'],
+    ['#85708e', '#6b5876', '#efeaf1', '#050405']
   ];
   const dark = [
-    ['#c1b2ea', '#d7ccf5', '#392f4b'],
-    ['#8fb4c5', '#b5d1dd', '#263b45'],
-    ['#d28b70', '#efb39c', '#422d25'],
-    ['#d0ad70', '#edcf9a', '#3f3321'],
-    ['#b89fbe', '#d5c3da', '#3c3041']
+    ['#c1b2ea', '#d7ccf5', '#392f4b', '#171512'],
+    ['#8fb4c5', '#b5d1dd', '#263b45', '#171512'],
+    ['#d28b70', '#efb39c', '#422d25', '#171512'],
+    ['#d0ad70', '#edcf9a', '#3f3321', '#171512'],
+    ['#b89fbe', '#d5c3da', '#3c3041', '#171512']
   ];
   const accent = (th === 'dark' ? dark : light)[Math.max(0, Math.min(4, Number(S.settings.accent) || 0))];
   root.style.setProperty('--accent', accent[0]);
   root.style.setProperty('--accent-2', accent[1]);
   root.style.setProperty('--accent-soft', accent[2]);
+  root.style.setProperty('--accent-ink', accent[3] || (th === 'dark' ? '#171512' : '#fff'));
   root.style.setProperty('--ac', accent[0]);
   root.style.setProperty('--ac2', accent[1]);
   root.style.setProperty('--accent-soft', 'color-mix(in srgb, ' + accent[0] + ' 16%, var(--surface))');
