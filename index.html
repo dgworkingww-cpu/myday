@@ -240,37 +240,22 @@ async function cloudPull(){
  cloudPulling=true;
  try{
   const result=await cloudRequest('load');
+  // A local edit made while the request was in flight must never be overwritten.
   if(cloudDirty||cloudSyncing||cloudConflict)return false;
   const remoteRevision=Number(result.revision)||0;
   if(remoteRevision<=cloudRevision)return true;
   if(result.data){
-   const localSnapshot=JSON.stringify(S),remoteSnapshot=JSON.stringify(result.data);
-   let lastSyncedHash='';try{lastSyncedHash=localStorage.getItem(cloudBaseKey)||''}catch(_){}
-   const localHash=await snapshotHash(localSnapshot),remoteHash=await snapshotHash(remoteSnapshot);
-   const knownRevision=Number(localStorage.getItem(cloudRevisionKey)||0);
-   if(localHash!==lastSyncedHash&&localHash!==remoteHash){
-    if(!lastSyncedHash){
-     S=mergeUnbasedProfiles(S,result.data);
-     localStorage.setItem(localStoreKey,JSON.stringify(S));
-     cloudRevision=remoteRevision;cloudDirty=true;
-     cloudStatus='Объединяю локальные и облачные данные…';
-     await cloudPush();render();return false;
-    }
-    if(knownRevision!==remoteRevision){
-     // A second device or Telegram bot may have advanced the cloud profile
-     // while this device still has unsynced local edits. Preserve both sides
-     // and retry against the current revision before asking the user to choose.
-     S=mergeUnbasedProfiles(S,result.data);
-     localStorage.setItem(localStoreKey,JSON.stringify(S));
-     cloudRevision=remoteRevision;cloudDirty=true;
-     cloudStatus='Объединяю изменения с другого устройства…';
-     await cloudPush();render();return false;
-    }
-    cloudRevision=remoteRevision;cloudDirty=true;await cloudPush();render();return false;
-   }
+   // cloudPull runs only while the local profile is clean. The Telegram profile
+   // is therefore authoritative: do not union stale local arrays into it, because
+   // that can hide bot updates and resurrect records removed in Telegram.
    S=normalizeProfile(result.data);
-   localStorage.setItem(localStoreKey,JSON.stringify(S));cloudRevision=remoteRevision;await setCloudBase(JSON.stringify(S),cloudRevision);
-   cloudStatus='Синхронизация включена';render();
+   const snapshot=JSON.stringify(S);
+   localStorage.setItem(localStoreKey,snapshot);
+   cloudRevision=remoteRevision;
+   await setCloudBase(snapshot,cloudRevision);
+   cloudDirty=false;
+   cloudStatus='Получены изменения из Telegram';
+   render();
   }
   return true;
  }catch(err){cloudStatus='Ошибка синхронизации: '+err.message;console.warn('MYDAY cloud load:',err);updateCloudStatus();return false}
