@@ -234,12 +234,17 @@ const server = http.createServer((req,res) => {
       }
     }
     await page.setViewportSize({width:390,height:844});
-    const appearanceGroup=page.locator('.settings-group').filter({hasText:'Внешний вид'});
-    if(!(await appearanceGroup.evaluate(el=>el.open))) await appearanceGroup.locator('summary').click();
-    await page.getByRole('button',{name:'Акцентный цвет Лавандовый'}).click();
-    const appliedAccent=await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim());
-    if(!['#9b8bc7','#74649f'].includes(appliedAccent)) {
-      throw new Error('The lavender accent did not apply in the active theme: '+appliedAccent);
+    const appearance=page.locator('.settings-appearance');
+    await appearance.waitFor();
+    const lavenderSwatch=page.getByRole('button',{name:'Акцентный цвет Лавандовый'});
+    await lavenderSwatch.click();
+    const appliedAccent=await page.locator('html').evaluate(el=>({theme:el.dataset.theme,accent:getComputedStyle(el).getPropertyValue('--accent').trim()}));
+    if((appliedAccent.theme==='dark'&&appliedAccent.accent!=='#c1b2ea')||(appliedAccent.theme!=='dark'&&appliedAccent.accent!=='#9b8bc7')) {
+      throw new Error('The lavender accent did not apply in the active theme: '+JSON.stringify(appliedAccent));
+    }
+    const swatches=page.locator('.settings-swatches button');
+    if(await swatches.count()!==5 || await lavenderSwatch.getAttribute('aria-pressed')!=='true') {
+      throw new Error('Accent palette is incomplete or selected state is not exposed accessibly');
     }
     const themeRow=await page.locator('.theme-options').evaluate(el=>{
       const p=el.getBoundingClientRect(),items=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
@@ -248,8 +253,9 @@ const server = http.createServer((req,res) => {
     if(themeRow.items.length!==3 || themeRow.items.some(r=>r.top>themeRow.items[0].top+2 || r.left<themeRow.left || r.right>themeRow.right+1)) {
       throw new Error('Theme choices are not aligned in one row: '+JSON.stringify(themeRow));
     }
-    const notifications=page.locator('.settings-group').filter({hasText:'Напоминания'});
-    if(!(await notifications.evaluate(el=>el.open))) await notifications.locator('summary').click();
+    if(!(await advanced.evaluate(el=>el.open))) await advanced.locator('summary').click();
+    const notifications=advanced.locator('.advanced-group').filter({hasText:'Напоминания'}).first();
+    await notifications.waitFor();
     for(const width of [320,360,390,430]){
       await page.setViewportSize({width,height:844});
       const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,indicator:getComputedStyle(el,'::-webkit-calendar-picker-indicator').display}});
