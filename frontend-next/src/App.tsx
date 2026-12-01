@@ -317,7 +317,7 @@ function App() {
     setScheduleSpace("study");
     const isOneDayExtra = profile.exc.some((item) => item.date === selectedScheduleDate && item.type === "add" && item.id === lesson.id);
     setScheduleException(isOneDayExtra ? "add" : "edit");
-    setExceptionLessonId(isOneDayExtra ? lesson.id : lesson.id);
+    setExceptionLessonId(lesson.id);
     setScheduleTitle(lesson.subj);
     setScheduleStart(lesson.s);
     setScheduleEnd(lesson.e);
@@ -353,9 +353,12 @@ function App() {
         return { ...current, exc: current.exc.filter((item) => !(item.date === selectedScheduleDate && item.type === "add" && item.id === id)) };
       }
       if (scheduleSpace === "study") {
-        const week: StudyWeekKey = scheduleWeek === "auto"
-          ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
-          : scheduleWeek;
+        const mode = String(current.scheduleConfig.studyMode || "alternating");
+        const weekday = new Date(selectedScheduleDate + "T12:00:00").getDay();
+        const isHybridFixedLesson = mode === "hybrid" && (current.sched.fixed[weekday] || []).some((lesson) => lesson.id === id);
+        const week: StudyWeekKey = isHybridFixedLesson || mode === "fixed"
+          ? "fixed"
+          : scheduleWeek === "auto" ? currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")) : scheduleWeek;
         return removeStudyLesson(current, selectedScheduleDate, week, id);
       }
       const isDated = (current.sched.workDates[selectedScheduleDate] || []).some((shift) => shift.id === id);
@@ -365,9 +368,10 @@ function App() {
   const setAppTheme = (next: string) => {
     updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
   };
-  const setStudySetting = (key: string, value: unknown) => updateProfile((current) => ({
-    ...current, scheduleConfig: { ...current.scheduleConfig, [key]: value },
-  }));
+  const setStudySetting = (key: string, value: unknown) => {
+    if (key === "studyMode") setScheduleWeek("auto");
+    updateProfile((current) => ({ ...current, scheduleConfig: { ...current.scheduleConfig, [key]: value } }));
+  };
   const setProfileSetting = (key: string, value: unknown) => updateProfile((current) => ({
     ...current, settings: { ...current.settings, [key]: value },
   }));
