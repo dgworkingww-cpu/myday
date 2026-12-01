@@ -1,0 +1,170 @@
+const { spawn } = require("node:child_process");
+const { chromium } = require("playwright");
+
+const port = 4175;
+const baseUrl = "http://127.0.0.1:" + port;
+const userId = 42424242;
+const cloudUrl = "https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync";
+const pad = (n) => String(n).padStart(2, "0");
+const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const weekStart = (d) => {
+  const x = new Date(d);
+  x.setHours(12, 0, 0, 0);
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+  return key(x);
+};
+
+async function waitForServer(child) {
+  for (let i = 0; i < 80; i += 1) {
+    if (child.exitCode !== null) throw new Error("Vite preview exited before starting");
+    try {
+      const response = await fetch(baseUrl + "/myday/next/");
+      if (response.ok) return;
+    } catch { /* wait for preview server */ }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error("Vite preview did not start");
+}
+
+(async () => {
+  const today = new Date();
+  const day = String(today.getDay());
+  const todayKey = key(today);
+  const remoteData = {
+    v: 2,
+    settings: {
+      theme: "light", morning: "07:30", timezone: "Europe/Moscow", shift: 0,
+      notif: true, hwDelay: 60, weekAnchor: weekStart(today), weekAnchorType: "odd",
+      notifications: { study: true, work: true, personal: true, updates: true },
+    },
+    uni: {},
+    sched: {
+      odd: { [day]: [{ id: "seed-lesson", subj: "Теплотехника", s: "08:30", e: "10:00", room: "214" }] },
+      even: { [day]: [{ id: "seed-even-lesson", subj: "Тракторы и автомобили", s: "10:15", e: "11:45", room: "105" }] },
+      work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {},
+    },
+    scheduleConfig: { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" },
+    workConfig: { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} },
+    tasks: [{ id: "from-bot", title: "Задача из Telegram", desc: "", space: "personal", cat: "Личные дела", due: todayKey, prio: 1, status: 0 }],
+    inbox: [], fired: {}, done: [], habits: [],
+    subjects: [{ id: "subject-1", name: "Теплотехника" }],
+    hw: [{ id: "homework-1", subj: "subject-1", title: "Подготовить лабораторную", due: todayKey, status: 0 }],
+    exc: [],
+    events: [{ id: "event-1", title: "Контрольная", date: todayKey, time: "13:00", type: "Событие" }],
+  };
+  let revision = 4;
+  const cloudActions = [];
+  const preview = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+    cwd: __dirname + "/..", stdio: "ignore",
+  });
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  const page = await context.newPage();
+  const pageErrors = [], consoleErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
+
+  try {
+    await waitForServer(preview);
+    await page.route("**/backend-config.js", (route) => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      body: 'window.MYDAY_CONFIG={supabaseUrl:"https://rzgsctbvgzerqizfjhuq.supabase.co",supabaseAnonKey:"test-publishable-key",edgeFunctionName:"myday-sync"};',
+    }));
+    await page.route("https://telegram.org/**", (route) => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      body: 'window.Telegram={WebApp:{initData:"signed-test-init-data",initDataUnsafe:{user:{id:42424242}},colorScheme:"light",ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},onEvent(){},offEvent(){}}};',
+    }));
+    await page.route(cloudUrl, async (route) => {
+      if (route.request().method() === "OPTIONS") {
+        return route.fulfill({ status: 200, headers: {
+          "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "content-type, apikey",
+        }});
+      }
+      const body = route.request().postDataJSON();
+      cloudActions.push(body.action);
+      if (body.action === "load") {
+        return route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ data: remoteData, revision }) });
+      }
+      if (body.action === "save") {
+        if (Number(body.expectedRevision) !== revision) {
+          return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ conflict: true, data: remoteData, revision }) });
+        }
+        for (const name of Object.keys(remoteData)) delete remoteData[name];
+        Object.assign(remoteData, JSON.parse(JSON.stringify(body.data)));
+        revision += 1;
+        return route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, revision }) });
+      }
+      return route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "Unknown action" }) });
+    });
+
+    await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
+    await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
+    await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await page.getByText("Теплотехника", { exact: true }).first().waitFor();
+    await page.getByText("Подготовить лабораторную").waitFor();
+    await page.getByText("08:30").waitFor();
+
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Тестовая новая пара");
+    await page.locator("#schedule-start").fill("12:00");
+    await page.locator("#schedule-end").fill("13:30");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await page.waitForFunction(() => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return Object.values(profile.sched?.odd || {}).some((items) => Array.isArray(items) && items.some((item) => item.subj === "Тестовая новая пара"));
+    }, null, { timeout: 8000 });
+    if (!remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара")) {
+      throw new Error("New study lesson was not synchronized into the active lower-week bucket");
+    }
+
+    await page.locator(".schedule-space-switch button").nth(1).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Тестовая разовая смена");
+    await page.locator("#schedule-start").fill("17:00");
+    await page.locator("#schedule-end").fill("21:00");
+    if (await page.locator(".repeat-choice input").isChecked()) throw new Error("New work shift unexpectedly defaults to weekly repetition");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await page.waitForFunction((date) => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return (profile.sched?.workDates?.[date] || []).some((item) => item.subj === "Тестовая разовая смена");
+    }, todayKey, { timeout: 8000 });
+    if (!remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift did not reach cloud profile");
+    if (Object.values(remoteData.sched.work || {}).flat().some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift leaked into weekly schedule");
+
+    await page.locator(".bottom-nav .nav-item").nth(2).click();
+    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator("#task-title").fill("Задача из React smoke test");
+    await page.getByRole("button", { name: "Сохранить задачу" }).click();
+    await page.waitForFunction(() => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
+    }, null, { timeout: 8000 });
+    if (!remoteData.tasks.some((task) => task.title === "Задача из React smoke test")) throw new Error("New task did not synchronize to the cloud profile");
+
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      const layout = await page.evaluate(() => {
+        const nav = document.querySelector(".bottom-nav");
+        const navRect = nav.getBoundingClientRect();
+        const buttons = [...nav.querySelectorAll("button")].map((button) => {
+          const rect = button.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+        });
+        return { width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, navLeft: navRect.left, navRight: navRect.right, buttons };
+      });
+      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 5 ||
+        layout.buttons.some((button) => button.left < layout.navLeft || button.right > layout.navRight || button.width < 40 || button.height < 42)) {
+        throw new Error("Responsive layout overflow/misalignment at " + width + "px: " + JSON.stringify(layout));
+      }
+    }
+
+    if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
+    console.log(JSON.stringify({ result: "passed", viewports: [320, 360, 390, 430], cloudActions, revision, tasks: remoteData.tasks.length }, null, 2));
+  } finally {
+    await context.close();
+    await browser.close();
+    preview.kill("SIGTERM");
+  }
+})().catch((error) => { console.error(error); process.exitCode = 1; });
