@@ -333,6 +333,14 @@ const server = http.createServer((req,res) => {
     await page.locator('.sheet .btn.grow').click();
     const lessonSaved=await page.evaluate(()=>Object.values(S.sched).some(group=>group&&typeof group==='object'&&Object.values(group).some(day=>Array.isArray(day)&&day.some(x=>x.subj==='Тестовая пара из быстрого добавления'))));
     if(!lessonSaved)throw new Error('Quick add lesson did not persist');
+    await page.locator('#nav button').nth(1).click();
+    await page.getByRole('button',{name:'Добавить занятие'}).click();
+    await page.locator('#f1').waitFor();
+    await page.locator('#f1').fill('Тестовая пара из расписания');
+    await page.locator('#f2').fill('10:00');await page.locator('#f3').fill('11:30');
+    await page.locator('.sheet .btn.grow').click();
+    const scheduleLessonSaved=await page.evaluate(()=>Object.values(S.sched).some(group=>group&&typeof group==='object'&&Object.values(group).some(day=>Array.isArray(day)&&day.some(x=>x.subj==='Тестовая пара из расписания'))));
+    if(!scheduleLessonSaved)throw new Error('Schedule add-lesson button did not persist a lesson');
 
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
