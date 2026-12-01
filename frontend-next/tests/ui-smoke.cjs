@@ -1,7 +1,7 @@
 const { spawn } = require("node:child_process");
 const { chromium, webkit } = require("playwright");
 
-const port = 4175;
+const port = process.env.BROWSER === "webkit" ? 4176 : 4175;
 const baseUrl = "http://127.0.0.1:" + port;
 const userId = 42424242;
 const cloudUrl = "https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync";
