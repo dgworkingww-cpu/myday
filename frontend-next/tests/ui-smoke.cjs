@@ -230,7 +230,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
     await page.getByRole("button", { name: "Поиск" }).click();
     await page.locator(".search-modal input").fill("Событие из React smoke test");
-    await page.getByRole("button", { name: /Событие из React smoke test/ }).click();
+    await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Календарь" }).waitFor();
     await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
     await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
