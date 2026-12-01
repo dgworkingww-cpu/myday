@@ -28,9 +28,10 @@ The current production UI is concentrated in a very large `index.html` plus sepa
 ## Stages
 
 1. **Foundation and data layer (complete in migration branch):** isolated React shell, strict TypeScript, Telegram adapter, typed profile contract, authenticated cloud load/save, local cache, revision-aware conflict merge and CI.
-2. **Core feature migration (in progress):** tasks, search, calendar, study/work schedule views, adding/removing lessons and shifts, and one-off work shifts by default.
-3. **Remaining feature parity:** schedule import/OCR, reminder delivery, richer subject/homework workflows, settings parity and any remaining legacy features.
-4. **Acceptance:** run equivalent Chromium/WebKit smoke suites against both implementations, test 320/360/390/430px and Telegram WebView behaviors, and verify cloud sync against the existing sync endpoint.
-5. **Cutover:** update Pages build and service-worker asset strategy only after parity; retain a rollback path to the legacy release.
+2. **Core feature migration (in progress):** tasks, search, calendar, study/work schedule views, adding/removing lessons and shifts, one-off work shifts, date-specific lesson edits/cancellations/restoration, subjects and basic homework management.
+3. **Document workflow bridge:** the React app links to the existing PDF/photo OCR + AI analyzer. Cloud saves use the shared authenticated sync endpoint; local cache keys are aligned with the React profile revision contract. The analyzer UI itself is not yet a native React screen.
+4. **Remaining feature parity:** native document-import UI, server-side Telegram reminder/background delivery parity, richer subject/homework metadata and remaining legacy workflows.
+5. **Acceptance:** run equivalent Chromium/WebKit smoke suites, test 320/360/390/430px, validate the existing OCR workflow and cloud sync. A real Telegram iOS WebView pass is still required.
+6. **Cutover:** confirm the GitHub Pages deployment mechanism, publish the built React assets under a safe preview path, verify the Telegram menu URL and service-worker cache strategy, then switch only after acceptance; retain a rollback path to the legacy release.
 
 The current workspace is a separate migration preview, not the production app. It must not be presented as a completed migration.
