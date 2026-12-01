@@ -298,19 +298,23 @@ window.vMore = function () {
     ['inbox', 'Идеи и заметки', S.inbox.length ? ruCount(S.inbox.length, 'заметка', 'заметки', 'заметок') : 'Быстрая запись', 'inbox'],
 
   ];
-  const accentNames = ['Глина', 'Лаванда', 'Голубой', 'Слива', 'Песок'];
+  const accentNames = ['Лавандовый', 'Синий', 'Терракотовый', 'Песочный', 'Сливовый'];
   const palette = [
-    ['#c97962', '#a95e49', '#f7e7df'],
-    ['#9180c8', '#7160a8', '#eee9f8'],
-    ['#789db2', '#52788f', '#e8f0f5'],
-    ['#a8799d', '#875b80', '#f4e9f1'],
-    ['#c49a55', '#987334', '#f6efdf']
+    ['#9b8bc7', '#74649f', '#f0ebf8'],
+    ['#466c7d', '#31546b', '#e6eef1'],
+    ['#b56b52', '#98513d', '#f7e9e3'],
+    ['#a17b3d', '#80602d', '#f4ecdc'],
+    ['#85708e', '#6b5876', '#efeaf1']
   ];
   return '<main class="page settings-page">' + mydayHeader('Настройки', 'Основное всегда рядом. Редкое спрятано глубже.', false, true) +
     '<section class="section settings-shortcuts"><div class="settings-list">' + tools.map(([id, title, desc, icon]) => '<button class="settings-card" type="button" onclick="st=\'' + id + '\';render()"><span class="settings-icon">' + mydayIcon(icon) + '</span><span class="settings-copy"><b>' + title + '</b><small>' + desc + '</small></span><span class="settings-arrow">' + mydayIcon('chevron', 16) + '</span></button>').join('') + '</div></section>' +
-    '<section class="section settings-appearance">' + mydaySection('Внешний вид', 'Спокойная тема, которая не отвлекает') + '<div class="theme-options"><button type="button" class="' + (M.theme === 'light' ? 'on' : '') + '" onclick="setTheme(\'light\')"><span class="theme-option-icon">' + mydayIcon('sun', 18) + '</span><b>Светлая</b></button><button type="button" class="' + (M.theme === 'dark' ? 'on' : '') + '" onclick="setTheme(\'dark\')"><span class="theme-option-icon">' + mydayIcon('moon', 18) + '</span><b>Тёмная</b></button><button type="button" class="' + ((M.theme || 'auto') === 'auto' ? 'on' : '') + '" onclick="setTheme(\'auto\')"><span class="theme-option-icon">' + mydayIcon('system', 18) + '</span><b>Система</b></button></div></section>' +
+    '<section class="section settings-appearance">' + mydaySection('Внешний вид', 'Спокойная тема, которая не отвлекает') +
+    '<div class="theme-options">' +
+    '<button type="button" class="' + (M.theme === 'light' ? 'on' : '') + '" aria-pressed="' + (M.theme === 'light') + '" onclick="setTheme(\'light\')"><span class="theme-option-icon">' + mydayIcon('sun', 18) + '</span><b>Светлая</b></button>' +
+    '<button type="button" class="' + (M.theme === 'dark' ? 'on' : '') + '" aria-pressed="' + (M.theme === 'dark') + '" onclick="setTheme(\'dark\')"><span class="theme-option-icon">' + mydayIcon('moon', 18) + '</span><b>Тёмная</b></button>' +
+    '<button type="button" class="' + ((M.theme || 'auto') === 'auto' ? 'on' : '') + '" aria-pressed="' + ((M.theme || 'auto') === 'auto') + '" onclick="setTheme(\'auto\')"><span class="theme-option-icon">' + mydayIcon('system', 18) + '</span><b>Система</b></button></div>' +
+    '<div class="settings-swatches" role="group" aria-label="Акцентный цвет">' + palette.map((c, i) => { const selected = (Number(M.accent) || 0) === i; return '<button type="button" class="accent-swatch ' + (selected ? 'on' : '') + '" style="--swatch-color:' + c[0] + '" aria-label="Акцентный цвет ' + accentNames[i] + '" aria-pressed="' + selected + '" title="' + accentNames[i] + '" onclick="S.settings.accent=' + i + ';save();render()"><span aria-hidden="true"></span></button>'; }).join('') + '</div></section>' +
     '<details class="advanced-disclosure"><summary><span class="advanced-summary-icon">' + mydayIcon('settings', 18) + '</span><span class="advanced-summary-copy"><b>Расширенные настройки</b><small>Уведомления, расписание, данные и синхронизация</small></span><span class="advanced-chevron">' + mydayIcon('chevron', 18) + '</span></summary><div class="advanced-content">' +
-    '<section class="advanced-group"><h3>Персонализация</h3><label for="ui-accent">Цветовой акцент</label><select id="ui-accent" onchange="S.settings.accent=+this.value;save();render()">' + palette.map((c, i) => '<option value="' + i + '" ' + ((Number(M.accent) || 0) === i ? 'selected' : '') + '>' + accentNames[i] + '</option>').join('') + '</select></section>' +
     '<section class="advanced-group"><h3>Учебная неделя</h3><label for="ui-week">Тип недели</label><select id="ui-week" onchange="setWeekType(this.value)"><option value="odd" ' + (wk() === 'odd' ? 'selected' : '') + '>Нижняя · нечётная</option><option value="even" ' + (wk() === 'even' ? 'selected' : '') + '>Верхняя · чётная</option></select><p class="page-sub">Неделя переключается автоматически. Здесь можно исправить её вручную.</p></section>' +
     '<section class="advanced-group"><h3>Напоминания</h3><label for="ui-morning">Утреннее напоминание</label><input id="ui-morning" type="time" value="' + e(M.morning || '08:00') + '" onchange="S.settings.morning=this.value;save()"><label for="ui-delay">Спросить про домашку через, минут после последней пары</label><input id="ui-delay" type="number" min="0" max="240" step="5" value="' + (Number(M.hwDelay) || 0) + '" onchange="S.settings.hwDelay=Math.max(0,Math.min(240,+this.value||0));save()"><label class="lab-check"><input type="checkbox" ' + (M.notif === false ? '' : 'checked') + ' onchange="S.settings.notif=this.checked;save()"> Показывать напоминания</label><label class="lab-check"><input type="checkbox" ' + ((M.notifications || {}).updates === false ? '' : 'checked') + ' onchange="S.settings.notifications=S.settings.notifications||{};S.settings.notifications.updates=this.checked;save()"> Присылать обновления MYDAY</label><button class="text-link" type="button" onclick="askNotif()">Разрешить уведомления</button></section>' +
     '<section class="advanced-group"><h3>Облако и данные</h3><p class="page-sub" role="status" aria-live="polite" data-cloud-status>' + e(cloudStatus) + '</p><p class="page-sub">' + (tgUserId ? 'Профиль Telegram привязан.' : 'Открой MYDAY через Telegram, чтобы синхронизировать личный профиль.') + '</p><div class="advanced-actions"><button class="text-link" type="button" onclick="retryCloud()">Проверить соединение</button>' +
@@ -326,18 +330,18 @@ window.render = function () {
   const root = document.documentElement;
   root.dataset.theme = th;
   const light = [
-    ['#c97962', '#a95e49', '#f7e7df'],
-    ['#9180c8', '#7160a8', '#eee9f8'],
-    ['#789db2', '#52788f', '#e8f0f5'],
-    ['#a8799d', '#875b80', '#f4e9f1'],
-    ['#c49a55', '#987334', '#f6efdf']
+    ['#9b8bc7', '#74649f', '#f0ebf8'],
+    ['#466c7d', '#31546b', '#e6eef1'],
+    ['#b56b52', '#98513d', '#f7e9e3'],
+    ['#a17b3d', '#80602d', '#f4ecdc'],
+    ['#85708e', '#6b5876', '#efeaf1']
   ];
   const dark = [
-    ['#e39a80', '#f0b39b', '#422e27'],
-    ['#b8a8ed', '#d0c5f5', '#352d49'],
-    ['#9bbbd0', '#c2d9e7', '#293642'],
-    ['#d0a4c7', '#e4c5dc', '#3d2b3a'],
-    ['#d7b17a', '#f0d7a8', '#3c3122']
+    ['#c1b2ea', '#d7ccf5', '#392f4b'],
+    ['#8fb4c5', '#b5d1dd', '#263b45'],
+    ['#d28b70', '#efb39c', '#422d25'],
+    ['#d0ad70', '#edcf9a', '#3f3321'],
+    ['#b89fbe', '#d5c3da', '#3c3041']
   ];
   const accent = (th === 'dark' ? dark : light)[Math.max(0, Math.min(4, Number(S.settings.accent) || 0))];
   root.style.setProperty('--accent', accent[0]);
