@@ -148,6 +148,25 @@ const server = http.createServer((req,res) => {
     await page.locator('.task-title').filter({hasText:'Task from Mini App during bot save'}).waitFor({timeout:5000});
     await page.locator('.task-title').filter({hasText:'Task from Telegram during local save'}).waitFor({timeout:5000});
 
+    // A three-way merge must preserve a deliberate local deletion when the bot
+    // concurrently adds an unrelated task. A plain array union would resurrect it.
+    remoteData.tasks.push({id:'delete-race-task',title:'Task deleted in Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+    revision++;
+    await page.evaluate(()=>cloudPull());
+    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.id==='delete-race-task'),null,{timeout:5000});
+    injectConflictOnce=true;
+    await page.evaluate(()=>{
+      S.tasks=S.tasks.filter(task=>task.id!=='delete-race-task');
+      S.tasks.push({id:'local-after-delete',title:'Local task after deletion',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
+      save();
+    });
+    await page.waitForFunction(()=>!cloudDirty&&!cloudSyncing&&!cloudConflict,{timeout:10000});
+    if(remoteData.tasks.some(task=>task.id==='delete-race-task')
+      || !remoteData.tasks.some(task=>task.title==='Local task after deletion')
+      || !remoteData.tasks.some(task=>task.title==='Task from Telegram during local save')) {
+      throw new Error('Concurrent sync resurrected a deleted task or lost an independent bot edit: '+JSON.stringify(remoteData.tasks.map(task=>task.title)));
+    }
+
     await page.locator('#nav button').nth(4).click();
     const settingsDisclosure=page.locator('.advanced-disclosure').first();
     if(!(await settingsDisclosure.evaluate(el=>el.open))) await settingsDisclosure.locator('summary').click();
