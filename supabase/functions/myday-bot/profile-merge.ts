@@ -53,7 +53,9 @@ function mergeArray(latest: unknown[], incoming: unknown[], base: unknown[], pat
       continue;
     }
     if (latestItem === undefined) {
-      result.push(item);
+      // A remote deletion wins when the incoming copy still matches the base.
+      // Preserve the item only when the incoming side independently edited it.
+      if (!same(item, baseItem)) result.push(item);
       continue;
     }
     const merged = mergeValue(latestItem, item, baseItem, path + "[]");
