@@ -387,7 +387,7 @@ window.render = function () {
   }
 };
 
-window.sheet = function (h) {
+window.sheet = function (h, variant) {
   const old = document.querySelector('#ov');
   const replacing = !!old;
   if (old) old.remove();
@@ -397,10 +397,10 @@ window.sheet = function (h) {
     document.body.style.overflow = 'hidden';
   }
   const o = document.createElement('div');
-  o.className = 'ov' + (replacing ? ' nos' : '');
+  o.className = 'ov' + (replacing ? ' nos' : '') + (variant === 'after-class' ? ' after-class' : '');
   o.id = 'ov';
   o.addEventListener('click', ev => { if (ev.target === o) close_(); });
-  o.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab" aria-hidden="true"></div><button class="sheet-close" type="button" aria-label="Закрыть" onclick="close_()">' + mydayIcon('close', 16) + '</button>' + h + '</div>';
+  o.innerHTML = '<div class="sheet' + (variant === 'after-class' ? ' sheet-after-class' : '') + '" role="dialog" aria-modal="true" tabindex="-1"><div class="grab" aria-hidden="true"></div><button class="sheet-close" type="button" aria-label="Закрыть" onclick="close_()">' + mydayIcon('close', 16) + '</button>' + h + '</div>';
   document.body.appendChild(o);
   const panel = o.querySelector('.sheet');
   const title = panel.querySelector('h1');
