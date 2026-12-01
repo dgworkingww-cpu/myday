@@ -7,7 +7,7 @@ import { buildMydayHelpText, buildMydayWelcomeKeyboard, buildMydayWelcomeText } 
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
-import { isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
+import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
 import { extractEventTitle, inferEventType } from "./event-helpers.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
@@ -537,6 +537,30 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   const storedHistory = Array.isArray(p.data.botState?.chatHistory) && Date.now() - Number(p.data.botState?.historyUpdatedAt || 0) < 14 * 24 * 60 * 60 * 1000 ? p.data.botState.chatHistory : [];
   const chatHistory: Array<{ role: "user" | "assistant"; content: string }> = storedHistory.filter((x: AnyRecord) => (x.role === "user" || x.role === "assistant") && typeof x.content === "string").slice(-10);
+
+  // Recover a plain-text "Да" only when the immediately preceding assistant
+  // message explicitly asked to clear the whole MYDAY profile. Older bot
+  // versions asked this question without storing a pending confirmation.
+  const lastAssistantMessage = [...chatHistory].reverse().find((item) => item.role === "assistant")?.content || "";
+  if (isAffirmativeReply(cmd) && isClearAllConfirmationContext(lastAssistantMessage)) {
+    p.data.tasks = [];
+    p.data.hw = [];
+    p.data.events = [];
+    p.data.subjects = [];
+    p.data.inbox = [];
+    p.data.habits = [];
+    p.data.done = [];
+    p.data.fired = {};
+    p.data.exc = [];
+    p.data.uni = { name: "", url: "", login: "", notes: "", links: "", teachers: "" };
+    p.data.sched = { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} };
+    p.data.scheduleConfig = { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" };
+    p.data.workConfig = { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} };
+    p.data.botState = { pending: null, chatHistory: [] };
+    await saveProfile(userId, p.data, p.baseData);
+    await send(chatId, "Готово. Все данные MYDAY удалены и синхронизированы. Настройки приложения сохранены.");
+    return;
+  }
   if (pending?.kind === "schedule_import" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 && groupCorrection) {
     try {
       const sourceUrl = String(pending.sourceUrl || "");
@@ -737,7 +761,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
 
   // Explicit whole-app deletion is a separate destructive operation, never a fuzzy task delete.
-  if (/^(?:удали|очисти|сотри|убери)\s+(?:всё|все(?: данные| записи)?|всё содержимое)(?:\s+(?:из|в)\s+(?:приложения|приложении|myday))?[.! ]*$/i.test(cmd.trim())) {
+  if (isWholeAppClearRequest(cmd)) {
     const count = (key: string) => Array.isArray(p.data[key]) ? p.data[key].length : 0;
     const scheduleCount = ["odd", "even", "work", "fixed", "cycle", "dates"].reduce((sum, key) => {
       const value = p.data.sched?.[key];
