@@ -70,6 +70,13 @@ function makePdf(lines) {
   try {
     await page.goto('http://127.0.0.1:4174/ocr.html',{waitUntil:'domcontentloaded'});
     await page.locator('#file').waitFor();
+    const statusColors=await page.evaluate(()=>{
+      const bar=document.querySelector('.progress i'),status=document.createElement('div');
+      status.className='status success';document.body.appendChild(status);
+      const colors={progress:getComputedStyle(bar).backgroundColor,success:getComputedStyle(status).color};
+      status.remove();return colors;
+    });
+    if(statusColors.progress!=='rgb(155, 139, 199)'||statusColors.success!=='rgb(49, 84, 107)') throw new Error('Document analyzer colors do not match the MYDAY palette: '+JSON.stringify(statusColors));
     await page.waitForFunction(()=>window.Tesseract&&typeof window.Tesseract.createWorker==='function',{timeout:30000});
     if(await page.locator('#extract').isDisabled()!==true) throw new Error('Extract must be disabled until a file is selected');
     await page.locator('#file').setInputFiles({name:'empty.pdf',mimeType:'application/pdf',buffer:Buffer.alloc(0)});
