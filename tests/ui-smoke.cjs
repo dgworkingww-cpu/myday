@@ -341,6 +341,7 @@ const server = http.createServer((req,res) => {
     await page.locator('.sheet .btn.grow').click();
     const scheduleLessonSaved=await page.evaluate(()=>Object.values(S.sched).some(group=>group&&typeof group==='object'&&Object.values(group).some(day=>Array.isArray(day)&&day.some(x=>x.subj==='Тестовая пара из расписания'))));
     if(!scheduleLessonSaved)throw new Error('Schedule add-lesson button did not persist a lesson');
+    await page.locator('#ov').waitFor({state:'detached'});
 
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
