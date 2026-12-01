@@ -37,3 +37,9 @@ jobs:
         run: npm test
       - name: Typecheck and production build
         run: npm run build
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run Telegram profile and mobile layout smoke test
+        run: node tests/ui-smoke.cjs
