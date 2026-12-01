@@ -300,7 +300,7 @@ window.vMore = function () {
   ];
   const accentNames = ['Лавандовый', 'Синий', 'Терракотовый', 'Песочный', 'Сливовый'];
   const palette = [
-    ['#9b8bc7', '#74649f', '#f0ebf8'],
+    ['#9b8bc7', '#72629c', '#f0ebf8'],
     ['#466c7d', '#31546b', '#e6eef1'],
     ['#b56b52', '#98513d', '#f7e9e3'],
     ['#a17b3d', '#80602d', '#f4ecdc'],
@@ -330,7 +330,7 @@ window.render = function () {
   const root = document.documentElement;
   root.dataset.theme = th;
   const light = [
-    ['#9b8bc7', '#74649f', '#f0ebf8', '#171512'],
+    ['#9b8bc7', '#72629c', '#f0ebf8', '#171512'],
     ['#466c7d', '#31546b', '#e6eef1', '#ffffff'],
     ['#b56b52', '#98513d', '#f7e9e3', '#111111'],
     ['#a17b3d', '#80602d', '#f4ecdc', '#111111'],
