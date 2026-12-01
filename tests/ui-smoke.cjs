@@ -347,12 +347,12 @@ const server = http.createServer((req,res) => {
         });
         const timeFields=[...sheet.querySelectorAll('.time-fields input')].map(el=>{
           const r=el.getBoundingClientRect();
-          return {left:r.left,right:r.right,width:r.width,indicator:getComputedStyle(el,'::-webkit-calendar-picker-indicator').display};
+          const cs=getComputedStyle(el);return {left:r.left,right:r.right,width:r.width,appearance:cs.appearance,webkitAppearance:cs.webkitAppearance};
         });
         const s=sheet.getBoundingClientRect();
         return {sheet:{left:s.left,right:s.right,width:s.width},fields,timeFields,scroll:document.documentElement.scrollWidth};
       });
-      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80) || bounds.timeFields.length!==2 || bounds.timeFields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<100 || f.indicator!=='none')) {
+      if(bounds.sheet.left<0 || bounds.sheet.right>width+1 || bounds.scroll>width || bounds.fields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<80) || bounds.timeFields.length!==2 || bounds.timeFields.some(f=>f.left<bounds.sheet.left || f.right>bounds.sheet.right+1 || f.width<100 || f.appearance!=='none' || f.webkitAppearance!=='none')) {
         throw new Error('Lesson editor fields overflow at '+width+'px: '+JSON.stringify(bounds));
       }
     }
