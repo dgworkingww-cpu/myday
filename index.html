@@ -271,7 +271,34 @@ async function acceptCloudRemote(){
  cloudStatus='Облачная версия загружена. Локальная копия скачивается отдельно через кнопку резервной копии.';
  render();
 }
-async function retryCloud(){if(!tgInitData){cloudStatus='Откройте MYDAY через меню Telegram';render();return}cloudStatus='Проверяю подключение…';render();await initCloud()}
+let cloudCheckInProgress=false;
+async function retryCloud(button){
+ if(cloudCheckInProgress)return;
+ const btn=button||document.querySelector('[data-cloud-check]');
+ if(!tgInitData||!tgUserId){cloudStatus='Откройте MYDAY через меню Telegram';updateCloudStatus();return}
+ if(!cloudConfigured){cloudStatus='Облачная синхронизация не настроена';updateCloudStatus();return}
+ cloudCheckInProgress=true;
+ const original=btn?btn.textContent:'Проверить соединение';
+ if(btn){btn.disabled=true;btn.textContent='Проверяю…';btn.setAttribute('aria-busy','true')}
+ cloudStatus='Проверяю соединение с облаком…';updateCloudStatus();
+ try{
+  const result=await cloudRequest('load');
+  const revision=Number(result.revision)||0;
+  cloudStatus=result.data
+   ? 'Связь с облаком работает · профиль доступен · версия '+revision
+   : 'Связь с облаком работает · профиль ещё не создан';
+  if(cloudReady&&result.data&&revision>cloudRevision){
+   const pulled=await cloudPull();
+   if(pulled)cloudStatus='Связь работает · данные синхронизированы';
+  }
+ }catch(err){
+  cloudStatus='Не удалось подключиться: '+(err&&err.message?err.message:'неизвестная ошибка');
+ }finally{
+  cloudCheckInProgress=false;
+  updateCloudStatus();
+  if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=original;btn.removeAttribute('aria-busy')}
+ }
+}
 async function importLegacyData(){
  let old;try{old=JSON.parse(legacyStore)}catch(_){}
  if(!old||!old.settings){close_();return}
@@ -549,7 +576,7 @@ function vMore(){
  const open=k=>moreOpen.has(k)?'open':'';
  return head('Ещё','Инструменты и настройки приложения')+
  `<section class="more-section"><div class="study-section-head"><div><h2>Инструменты</h2><p>Дополнительные разделы MYDAY</p></div></div><div class="more-tools-grid">${toolHtml}</div></section>`+
- `<section class="more-section settings-section"><div class="study-section-head"><div><h2>Настройки</h2><p>Меняйте внешний вид, напоминания и данные</p></div></div><div class="settings-group card" style="padding:16px;margin-bottom:12px"><b>Синхронизация MYDAY</b><div class="tag">${tgUserId?'Telegram-профиль: определён':'Откройте приложение через меню Telegram для личного профиля'}</div><div class="tag" role="status" aria-live="polite" data-cloud-status>${e(cloudStatus)}</div>${tgInitData&&!cloudConflict?'<button class="btn g" style="margin-top:10px" onclick="retryCloud()">Проверить соединение</button>':''}${cloudConflictBackupAvailable?'<button class="btn g" style="margin-top:10px" onclick="downloadCloudConflict()">Скачать сохранённую локальную копию</button>':''}${cloudConflict?'<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn g grow" onclick="acceptCloudRemote()">Загрузить облачную</button><button class="btn grow" onclick="keepLocalVersion()">Оставить мою</button></div><div class="tag">Выбери, какую версию оставить. Локальная копия сохранена отдельно и доступна для скачивания.</div>':''}</div>`+
+ `<section class="more-section settings-section"><div class="study-section-head"><div><h2>Настройки</h2><p>Меняйте внешний вид, напоминания и данные</p></div></div><div class="settings-group card" style="padding:16px;margin-bottom:12px"><b>Синхронизация MYDAY</b><div class="tag">${tgUserId?'Telegram-профиль: определён':'Откройте приложение через меню Telegram для личного профиля'}</div><div class="tag" role="status" aria-live="polite" data-cloud-status>${e(cloudStatus)}</div>${tgInitData&&!cloudConflict?'<button type="button" class="btn g" data-cloud-check style="margin-top:10px" onclick="retryCloud(this)">Проверить соединение</button>':''}${cloudConflictBackupAvailable?'<button class="btn g" style="margin-top:10px" onclick="downloadCloudConflict()">Скачать сохранённую локальную копию</button>':''}${cloudConflict?'<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn g grow" onclick="acceptCloudRemote()">Загрузить облачную</button><button class="btn grow" onclick="keepLocalVersion()">Оставить мою</button></div><div class="tag">Выбери, какую версию оставить. Локальная копия сохранена отдельно и доступна для скачивания.</div>':''}</div>`+
  `<details class="settings-group card" ${open('appearance')} ontoggle="this.open?moreOpen.add('appearance'):moreOpen.delete('appearance')"><summary><span class="settings-icon">◐</span><span class="settings-summary-copy"><b>Внешний вид</b><small>Тема и акцентный цвет</small></span><span class="settings-chevron">⌄</span></summary><div class="settings-body"><label>Режим оформления</label><div class="theme-options" role="group" aria-label="Режим оформления">
  <button type="button" class="${M.theme=='light'?'on':''}" aria-pressed="${M.theme=='light'}" onclick="setTheme('light')"><span class="theme-option-icon" aria-hidden="true">☼</span><b>Светлая</b></button>
  <button type="button" class="${M.theme=='dark'?'on':''}" aria-pressed="${M.theme=='dark'}" onclick="setTheme('dark')"><span class="theme-option-icon" aria-hidden="true">☾</span><b>Тёмная</b></button>
