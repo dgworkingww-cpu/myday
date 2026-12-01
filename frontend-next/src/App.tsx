@@ -228,9 +228,9 @@ function App() {
     return String(a.due || "9999").localeCompare(String(b.due || "9999"));
   });
   const matchingSearch = searchText.trim() ? [
-    ...tasks.filter((task) => (task.title + " " + (task.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((task) => ({ title: task.title, detail: dueLabel(task.due), id: task.id })),
-    ...profile.hw.filter((item) => (String(item.title || "") + " " + String(item.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((item) => ({ title: String(item.title || "Учебное задание"), detail: dueLabel(String(item.due || "")), id: String(item.id || "homework-" + profile.hw.indexOf(item)) })),
-    ...profile.events.filter((event) => (event.title + " " + (event.note || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((event) => ({ title: event.title, detail: dueLabel(event.date), id: event.id })),
+    ...tasks.filter((task) => (task.title + " " + (task.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((task) => ({ kind: "task" as const, title: task.title, detail: dueLabel(task.due), date: String(task.due || todayKey()), id: "task-" + task.id })),
+    ...profile.hw.filter((item) => (String(item.title || "") + " " + String(item.desc || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((item) => ({ kind: "homework" as const, title: String(item.title || "Учебное задание"), detail: dueLabel(String(item.due || "")), date: String(item.due || todayKey()), id: "homework-" + String(item.id || profile.hw.indexOf(item)) })),
+    ...profile.events.filter((event) => (event.title + " " + (event.note || "")).toLocaleLowerCase("ru").includes(searchText.toLocaleLowerCase("ru"))).map((event) => ({ kind: "event" as const, title: event.title, detail: dueLabel(event.date), date: event.date, id: "event-" + event.id })),
   ] : [];
   const saveTask = () => {
     const title = taskTitle.trim();
@@ -584,7 +584,7 @@ function App() {
           <motion.div className="search-modal" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
             <div className="modal-head"><h2>Поиск по MYDAY</h2><button className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
             <input className="text-field" autoFocus value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
-            <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); setActiveTab("tasks"); }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
+            <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); if (item.kind === "event") { setSelectedDate(item.date); setActiveTab("plan"); } else if (item.kind === "homework") { setSelectedScheduleDate(item.date); setScheduleSpace("study"); setActiveTab("study"); } else { setFilter("all"); setActiveTab("tasks"); } }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
               {searchText.trim() && !matchingSearch.length && <p>Ничего не найдено</p>}</div>
           </motion.div>
         </motion.div>}
