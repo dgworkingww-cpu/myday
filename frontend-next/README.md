@@ -39,9 +39,13 @@ Open the Vite URL in a browser. The Telegram WebApp adapter safely degrades outs
 - Real profile loading, local cache and automatic cloud saves
 - Revision-aware conflict merge and manual sync retry
 - Tasks: create, complete, delete, filter and search
-- Calendar for tasks/events/work shifts
-- Study and work schedule view
+- Calendar for tasks/events/work shifts and study lessons
+- Study and work schedule view, alternating/fixed/cycle/date-based modes
 - Add/remove lessons and shifts; one-off work shifts are the default, weekly repetition is explicit
-- Profile merge tests, including no-duplicate concurrent task additions and one-off work shift isolation
+- Date-specific lesson edits, cancellations, restoration and extra lessons without changing the recurring grid
+- Subjects and homework: create, complete, delete and associate with subjects
+- Document-import shortcut to the existing PDF/photo OCR + AI analyzer, with selective cloud save and return navigation
+- Revision-aware cloud sync and OCR cache alignment for both the legacy and React frontends
+- Profile merge tests and Chromium/WebKit mobile smoke coverage for cloud sync and core interactions
 
-Still to migrate: full schedule import/OCR, reminder delivery and settings parity, richer subject/homework management, complete browser/WebView acceptance coverage. The production app remains unchanged until those checks pass.
+Still to migrate or validate: native React document-import screens (the analyzer is currently a linked existing page), server-side Telegram reminder parity/background delivery, full subject/homework metadata parity, and a real Telegram iOS WebView acceptance pass. The production app remains unchanged until those checks pass and a safe deployment path is confirmed.
