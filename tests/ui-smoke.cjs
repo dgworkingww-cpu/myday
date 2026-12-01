@@ -272,8 +272,8 @@ const server = http.createServer((req,res) => {
     await notifications.waitFor();
     for(const width of [320,360,390,430]){
       await page.setViewportSize({width,height:844});
-      const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,indicator:getComputedStyle(el,'::-webkit-calendar-picker-indicator').display}});
-      if(timeBox.left<0 || timeBox.right>width+1 || timeBox.width>width || timeBox.indicator!=='none') throw new Error('Time control overflow or oversized native icon at '+width+'px: '+JSON.stringify(timeBox));
+      const timeBox=await page.locator('#ui-morning').evaluate(el=>{const r=el.getBoundingClientRect(),p=getComputedStyle(el,'::-webkit-calendar-picker-indicator');return {left:r.left,right:r.right,width:r.width,indicatorDisplay:p.display,indicatorWidth:p.width,indicatorOpacity:p.opacity,indicatorVisibility:p.visibility}});
+      if(timeBox.left<0 || timeBox.right>width+1 || timeBox.width>width || parseFloat(timeBox.indicatorWidth)>0 || timeBox.indicatorOpacity!=='0' || timeBox.indicatorVisibility!=='hidden') throw new Error('Time control overflow or visible native icon at '+width+'px: '+JSON.stringify(timeBox));
     }
     await page.setViewportSize({width:390,height:844});
     await page.locator('#ui-morning').fill('09:15');
