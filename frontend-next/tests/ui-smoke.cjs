@@ -212,6 +212,21 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator("#study-mode").selectOption("hybrid");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
+    await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await page.getByRole("button", { name: "Постоянное", exact: true }).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Постоянная пара для гибридного режима");
+    await page.locator("#schedule-start").fill("16:00");
+    await page.locator("#schedule-end").fill("17:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson was not saved to the fixed bucket");
+    await page.locator(".schedule-entry").filter({ hasText: "Постоянная пара для гибридного режима" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson deletion targeted the wrong schedule bucket");
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator("#study-mode").selectOption("alternating");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Hybrid schedule mode did not return to alternating");
     await page.locator("#study-mode").selectOption("cycle");
     await page.locator("#cycle-weeks").selectOption("3");
     await page.locator("#cycle-anchor").fill("2026-11-30");
