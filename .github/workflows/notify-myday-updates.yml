@@ -30,7 +30,8 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       SUPABASE_URL: https://rzgsctbvgzerqizfjhuq.supabase.co
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_PROJECT_REF: rzgsctbvgzerqizfjhuq
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
       COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
       COMMIT_SHA: ${{ github.sha }}
@@ -45,12 +46,24 @@ jobs:
         run: |
           set -euo pipefail
 
-          for name in TELEGRAM_BOT_TOKEN SUPABASE_SERVICE_ROLE_KEY; do
+          for name in TELEGRAM_BOT_TOKEN SUPABASE_ACCESS_TOKEN; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Missing GitHub Actions secret: $name"
               exit 1
             fi
           done
+
+          # Retrieve the server-only Supabase key from the existing project access token.
+          # The key value is masked immediately and never printed to the workflow log.
+          api_keys="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/api-keys?reveal=true")"
+          SUPABASE_SERVICE_ROLE_KEY="$(jq -r '[.[] | select(.type == "secret" or .name == "service_role") | .api_key][0] // empty' <<< "$api_keys")"
+          if [[ -z "$SUPABASE_SERVICE_ROLE_KEY" ]]; then
+            echo "::error::Could not retrieve a Supabase secret/service_role API key. Check SUPABASE_ACCESS_TOKEN API-key read permissions."
+            exit 1
+          fi
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
 
           bot_info="$(curl --fail --silent --show-error "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe")"
           bot_username="$(jq -r '.result.username // ""' <<< "$bot_info")"
