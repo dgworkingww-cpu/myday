@@ -165,7 +165,11 @@ function App() {
       const options: NotificationOptions = { body, tag: "myday-" + key, renotify: false };
       const fallback = () => { try { new Notification(title, options); } catch { /* browser may block foreground notifications */ } };
       if ("serviceWorker" in navigator) {
-        void navigator.serviceWorker.ready.then((registration) => registration.showNotification(title, options)).catch(fallback);
+        void navigator.serviceWorker.getRegistration().then((registration) => {
+          if (registration) return registration.showNotification(title, options);
+          fallback();
+          return undefined;
+        }).catch(fallback);
       } else fallback();
     };
     const checkReminders = () => {
