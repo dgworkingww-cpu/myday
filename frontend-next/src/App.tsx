@@ -6,7 +6,8 @@ import {
   Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
-import type { MydayTask } from "./types/profile";
+import type { MydayLesson, MydayTask } from "./types/profile";
+import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -44,6 +45,10 @@ const dueLabel = (key?: string) => {
   return formatDate(key);
 };
 
+function resolvedStudyWeekForModal(profile: ReturnType<typeof useProfile>["profile"], date: string): StudyWeekKey {
+  return String(profile.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(profile, new Date(date + "T12:00:00"));
+}
+
 function currentWeekType(profile: ReturnType<typeof useProfile>["profile"], date: Date): "odd" | "even" {
   const anchor = String(profile.settings.weekAnchor || weekStart(new Date()));
   const base = String(profile.settings.weekAnchorType || (((isoWeek(new Date()) + Number(profile.settings.shift || 0)) % 2) === 1 ? "odd" : "even"));
@@ -53,10 +58,10 @@ function currentWeekType(profile: ReturnType<typeof useProfile>["profile"], date
   return ((base === "odd" ? 0 : 1) + weeks % 2 + 2) % 2 === 0 ? "odd" : "even";
 }
 
-function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date: Date) {
+function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date: Date, weekOverride?: StudyWeekKey) {
   const key = dateKey(date), day = date.getDay(), sched = profile.sched, mode = String(profile.scheduleConfig.studyMode || "alternating");
   let base: Array<Record<string, unknown>> = [];
-  if (mode === "fixed") base = [...(sched.fixed[day] || [])];
+  if (mode === "fixed" || weekOverride === "fixed") base = [...(sched.fixed[day] || [])];
   else if (mode === "cycle") {
     const anchor = String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(date));
     const a = new Date(anchor + "T12:00:00"), b = new Date(weekStart(date) + "T12:00:00");
@@ -65,8 +70,8 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
     const index = ((weeks % length) + length) % length;
     base = [...((sched.cycle[index] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
   } else if (mode === "dates") base = [...((sched.dates[key] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
-  else if (mode === "hybrid") base = [...(sched.fixed[day] || []), ...(sched[currentWeekType(profile, date)][day] || [])];
-  else base = [...(sched[currentWeekType(profile, date)][day] || [])];
+  else if (mode === "hybrid") base = [...(sched.fixed[day] || []), ...(sched[weekOverride === "odd" || weekOverride === "even" ? weekOverride : currentWeekType(profile, date)][day] || [])];
+  else base = [...(sched[weekOverride === "odd" || weekOverride === "even" ? weekOverride : currentWeekType(profile, date)][day] || [])];
   const changes = profile.exc.filter((entry) => entry.date === key);
   const changed = base.map((lesson) => {
     const change = changes.find((item) => item.lid === lesson.id);
@@ -116,6 +121,16 @@ function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [selectedDate, setSelectedDate] = useState(todayKey());
+  const [scheduleSpace, setScheduleSpace] = useState<"study" | "work">("study");
+  const [selectedScheduleDate, setSelectedScheduleDate] = useState(todayKey());
+  const [scheduleWeek, setScheduleWeek] = useState<"auto" | StudyWeekKey>("auto");
+  const [showScheduleForm, setShowScheduleForm] = useState(false);
+  const [scheduleTitle, setScheduleTitle] = useState("");
+  const [scheduleStart, setScheduleStart] = useState("09:00");
+  const [scheduleEnd, setScheduleEnd] = useState("10:30");
+  const [scheduleRoom, setScheduleRoom] = useState("");
+  const [scheduleTeacher, setScheduleTeacher] = useState("");
+  const [repeatWeekly, setRepeatWeekly] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const theme = String(profile.settings.theme || "auto");
   const today = new Date();
@@ -154,6 +169,38 @@ function App() {
     tasks: current.tasks.map((task) => task.id === id ? { ...task, status: task.status === 2 ? 0 : 2 } : task),
   }));
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
+  const openScheduleForm = () => {
+    setScheduleTitle("");
+    setScheduleStart("09:00");
+    setScheduleEnd("10:30");
+    setScheduleRoom("");
+    setScheduleTeacher("");
+    setRepeatWeekly(false);
+    setShowScheduleForm(true);
+  };
+  const saveScheduleEntry = () => {
+    const title = scheduleTitle.trim();
+    if (!title || scheduleEnd <= scheduleStart) return;
+    const entry: MydayLesson = { id: uid(), subj: title, s: scheduleStart, e: scheduleEnd, room: scheduleRoom.trim(), teacher: scheduleTeacher.trim() };
+    updateProfile((current) => scheduleSpace === "work"
+      ? addWorkShift(current, selectedScheduleDate, entry, repeatWeekly)
+      : addStudyLesson(current, selectedScheduleDate, scheduleWeek === "auto"
+        ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
+        : scheduleWeek, entry));
+    setShowScheduleForm(false);
+  };
+  const removeScheduleEntry = (id: string) => {
+    updateProfile((current) => {
+      if (scheduleSpace === "study") {
+        const week: StudyWeekKey = scheduleWeek === "auto"
+          ? (String(current.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : currentWeekType(current, new Date(selectedScheduleDate + "T12:00:00")))
+          : scheduleWeek;
+        return removeStudyLesson(current, selectedScheduleDate, week, id);
+      }
+      const isDated = (current.sched.workDates[selectedScheduleDate] || []).some((shift) => shift.id === id);
+      return removeWorkShift(current, selectedScheduleDate, id, !isDated);
+    });
+  };
   const setAppTheme = (next: string) => {
     updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
   };
@@ -227,17 +274,47 @@ function App() {
   );
 
   const renderStudy = () => {
-    const weekType = currentWeekType(profile, new Date());
+    const selectedDateObject = new Date(selectedScheduleDate + "T12:00:00");
+    const autoWeek = currentWeekType(profile, selectedDateObject);
+    const resolvedWeek: StudyWeekKey = scheduleWeek === "auto"
+      ? (String(profile.scheduleConfig.studyMode || "alternating") === "fixed" ? "fixed" : autoWeek)
+      : scheduleWeek;
+    const weekStartDate = new Date(weekStart(selectedDateObject) + "T12:00:00");
+    const weekDates = Array.from({ length: 7 }, (_, index) => dateKey(plusDays(weekStartDate, index)));
+    const scheduleItems = scheduleSpace === "work"
+      ? workForDate(profile, selectedScheduleDate)
+      : lessonsForDate(profile, selectedDateObject, resolvedWeek);
     const subjects = profile.subjects;
     return <div className="screen-stack">
-      <section className="study-banner"><BookOpen size={22} /><div><strong>{weekType === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>Определяется по настройкам цикла MYDAY</span></div></section>
-      <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div></div>
-        {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><strong>{String(subject.name || "Предмет")}</strong></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Твой список предметов сохранён в профиле, если он уже был создан в старой версии.</span></div></div>}
+      <div className="schedule-space-switch">
+        <button className={scheduleSpace === "study" ? "active" : ""} onClick={() => setScheduleSpace("study")}><GraduationCap size={15} /> Учёба</button>
+        <button className={scheduleSpace === "work" ? "active" : ""} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
+      </div>
+      {scheduleSpace === "study" ? (
+        <section className="study-banner"><BookOpen size={22} /><div><strong>{resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "Тип недели определяется автоматически" : "Выбранный вариант расписания"}</span></div></section>
+      ) : (
+        <section className="study-banner"><BriefcaseBusiness size={22} /><div><strong>Рабочее расписание</strong><span>Новые смены по умолчанию разовые, без еженедельного повтора</span></div></section>
+      )}
+      <div className="schedule-day-strip">{weekDates.map((key) => {
+        const date = new Date(key + "T12:00:00");
+        const active = key === selectedScheduleDate;
+        const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+        const count = scheduleSpace === "work" ? workForDate(profile, key).length : lessonsForDate(profile, date, scheduleWeek === "auto" ? undefined : scheduleWeek).length;
+        return <button key={key} className={active ? "schedule-day active" : "schedule-day"} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
+      })}</div>
+      {scheduleSpace === "study" && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
+        {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
+      </div>}
+      <section className="section-block">
+        <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleItems.length + (scheduleSpace === "work" ? " смены" : " занятий") : "Пока нет записей"}</p></div><button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div>
+        {scheduleItems.length ? <div className="schedule-entry-list">{scheduleItems.map((item) => <div className="schedule-entry" key={String(item.id)}><div className="schedule-entry-time"><strong>{String(item.s)}</strong><span>{String(item.e)}</span></div><div className="schedule-entry-copy"><strong>{String(item.subj)}</strong><span>{String(item.room || (scheduleSpace === "work" ? "Рабочая смена" : "Аудитория не указана"))}{item.teacher ? " · " + String(item.teacher) : ""}</span></div><button className="quiet-icon schedule-delete" aria-label="Удалить запись" onClick={() => removeScheduleEntry(String(item.id))}><Trash2 size={15} /></button></div>)}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>{scheduleSpace === "work" ? "Смен на эту дату нет" : "Пар на этот день нет"}</strong><span>{scheduleSpace === "work" ? "Добавь разовую смену или настрой еженедельный график." : "Добавь занятие. Оно сохранится в нужном типе недели."}</span></div></div>}
       </section>
-      <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div></div>
+        {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><strong>{String(subject.name || "Предмет")}</strong></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Список предметов из старой версии сохранится в профиле.</span></div></div>}
+      </section>}
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
         {tasks.filter((task) => task.space === "study" && task.status !== 2).length ? <div className="task-list">{tasks.filter((task) => task.space === "study" && task.status !== 2).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Учебных задач нет</strong><span>Добавь работу или подготовку к занятию.</span></div></div>}
-      </section>
-      <p className="migration-caption">Перенос редактора расписания и импорта учебного графика идёт отдельным этапом. Существующие данные не изменяются.</p>
+      </section>}
     </div>;
   };
 
@@ -263,7 +340,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label="Добавить задачу" onClick={() => { setTaskSpace(activeTab === "study" ? "study" : "personal"); setTaskCategory(activeTab === "study" ? "Учёба" : "Личные дела"); setShowTaskForm(true); }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -271,6 +348,19 @@ function App() {
       </main>
       <nav className="bottom-nav" aria-label="Основная навигация">{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}><Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
 
+      <AnimatePresence>
+        {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowScheduleForm(false); }}>
+          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2>{scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowScheduleForm(false)}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" autoFocus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
+            <label className="field-label" htmlFor="schedule-date">Дата</label><input id="schedule-date" className="text-field" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><input id="schedule-start" className="text-field" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><input id="schedule-end" className="text-field" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
+            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-room">{scheduleSpace === "work" ? "Место / район" : "Аудитория"}</label><input id="schedule-room" className="text-field" value={scheduleRoom} onChange={(event) => setScheduleRoom(event.target.value)} placeholder="Необязательно" /></div><div><label className="field-label" htmlFor="schedule-teacher">{scheduleSpace === "work" ? "Примечание" : "Преподаватель"}</label><input id="schedule-teacher" className="text-field" value={scheduleTeacher} onChange={(event) => setScheduleTeacher(event.target.value)} placeholder="Необязательно" /></div></div>
+            {scheduleSpace === "work" ? <label className="repeat-choice"><input type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} /><span><strong>Повторять каждую неделю</strong><small>Если не включать, смена останется только на выбранную дату.</small></span></label> : <p className="modal-hint">Пара сохранится в выбранном варианте недели: {scheduleWeek === "auto" ? (resolvedStudyWeekForModal(profile, selectedScheduleDate) === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)") : scheduleWeek === "fixed" ? "постоянное расписание" : scheduleWeek === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)"}.</p>}
+            <button className="primary-button modal-submit" type="submit" disabled={!scheduleTitle.trim() || scheduleEnd <= scheduleStart}><Plus size={17} /> Сохранить</button>
+          </motion.form>
+        </motion.div>}
+      </AnimatePresence>
       <AnimatePresence>
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
