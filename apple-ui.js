@@ -363,7 +363,19 @@ window.render = function () {
   const nav = document.querySelector('#nav');
   nav.setAttribute('aria-label', 'Основная навигация');
   nav.innerHTML = tabs.map(([key, icon, label]) => '<button class="' + (tab === key ? 'on' : '') + '" type="button" aria-current="' + (tab === key ? 'page' : 'false') + '" aria-label="' + label + '" onclick="go(\'' + key + '\')"><b>' + mydayIcon(icon, 22) + '</b><span>' + label + '</span></button>').join('');
-  document.querySelector('#app').innerHTML = ({ today: window.vToday, sched: window.vSched, tasks: window.vTasks, study: window.vStudy, more: window.vMore })[tab]();
+  const app = document.querySelector('#app');
+  const preserveDisclosureState = window._renderedTab === tab;
+  const disclosureState = preserveDisclosureState
+    ? [...app.querySelectorAll('details')].map(el => el.open)
+    : [];
+  app.innerHTML = ({ today: window.vToday, sched: window.vSched, tasks: window.vTasks, study: window.vStudy, more: window.vMore })[tab]();
+  // Rendering a setting must not unexpectedly collapse the panel the user is working in.
+  if (preserveDisclosureState) {
+    [...app.querySelectorAll('details')].forEach((el, i) => {
+      if (i < disclosureState.length) el.open = disclosureState[i];
+    });
+  }
+  window._renderedTab = tab;
   if (typeof enhanceActionSemantics === 'function') enhanceActionSemantics();
   const vk = tab + '|' + st + '|' + openSubj + '|' + sd + '|' + (cdsel || '');
   if (vk !== window._vk) {
@@ -430,13 +442,12 @@ window.close_ = function () {
 };
 
 window.addLessonToday = function () {
-  close_();
-  setTimeout(function () {
-    schedSpace = 'study';
-    sd = new Date().getDay();
-    st = wk();
-    lessonForm(wk());
-  }, 210);
+  // Replace the quick-action sheet directly. Closing it first created a timing race
+  // with the next dialog on slower Telegram/iOS devices.
+  schedSpace = 'study';
+  sd = new Date().getDay();
+  st = wk();
+  lessonForm(wk());
 };
 
 window.openCaptureForm = function () {
