@@ -542,15 +542,36 @@ async function handleText(chatId: number, userId: number, text: string) {
   // message explicitly asked to clear the whole MYDAY profile. Older bot
   // versions asked this question without storing a pending confirmation.
   const lastAssistantMessage = [...chatHistory].reverse().find((item) => item.role === "assistant")?.content || "";
-  if (isAffirmativeReply(cmd) && isClearAllConfirmationContext(lastAssistantMessage)) {
-    // Match the exact scope of the legacy confirmation shown to the user.
-    // It named tasks, events and homework, not the timetable or subjects.
-    p.data.tasks = [];
-    p.data.hw = [];
-    p.data.events = [];
-    p.data.botState = { ...(p.data.botState || {}), pending: null, chatHistory: [] };
-    await saveProfile(userId, p.data, p.baseData);
-    await send(chatId, "Готово. Удалил все задачи, события и домашние задания. Расписание, предметы и настройки приложения оставил.");
+  const activeClearConfirmation = pending?.kind === "clear_all" && Date.now() - Number(pending.createdAt || 0) <= 30 * 60 * 1000;
+  const legacyClearConfirmation = isClearAllConfirmationContext(lastAssistantMessage);
+  if (isAffirmativeReply(cmd) && (activeClearConfirmation || legacyClearConfirmation)) {
+    if (activeClearConfirmation) {
+      p.data.tasks = [];
+      p.data.hw = [];
+      p.data.events = [];
+      p.data.subjects = [];
+      p.data.inbox = [];
+      p.data.habits = [];
+      p.data.done = [];
+      p.data.fired = {};
+      p.data.exc = [];
+      p.data.uni = { name: "", url: "", login: "", notes: "", links: "", teachers: "" };
+      p.data.sched = { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} };
+      p.data.scheduleConfig = { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" };
+      p.data.workConfig = { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} };
+      p.data.botState = { pending: null, chatHistory: [] };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, "Готово. Все данные MYDAY удалены и синхронизированы. Настройки приложения сохранены.");
+    } else {
+      // Match the exact scope of the legacy confirmation shown to the user.
+      // It named tasks, events and homework, not the timetable or subjects.
+      p.data.tasks = [];
+      p.data.hw = [];
+      p.data.events = [];
+      p.data.botState = { ...(p.data.botState || {}), pending: null, chatHistory: [] };
+      await saveProfile(userId, p.data, p.baseData);
+      await send(chatId, "Готово. Удалил все задачи, события и домашние задания. Расписание, предметы и настройки приложения оставил.");
+    }
     return;
   }
   if (pending?.kind === "schedule_import" && Date.now() - Number(pending.createdAt || 0) < 12 * 60 * 60 * 1000 && groupCorrection) {
