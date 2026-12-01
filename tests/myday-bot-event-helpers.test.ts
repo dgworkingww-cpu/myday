@@ -1,4 +1,4 @@
-import { extractEventTitle, inferEventType } from "../supabase/functions/myday-bot/event-helpers.ts";
+import { extractEventTitle, inferEventType, workItemsForDate } from "../supabase/functions/myday-bot/event-helpers.ts";
 
 function assertEquals(actual: unknown, expected: unknown) {
   if (actual !== expected) throw new Error("Expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
@@ -15,4 +15,19 @@ Deno.test("event type follows explicit wording, not a generic model default", ()
   assertEquals(inferEventType("Работа завтра с 7 до 11"), "Работа");
   assertEquals(inferEventType("Это не пара"), "Личное");
   assertEquals(inferEventType("Тренировка сегодня в 18:00"), "Личное");
+});
+
+Deno.test("date-scoped work entries appear only on their selected date", () => {
+  const profile = {
+    sched: {
+      work: { 2: [{ id: "weekly-tue", subj: "Обычная смена", s: "09:00", e: "18:00" }] },
+      workDates: { "2026-12-01": [{ id: "one-off", subj: "Разовая смена", s: "12:00", e: "16:00" }] }
+    }
+  };
+  const firstDay = workItemsForDate(profile, "2026-12-01");
+  const nextTuesday = workItemsForDate(profile, "2026-12-08");
+  const nextDay = workItemsForDate(profile, "2026-12-02");
+  assertEquals(firstDay.map(x => x.subj), ["Обычная смена", "Разовая смена"]);
+  assertEquals(nextTuesday.map(x => x.subj), ["Обычная смена"]);
+  assertEquals(nextDay.length, 0);
 });
