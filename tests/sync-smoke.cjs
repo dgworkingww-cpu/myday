@@ -135,8 +135,8 @@ const server = http.createServer((req,res) => {
         return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
           && profile?.tasks?.some(task=>task.title==='Task from Mini App')
           && !profile?.tasks?.some(task=>task.title==='Stale local cache record')
-          && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot')
-          && !window.S?.tasks?.some(task=>task.title==='Stale local cache record');
+          && S?.tasks?.some(task=>task.title==='Task from Telegram bot')
+          && !S?.tasks?.some(task=>task.title==='Stale local cache record');
       },userId,{timeout:12000});
     } catch (error) {
       const state=await page.evaluate(id=>{
@@ -170,7 +170,7 @@ const server = http.createServer((req,res) => {
       || !remoteData.tasks.some(task=>task.title==='Task from Telegram during local save')){
       throw new Error('Concurrent bot/app writes were not automatically merged: '+JSON.stringify(remoteData.tasks.map(x=>x.title)));
     }
-    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.title==='Task from Telegram during local save'),null,{timeout:5000});
+    await page.waitForFunction(()=>S?.tasks?.some(task=>task.title==='Task from Telegram during local save'),null,{timeout:5000});
 
     await page.locator('.task-title').filter({hasText:'Task from Mini App during bot save'}).waitFor({timeout:5000});
     await page.locator('.task-title').filter({hasText:'Task from Telegram during local save'}).waitFor({timeout:5000});
@@ -180,7 +180,7 @@ const server = http.createServer((req,res) => {
     remoteData.tasks.push({id:'delete-race-task',title:'Task deleted in Mini App',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
     await page.evaluate(()=>cloudPull());
-    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.id==='delete-race-task'),null,{timeout:5000});
+    await page.waitForFunction(()=>S?.tasks?.some(task=>task.id==='delete-race-task'),null,{timeout:5000});
     injectConflictOnce=true;
     await page.evaluate(()=>{
       S.tasks=S.tasks.filter(task=>task.id!=='delete-race-task');
@@ -199,7 +199,7 @@ const server = http.createServer((req,res) => {
     remoteData.tasks.push({id:'delete-on-bot-task',title:'Task deleted in Telegram',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
     await page.evaluate(()=>cloudPull());
-    await page.waitForFunction(()=>window.S?.tasks?.some(task=>task.id==='delete-on-bot-task'),null,{timeout:5000});
+    await page.waitForFunction(()=>S?.tasks?.some(task=>task.id==='delete-on-bot-task'),null,{timeout:5000});
     remoteData.tasks=remoteData.tasks.filter(task=>task.id!=='delete-on-bot-task');
     revision++;
     injectConflictOnce=true;
@@ -218,7 +218,7 @@ const server = http.createServer((req,res) => {
     remoteData.inbox=[{text:'Note deleted in Mini App',d:'2026-12-01'}];
     revision++;
     await page.evaluate(()=>cloudPull());
-    await page.waitForFunction(()=>window.S?.inbox?.some(note=>note.text==='Note deleted in Mini App'),null,{timeout:5000});
+    await page.waitForFunction(()=>S?.inbox?.some(note=>note.text==='Note deleted in Mini App'),null,{timeout:5000});
     injectConflictOnce=true;
     injectInboxConflictOnce=true;
     await page.evaluate(()=>{
