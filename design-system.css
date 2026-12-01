@@ -333,6 +333,8 @@ input[type="time"]{
 }
 input[type="time"]::-webkit-calendar-picker-indicator{
   display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
   -webkit-appearance:none!important;
   width:0!important;
   min-width:0!important;
