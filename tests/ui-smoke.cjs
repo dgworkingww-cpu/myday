@@ -101,9 +101,9 @@ const server = http.createServer((req,res) => {
         const r = button.getBoundingClientRect();
         return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
       });
-      return {children:nav.children.length,buttons:buttons.length,box:{left:box.left,right:box.right,top:box.top,bottom:box.bottom},buttons};
+      return {children:nav.children.length,buttonCount:buttons.length,box:{left:box.left,right:box.right,top:box.top,bottom:box.bottom},buttons};
     });
-    if(navStructure.children!==5 || navStructure.buttons!==5) throw new Error('Bottom navigation must contain exactly five direct tab buttons: '+JSON.stringify(navStructure));
+    if(navStructure.children!==5 || navStructure.buttonCount!==5) throw new Error('Bottom navigation must contain exactly five direct tab buttons: '+JSON.stringify(navStructure));
     if(navStructure.buttons.some(b=>b.width<40 || b.height<44 || b.left<navStructure.box.left || b.right>navStructure.box.right || b.top<navStructure.box.top || b.bottom>navStructure.box.bottom)) {
       throw new Error('Bottom navigation contains clipped or undersized tap targets: '+JSON.stringify(navStructure));
     }
