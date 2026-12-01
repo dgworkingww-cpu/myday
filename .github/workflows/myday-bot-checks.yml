@@ -16,7 +16,7 @@ on:
       - '.github/workflows/deploy-myday-bot.yml'
       - '.github/workflows/myday-bot-checks.yml'
   push:
-    branches: [feature/myday-telegram-assistant, feature/universal-intelligence-foundation]
+    branches: [main, feature/myday-telegram-assistant, feature/universal-intelligence-foundation]
     paths:
       - 'supabase/functions/myday-bot/**'
       - 'supabase/functions/_shared/**'
@@ -61,7 +61,7 @@ jobs:
       - name: Type-check schedule parser and validator
         run: deno check supabase/functions/myday-bot/schedule-parser.ts
       - name: Test Russian assistant date and time parsing
-        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts
+        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts
       - name: Validate bot deployment configuration
         run: |
           node <<'NODE'
