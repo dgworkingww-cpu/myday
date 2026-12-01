@@ -112,8 +112,9 @@ function makePdf(lines) {
     await page.getByText('Тестовая ошибка ИИ',{exact:true}).waitFor();
     if(!(await page.locator('#output').inputValue()).includes('MYDAY PDF PAGE ONE')) throw new Error('Recognized text was lost after AI provider failure');
     failAnalyze=false;
-    const cache=await page.evaluate(()=>({profile:localStorage.getItem('myday2:user:12345'),base:localStorage.getItem('myday2:sync-base:12345'),revision:localStorage.getItem('myday2:sync-revision:12345')}));
-    if(!cache.profile||!cache.base||cache.revision!=='1') throw new Error('Local MYDAY cache was not aligned after cloud save');
+    const cache=await page.evaluate(()=>({profile:localStorage.getItem('myday2:user:12345'),base:localStorage.getItem('myday2:sync-base:12345'),revision:localStorage.getItem('myday2:sync-revision:12345'),reactBase:localStorage.getItem('myday2:user:12345:sync-base'),reactRevision:localStorage.getItem('myday2:user:12345:sync-revision')}));
+    if(!cache.profile||!cache.base||cache.revision!=='1') throw new Error('Legacy MYDAY cache was not aligned after cloud save');
+    if(!cache.reactBase||JSON.parse(cache.reactBase).tasks.length!==1||cache.reactRevision!=='1') throw new Error('React MYDAY sync base/revision was not aligned after document import');
     const pngBase64=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=1800;c.height=500;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='bold 130px Arial';x.fillText('MYDAY OCR TEST 123',90,300);return c.toDataURL('image/png').split(',')[1]});
     await page.locator('#file').setInputFiles({name:'ocr-sample.png',mimeType:'image/png',buffer:Buffer.from(pngBase64,'base64')});
     await page.getByText('Изображение готово к распознаванию.').waitFor();
