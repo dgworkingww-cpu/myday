@@ -148,7 +148,9 @@
   }
 
   function renderSchedulePage() {
-    if(schedSpace==='work')return renderWorkWeeklyPage();
+    if(schedSpace==='work'){
+      return renderWorkWeeklyPage().replace('<section class="schedule-control">','<div class="segmented schedule-space-switch"><button class="seg-btn" type="button" onclick="schedSpace=\'study\';st=null;render()">Учёба</button><button class="seg-btn on" type="button" aria-pressed="true">Работа</button></div><section class="schedule-control">');
+    }
     const c=cfg(),date=selectedDate(),mode=c.studyMode||'alternating';
     const d=fromIso(date),day=d.getDay();
     const bucketKey=editorKey(date);
@@ -166,7 +168,7 @@
       '<label for="lab-date">Перейти к дате</label><input id="lab-date" type="date" value="'+date+'" onchange="MYDAY_LAB.selectDate(this.value)">'+
       (layer?'<div class="schedule-layer-settings"><span class="advanced-label">Какую неделю смотреть</span>'+layer+'</div>':'')+
       '<div class="schedule-actions"><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-import\';render()">Импорт расписания</button><button class="text-link" type="button" onclick="go(\'more\');st=\'schedule-settings\';render()">Тип расписания</button></div></div></details>';
-    return '<main class="page schedule-page">'+mydayHeader(title,weekLabel,false,true)+
+    return '<main class="page schedule-page">'+mydayHeader(title,weekLabel,false,true)+'<div class="segmented schedule-space-switch"><button class="seg-btn on" type="button" aria-pressed="true">Учёба</button><button class="seg-btn" type="button" onclick="schedSpace=\'work\';st=\'work\';render()">Работа</button></div>'+
       '<section class="schedule-control"><div class="day-strip">'+dayHtml+'</div></section>'+
       '<div class="schedule-day-head"><div><div class="eyebrow">'+DAYS_SHORT[day].toUpperCase()+' · '+date+'</div><h2>'+DAYS_SHORT[day]+'</h2><p>'+list.length+' '+ruCount(list.length,'занятие','занятия','занятий')+'</p></div><button class="icon-btn schedule-add" type="button" aria-label="Добавить занятие" onclick="lessonForm(\''+bucketKey+'\')">'+mydayIcon('plus',18)+'</button></div>'+
       (list.length?'<section class="schedule-wrap">'+mydayLessons(list,null,l=>'lessonForm(\''+bucketKey+'\',\''+l.id+'\')')+'</section>':mydayEmpty('Пока свободно','Нажми плюс, чтобы добавить занятие.'))+
