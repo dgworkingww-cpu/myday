@@ -1,4 +1,4 @@
-const CACHE = 'myday-shell-v52';
+const CACHE = 'myday-shell-v53';
 const SHELL = ['./', './index.html', './design-system.css?v=20261201.9', './apple-ui.js?v=20261201.9', './schedule-lab.js?v=20261201.9', './backend-config.js', './manifest.webmanifest', './icon.svg', './icon-180.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
