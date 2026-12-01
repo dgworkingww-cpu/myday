@@ -16,6 +16,8 @@ on:
       - 'icon-180.png'
       - 'fonts/**'
       - 'supabase/**'
+      - '.github/workflows/notify-myday-updates.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
