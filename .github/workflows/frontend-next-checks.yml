@@ -37,6 +37,11 @@ jobs:
         run: npm test
       - name: Typecheck and production build
         run: npm run build
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-webkit-v1
       - name: Install Playwright browsers
         run: |
           npm install --no-save playwright
