@@ -502,3 +502,17 @@ html,body,#app,.ov,.sheet{touch-action:pan-y;overscroll-behavior-x:none;}
 #nav button span{display:block;width:100%;max-width:100%;font-size:9px;line-height:12px;text-align:center;letter-spacing:-.1px}
 #app{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 @media(max-width:350px){#nav{width:calc(100% - 16px);height:64px;gap:2px;padding:4px}#nav button span{font-size:8px}}
+
+
+/* Calendar and tab-bar geometry: one deterministic five-column layout. */
+#nav{position:fixed!important;display:grid!important;left:50%!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(520px,calc(100vw - 28px))!important;height:70px!important;min-height:70px!important;max-width:520px!important;padding:5px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;gap:3px!important;overflow:hidden!important;box-sizing:border-box!important}
+#nav button{display:grid!important;grid-template-rows:24px 14px!important;grid-template-columns:minmax(0,1fr)!important;align-content:center!important;justify-items:center!important;align-items:center!important;gap:3px!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:4px 1px!important;overflow:hidden!important;box-sizing:border-box!important}
+#nav button b{display:grid!important;place-items:center!important;width:100%!important;height:24px!important;min-width:0!important;line-height:1!important}
+#nav button svg{display:block!important;width:20px!important;height:20px!important;max-width:100%!important}
+#nav button span{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-align:center!important;text-overflow:clip!important;white-space:nowrap!important;font-size:clamp(8px,2.2vw,10px)!important;line-height:14px!important;letter-spacing:-.2px!important}
+#app{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+.calendar-heading{display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important}
+.calendar-heading h2{min-width:0!important;text-align:center!important;overflow-wrap:anywhere!important}
+.calendar-grid{width:100%!important;min-width:0!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(2px,1vw,5px)!important}
+.cal-day{width:100%!important;min-width:0!important;min-height:40px!important;padding:0!important}
+@media(max-width:350px){#nav{width:calc(100vw - 16px)!important;height:66px!important;min-height:66px!important;padding:4px!important}#nav button span{font-size:8px!important}.cal-day{min-height:36px!important}}
