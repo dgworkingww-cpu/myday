@@ -322,6 +322,9 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/Календарь/}).click();
     await page.locator('.calendar-grid').nth(1).waitFor();
     if(!(await page.locator('#app .page-title').innerText()).includes('Календарь')) throw new Error('Calendar screen did not open');
+    await page.evaluate(()=>{const date=today(),day=new Date(date+'T12:00:00').getDay();S.sched.work[day]=[...(S.sched.work[day]||[]),{id:'weekly-duplicate-check',subj:'MYDAY duplicate shift',s:'12:00',e:'13:00'}];S.sched.workDates[date]=[...(S.sched.workDates[date]||[]),{id:'dated-duplicate-check',subj:'MYDAY duplicate shift',s:'12:00',e:'13:00'}];save();render()});
+    const duplicateShiftCount=await page.locator('.task-item').filter({hasText:'MYDAY duplicate shift'}).count();
+    if(duplicateShiftCount!==1) throw new Error('Calendar shows a weekly and one-off shift twice: '+duplicateShiftCount);
     const calendarNav=await page.locator('#nav').evaluate(el=>{const r=el.getBoundingClientRect(),buttons=[...el.querySelectorAll('button')].map(b=>{const x=b.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}});return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,viewport:window.innerWidth,buttons,scroll:document.documentElement.scrollWidth}});
     if(calendarNav.buttons.length!==5||calendarNav.scroll>calendarNav.viewport||calendarNav.left<4||calendarNav.right>calendarNav.viewport-4||calendarNav.buttons.some(b=>b.left<calendarNav.left||b.right>calendarNav.right||b.width<40||b.height<42)) throw new Error('Bottom navigation is misaligned on Calendar: '+JSON.stringify(calendarNav));
     await page.locator('#nav button').first().click();
