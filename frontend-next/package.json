@@ -21,5 +21,9 @@
     "@vitejs/plugin-react": "4.5.0",
     "typescript": "5.8.3",
     "vite": "6.3.5"
+  },
+  "overrides": {
+    "motion-dom": "12.9.2",
+    "motion-utils": "12.9.2"
   }
 }
