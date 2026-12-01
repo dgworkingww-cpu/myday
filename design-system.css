@@ -470,3 +470,35 @@ html,body,#app,.ov,.sheet{touch-action:pan-y;overscroll-behavior-x:none;}
  #app .task-group{padding-inline:10px}
  #app .task-item{grid-template-columns:26px minmax(0,1fr) 16px;gap:7px;padding-inline:2px}
 }
+
+
+/* Refined modal motion and the after-class check-in */
+@keyframes myday-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes myday-overlay-out{from{opacity:1}to{opacity:0}}
+@keyframes myday-sheet-in{0%{opacity:0;transform:translate3d(0,30px,0) scale(.985);filter:blur(2px)}65%{opacity:1;transform:translate3d(0,-3px,0) scale(1)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes myday-sheet-out{to{opacity:0;transform:translate3d(0,18px,0) scale(.99)}}
+#ov.ov:not(.nos){animation:myday-overlay-in .24s ease-out both}
+#ov.ov.bye{animation:myday-overlay-out .2s ease-in both;pointer-events:none}
+#ov .sheet{transform-origin:50% 100%;animation:myday-sheet-in .42s cubic-bezier(.2,.82,.22,1) both;will-change:transform,opacity}
+#ov.bye .sheet{animation:myday-sheet-out .18s ease-in both}
+#ov.nos .sheet{animation:myday-sheet-in .28s cubic-bezier(.2,.82,.22,1) both}
+#ov.after-class{background:color-mix(in srgb,#10141b 58%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#ov.after-class .sheet{padding-top:18px;border-radius:26px 26px 0 0}
+#ov .after-class-head{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:12px;margin:2px 38px 18px 0}
+#ov .after-class-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent-2);font-size:22px;font-weight:800}
+#ov .after-class-kicker{margin:1px 0 4px;color:var(--accent-2);font-size:9px;font-weight:900;letter-spacing:1.35px}
+#ov .after-class-head h1{margin:0;font-size:21px;line-height:1.18;letter-spacing:-.65px}
+#ov .after-class-head .sub{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+#ov .after-class-save{margin-top:8px;min-height:48px}
+#ov .after-class-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+#ov .after-class-actions>.btn{width:100%;min-width:0;min-height:43px;padding:9px 10px;font-size:11px}
+#ov.after-class textarea{min-height:88px}
+@media(max-width:360px){#ov .after-class-head{grid-template-columns:38px minmax(0,1fr);gap:9px;margin-right:32px}#ov .after-class-icon{width:38px;height:38px}#ov .after-class-head h1{font-size:19px}#ov .after-class-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#ov.ov:not(.nos),#ov .sheet,#ov.bye .sheet{animation-duration:.01ms!important}}
+/* Keep the persistent bottom navigation optically centered and clear of safe areas on every secondary screen. */
+#nav{box-sizing:border-box;left:50%;right:auto;bottom:max(9px,env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));height:68px;padding:5px;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#nav button{display:grid;grid-template-rows:23px 12px;align-content:center;justify-items:center;gap:2px;min-width:0;min-height:0;padding:4px 2px;overflow:hidden}
+#nav button b{display:grid;place-items:center;width:100%;height:23px;line-height:1}
+#nav button span{display:block;width:100%;max-width:100%;font-size:9px;line-height:12px;text-align:center;letter-spacing:-.1px}
+#app{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media(max-width:350px){#nav{width:calc(100% - 16px);height:64px;gap:2px;padding:4px}#nav button span{font-size:8px}}
