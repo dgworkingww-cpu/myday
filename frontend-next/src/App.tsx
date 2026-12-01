@@ -405,11 +405,48 @@ function App() {
 
   const renderMore = () => (
     <div className="screen-stack">
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div><div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div><button className="sync-retry" type="button" onClick={() => void retrySync()} disabled={syncState === "loading" || syncState === "syncing"}><RefreshCw size={14} /> {syncState === "loading" || syncState === "syncing" ? "Проверяем…" : "Проверить синхронизацию"}</button></section>
-      <section className="settings-card"><div className="section-heading"><div><h2>Внешний вид</h2><p>Тема приложения</p></div></div><div className="theme-options">
-        {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
-      </div></section>
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>Новая архитектура · React + TypeScript</span></div></div><div className="settings-footnote">Новая версия переносится по частям. Бот, профиль и существующая база остаются общими.</div></section>
+      <section className="settings-card">
+        <div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div>
+        <div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div>
+        <button className="sync-retry" type="button" onClick={() => void retrySync()} disabled={syncState === "loading" || syncState === "syncing"}><RefreshCw size={14} /> {syncState === "loading" || syncState === "syncing" ? "Проверяем…" : "Проверить синхронизацию"}</button>
+      </section>
+      <section className="settings-card">
+        <div className="section-heading"><div><h2>Внешний вид</h2><p>Тема приложения</p></div></div>
+        <div className="theme-options">
+          {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
+        </div>
+      </section>
+      <section className="settings-card">
+        <div className="section-heading"><div><h2>Учебное расписание</h2><p>Тип недели и схема чередования</p></div></div>
+        <label className="field-label" htmlFor="study-mode">Режим расписания</label>
+        <select id="study-mode" className="text-field" value={String(profile.scheduleConfig.studyMode || "alternating")} onChange={(event) => setStudySetting("studyMode", event.target.value)}>
+          <option value="alternating">Нижняя / верхняя недели</option><option value="fixed">Постоянное</option><option value="cycle">Цикл на несколько недель</option><option value="dates">По конкретным датам</option><option value="hybrid">Постоянное + недели</option>
+        </select>
+        <div className="form-grid">
+          <div><label className="field-label" htmlFor="week-anchor">Опорная неделя</label><input id="week-anchor" className="text-field" type="date" value={String(profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setProfileSetting("weekAnchor", weekStart(new Date(event.target.value + "T12:00:00")))} /></div>
+          <div><label className="field-label" htmlFor="week-anchor-type">Какая она?</label><select id="week-anchor-type" className="text-field" value={String(profile.settings.weekAnchorType || "odd")} onChange={(event) => setProfileSetting("weekAnchorType", event.target.value)}><option value="odd">Нижняя · нечётная</option><option value="even">Верхняя · чётная</option></select></div>
+        </div>
+        {String(profile.scheduleConfig.studyMode || "alternating") === "cycle" && <div className="form-grid"><div><label className="field-label" htmlFor="cycle-weeks">Длина цикла</label><select id="cycle-weeks" className="text-field" value={Number(profile.scheduleConfig.cycleWeeks || 2)} onChange={(event) => setStudySetting("cycleWeeks", Number(event.target.value))}><option value={2}>2 недели</option><option value={3}>3 недели</option><option value={4}>4 недели</option></select></div><div><label className="field-label" htmlFor="cycle-anchor">Начало цикла</label><input id="cycle-anchor" className="text-field" type="date" value={String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setStudySetting("cycleAnchor", weekStart(new Date(event.target.value + "T12:00:00")))} /></div></div>}
+        <p className="settings-footnote">Нижняя неделя считается нечётной. Изменения применяются к календарю и расписанию автоматически.</p>
+      </section>
+      <section className="settings-card">
+        <div className="section-heading"><div><h2>Напоминания</h2><p>Настройки уведомлений на этом устройстве</p></div></div>
+        <label className="settings-toggle"><span><strong>Напоминания включены</strong><small>Разрешить MYDAY показывать уведомления</small></span><input type="checkbox" checked={profile.settings.notif !== false} onChange={(event) => setProfileSetting("notif", event.target.checked)} /></label>
+        <div className="form-grid">
+          <div><label className="field-label" htmlFor="morning-time">Утренний план</label><input id="morning-time" className="text-field" type="time" value={String(profile.settings.morning || "07:30")} onChange={(event) => setProfileSetting("morning", event.target.value)} /></div>
+          <div><label className="field-label" htmlFor="homework-delay">Напомнить о ДЗ за (мин.)</label><input id="homework-delay" className="text-field" type="number" min="0" max="10080" value={Number(profile.settings.hwDelay ?? 60)} onChange={(event) => setProfileSetting("hwDelay", Math.max(0, Math.min(10080, Number(event.target.value) || 0)))} /></div>
+        </div>
+        {([{id:"study",label:"Учёба"},{id:"work",label:"Работа"},{id:"personal",label:"Личные задачи"},{id:"updates",label:"Обновления"}] as const).map(({id,label}) => <label className="settings-toggle" key={id}><span><strong>{label}</strong></span><input type="checkbox" checked={profile.settings.notifications[id] !== false} onChange={(event) => setNotificationSetting(id, event.target.checked)} /></label>)}
+        <div className="settings-footnote">Статус разрешения браузера: {notificationPermission === "unsupported" ? "не поддерживается в этом режиме" : notificationPermission === "granted" ? "разрешено" : notificationPermission === "denied" ? "запрещено" : "не запрошено"}. Уведомления браузера могут работать только пока приложение активно или в рамках возможностей установленной PWA.</div>
+        <button className="sync-retry" type="button" onClick={() => void requestNotifications()}>Разрешить уведомления</button>
+      </section>
+      <section className="settings-card">
+        <div className="section-heading"><div><h2>Резервная копия</h2><p>Сохранить или восстановить данные MYDAY</p></div></div>
+        <div className="settings-footnote">Экспорт включает задачи, расписание, предметы, домашние задания, события и настройки.</div>
+        <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
+        <label className="backup-import"><span>Импортировать JSON-копию</span><input type="file" accept=".json,application/json" onChange={(event) => { void importBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} /></label>
+      </section>
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия пока проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
     </div>
   );
 
