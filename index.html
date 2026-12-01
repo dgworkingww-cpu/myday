@@ -421,7 +421,7 @@ function lessons(d=new Date(),t=wk(d)){
 function uniqueLessonList(items){
  const seen=new Set();
  return (Array.isArray(items)?items:[]).filter(item=>{
-  const key=[item.subj,item.s,item.e,item.room,item.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\\s+/g,' ')).join('|');
+  const key=[item.subj,item.s,item.e,item.room,item.teacher].map(v=>String(v||'').trim().toLocaleLowerCase('ru-RU').replace(/\s+/g,' ')).join('|');
   if(seen.has(key))return false;
   seen.add(key);return true;
  });
