@@ -22,7 +22,7 @@ Deno.test("date-scoped work entries appear only on their selected date", () => {
   const profile = {
     sched: {
       work: { 2: [{ id: "weekly-tue", subj: "Обычная смена", s: "09:00", e: "18:00" }] },
-      workDates: { "2026-12-01": [{ id: "one-off", subj: "Разовая смена", s: "12:00", e: "16:00" }] }
+      workDates: { "2026-12-01": [{ id: "duplicate-weekly", subj: "Обычная   смена", s: "09:00", e: "18:00" }, { id: "one-off", subj: "Разовая смена", s: "12:00", e: "16:00" }] }
     }
   };
   const firstDay = workItemsForDate(profile, "2026-12-01");
