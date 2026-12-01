@@ -1,10 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
-  Clock3, GraduationCap, House, Layers3, Plus, Search, Settings2,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, BriefcaseBusiness, Cloud,
-  CloudOff, RefreshCw, Trash2,
+  GraduationCap, House, Layers3, Plus, Search, Settings2,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import type { MydayEvent, MydayTask } from "./types/profile";
@@ -119,9 +118,17 @@ function App() {
   const [searchText, setSearchText] = useState("");
   const [selectedDate, setSelectedDate] = useState(todayKey());
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
-  const [theme, setTheme] = useState(String(profile.settings.theme || "auto"));
-  const today = useMemo(() => new Date(), []);
+  const theme = String(profile.settings.theme || "auto");
+  const today = new Date();
   const heading = headings[activeTab];
+  useEffect(() => {
+    const telegramScheme = window.Telegram?.WebApp?.colorScheme;
+    const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
+    document.documentElement.dataset.theme = resolved;
+    const color = resolved === "dark" ? "#171815" : "#f3f0e9";
+    window.Telegram?.WebApp?.setHeaderColor?.(color);
+    window.Telegram?.WebApp?.setBackgroundColor?.(color);
+  }, [theme]);
   const tasks = profile.tasks;
   const openTasks = tasks.filter((task) => task.status !== 2);
   const doneTasks = tasks.filter((task) => task.status === 2);
@@ -149,7 +156,6 @@ function App() {
   }));
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const setAppTheme = (next: string) => {
-    setTheme(next);
     updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
   };
   const monthDays = useMemo(() => {
