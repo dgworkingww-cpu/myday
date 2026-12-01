@@ -39,6 +39,8 @@ const server = http.createServer((req,res) => {
     }
     await page.locator('#app .page-title').waitFor({timeout:5000});
     await page.locator('#app .today-section').first().waitFor({timeout:5000});
+    const workDateSchema=await page.evaluate(()=>{const profile=normalizeBackup({settings:{},tasks:[],hw:[],sched:{odd:{},even:{},work:{},workDates:{'2026-12-03':[{id:'backup-once'}]}}});return {seedHas:Object.prototype.hasOwnProperty.call(seed().sched,'workDates'),backupHas:profile.sched.workDates['2026-12-03']?.[0]?.id==='backup-once'}});
+    if(!workDateSchema.seedHas||!workDateSchema.backupHas) throw new Error('Date-specific work shifts must survive fresh profiles and backup restore');
 
     // The Mini App must not pinch-zoom or pan sideways on mobile, while vertical scrolling remains available.
     const viewportLock = await page.evaluate(() => ({
