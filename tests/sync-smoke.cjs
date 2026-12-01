@@ -103,13 +103,14 @@ const server = http.createServer((req,res) => {
 
     remoteData.tasks.push({id:'bot-task-1',title:'Task from Telegram bot',desc:'',space:'personal',cat:'Другое',due:'',prio:1,status:0});
     revision++;
-    const pulled=await page.evaluate(()=>cloudPull());
-    if(!pulled) throw new Error('Mini App did not accept a newer Telegram bot profile revision');
+    // Do not call cloudPull manually: verify the real 5-second background poll
+    // receives bot-side writes and updates the live app state on its own.
     await page.waitForFunction(id=>{
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'null');
       return profile?.tasks?.some(task=>task.title==='Task from Telegram bot')
-        && profile?.tasks?.some(task=>task.title==='Task from Mini App');
-    },userId,{timeout:5000});
+        && profile?.tasks?.some(task=>task.title==='Task from Mini App')
+        && window.S?.tasks?.some(task=>task.title==='Task from Telegram bot');
+    },userId,{timeout:12000});
 
     await page.locator('#nav button').nth(4).click();
     const settingsDisclosure=page.locator('.advanced-disclosure').first();
