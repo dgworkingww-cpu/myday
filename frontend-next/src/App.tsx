@@ -157,6 +157,61 @@ function App() {
     window.Telegram?.WebApp?.setHeaderColor?.(color);
     window.Telegram?.WebApp?.setBackgroundColor?.(color);
   }, [theme]);
+  useEffect(() => {
+    if (typeof Notification === "undefined" || Notification.permission !== "granted" || profile.settings.notif === false) return;
+    const deliver = (key: string, title: string, body: string) => {
+      if (!body.trim() || profile.fired[key]) return;
+      updateProfile((current) => ({ ...current, fired: { ...current.fired, [key]: Date.now() } }));
+      const options: NotificationOptions = { body, tag: "myday-" + key, renotify: false };
+      const fallback = () => { try { new Notification(title, options); } catch { /* browser may block foreground notifications */ } };
+      if ("serviceWorker" in navigator) {
+        void navigator.serviceWorker.ready.then((registration) => registration.showNotification(title, options)).catch(fallback);
+      } else fallback();
+    };
+    const checkReminders = () => {
+      const now = new Date();
+      const day = dateKey(now);
+      const clock = pad(now.getHours()) + ":" + pad(now.getMinutes());
+      const preferences = profile.settings.notifications || {};
+      const allowed = (space: "study" | "work" | "personal") => preferences[space] !== false;
+      const openTasks = profile.tasks.filter((task) => task.status !== 2);
+      const openHomework = profile.hw.filter((item) => Number(item.status || 0) !== 2);
+      const dueToday = [
+        ...openTasks.filter((task) => task.due && task.due <= day && allowed(task.space === "study" ? "study" : task.space === "work" ? "work" : "personal")).map((task) => task.title),
+        ...openHomework.filter((item) => item.due && String(item.due) <= day && allowed("study")).map((item) => String(item.title || "Учебное задание")),
+      ];
+      const dueTomorrowKey = dateKey(plusDays(now, 1));
+      const dueTomorrow = [
+        ...openTasks.filter((task) => task.due === dueTomorrowKey && allowed(task.space === "study" ? "study" : task.space === "work" ? "work" : "personal")).map((task) => task.title),
+        ...openHomework.filter((item) => item.due === dueTomorrowKey && allowed("study")).map((item) => String(item.title || "Учебное задание")),
+      ];
+      const lessons = allowed("study") ? lessonsForDate(profile, now) : [];
+      const shifts = allowed("work") ? workForDate(profile, day) : [];
+      if (clock >= String(profile.settings.morning || "07:30")) {
+        const parts = [
+          ...(lessons.length ? [lessons.map((lesson) => String(lesson.s) + " · " + String(lesson.subj)).join("\n")] : []),
+          ...(shifts.length ? ["Работа: " + shifts.map((shift) => String(shift.s) + "–" + String(shift.e)).join(", ")] : []),
+          ...(dueToday.length ? ["Задачи: " + dueToday.slice(0, 5).join(", ")] : []),
+        ];
+        deliver(day + "m", "План на сегодня", parts.join("\n"));
+      }
+      if (clock >= "15:00" && dueToday.length) deliver(day + "q", "Срок сегодня", dueToday.slice(0, 5).join("\n"));
+      if (clock >= "18:00" && dueTomorrow.length) deliver(day + "r", "Срок завтра", dueTomorrow.slice(0, 5).join("\n"));
+      if (lessons.length) {
+        const lastEnd = String(lessons[lessons.length - 1].e || "");
+        const match = /^(\\d{1,2}):(\\d{2})$/.exec(lastEnd);
+        if (match) {
+          const end = new Date(now);
+          end.setHours(Number(match[1]), Number(match[2]) + Math.max(0, Number(profile.settings.hwDelay ?? 60)), 0, 0);
+          if (now >= end) deliver(day + "h", "Занятия закончились", "Запиши домашнее задание, пока всё ещё свежо в памяти.");
+        }
+      }
+    };
+    checkReminders();
+    const timer = window.setInterval(checkReminders, 30_000);
+    return () => window.clearInterval(timer);
+  }, [profile, updateProfile, notificationPermission]);
+
   const tasks = profile.tasks;
   const openTasks = tasks.filter((task) => task.status !== 2);
   const doneTasks = tasks.filter((task) => task.status === 2);
