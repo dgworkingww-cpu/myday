@@ -24,7 +24,7 @@ export function isWebsiteContextFollowUp(input: string, hasGroupCorrection = fal
 
 export function isWholeAppClearRequest(input: string): boolean {
   const command = String(input || "").trim().toLocaleLowerCase("ru").replace(/ё/g, "е");
-  return /^(?:пожалуйста\s+)?(?:удали|очисти|сотри|убери)\s+(?:(?:пока|сейчас|вообще|полностью)\s+)?(?:все(?:\s+(?:данные|записи|приложение|приложения|содержимое))?|все\s+приложение|приложение)(?:\s+(?:из|в)\s+(?:приложения|приложении|myday))?[.! ]*$/i.test(command);
+  return /^(?:пожалуйста\s+)?(?:удали|очисти|сотри|убери)\s+(?:(?:пока|сейчас|вообще|полностью)\s+)?(?:все(?:\s+(?:данные|записи|приложение|приложения|содержимое))?|приложение)(?:\s+(?:из|в)\s+(?:приложения|приложении|myday))?[.! ]*$/i.test(command);
 }
 
 export function isAffirmativeReply(input: string): boolean {
