@@ -52,7 +52,7 @@ export interface MydayProfile {
     even: Record<string, MydayLesson[]>;
     work: Record<string, MydayLesson[]>;
     workDates: Record<string, MydayLesson[]>;
-    fixed: Record<string, Record<string, MydayLesson[]>>;
+    fixed: Record<string, MydayLesson[]>;
     cycle: Record<string, Record<string, MydayLesson[]>>;
     dates: Record<string, Record<string, MydayLesson[]>>;
     [key: string]: unknown;
@@ -125,7 +125,7 @@ export function normalizeProfile(value: unknown): MydayProfile {
       even: isRecord(rawSched.even) ? rawSched.even as Record<string, MydayLesson[]> : {},
       work: isRecord(rawSched.work) ? rawSched.work as Record<string, MydayLesson[]> : {},
       workDates: isRecord(rawSched.workDates) ? rawSched.workDates as Record<string, MydayLesson[]> : {},
-      fixed: isRecord(rawSched.fixed) ? rawSched.fixed as Record<string, Record<string, MydayLesson[]>> : {},
+      fixed: isRecord(rawSched.fixed) ? rawSched.fixed as Record<string, MydayLesson[]> : {},
       cycle: isRecord(rawSched.cycle) ? rawSched.cycle as Record<string, Record<string, MydayLesson[]>> : {},
       dates: isRecord(rawSched.dates) ? rawSched.dates as Record<string, Record<string, MydayLesson[]>> : {},
     },
