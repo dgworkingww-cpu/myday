@@ -261,7 +261,7 @@ async function waitForServer(child) {
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
     await page.getByRole("button", { name: "Разобрать документ" }).click();
-    await page.waitForURL(/\\/ocr\\.html\\?from=next$/);
+    await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
     if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
     await page.goBack();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
