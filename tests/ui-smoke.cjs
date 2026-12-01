@@ -351,13 +351,14 @@ const server = http.createServer((req,res) => {
     // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
     await page.locator('#nav button').nth(1).click();
     await page.locator('.schedule-space-switch button').nth(1).click();
+    await page.locator('#lab-date').fill('2026-12-03');await page.locator('#lab-date').dispatchEvent('change');
     await page.locator('.schedule-day-head button').click();
     await page.locator('#f1').fill('Тестовая разовая смена');
     await page.locator('#f2').fill('12:00');await page.locator('#f3').fill('16:00');
     await page.locator('#f6').waitFor();
     if(await page.locator('#f6').inputValue()!=='once') throw new Error('New work entry must default to one-off');
     await page.locator('.sheet .btn.grow').click();
-    const workCheck=await page.evaluate(()=>({date:MYDAY_LAB.selectedDate(),dated:S.sched.workDates,weekly:S.sched.work}));
+    const workCheck=await page.evaluate(()=>({date:MYDAY_LAB.selectedWorkDate(),dated:S.sched.workDates,weekly:S.sched.work}));
     const savedDate=(workCheck.dated[workCheck.date]||[]).some(x=>x.subj==='Тестовая разовая смена');
     const leaked=Object.values(workCheck.weekly||{}).flat().some(x=>x.subj==='Тестовая разовая смена');
     if(!savedDate||leaked)throw new Error('One-off work event leaked into weekly schedule: '+JSON.stringify(workCheck));
