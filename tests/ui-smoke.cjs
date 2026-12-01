@@ -412,7 +412,7 @@ const server = http.createServer((req,res) => {
     if(!taskBounds || taskBounds.x<0 || taskBounds.x+taskBounds.width>390 || taskBounds.y+taskBounds.height>vh+1) throw new Error('Task editor sheet exceeds phone viewport: '+JSON.stringify({taskBounds,vh}));
     await page.locator('#ov #f1').fill('MYDAY UI smoke task');
     await page.getByRole('button',{name:'Сохранить'}).click();
-    await page.locator('#cq').waitFor({state:'detached'});
+    await page.locator('.ov').waitFor({state:'detached'});
     await page.getByText('MYDAY UI smoke task',{exact:true}).waitFor();
     // Check task-screen alignment at common phone widths; no card, filter or task row may overflow.
     await page.locator('#nav button').nth(2).click();
