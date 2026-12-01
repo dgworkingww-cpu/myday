@@ -6,7 +6,7 @@ import {
   Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, Trash2,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
-import type { MydayEvent, MydayTask } from "./types/profile";
+import type { MydayTask } from "./types/profile";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -37,7 +37,6 @@ const isoWeek = (date: Date) => {
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 };
-const escapeText = (value: unknown) => String(value ?? "");
 const dueLabel = (key?: string) => {
   if (!key) return "Без срока";
   if (key === todayKey()) return "Сегодня";
