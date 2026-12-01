@@ -37,6 +37,8 @@ Deno.test("spoken half-hours and time-only follow-ups are recognized", () => {
   assertEquals(parseClock("полвосьмого"), "07:30");
   assertEquals(parseClock("полдвенадцатого"), "11:30");
   assertEquals(inferTime("сдать завтра до 18:00"), "18:00");
+  assertEquals(inferTime("Также сегодня встреча по ботинкам в 4 вечера."), "16:00");
+  assertEquals(inferTime("Сегодня встреча в 16:00"), "16:00");
   assertEquals(inferFollowUpTime("16"), "16:00");
   assertEquals(inferFollowUpTime("16:30"), "16:30");
   assertEquals(inferFollowUpTime("четыре вечера"), "16:00");
