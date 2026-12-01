@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>MYDAY — твой день</title>
-<link rel="stylesheet" href="./design-system.css?v=20261201.2"></head><body>
+<link rel="stylesheet" href="./design-system.css?v=20261201.3"></head><body>
 <div id="app"></div>
 <nav id="nav" aria-label="Основная навигация"></nav>
 <script src="./backend-config.js"></script>
@@ -166,6 +166,30 @@ function setCloudConflict(remote,revision){
  cloudRemoteData=remote;cloudRevision=Number(revision)||0;cloudConflict=true;cloudDirty=false;
  cloudStatus='Изменения отличаются от облачной версии. Локальная копия сохранена: выберите, какую версию оставить.';
 }
+function mergeUnbasedProfiles(local,remote){
+ const merge=(left,right)=>{
+  if(Array.isArray(left)&&Array.isArray(right)){
+   const result=[...right],keys=new Set(result.map(value=>{
+    if(value&&typeof value==='object'&&value.id!=null)return 'id:'+value.id;
+    if(value&&typeof value==='object'&&value.date&&(value.lid||value.id))return 'date:'+value.date+':'+(value.lid||value.id);
+    return 'json:'+JSON.stringify(value);
+   }));
+   for(const value of left){
+    const key=value&&typeof value==='object'&&value.id!=null?'id:'+value.id:
+      value&&typeof value==='object'&&value.date&&(value.lid||value.id)?'date:'+value.date+':'+(value.lid||value.id):'json:'+JSON.stringify(value);
+    if(!keys.has(key)){keys.add(key);result.push(value)}
+   }
+   return result;
+  }
+  if(left&&right&&typeof left==='object'&&typeof right==='object'&&!Array.isArray(left)&&!Array.isArray(right)){
+   const result={...left};
+   for(const key of Object.keys(right))result[key]=key in left?merge(left[key],right[key]):right[key];
+   return result;
+  }
+  return right===undefined?left:right;
+ };
+ return normalizeProfile(merge(local||{},remote||{}));
+}
 async function snapshotHash(snapshot){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snapshot));
  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
@@ -206,6 +230,13 @@ async function cloudPull(){
    const localHash=await snapshotHash(localSnapshot),remoteHash=await snapshotHash(remoteSnapshot);
    const knownRevision=Number(localStorage.getItem(cloudRevisionKey)||0);
    if(localHash!==lastSyncedHash&&localHash!==remoteHash){
+    if(!lastSyncedHash){
+     S=mergeUnbasedProfiles(S,result.data);
+     localStorage.setItem(localStoreKey,JSON.stringify(S));
+     cloudRevision=remoteRevision;cloudDirty=true;
+     cloudStatus='Объединяю локальные и облачные данные…';
+     await cloudPush();render();return false;
+    }
     if(knownRevision!==remoteRevision){
      setCloudConflict(result.data,remoteRevision);render();return false;
     }
@@ -283,6 +314,15 @@ async function initCloud(){
    let lastSyncedHash='';try{lastSyncedHash=localStorage.getItem(cloudBaseKey)||''}catch(_){}
    const localHash=await snapshotHash(localSnapshot),remoteHash=await snapshotHash(remoteSnapshot);
    const knownRevision=Number(localStorage.getItem(cloudRevisionKey)||0);
+   if(hadLocalProfile&&localSnapshot!==remoteSnapshot&&!lastSyncedHash){
+    // A profile created by an older app version may have local data but no sync
+    // baseline. Merge it with the authenticated Telegram profile instead of
+    // letting an empty/stale local cache hide tasks saved by the bot.
+    S=mergeUnbasedProfiles(S,result.data);
+    localStorage.setItem(localStoreKey,JSON.stringify(S));
+    cloudReady=true;cloudDirty=true;cloudStatus='Объединяю локальные и облачные данные…';
+    await cloudPush();render();return;
+   }
    if(hadLocalProfile&&localSnapshot!==remoteSnapshot&&localHash!==lastSyncedHash&&knownRevision!==cloudRevision){
     setCloudConflict(result.data,cloudRevision);cloudReady=true;render();return;
    }
@@ -627,5 +667,5 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Заня
 function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht'),'Опишите задание');S.hw.push({id:id(),subj:$('#hp').value,title:t,desc:'',due:$('#hd').value,status:0,subs:[],photos:[]});S.fired[today()+'h']=1;save();close_();render()}
 function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},fixed:{},cycle:{},dates:{}};['odd','even','work','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});window.addEventListener('focus',()=>cloudPull());window.addEventListener('online',()=>{if(cloudReady&&!cloudConflict){cloudDirty?queueCloudSave(0):cloudPull()}});window.addEventListener('pageshow',()=>{if(!document.hidden)cloudPull()});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261201.2',{updateViaCache:'none'}).catch(()=>{});
-</script><script src="./apple-ui.js?v=20261201.2" defer></script><script src="./schedule-lab.js?v=20261201.2" defer></script></body></html>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261201.3',{updateViaCache:'none'}).catch(()=>{});
+</script><script src="./apple-ui.js?v=20261201.3" defer></script><script src="./schedule-lab.js?v=20261201.3" defer></script></body></html>
