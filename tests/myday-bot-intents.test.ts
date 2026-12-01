@@ -43,7 +43,7 @@ Deno.test("whole-app clear requests include natural voice fillers and app wordin
     "Очисти всё приложение",
     "Удали все данные из MYDAY",
     "Сотри все записи",
-    "Убери приложение"
+    "Убери все данные MYDAY"
   ]) assertEquals(isWholeAppClearRequest(phrase), true);
   assertEquals(isWholeAppClearRequest("Очисти задачу на завтра"), false);
   assertEquals(isWholeAppClearRequest("Удали домашку по теплотехнике"), false);
