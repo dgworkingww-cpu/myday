@@ -328,6 +328,7 @@ function downloadCloudConflict(){
 async function keepLocalVersion(){
  if(!cloudConflict)return;
  if(!confirm('Заменить облачную версию текущими данными этого устройства? Локальная копия конфликта останется в резервной копии.'))return;
+ await setCloudBase(JSON.stringify(cloudRemoteData||{}),cloudRevision);
  cloudConflict=false;cloudRemoteData=null;cloudReady=true;cloudDirty=true;cloudStatus='Сохраняю вашу версию в облако…';render();
  await cloudPush();
 }
@@ -390,6 +391,7 @@ async function initCloud(){
  try{
   const result=await cloudRequest('load');
   cloudRevision=Number(result.revision)||0;
+  await setCloudBase(JSON.stringify(result.data||seed()),cloudRevision);
   if(localMutationCounter>mutationAtStart){
    // A local edit may happen while the first cloud read is in flight. Merge it with
    // the authenticated profile instead of uploading the pre-load seed over Telegram data.
