@@ -235,8 +235,9 @@ const server = http.createServer((req,res) => {
     }
     await page.setViewportSize({width:390,height:844});
     await page.locator('#ui-accent').selectOption('1');
-    if(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim())!=='#9180c8') {
-      throw new Error('The lavender accent did not apply');
+    const appliedAccent=await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent').trim());
+    if(!['#9180c8','#b8a8ed'].includes(appliedAccent)) {
+      throw new Error('The lavender accent did not apply in the active theme: '+appliedAccent);
     }
     await page.locator('#ui-accent').selectOption('0');
     await page.locator('#ui-morning').fill('09:15');
