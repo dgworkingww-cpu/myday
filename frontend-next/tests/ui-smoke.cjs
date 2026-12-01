@@ -161,6 +161,30 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
     await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
 
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator("#study-mode").selectOption("cycle");
+    await page.locator("#cycle-weeks").selectOption("3");
+    await page.locator("#cycle-anchor").fill("2026-11-30");
+    await page.locator("#week-anchor").fill("2026-11-30");
+    await page.locator("#week-anchor-type").selectOption("odd");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "cycle" && Number(remoteData.scheduleConfig.cycleWeeks) === 3 && remoteData.settings.weekAnchorType === "odd", "Study schedule preferences did not synchronize");
+    await page.locator("#study-mode").selectOption("alternating");
+    await page.locator("#cycle-anchor").count().then((count) => { if (count) return page.locator("#cycle-anchor").fill(""); });
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Study schedule mode did not return to alternating");
+
+    const backupDownloadPromise = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Скачать резервную копию" }).click();
+    const backupDownload = await backupDownloadPromise;
+    if (!backupDownload.suggestedFilename().startsWith("myday-backup-")) throw new Error("Backup export returned an unexpected filename");
+
+    page.on("dialog", (dialog) => { void dialog.accept(); });
+    await page.locator(".backup-import input").setInputFiles({
+      name: "myday-smoke-backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(remoteData)),
+    });
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Backup import did not preserve the profile");
+
     await page.locator(".bottom-nav .nav-item").nth(2).click();
     await page.getByRole("button", { name: "Добавить задачу" }).click();
     await page.locator("#task-title").fill("Задача из React smoke test");
