@@ -98,11 +98,21 @@ const server = http.createServer((req,res) => {
         && profile?.tasks?.some(task=>task.title==='Task from Mini App');
     },userId,{timeout:5000});
 
+    await page.locator('#nav button').nth(4).click();
+    const settingsDisclosure=page.locator('.settings-section details.settings-group').first();
+    if(!(await settingsDisclosure.evaluate(el=>el.open))) await settingsDisclosure.locator('summary').click();
+    const loadCountBeforeCheck=cloudRequests.filter(x=>x.method==='POST'&&(()=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}})()).length;
+    await page.locator('[data-cloud-check]').click();
+    await page.waitForFunction(()=>/Связь с облаком работает/.test(document.querySelector('[data-cloud-status]')?.textContent||''),{timeout:5000});
+    const disclosureStillOpen=await settingsDisclosure.evaluate(el=>el.open);
+    if(!disclosureStillOpen) throw new Error('Checking cloud connection collapsed the expanded settings');
+    const loadCountAfterCheck=cloudRequests.filter(x=>x.method==='POST'&&(()=>{try{return JSON.parse(x.body).action==='load'}catch(_){return false}})()).length;
+    if(loadCountAfterCheck!==loadCountBeforeCheck+1) throw new Error('Cloud check button did not send exactly one load request');
     const result=await page.evaluate(id=>{
       const profile=JSON.parse(localStorage.getItem('myday2:user:'+id)||'{}');
       return {taskTitles:profile.tasks.map(task=>task.title),cloudStatus:document.querySelector('[data-cloud-status]')?.textContent||''};
     },userId);
-    console.log(JSON.stringify({result:'passed',browser:process.env.BROWSER||'chromium',revision,saves:saves.length,cloudRequests:cloudRequests.map(x=>({method:x.method,body:x.body.slice(0,180)})),...result},null,2));
+    console.log(JSON.stringify({result:'passed',browser:process.env.BROWSER||'chromium',revision,saves:saves.length,cloudRequests:cloudRequests.map(x=>({method:x.method,body:x.body.slice(0,180)})),settingsDisclosurePreserved:disclosureStillOpen,...result},null,2));
   } finally {
     await context.close();
     await browser.close();
