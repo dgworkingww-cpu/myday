@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createEmptyProfile, mergeProfileChanges, normalizeProfile } from "../src/types/profile.ts";
 
+test("normalizes malformed one-day exceptions to an empty list", () => {
+  const profile = normalizeProfile({ exc: { date: "2026-12-03", type: "cancel" } });
+  assert.deepEqual(profile.exc, []);
+});
+
 test("normalizes legacy profiles without dropping one-off work shifts", () => {
   const profile = normalizeProfile({
     tasks: [{ id: "task-1", title: "Сдать лабораторную", cat: "Учёба", status: 0 }],
