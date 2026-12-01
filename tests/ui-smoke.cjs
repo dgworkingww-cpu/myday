@@ -324,9 +324,19 @@ const server = http.createServer((req,res) => {
     if(!(await page.locator('#app .page-title').innerText()).includes('Календарь')) throw new Error('Calendar screen did not open');
     const calendarNav=await page.locator('#nav').evaluate(el=>{const r=el.getBoundingClientRect(),buttons=[...el.querySelectorAll('button')].map(b=>{const x=b.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}});return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,viewport:innerWidth,buttons,scroll:document.documentElement.scrollWidth}});
     if(calendarNav.buttons.length!==5||calendarNav.scroll>calendarNav.viewport||calendarNav.left<4||calendarNav.right>calendarNav.viewport-4||calendarNav.buttons.some(b=>b.left<calendarNav.left||b.right>calendarNav.right||b.width<40||b.height<42)) throw new Error('Bottom navigation is misaligned on Calendar: '+JSON.stringify(calendarNav));
+    await page.locator('#nav button').first().click();
+    await page.getByRole('button',{name:'Быстрое добавление'}).click();
+    await page.getByRole('button',{name:/Добавить пару/}).click();
+    await page.locator('#f1').waitFor();
+    await page.locator('#f1').fill('Тестовая пара из быстрого добавления');
+    await page.locator('#f2').fill('08:00');await page.locator('#f3').fill('09:30');
+    await page.locator('.sheet .btn.grow').click();
+    const lessonSaved=await page.evaluate(()=>Object.values(S.sched).some(group=>group&&typeof group==='object'&&Object.values(group).some(day=>Array.isArray(day)&&day.some(x=>x.subj==='Тестовая пара из быстрого добавления'))));
+    if(!lessonSaved)throw new Error('Quick add lesson did not persist');
+
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
-    const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth}));
+    const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
     if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>innerWidth+1||afterMotion.scroll>innerWidth) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
     // Verify a one-off work entry stays on its selected date and is not copied into weekly recurrence.
