@@ -298,13 +298,13 @@ window.vMore = function () {
     ['inbox', 'Идеи и заметки', S.inbox.length ? ruCount(S.inbox.length, 'заметка', 'заметки', 'заметок') : 'Быстрая запись', 'inbox'],
 
   ];
-  const accentNames = ['Хвоя', 'Чернила', 'Глина', 'Песок', 'Слива'];
+  const accentNames = ['Глина', 'Лаванда', 'Голубой', 'Слива', 'Песок'];
   const palette = [
-    ['#c97962', '#a95e49'],
-    ['#7e9a87', '#587661'],
-    ['#9b8bc7', '#74649f'],
-    ['#d6ae5d', '#a98339'],
-    ['#789db2', '#52788f']
+    ['#c97962', '#a95e49', '#f7e7df'],
+    ['#9180c8', '#7160a8', '#eee9f8'],
+    ['#789db2', '#52788f', '#e8f0f5'],
+    ['#a8799d', '#875b80', '#f4e9f1'],
+    ['#c49a55', '#987334', '#f6efdf']
   ];
   return '<main class="page settings-page">' + mydayHeader('Настройки', 'Основное всегда рядом. Редкое спрятано глубже.', false, true) +
     '<section class="section settings-shortcuts"><div class="settings-list">' + tools.map(([id, title, desc, icon]) => '<button class="settings-card" type="button" onclick="st=\'' + id + '\';render()"><span class="settings-icon">' + mydayIcon(icon) + '</span><span class="settings-copy"><b>' + title + '</b><small>' + desc + '</small></span><span class="settings-arrow">' + mydayIcon('chevron', 16) + '</span></button>').join('') + '</div></section>' +
@@ -326,22 +326,23 @@ window.render = function () {
   const root = document.documentElement;
   root.dataset.theme = th;
   const light = [
-    ['#c97962', '#a95e49'],
-    ['#7e9a87', '#587661'],
-    ['#9b8bc7', '#74649f'],
-    ['#d6ae5d', '#a98339'],
-    ['#789db2', '#52788f']
+    ['#c97962', '#a95e49', '#f7e7df'],
+    ['#9180c8', '#7160a8', '#eee9f8'],
+    ['#789db2', '#52788f', '#e8f0f5'],
+    ['#a8799d', '#875b80', '#f4e9f1'],
+    ['#c49a55', '#987334', '#f6efdf']
   ];
   const dark = [
-    ['#8dceb0', '#b7e4cf'],
-    ['#b7c7dc', '#d5e0ee'],
-    ['#e7b09a', '#f3d2c4'],
-    ['#e6c98a', '#f3e2bc'],
-    ['#d7b4dc', '#edd4f0']
+    ['#e39a80', '#f0b39b', '#422e27'],
+    ['#b8a8ed', '#d0c5f5', '#352d49'],
+    ['#9bbbd0', '#c2d9e7', '#293642'],
+    ['#d0a4c7', '#e4c5dc', '#3d2b3a'],
+    ['#d7b17a', '#f0d7a8', '#3c3122']
   ];
   const accent = (th === 'dark' ? dark : light)[Math.max(0, Math.min(4, Number(S.settings.accent) || 0))];
   root.style.setProperty('--accent', accent[0]);
   root.style.setProperty('--accent-2', accent[1]);
+  root.style.setProperty('--accent-soft', accent[2]);
   root.style.setProperty('--ac', accent[0]);
   root.style.setProperty('--ac2', accent[1]);
   root.style.setProperty('--accent-soft', 'color-mix(in srgb, ' + accent[0] + ' 16%, var(--surface))');
