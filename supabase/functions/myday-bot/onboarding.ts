@@ -1,5 +1,5 @@
 // Keep this versioned URL aligned with the Telegram menu refresh step in deploy-myday-bot.yml.
-export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/?v=20261201.15";
+export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/?v=20261201.16";
 
 export function buildMydayWelcomeText(): string {
   return [
