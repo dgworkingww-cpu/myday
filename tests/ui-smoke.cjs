@@ -237,15 +237,29 @@ const server = http.createServer((req,res) => {
     const appearance=page.locator('.settings-appearance');
     await appearance.waitFor();
     const lavenderSwatch=page.getByRole('button',{name:'Акцентный цвет Лавандовый'});
+    const swatches=page.locator('.settings-swatches button');
+    const contrastThemes=page.locator('.theme-options button');
+    if(await swatches.count()!==5) throw new Error('Expected five accessible accent colors');
+    for(const themeIndex of [0,1]){
+      await contrastThemes.nth(themeIndex).click();
+      for(let i=0;i<5;i++){
+        await swatches.nth(i).click();
+        const ratio=await page.locator('html').evaluate(el=>{
+          const rgb=value=>{const m=value.match(/[\\d.]+/g).map(Number);return m.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)})};
+          const lum=value=>{const c=rgb(value);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+          const a=lum(getComputedStyle(el).getPropertyValue('--accent').trim()),b=lum(getComputedStyle(el).getPropertyValue('--accent-ink').trim());
+          return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+        });
+        if(ratio<4.5) throw new Error('Accent button text contrast is below WCAG AA: theme '+themeIndex+', swatch '+i+', ratio '+ratio.toFixed(2));
+      }
+    }
+    await contrastThemes.nth(2).click();
     await lavenderSwatch.click();
     const appliedAccent=await page.locator('html').evaluate(el=>({theme:el.dataset.theme,accent:getComputedStyle(el).getPropertyValue('--accent').trim()}));
     if((appliedAccent.theme==='dark'&&appliedAccent.accent!=='#c1b2ea')||(appliedAccent.theme!=='dark'&&appliedAccent.accent!=='#9b8bc7')) {
       throw new Error('The lavender accent did not apply in the active theme: '+JSON.stringify(appliedAccent));
     }
-    const swatches=page.locator('.settings-swatches button');
-    if(await swatches.count()!==5 || await lavenderSwatch.getAttribute('aria-pressed')!=='true') {
-      throw new Error('Accent palette is incomplete or selected state is not exposed accessibly');
-    }
+    if(await lavenderSwatch.getAttribute('aria-pressed')!=='true') throw new Error('Selected accent state is not exposed accessibly');
     const themeRow=await page.locator('.theme-options').evaluate(el=>{
       const p=el.getBoundingClientRect(),items=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
       return {left:p.left,right:p.right,items:items.map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}))};
