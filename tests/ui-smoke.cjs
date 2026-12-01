@@ -245,7 +245,7 @@ const server = http.createServer((req,res) => {
       for(let i=0;i<5;i++){
         await swatches.nth(i).click();
         const ratio=await page.locator('html').evaluate(el=>{
-          const rgb=value=>{let c;if(value.trim().startsWith('#')){let h=value.trim().slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');c=[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}else c=value.match(/[\\d.]+/g).slice(0,3).map(Number);return c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)})};
+          const rgb=value=>{let c;if(value.trim().startsWith('#')){let h=value.trim().slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');c=[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}else c=value.match(/[\d.]+/g).slice(0,3).map(Number);return c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)})};
           const lum=value=>{const c=rgb(value);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
           const a=lum(getComputedStyle(el).getPropertyValue('--accent').trim()),b=lum(getComputedStyle(el).getPropertyValue('--accent-ink').trim());
           return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
