@@ -323,11 +323,11 @@ const server = http.createServer((req,res) => {
     await page.locator('.calendar-grid').nth(1).waitFor();
     if(!(await page.locator('#app .page-title').innerText()).includes('Календарь')) throw new Error('Calendar screen did not open');
     const calendarNav=await page.locator('#nav').evaluate(el=>{const r=el.getBoundingClientRect(),buttons=[...el.querySelectorAll('button')].map(b=>{const x=b.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}});return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,viewport:innerWidth,buttons,scroll:document.documentElement.scrollWidth}});
-    if(calendarNav.buttons.length!==5||calendarNav.scroll>innerWidth||calendarNav.left<4||calendarNav.right>calendarNav.viewport-4||calendarNav.buttons.some(b=>b.left<calendarNav.left||b.right>calendarNav.right||b.width<40||b.height<42)) throw new Error('Bottom navigation is misaligned on Calendar: '+JSON.stringify(calendarNav));
+    if(calendarNav.buttons.length!==5||calendarNav.scroll>calendarNav.viewport||calendarNav.left<4||calendarNav.right>calendarNav.viewport-4||calendarNav.buttons.some(b=>b.left<calendarNav.left||b.right>calendarNav.right||b.width<40||b.height<42)) throw new Error('Bottom navigation is misaligned on Calendar: '+JSON.stringify(calendarNav));
     await page.evaluate(()=>hwPrompt());
     const afterClass=page.locator('#ov.after-class .sheet');await afterClass.waitFor();
     const afterMotion=await page.locator('#ov').evaluate(el=>({overlay:getComputedStyle(el).animationName,panel:getComputedStyle(el.querySelector('.sheet')).animationName,rect:el.querySelector('.sheet').getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth}));
-    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>innerWidth+1||afterMotion.scroll>innerWidth) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
+    if(afterMotion.overlay!=='myday-overlay-in'||afterMotion.panel!=='myday-sheet-in'||afterMotion.rect.left<0||afterMotion.rect.right>afterMotion.viewport+1||afterMotion.scroll>afterMotion.viewport) throw new Error('After-class prompt animation/layout is invalid: '+JSON.stringify(afterMotion));
     await page.locator('#ov .sheet-close').click();await page.locator('#ov').waitFor({state:'detached'});
     await page.locator('#nav button').nth(4).click();
     await page.getByRole('button',{name:/План недели/}).click();
