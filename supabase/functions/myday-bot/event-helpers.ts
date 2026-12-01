@@ -23,14 +23,10 @@ export function extractEventTitle(text: string): string {
   return title.charAt(0).toLocaleUpperCase("ru") + title.slice(1);
 }
 
-/** Returns weekly work entries plus date-scoped overrides for one calendar day. */
-export function workItemsForDate(data: Record<string, any>, date: string): Record<string, any>[] {
-  const day = new Date(date + "T12:00:00Z").getUTCDay();
-  const schedule = data?.sched || {};
-  const weekly = Array.isArray(schedule.work?.[day]) ? schedule.work[day] : [];
-  const dated = Array.isArray(schedule.workDates?.[date]) ? schedule.workDates[date] : [];
+/** Deduplicates work entries by stable ID and normalized visible content. */
+export function uniqueWorkItems(items: Record<string, any>[]): Record<string, any>[] {
   const seen = new Set<string>();
-  return [...weekly, ...dated]
+  return items
     .filter((item) => item && typeof item === "object")
     .filter((item) => {
       const signature = [item.subj, item.s, item.e, item.room, item.teacher]
@@ -44,4 +40,17 @@ export function workItemsForDate(data: Record<string, any>, date: string): Recor
       return true;
     })
     .sort((a, b) => String(a.s || "").localeCompare(String(b.s || "")));
+}
+
+/** Returns weekly work entries plus date-scoped entries for one calendar day. */
+export function workItemsForDate(
+  data: Record<string, any>,
+  date: string,
+  includeWeekly = true,
+): Record<string, any>[] {
+  const day = new Date(date + "T12:00:00Z").getUTCDay();
+  const schedule = data?.sched || {};
+  const weekly = includeWeekly && Array.isArray(schedule.work?.[day]) ? schedule.work[day] : [];
+  const dated = Array.isArray(schedule.workDates?.[date]) ? schedule.workDates[date] : [];
+  return uniqueWorkItems([...weekly, ...dated]);
 }
