@@ -9,7 +9,7 @@ import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
 import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
-import { extractEventTitle, inferEventType } from "./event-helpers.ts";
+import { extractEventTitle, inferEventType, workItemsForDate } from "./event-helpers.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
 const TZ = "Europe/Moscow";
@@ -83,7 +83,7 @@ function parseRussianMonthDate(value: string, reference: string) {
 function uid() { return crypto.randomUUID(); }
 function escapeHtml(s: unknown) { return String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!)); }
 function profileSeed(): AnyRecord {
-  return { v: 2, settings: { theme: "auto", morning: "07:30", timezone: TZ, shift: 0, notif: true, hwDelay: 60, notifications: { study: true, work: true, personal: true, updates: true } }, sched: { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} }, scheduleConfig: { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" }, workConfig: { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} }, habits: [], tasks: [], inbox: [], fired: {}, done: [], uni: { name: "", url: "", login: "", notes: "", links: "", teachers: "" }, subjects: [], hw: [], exc: [], events: [], botState: { pending: null } };
+  return { v: 2, settings: { theme: "auto", morning: "07:30", timezone: TZ, shift: 0, notif: true, hwDelay: 60, notifications: { study: true, work: true, personal: true, updates: true } }, sched: { odd: {}, even: {}, work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {} }, scheduleConfig: { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" }, workConfig: { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} }, habits: [], tasks: [], inbox: [], fired: {}, done: [], uni: { name: "", url: "", login: "", notes: "", links: "", teachers: "" }, subjects: [], hw: [], exc: [], events: [], botState: { pending: null } };
 }
 async function tg(method: string, body: AnyRecord) {
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
@@ -321,7 +321,7 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
         }
       }
     }
-  } else work = [...((sched.work || {})[day] || [])];
+  } else work = workItemsForDate(data, date);
   work.sort((a: AnyRecord, b: AnyRecord) => String(a.s || "").localeCompare(String(b.s || "")));
   return [
     ...study.map((x: AnyRecord) => ({ kind: "Учёба", title: String(x.subj || "Занятие"), start: String(x.s || ""), end: String(x.e || ""), room: String(x.room || "") })),
@@ -556,7 +556,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       p.data.fired = {};
       p.data.exc = [];
       p.data.uni = { name: "", url: "", login: "", notes: "", links: "", teachers: "" };
-      p.data.sched = { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} };
+      p.data.sched = { odd: {}, even: {}, work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {} };
       p.data.scheduleConfig = { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" };
       p.data.workConfig = { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} };
       p.data.botState = { pending: null, chatHistory: [] };
@@ -776,7 +776,7 @@ async function handleText(chatId: number, userId: number, text: string) {
   // Explicit whole-app deletion is a separate destructive operation, never a fuzzy task delete.
   if (isWholeAppClearRequest(cmd)) {
     const count = (key: string) => Array.isArray(p.data[key]) ? p.data[key].length : 0;
-    const scheduleCount = ["odd", "even", "work", "fixed", "cycle", "dates"].reduce((sum, key) => {
+    const scheduleCount = ["odd", "even", "work", "workDates", "fixed", "cycle", "dates"].reduce((sum, key) => {
       const value = p.data.sched?.[key];
       return sum + (value && typeof value === "object" ? Object.values(value).reduce((n: number, v: any) => n + (Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : 0), 0) : 0);
     }, 0);
@@ -1300,7 +1300,7 @@ async function handleCallback(q: AnyRecord) {
     p.data.fired = {};
     p.data.exc = [];
     p.data.uni = { name: "", url: "", login: "", notes: "", links: "", teachers: "" };
-    p.data.sched = { odd: {}, even: {}, work: {}, fixed: {}, cycle: {}, dates: {} };
+    p.data.sched = { odd: {}, even: {}, work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {} };
     p.data.scheduleConfig = { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" };
     p.data.workConfig = { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} };
     p.data.botState = { pending: null, chatHistory: [] };
