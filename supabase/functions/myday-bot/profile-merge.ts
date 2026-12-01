@@ -14,9 +14,10 @@ function itemKey(value: unknown, path: string): string {
     return date && key ? date + ":" + key : "";
   }
   if (path === "inbox" || path.endsWith(".inbox")) {
+    if (value.id != null && value.id !== "") return "note-id:" + value.id;
     const text = String(value.text || "").trim();
     const date = String(value.d || value.date || "");
-    return text ? "note:" + date + ":" + text : value.id == null ? "" : "note-id:" + value.id;
+    return text ? "note:" + date + ":" + text : "";
   }
   return value.id == null || value.id === "" ? "" : String(value.id);
 }
