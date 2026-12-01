@@ -311,3 +311,101 @@ input[type="time"]::-webkit-calendar-picker-indicator{
     width:15px;min-width:15px;max-width:15px;height:15px;flex-basis:15px;margin-left:3px
   }
 }
+
+
+/* Final compact layout for native time controls and appearance choices */
+#app input[type="time"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:7px 10px!important;
+  border-radius:12px!important;
+  font-size:14px!important;
+  line-height:1.2!important;
+  font-variant-numeric:tabular-nums;
+  overflow:hidden!important;
+}
+#app input[type="time"]::-webkit-calendar-picker-indicator{
+  display:none!important;
+  -webkit-appearance:none!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+#app input[type="time"]::-webkit-datetime-edit,
+#app input[type="time"]::-webkit-datetime-edit-fields-wrapper{
+  min-width:0!important;
+  padding:0!important;
+}
+#app .time-fields{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:end;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#app .time-fields>*,
+#app .time-fields .grow{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+#app .settings-body>input[type="time"]{
+  width:100%!important;
+  max-width:100%!important;
+  margin:4px 0 12px!important;
+}
+#app .theme-options{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#app .theme-options>button{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  min-height:76px!important;
+  padding:10px 5px!important;
+  border:1px solid var(--line)!important;
+  border-radius:14px!important;
+  background:var(--surface-2)!important;
+  color:var(--ink-2)!important;
+  font-size:12px!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+}
+#app .theme-options>button.on{
+  border-color:var(--accent)!important;
+  background:var(--accent-soft)!important;
+  color:var(--ink)!important;
+  box-shadow:inset 0 0 0 1px var(--accent)!important;
+}
+#app .theme-option-icon{
+  display:grid;
+  place-items:center;
+  width:25px!important;
+  height:25px!important;
+  font-size:21px!important;
+  line-height:1!important;
+  border-radius:0!important;
+}
+@media(max-width:350px){
+  #app .time-fields{grid-template-columns:minmax(0,1fr)!important}
+  #app .theme-options{gap:5px!important}
+  #app .theme-options>button{min-height:68px!important;padding:8px 3px!important;font-size:11px!important}
+}
