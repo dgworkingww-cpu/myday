@@ -47,3 +47,24 @@ test("keeps local changes when cloud profile has no previous local baseline", ()
   const merged = mergeProfileChanges(createEmptyProfile(), local, createEmptyProfile());
   assert.equal(merged.tasks[0].id, "offline");
 });
+
+import { addWorkShift, workForDate } from "../src/domain/schedule.ts";
+
+test("stores a new work shift as one-off by default and does not leak into weekly schedule", () => {
+  const profile = createEmptyProfile();
+  const shift = { id: "once-1", subj: "Разовая смена", s: "12:00", e: "16:00" };
+  const next = addWorkShift(profile, "2026-12-03", shift);
+  assert.equal(next.sched.workDates["2026-12-03"][0].id, "once-1");
+  assert.deepEqual(next.sched.work, {});
+  assert.equal(workForDate(next, "2026-12-03").length, 1);
+  assert.equal(workForDate(next, "2026-12-10").length, 0);
+});
+
+test("stores a repeating work shift only in the selected weekday bucket", () => {
+  const profile = createEmptyProfile();
+  const shift = { id: "weekly-1", subj: "Постоянная смена", s: "09:00", e: "17:00" };
+  const next = addWorkShift(profile, "2026-12-03", shift, true);
+  assert.equal(next.sched.work["4"][0].id, "weekly-1");
+  assert.deepEqual(next.sched.workDates, {});
+  assert.equal(workForDate(next, "2026-12-10").length, 1);
+});
