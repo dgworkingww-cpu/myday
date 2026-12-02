@@ -421,15 +421,51 @@ async function parseScheduleDocumentWithAI(documentText: string, today: string, 
 }
 function scheduleImportMessage(pending: AnyRecord): string {
   const entries = Array.isArray(pending.entries) ? pending.entries : [];
-  const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-  const lines = entries.slice(0, 35).map((x: AnyRecord, i: number) => {
-    const week = x.weekType === "odd" ? " · нижняя" : x.weekType === "even" ? " · верхняя" : x.weekType === "both" ? " · каждую неделю" : " · неделя ?";
-    return (i + 1) + ". " + dayNames[Number(x.weekday)] + " " + x.start + "–" + x.end + " · " + escapeHtml(x.subject) + (x.room ? " · ауд. " + escapeHtml(x.room) : "") + week + (Number(x.confidence) < 0.75 ? " ⚠️" : "");
-  });
-  const more = entries.length > 35 ? "\n…и ещё " + (entries.length - 35) + " занятий." : "";
-  const warnings = (pending.warnings || []).slice(0, 8).map((x: string) => "⚠️ " + escapeHtml(x)).join("\n");
-  const identity = (pending.institution || pending.group) ? "\nПроверь, правильно ли понял: " + (pending.institution ? "сайт/вуз — " + escapeHtml(pending.institution) : "") + (pending.institution && pending.group ? "; " : "") + (pending.group ? "группа — " + escapeHtml(pending.group) : "") + "." : "";
-  return "<b>Проверь распознанное расписание</b> · " + entries.length + " занятий\nФайл: " + escapeHtml(pending.sourceName || "документ") + identity + "\n\n" + lines.join("\n") + more + (warnings ? "\n\n" + warnings : "") + "\n\nЕсли вуз или группа указаны неверно, напиши исправление. Пока ничего не добавлено.";
+  const days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+  const weekDefs = [
+    { key: "even", title: "ВЕРХНЯЯ НЕДЕЛЯ", hint: "чётная" },
+    { key: "odd", title: "НИЖНЯЯ НЕДЕЛЯ", hint: "нечётная" },
+    { key: "both", title: "КАЖДУЮ НЕДЕЛЮ", hint: "" },
+    { key: "unknown", title: "НЕДЕЛЯ НЕ ОПРЕДЕЛЕНА", hint: "" }
+  ];
+  const count = (key: string) => entries.filter((x: AnyRecord) => x.weekType === key).length;
+  const summary = weekDefs.filter((w) => count(w.key) > 0).map((w) => count(w.key) + " " + (w.key === "both" ? "еженедельно" : w.key === "unknown" ? "неясно" : w.hint)).join(" · ");
+  const sections: string[] = [];
+  for (const week of weekDefs) {
+    const weekEntries = entries.filter((x: AnyRecord) => x.weekType === week.key);
+    if (!weekEntries.length) continue;
+    const dayBlocks: string[] = [];
+    for (let day = 1; day <= 6; day++) {
+      const lessons = weekEntries
+        .filter((x: AnyRecord) => Number(x.weekday) === day)
+        .sort((a: AnyRecord, b: AnyRecord) => String(a.start).localeCompare(String(b.start)));
+      if (!lessons.length) continue;
+      const rows = lessons.map((x: AnyRecord) =>
+        "  " + x.start + "–" + x.end + "  " + escapeHtml(x.subject) +
+        (x.room ? " · ауд. " + escapeHtml(x.room) : "") +
+        (Number(x.confidence) < 0.75 ? "  ⚠️ проверь" : "")
+      );
+      dayBlocks.push("<b>" + days[day] + "</b>\n" + rows.join("\n"));
+    }
+    sections.push("<b>" + week.title + "</b>\n" + dayBlocks.join("\n"));
+  }
+  const lowConfidence = entries.filter((x: AnyRecord) => Number(x.confidence) < 0.75);
+  const rawWarnings = Array.isArray(pending.warnings) ? pending.warnings.map((x: unknown) => String(x)) : [];
+  const warningText = rawWarnings.some((x: string) => /четверг|пятниц|нижн|обрез|наложен|фрагмент/i.test(x))
+    ? "На фото нижняя часть таблицы читается не полностью. Особенно внимательно проверь четверг и пятницу в нижней неделе."
+    : rawWarnings.length || lowConfidence.length
+      ? "В нескольких местах фото читается неуверенно. Строки с ⚠️ лучше сверить с оригиналом."
+      : "";
+  const identity = (pending.institution || pending.group)
+    ? "\n\n<b>Группа:</b> " + escapeHtml(pending.group || "не указана") +
+      (pending.institution ? "\n<b>Учебное заведение:</b> " + escapeHtml(pending.institution) : "")
+    : "";
+  const header = "<b>Я прочитал расписание 📚</b>\nНашёл <b>" + entries.length + " занятий</b>" +
+    (summary ? "\n" + escapeHtml(summary) : "") +
+    "\nИсточник: " + escapeHtml(pending.sourceName || "фото") + identity;
+  const caution = warningText ? "\n\n⚠️ <b>Нужно проверить</b>\n" + escapeHtml(warningText) : "";
+  return header + "\n\n" + sections.join("\n\n") + caution +
+    "\n\n<b>Пока ничего не добавлено.</b> Нажми «Добавить», если всё верно. Если заметил ошибку, сначала сверь спорные строки с фото.";
 }
 async function handleText(chatId: number, userId: number, text: string) {
   failureStage = "разбор команды";
@@ -1331,6 +1367,15 @@ async function handleCallback(q: AnyRecord) {
     await send(chatId, "Готово. Все данные MYDAY удалены и синхронизированы. Настройки приложения сохранены.");
     return;
   }
+  if (action === "schedule_import_photo") {
+    const pending = p.data.botState?.pending;
+    if (pending?.kind !== "schedule_import" || Date.now() - Number(pending.createdAt || 0) > 12 * 60 * 60 * 1000 || !pending.sourceFileId) {
+      await send(chatId, "Исходное фото уже недоступно. Отправь его ещё раз, чтобы сверить строки.");
+      return;
+    }
+    await tg("sendPhoto", { chat_id: chatId, photo: pending.sourceFileId, caption: "Исходное фото для проверки распознанного расписания." });
+    return;
+  }
   if (action === "schedule_import_cancel" || action === "schedule_import_confirm" || action === "schedule_import_week") {
     const pending = p.data.botState?.pending;
     if (pending?.kind !== "schedule_import" || Date.now() - Number(pending.createdAt || 0) > 12 * 60 * 60 * 1000) {
@@ -1351,7 +1396,8 @@ async function handleCallback(q: AnyRecord) {
       p.data.botState = { ...(p.data.botState || {}), pending };
       await saveProfile(userId, p.data, p.baseData);
       await send(chatId, scheduleImportMessage(pending), [
-        [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+        [{ text: "✓ Добавить " + pending.entries.length + " занятий", callback_data: "schedule_import_confirm" }],
+        ...(pending.sourceFileId ? [[{ text: "Посмотреть исходное фото", callback_data: "schedule_import_photo" }]] : []),
         [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
       ]);
       return;
@@ -1458,18 +1504,20 @@ Deno.serve(async (req: Request) => {
 
         if (photoEntries.length) {
           const latest = await getProfile(userId);
-          const pending = { kind: "schedule_import", entries: photoEntries, warnings: [...new Set(photoWarnings)].slice(0, 12), sourceName: "Фото расписания", createdAt: Date.now() };
+          const pending = { kind: "schedule_import", entries: photoEntries, warnings: [...new Set(photoWarnings)].slice(0, 12), sourceName: "Фото расписания", sourceFileId: photoFileId, institution: String(parsed.institution || ""), group: String(parsed.group || ""), createdAt: Date.now() };
           latest.data.botState = { ...(latest.data.botState || {}), pending };
           await saveProfile(userId, latest.data, latest.baseData);
           const unknownWeeks = pending.entries.some((x: AnyRecord) => x.weekType === "unknown");
           if (unknownWeeks) {
-            await send(chatId, scheduleImportMessage(pending) + "\n\nНе для всех пар удалось определить тип недели. Выбери, куда добавить такие пары:", [
+            await send(chatId, scheduleImportMessage(pending) + "\n\nДля части занятий не удалось определить неделю. Выбери вариант или отмени импорт:", [
               [{ text: "Нижняя · нечётная", callback_data: "schedule_import_week:odd" }, { text: "Верхняя · чётная", callback_data: "schedule_import_week:even" }],
-              [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Отмена", callback_data: "schedule_import_cancel" }]
+              [{ text: "Обе недели", callback_data: "schedule_import_week:both" }, { text: "Посмотреть фото", callback_data: "schedule_import_photo" }],
+              [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
             ]);
           } else {
             await send(chatId, scheduleImportMessage(pending), [
-              [{ text: "Добавить в расписание", callback_data: "schedule_import_confirm" }],
+              [{ text: "✓ Добавить " + pending.entries.length + " занятий", callback_data: "schedule_import_confirm" }],
+              ...(pending.sourceFileId ? [[{ text: "Посмотреть исходное фото", callback_data: "schedule_import_photo" }]] : []),
               [{ text: "Отмена", callback_data: "schedule_import_cancel" }]
             ]);
           }
