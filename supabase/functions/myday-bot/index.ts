@@ -1464,18 +1464,12 @@ Deno.serve(async (req: Request) => {
           return json({ ok: true });
         }
 
-        // No schedule found: use the general image model for homework/tasks/events.
-        if (!Object.keys(parsed).length) {
-          // The image has already been sent to vision above; do not burn a second AI call.
-          failureStage = "резервное распознавание содержимого фото";
-          const visionResult = await vision(photoFileId, userId, photoToday, subjectNames);
-          parsed = visionResult && typeof visionResult === "object" ? visionResult as AnyRecord : {};
-        }
+        // The same vision result also contains homework, tasks and dated events.
         const extracted: string[] = [];
         if (Array.isArray(parsed.homework)) extracted.push(...parsed.homework.map((x: AnyRecord) => "домашняя работа по " + String(x.subject || "") + ": " + String(x.title || "") + (x.due ? " до " + x.due : "")));
         if (Array.isArray(parsed.tasks)) extracted.push(...parsed.tasks.map((x: AnyRecord) => String(x.title || "") + (x.due ? " до " + x.due : "")));
         if (Array.isArray(parsed.events)) extracted.push(...parsed.events.map((x: AnyRecord) => "событие " + String(x.title || "") + (x.date ? " " + x.date : "") + (x.time ? " с " + x.time + (x.endTime ? " до " + x.endTime : "") : "")));
-        if (!extracted.length) { await send(chatId, "Фото получил, но не смог уверенно прочитать расписание, задание или событие. Ничего не сохранил. Пришли фото целиком, без обрезанных краёв, ровно сверху и с хорошим светом."); return json({ ok: true }); }
+        if (!extracted.length) { const details = Array.isArray(parsed.warnings) ? parsed.warnings.map((x: unknown) => String(x).slice(0, 180)).filter(Boolean).slice(0, 2).join("\\n") : ""; await send(chatId, "Фото получил, но не смог надёжно извлечь записи. Ничего не сохранил." + (details ? "\\n\\nЧто вызвало сомнения: " + escapeHtml(details) : "") + "\\n\\nДля расписания лучше отправить исходное фото/скриншот в максимальном качестве, чтобы были видны заголовки дней, время и обе недели."); return json({ ok: true }); }
         text = extracted.join("; ");
       } else if (m.document) {
         const mime = String(m.document.mime_type || "");
