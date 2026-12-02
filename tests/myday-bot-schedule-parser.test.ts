@@ -57,6 +57,22 @@ Deno.test("low-confidence and evidence-free rows are not silently accepted", () 
   if (!result.warnings.some(x => x.includes("фрагмент-основание"))) throw new Error("Missing evidence warning");
 });
 
+Deno.test("photo vision schedule rows require visible evidence and preserve lower/upper week semantics", () => {
+  const result = normalizeScheduleEntries({
+    warnings: [],
+    entries: [
+      { weekday: 1, start: "08:30", end: "10:00", subject: "Детали машин", weekType: "odd", confidence: 0.96, evidence: "Пн · 08:30–10:00 · Детали машин" },
+      { weekday: 3, start: "10:15", end: "11:45", subject: "Теплотехника", weekType: "even", confidence: 0.94, evidence: "Ср · 10:15–11:45 · Теплотехника" },
+      { weekday: 4, start: "12:00", end: "13:30", subject: "Нечитаемый предмет", weekType: "odd", confidence: 0.91 },
+    ],
+  });
+  equal(result.entries.map(x => [x.weekday, x.start, x.end, x.subject, x.weekType]), [
+    [1, "08:30", "10:00", "Детали машин", "odd"],
+    [3, "10:15", "11:45", "Теплотехника", "even"],
+  ], "photo timetable rows");
+  if (!result.warnings.some(x => x.includes("фрагмент-основание"))) throw new Error("Missing photo evidence warning");
+});
+
 Deno.test("conflicting timetable rows are skipped instead of being imported", () => {
   const profile = {
     sched: { odd: { 1: [{ id: "existing", subj: "Существующая", s: "09:30", e: "10:30", room: "", teacher: "" }] }, even: {} },
