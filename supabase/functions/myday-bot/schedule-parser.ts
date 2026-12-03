@@ -44,7 +44,7 @@ export function normalizeGroupCode(value: unknown): string {
     const compact = tokens[0].match(/^([a-zа-я]+)(\d+)([a-zа-я]?)$/i);
     if (compact) return compact[1] + "-" + String(Number(compact[2])) + compact[3];
   }
-  return tokens.map((token) => /^\d+$/.test(token) ? String(Number(token)) : token).join("-");
+  return tokens.join("-");
 }
 
 function normalizeClock(value: unknown): string {
