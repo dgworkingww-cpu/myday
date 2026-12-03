@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
@@ -88,7 +88,7 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
   return [...unique.values()].sort((a, b) => String(a.s || "").localeCompare(String(b.s || "")));
 }
 
-function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () => void; onDelete: () => void }) {
+function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onToggle: () => void; onDelete: () => void; onEdit?: () => void }) {
   const completed = task.status === 2;
   const late = !!task.due && task.due < todayKey() && !completed;
   return (
@@ -105,7 +105,7 @@ function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () 
           {task.prio === 2 && <span className="priority">Важно</span>}
         </div>
       </div>
-      <button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
+      {onEdit && <button type="button" className="quiet-icon delete-task" aria-label="Изменить задачу" onClick={onEdit}><Pencil size={15} /></button>}<button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
     </motion.article>
   );
 }
@@ -119,6 +119,10 @@ function App() {
   const [taskCategory, setTaskCategory] = useState("Личные дела");
   const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
   const [taskPriority, setTaskPriority] = useState(1);
+  const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [taskSpaceFilter, setTaskSpaceFilter] = useState<"all" | "personal" | "study" | "work">("all");
+  const [taskCategoryFilter, setTaskCategoryFilter] = useState("all");
+  const [priorityMode, setPriorityMode] = useState(false);
   const [filter, setFilter] = useState<TaskFilter>("open");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
@@ -226,8 +230,13 @@ function App() {
   const todayWorkShifts = workForDate(profile, todayKey());
   const todayEvents = profile.events.filter((event) => event.date === todayKey());
   const upcoming = tasks.filter((task) => task.status !== 2 && task.due && task.due >= todayKey()).sort((a, b) => String(a.due).localeCompare(String(b.due)));
-  const visibleTasks = tasks.filter((task) => filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)).sort((a, b) => {
+  const visibleTasks = tasks.filter((task) =>
+    (filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)) &&
+    (taskSpaceFilter === "all" || (task.space || "personal") === taskSpaceFilter) &&
+    (taskCategoryFilter === "all" || String(task.cat || "Личные дела") === taskCategoryFilter)
+  ).sort((a, b) => {
     if (a.status !== b.status) return Number(a.status === 2) - Number(b.status === 2);
+    if (priorityMode && a.prio !== b.prio) return Number(b.prio || 0) - Number(a.prio || 0);
     return String(a.due || "9999").localeCompare(String(b.due || "9999"));
   });
   const matchingSearch = searchText.trim() ? [
@@ -238,9 +247,22 @@ function App() {
   const saveTask = () => {
     const title = taskTitle.trim();
     if (!title) return;
-    const task: MydayTask = { id: uid(), title, desc: "", space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
-    updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
-    setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setShowTaskForm(false); setActiveTab("tasks");
+    if (editingTaskId) {
+      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory } : task) }));
+    } else {
+      const task: MydayTask = { id: uid(), title, desc: "", space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
+      updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
+    }
+    setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
+  };
+  const openTaskEditor = (task: MydayTask) => {
+    setEditingTaskId(task.id);
+    setTaskTitle(task.title);
+    setTaskDue(String(task.due || ""));
+    setTaskPriority(Number(task.prio || 0));
+    setTaskSpace(task.space || "personal");
+    setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
+    setShowTaskForm(true);
   };
   const toggleTask = (id: string) => updateProfile((current) => ({
     ...current,
@@ -445,7 +467,7 @@ function App() {
       {todayWorkShifts.length > 0 && (profile.settings.dashboard as Record<string, boolean> | undefined)?.workShift !== false && <section className="section-block"><div className="section-heading"><div><h2>Работа сегодня</h2><p>{todayWorkShifts.length} смены</p></div><button className="text-action" onClick={() => { setScheduleSpace("work"); setActiveTab("study"); }}>График <ChevronRight size={15} /></button></div><div className="schedule-entry-list">{todayWorkShifts.map((shift) => <div className="schedule-entry" key={shift.id}><div className="schedule-entry-time"><strong>{shift.s}</strong><span>{shift.e}</span></div><div className="schedule-entry-copy"><strong>{shift.subj}</strong><span>{shift.room || "Рабочая смена"}</span></div></div>)}</div></section>}
       <section className="section-block">
         <div className="section-heading"><div><h2>Ближайшие задачи</h2><p>То, что ещё предстоит сделать</p></div><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} /></button></div>
-        {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
+        {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} onEdit={() => openTaskEditor(task)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
       </section>
       {(profile.settings.dashboard as Record<string, boolean> | undefined)?.habits !== false && profile.habits.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Привычки</h2><p>Небольшие ежедневные действия</p></div></div><div className="task-list">{profile.habits.slice(0, 3).map((habit, index) => { const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>; const checked = Boolean(log[todayKey()]); return <div className="task-card" key={String(habit.id || index)}><button className={checked ? "task-check checked" : "task-check"} aria-label={checked ? "Снять отметку" : "Отметить привычку"} onClick={() => updateProfile((current) => ({ ...current, habits: current.habits.map((item) => { if (String(item.id) !== String(habit.id)) return item; const nextLog = { ...((item.log && typeof item.log === "object" ? item.log : {}) as Record<string, unknown>) }; if (nextLog[todayKey()]) delete nextLog[todayKey()]; else nextLog[todayKey()] = true; return { ...item, log: nextLog }; }) }))}>{checked ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{String(habit.name || "Привычка")}</div><div className="task-meta">{Object.values(log).filter(Boolean).length} отметок</div></div></div>; })}</div></section>}
       {(profile.settings.dashboard as Record<string, boolean> | undefined)?.notes !== false && profile.inbox.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Быстрые заметки</h2><p>Мысли, которые пока не стали задачами</p></div></div><div className="task-list">{profile.inbox.slice(0, 3).map((item, index) => <div className="event-row" key={String(item.id || index)}><StickyNote size={16} /><div><strong>{String(item.text || "Заметка")}</strong><span>{String(item.date || "")}</span></div></div>)}</div></section>}
@@ -458,7 +480,11 @@ function App() {
       <div className="filter-row" role="group" aria-label="Фильтр задач">
         {(["open", "all", "done"] as TaskFilter[]).map((value) => <button key={value} className={filter === value ? "selected" : ""} onClick={() => setFilter(value)}>{value === "open" ? "Активные" : value === "all" ? "Все" : "Готово"}</button>)}
       </div>
-      {visibleTasks.length ? <div className="task-list"><AnimatePresence>{visibleTasks.map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} /></div><h3>{filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><p>{filter === "done" ? "Отмечай завершённые дела, и они появятся здесь." : "Добавь первое дело. Оно сохранится в профиле MYDAY и синхронизируется с ботом."}</p><button className="primary-button" onClick={() => setShowTaskForm(true)}><Plus size={17} /> Добавить задачу</button></div>}
+      <div className="filter-row" role="group" aria-label="Пространство задач">
+        {([{id:"all",label:"Все"},{id:"personal",label:"Личное"},{id:"study",label:"Учёба"},{id:"work",label:"Работа"}] as const).map((item) => <button key={item.id} className={taskSpaceFilter === item.id ? "selected" : ""} onClick={() => setTaskSpaceFilter(item.id)}>{item.label}</button>)}
+      </div>
+      <div className="form-grid"><select className="text-field" aria-label="Категория задач" value={taskCategoryFilter} onChange={(event) => setTaskCategoryFilter(event.target.value)}><option value="all">Все категории</option>{[...new Set(tasks.map((task) => String(task.cat || "Личные дела")))].map((category) => <option key={category} value={category}>{category}</option>)}</select><button className={priorityMode ? "sync-retry active" : "sync-retry"} onClick={() => setPriorityMode((value) => !value)}>Сначала важные</button></div>
+      {visibleTasks.length ? <div className="task-list"><AnimatePresence>{visibleTasks.map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} onEdit={() => openTaskEditor(task)} />)}</AnimatePresence></div> : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} /></div><h3>{filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><p>{filter === "done" ? "Отмечай завершённые дела, и они появятся здесь." : "Добавь первое дело. Оно сохранится в профиле MYDAY и синхронизируется с ботом."}</p><button className="primary-button" onClick={() => setShowTaskForm(true)}><Plus size={17} /> Добавить задачу</button></div>}
     </div>
   );
 
@@ -598,7 +624,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -649,11 +675,11 @@ function App() {
         </motion.div>}
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">НОВАЯ ЗАПИСЬ</span><h2>Добавить задачу</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2>{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" autoFocus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
             <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
-            <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> Сохранить задачу</button>
+            <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>
           </motion.form>
         </motion.div>}
         {searchOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
