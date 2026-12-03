@@ -40,7 +40,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
-          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD TELEGRAM_BOT_TOKEN GROQ_API_KEY; do
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD TELEGRAM_BOT_TOKEN; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Missing GitHub Actions secret: $name"
               exit 1
@@ -52,6 +52,21 @@ jobs:
 
       - name: Apply database migrations
         run: supabase db push --linked --yes
+
+      - name: Deploy Telegram-authenticated sync function
+        run: supabase functions deploy myday-sync --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy isolated MYDAY PDF parser
+        run: supabase functions deploy myday-pdf-parser --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy MYDAY Telegram assistant
+        run: supabase functions deploy myday-bot --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy MYDAY reminder dispatcher
+        run: supabase functions deploy myday-reminders --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy MYDAY document analyzer
+        run: supabase functions deploy myday-document-analyze --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Set Telegram bot and assistant secrets
         shell: bash
@@ -74,21 +89,6 @@ jobs:
           supabase secrets set --project-ref "$SUPABASE_PROJECT_REF" --env-file "$secret_file" --yes
           rm -f "$secret_file"
           printf '%s' "$webhook_secret" > "$RUNNER_TEMP/myday-webhook-secret"
-
-      - name: Deploy Telegram-authenticated sync function
-        run: supabase functions deploy myday-sync --project-ref "$SUPABASE_PROJECT_REF"
-
-      - name: Deploy isolated MYDAY PDF parser
-        run: supabase functions deploy myday-pdf-parser --project-ref "$SUPABASE_PROJECT_REF"
-
-      - name: Deploy MYDAY Telegram assistant
-        run: supabase functions deploy myday-bot --project-ref "$SUPABASE_PROJECT_REF"
-
-      - name: Deploy MYDAY reminder dispatcher
-        run: supabase functions deploy myday-reminders --project-ref "$SUPABASE_PROJECT_REF"
-
-      - name: Deploy MYDAY document analyzer
-        run: supabase functions deploy myday-document-analyze --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Verify document analyzer authentication boundary
         shell: bash
@@ -146,7 +146,7 @@ jobs:
           set -euo pipefail
           webhook_secret="$(cat "$RUNNER_TEMP/myday-webhook-secret")"
           response="$(curl --fail --silent --show-error \
-            -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+            --retry 5 --retry-delay 2 --retry-all-errors -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
             -H 'Content-Type: application/json' \
             --data "$(jq -n --arg url "https://$SUPABASE_PROJECT_REF.supabase.co/functions/v1/myday-bot" --arg secret "$webhook_secret" '{url:$url,secret_token:$secret,allowed_updates:["message","callback_query"],drop_pending_updates:false}')")"
           echo "$response" | jq -e '.ok == true' >/dev/null

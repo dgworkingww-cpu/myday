@@ -1,4 +1,4 @@
-import { researchWebsite } from "../supabase/functions/myday-bot/website-research.ts";
+import { fetchWebsiteResource, researchWebsite } from "../supabase/functions/myday-bot/website-research.ts";
 
 Deno.test("website research still searches for timetable files when a landing page is supplied", async () => {
   const originalFetch = globalThis.fetch;
@@ -36,6 +36,49 @@ Deno.test("website research still searches for timetable files when a landing pa
     if (!resources.some(resource => resource.filename === "schedule.xlsx")) {
       throw new Error("A timetable file discovered by search was not included in the resources.");
     }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+Deno.test("website fetch rejects private IP literals before making a request", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = (async () => {
+    calls++;
+    return new Response("should not be fetched");
+  }) as typeof fetch;
+  try {
+    let rejected = false;
+    try {
+      await fetchWebsiteResource("http://127.0.0.1/admin");
+    } catch {
+      rejected = true;
+    }
+    if (!rejected || calls !== 0) throw new Error("Private IP literal was not rejected before fetch.");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+Deno.test("website fetch validates every redirect before following it", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls: string[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = new URL(String(input));
+    calls.push(url.toString());
+    if (init?.redirect !== "manual") throw new Error("Redirects must be handled manually.");
+    return new Response(null, { status: 302, headers: { location: "http://127.0.0.1/admin" } });
+  }) as typeof fetch;
+  try {
+    let rejected = false;
+    try {
+      await fetchWebsiteResource("https://safe.example.org/timetable.pdf");
+    } catch (error) {
+      rejected = String(error).includes("Unsafe redirect");
+    }
+    if (!rejected || calls.length !== 1) throw new Error("Unsafe redirect was followed or not rejected.");
   } finally {
     globalThis.fetch = originalFetch;
   }

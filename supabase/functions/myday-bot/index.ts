@@ -12,6 +12,33 @@ import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, spl
 import { extractEventTitle, inferEventType, uniqueWorkItems, workItemsForDate } from "./event-helpers.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-telegram-bot-api-secret-token", "Access-Control-Allow-Methods": "POST,OPTIONS" };
 const enc = new TextEncoder();
+const MAX_TELEGRAM_UPDATE_BYTES = 1_000_000;
+function safeSecretEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+async function readLimitedText(request: Request, maxBytes: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
 const TZ = "Europe/Moscow";
 let failureStage = "запуск функции";
 
@@ -1462,12 +1489,22 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const secret = Deno.env.get("MYDAY_WEBHOOK_SECRET") || "";
-  if (!secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) return json({ error: "Unauthorized" }, 401);
+  if (!secret || !safeSecretEqual(req.headers.get("x-telegram-bot-api-secret-token") || "", secret)) return json({ error: "Unauthorized" }, 401);
   let fallbackChatId = 0;
   let currentUpdateId: number | null = null;
   try {
     failureStage = "чтение входящего обновления Telegram";
-    const update = await req.json();
+    const contentLength = Number(req.headers.get("content-length") || 0);
+    if (contentLength > MAX_TELEGRAM_UPDATE_BYTES) return json({ error: "Telegram update is too large" }, 413);
+    const rawUpdate = await readLimitedText(req, MAX_TELEGRAM_UPDATE_BYTES);
+    if (rawUpdate === null) return json({ error: "Telegram update is too large" }, 413);
+    let update: AnyRecord;
+    try {
+      update = JSON.parse(rawUpdate);
+      if (!update || typeof update !== "object" || Array.isArray(update)) throw new Error();
+    } catch {
+      return json({ error: "Invalid Telegram update" }, 400);
+    }
     fallbackChatId = Number(update.message?.chat?.id || update.callback_query?.message?.chat?.id || 0);
     failureStage = "проверка повторного обновления";
     if (Number.isSafeInteger(update.update_id)) {

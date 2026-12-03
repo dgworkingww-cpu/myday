@@ -13,7 +13,7 @@ const changed = execFileSync("git", ["diff", "--name-only", base, head], { encod
   .split(/\r?\n/).filter(Boolean);
 const runtimePrefixes = [
   "index.html", "ocr.html", "apple-ui.js", "schedule-lab.js", "design-system.css",
-  "manifest.webmanifest", "sw.js", "supabase/functions/myday-bot/",
+  "manifest.webmanifest", "sw.js", "frontend-next/", "supabase/functions/myday-bot/",
   "supabase/functions/myday-reminders/", "supabase/functions/myday-sync/",
   "supabase/functions/myday-document-analyze/"
 ];

@@ -9,6 +9,24 @@ import { validateTelegramInitData } from "./telegram-auth.ts";
 const encoder = new TextEncoder();
 const MAX_BODY_BYTES = 4_200_000;
 
+async function readLimitedText(request: Request, maxBytes: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > maxBytes) { await reader.cancel(); return null; }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const json = (body: unknown, status = 200) =>
@@ -19,8 +37,8 @@ Deno.serve(async (req: Request) => {
   try {
     const length = Number(req.headers.get("content-length") || 0);
     if (length > MAX_BODY_BYTES) return json({ error: "Запрос слишком большой" }, 413);
-    const rawBody = await req.text();
-    if (encoder.encode(rawBody).length > MAX_BODY_BYTES) return json({ error: "Запрос слишком большой" }, 413);
+    const rawBody = await readLimitedText(req, MAX_BODY_BYTES);
+    if (rawBody === null) return json({ error: "Запрос слишком большой" }, 413);
     let body: Record<string, unknown>;
     try {
       body = JSON.parse(rawBody);
@@ -49,7 +67,7 @@ Deno.serve(async (req: Request) => {
       if (!response.ok) {
         const detail = (await response.text()).slice(0, 240);
         console.error("MYDAY profile load failed:", response.status, detail);
-        return json({ error: "Не удалось загрузить профиль из облака (HTTP " + response.status + "): " + detail }, 502);
+        return json({ error: "Не удалось загрузить профиль из облака. Повтори попытку чуть позже." }, 502);
       }
       const rows = await response.json();
       return json({ data: rows.length ? rows[0].data : null, revision: rows.length ? Number(rows[0].revision) : 0 });
@@ -74,7 +92,7 @@ Deno.serve(async (req: Request) => {
       if (!response.ok) {
         const detail = (await response.text()).slice(0, 240);
         console.error("MYDAY profile save failed:", response.status, detail);
-        return json({ error: "Не удалось сохранить профиль в облаке (HTTP " + response.status + "): " + detail }, 502);
+        return json({ error: "Не удалось сохранить изменения в облаке. Повтори попытку чуть позже." }, 502);
       }
       const rows = await response.json();
       const result = Array.isArray(rows) ? rows[0] : rows;

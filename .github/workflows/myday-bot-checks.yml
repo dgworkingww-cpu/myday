@@ -10,6 +10,7 @@ on:
       - 'supabase/functions/myday-sync/**'
       - 'tests/**'
       - 'supabase/functions/myday-document-analyze/**'
+      - 'supabase/functions/myday-pdf-parser/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
       - '.github/workflows/deploy-myday-backend.yml'
@@ -21,6 +22,9 @@ on:
       - 'supabase/functions/myday-bot/**'
       - 'supabase/functions/_shared/**'
       - 'supabase/functions/myday-sync/**'
+      - 'supabase/functions/myday-reminders/**'
+      - 'supabase/functions/myday-document-analyze/**'
+      - 'supabase/functions/myday-pdf-parser/**'
       - 'tests/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
@@ -54,14 +58,18 @@ jobs:
         run: deno check supabase/functions/myday-reminders/schedule-digests.ts
       - name: Type-check release notification formatter
         run: deno check supabase/functions/myday-reminders/release-notifications.ts
+      - name: Type-check release notification dispatcher
+        run: deno check supabase/functions/myday-reminders/release-dispatch.ts
       - name: Type-check Telegram sync endpoint
         run: deno check supabase/functions/myday-sync/index.ts
       - name: Type-check document analyzer
         run: deno check supabase/functions/myday-document-analyze/index.ts
+      - name: Type-check isolated PDF parser
+        run: deno check supabase/functions/myday-pdf-parser/index.ts
       - name: Type-check schedule parser and validator
         run: deno check supabase/functions/myday-bot/schedule-parser.ts
       - name: Test Russian assistant date and time parsing
-        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts
+        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts tests/myday-release-dispatch.test.ts
       - name: Validate bot deployment configuration
         run: |
           node <<'NODE'
@@ -86,6 +94,9 @@ jobs:
           for (const token of ['supabase functions deploy myday-bot', 'supabase functions deploy myday-document-analyze', 'supabase functions deploy myday-reminders', 'setWebhook', 'MYDAY_WEBHOOK_SECRET', 'GROQ_API_KEY']) {
             if (!workflow.includes(token)) throw new Error('Missing webhook deployment step: ' + token);
           }
+          if (workflow.indexOf('Set Telegram bot and assistant secrets') < workflow.indexOf('Deploy MYDAY document analyzer')) {
+            throw new Error('Webhook secret must not rotate before all Edge Functions have deployed successfully.');
+          }
           for (const token of ['x-telegram-bot-api-secret-token', 'myday_sync_profile', 'myday_bot_updates']) {
             if (!bot.includes(token)) throw new Error('Missing bot security/sync feature: ' + token);
           }
@@ -95,7 +106,7 @@ jobs:
           if (bot.includes('await releaseFailedUpdate(currentUpdateId)')) throw new Error('Webhook error handler must retain deduplication rows to prevent Telegram retry spam');
           if (bot.includes('return json({ ok: false, retry: true }, 500)')) throw new Error('Webhook error handler must acknowledge failed updates after reporting the error');
           if (!bot.includes('handled_error: true')) throw new Error('Webhook error handler must acknowledge a reported processing failure');
-          if (!reminders.includes('myday_claim_reminder') || !reminders.includes('sendMessage') || !reminderMigration.includes("'myday-reminders-every-minute'")) throw new Error('Server-side reminder delivery is not configured');
+          if (!reminders.includes('myday_claim_reminder') || !reminders.includes('dispatchQueuedReleaseUpdates') || !reminders.includes('sendMessage') || !reminderMigration.includes("'myday-reminders-every-minute'")) throw new Error('Server-side reminder and release delivery is not configured');
           if (workflow.includes('OPENAI_API_KEY')) throw new Error('Deployment workflow still references the old OpenAI secret');
           if (!bot.includes('completeJson') || !bot.includes('GROQ_API_KEY') || !aiGateway.includes('https://api.groq.com/openai/v1/chat/completions')) throw new Error('Shared Groq-compatible AI gateway is not configured in the bot');
           for (const token of ['validateTelegramInitData', 'myday_consume_bot_ai', 'response_format', 'MYDAY document analysis error']) {
