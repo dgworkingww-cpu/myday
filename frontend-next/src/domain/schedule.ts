@@ -33,7 +33,7 @@ export function workForDate(profile: MydayProfile, date: string): MydayLesson[] 
       const rawPattern = Array.isArray(config.pattern) && config.pattern.length ? config.pattern : ["work", "work", "off", "off"];
       const index = ((delta % rawPattern.length) + rawPattern.length) % rawPattern.length;
       const raw = rawPattern[index];
-      const item = raw && typeof raw === "object" ? raw as Record<string, unknown> : { type: raw };
+      const item: Record<string, unknown> = raw && typeof raw === "object" ? raw as Record<string, unknown> : { type: raw };
       const kind = explicitlyOn ? String(exceptionRecord.type || "work").toLowerCase() : String(item.type || raw || "off").toLowerCase();
       const isRecovery = kind === "recovery" || kind === "отсыпной";
       const isOff = kind === "off" || kind === "выходной" || kind === "restday";
