@@ -201,19 +201,29 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить предмет" }).click();
     await page.getByText("Тестовый предмет", { exact: true }).waitFor();
     await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "New subject did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Изменить предмет Тестовый предмет" }).click();
+    await page.locator("#subject-name").fill("Изменённый тестовый предмет");
+    await page.getByRole("checkbox", { name: /Зачёт получен/ }).check();
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Изменённый тестовый предмет" && subject.closed === true), "Subject edit and completion status did not synchronize");
 
     await page.getByRole("button", { name: "Добавить домашнее задание" }).click();
     await page.locator("#homework-title").fill("Тестовое домашнее задание");
-    await page.locator("#homework-subject").selectOption({ label: "Тестовый предмет" });
+    await page.locator("#homework-subject").selectOption({ label: "Изменённый тестовый предмет" });
     await page.getByRole("button", { name: "Сохранить задание" }).click();
     await page.getByText("Тестовое домашнее задание").waitFor();
     await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Изменить домашнее задание Тестовое домашнее задание" }).click();
+    await page.locator("#homework-description").fill("Описание лабораторной работы");
+    await page.locator("#homework-status").selectOption("2");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание" && item.desc === "Описание лабораторной работы" && item.status === 2), "Homework editing did not synchronize");
     await page.getByRole("button", { name: "Поиск" }).click();
     await page.locator(".search-modal input").fill("Тестовое домашнее задание");
     await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Учёба" }).waitFor();
-    await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
-    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить предмет Изменённый тестовый предмет" }).click();
+    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Изменённый тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
     await waitForCondition(() => remoteData.hw.find((item) => item.title === "Тестовое домашнее задание")?.subj === "", "Deleting a subject orphaned or removed its homework");
     await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
@@ -262,6 +272,7 @@ async function waitForServer(child) {
     await page.locator(".bottom-nav .nav-item").nth(2).click();
     await page.getByRole("button", { name: "Добавить задачу" }).click();
     await page.locator("#task-title").fill("Задача из React smoke test");
+    await page.locator("#task-repeat").selectOption("w");
     await page.getByRole("button", { name: "Сохранить задачу" }).click();
     await page.waitForFunction(() => {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
@@ -278,10 +289,16 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка"), "Task editing did not synchronize all fields");
     const editedTaskCard = page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" });
     await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
-    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Изменённая задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    const nextWeek = new Date(todayKey + "T12:00:00"); nextWeek.setDate(nextWeek.getDate() + 7);
+    const nextWeekKey = key(nextWeek);
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status === 2) &&
+      remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status !== 2 && task.due === nextWeekKey), "Completing a recurring task did not create its next occurrence");
     await page.getByRole("button", { name: "Готово", exact: true }).click();
-    await editedTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
-    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Task deletion did not synchronize");
+    await page.locator(".task-card.completed").filter({ hasText: "Изменённая задача из React smoke test" }).getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.filter((task) => task.title === "Изменённая задача из React smoke test").length === 1, "Completed recurring task deletion did not synchronize");
+    await page.getByRole("button", { name: "Активные", exact: true }).click();
+    await page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" }).getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Next recurring task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
