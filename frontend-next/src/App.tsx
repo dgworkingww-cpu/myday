@@ -205,7 +205,7 @@ function App() {
       if (clock >= "18:00" && dueTomorrow.length) deliver(day + "r", "Срок завтра", dueTomorrow.slice(0, 5).join("\n"));
       if (lessons.length) {
         const lastEnd = String(lessons[lessons.length - 1].e || "");
-        const match = /^(\\d{1,2}):(\\d{2})$/.exec(lastEnd);
+        const match = /^(\d{1,2}):(\d{2})$/.exec(lastEnd);
         if (match) {
           const end = new Date(now);
           end.setHours(Number(match[1]), Number(match[2]) + Math.max(0, Number(profile.settings.hwDelay ?? 60)), 0, 0);
