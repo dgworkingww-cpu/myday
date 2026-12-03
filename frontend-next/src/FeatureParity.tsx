@@ -249,6 +249,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h2>План недели</h2><p>Пары, работа, задачи и события на семь дней</p></div></div>
             {Array.from({ length: 7 }, (_, index) => {
               const date = new Date(today() + "T12:00:00"); date.setDate(date.getDate() + index);
+              const day = date.getDay();
               const key = keyOf(date);
               const taskCount = profile.tasks.filter((task) => task.status !== 2 && task.due === key).length;
               const events = profile.events.filter((event) => event.date === key);
