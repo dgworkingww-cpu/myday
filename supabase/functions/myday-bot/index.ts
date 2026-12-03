@@ -962,10 +962,14 @@ async function handleText(chatId: number, userId: number, text: string) {
       return;
     }
     const explicitUrl = String(cmd.match(/https?:\/\/[^\s]+/i)?.[0] || (websiteContext ? payload.website_url || "" : "")).replace(/[),.!?]+$/, "");
-    const siteQuery = String(websiteContext?.searchQuery || cmd || payload.website_query || "").trim();
-    // Only explicit YARGAU names select its known page; "university" is not a domain.
+    const configuredInstitution = String(p.data.uni?.name || "").trim();
+    const configuredInstitutionUrl = String(p.data.uni?.url || "").trim();
+    const siteQuery = [websiteContext?.searchQuery || cmd || payload.website_query || "", configuredInstitution]
+      .filter(Boolean).join(" ").trim();
+    // Use the student's saved institution as a discovery hint. A known YARGAU
+    // page is only selected when that institution was explicitly named or saved.
     const isYargau = /яргау|ярагровуз|yaragrovuz/i.test(normalizedRequest + " " + siteQuery);
-    const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : "");
+    const preferredUrl = explicitUrl || (isYargau ? "https://yaragrovuz.ru/index.php/obrazovanie/raspisanie-zanyatij-i-zvonkov" : configuredInstitutionUrl);
     const scheduleRequest = Boolean(targetGroup || /(?:распис|пары|занят)/i.test(normalizedRequest));
     const searchQuery = [siteQuery, targetGroup, scheduleRequest ? "расписание занятий" : ""].filter(Boolean).join(" ");
     await send(chatId, "🔎 Понял запрос. Ищу на сайте" + (targetGroup ? " данные для " + escapeHtml(targetGroup) : "") + "…");
