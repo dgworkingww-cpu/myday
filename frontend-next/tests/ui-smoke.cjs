@@ -365,9 +365,28 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Пакетная пара"), "Bulk schedule entry did not synchronize");
     await page.locator(".feature-back").click();
 
+    await page.locator(".feature-tile").filter({ hasText: "Быстрый ввод" }).click();
+    await page.locator("#quick-text").fill("Быстро добавленная задача");
+    await page.locator("#quick-space").selectOption("work");
+    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
+    await page.getByRole("button", { name: "Заметка", exact: true }).click();
+    await page.locator("#quick-text").fill("Быстрая заметка");
+    await page.getByRole("button", { name: "Сохранить заметку" }).click();
+    await waitForCondition(() => remoteData.inbox.some((item) => item.text === "Быстрая заметка"), "Quick note capture did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Этот день → другая неделя" }).click();
+    await waitForCondition(() => remoteData.sched.even[day]?.some((lesson) => lesson.subj === "Теплотехника"), "Copying the selected day to the opposite week did not synchronize");
+    await page.locator(".feature-back").click();
+
     await page.locator(".feature-tile").filter({ hasText: "Статистика" }).click();
     await page.getByRole("heading", { name: "Статистика" }).waitFor();
     await page.locator(".feature-back").click();
+    const featureTargets = await page.locator(".feature-check, .feature-back, .feature-order .quiet-icon, .feature-tile").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (featureTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Feature control touch target is smaller than 44px: " + JSON.stringify(featureTargets));
 
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
