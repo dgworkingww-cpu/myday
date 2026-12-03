@@ -192,3 +192,17 @@ test("does not mix a weekly shift template into a configured rotation", () => {
   profile.sched.work["4"] = [{ id: "weekly-only", subj: "Старая недельная смена", s: "09:00", e: "18:00" }];
   assert.equal(workForDate(profile, "2026-12-03").length, 0);
 });
+
+
+test("does not remind about homework belonging to a closed subject", async () => {
+  const { homeworkForReminders } = await import("../src/domain/schedule.ts");
+  const profile = createEmptyProfile();
+  profile.subjects = [{ id: "closed-subject", name: "Зачёт получен", closed: true }, { id: "active-subject", name: "Активный предмет", closed: false }];
+  profile.hw = [
+    { id: "closed-hw", subj: "closed-subject", title: "Не напоминать", status: 0 },
+    { id: "active-hw", subj: "active-subject", title: "Напоминать", status: 0 },
+    { id: "no-subject-hw", subj: "", title: "Без предмета", status: 0 },
+    { id: "done-hw", subj: "active-subject", title: "Готово", status: 2 },
+  ];
+  assert.deepEqual(homeworkForReminders(profile).map((item) => item.id), ["active-hw", "no-subject-hw"]);
+});
