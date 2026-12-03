@@ -571,7 +571,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     await send(chatId, "На какое время поставить напоминание? Например: «через полчаса», «завтра в 10:00» или «сегодня в 18:30».");
     return;
   }
-  if (/^\/app\b/i.test(cmd)) { await send(chatId, "Открыть приложение:", [[{ text: "Запустить MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/" } }]]); return; }
+  if (/^\/app\b/i.test(cmd)) { await send(chatId, "Открыть приложение:", [[{ text: "Запустить MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/" } }]]); return; }
 
   // Preserve structured event details between short follow-up messages.
   const pending = p.data.botState?.pending;
@@ -933,7 +933,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       preview.push(item ? dateLabel + " · " + item.title + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
       day = shiftDate(day, 1); count++;
     }
-    await send(chatId, "Сменный график сохранён в «Расписание → Работа» и синхронизирован с MYDAY.\n\n" + preview.join("\n") + "\n\nПериод: " + anchorDate + " — " + endDate + ". Ночная смена заканчивается на следующий день.", [[{ text: "Открыть рабочий график", web_app: { url: "https://dgworkingww-cpu.github.io/myday/" } }]]);
+    await send(chatId, "Сменный график сохранён в «Расписание → Работа» и синхронизирован с MYDAY.\n\n" + preview.join("\n") + "\n\nПериод: " + anchorDate + " — " + endDate + ". Ночная смена заканчивается на следующий день.", [[{ text: "Открыть рабочий график", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/" } }]]);
     return;
   }
 
@@ -1541,7 +1541,7 @@ Deno.serve(async (req: Request) => {
         const declaredSize = Number(m.document.file_size || 0);
         const maxFileSize = 20 * 1024 * 1024;
         if (declaredSize > maxFileSize) {
-          await send(chatId, "Файл весит " + (declaredSize / 1024 / 1024).toFixed(1) + " МБ. Telegram не передаёт его боту напрямую, поэтому открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». Он извлечёт текст, проанализирует содержание и предложит записи для импорта. Ничего не сохранится без твоего подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/ocr.html?v=20261127-3" } }]]);
+          await send(chatId, "Файл весит " + (declaredSize / 1024 / 1024).toFixed(1) + " МБ. Telegram не передаёт его боту напрямую, поэтому открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». Он извлечёт текст, проанализирует содержание и предложит записи для импорта. Ничего не сохранится без твоего подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/ocr.html?v=20261127-3" } }]]);
           return json({ ok: true });
         }
         failureStage = "скачивание документа из Telegram";
@@ -1599,7 +1599,7 @@ Deno.serve(async (req: Request) => {
       try {
         const errorText = error instanceof Error ? error.message : "неизвестная ошибка";
         if (errorText.includes("MYDAY_LOCAL_OCR_REQUIRED")) {
-          await send(fallbackChatId, "📄 Это скан или изображение. Открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». MYDAY распознает страницы, разберёт содержание с ИИ и покажет, что можно добавить в расписание и задачи. Никаких TXT-файлов вручную отправлять не нужно. Ничего не сохранится без подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/ocr.html?v=20261127-3" } }]]);
+          await send(fallbackChatId, "📄 Это скан или изображение. Открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». MYDAY распознает страницы, разберёт содержание с ИИ и покажет, что можно добавить в расписание и задачи. Никаких TXT-файлов вручную отправлять не нужно. Ничего не сохранится без подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/ocr.html?v=20261127-3" } }]]);
         } else {
           const message = String(error).includes("MYDAY_AI_DAILY_LIMIT")
             ? "На сегодня исчерпан лимит AI-запросов MYDAY (100). Голосовые и фото временно недоступны; обычные команды и текстовые задачи продолжают работать в базовом режиме."
