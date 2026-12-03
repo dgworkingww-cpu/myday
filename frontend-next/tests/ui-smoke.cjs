@@ -270,7 +270,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
-    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
     await page.locator("#task-title").fill("Задача из React smoke test");
     await page.locator("#task-repeat").selectOption("w");
     await page.getByRole("button", { name: "Сохранить задачу" }).click();
