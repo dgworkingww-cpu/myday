@@ -255,7 +255,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
           </section>}
           {page === "habits" && <section className="settings-card">
             <div className="section-heading"><div><h2>Привычки</h2><p>Небольшие повторяющиеся действия, без геймификации</p></div></div>
-            <form className="feature-inline-form" onSubmit={(event) => { event.preventDefault(); addHabit(); }}><input className="text-field" value={habitName} onChange={(event) => setHabitName(event.target.value)} placeholder="Например, 10 минут чтения" maxLength={100} /><button className="primary-button" disabled={!habitName.trim()}><Plus size={15} /> Добавить</button></form>
+            <form className="feature-inline-form" onSubmit={(event) => { event.preventDefault(); addHabit(); }}><input id="habit-name" className="text-field" value={habitName} onChange={(event) => setHabitName(event.target.value)} placeholder="Например, 10 минут чтения" maxLength={100} /><button className="primary-button" disabled={!habitName.trim()}><Plus size={15} /> Добавить</button></form>
             {profile.habits.length ? <div className="feature-list">{profile.habits.map((habit, index) => {
               const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>;
               const checked = Boolean(log[today()]);
