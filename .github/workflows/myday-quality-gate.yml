@@ -12,6 +12,7 @@ on:
       - "backend-config.js"
       - "manifest.webmanifest"
       - "sw.js"
+      - "frontend-next/**"
       - "supabase/**"
       - "tests/**"
       - "scripts/**"
