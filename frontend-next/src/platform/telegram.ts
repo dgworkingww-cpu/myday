@@ -17,6 +17,7 @@ export interface TelegramWebApp {
   expand(): void;
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
+  setBottomBarColor?(color: string): void;
   onEvent?(event: string, callback: () => void): void;
   offEvent?(event: string, callback: () => void): void;
 }
@@ -37,8 +38,9 @@ export function initializeTelegramWebApp(): TelegramWebApp | null {
 
   app.ready();
   app.expand();
-  app.setHeaderColor?.("#f3f0e9");
-  app.setBackgroundColor?.("#f3f0e9");
+  app.setHeaderColor?.("#f5f6f8");
+  app.setBackgroundColor?.("#f5f6f8");
+  app.setBottomBarColor?.("#f5f6f8");
   return app;
 }
 
