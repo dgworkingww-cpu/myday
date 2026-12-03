@@ -9,6 +9,7 @@ import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
 import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
+import FeatureParity from "./FeatureParity";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -441,11 +442,13 @@ function App() {
         ))}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>Пар на сегодня нет</strong><span>Свободное время тоже часть хорошего плана.</span></div></div>}
         {todayEvents.map((event) => <div className="event-row" key={event.id}><CalendarDays size={16} /><div><strong>{event.title}</strong><span>{event.time || "Сегодня"} · {event.type || "Событие"}</span></div></div>)}
       </section>
-      {todayWorkShifts.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Работа сегодня</h2><p>{todayWorkShifts.length} смены</p></div><button className="text-action" onClick={() => { setScheduleSpace("work"); setActiveTab("study"); }}>График <ChevronRight size={15} /></button></div><div className="schedule-entry-list">{todayWorkShifts.map((shift) => <div className="schedule-entry" key={shift.id}><div className="schedule-entry-time"><strong>{shift.s}</strong><span>{shift.e}</span></div><div className="schedule-entry-copy"><strong>{shift.subj}</strong><span>{shift.room || "Рабочая смена"}</span></div></div>)}</div></section>}
+      {todayWorkShifts.length > 0 && (profile.settings.dashboard as Record<string, boolean> | undefined)?.workShift !== false && <section className="section-block"><div className="section-heading"><div><h2>Работа сегодня</h2><p>{todayWorkShifts.length} смены</p></div><button className="text-action" onClick={() => { setScheduleSpace("work"); setActiveTab("study"); }}>График <ChevronRight size={15} /></button></div><div className="schedule-entry-list">{todayWorkShifts.map((shift) => <div className="schedule-entry" key={shift.id}><div className="schedule-entry-time"><strong>{shift.s}</strong><span>{shift.e}</span></div><div className="schedule-entry-copy"><strong>{shift.subj}</strong><span>{shift.room || "Рабочая смена"}</span></div></div>)}</div></section>}
       <section className="section-block">
         <div className="section-heading"><div><h2>Ближайшие задачи</h2><p>То, что ещё предстоит сделать</p></div><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} /></button></div>
         {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
       </section>
+      {(profile.settings.dashboard as Record<string, boolean> | undefined)?.habits !== false && profile.habits.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Привычки</h2><p>Небольшие ежедневные действия</p></div></div><div className="task-list">{profile.habits.slice(0, 3).map((habit, index) => { const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>; const checked = Boolean(log[todayKey()]); return <div className="task-card" key={String(habit.id || index)}><button className={checked ? "task-check checked" : "task-check"} aria-label={checked ? "Снять отметку" : "Отметить привычку"} onClick={() => updateProfile((current) => ({ ...current, habits: current.habits.map((item) => { if (String(item.id) !== String(habit.id)) return item; const nextLog = { ...((item.log && typeof item.log === "object" ? item.log : {}) as Record<string, unknown>) }; if (nextLog[todayKey()]) delete nextLog[todayKey()]; else nextLog[todayKey()] = true; return { ...item, log: nextLog }; }) }))}>{checked ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{String(habit.name || "Привычка")}</div><div className="task-meta">{Object.values(log).filter(Boolean).length} отметок</div></div></div>; })}</div></section>}
+      {(profile.settings.dashboard as Record<string, boolean> | undefined)?.notes !== false && profile.inbox.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Быстрые заметки</h2><p>Мысли, которые пока не стали задачами</p></div></div><div className="task-list">{profile.inbox.slice(0, 3).map((item, index) => <div className="event-row" key={String(item.id || index)}><StickyNote size={16} /><div><strong>{String(item.text || "Заметка")}</strong><span>{String(item.date || "")}</span></div></div>)}</div></section>}
     </div>
   );
 
@@ -578,7 +581,8 @@ function App() {
         <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
         <label className="backup-import"><span>Импортировать JSON-копию</span><input type="file" accept=".json,application/json" onChange={(event) => { void importBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} /></label>
       </section>
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия пока проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
+      <FeatureParity profile={profile} updateProfile={updateProfile} onOpenDocument={() => { window.location.href = "../ocr.html?from=next"; }} />
     </div>
   );
 
