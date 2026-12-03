@@ -290,6 +290,17 @@ async function waitForServer(child) {
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    await page.getByRole("button", { name: "Тёмная" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    await page.getByRole("button", { name: "Светлая" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    const personalNotifications = page.locator(".settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");
+    await personalNotifications.uncheck();
+    await waitForCondition(() => remoteData.settings.notifications.personal === false, "Notification preference did not synchronize");
+    await personalNotifications.check();
+    await waitForCondition(() => remoteData.settings.notifications.personal === true, "Restored notification preference did not synchronize");
+    await page.getByRole("button", { name: "Разрешить уведомления" }).click();
+    await page.getByText(/Статус разрешения браузера: разрешено/).waitFor();
     await page.getByRole("button", { name: "Разобрать документ" }).click();
     await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
     if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
