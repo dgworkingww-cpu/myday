@@ -516,7 +516,7 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/Записать заметку/}).click();
     await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
     await page.locator('#ov .sheet button[onclick="capSave()"]').click();
-    await page.locator('#ov').waitFor({state:'detached'});
+    await page.locator('#ov #cq').waitFor({state:'detached'});
 
     const beforeReload = await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
