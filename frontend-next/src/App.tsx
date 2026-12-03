@@ -8,7 +8,7 @@ import {
 import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
-import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
+import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
 import FeatureParity from "./FeatureParity";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
@@ -194,7 +194,7 @@ function App() {
       const preferences = profile.settings.notifications || {};
       const allowed = (space: "study" | "work" | "personal") => preferences[space] !== false;
       const openTasks = profile.tasks.filter((task) => task.status !== 2);
-      const openHomework = profile.hw.filter((item) => Number(item.status || 0) !== 2);
+      const openHomework = homeworkForReminders(profile);
       const dueToday = [
         ...openTasks.filter((task) => task.due && task.due <= day && allowed(task.space === "study" ? "study" : task.space === "work" ? "work" : "personal")).map((task) => task.title),
         ...openHomework.filter((item) => item.due && String(item.due) <= day && allowed("study")).map((item) => String(item.title || "Учебное задание")),
