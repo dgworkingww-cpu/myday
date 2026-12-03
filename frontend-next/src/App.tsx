@@ -170,13 +170,20 @@ function App() {
   const today = new Date();
   const heading = headings[activeTab];
   useEffect(() => {
-    const telegramScheme = window.Telegram?.WebApp?.colorScheme;
-    const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
-    document.documentElement.dataset.theme = resolved;
-    const color = resolved === "dark" ? "#171a20" : "#f5f6f8";
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
-    window.Telegram?.WebApp?.setHeaderColor?.(color);
-    window.Telegram?.WebApp?.setBackgroundColor?.(color);
+    const telegram = window.Telegram?.WebApp;
+    const applyTheme = () => {
+      const telegramScheme = telegram?.colorScheme;
+      const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
+      document.documentElement.dataset.theme = resolved;
+      const color = resolved === "dark" ? "#171a20" : "#f5f6f8";
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
+      telegram?.setHeaderColor?.(color);
+      telegram?.setBackgroundColor?.(color);
+      telegram?.setBottomBarColor?.(color);
+    };
+    applyTheme();
+    telegram?.onEvent?.("themeChanged", applyTheme);
+    return () => telegram?.offEvent?.("themeChanged", applyTheme);
   }, [theme]);
   useEffect(() => {
     if (typeof Notification === "undefined" || Notification.permission !== "granted" || profile.settings.notif === false) return;
