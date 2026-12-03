@@ -56,10 +56,13 @@ jobs:
           git commit -m "chore(deploy): publish React preview under /next"
           git push origin HEAD:main
       - name: Refresh Telegram Mini App URL after every frontend release
-        if: ${{ secrets.TELEGRAM_BOT_TOKEN != '' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set -euo pipefail
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
+            echo "Telegram bot token is not configured; menu URL refresh skipped."
+            exit 0
+          fi
           curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
           echo "Telegram menu button cache version refreshed."
