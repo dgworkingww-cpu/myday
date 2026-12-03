@@ -30,6 +30,7 @@ const required = [
   "supabase/migrations/010_myday_release_notifications.sql",
   "supabase/functions/myday-sync/index.ts",
   "supabase/functions/myday-document-analyze/index.ts",
+  "supabase/functions/myday-pdf-parser/index.ts",
   "tests/myday-bot-intents.test.ts",
   "tests/myday-schedule-digests.test.ts",
   "tests/myday-release-notifications.test.ts",
