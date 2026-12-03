@@ -91,6 +91,8 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
 function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onToggle: () => void; onDelete: () => void; onEdit?: () => void }) {
   const completed = task.status === 2;
   const late = !!task.due && task.due < todayKey() && !completed;
+  const subtasks = Array.isArray(task.subs) ? task.subs as Array<{ t?: string; d?: boolean }> : [];
+  const completedSubtasks = subtasks.filter((item) => Boolean(item.d)).length;
   return (
     <motion.article layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
       <button type="button" className={`task-check ${completed ? "checked" : ""}`} onClick={onToggle} aria-label={completed ? "Вернуть задачу в работу" : "Отметить выполненной"} aria-pressed={completed}>
@@ -102,7 +104,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
           <span className={late ? "late" : ""}>{dueLabel(task.due)}</span>
           <span className="meta-dot" />
           <span>{task.space === "study" ? "Учёба" : task.space === "work" ? "Работа" : task.cat || "Личное"}</span>
-          {task.prio === 2 && <span className="priority">Важно</span>}
+          {task.prio === 2 && <span className="priority">Важно</span>}{Number(task.mins || 0) > 0 && <span>{Number(task.mins)} мин</span>}{subtasks.length > 0 && <span>Подзадачи {completedSubtasks}/{subtasks.length}</span>}
         </div>
       </div>
       {onEdit && <button type="button" className="quiet-icon delete-task" aria-label="Изменить задачу" onClick={onEdit}><Pencil size={15} /></button>}<button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
@@ -121,6 +123,9 @@ function App() {
   const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
   const [taskPriority, setTaskPriority] = useState(1);
   const [taskRepeat, setTaskRepeat] = useState("");
+  const [taskMinutes, setTaskMinutes] = useState(0);
+  const [taskSubtasks, setTaskSubtasks] = useState<Array<{ id: string; t: string; d: boolean }>>([]);
+  const [newTaskSubtask, setNewTaskSubtask] = useState("");
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [taskSpaceFilter, setTaskSpaceFilter] = useState<"all" | "personal" | "study" | "work">("all");
   const [taskCategoryFilter, setTaskCategoryFilter] = useState("all");
@@ -256,13 +261,22 @@ function App() {
     const title = taskTitle.trim();
     if (!title) return;
     if (editingTaskId) {
-      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory, repeat: taskRepeat } : task) }));
+      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory, repeat: taskRepeat, mins: taskMinutes, subs: taskSubtasks.map(({ t, d }) => ({ t, d })) } : task) }));
     } else {
-      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, repeat: taskRepeat, status: 0 };
+      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, repeat: taskRepeat, mins: taskMinutes, subs: taskSubtasks.map(({ t, d }) => ({ t, d })), status: 0 };
       updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
     }
-    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
+    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskMinutes(0); setTaskSubtasks([]); setNewTaskSubtask(""); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
   };
+  const addTaskSubtask = () => {
+    const title = newTaskSubtask.trim();
+    if (!title) return;
+    setTaskSubtasks((items) => [...items, { id: uid(), t: title, d: false }]);
+    setNewTaskSubtask("");
+  };
+  const toggleTaskSubtask = (id: string) => setTaskSubtasks((items) => items.map((item) => item.id === id ? { ...item, d: !item.d } : item));
+  const deleteTaskSubtask = (id: string) => setTaskSubtasks((items) => items.filter((item) => item.id !== id));
+
   const openTaskEditor = (task: MydayTask) => {
     setEditingTaskId(task.id);
     setTaskTitle(task.title);
@@ -270,6 +284,9 @@ function App() {
     setTaskDue(String(task.due || ""));
     setTaskPriority(Number(task.prio || 0));
     setTaskRepeat(String(task.repeat || ""));
+    setTaskMinutes(Number(task.mins || 0));
+    setTaskSubtasks((Array.isArray(task.subs) ? task.subs : []).map((value, index) => { const item = value && typeof value === "object" ? value as Record<string, unknown> : {}; return { id: String(item.id || index), t: String(item.t || item.title || ""), d: Boolean(item.d || item.done) }; }).filter((item) => item.t.trim()));
+    setNewTaskSubtask("");
     setTaskSpace(task.space || "personal");
     setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
     setShowTaskForm(true);
@@ -292,7 +309,7 @@ function App() {
       if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
       if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
       if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
-      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate) }];
+      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] }];
     }
     return { ...current, tasks: nextTasks, done: [...current.done, todayKey()] };
   });
@@ -692,7 +709,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskMinutes(0); setTaskSubtasks([]); setNewTaskSubtask(""); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -751,6 +768,12 @@ function App() {
             <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
             <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+            <div className="form-grid"><div><label className="field-label" htmlFor="task-minutes">Оценка времени, минут</label><input id="task-minutes" className="text-field" type="number" min={0} max={1440} step={5} value={taskMinutes} onChange={(event) => setTaskMinutes(Math.max(0, Math.min(1440, Number(event.target.value) || 0)))} /></div></div>
+            <div className="task-subtasks-editor">
+              <label className="field-label">Подзадачи</label>
+              {taskSubtasks.map((item) => <div className="subtask-editor-row" key={item.id}><button type="button" className={item.d ? "feature-check checked" : "feature-check"} aria-label={item.d ? "Вернуть подзадачу" : "Выполнить подзадачу"} onClick={() => toggleTaskSubtask(item.id)}>{item.d ? <Check size={16} /> : <Circle size={18} />}</button><span className={item.d ? "subtask-done" : ""}>{item.t}</span><button type="button" className="quiet-icon" aria-label="Удалить подзадачу" onClick={() => deleteTaskSubtask(item.id)}><Trash2 size={15} /></button></div>)}
+              <div className="feature-inline-form"><input id="task-subtask-input" className="text-field" value={newTaskSubtask} onChange={(event) => setNewTaskSubtask(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addTaskSubtask(); } }} placeholder="Добавить подзадачу" maxLength={120} /><button type="button" className="sync-retry" onClick={addTaskSubtask} disabled={!newTaskSubtask.trim()}>Добавить</button></div>
+            </div>
             <label className="field-label" htmlFor="task-repeat">Повтор</label><select id="task-repeat" className="text-field" value={taskRepeat} onChange={(event) => setTaskRepeat(event.target.value)}><option value="">Не повторять</option><option value="d">Каждый день</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option></select>
             <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
             <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>

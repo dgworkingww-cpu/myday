@@ -308,3 +308,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .feature-back { min-height: 44px; }
 .feature-check { flex-basis: 44px; width: 44px; height: 44px; }
 .feature-order .quiet-icon { width: 44px; height: 44px; }
+
+
+.task-subtasks-editor { display: grid; gap: 8px; margin: 14px 0; padding: 13px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.subtask-editor-row { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; min-height: 44px; }
+.subtask-editor-row > span { min-width: 0; color: var(--ink); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.subtask-editor-row > span.subtask-done { color: var(--muted); text-decoration: line-through; }
+.subtask-editor-row .quiet-icon { width: 44px; height: 44px; }
+.sync-retry.active { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
