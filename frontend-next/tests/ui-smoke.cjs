@@ -273,6 +273,9 @@ async function waitForServer(child) {
     await page.locator('.add-button[aria-label="Добавить задачу"]').click();
     await page.locator("#task-title").fill("Задача из React smoke test");
     await page.locator("#task-repeat").selectOption("w");
+    await page.locator("#task-minutes").fill("45");
+    await page.locator("#task-subtask-input").fill("Проверить источники");
+    await page.locator(".task-subtasks-editor .feature-inline-form button").click();
     await page.getByRole("button", { name: "Сохранить задачу" }).click();
     await page.waitForFunction(() => {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
@@ -285,14 +288,15 @@ async function waitForServer(child) {
     await page.locator("#task-title").fill("Изменённая задача из React smoke test");
     await page.locator("#task-description").fill("Описание задачи тоже сохраняется");
     await page.locator("#task-category").fill("Проверка");
+    await page.locator(".subtask-editor-row").getByRole("button", { name: "Выполнить подзадачу" }).click();
     await page.getByRole("button", { name: "Сохранить изменения" }).click();
-    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка"), "Task editing did not synchronize all fields");
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка" && task.mins === 45 && task.subs?.[0]?.d === true), "Task editing, subtask state and time estimate did not synchronize");
     const editedTaskCard = page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" });
     await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
     const nextWeek = new Date(todayKey + "T12:00:00"); nextWeek.setDate(nextWeek.getDate() + 7);
     const nextWeekKey = key(nextWeek);
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status === 2) &&
-      remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status !== 2 && task.due === nextWeekKey), "Completing a recurring task did not create its next occurrence");
+      remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status !== 2 && task.due === nextWeekKey && task.subs?.[0]?.d === false), "Completing a recurring task did not create its next occurrence");
     await page.getByRole("button", { name: "Готово", exact: true }).click();
     await page.locator(".task-card.completed").filter({ hasText: "Изменённая задача из React smoke test" }).getByRole("button", { name: "Удалить задачу" }).click();
     await waitForCondition(() => remoteData.tasks.filter((task) => task.title === "Изменённая задача из React smoke test").length === 1, "Completed recurring task deletion did not synchronize");
@@ -372,6 +376,12 @@ async function waitForServer(child) {
     await page.locator(".feature-back").click();
 
     await page.locator(".feature-tile").filter({ hasText: "Быстрый ввод" }).click();
+    await page.locator("#quick-text").fill("Быстро добавленная задача");
+    await page.getByRole("button", { name: "Продиктовать голосом" }).click();
+    await page.locator(".settings-footnote[aria-live=\"polite\"]").waitFor();
+    const voiceMessage = await page.locator(".settings-footnote[aria-live=\"polite\"]").innerText();
+    if (!/распознавание|микрофон|слушаю|распознана/i.test(voiceMessage)) throw new Error("Voice capture did not report a usable state");
+    if (await page.getByRole("button", { name: "Остановить диктовку" }).count()) await page.getByRole("button", { name: "Остановить диктовку" }).click();
     await page.locator("#quick-text").fill("Быстро добавленная задача");
     await page.locator("#quick-space").selectOption("work");
     await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
