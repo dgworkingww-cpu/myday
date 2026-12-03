@@ -122,6 +122,10 @@ async function waitForServer(child) {
     });
 
     await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
+    const viewportContent = await page.locator('meta[name="viewport"]').getAttribute("content");
+    if (!viewportContent?.includes("maximum-scale=1") || !viewportContent?.includes("user-scalable=no")) throw new Error("Pinch zoom is not disabled in the Mini App viewport");
+    const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
     await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
     await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
     const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
