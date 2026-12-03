@@ -1,5 +1,6 @@
 // Keep this versioned URL aligned with the Telegram menu refresh step in deploy-myday-bot.yml.
 export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/?v=20261201.23";
+export const MYDAY_REACT_PREVIEW_URL = "https://dgworkingww-cpu.github.io/myday/next/?v=react-preview";
 
 export function buildMydayWelcomeText(): string {
   return [
@@ -36,7 +37,8 @@ export function buildMydayHelpText(): string {
     "/focus — три главных дела",
     "/dump — разгрузить голову",
     "/prepare предмет — подготовка к предмету",
-    "/app — открыть приложение",
+    "/app — открыть текущую версию приложения",
+    "/preview — открыть новую React-версию для тестирования",
     "/id — показать ID чата для настройки уведомлений",
   ].join("\n\n");
 }
@@ -49,4 +51,8 @@ export function buildMydayWelcomeKeyboard(): Record<string, unknown>[][] {
     ],
     [{ text: "Открыть MYDAY", web_app: { url: MYDAY_APP_URL } }],
   ];
+}
+
+export function buildMydayReactPreviewKeyboard(): Record<string, unknown>[][] {
+  return [[{ text: "Открыть React-предпросмотр", web_app: { url: MYDAY_REACT_PREVIEW_URL } }]];
 }
