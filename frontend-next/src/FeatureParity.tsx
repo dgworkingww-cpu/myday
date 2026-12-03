@@ -324,7 +324,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h2>Документы и импорт</h2><p>Фотографии и PDF с подтверждением перед сохранением</p></div></div>
             <p className="settings-footnote">Разбор документов использует существующий модуль MYDAY. После анализа можно проверить предложения перед записью.</p>
             <button className="sync-retry" onClick={onOpenDocument}><BookOpen size={15} /> Открыть разбор документов</button>
-            <button className="sync-retry" onClick={() => { window.location.href = "../index.html"; }}><CalendarDays size={15} /> Открыть импорт расписания из Excel/CSV</button>
+            <button className="sync-retry" onClick={() => { window.location.href = "../index.html?open=schedule-import"; }}><CalendarDays size={15} /> Открыть импорт расписания из Excel/CSV</button>
           </section>}
         </>
       )}
