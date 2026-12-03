@@ -291,6 +291,60 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
     await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
 
+    // Restored legacy feature parity: habits, inbox, work rotation, dashboard, university and bulk schedule.
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator(".feature-tile").filter({ hasText: "Привычки" }).click();
+    await page.locator("#habit-name").fill("Тестовая привычка");
+    await page.locator(".feature-inline-form button").click();
+    await waitForCondition(() => remoteData.habits.some((habit) => habit.name === "Тестовая привычка"), "Habit creation did not synchronize");
+    await page.locator(".feature-row").filter({ hasText: "Тестовая привычка" }).getByRole("button", { name: "Отметить привычку" }).click();
+    await waitForCondition(() => remoteData.habits.find((habit) => habit.name === "Тестовая привычка")?.log?.[todayKey] === true, "Habit daily check did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Входящие" }).click();
+    await page.locator(".feature-inline-form input").fill("Заметка для превращения в задачу");
+    await page.locator(".feature-inline-form button").click();
+    await waitForCondition(() => remoteData.inbox.some((item) => item.text === "Заметка для превращения в задачу"), "Inbox note did not synchronize");
+    await page.locator(".feature-row").filter({ hasText: "Заметка для превращения в задачу" }).getByRole("button", { name: "В задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Заметка для превращения в задачу") && !remoteData.inbox.some((item) => item.text === "Заметка для превращения в задачу"), "Converting inbox note to task did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Сменный график" }).click();
+    await page.locator("#work-pattern").fill("ДНОВ");
+    await page.locator("#work-anchor").fill(todayKey);
+    await page.getByRole("button", { name: "Сохранить цикл" }).click();
+    await waitForCondition(() => remoteData.workConfig.mode === "rotation" && remoteData.workConfig.pattern?.length === 4, "Work rotation settings did not synchronize");
+    await page.locator("#work-date").fill(todayKey);
+    await page.locator(".feature-row").filter({ hasText: "Дневная смена" }).getByRole("button", { name: "Сделать выходным" }).click();
+    await waitForCondition(() => remoteData.workConfig.exceptions?.[todayKey]?.off === true, "Work shift date override did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Главный экран" }).click();
+    const habitWidget = page.locator(".feature-row").filter({ hasText: "Привычки" }).locator("input[type=checkbox]");
+    await habitWidget.uncheck();
+    await waitForCondition(() => remoteData.settings.dashboard?.habits === false, "Dashboard widget preference did not synchronize");
+    await habitWidget.check();
+    await waitForCondition(() => remoteData.settings.dashboard?.habits === true, "Dashboard widget restoration did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Университет" }).click();
+    await page.locator(".feature-field").filter({ hasText: "Название" }).locator("input").fill("ЯрГАУ");
+    await waitForCondition(() => remoteData.uni.name === "ЯрГАУ", "University profile details did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
+    const tomorrow = new Date(todayKey + "T12:00:00"); tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowKey = tomorrow.getFullYear() + "-" + String(tomorrow.getMonth() + 1).padStart(2, "0") + "-" + String(tomorrow.getDate()).padStart(2, "0");
+    await page.locator("#bulk-date").fill(todayKey);
+    await page.locator(".feature-textarea").fill("Пакетная пара | 18:00 | 19:00 | 225 | Преподаватель");
+    await page.getByRole("button", { name: "Добавить все строки" }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Пакетная пара"), "Bulk schedule entry did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Статистика" }).click();
+    await page.getByRole("heading", { name: "Статистика" }).waitFor();
+    await page.locator(".feature-back").click();
+
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
