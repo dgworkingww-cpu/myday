@@ -205,7 +205,7 @@ function App() {
         ...openHomework.filter((item) => item.due === dueTomorrowKey && allowed("study")).map((item) => String(item.title || "Учебное задание")),
       ];
       const lessons = allowed("study") ? lessonsForDate(profile, now) : [];
-      const shifts = allowed("work") ? workForDate(profile, day) : [];
+      const shifts = allowed("work") ? workForDate(profile, day).filter((shift) => shift.s && shift.e) : [];
       if (clock >= String(profile.settings.morning || "07:30")) {
         const parts = [
           ...(lessons.length ? [lessons.map((lesson) => String(lesson.s) + " · " + String(lesson.subj)).join("\n")] : []),
