@@ -160,10 +160,14 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
   const defaultNotifications = { study: true, work: true, personal: true, updates: true };
   const notificationsChanged = Object.entries(defaultNotifications).some(([key, value]) =>
     settings.notifications[key] !== value);
+  const dashboardChanged =
+    hasEntries(settings.dashboard) ||
+    JSON.stringify(settings.dashboardOrder || ["workShift", "habits", "notes"]) !== JSON.stringify(["workShift", "habits", "notes"]);
   const knownSettingsChanged =
     settings.theme !== "auto" || settings.morning !== "07:30" ||
     settings.notif !== true || settings.hwDelay !== 60 || Number(settings.shift || 0) !== 0 ||
-    notificationsChanged || hasEntries(settings.weekAnchor) || hasEntries(settings.weekAnchorType);
+    notificationsChanged || hasEntries(settings.weekAnchor) || hasEntries(settings.weekAnchorType) ||
+    dashboardChanged;
   const studyConfigChanged =
     String(scheduleConfig.studyMode || "alternating") !== "alternating" ||
     Number(scheduleConfig.cycleWeeks || 2) !== 2 ||
