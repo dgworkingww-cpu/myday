@@ -31,7 +31,7 @@ Deno.test("React preview opens a separate /next Telegram Web App without changin
   const webApp = button.web_app as Record<string, string>;
   if (webApp.url !== MYDAY_REACT_PREVIEW_URL) throw new Error("React preview URL is incorrect");
   if (!webApp.url.includes("/myday/next/")) throw new Error("React preview must stay isolated under /next/");
-  if (webApp.url === MYDAY_APP_URL) throw new Error("Preview must not replace the production Mini App");
+  if (String(webApp.url) === String(MYDAY_APP_URL)) throw new Error("Preview must not replace the production Mini App");
 });
 
 Deno.test("help message includes practical examples and core commands", () => {
