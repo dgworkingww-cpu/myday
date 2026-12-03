@@ -69,6 +69,6 @@ Deno.serve(async (req: Request) => {
     return json({ error: "MYDAY_LOCAL_OCR_REQUIRED: PDF содержит изображения страниц без текстового слоя." }, 422);
   } catch (error) {
     console.error("MYDAY PDF parser error:", error);
-    return json({ error: error instanceof Error ? error.message : "Ошибка обработки PDF." }, 422);
+    return json({ error: "Не удалось безопасно прочитать PDF. Проверь файл и повтори попытку." }, 422);
   }
 });
