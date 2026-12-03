@@ -1,12 +1,19 @@
 // MYDAY server-side reminder dispatcher.
 import { buildDailyPlanMessage, buildHomeworkPromptMessage, getDailyPlanAt, getHomeworkPromptAt, getLocalDateTime, hasConfiguredStudySchedule, isStudyNotificationEnabled, shiftIsoDate, zonedDateTimeToIso } from "./schedule-digests.ts";
-import { buildReleaseNotificationMessage } from "./release-notifications.ts";
+import { dispatchQueuedReleaseUpdates } from "./release-dispatch.ts";
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
 type AnyRecord = Record<string, any>;
 
 const json = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
+
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let difference = 0;
+  for (let index = 0; index < a.length; index++) difference |= a.charCodeAt(index) ^ b.charCodeAt(index);
+  return difference === 0;
+}
 
 function serverKey(): string {
   const direct = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -106,10 +113,19 @@ Deno.serve(async (request: Request) => {
   try {
     const expected = await db("rpc/myday_get_reminder_secret", "POST", {});
     const supplied = request.headers.get("x-myday-reminder-secret") || "";
-    if (!expected || supplied.length < 32 || supplied !== expected) return json({ error: "Unauthorized" }, 401);
+    if (!expected || !safeEqual(supplied, String(expected))) return json({ error: "Unauthorized" }, 401);
+
+    // Release announcements are dispatched first. The same cron invocation also
+    // scans reminders, which can take longer as the user base grows.
+    const releaseResult = await dispatchQueuedReleaseUpdates(db, telegramSendText, 10)
+      .catch((error) => {
+        console.error("MYDAY release notification dispatch failed:", String(error).slice(0, 300));
+        return { claimed: 0, delivered: 0, failed: 1 };
+      });
 
     const now = Date.now();
-    let scanned = 0, delivered = 0, failed = 0, skipped = 0, releaseUpdatesSent = 0;
+    let scanned = 0, delivered = releaseResult.delivered, failed = releaseResult.failed, skipped = 0;
+    const releaseUpdatesSent = releaseResult.delivered;
     const pageSize = 500;
 
     for (let offset = 0; offset < 10000; offset += pageSize) {
@@ -198,29 +214,6 @@ Deno.serve(async (request: Request) => {
         }
       }
       if (profiles.length < pageSize) break;
-    }
-
-    // User-facing release notes are queued by the database migration trigger.
-    // Send in small batches to respect Telegram's broadcast rate limits.
-    try {
-      const releases = await db("rpc/myday_claim_release_deliveries", "POST", { p_limit: 25 }) as AnyRecord[];
-      for (const release of Array.isArray(releases) ? releases : []) {
-        const telegramId = Number(release.telegram_id);
-        try {
-          await telegramSendText(telegramId, buildReleaseNotificationMessage(String(release.title || ''), String(release.message || '')));
-          await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: true, p_error: null });
-          delivered++;
-          releaseUpdatesSent++;
-          await new Promise((resolve) => setTimeout(resolve, 40));
-        } catch (error) {
-          failed++;
-          try {
-            await db("rpc/myday_finish_release_delivery", "POST", { p_release_id: String(release.release_id), p_telegram_id: telegramId, p_success: false, p_error: String(error) });
-          } catch (_) {}
-        }
-      }
-    } catch (_) {
-      failed++;
     }
 
     return json({ ok: true, scanned, delivered, failed, skipped, releaseUpdatesSent, checkedAt: new Date().toISOString() });
