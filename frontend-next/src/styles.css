@@ -271,3 +271,36 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .feature-preset-row { display: grid; grid-template-columns: 1fr 1fr; }
   .feature-preset-row button:first-child { grid-column: 1 / -1; }
 }
+
+
+/* Final readability pass: larger text without increasing layout density */
+.date-label { font-size: 11px; }
+.page-heading p { font-size: 13px; }
+.hero-overline { font-size: 11px; }
+.hero-stats span { font-size: 10px; }
+.section-heading p { font-size: 12px; }
+.lesson-clock { font-size: 12px; }
+.lesson-clock span { font-size: 10px; }
+.lesson-content strong { font-size: 13px; }
+.lesson-content span { font-size: 11px; }
+.event-row strong { font-size: 12px; }
+.event-row span { font-size: 11px; }
+.task-title { font-size: 13px; }
+.task-meta { font-size: 10px; }
+.task-description { color: var(--muted); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.primary-button { font-size: 13px; }
+.field-label { font-size: 11px; }
+.text-field { font-size: 14px; }
+.nav-item span { font-size: 10px; }
+.feature-tile strong { font-size: 13px; }
+.feature-tile small { font-size: 11px; }
+.feature-copy strong { font-size: 12px; }
+.feature-copy small { font-size: 10px; }
+.feature-field { font-size: 11px; }
+.modal-textarea { min-height: 76px; padding: 11px 13px; resize: vertical; }
+.sync-retry { font-size: 11px; }
+@media (max-width: 360px) {
+  .hero-stats span { font-size: 9px; }
+  .task-title { font-size: 12px; }
+  .task-meta { font-size: 9px; }
+}
