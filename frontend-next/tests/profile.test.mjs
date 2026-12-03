@@ -135,3 +135,82 @@ test("preserves user-entered subjects, exceptions, habits and university details
   withUniversity.uni.name = "ЯрГАУ";
   assert.equal(hasMeaningfulProfileData(withUniversity), true);
 });
+
+
+test("calculates a rotating work cycle with negative and positive day offsets", () => {
+  const profile = createEmptyProfile();
+  profile.workConfig = {
+    ...profile.workConfig,
+    mode: "rotation",
+    anchorDate: "2026-12-03",
+    pattern: ["day", "night", "recovery", "off"],
+    dayStart: "08:00",
+    dayEnd: "20:00",
+    nightStart: "20:00",
+    nightEnd: "08:00",
+  };
+  assert.equal(workForDate(profile, "2026-12-03")[0].s, "08:00");
+  assert.equal(workForDate(profile, "2026-12-04")[0].s, "20:00");
+  assert.equal(workForDate(profile, "2026-12-05")[0].subj, "Отсыпной");
+  assert.equal(workForDate(profile, "2026-12-06").length, 0);
+  assert.equal(workForDate(profile, "2026-12-02").length, 0);
+  assert.equal(workForDate(profile, "2026-12-07")[0].s, "08:00");
+});
+
+test("supports date-specific work rotation overrides without deleting the cycle", () => {
+  const profile = createEmptyProfile();
+  profile.workConfig = { ...profile.workConfig, mode: "rotation", anchorDate: "2026-12-03", pattern: ["work", "off"] };
+  profile.workConfig.exceptions = { "2026-12-03": { off: true }, "2026-12-04": { off: false, title: "Дополнительная смена", start: "11:00", end: "16:00" } };
+  assert.equal(workForDate(profile, "2026-12-03").length, 0);
+  assert.equal(workForDate(profile, "2026-12-04")[0].subj, "Дополнительная смена");
+  assert.equal(workForDate(profile, "2026-12-04")[0].s, "11:00");
+  assert.equal(workForDate(profile, "2026-12-05")[0].subj, "Рабочая смена");
+});
+
+test("preserves inbox, habits and dashboard preferences as meaningful user data", () => {
+  const profile = createEmptyProfile();
+  profile.inbox.push({ id: "note-1", text: "Записать идею" });
+  profile.habits.push({ id: "habit-1", name: "Чтение", log: { "2026-12-03": true } });
+  profile.settings.dashboard = { habits: true, notes: true };
+  assert.equal(hasMeaningfulProfileData(profile), true);
+  const normalized = normalizeProfile(profile);
+  assert.equal(normalized.inbox[0].text, "Записать идею");
+  assert.equal(normalized.habits[0].log["2026-12-03"], true);
+});
+
+
+test("treats a disabled dashboard widget as a meaningful preference", () => {
+  const profile = createEmptyProfile();
+  profile.settings.dashboard = { ...profile.settings.dashboard, workShift: false };
+  assert.equal(hasMeaningfulProfileData(profile), true);
+});
+
+
+test("does not mix a weekly shift template into a configured rotation", () => {
+  const profile = createEmptyProfile();
+  profile.workConfig = { ...profile.workConfig, mode: "rotation", anchorDate: "2026-12-03", pattern: ["off", "off"] };
+  profile.sched.work["4"] = [{ id: "weekly-only", subj: "Старая недельная смена", s: "09:00", e: "18:00" }];
+  assert.equal(workForDate(profile, "2026-12-03").length, 0);
+});
+
+
+test("does not remind about homework belonging to a closed subject", async () => {
+  const { homeworkForReminders } = await import("../src/domain/schedule.ts");
+  const profile = createEmptyProfile();
+  profile.subjects = [{ id: "closed-subject", name: "Зачёт получен", closed: true }, { id: "active-subject", name: "Активный предмет", closed: false }];
+  profile.hw = [
+    { id: "closed-hw", subj: "closed-subject", title: "Не напоминать", status: 0 },
+    { id: "active-hw", subj: "active-subject", title: "Напоминать", status: 0 },
+    { id: "no-subject-hw", subj: "", title: "Без предмета", status: 0 },
+    { id: "done-hw", subj: "active-subject", title: "Готово", status: 2 },
+  ];
+  assert.deepEqual(homeworkForReminders(profile).map((item) => item.id), ["active-hw", "no-subject-hw"]);
+});
+
+
+test("uses the legacy dashboard defaults without treating them as user edits", () => {
+  const profile = createEmptyProfile();
+  assert.deepEqual(profile.settings.dashboard, { workShift: true, habits: false, notes: false });
+  assert.deepEqual(profile.settings.dashboardOrder, ["workShift", "habits", "notes"]);
+  assert.equal(hasMeaningfulProfileData(profile), false);
+});

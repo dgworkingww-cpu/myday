@@ -3,12 +3,13 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
-import { addStudyLesson, addWorkShift, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
+import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
+import FeatureParity from "./FeatureParity";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -87,7 +88,7 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
   return [...unique.values()].sort((a, b) => String(a.s || "").localeCompare(String(b.s || "")));
 }
 
-function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () => void; onDelete: () => void }) {
+function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onToggle: () => void; onDelete: () => void; onEdit?: () => void }) {
   const completed = task.status === 2;
   const late = !!task.due && task.due < todayKey() && !completed;
   return (
@@ -96,7 +97,7 @@ function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () 
         {completed ? <Check size={16} /> : <Circle size={19} />}
       </button>
       <div className="task-copy">
-        <div className="task-title">{task.title}</div>
+        <div className="task-title">{task.title}</div>{task.desc && <div className="task-description">{task.desc}</div>}
         <div className="task-meta">
           <span className={late ? "late" : ""}>{dueLabel(task.due)}</span>
           <span className="meta-dot" />
@@ -104,7 +105,7 @@ function TaskCard({ task, onToggle, onDelete }: { task: MydayTask; onToggle: () 
           {task.prio === 2 && <span className="priority">Важно</span>}
         </div>
       </div>
-      <button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
+      {onEdit && <button type="button" className="quiet-icon delete-task" aria-label="Изменить задачу" onClick={onEdit}><Pencil size={15} /></button>}<button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>
     </motion.article>
   );
 }
@@ -114,10 +115,16 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
   const [taskDue, setTaskDue] = useState(todayKey());
   const [taskCategory, setTaskCategory] = useState("Личные дела");
   const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
   const [taskPriority, setTaskPriority] = useState(1);
+  const [taskRepeat, setTaskRepeat] = useState("");
+  const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [taskSpaceFilter, setTaskSpaceFilter] = useState<"all" | "personal" | "study" | "work">("all");
+  const [taskCategoryFilter, setTaskCategoryFilter] = useState("all");
+  const [priorityMode, setPriorityMode] = useState(false);
   const [filter, setFilter] = useState<TaskFilter>("open");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
@@ -128,14 +135,20 @@ function App() {
   const [showScheduleForm, setShowScheduleForm] = useState(false);
   const [showEventForm, setShowEventForm] = useState(false);
   const [eventTitle, setEventTitle] = useState("");
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [eventTime, setEventTime] = useState("12:00");
   const [eventEndTime, setEventEndTime] = useState("");
   const [eventType, setEventType] = useState("Событие");
   const [eventNote, setEventNote] = useState("");
   const [showSubjectForm, setShowSubjectForm] = useState(false);
   const [subjectName, setSubjectName] = useState("");
+  const [editingSubjectId, setEditingSubjectId] = useState<string | null>(null);
+  const [subjectClosed, setSubjectClosed] = useState(false);
   const [showHomeworkForm, setShowHomeworkForm] = useState(false);
   const [homeworkTitle, setHomeworkTitle] = useState("");
+  const [homeworkDescription, setHomeworkDescription] = useState("");
+  const [homeworkStatus, setHomeworkStatus] = useState(0);
+  const [editingHomeworkId, setEditingHomeworkId] = useState<string | null>(null);
   const [homeworkDue, setHomeworkDue] = useState(todayKey());
   const [homeworkSubject, setHomeworkSubject] = useState("");
   const [scheduleTitle, setScheduleTitle] = useState("");
@@ -181,7 +194,7 @@ function App() {
       const preferences = profile.settings.notifications || {};
       const allowed = (space: "study" | "work" | "personal") => preferences[space] !== false;
       const openTasks = profile.tasks.filter((task) => task.status !== 2);
-      const openHomework = profile.hw.filter((item) => Number(item.status || 0) !== 2);
+      const openHomework = homeworkForReminders(profile);
       const dueToday = [
         ...openTasks.filter((task) => task.due && task.due <= day && allowed(task.space === "study" ? "study" : task.space === "work" ? "work" : "personal")).map((task) => task.title),
         ...openHomework.filter((item) => item.due && String(item.due) <= day && allowed("study")).map((item) => String(item.title || "Учебное задание")),
@@ -192,7 +205,7 @@ function App() {
         ...openHomework.filter((item) => item.due === dueTomorrowKey && allowed("study")).map((item) => String(item.title || "Учебное задание")),
       ];
       const lessons = allowed("study") ? lessonsForDate(profile, now) : [];
-      const shifts = allowed("work") ? workForDate(profile, day) : [];
+      const shifts = allowed("work") ? workForDate(profile, day).filter((shift) => shift.s && shift.e) : [];
       if (clock >= String(profile.settings.morning || "07:30")) {
         const parts = [
           ...(lessons.length ? [lessons.map((lesson) => String(lesson.s) + " · " + String(lesson.subj)).join("\n")] : []),
@@ -225,8 +238,13 @@ function App() {
   const todayWorkShifts = workForDate(profile, todayKey());
   const todayEvents = profile.events.filter((event) => event.date === todayKey());
   const upcoming = tasks.filter((task) => task.status !== 2 && task.due && task.due >= todayKey()).sort((a, b) => String(a.due).localeCompare(String(b.due)));
-  const visibleTasks = tasks.filter((task) => filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)).sort((a, b) => {
+  const visibleTasks = tasks.filter((task) =>
+    (filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)) &&
+    (taskSpaceFilter === "all" || (task.space || "personal") === taskSpaceFilter) &&
+    (taskCategoryFilter === "all" || String(task.cat || "Личные дела") === taskCategoryFilter)
+  ).sort((a, b) => {
     if (a.status !== b.status) return Number(a.status === 2) - Number(b.status === 2);
+    if (priorityMode && a.prio !== b.prio) return Number(b.prio || 0) - Number(a.prio || 0);
     return String(a.due || "9999").localeCompare(String(b.due || "9999"));
   });
   const matchingSearch = searchText.trim() ? [
@@ -237,29 +255,88 @@ function App() {
   const saveTask = () => {
     const title = taskTitle.trim();
     if (!title) return;
-    const task: MydayTask = { id: uid(), title, desc: "", space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
-    updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
-    setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setShowTaskForm(false); setActiveTab("tasks");
+    if (editingTaskId) {
+      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory, repeat: taskRepeat } : task) }));
+    } else {
+      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, repeat: taskRepeat, status: 0 };
+      updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
+    }
+    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
   };
-  const toggleTask = (id: string) => updateProfile((current) => ({
-    ...current,
-    tasks: current.tasks.map((task) => task.id === id ? { ...task, status: task.status === 2 ? 0 : 2 } : task),
-  }));
+  const openTaskEditor = (task: MydayTask) => {
+    setEditingTaskId(task.id);
+    setTaskTitle(task.title);
+    setTaskDescription(String(task.desc || ""));
+    setTaskDue(String(task.due || ""));
+    setTaskPriority(Number(task.prio || 0));
+    setTaskRepeat(String(task.repeat || ""));
+    setTaskSpace(task.space || "personal");
+    setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
+    setShowTaskForm(true);
+  };
+  const toggleTask = (id: string) => updateProfile((current) => {
+    const target = current.tasks.find((task) => task.id === id);
+    if (!target) return current;
+    if (target.status === 2) {
+      return {
+        ...current,
+        tasks: current.tasks.map((task) => task.id === id ? { ...task, status: 0, doneAt: "" } : task),
+        done: current.done.filter((entry) => entry !== target.doneAt),
+      };
+    }
+    const completed = { ...target, status: 2, doneAt: todayKey() };
+    const repeat = String(target.repeat || "");
+    let nextTasks = current.tasks.map((task) => task.id === id ? completed : task);
+    if (repeat === "d" || repeat === "w" || repeat === "m") {
+      const nextDate = new Date(String(target.due || todayKey()) + "T12:00:00");
+      if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
+      if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
+      if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
+      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate) }];
+    }
+    return { ...current, tasks: nextTasks, done: [...current.done, todayKey()] };
+  });
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
   const saveEvent = () => {
     const title = eventTitle.trim();
     if (!title) return;
-    const event: MydayEvent = { id: uid(), title, date: selectedDate, time: eventTime, ...(eventEndTime ? { endTime: eventEndTime } : {}), type: eventType, note: eventNote.trim() };
-    updateProfile((current) => ({ ...current, events: [...current.events, event] }));
-    setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(false);
+    const values = { title, date: selectedDate, time: eventTime, ...(eventEndTime ? { endTime: eventEndTime } : {}), type: eventType, note: eventNote.trim() };
+    updateProfile((current) => ({
+      ...current,
+      events: editingEventId
+        ? current.events.map((event) => event.id === editingEventId ? { ...event, ...values } : event)
+        : [...current.events, { id: uid(), ...values }],
+    }));
+    setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setEditingEventId(null); setShowEventForm(false);
+  };
+  const openEventEditor = (event: MydayEvent) => {
+    setEditingEventId(event.id);
+    setSelectedDate(event.date);
+    setEventTitle(event.title);
+    setEventTime(String(event.time || "12:00"));
+    setEventEndTime(String(event.endTime || ""));
+    setEventType(String(event.type || "Событие"));
+    setEventNote(String(event.note || ""));
+    setShowEventForm(true);
   };
   const deleteEvent = (id: string) => updateProfile((current) => ({ ...current, events: current.events.filter((event) => event.id !== id) }));
   const saveSubject = () => {
     const name = subjectName.trim();
     if (!name) return;
-    updateProfile((current) => ({ ...current, subjects: [...current.subjects, { id: uid(), name, closed: false }] }));
-    setSubjectName(""); setShowSubjectForm(false);
+    updateProfile((current) => ({
+      ...current,
+      subjects: editingSubjectId
+        ? current.subjects.map((subject) => String(subject.id) === editingSubjectId ? { ...subject, name, closed: subjectClosed } : subject)
+        : [...current.subjects, { id: uid(), name, closed: subjectClosed }],
+    }));
+    setSubjectName(""); setSubjectClosed(false); setEditingSubjectId(null); setShowSubjectForm(false);
+  };
+  const openSubjectEditor = (subject: Record<string, unknown>) => {
+    setEditingSubjectId(String(subject.id || ""));
+    setSubjectName(String(subject.name || ""));
+    setSubjectClosed(Boolean(subject.closed));
+    setShowSubjectForm(true);
   };
   const deleteSubject = (id: string) => {
     updateProfile((current) => ({
@@ -271,8 +348,22 @@ function App() {
   const saveHomework = () => {
     const title = homeworkTitle.trim();
     if (!title) return;
-    updateProfile((current) => ({ ...current, hw: [...current.hw, { id: uid(), subj: homeworkSubject, title, due: homeworkDue, status: 0 }] }));
-    setHomeworkTitle(""); setHomeworkDue(todayKey()); setHomeworkSubject(""); setShowHomeworkForm(false);
+    updateProfile((current) => ({
+      ...current,
+      hw: editingHomeworkId
+        ? current.hw.map((item, index) => String(item.id || index) === editingHomeworkId ? { ...item, subj: homeworkSubject, title, desc: homeworkDescription.trim(), due: homeworkDue, status: homeworkStatus } : item)
+        : [...current.hw, { id: uid(), subj: homeworkSubject, title, desc: homeworkDescription.trim(), due: homeworkDue, status: homeworkStatus }],
+    }));
+    setHomeworkTitle(""); setHomeworkDescription(""); setHomeworkDue(todayKey()); setHomeworkSubject(""); setHomeworkStatus(0); setEditingHomeworkId(null); setShowHomeworkForm(false);
+  };
+  const openHomeworkEditor = (item: Record<string, unknown>, index: number) => {
+    setEditingHomeworkId(String(item.id || index));
+    setHomeworkTitle(String(item.title || ""));
+    setHomeworkDescription(String(item.desc || ""));
+    setHomeworkDue(String(item.due || ""));
+    setHomeworkSubject(String(item.subj || ""));
+    setHomeworkStatus(Number(item.status || 0));
+    setShowHomeworkForm(true);
   };
   const deleteHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.filter((item, index) => String(item.id || index) !== id) }));
   const openScheduleForm = () => {
@@ -441,11 +532,13 @@ function App() {
         ))}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>Пар на сегодня нет</strong><span>Свободное время тоже часть хорошего плана.</span></div></div>}
         {todayEvents.map((event) => <div className="event-row" key={event.id}><CalendarDays size={16} /><div><strong>{event.title}</strong><span>{event.time || "Сегодня"} · {event.type || "Событие"}</span></div></div>)}
       </section>
-      {todayWorkShifts.length > 0 && <section className="section-block"><div className="section-heading"><div><h2>Работа сегодня</h2><p>{todayWorkShifts.length} смены</p></div><button className="text-action" onClick={() => { setScheduleSpace("work"); setActiveTab("study"); }}>График <ChevronRight size={15} /></button></div><div className="schedule-entry-list">{todayWorkShifts.map((shift) => <div className="schedule-entry" key={shift.id}><div className="schedule-entry-time"><strong>{shift.s}</strong><span>{shift.e}</span></div><div className="schedule-entry-copy"><strong>{shift.subj}</strong><span>{shift.room || "Рабочая смена"}</span></div></div>)}</div></section>}
-      <section className="section-block">
+      {todayWorkShifts.length > 0 && (profile.settings.dashboard as Record<string, boolean> | undefined)?.workShift !== false && <section className="section-block" style={{ order: 20 + (Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder.map(String).indexOf("workShift") : 0) }}><div className="section-heading"><div><h2>Работа сегодня</h2><p>{todayWorkShifts.length} смены</p></div><button className="text-action" onClick={() => { setScheduleSpace("work"); setActiveTab("study"); }}>График <ChevronRight size={15} /></button></div><div className="schedule-entry-list">{todayWorkShifts.map((shift) => <div className="schedule-entry" key={shift.id}><div className="schedule-entry-time"><strong>{shift.s}</strong><span>{shift.e}</span></div><div className="schedule-entry-copy"><strong>{shift.subj}</strong><span>{shift.room || "Рабочая смена"}</span></div></div>)}</div></section>}
+      <section className="section-block" style={{ order: 10 }}>
         <div className="section-heading"><div><h2>Ближайшие задачи</h2><p>То, что ещё предстоит сделать</p></div><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} /></button></div>
-        {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
+        {upcoming.slice(0, 4).length ? <div className="task-list"><AnimatePresence>{upcoming.slice(0, 4).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} onEdit={() => openTaskEditor(task)} />)}</AnimatePresence></div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Срочных задач нет</strong><span>Можно спокойно добавить планы или заняться своим.</span></div></div>}
       </section>
+      {(profile.settings.dashboard as Record<string, boolean> | undefined)?.habits !== false && profile.habits.length > 0 && <section className="section-block" style={{ order: 20 + (Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder.map(String).indexOf("habits") : 1) }}><div className="section-heading"><div><h2>Привычки</h2><p>Небольшие ежедневные действия</p></div></div><div className="task-list">{profile.habits.slice(0, 3).map((habit, index) => { const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>; const checked = Boolean(log[todayKey()]); return <div className="task-card" key={String(habit.id || index)}><button className={checked ? "task-check checked" : "task-check"} aria-label={checked ? "Снять отметку" : "Отметить привычку"} onClick={() => updateProfile((current) => ({ ...current, habits: current.habits.map((item) => { if (String(item.id) !== String(habit.id)) return item; const nextLog = { ...((item.log && typeof item.log === "object" ? item.log : {}) as Record<string, unknown>) }; if (nextLog[todayKey()]) delete nextLog[todayKey()]; else nextLog[todayKey()] = true; return { ...item, log: nextLog }; }) }))}>{checked ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{String(habit.name || "Привычка")}</div><div className="task-meta">{Object.values(log).filter(Boolean).length} отметок</div></div></div>; })}</div></section>}
+      {(profile.settings.dashboard as Record<string, boolean> | undefined)?.notes !== false && profile.inbox.length > 0 && <section className="section-block" style={{ order: 20 + (Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder.map(String).indexOf("notes") : 2) }}><div className="section-heading"><div><h2>Быстрые заметки</h2><p>Мысли, которые пока не стали задачами</p></div></div><div className="task-list">{profile.inbox.slice(0, 3).map((item, index) => <div className="event-row" key={String(item.id || index)}><StickyNote size={16} /><div><strong>{String(item.text || "Заметка")}</strong><span>{String(item.date || "")}</span></div></div>)}</div></section>}
     </div>
   );
 
@@ -455,7 +548,11 @@ function App() {
       <div className="filter-row" role="group" aria-label="Фильтр задач">
         {(["open", "all", "done"] as TaskFilter[]).map((value) => <button key={value} className={filter === value ? "selected" : ""} onClick={() => setFilter(value)}>{value === "open" ? "Активные" : value === "all" ? "Все" : "Готово"}</button>)}
       </div>
-      {visibleTasks.length ? <div className="task-list"><AnimatePresence>{visibleTasks.map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</AnimatePresence></div> : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} /></div><h3>{filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><p>{filter === "done" ? "Отмечай завершённые дела, и они появятся здесь." : "Добавь первое дело. Оно сохранится в профиле MYDAY и синхронизируется с ботом."}</p><button className="primary-button" onClick={() => setShowTaskForm(true)}><Plus size={17} /> Добавить задачу</button></div>}
+      <div className="filter-row" role="group" aria-label="Пространство задач">
+        {([{id:"all",label:"Все"},{id:"personal",label:"Личное"},{id:"study",label:"Учёба"},{id:"work",label:"Работа"}] as const).map((item) => <button key={item.id} className={taskSpaceFilter === item.id ? "selected" : ""} onClick={() => setTaskSpaceFilter(item.id)}>{item.label}</button>)}
+      </div>
+      <div className="form-grid"><select className="text-field" aria-label="Категория задач" value={taskCategoryFilter} onChange={(event) => setTaskCategoryFilter(event.target.value)}><option value="all">Все категории</option>{[...new Set(tasks.map((task) => String(task.cat || "Личные дела")))].map((category) => <option key={category} value={category}>{category}</option>)}</select><button className={priorityMode ? "sync-retry active" : "sync-retry"} onClick={() => setPriorityMode((value) => !value)}>Сначала важные</button></div>
+      {visibleTasks.length ? <div className="task-list"><AnimatePresence>{visibleTasks.map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} onEdit={() => openTaskEditor(task)} />)}</AnimatePresence></div> : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} /></div><h3>{filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><p>{filter === "done" ? "Отмечай завершённые дела, и они появятся здесь." : "Добавь первое дело. Оно сохранится в профиле MYDAY и синхронизируется с ботом."}</p><button className="primary-button" onClick={() => setShowTaskForm(true)}><Plus size={17} /> Добавить задачу</button></div>}
     </div>
   );
 
@@ -472,9 +569,9 @@ function App() {
         </div>
       </section>
       <section className="section-block">
-        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи, события и планы на выбранную дату</p></div><div className="calendar-actions"><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button><button className="text-action" onClick={() => { setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(true); }}><Plus size={14} /> Событие</button></div></div>
-        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item, index) => ({ id: String(item.id || "homework-" + index), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
-          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div>{"onDelete" in item && typeof item.onDelete === "function" && <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + item.title} onClick={() => (item.onDelete as () => void)()}><Trash2 size={15} /></button>}</div>)}</div>
+        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи, события и планы на выбранную дату</p></div><div className="calendar-actions"><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button><button className="text-action" onClick={() => { setEditingEventId(null); setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(true); }}><Plus size={14} /> Событие</button></div></div>
+        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item, index) => ({ id: String(item.id || "homework-" + index), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onEdit: () => openEventEditor(event), onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
+          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onEdit: () => openEventEditor(event), onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div>{"onEdit" in item && typeof item.onEdit === "function" && <button className="quiet-icon schedule-delete" aria-label={"Изменить событие " + item.title} onClick={() => (item.onEdit as () => void)()}><Pencil size={14} /></button>}{"onDelete" in item && typeof item.onDelete === "function" && <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + item.title} onClick={() => (item.onDelete as () => void)()}><Trash2 size={15} /></button>}</div>)}</div>
         ) : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>На эту дату записей нет</strong><span>Добавь задачу, чтобы не держать её в голове.</span></div></div>}
       </section>
     </div>
@@ -518,14 +615,14 @@ function App() {
         {scheduleItems.length ? <div className="schedule-entry-list">{scheduleItems.map((item) => <div className="schedule-entry" key={String(item.id)}><div className="schedule-entry-time"><strong>{String(item.s)}</strong><span>{String(item.e)}</span></div><div className="schedule-entry-copy"><strong>{String(item.subj)}</strong><span>{String(item.room || (scheduleSpace === "work" ? "Рабочая смена" : "Аудитория не указана"))}{item.teacher ? " · " + String(item.teacher) : ""}{Boolean(item.changed) ? " · Изменено на эту дату" : ""}</span></div>{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Изменить пару только на " + selectedScheduleDate} onClick={() => openLessonException(item as MydayLesson)}><Settings2 size={15} /></button>}{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Отменить пару только на " + selectedScheduleDate} onClick={() => cancelLessonForDate(item as MydayLesson)}><X size={15} /></button>}{scheduleSpace === "study" && Boolean(item.changed) && <button className="quiet-icon" type="button" aria-label={"Вернуть пару как в расписании"} onClick={() => restoreLessonForDate(item as MydayLesson)}><RefreshCw size={14} /></button>}<button className="quiet-icon schedule-delete" aria-label="Удалить запись" onClick={() => removeScheduleEntry(String(item.id))}><Trash2 size={15} /></button></div>)}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>{scheduleSpace === "work" ? "Смен на эту дату нет" : "Пар на этот день нет"}</strong><span>{scheduleSpace === "work" ? "Добавь разовую смену или настрой еженедельный график." : "Добавь занятие. Оно сохранится в нужном типе недели."}</span></div></div>}
         {cancelledLessons.length > 0 && <div className="cancelled-lessons"><div className="section-heading"><div><h3>Отменённые на эту дату</h3><p>Основное расписание не изменено</p></div></div>{cancelledLessons.map((entry) => <div className="event-row" key={String(entry.lid)}><CalendarDays size={16} /><div><strong>{String(entry.details.subj || "Пара")}</strong><span>{String(entry.details.s || "")}–{String(entry.details.e || "")}</span></div><button className="text-action" type="button" onClick={() => updateProfile((current) => ({ ...current, exc: current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === entry.lid)) }))}>Вернуть</button></div>)}</div>}
       </section>
-      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div><button className="text-action" aria-label="Добавить предмет" onClick={() => { setSubjectName(""); setShowSubjectForm(true); }}><Plus size={14} /> Добавить</button></div>
-        {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><strong>{String(subject.name || "Предмет")}</strong><button className="quiet-icon schedule-delete" aria-label={"Удалить предмет " + String(subject.name || "Предмет")} onClick={() => deleteSubject(String(subject.id || ""))}><Trash2 size={14} /></button></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Список предметов из старой версии сохранится в профиле.</span></div></div>}
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div><button className="text-action" aria-label="Добавить предмет" onClick={() => { setEditingSubjectId(null); setSubjectName(""); setSubjectClosed(false); setShowSubjectForm(true); }}><Plus size={14} /> Добавить</button></div>
+        {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><div className="task-copy"><strong>{String(subject.name || "Предмет")}</strong><span className="task-meta">{subject.closed ? "Зачёт получен" : "В работе"}</span></div><button className="quiet-icon schedule-delete" aria-label={"Изменить предмет " + String(subject.name || "Предмет")} onClick={() => openSubjectEditor(subject)}><Pencil size={14} /></button><button className="quiet-icon schedule-delete" aria-label={"Удалить предмет " + String(subject.name || "Предмет")} onClick={() => deleteSubject(String(subject.id || ""))}><Trash2 size={14} /></button></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Список предметов из старой версии сохранится в профиле.</span></div></div>}
       </section>}
       {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
         {tasks.filter((task) => task.space === "study" && task.status !== 2).length ? <div className="task-list">{tasks.filter((task) => task.space === "study" && task.status !== 2).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Учебных задач нет</strong><span>Добавь работу или подготовку к занятию.</span></div></div>}
       </section>}
-      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Домашние задания</h2><p>{profile.hw.length} в учебном профиле</p></div><button className="text-action" aria-label="Добавить домашнее задание" onClick={() => { setHomeworkTitle(""); setHomeworkDue(todayKey()); setHomeworkSubject(String(subjects[0]?.id || "")); setShowHomeworkForm(true); }}><Plus size={14} /> Добавить</button></div>
-        {profile.hw.length ? <div className="task-list">{profile.hw.map((item, index) => { const id = String(item.id || index); const done = Number(item.status || 0) === 2; const subject = String(subjects.find((entry) => entry.id === item.subj)?.name || "Предмет"); return <article className={done ? "task-card completed" : "task-card"} key={id}><button type="button" className={done ? "task-check checked" : "task-check"} aria-label={done ? "Вернуть задание в работу" : "Отметить задание выполненным"} onClick={() => toggleHomework(id)}>{done ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{subject}: {String(item.title || "Задание")}</div><div className="task-meta"><span>{dueLabel(String(item.due || ""))}</span><span className="meta-dot" /><span>{done ? "Выполнено" : "В работе"}</span></div></div><button className="quiet-icon schedule-delete" aria-label={"Удалить домашнее задание " + String(item.title || "Задание")} onClick={() => deleteHomework(id)}><Trash2 size={14} /></button></article>; })}</div> : <div className="quiet-empty"><BookOpen size={18} /><div><strong>Домашних заданий пока нет</strong><span>Старые задания из профиля сохраняются и будут доступны здесь.</span></div></div>}
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Домашние задания</h2><p>{profile.hw.length} в учебном профиле</p></div><button className="text-action" aria-label="Добавить домашнее задание" onClick={() => { setEditingHomeworkId(null); setHomeworkTitle(""); setHomeworkDescription(""); setHomeworkDue(todayKey()); setHomeworkSubject(String(subjects[0]?.id || "")); setHomeworkStatus(0); setShowHomeworkForm(true); }}><Plus size={14} /> Добавить</button></div>
+        {profile.hw.length ? <div className="task-list">{profile.hw.map((item, index) => { const id = String(item.id || index); const done = Number(item.status || 0) === 2; const subject = String(subjects.find((entry) => entry.id === item.subj)?.name || "Предмет"); return <article className={done ? "task-card completed" : "task-card"} key={id}><button type="button" className={done ? "task-check checked" : "task-check"} aria-label={done ? "Вернуть задание в работу" : "Отметить задание выполненным"} onClick={() => toggleHomework(id)}>{done ? <Check size={16} /> : <Circle size={19} />}</button><div className="task-copy"><div className="task-title">{subject}: {String(item.title || "Задание")}</div><div className="task-meta"><span>{dueLabel(String(item.due || ""))}</span><span className="meta-dot" /><span>{done ? "Выполнено" : "В работе"}</span></div></div><button className="quiet-icon schedule-delete" aria-label={"Изменить домашнее задание " + String(item.title || "Задание")} onClick={() => openHomeworkEditor(item, index)}><Pencil size={14} /></button><button className="quiet-icon schedule-delete" aria-label={"Удалить домашнее задание " + String(item.title || "Задание")} onClick={() => deleteHomework(id)}><Trash2 size={14} /></button></article>; })}</div> : <div className="quiet-empty"><BookOpen size={18} /><div><strong>Домашних заданий пока нет</strong><span>Старые задания из профиля сохраняются и будут доступны здесь.</span></div></div>}
       </section>}
     </div>;
   };
@@ -578,7 +675,8 @@ function App() {
         <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
         <label className="backup-import"><span>Импортировать JSON-копию</span><input type="file" accept=".json,application/json" onChange={(event) => { void importBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} /></label>
       </section>
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия пока проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
+      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
+      <FeatureParity profile={profile} updateProfile={updateProfile} onOpenDocument={() => { window.location.href = "../ocr.html?from=next"; }} />
     </div>
   );
 
@@ -594,7 +692,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -618,38 +716,44 @@ function App() {
       <AnimatePresence>
         {showSubjectForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowSubjectForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveSubject(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>Новый предмет</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть предмет" onClick={() => setShowSubjectForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>{editingSubjectId ? "Редактировать предмет" : "Новый предмет"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть предмет" onClick={() => { setShowSubjectForm(false); setEditingSubjectId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="subject-name">Название предмета</label><input id="subject-name" className="text-field" autoFocus value={subjectName} onChange={(event) => setSubjectName(event.target.value)} placeholder="Например, Теплотехника" maxLength={120} required />
-            <button className="primary-button modal-submit" type="submit" disabled={!subjectName.trim()}><Plus size={17} /> Сохранить предмет</button>
+            <label className="repeat-choice"><input type="checkbox" checked={subjectClosed} onChange={(event) => setSubjectClosed(event.target.checked)} /><span><strong>Зачёт получен</strong><small>Предмет останется в истории, но больше не будет считаться активным.</small></span></label>
+            <button className="primary-button modal-submit" type="submit" disabled={!subjectName.trim()}><Plus size={17} /> {editingSubjectId ? "Сохранить изменения" : "Сохранить предмет"}</button>
           </motion.form>
         </motion.div>}
         {showHomeworkForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowHomeworkForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveHomework(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>Новое задание</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть задание" onClick={() => setShowHomeworkForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>{editingHomeworkId ? "Редактировать задание" : "Новое задание"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть задание" onClick={() => { setShowHomeworkForm(false); setEditingHomeworkId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="homework-title">Что задали?</label><input id="homework-title" className="text-field" autoFocus value={homeworkTitle} onChange={(event) => setHomeworkTitle(event.target.value)} placeholder="Например, подготовить лабораторную" maxLength={180} required />
             <label className="field-label" htmlFor="homework-subject">Предмет</label><select id="homework-subject" className="text-field" value={homeworkSubject} onChange={(event) => setHomeworkSubject(event.target.value)}><option value="">Без предмета</option>{profile.subjects.map((subject, index) => <option key={String(subject.id || index)} value={String(subject.id || "")}>{String(subject.name || "Предмет")}</option>)}</select>
+            <label className="field-label" htmlFor="homework-description">Описание</label><textarea id="homework-description" className="text-field modal-textarea" value={homeworkDescription} onChange={(event) => setHomeworkDescription(event.target.value)} placeholder="Подробности задания (необязательно)" maxLength={1200} />
             <label className="field-label" htmlFor="homework-date">Срок</label><input id="homework-date" className="text-field" type="date" value={homeworkDue} onChange={(event) => setHomeworkDue(event.target.value)} />
-            <button className="primary-button modal-submit" type="submit" disabled={!homeworkTitle.trim()}><Plus size={17} /> Сохранить задание</button>
+            <label className="field-label" htmlFor="homework-status">Статус</label><select id="homework-status" className="text-field" value={homeworkStatus} onChange={(event) => setHomeworkStatus(Number(event.target.value))}><option value={0}>В работе</option><option value={2}>Выполнено</option></select>
+            <button className="primary-button modal-submit" type="submit" disabled={!homeworkTitle.trim()}><Plus size={17} /> {editingHomeworkId ? "Сохранить изменения" : "Сохранить задание"}</button>
           </motion.form>
         </motion.div>}
         {showEventForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowEventForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2>Новое событие</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => setShowEventForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2>{editingEventId ? "Редактировать событие" : "Новое событие"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => { setShowEventForm(false); setEditingEventId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" autoFocus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
             <label className="field-label" htmlFor="event-date">Дата</label><input id="event-date" className="text-field" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
             <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><input id="event-time" className="text-field" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><input id="event-end-time" className="text-field" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
             <label className="field-label" htmlFor="event-type">Тип</label><select id="event-type" className="text-field" value={eventType} onChange={(event) => setEventType(event.target.value)}><option>Событие</option><option>Встреча</option><option>Дедлайн</option><option>Личное</option><option>Работа</option><option>Учёба</option></select>
             <label className="field-label" htmlFor="event-note">Заметка</label><input id="event-note" className="text-field" value={eventNote} onChange={(event) => setEventNote(event.target.value)} placeholder="Необязательно" maxLength={300} />
-            <button className="primary-button modal-submit" type="submit" disabled={!eventTitle.trim() || (!!eventEndTime && eventEndTime < eventTime)}><Plus size={17} /> Сохранить событие</button>
+            <button className="primary-button modal-submit" type="submit" disabled={!eventTitle.trim() || (!!eventEndTime && eventEndTime < eventTime)}><Plus size={17} /> {editingEventId ? "Сохранить изменения" : "Сохранить событие"}</button>
           </motion.form>
         </motion.div>}
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">НОВАЯ ЗАПИСЬ</span><h2>Добавить задачу</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2>{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" autoFocus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
+            <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
+            <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+            <label className="field-label" htmlFor="task-repeat">Повтор</label><select id="task-repeat" className="text-field" value={taskRepeat} onChange={(event) => setTaskRepeat(event.target.value)}><option value="">Не повторять</option><option value="d">Каждый день</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option></select>
             <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
-            <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> Сохранить задачу</button>
+            <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>
           </motion.form>
         </motion.div>}
         {searchOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>

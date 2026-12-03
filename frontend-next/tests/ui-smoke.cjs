@@ -201,19 +201,29 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить предмет" }).click();
     await page.getByText("Тестовый предмет", { exact: true }).waitFor();
     await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "New subject did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Изменить предмет Тестовый предмет" }).click();
+    await page.locator("#subject-name").fill("Изменённый тестовый предмет");
+    await page.getByRole("checkbox", { name: /Зачёт получен/ }).check();
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Изменённый тестовый предмет" && subject.closed === true), "Subject edit and completion status did not synchronize");
 
     await page.getByRole("button", { name: "Добавить домашнее задание" }).click();
     await page.locator("#homework-title").fill("Тестовое домашнее задание");
-    await page.locator("#homework-subject").selectOption({ label: "Тестовый предмет" });
+    await page.locator("#homework-subject").selectOption({ label: "Изменённый тестовый предмет" });
     await page.getByRole("button", { name: "Сохранить задание" }).click();
     await page.getByText("Тестовое домашнее задание").waitFor();
     await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Изменить домашнее задание Тестовое домашнее задание" }).click();
+    await page.locator("#homework-description").fill("Описание лабораторной работы");
+    await page.locator("#homework-status").selectOption("2");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание" && item.desc === "Описание лабораторной работы" && item.status === 2), "Homework editing did not synchronize");
     await page.getByRole("button", { name: "Поиск" }).click();
     await page.locator(".search-modal input").fill("Тестовое домашнее задание");
     await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Учёба" }).waitFor();
-    await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
-    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить предмет Изменённый тестовый предмет" }).click();
+    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Изменённый тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
     await waitForCondition(() => remoteData.hw.find((item) => item.title === "Тестовое домашнее задание")?.subj === "", "Deleting a subject orphaned or removed its homework");
     await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
@@ -260,21 +270,35 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
-    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator('.add-button[aria-label="Добавить задачу"]').click();
     await page.locator("#task-title").fill("Задача из React smoke test");
+    await page.locator("#task-repeat").selectOption("w");
     await page.getByRole("button", { name: "Сохранить задачу" }).click();
     await page.waitForFunction(() => {
       const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
       return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
-    await page.getByRole("button", { name: "Все", exact: true }).click();
+    await page.locator('.filter-row[aria-label="Фильтр задач"]').getByRole("button", { name: "Все", exact: true }).click();
     const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
-    await smokeTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
-    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    await smokeTaskCard.getByRole("button", { name: "Изменить задачу" }).click();
+    await page.locator("#task-title").fill("Изменённая задача из React smoke test");
+    await page.locator("#task-description").fill("Описание задачи тоже сохраняется");
+    await page.locator("#task-category").fill("Проверка");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка"), "Task editing did not synchronize all fields");
+    const editedTaskCard = page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" });
+    await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
+    const nextWeek = new Date(todayKey + "T12:00:00"); nextWeek.setDate(nextWeek.getDate() + 7);
+    const nextWeekKey = key(nextWeek);
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status === 2) &&
+      remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status !== 2 && task.due === nextWeekKey), "Completing a recurring task did not create its next occurrence");
     await page.getByRole("button", { name: "Готово", exact: true }).click();
-    await smokeTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
-    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
+    await page.locator(".task-card.completed").filter({ hasText: "Изменённая задача из React smoke test" }).getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.filter((task) => task.title === "Изменённая задача из React smoke test").length === 1, "Completed recurring task deletion did not synchronize");
+    await page.getByRole("button", { name: "Активные", exact: true }).click();
+    await page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" }).getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Next recurring task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
@@ -284,12 +308,90 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить событие" }).click();
     await page.getByText("Событие из React smoke test").waitFor();
     await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
+    await page.locator(".event-row").filter({ hasText: "Событие из React smoke test" }).getByRole("button", { name: "Изменить событие Событие из React smoke test" }).click();
+    await page.locator("#event-title").fill("Изменённое событие из React smoke test");
+    await page.locator("#event-note").fill("Описание события");
+    await page.locator("#event-end-time").fill("15:30");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test" && event.note === "Описание события" && event.endTime === "15:30"), "Calendar event editing did not synchronize");
     await page.getByRole("button", { name: "Поиск" }).click();
-    await page.locator(".search-modal input").fill("Событие из React smoke test");
+    await page.locator(".search-modal input").fill("Изменённое событие из React smoke test");
     await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Календарь" }).waitFor();
-    await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
-    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить событие Изменённое событие из React smoke test" }).click();
+    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
+
+    // Restored legacy feature parity: habits, inbox, work rotation, dashboard, university and bulk schedule.
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator(".feature-tile").filter({ hasText: "Привычки" }).click();
+    await page.locator("#habit-name").fill("Тестовая привычка");
+    await page.locator(".feature-inline-form button").click();
+    await waitForCondition(() => remoteData.habits.some((habit) => habit.name === "Тестовая привычка"), "Habit creation did not synchronize");
+    await page.locator(".feature-row").filter({ hasText: "Тестовая привычка" }).getByRole("button", { name: "Отметить привычку" }).click();
+    await waitForCondition(() => remoteData.habits.find((habit) => habit.name === "Тестовая привычка")?.log?.[todayKey] === true, "Habit daily check did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Входящие" }).click();
+    await page.locator(".feature-inline-form input").fill("Заметка для превращения в задачу");
+    await page.locator(".feature-inline-form button").click();
+    await waitForCondition(() => remoteData.inbox.some((item) => item.text === "Заметка для превращения в задачу"), "Inbox note did not synchronize");
+    await page.locator(".feature-row").filter({ hasText: "Заметка для превращения в задачу" }).getByRole("button", { name: "В задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Заметка для превращения в задачу") && !remoteData.inbox.some((item) => item.text === "Заметка для превращения в задачу"), "Converting inbox note to task did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Сменный график" }).click();
+    await page.locator("#work-pattern").fill("ДНОВ");
+    await page.locator("#work-anchor").fill(todayKey);
+    await page.getByRole("button", { name: "Сохранить цикл" }).click();
+    await waitForCondition(() => remoteData.workConfig.mode === "rotation" && remoteData.workConfig.pattern?.length === 4, "Work rotation settings did not synchronize");
+    await page.locator("#work-date").fill(todayKey);
+    await page.locator(".feature-row").filter({ hasText: "Дневная смена" }).getByRole("button", { name: "Сделать выходным" }).click();
+    await waitForCondition(() => remoteData.workConfig.exceptions?.[todayKey]?.off === true, "Work shift date override did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Главный экран" }).click();
+    const habitWidget = page.locator(".feature-row").filter({ hasText: "Привычки" }).locator("input[type=checkbox]");
+    await habitWidget.uncheck();
+    await waitForCondition(() => remoteData.settings.dashboard?.habits === false, "Dashboard widget preference did not synchronize");
+    await habitWidget.check();
+    await waitForCondition(() => remoteData.settings.dashboard?.habits === true, "Dashboard widget restoration did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Университет" }).click();
+    await page.locator(".feature-field").filter({ hasText: "Название" }).locator("input").fill("ЯрГАУ");
+    await waitForCondition(() => remoteData.uni.name === "ЯрГАУ", "University profile details did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
+    const tomorrow = new Date(todayKey + "T12:00:00"); tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowKey = tomorrow.getFullYear() + "-" + String(tomorrow.getMonth() + 1).padStart(2, "0") + "-" + String(tomorrow.getDate()).padStart(2, "0");
+    await page.locator("#bulk-date").fill(todayKey);
+    await page.locator(".feature-textarea").fill("Пакетная пара | 18:00 | 19:00 | 225 | Преподаватель");
+    await page.getByRole("button", { name: "Добавить все строки" }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Пакетная пара"), "Bulk schedule entry did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Быстрый ввод" }).click();
+    await page.locator("#quick-text").fill("Быстро добавленная задача");
+    await page.locator("#quick-space").selectOption("work");
+    await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
+    await page.getByRole("button", { name: "Заметка", exact: true }).click();
+    await page.locator("#quick-text").fill("Быстрая заметка");
+    await page.getByRole("button", { name: "Сохранить заметку" }).click();
+    await waitForCondition(() => remoteData.inbox.some((item) => item.text === "Быстрая заметка"), "Quick note capture did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
+    await page.getByRole("button", { name: "Этот день → другая неделя" }).click();
+    await waitForCondition(() => remoteData.sched.even[day]?.some((lesson) => lesson.subj === "Теплотехника"), "Copying the selected day to the opposite week did not synchronize");
+    await page.locator(".feature-back").click();
+
+    await page.locator(".feature-tile").filter({ hasText: "Статистика" }).click();
+    await page.getByRole("heading", { name: "Статистика" }).waitFor();
+    await page.locator(".feature-back").click();
+    const featureTargets = await page.locator(".feature-check, .feature-back, .feature-order .quiet-icon, .feature-tile").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (featureTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Feature control touch target is smaller than 44px: " + JSON.stringify(featureTargets));
 
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();

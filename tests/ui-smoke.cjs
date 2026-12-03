@@ -516,7 +516,10 @@ const server = http.createServer((req,res) => {
     await page.getByRole('button',{name:/Записать заметку/}).click();
     await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
     await page.locator('#ov .sheet button[onclick="capSave()"]').click();
-    await page.locator('#ov').waitFor({state:'detached'});
+    await page.waitForFunction(() => {
+      const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
+      return (profile.inbox || []).some(item => item.text === 'MYDAY persistent inbox note');
+    }, null, { timeout: 10000 });
 
     const beforeReload = await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
