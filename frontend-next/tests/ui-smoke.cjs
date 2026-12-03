@@ -270,11 +270,18 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
     await page.locator('.filter-row[aria-label="Фильтр задач"]').getByRole("button", { name: "Все", exact: true }).click();
     const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
-    await smokeTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
-    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    await smokeTaskCard.getByRole("button", { name: "Изменить задачу" }).click();
+    await page.locator("#task-title").fill("Изменённая задача из React smoke test");
+    await page.locator("#task-description").fill("Описание задачи тоже сохраняется");
+    await page.locator("#task-category").fill("Проверка");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка"), "Task editing did not synchronize all fields");
+    const editedTaskCard = page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" });
+    await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
+    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Изменённая задача из React smoke test")?.status === 2, "Task completion did not synchronize");
     await page.getByRole("button", { name: "Готово", exact: true }).click();
-    await smokeTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
-    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
+    await editedTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
