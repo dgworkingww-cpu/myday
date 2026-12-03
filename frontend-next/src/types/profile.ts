@@ -87,6 +87,8 @@ export function createEmptyProfile(): MydayProfile {
       notif: true,
       hwDelay: 60,
       notifications: { study: true, work: true, personal: true, updates: true },
+      dashboard: { workShift: true, habits: false, notes: false },
+      dashboardOrder: ["workShift", "habits", "notes"],
     },
     uni: { name: "", url: "", login: "", notes: "", links: "", teachers: "" },
     sched: { odd: {}, even: {}, work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {} },
@@ -117,7 +119,7 @@ export function normalizeProfile(value: unknown): MydayProfile {
   return {
     ...base,
     ...data,
-    settings: { ...base.settings, ...rawSettings, notifications: { ...base.settings.notifications, ...(isRecord(rawSettings.notifications) ? rawSettings.notifications : {}) } },
+    settings: { ...base.settings, ...rawSettings, notifications: { ...base.settings.notifications, ...(isRecord(rawSettings.notifications) ? rawSettings.notifications : {}) }, dashboard: { ...base.settings.dashboard, ...(isRecord(rawSettings.dashboard) ? rawSettings.dashboard : {}) }, dashboardOrder: Array.isArray(rawSettings.dashboardOrder) ? rawSettings.dashboardOrder.map(String) : base.settings.dashboardOrder },
     uni: { ...base.uni, ...rawUni },
     sched: {
       ...base.sched, ...rawSched,
@@ -160,8 +162,11 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
   const defaultNotifications = { study: true, work: true, personal: true, updates: true };
   const notificationsChanged = Object.entries(defaultNotifications).some(([key, value]) =>
     settings.notifications[key] !== value);
+  const defaultDashboard = { workShift: true, habits: false, notes: false };
+  const dashboard = isRecord(settings.dashboard) ? settings.dashboard : defaultDashboard;
   const dashboardChanged =
-    (isRecord(settings.dashboard) && Object.keys(settings.dashboard).length > 0) ||
+    Object.keys(defaultDashboard).some((key) => dashboard[key] !== defaultDashboard[key]) ||
+    Object.keys(dashboard).some((key) => !(key in defaultDashboard)) ||
     JSON.stringify(settings.dashboardOrder || ["workShift", "habits", "notes"]) !== JSON.stringify(["workShift", "habits", "notes"]);
   const knownSettingsChanged =
     settings.theme !== "auto" || settings.morning !== "07:30" ||
