@@ -117,3 +117,34 @@ Deno.test("group normalization supports unrelated university naming conventions"
     throw new Error("Different faculties must not collide");
   }
 });
+
+
+Deno.test("schedule validation accepts verified groups from different institutions", () => {
+  const cases = [
+    { requested: "БИ 23", found: "БИ-23" },
+    { requested: "ПИб 101", found: "ПИб-101" },
+    { requested: "МТ 302", found: "МТ-302" },
+    { requested: "09 03 03 / ИВТ 21", found: "09.03.03-ИВТ-21" },
+  ];
+  for (const item of cases) {
+    const result = normalizeScheduleEntries({
+      matchedGroup: item.found,
+      groupEvidence: "Заголовок листа: " + item.found,
+      entries: [{
+        weekday: 1, start: "09:00", end: "10:30", subject: "Проверочная дисциплина",
+        group: item.found, weekType: "both", confidence: 0.99,
+        evidence: "Пн 09:00–10:30 · Проверочная дисциплина",
+      }],
+    }, item.requested);
+    equal(result.entries.length, 1, "verified group " + item.requested);
+  }
+  const neighbor = normalizeScheduleEntries({
+    matchedGroup: "МТ-303",
+    groupEvidence: "Заголовок листа: МТ-303",
+    entries: [{
+      weekday: 1, start: "09:00", end: "10:30", subject: "Чужая дисциплина",
+      group: "МТ-303", confidence: 0.99, evidence: "Пн 09:00–10:30",
+    }],
+  }, "МТ-302");
+  equal(neighbor.entries.length, 0, "neighboring group must be rejected");
+});
