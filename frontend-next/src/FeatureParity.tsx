@@ -56,6 +56,10 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
   const [page, setPage] = useState("home");
   const [habitName, setHabitName] = useState("");
   const [noteText, setNoteText] = useState("");
+  const [quickText, setQuickText] = useState("");
+  const [quickType, setQuickType] = useState<"task" | "note">("task");
+  const [quickDue, setQuickDue] = useState(today());
+  const [quickSpace, setQuickSpace] = useState<"personal" | "study" | "work">("personal");
   const [bulkText, setBulkText] = useState("");
   const [bulkDate, setBulkDate] = useState(today());
   const [copyDate, setCopyDate] = useState(today());
@@ -97,6 +101,19 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     }),
   }));
   const deleteHabit = (id: string) => patch((current) => ({ ...current, habits: current.habits.filter((habit) => String(habit.id) !== id) }));
+
+  const saveQuickCapture = () => {
+    const value = quickText.trim();
+    if (!value) return;
+    if (quickType === "note") {
+      patch((current) => ({ ...current, inbox: [{ id: uid(), text: value, date: today(), createdAt: new Date().toISOString() }, ...current.inbox] }));
+    } else {
+      const category = quickSpace === "study" ? "Учёба" : quickSpace === "work" ? "Работа и проекты" : "Личные дела";
+      const task: MydayTask = { id: uid(), title: value, desc: "", space: quickSpace, cat: category, due: quickDue, prio: 1, status: 0 };
+      patch((current) => ({ ...current, tasks: [task, ...current.tasks] }));
+    }
+    setQuickText("");
+  };
 
   const addNote = () => {
     const text = noteText.trim();
@@ -191,6 +208,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
   });
 
   const pages = [
+    ["quick", "Быстрый ввод", "Сразу записать задачу или заметку", Plus],
     ["habits", "Привычки", "Ежедневные отметки", Sparkles],
     ["inbox", "Входящие", "Быстрые заметки и идеи", StickyNote],
     ["work", "Сменный график", "Цикл смен и выходных", BriefcaseBusiness],
@@ -212,6 +230,13 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
       ) : (
         <>
           {goBack}
+          {page === "quick" && <section className="settings-card">
+            <div className="section-heading"><div><h2>Быстрый ввод</h2><p>Запиши мысль или сразу преврати её в задачу</p></div></div>
+            <div className="filter-row"><button className={quickType === "task" ? "selected" : ""} onClick={() => setQuickType("task")}>Задача</button><button className={quickType === "note" ? "selected" : ""} onClick={() => setQuickType("note")}>Заметка</button></div>
+            <label className="field-label" htmlFor="quick-text">Что нужно записать?</label><textarea id="quick-text" className="text-field feature-textarea" value={quickText} onChange={(event) => setQuickText(event.target.value)} placeholder={quickType === "task" ? "Например, отправить преподавателю лабораторную" : "Идея, мысль или то, что нельзя забыть"} maxLength={500} />
+            {quickType === "task" && <><div className="form-grid"><div><label className="field-label" htmlFor="quick-due">Срок</label><input id="quick-due" className="text-field" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div><div><label className="field-label" htmlFor="quick-space">Пространство</label><select id="quick-space" className="text-field" value={quickSpace} onChange={(event) => setQuickSpace(event.target.value as typeof quickSpace)}><option value="personal">Личное</option><option value="study">Учёба</option><option value="work">Работа</option></select></div></div></>}
+            <button className="primary-button" onClick={saveQuickCapture} disabled={!quickText.trim()}><Plus size={15} /> {quickType === "task" ? "Добавить задачу" : "Сохранить заметку"}</button>
+          </section>}
           {page === "habits" && <section className="settings-card">
             <div className="section-heading"><div><h2>Привычки</h2><p>Небольшие повторяющиеся действия, без геймификации</p></div></div>
             <form className="feature-inline-form" onSubmit={(event) => { event.preventDefault(); addHabit(); }}><input className="text-field" value={habitName} onChange={(event) => setHabitName(event.target.value)} placeholder="Например, 10 минут чтения" maxLength={100} /><button className="primary-button" disabled={!habitName.trim()}><Plus size={15} /> Добавить</button></form>
