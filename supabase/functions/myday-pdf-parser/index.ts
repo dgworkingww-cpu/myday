@@ -4,6 +4,15 @@ import "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs
 
 pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 
+function safeSecretEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+
 const json = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
 
@@ -12,12 +21,29 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const expected = Deno.env.get("MYDAY_WEBHOOK_SECRET") || "";
   const supplied = req.headers.get("x-myday-internal-secret") || "";
-  if (!expected || supplied !== expected) return json({ error: "Unauthorized" }, 401);
+  if (!expected || !safeSecretEqual(supplied, expected)) return json({ error: "Unauthorized" }, 401);
 
   try {
-    const bytes = new Uint8Array(await req.arrayBuffer());
-    if (!bytes.byteLength) return json({ error: "PDF пустой." }, 400);
-    if (bytes.byteLength > 20 * 1024 * 1024) return json({ error: "PDF больше 20 МБ." }, 413);
+    const contentLength = Number(req.headers.get("content-length") || 0);
+    if (contentLength > MAX_PDF_BYTES) return json({ error: "PDF больше 20 МБ." }, 413);
+    const reader = req.body?.getReader();
+    if (!reader) return json({ error: "PDF пустой." }, 400);
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      totalBytes += part.value.byteLength;
+      if (totalBytes > MAX_PDF_BYTES) {
+        await reader.cancel();
+        return json({ error: "PDF больше 20 МБ." }, 413);
+      }
+      chunks.push(part.value);
+    }
+    if (!totalBytes) return json({ error: "PDF пустой." }, 400);
+    const bytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
 
     const isPdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
     const warnings: string[] = [];
