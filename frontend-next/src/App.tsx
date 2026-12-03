@@ -173,7 +173,7 @@ function App() {
     const telegramScheme = window.Telegram?.WebApp?.colorScheme;
     const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
     document.documentElement.dataset.theme = resolved;
-    const color = resolved === "dark" ? "#111a15" : "#f5f6f2";
+    const color = resolved === "dark" ? "#171a20" : "#f5f6f8";
     document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
     window.Telegram?.WebApp?.setHeaderColor?.(color);
     window.Telegram?.WebApp?.setBackgroundColor?.(color);
