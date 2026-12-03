@@ -163,7 +163,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .modal-submit { width: 100%; margin-top: 22px; }
 .search-modal { align-self: flex-start; margin-top: min(15vh, 100px); border-radius: 23px; padding-top: 19px; }
 .search-results { display: grid; gap: 5px; margin-top: 13px; }
-.search-results button { display: flex; align-items: center; gap: 10px; padding: 11px; border: 0; border-radius: 12px; color: var(--accent); background: var(--bg); text-align: left; cursor: pointer; }
+.search-results button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 11px; border: 0; border-radius: 12px; color: var(--accent); background: var(--bg); text-align: left; cursor: pointer; }
 .search-results button span { display: grid; gap: 3px; min-width: 0; }
 .search-results strong { overflow: hidden; color: var(--ink); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .search-results small, .search-results p { color: var(--muted); font-size: 9px; }
