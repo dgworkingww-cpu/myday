@@ -15,8 +15,48 @@ function lessonKey(item: MydayLesson): string {
 export function workForDate(profile: MydayProfile, date: string): MydayLesson[] {
   const dated = profile.sched.workDates[date] || [];
   const weekly = profile.sched.work[dayOf(date)] || [];
+  const config = profile.workConfig || {};
+  let generated: MydayLesson[] = [];
+
+  if (String(config.mode || "weekly") === "rotation") {
+    const endDate = String(config.endDate || "");
+    const exceptions = (config.exceptions && typeof config.exceptions === "object" ? config.exceptions : {}) as Record<string, unknown>;
+    const exception = exceptions[date];
+    const exceptionRecord = exception && typeof exception === "object" ? exception as Record<string, unknown> : {};
+    const explicitlyOff = exception === "off" || exceptionRecord.off === true;
+    const explicitlyOn = exceptionRecord.off === false;
+    if (!explicitlyOff && (!endDate || date <= endDate)) {
+      const anchor = String(config.anchorDate || date);
+      const [ay, am, ad] = anchor.split("-").map(Number);
+      const [by, bm, bd] = date.split("-").map(Number);
+      const delta = Math.floor((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
+      const rawPattern = Array.isArray(config.pattern) && config.pattern.length ? config.pattern : ["work", "work", "off", "off"];
+      const index = ((delta % rawPattern.length) + rawPattern.length) % rawPattern.length;
+      const raw = rawPattern[index];
+      const item = raw && typeof raw === "object" ? raw as Record<string, unknown> : { type: raw };
+      const kind = explicitlyOn ? String(exceptionRecord.type || "work").toLowerCase() : String(item.type || raw || "off").toLowerCase();
+      const isRecovery = kind === "recovery" || kind === "rest" || kind === "отсыпной";
+      const isOff = kind === "off" || kind === "выходной" || kind === "restday";
+      if (!isOff) {
+        const override = explicitlyOn ? exceptionRecord : {};
+        const isDay = kind === "day" || kind === "день";
+        const isNight = kind === "night" || kind === "ночь";
+        const start = String(override.start || item.start || (isDay ? config.dayStart : isNight ? config.nightStart : config.start) || (isDay ? "08:00" : isNight ? "20:00" : "09:00"));
+        const end = String(override.end || item.end || (isDay ? config.dayEnd : isNight ? config.nightEnd : config.end) || (isDay ? "20:00" : isNight ? "08:00" : "18:00"));
+        generated = [{
+          id: "rotation-" + date,
+          subj: String(override.title || item.title || (isRecovery ? "Отсыпной" : isDay ? "Дневная смена" : isNight ? "Ночная смена" : config.title || "Рабочая смена")),
+          s: isRecovery ? "" : start,
+          e: isRecovery ? "" : end,
+          room: String(override.place || item.place || ""),
+          teacher: "",
+        }];
+      }
+    }
+  }
+
   const unique = new Map<string, MydayLesson>();
-  [...dated, ...weekly].forEach((shift) => {
+  [...generated, ...dated, ...weekly].forEach((shift) => {
     const key = lessonKey(shift);
     if (!unique.has(key)) unique.set(key, shift);
   });
