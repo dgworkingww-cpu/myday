@@ -383,7 +383,6 @@ async function waitForServer(child) {
     await page.locator(".feature-back").click();
 
     await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
-    page.once("dialog", (dialog) => dialog.accept());
     await page.getByRole("button", { name: "Этот день → другая неделя" }).click();
     await waitForCondition(() => remoteData.sched.even[day]?.some((lesson) => lesson.subj === "Теплотехника"), "Copying the selected day to the opposite week did not synchronize");
     await page.locator(".feature-back").click();
