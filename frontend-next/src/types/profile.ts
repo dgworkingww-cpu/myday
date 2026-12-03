@@ -162,7 +162,7 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
   const defaultNotifications = { study: true, work: true, personal: true, updates: true };
   const notificationsChanged = Object.entries(defaultNotifications).some(([key, value]) =>
     settings.notifications[key] !== value);
-  const defaultDashboard = { workShift: true, habits: false, notes: false };
+  const defaultDashboard: Record<string, unknown> = { workShift: true, habits: false, notes: false };
   const dashboard: Record<string, unknown> = isRecord(settings.dashboard) ? settings.dashboard : defaultDashboard;
   const dashboardChanged =
     Object.keys(defaultDashboard).some((key) => dashboard[key] !== defaultDashboard[key]) ||
