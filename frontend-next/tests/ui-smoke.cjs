@@ -505,21 +505,21 @@ async function waitForServer(child) {
       await page.locator(".modal-backdrop .task-modal").waitFor();
       await assertModalFitsViewport(page, width, "task");
       await page.locator('.modal-backdrop button[aria-label="Закрыть"]').click();
-      await page.locator(".modal-backdrop").waitFor({ state: "detached" });
+      await page.locator(".modal-backdrop:has(#task-title)").waitFor({ state: "detached" });
 
       await page.locator(".bottom-nav .nav-item").nth(1).click();
       await page.getByRole("button", { name: /Событие/ }).click();
       await page.locator(".modal-backdrop .task-modal").waitFor();
       await assertModalFitsViewport(page, width, "event");
       await page.locator('.modal-backdrop button[aria-label="Закрыть событие"]').click();
-      await page.locator(".modal-backdrop").waitFor({ state: "detached" });
+      await page.locator(".modal-backdrop:has(#event-title)").waitFor({ state: "detached" });
 
       await page.locator(".bottom-nav .nav-item").nth(3).click();
       await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
       await page.locator(".modal-backdrop .task-modal").waitFor();
       await assertModalFitsViewport(page, width, "schedule");
       await page.locator('.modal-backdrop button[aria-label="Закрыть"]').click();
-      await page.locator(".modal-backdrop").waitFor({ state: "detached" });
+      await page.locator(".modal-backdrop:has(#schedule-title)").waitFor({ state: "detached" });
     }
 
     if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
