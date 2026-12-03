@@ -141,3 +141,9 @@ export function removeStudyLesson(profile: MydayProfile, date: string, week: Stu
   }
   return { ...profile, sched: { ...profile.sched, [week]: { ...profile.sched[week], [day]: (profile.sched[week][day] || []).filter((lesson) => lesson.id !== id) } } };
 }
+
+/** Closed subjects remain in history, but their homework must not trigger reminders. */
+export function homeworkForReminders(profile: MydayProfile) {
+  const closedSubjects = new Set(profile.subjects.filter((subject) => Boolean(subject.closed)).map((subject) => String(subject.id)));
+  return profile.hw.filter((item) => Number(item.status || 0) !== 2 && (!item.subj || !closedSubjects.has(String(item.subj))));
+}
