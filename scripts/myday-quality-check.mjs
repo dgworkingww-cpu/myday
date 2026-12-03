@@ -26,12 +26,14 @@ const required = [
   "supabase/functions/myday-reminders/index.ts",
   "supabase/functions/myday-reminders/schedule-digests.ts",
   "supabase/functions/myday-reminders/release-notifications.ts",
+  "supabase/functions/myday-reminders/release-dispatch.ts",
   "supabase/migrations/010_myday_release_notifications.sql",
   "supabase/functions/myday-sync/index.ts",
   "supabase/functions/myday-document-analyze/index.ts",
   "tests/myday-bot-intents.test.ts",
   "tests/myday-schedule-digests.test.ts",
   "tests/myday-release-notifications.test.ts",
+  "tests/myday-release-dispatch.test.ts",
   "scripts/require-release-note.mjs",
 ];
 for (const file of required) read(file);
