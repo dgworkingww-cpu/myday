@@ -101,3 +101,19 @@ Deno.test("identical rows are deduplicated and both-week rows go to both buckets
   equal(profile.sched.odd[0].length, 1, "odd Sunday");
   equal(profile.sched.even[0].length, 1, "even Sunday");
 });
+
+
+Deno.test("group normalization supports unrelated university naming conventions", () => {
+  equal(normalizeGroupCode("БИ-23"), "би-23", "Cyrillic prefix");
+  equal(normalizeGroupCode("БИ 23"), "би-23", "space-separated Cyrillic prefix");
+  equal(normalizeGroupCode("ПИб-101"), "пиб-101", "long prefix and three-digit group");
+  equal(normalizeGroupCode("ПИб 101"), "пиб-101", "long prefix with spaces");
+  equal(normalizeGroupCode("МТ-302"), "мт-302", "technical college group");
+  equal(normalizeGroupCode("09.03.03-ИВТ-21"), "9-3-3-ивт-21", "program and group code");
+  equal(normalizeGroupCode("09 03 03 / ИВТ 21"), "9-3-3-ивт-21", "program and group punctuation variants");
+  equal(normalizeGroupCode("24 ИБО 3"), "24.3", "legacy YarGAU alias");
+  equal(normalizeGroupCode("24.3"), "24.3", "legacy numeric alias");
+  if (normalizeGroupCode("БИ-23") === normalizeGroupCode("МТ-23")) {
+    throw new Error("Different faculties must not collide");
+  }
+});
