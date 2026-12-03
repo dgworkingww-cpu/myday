@@ -189,6 +189,22 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     });
     setBulkText("");
   };
+  const copyScheduleTemplate = (allDays: boolean) => {
+    const sourceWeek = studyWeekFor(profile, new Date(bulkDate + "T12:00:00"));
+    const targetWeek = sourceWeek === "odd" ? "even" : "odd";
+    const sourceLabel = sourceWeek === "odd" ? "нижней" : "верхней";
+    const targetLabel = targetWeek === "odd" ? "нижнюю" : "верхнюю";
+    const scope = allDays ? "всю неделю" : "выбранный день";
+    if (!window.confirm("Заменить " + scope + " в " + targetLabel + " неделе копией из " + sourceLabel + "?")) return;
+    patch((current) => {
+      const source = current.sched[sourceWeek] || {};
+      const target = { ...(current.sched[targetWeek] || {}) };
+      const days = allDays ? [0, 1, 2, 3, 4, 5, 6] : [new Date(bulkDate + "T12:00:00").getDay()];
+      days.forEach((day) => { target[String(day)] = (source[String(day)] || []).map((lesson) => ({ ...lesson, id: uid() })); });
+      return { ...current, sched: { ...current.sched, [targetWeek]: target } };
+    });
+  };
+
   const copyLessons = () => patch((current) => {
     const source = lessonsForDate(current, bulkDate);
     const cloned = source.map((lesson) => ({ date: copyDate, id: uid(), type: "add", o: { subj: lesson.subj, s: lesson.s, e: lesson.e, room: lesson.room || "", teacher: lesson.teacher || "" } }));
@@ -295,7 +311,8 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h3>Копирование дня</h3><p>Скопировать пары выбранной даты на другую дату</p></div></div>
             <label className="field-label" htmlFor="copy-date">Куда копировать</label><input id="copy-date" className="text-field" type="date" value={copyDate} onChange={(event) => setCopyDate(event.target.value)} />
             <button className="sync-retry" onClick={copyLessons}>Копировать пары с даты выше</button>
-            <p className="settings-footnote">Копирование добавляет занятия только на выбранную дату и не меняет исходный недельный шаблон.</p>
+            {(profile.scheduleConfig.studyMode === "alternating" || profile.scheduleConfig.studyMode === "hybrid") && <><div className="section-heading"><div><h3>Копирование между неделями</h3><p>Источник определяется по выбранной дате</p></div></div><div className="feature-preset-row"><button className="sync-retry" onClick={() => copyScheduleTemplate(false)}>Этот день → другая неделя</button><button className="sync-retry" onClick={() => copyScheduleTemplate(true)}>Вся неделя → другая неделя</button></div></>}
+            <p className="settings-footnote">Копирование по дате добавляет занятия только на выбранный день. Копирование между неделями заменяет выбранный день или всю целевую неделю, не меняя исходную.</p>
           </section>}
           {page === "stats" && <section className="settings-card">
             <div className="section-heading"><div><h2>Статистика</h2><p>Спокойный обзор прогресса без лишней геймификации</p></div></div>
