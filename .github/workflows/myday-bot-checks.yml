@@ -10,6 +10,7 @@ on:
       - 'supabase/functions/myday-sync/**'
       - 'tests/**'
       - 'supabase/functions/myday-document-analyze/**'
+      - 'supabase/functions/myday-pdf-parser/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
       - '.github/workflows/deploy-myday-backend.yml'
@@ -21,6 +22,9 @@ on:
       - 'supabase/functions/myday-bot/**'
       - 'supabase/functions/_shared/**'
       - 'supabase/functions/myday-sync/**'
+      - 'supabase/functions/myday-reminders/**'
+      - 'supabase/functions/myday-document-analyze/**'
+      - 'supabase/functions/myday-pdf-parser/**'
       - 'tests/**'
       - 'supabase/migrations/**'
       - 'supabase/config.toml'
@@ -60,6 +64,8 @@ jobs:
         run: deno check supabase/functions/myday-sync/index.ts
       - name: Type-check document analyzer
         run: deno check supabase/functions/myday-document-analyze/index.ts
+      - name: Type-check isolated PDF parser
+        run: deno check supabase/functions/myday-pdf-parser/index.ts
       - name: Type-check schedule parser and validator
         run: deno check supabase/functions/myday-bot/schedule-parser.ts
       - name: Test Russian assistant date and time parsing
