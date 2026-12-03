@@ -12,6 +12,7 @@ on:
       - 'design-system.css'
       - 'manifest.webmanifest'
       - 'sw.js'
+      - 'frontend-next/**'
       - 'icon.svg'
       - 'icon-180.png'
       - 'fonts/**'
@@ -28,22 +29,13 @@ concurrency:
 
 jobs:
   notify:
-    if: startsWith(github.event.head_commit.message, 'release:')
     runs-on: ubuntu-latest
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       SUPABASE_URL: https://rzgsctbvgzerqizfjhuq.supabase.co
       SUPABASE_PROJECT_REF: rzgsctbvgzerqizfjhuq
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-      COMMIT_URL: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
-      COMMIT_SHA: ${{ github.sha }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-
       - name: Queue and broadcast update to all registered users
         shell: bash
         run: |
@@ -74,21 +66,10 @@ jobs:
             exit 1
           fi
 
-          subject="${COMMIT_MESSAGE%%$'\n'*}"
-          subject="${subject#release: }"
-          subject="$(printf '%s' "$subject" | cut -c1-140)"
-          release_body="${COMMIT_MESSAGE#*$'\n'}"
-          if [[ -z "$subject" || "$release_body" == "$COMMIT_MESSAGE" || -z "$release_body" ]]; then
-            echo "::error::A release commit must use 'release: title' and include a user-facing message in its body."
-            exit 1
-          fi
-          release_message="$(printf '%s\n\nПодробности: %s' "$release_body" "$COMMIT_URL")"
-
-          headers=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: application/json')
-          release_payload="$(jq -n --arg id "$COMMIT_SHA" --arg title "$subject" --arg message "$release_message" '{release_id:$id,title:$title,message:$message}')"
-          curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/myday_release_updates?on_conflict=release_id" "${headers[@]}" -H 'Prefer: resolution=ignore-duplicates,return=minimal' --data "$release_payload" >/dev/null
-
-          claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":50}')"
+          # Release rows are inserted by the migration trigger. This workflow only
+          # drains the existing queue; the minute cron remains the durable fallback.
+          headers=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: application/json')
+          claimed="$(curl --fail --silent --show-error -X POST "${SUPABASE_URL}/rest/v1/rpc/myday_claim_release_deliveries" "${headers[@]}" --data '{"p_limit":25}')"
           total="$(jq 'length' <<< "$claimed")"
           sent=0
           failed=0
@@ -99,8 +80,8 @@ jobs:
             telegram_id="$(jq -r '.telegram_id' <<< "$item")"
             title="$(jq -r '.title' <<< "$item")"
             body="$(jq -r '.message' <<< "$item")"
-            text="$(printf '🛠 <b>%s</b>\n\n%s' "$title" "$body")"
-            payload="$(jq -n --argjson chat_id "$telegram_id" --arg text "$text" '{chat_id:$chat_id,text:$text,parse_mode:"HTML",disable_web_page_preview:true}')"
+            text="$(printf '✨ Обновление MYDAY\n\n%s\n\n%s' "$title" "$body")"
+            payload="$(jq -n --argjson chat_id "$telegram_id" --arg text "$text" '{chat_id:$chat_id,text:$text,disable_web_page_preview:true}')"
 
             response="$(curl --silent --show-error -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'Content-Type: application/json' --data "$payload")"
             if [[ "$(jq -r '.ok // false' <<< "$response")" == "true" ]]; then
