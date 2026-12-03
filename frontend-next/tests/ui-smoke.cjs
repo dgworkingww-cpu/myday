@@ -134,6 +134,8 @@ async function waitForServer(child) {
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
+    const scheduleOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    if (scheduleOverflow) throw new Error("Schedule tab overflows horizontally on mobile");
     const scheduleTouchTargets = await page.locator(".schedule-space-switch button, .schedule-delete").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
     if (scheduleTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Schedule action touch target is smaller than 44px: " + JSON.stringify(scheduleTouchTargets));
     await page.getByText("Подготовить лабораторную").waitFor();
@@ -348,6 +350,8 @@ async function waitForServer(child) {
     await page.locator(".feature-back").click();
 
     await page.locator(".feature-tile").filter({ hasText: "Сменный график" }).click();
+    const workFeatureOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    if (workFeatureOverflow) throw new Error("Work-cycle feature overflows horizontally on mobile");
     await page.locator("#work-pattern").fill("ДНОВ");
     await page.locator("#work-anchor").fill(todayKey);
     await page.getByRole("button", { name: "Сохранить цикл" }).click();
@@ -410,6 +414,10 @@ async function waitForServer(child) {
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    const settingsOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    if (settingsOverflow) throw new Error("Settings tab overflows horizontally on mobile");
+    const controlStyles = await page.evaluate(() => ({ selectAppearance: getComputedStyle(document.querySelector("select")).appearance, switchAppearance: getComputedStyle(document.querySelector(".settings-toggle input")).appearance }));
+    if (controlStyles.selectAppearance !== "none" || controlStyles.switchAppearance !== "none") throw new Error("Unified select/switch styling was not applied: " + JSON.stringify(controlStyles));
     const settingsTouchTargets = await page.locator(".sync-retry, .settings-toggle, .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
     if (settingsTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
     await page.getByRole("button", { name: "Тёмная" }).click();
