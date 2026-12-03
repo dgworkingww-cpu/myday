@@ -88,6 +88,9 @@ jobs:
           for (const token of ['supabase functions deploy myday-bot', 'supabase functions deploy myday-document-analyze', 'supabase functions deploy myday-reminders', 'setWebhook', 'MYDAY_WEBHOOK_SECRET', 'GROQ_API_KEY']) {
             if (!workflow.includes(token)) throw new Error('Missing webhook deployment step: ' + token);
           }
+          if (workflow.indexOf('Set Telegram bot and assistant secrets') < workflow.indexOf('Deploy MYDAY document analyzer')) {
+            throw new Error('Webhook secret must not rotate before all Edge Functions have deployed successfully.');
+          }
           for (const token of ['x-telegram-bot-api-secret-token', 'myday_sync_profile', 'myday_bot_updates']) {
             if (!bot.includes(token)) throw new Error('Missing bot security/sync feature: ' + token);
           }
