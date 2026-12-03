@@ -7,6 +7,24 @@ const corsHeaders = {
 const MAX_BODY_BYTES = 600_000;
 const MAX_TEXT_CHARS = 42_000;
 
+async function readLimitedText(request: Request, maxBytes: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > maxBytes) { await reader.cancel(); return null; }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
+
 function hex(bytes: ArrayBuffer): string {
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -106,8 +124,8 @@ Deno.serve(async (req: Request) => {
   try {
     const length = Number(req.headers.get("content-length") || 0);
     if (length > MAX_BODY_BYTES) return json({ error: "Документ слишком большой для анализа. Уменьшите объём текста или разделите файл.", code: "BODY_TOO_LARGE" }, 413);
-    const rawBody = await req.text();
-    if (encoder.encode(rawBody).length > MAX_BODY_BYTES) return json({ error: "Документ слишком большой для анализа.", code: "BODY_TOO_LARGE" }, 413);
+    const rawBody = await readLimitedText(req, MAX_BODY_BYTES);
+    if (rawBody === null) return json({ error: "Документ слишком большой для анализа.", code: "BODY_TOO_LARGE" }, 413);
     let body: Record<string, unknown>;
     try {
       body = JSON.parse(rawBody);
