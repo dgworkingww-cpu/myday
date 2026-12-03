@@ -304,3 +304,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .task-title { font-size: 12px; }
   .task-meta { font-size: 9px; }
 }
+
+.feature-back { min-height: 44px; }
+.feature-check { flex-basis: 44px; width: 44px; height: 44px; }
+.feature-order .quiet-icon { width: 44px; height: 44px; }
