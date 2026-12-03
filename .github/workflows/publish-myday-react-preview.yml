@@ -61,9 +61,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error \\
-            -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" \\
-            -H 'Content-Type: application/json' \\
-            --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" \\
-            | jq -e '.ok == true' >/dev/null
+          curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
           echo "Telegram menu button cache version refreshed."
