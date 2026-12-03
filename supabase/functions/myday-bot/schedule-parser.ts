@@ -24,13 +24,27 @@ const DAYS: Record<string, number> = {
 };
 
 export function normalizeGroupCode(value: unknown): string {
-  const raw = String(value ?? "").normalize("NFKC").replace(/\s*\([^)]*\)\s*$/, "").trim().toLocaleLowerCase("ru").replace(/ё/g, "е");
+  const raw = String(value ?? "")
+    .normalize("NFKC")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim()
+    .toLocaleLowerCase("ru")
+    .replace(/ё/g, "е");
   if (!raw) return "";
-  const numeric = raw.match(/^(\d{1,3})\s*[-–—._/ ]*\s*(?:(?:и\s*)?(?:ибо|ibo|бот|bot)\s*[-–—._/ ]*)?(\d{1,3})$/i);
-  if (numeric) return String(Number(numeric[1])) + "." + String(Number(numeric[2]));
-  const alpha = raw.match(/^([a-zа-я]{1,7})\s*[-–—._/ ]*\s*(\d{1,3})(?:\s*[-–—._/ ]*\s*(\d{1,3}))?([a-zа-я]?)$/i);
-  if (alpha) return alpha[1] + "-" + String(Number(alpha[2])) + (alpha[3] ? "-" + String(Number(alpha[3])) : "") + alpha[4];
-  return raw.replace(/[^a-zа-я0-9]/g, "");
+
+  // Preserve the existing YarGAU aliases without collapsing unrelated groups.
+  const yarGau = raw.match(/^(\d{1,3})\s*[-–—._/ ]*\s*(?:(?:и\s*)?(?:ибо|ibo|бот|bot)\s*[-–—._/ ]*)?(\d{1,3})$/i);
+  if (yarGau) return String(Number(yarGau[1])) + "." + String(Number(yarGau[2]));
+
+  // Normalize punctuation variants for group codes used by different institutions.
+  // Keep all letter segments: faculty/program prefixes are part of group identity.
+  const tokens = raw.match(/[a-zа-я]+|\d+/gi) || [];
+  if (!tokens.length) return "";
+  if (tokens.length === 1 && /^[a-zа-я]+\d+[a-zа-я]?$/i.test(tokens[0])) {
+    const compact = tokens[0].match(/^([a-zа-я]+)(\d+)([a-zа-я]?)$/i);
+    if (compact) return compact[1] + "-" + String(Number(compact[2])) + compact[3];
+  }
+  return tokens.join("-");
 }
 
 function normalizeClock(value: unknown): string {

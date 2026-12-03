@@ -101,3 +101,50 @@ Deno.test("identical rows are deduplicated and both-week rows go to both buckets
   equal(profile.sched.odd[0].length, 1, "odd Sunday");
   equal(profile.sched.even[0].length, 1, "even Sunday");
 });
+
+
+Deno.test("group normalization supports unrelated university naming conventions", () => {
+  equal(normalizeGroupCode("БИ-23"), "би-23", "Cyrillic prefix");
+  equal(normalizeGroupCode("БИ 23"), "би-23", "space-separated Cyrillic prefix");
+  equal(normalizeGroupCode("ПИб-101"), "пиб-101", "long prefix and three-digit group");
+  equal(normalizeGroupCode("ПИб 101"), "пиб-101", "long prefix with spaces");
+  equal(normalizeGroupCode("МТ-302"), "мт-302", "technical college group");
+  equal(normalizeGroupCode("09.03.03-ИВТ-21"), "09-03-03-ивт-21", "program and group code");
+  equal(normalizeGroupCode("09 03 03 / ИВТ 21"), "09-03-03-ивт-21", "program and group punctuation variants");
+  equal(normalizeGroupCode("24 ИБО 3"), "24.3", "legacy YarGAU alias");
+  equal(normalizeGroupCode("24.3"), "24.3", "legacy numeric alias");
+  if (normalizeGroupCode("БИ-23") === normalizeGroupCode("МТ-23")) {
+    throw new Error("Different faculties must not collide");
+  }
+});
+
+
+Deno.test("schedule validation accepts verified groups from different institutions", () => {
+  const cases = [
+    { requested: "БИ 23", found: "БИ-23" },
+    { requested: "ПИб 101", found: "ПИб-101" },
+    { requested: "МТ 302", found: "МТ-302" },
+    { requested: "09 03 03 / ИВТ 21", found: "09.03.03-ИВТ-21" },
+  ];
+  for (const item of cases) {
+    const result = normalizeScheduleEntries({
+      matchedGroup: item.found,
+      groupEvidence: "Заголовок листа: " + item.found,
+      entries: [{
+        weekday: 1, start: "09:00", end: "10:30", subject: "Проверочная дисциплина",
+        group: item.found, weekType: "both", confidence: 0.99,
+        evidence: "Пн 09:00–10:30 · Проверочная дисциплина",
+      }],
+    }, item.requested);
+    equal(result.entries.length, 1, "verified group " + item.requested);
+  }
+  const neighbor = normalizeScheduleEntries({
+    matchedGroup: "МТ-303",
+    groupEvidence: "Заголовок листа: МТ-303",
+    entries: [{
+      weekday: 1, start: "09:00", end: "10:30", subject: "Чужая дисциплина",
+      group: "МТ-303", confidence: 0.99, evidence: "Пн 09:00–10:30",
+    }],
+  }, "МТ-302");
+  equal(neighbor.entries.length, 0, "neighboring group must be rejected");
+});

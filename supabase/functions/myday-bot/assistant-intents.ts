@@ -2,9 +2,30 @@
 // Keep these pure so voice-transcription edge cases can be regression-tested.
 export function normalizeGroupCorrection(input: string): string {
   const command = String(input || "").trim();
-  const match = command.match(/(?<!\d)(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])(?!\d)/i)
+  if (!command) return "";
+
+  // Keep the historical YarGAU spelling stable for saved follow-up flows.
+  const yarGau = command.match(/(?<!\d)(\d{2})\s*(?:[-–.,]\s*|\s+)?(?:и\s*)?(?:ибо|бот)\s*[-– ]?\s*([1-9])(?!\d)/i)
     || command.match(/(?<!\d)(\d{2})\s*[.,-]\s*([1-9])(?!\d)/);
-  return match ? match[1] + "-ИБО" + match[2] : "";
+  if (yarGau) return yarGau[1] + "-ИБО" + yarGau[2];
+
+  // Accept common group formats from other universities and colleges.
+  // Prefer a complete program+group code before shorter patterns.
+  const patterns = [
+    /(?<![\p{L}\d])(\d{2}\.\d{2}\.\d{2}\s*[-–—._/ ]\s*[a-zа-я]{1,10}\s*[-–—._/ ]\s*\d{1,3}[a-zа-я]?)(?![\p{L}\d])/iu,
+    /(?<![\p{L}\d])([a-zа-я]{1,10}\s*[-–—._/ ]\s*\d{1,3}[a-zа-я]?)(?![\p{L}\d])/iu,
+    /(?<!\d)(\d{1,3}\s*(?:[-–—._/ ]\s*[a-zа-я]{2,10})?\s*[-–—._/ ]\s*\d{1,3})(?!\d)/iu,
+  ];
+  for (const pattern of patterns) {
+    const match = command.match(pattern);
+    if (!match) continue;
+    const candidate = match[1].trim().replace(/\s+/g, " ");
+    // Avoid mistaking ordinary Russian labels ("группа 24", "курс 2")
+    // for a complete group identifier.
+    if (/^(?:группа|курс|номер|поток|факультет|аудитория|кабинет|пара|семестр)\s+\d+$/i.test(candidate)) continue;
+    return candidate;
+  }
+  return "";
 }
 
 export function isWebsiteResearchRequest(input: string): boolean {
