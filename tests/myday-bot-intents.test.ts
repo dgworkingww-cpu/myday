@@ -56,3 +56,17 @@ Deno.test("short yes is accepted only with an explicit whole-app deletion questi
   assertEquals(isClearAllConfirmationContext("Хочешь удалить все задачи, события и домашку из MYDAY?"), true);
   assertEquals(isClearAllConfirmationContext("Хочешь удалить задачу по теплотехнике?"), false);
 });
+
+
+Deno.test("group corrections accept different university and college code formats", () => {
+  const cases: Array<[string, string]> = [
+    ["исправь, нужна группа БИ-23", "БИ-23"],
+    ["нет, ПИб 101", "ПИб 101"],
+    ["группа МТ-302", "МТ-302"],
+    ["поставь 09.03.03-ИВТ-21", "09.03.03-ИВТ-21"],
+    ["перепроверь для 24 ИБО 3", "24-ИБО3"],
+  ];
+  for (const [phrase, expected] of cases) assertEquals(normalizeGroupCorrection(phrase), expected);
+  assertEquals(normalizeGroupCorrection("2024-2025 учебный год"), "");
+  assertEquals(normalizeGroupCorrection("группа 24"), "");
+});
