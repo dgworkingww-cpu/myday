@@ -181,7 +181,7 @@ test("preserves inbox, habits and dashboard preferences as meaningful user data"
 
 test("treats a disabled dashboard widget as a meaningful preference", () => {
   const profile = createEmptyProfile();
-  profile.settings.dashboard = { habits: false };
+  profile.settings.dashboard = { ...profile.settings.dashboard, workShift: false };
   assert.equal(hasMeaningfulProfileData(profile), true);
 });
 
@@ -205,4 +205,12 @@ test("does not remind about homework belonging to a closed subject", async () =>
     { id: "done-hw", subj: "active-subject", title: "Готово", status: 2 },
   ];
   assert.deepEqual(homeworkForReminders(profile).map((item) => item.id), ["active-hw", "no-subject-hw"]);
+});
+
+
+test("uses the legacy dashboard defaults without treating them as user edits", () => {
+  const profile = createEmptyProfile();
+  assert.deepEqual(profile.settings.dashboard, { workShift: true, habits: false, notes: false });
+  assert.deepEqual(profile.settings.dashboardOrder, ["workShift", "habits", "notes"]);
+  assert.equal(hasMeaningfulProfileData(profile), false);
 });
