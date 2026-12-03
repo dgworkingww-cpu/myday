@@ -19,6 +19,26 @@ function safeSecretEqual(a: string, b: string): boolean {
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+async function readLimitedText(request: Request, maxBytes: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
 const TZ = "Europe/Moscow";
 let failureStage = "запуск функции";
 
@@ -1476,8 +1496,8 @@ Deno.serve(async (req: Request) => {
     failureStage = "чтение входящего обновления Telegram";
     const contentLength = Number(req.headers.get("content-length") || 0);
     if (contentLength > MAX_TELEGRAM_UPDATE_BYTES) return json({ error: "Telegram update is too large" }, 413);
-    const rawUpdate = await req.text();
-    if (enc.encode(rawUpdate).length > MAX_TELEGRAM_UPDATE_BYTES) return json({ error: "Telegram update is too large" }, 413);
+    const rawUpdate = await readLimitedText(req, MAX_TELEGRAM_UPDATE_BYTES);
+    if (rawUpdate === null) return json({ error: "Telegram update is too large" }, 413);
     let update: AnyRecord;
     try {
       update = JSON.parse(rawUpdate);
