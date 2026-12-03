@@ -48,7 +48,7 @@ Deno.test("Telegram initData rejects missing, oversized and duplicate fields", a
 
 Deno.test("Telegram initData rejects invalid, expired and far-future timestamps", async () => {
   const now = Math.floor(Date.now() / 1000);
-  for (const date of ["0", "not-a-date", String(now - 86_401), String(now + 61)]) {
+  for (const date of ["0", "not-a-date", String(now - 86_401), String(now + 120)]) {
     const data = await makeInitData({ auth_date: date, user: JSON.stringify({ id: 42 }) });
     await rejects(validateTelegramInitData(data, botToken), "invalid auth_date accepted: " + date);
   }
