@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap } from "lucide-react";
 import { workForDate } from "./domain/schedule";
-import { normalizeProfile, type MydayProfile, type MydayTask } from "./types/profile";
+import { normalizeProfile, type MydayLesson, type MydayProfile, type MydayTask } from "./types/profile";
 
 type Props = {
   profile: MydayProfile;
@@ -32,8 +32,6 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     }).join("");
   });
 
-  const setPage = (next: string) => setPageState(next);
-  const setPageState = setPage;
   const patch = (fn: (current: MydayProfile) => MydayProfile) => updateProfile((current) => normalizeProfile(fn(current)));
   const currentShift = workForDate(profile, workDate)[0];
   const nextDays = useMemo(() => Array.from({ length: 14 }, (_, index) => {
@@ -139,7 +137,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     const day = sourceDate.getDay();
     const mode = String(current.scheduleConfig.studyMode || "alternating");
     const week = mode === "fixed" ? "fixed" : mode === "alternating" || mode === "hybrid" ? "odd" : "odd";
-    const source = mode === "dates" ? ((current.sched.dates[bulkDate] || {})[String(day)] || []) : mode === "cycle" ? ((current.sched.cycle["0"] || {})[String(day)] || []) : mode === "fixed" ? (current.sched.fixed[String(day)] || []) : (current.sched[week] as Record<string, typeof current.sched.odd[string]>)[String(day)] || [];
+    const source = mode === "dates" ? ((current.sched.dates[bulkDate] || {})[String(day)] || []) : mode === "cycle" ? ((current.sched.cycle["0"] || {})[String(day)] || []) : mode === "fixed" ? (current.sched.fixed[String(day)] || []) : (current.sched[week] as Record<string, MydayLesson[]>)[String(day)] || [];
     const cloned = source.map((lesson) => ({ date: copyDate, id: uid(), type: "add", o: { subj: lesson.subj, s: lesson.s, e: lesson.e, room: lesson.room || "", teacher: lesson.teacher || "" } }));
     const currentTarget = current.exc.filter((entry) => entry.date === copyDate && entry.type === "add");
     const keys = new Set(currentTarget.map((entry) => {
