@@ -5,9 +5,9 @@ function safePublicUrl(raw: string, base?: string): URL | null {
     const url = new URL(raw, base);
     if (!["http:", "https:"].includes(url.protocol)) return null;
     const host = url.hostname.toLowerCase();
-    if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal") ||
-      /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(host) ||
-      host === "::1" || host.startsWith("fc") || host.startsWith("fd")) return null;
+    if (url.username || url.password || !host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal") ||
+      host.includes(":") || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) ||
+      /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(host)) return null;
     return url;
   } catch { return null; }
 }
@@ -24,14 +24,44 @@ function htmlText(html: string) {
     .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 async function fetchText(url: URL) {
-  const response = await fetch(url.toString(), { redirect: "follow", headers: { "User-Agent": "MYDAY study assistant/1.0", "Accept": "text/html,application/xhtml+xml,*/*" }, signal: AbortSignal.timeout(18000) });
+  let current = safePublicUrl(url.toString());
+  if (!current) throw new Error("Unsafe URL");
+  let response: Response | null = null;
+  for (let hop = 0; hop <= 5; hop++) {
+    response = await fetch(current.toString(), {
+      redirect: "manual",
+      headers: { "User-Agent": "MYDAY study assistant/1.0", "Accept": "text/html,application/xhtml+xml,*/*" },
+      signal: AbortSignal.timeout(18000),
+    });
+    if (![301, 302, 303, 307, 308].includes(response.status)) break;
+    const location = response.headers.get("location");
+    await response.body?.cancel();
+    const next = location ? safePublicUrl(location, current.toString()) : null;
+    if (!next) throw new Error("Unsafe redirect");
+    current = next;
+    response = null;
+  }
+  if (!response) throw new Error("Too many redirects");
   if (!response.ok) throw new Error("HTTP " + response.status);
-  const finalUrl = safePublicUrl(response.url || url.toString());
-  if (!finalUrl) throw new Error("Unsafe redirect");
   const type = response.headers.get("content-type") || "";
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  if (bytes.byteLength > MAX_BYTES) throw new Error("Resource exceeds 20 MB");
-  return { url: finalUrl.toString(), type, bytes };
+  const reader = response.body?.getReader();
+  if (!reader) return { url: current.toString(), type, bytes: new Uint8Array() };
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > MAX_BYTES) {
+      await reader.cancel();
+      throw new Error("Resource exceeds 20 MB");
+    }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return { url: current.toString(), type, bytes };
 }
 
 export async function fetchWebsiteResource(rawUrl: string) {
