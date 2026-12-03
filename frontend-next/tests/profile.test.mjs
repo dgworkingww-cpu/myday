@@ -177,3 +177,10 @@ test("preserves inbox, habits and dashboard preferences as meaningful user data"
   assert.equal(normalized.inbox[0].text, "Записать идею");
   assert.equal(normalized.habits[0].log["2026-12-03"], true);
 });
+
+
+test("treats a disabled dashboard widget as a meaningful preference", () => {
+  const profile = createEmptyProfile();
+  profile.settings.dashboard = { habits: false };
+  assert.equal(hasMeaningfulProfileData(profile), true);
+});
