@@ -184,3 +184,11 @@ test("treats a disabled dashboard widget as a meaningful preference", () => {
   profile.settings.dashboard = { habits: false };
   assert.equal(hasMeaningfulProfileData(profile), true);
 });
+
+
+test("does not mix a weekly shift template into a configured rotation", () => {
+  const profile = createEmptyProfile();
+  profile.workConfig = { ...profile.workConfig, mode: "rotation", anchorDate: "2026-12-03", pattern: ["off", "off"] };
+  profile.sched.work["4"] = [{ id: "weekly-only", subj: "Старая недельная смена", s: "09:00", e: "18:00" }];
+  assert.equal(workForDate(profile, "2026-12-03").length, 0);
+});
