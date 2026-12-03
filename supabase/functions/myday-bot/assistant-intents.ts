@@ -18,7 +18,12 @@ export function normalizeGroupCorrection(input: string): string {
   ];
   for (const pattern of patterns) {
     const match = command.match(pattern);
-    if (match) return match[1].trim().replace(/\s+/g, " ");
+    if (!match) continue;
+    const candidate = match[1].trim().replace(/\s+/g, " ");
+    // Avoid mistaking ordinary Russian labels ("группа 24", "курс 2")
+    // for a complete group identifier.
+    if (/^(?:группа|курс|номер|поток|факультет|аудитория|кабинет|пара|семестр)\s+\d+$/i.test(candidate)) continue;
+    return candidate;
   }
   return "";
 }
