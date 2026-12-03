@@ -496,3 +496,158 @@ button:active { transform: scale(.975); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* Mobile precision pass: contain every layout and unify native controls */
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body { overscroll-behavior-x: none; }
+#root, .app-shell, .main-content, .content-panel, .screen-stack,
+.section-block, .settings-card, .feature-parity, .task-modal, .search-modal {
+  min-width: 0;
+  max-width: 100%;
+}
+.app-shell { overflow-x: clip; }
+img, svg, video, canvas { max-width: 100%; }
+button, input, select, textarea { min-width: 0; }
+.section-heading, .page-heading, .modal-head, .settings-title,
+.feature-row, .feature-week-day, .event-row, .task-card, .schedule-entry {
+  min-width: 0;
+}
+.section-heading > *, .page-heading > *, .modal-head > *,
+.feature-row > *, .feature-week-day > *, .settings-title > * {
+  min-width: 0;
+}
+.filter-row, .schedule-space-switch {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.filter-row button, .schedule-space-switch button {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+}
+.theme-options { min-width: 0; }
+.theme-option { min-width: 0; overflow-wrap: anywhere; }
+.bottom-nav {
+  width: auto;
+  max-width: calc(100vw - 16px);
+  overflow: hidden;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.nav-item { min-width: 0; overflow: hidden; }
+.nav-item span { min-width: 0; }
+
+/* Calm, consistent controls. Keep the platform date/time picker functional. */
+.text-field, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select, textarea {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 13px;
+  border: 1px solid var(--surface-border);
+  color: var(--ink);
+  background-color: var(--surface);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 22%, transparent);
+}
+select.text-field, select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23898b80' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+input[type="date"].text-field, input[type="time"].text-field {
+  min-height: 50px;
+  padding: 0 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.015em;
+  color-scheme: light;
+}
+:root[data-theme="dark"] input[type="date"].text-field,
+:root[data-theme="dark"] input[type="time"].text-field { color-scheme: dark; }
+input[type="date"].text-field::-webkit-calendar-picker-indicator,
+input[type="time"].text-field::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  opacity: .58;
+}
+input[type="date"].text-field::-webkit-datetime-edit,
+input[type="time"].text-field::-webkit-datetime-edit {
+  padding: 0;
+}
+textarea.text-field { line-height: 1.5; }
+.text-field::placeholder { color: var(--muted); opacity: .72; }
+
+/* Replace tiny browser checkboxes in settings with a proper iOS-style switch. */
+.settings-toggle { gap: 16px; }
+.settings-toggle input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 29px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 32%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--surface-border);
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.settings-toggle input[type="checkbox"]::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  content: "";
+  transition: transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.settings-toggle input[type="checkbox"]:checked {
+  background: #718675;
+  box-shadow: inset 0 0 0 1px rgba(70,100,75,.22);
+}
+.settings-toggle input[type="checkbox"]:checked::after { transform: translateX(19px); }
+.settings-toggle input[type="checkbox"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline-offset: 3px;
+}
+.repeat-choice input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-strong);
+}
+@media (max-width: 420px) {
+  .app-shell { padding-right: 16px; padding-left: 16px; }
+  .page-heading { align-items: flex-start; }
+  .page-heading h1 { overflow-wrap: anywhere; }
+  .section-heading { align-items: center; }
+  .text-action { white-space: normal; text-align: right; }
+  .filter-row { gap: 4px; }
+  .filter-row button { min-height: 42px; padding-inline: 5px; }
+  .schedule-space-switch button { min-height: 46px; }
+  .settings-card { padding: 15px; }
+  .form-grid { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  .form-grid .field-label { min-height: 0; }
+}
+@media (max-width: 350px) {
+  .app-shell { padding-right: 12px; padding-left: 12px; }
+  .bottom-nav { right: 6px; left: 6px; }
+  .nav-item span { font-size: 9px; }
+  .hero-stats { gap: 5px; }
+  .hero-stats span { overflow-wrap: anywhere; }
+}
