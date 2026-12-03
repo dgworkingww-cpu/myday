@@ -270,7 +270,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
-    await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator('.add-button[aria-label="Добавить задачу"]').click();
     await page.locator("#task-title").fill("Задача из React smoke test");
     await page.locator("#task-repeat").selectOption("w");
     await page.getByRole("button", { name: "Сохранить задачу" }).click();
@@ -374,7 +374,7 @@ async function waitForServer(child) {
     await page.locator(".feature-tile").filter({ hasText: "Быстрый ввод" }).click();
     await page.locator("#quick-text").fill("Быстро добавленная задача");
     await page.locator("#quick-space").selectOption("work");
-    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
     await page.getByRole("button", { name: "Заметка", exact: true }).click();
     await page.locator("#quick-text").fill("Быстрая заметка");
