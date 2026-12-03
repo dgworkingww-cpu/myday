@@ -1,7 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
-import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap, Mic, MicOff } from "lucide-react";
 import { workForDate } from "./domain/schedule";
 import { normalizeProfile, type MydayLesson, type MydayProfile, type MydayTask } from "./types/profile";
+
+type SpeechResultEvent = { results: ArrayLike<ArrayLike<{ transcript?: string }>> };
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: SpeechResultEvent) => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 
 type Props = {
   profile: MydayProfile;
@@ -60,6 +73,9 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
   const [quickType, setQuickType] = useState<"task" | "note">("task");
   const [quickDue, setQuickDue] = useState(today());
   const [quickSpace, setQuickSpace] = useState<"personal" | "study" | "work">("personal");
+  const [voiceListening, setVoiceListening] = useState(false);
+  const [voiceMessage, setVoiceMessage] = useState("");
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const [bulkText, setBulkText] = useState("");
   const [bulkDate, setBulkDate] = useState(today());
   const [copyDate, setCopyDate] = useState(today());
@@ -101,6 +117,49 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     }),
   }));
   const deleteHabit = (id: string) => patch((current) => ({ ...current, habits: current.habits.filter((habit) => String(habit.id) !== id) }));
+
+  const toggleVoiceCapture = () => {
+    if (voiceListening) {
+      recognitionRef.current?.stop();
+      setVoiceListening(false);
+      return;
+    }
+    const speechWindow = window as Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor };
+    const Recognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+    if (!Recognition) {
+      setVoiceMessage("Распознавание речи в этом браузере недоступно. Можно использовать диктовку клавиатуры или голосовой ввод в Telegram-боте.");
+      return;
+    }
+    try {
+      const recognition = new Recognition();
+      recognition.lang = "ru-RU";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = (event) => {
+        const transcript = Array.from(event.results).map((result) => result[0]?.transcript || "").join(" ").trim();
+        if (transcript) {
+          setQuickText((current) => current.trim() ? current.trim() + " " + transcript : transcript);
+          setVoiceMessage("Речь распознана. Проверь текст перед сохранением.");
+        }
+      };
+      recognition.onerror = (event) => {
+        setVoiceMessage(event.error === "not-allowed" ? "Нет доступа к микрофону. Разреши его в настройках браузера." : "Не удалось распознать речь. Попробуй ещё раз.");
+        setVoiceListening(false);
+      };
+      recognition.onend = () => setVoiceListening(false);
+      recognitionRef.current = recognition;
+      setVoiceMessage("Слушаю… Говори после сигнала браузера.");
+      setVoiceListening(true);
+      recognition.start();
+    } catch {
+      setVoiceListening(false);
+      setVoiceMessage("Не удалось запустить микрофон. Используй диктовку клавиатуры.");
+    }
+  };
+
+  useEffect(() => () => {
+    recognitionRef.current?.stop();
+  }, []);
 
   const saveQuickCapture = () => {
     const value = quickText.trim();
@@ -250,6 +309,8 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h2>Быстрый ввод</h2><p>Запиши мысль или сразу преврати её в задачу</p></div></div>
             <div className="filter-row"><button className={quickType === "task" ? "selected" : ""} onClick={() => setQuickType("task")}>Задача</button><button className={quickType === "note" ? "selected" : ""} onClick={() => setQuickType("note")}>Заметка</button></div>
             <label className="field-label" htmlFor="quick-text">Что нужно записать?</label><textarea id="quick-text" className="text-field feature-textarea" value={quickText} onChange={(event) => setQuickText(event.target.value)} placeholder={quickType === "task" ? "Например, отправить преподавателю лабораторную" : "Идея, мысль или то, что нельзя забыть"} maxLength={500} />
+            <button type="button" className={voiceListening ? "sync-retry active" : "sync-retry"} onClick={toggleVoiceCapture}><>{voiceListening ? <MicOff size={16} /> : <Mic size={16} />}{voiceListening ? "Остановить диктовку" : "Продиктовать голосом"}</></button>
+            {voiceMessage && <p className="settings-footnote" aria-live="polite">{voiceMessage}</p>}
             {quickType === "task" && <><div className="form-grid"><div><label className="field-label" htmlFor="quick-due">Срок</label><input id="quick-due" className="text-field" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div><div><label className="field-label" htmlFor="quick-space">Пространство</label><select id="quick-space" className="text-field" value={quickSpace} onChange={(event) => setQuickSpace(event.target.value as typeof quickSpace)}><option value="personal">Личное</option><option value="study">Учёба</option><option value="work">Работа</option></select></div></div></>}
             <button className="primary-button" onClick={saveQuickCapture} disabled={!quickText.trim()}><Plus size={15} /> {quickType === "task" ? "Добавить задачу" : "Сохранить заметку"}</button>
           </section>}
