@@ -97,7 +97,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
         {completed ? <Check size={16} /> : <Circle size={19} />}
       </button>
       <div className="task-copy">
-        <div className="task-title">{task.title}</div>
+        <div className="task-title">{task.title}</div>{task.desc && <div className="task-description">{task.desc}</div>}
         <div className="task-meta">
           <span className={late ? "late" : ""}>{dueLabel(task.due)}</span>
           <span className="meta-dot" />
@@ -115,6 +115,7 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
   const [taskDue, setTaskDue] = useState(todayKey());
   const [taskCategory, setTaskCategory] = useState("Личные дела");
   const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
@@ -248,16 +249,17 @@ function App() {
     const title = taskTitle.trim();
     if (!title) return;
     if (editingTaskId) {
-      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory } : task) }));
+      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory } : task) }));
     } else {
-      const task: MydayTask = { id: uid(), title, desc: "", space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
+      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
       updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
     }
-    setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
+    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
   };
   const openTaskEditor = (task: MydayTask) => {
     setEditingTaskId(task.id);
     setTaskTitle(task.title);
+    setTaskDescription(String(task.desc || ""));
     setTaskDue(String(task.due || ""));
     setTaskPriority(Number(task.prio || 0));
     setTaskSpace(task.space || "personal");
@@ -624,7 +626,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -675,8 +677,10 @@ function App() {
         </motion.div>}
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
           <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2>{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => setShowTaskForm(false)}><X size={19} /></button></div>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2>{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" autoFocus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
+            <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
+            <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
             <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
             <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>
