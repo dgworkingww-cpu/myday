@@ -120,6 +120,7 @@ function App() {
   const [taskCategory, setTaskCategory] = useState("Личные дела");
   const [taskSpace, setTaskSpace] = useState<"personal" | "study" | "work">("personal");
   const [taskPriority, setTaskPriority] = useState(1);
+  const [taskRepeat, setTaskRepeat] = useState("");
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [taskSpaceFilter, setTaskSpaceFilter] = useState<"all" | "personal" | "study" | "work">("all");
   const [taskCategoryFilter, setTaskCategoryFilter] = useState("all");
@@ -249,12 +250,12 @@ function App() {
     const title = taskTitle.trim();
     if (!title) return;
     if (editingTaskId) {
-      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory } : task) }));
+      updateProfile((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTaskId ? { ...task, title, desc: taskDescription.trim(), due: taskDue, prio: taskPriority, space: taskSpace, cat: taskCategory, repeat: taskRepeat } : task) }));
     } else {
-      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, status: 0 };
+      const task: MydayTask = { id: uid(), title, desc: taskDescription.trim(), space: taskSpace, cat: taskCategory, due: taskDue, prio: taskPriority, repeat: taskRepeat, status: 0 };
       updateProfile((current) => ({ ...current, tasks: [task, ...current.tasks] }));
     }
-    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
+    setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setEditingTaskId(null); setShowTaskForm(false); setActiveTab("tasks");
   };
   const openTaskEditor = (task: MydayTask) => {
     setEditingTaskId(task.id);
@@ -262,14 +263,33 @@ function App() {
     setTaskDescription(String(task.desc || ""));
     setTaskDue(String(task.due || ""));
     setTaskPriority(Number(task.prio || 0));
+    setTaskRepeat(String(task.repeat || ""));
     setTaskSpace(task.space || "personal");
     setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
     setShowTaskForm(true);
   };
-  const toggleTask = (id: string) => updateProfile((current) => ({
-    ...current,
-    tasks: current.tasks.map((task) => task.id === id ? { ...task, status: task.status === 2 ? 0 : 2 } : task),
-  }));
+  const toggleTask = (id: string) => updateProfile((current) => {
+    const target = current.tasks.find((task) => task.id === id);
+    if (!target) return current;
+    if (target.status === 2) {
+      return {
+        ...current,
+        tasks: current.tasks.map((task) => task.id === id ? { ...task, status: 0, doneAt: "" } : task),
+        done: current.done.filter((entry) => entry !== target.doneAt),
+      };
+    }
+    const completed = { ...target, status: 2, doneAt: todayKey() };
+    const repeat = String(target.repeat || "");
+    let nextTasks = current.tasks.map((task) => task.id === id ? completed : task);
+    if (repeat === "d" || repeat === "w" || repeat === "m") {
+      const nextDate = new Date(String(target.due || todayKey()) + "T12:00:00");
+      if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
+      if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
+      if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
+      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate) }];
+    }
+    return { ...current, tasks: nextTasks, done: [...current.done, todayKey()] };
+  });
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
   const saveEvent = () => {
@@ -626,7 +646,7 @@ function App() {
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
         <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
+          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
@@ -682,6 +702,7 @@ function App() {
             <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
             <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+            <label className="field-label" htmlFor="task-repeat">Повтор</label><select id="task-repeat" className="text-field" value={taskRepeat} onChange={(event) => setTaskRepeat(event.target.value)}><option value="">Не повторять</option><option value="d">Каждый день</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option></select>
             <label className="field-label" htmlFor="task-space">Пространство</label><select id="task-space" className="text-field" value={taskSpace} onChange={(event) => { const value = event.target.value as typeof taskSpace; setTaskSpace(value); setTaskCategory(value === "study" ? "Учёба" : value === "work" ? "Работа и проекты" : "Личные дела"); }}><option value="personal">Личные дела</option><option value="study">Учёба</option><option value="work">Работа</option></select>
             <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>
           </motion.form>
