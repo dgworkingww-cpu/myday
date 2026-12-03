@@ -28,7 +28,7 @@ Deno.serve(async (req: Request) => {
     if (contentLength > MAX_PDF_BYTES) return json({ error: "PDF больше 20 МБ." }, 413);
     const reader = req.body?.getReader();
     if (!reader) return json({ error: "PDF пустой." }, 400);
-    const chunks: Uint8Array[] = [];
+    const byteChunks: Uint8Array[] = [];
     let totalBytes = 0;
     while (true) {
       const part = await reader.read();
@@ -38,12 +38,12 @@ Deno.serve(async (req: Request) => {
         await reader.cancel();
         return json({ error: "PDF больше 20 МБ." }, 413);
       }
-      chunks.push(part.value);
+      byteChunks.push(part.value);
     }
     if (!totalBytes) return json({ error: "PDF пустой." }, 400);
     const bytes = new Uint8Array(totalBytes);
     let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    for (const chunk of byteChunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
 
     const isPdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
     const warnings: string[] = [];
