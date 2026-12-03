@@ -109,8 +109,8 @@ Deno.test("group normalization supports unrelated university naming conventions"
   equal(normalizeGroupCode("ПИб-101"), "пиб-101", "long prefix and three-digit group");
   equal(normalizeGroupCode("ПИб 101"), "пиб-101", "long prefix with spaces");
   equal(normalizeGroupCode("МТ-302"), "мт-302", "technical college group");
-  equal(normalizeGroupCode("09.03.03-ИВТ-21"), "9-3-3-ивт-21", "program and group code");
-  equal(normalizeGroupCode("09 03 03 / ИВТ 21"), "9-3-3-ивт-21", "program and group punctuation variants");
+  equal(normalizeGroupCode("09.03.03-ИВТ-21"), "09-03-03-ивт-21", "program and group code");
+  equal(normalizeGroupCode("09 03 03 / ИВТ 21"), "09-03-03-ивт-21", "program and group punctuation variants");
   equal(normalizeGroupCode("24 ИБО 3"), "24.3", "legacy YarGAU alias");
   equal(normalizeGroupCode("24.3"), "24.3", "legacy numeric alias");
   if (normalizeGroupCode("БИ-23") === normalizeGroupCode("МТ-23")) {
