@@ -124,10 +124,14 @@ async function waitForServer(child) {
     await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
     await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
+    const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (taskTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
+    const scheduleTouchTargets = await page.locator(".schedule-space-switch button, .schedule-delete").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (scheduleTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Schedule action touch target is smaller than 44px: " + JSON.stringify(scheduleTouchTargets));
     await page.getByText("Подготовить лабораторную").waitFor();
     await page.getByText("08:30").waitFor();
 
@@ -290,6 +294,8 @@ async function waitForServer(child) {
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    const settingsTouchTargets = await page.locator(".sync-retry, .settings-toggle, .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (settingsTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
     await page.getByRole("button", { name: "Тёмная" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     await page.getByRole("button", { name: "Светлая" }).click();
