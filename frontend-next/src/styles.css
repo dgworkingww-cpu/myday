@@ -316,3 +316,183 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .subtask-editor-row > span.subtask-done { color: var(--muted); text-decoration: line-through; }
 .subtask-editor-row .quiet-icon { width: 44px; height: 44px; }
 .sync-retry.active { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+
+
+/* MYDAY 2.0 design system: one type scale, aligned controls, quiet surfaces */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --control-height: 48px;
+  --surface-border: color-mix(in srgb, var(--ink) 8%, transparent);
+  --shadow-card: 0 5px 20px rgba(32, 34, 27, .045);
+}
+:root[data-theme="dark"] {
+  --surface-border: rgba(240, 238, 230, .09);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, .14);
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-ui);
+  font-synthesis: none;
+}
+body { font-size: 14px; line-height: 1.45; }
+h1, h2, h3, h4, p, strong, small, label, button, input, select, textarea, span {
+  font-family: var(--font-ui);
+}
+.page-heading h1 {
+  font-size: clamp(30px, 8vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.section-heading h2, .modal-head h2, .hero-card h2, .empty-panel h3,
+.calendar-head strong, .hero-stats strong, .task-summary strong, .schedule-day strong {
+  font-family: var(--font-ui);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.wordmark-mark { font-family: var(--font-ui); font-weight: 750; letter-spacing: -.08em; }
+.hero-card::after { opacity: .28; }
+.hero-card { box-shadow: none; border-radius: 20px; }
+.content-panel, .screen-stack { gap: 20px; }
+.section-block { gap: 11px; }
+.section-heading h2 { font-size: 19px; }
+.section-heading p, .page-heading p { font-size: 12px; }
+.date-label, .hero-overline, .modal-kicker { font-size: 10px; letter-spacing: .075em; }
+.hero-stats strong, .task-summary strong { font-size: 21px; }
+.hero-stats span, .task-summary span { font-size: 10px; }
+.task-card, .event-row, .settings-card, .calendar-card, .schedule-entry,
+.subject-row, .feature-tile, .task-summary > div {
+  border-color: var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.settings-card { gap: 12px; padding: 16px; }
+.task-card { padding: 11px 12px; }
+.event-row, .schedule-entry { padding: 12px; }
+.feature-tile { min-height: 64px; }
+.quiet-empty, .empty-panel { border-radius: var(--radius-card); }
+.task-title, .lesson-content strong, .event-row strong, .schedule-entry-copy strong,
+.feature-copy strong, .subject-row strong, .settings-title strong { font-size: 13px; }
+.task-meta, .lesson-content span, .event-row span, .schedule-entry-copy span,
+.feature-copy small, .settings-title span:not(.sync-indicator),
+.settings-footnote, .migration-caption, .modal-hint { font-size: 11px; }
+.field-label { margin: 15px 0 7px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.text-field, input.text-field, select.text-field, textarea.text-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height);
+  padding: 0 13px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.25;
+  box-shadow: none;
+}
+textarea.text-field { min-height: 88px; padding-top: 12px; padding-bottom: 12px; }
+input[type="date"].text-field, input[type="time"].text-field,
+input[type="number"].text-field, select.text-field {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 10px;
+  text-align: left;
+  text-align-last: left;
+  overflow: hidden;
+  color-scheme: light;
+}
+:root[data-theme="dark"] input[type="date"].text-field,
+:root[data-theme="dark"] input[type="time"].text-field,
+:root[data-theme="dark"] input[type="number"].text-field,
+:root[data-theme="dark"] select.text-field { color-scheme: dark; }
+input[type="date"].text-field::-webkit-date-and-time-value,
+input[type="time"].text-field::-webkit-date-and-time-value {
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+}
+input[type="date"].text-field::-webkit-calendar-picker-indicator,
+input[type="time"].text-field::-webkit-calendar-picker-indicator { flex: 0 0 auto; margin: 0; opacity: .72; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; align-items: end; }
+.form-grid > div { min-width: 0; width: 100%; }
+.form-grid .field-label { min-height: 17px; }
+.form-grid > * { min-width: 0; }
+.task-modal, .search-modal {
+  width: min(100%, 520px);
+  padding: 12px 20px calc(22px + var(--safe-bottom));
+  border-radius: 22px 22px 18px 18px;
+  overscroll-behavior: contain;
+}
+.modal-backdrop { padding: 10px; }
+.modal-head { margin-bottom: 16px; }
+.modal-head h2 { font-size: 22px; }
+.modal-submit { min-height: 50px; border-radius: 14px; font-size: 14px; }
+.primary-button, .sync-retry { min-height: 46px; font-size: 13px; }
+.filter-row button, .schedule-space-switch button, .theme-option { font-size: 12px; }
+.nav-item span { font-size: 11px; }
+.bottom-nav { border-color: var(--surface-border); box-shadow: 0 5px 22px rgba(32,34,27,.09); }
+.icon-button, .quiet-icon { border-radius: 12px; }
+.schedule-day { border-radius: 12px; }
+.schedule-day span { font-size: 10px; }
+.schedule-day strong { font-size: 16px; }
+.task-description { font-size: 12px; }
+.feature-field { font-size: 12px; }
+.feature-back { font-size: 13px; }
+.modal-kicker { font-weight: 650; }
+input, select, textarea { accent-color: var(--accent-strong); }
+button, .task-card, .event-row, .schedule-entry, .feature-tile, .subject-row,
+.settings-card, .calendar-day, .schedule-day, .nav-item, .icon-button, .quiet-icon,
+.primary-button, .sync-retry, .text-field {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s cubic-bezier(.2,.8,.2,1), opacity .18s ease;
+}
+button:active { transform: scale(.975); }
+.primary-button:active, .add-button:active { transform: scale(.97); }
+.task-card:active, .feature-tile:active { transform: translateY(1px); }
+.text-field:focus, .text-field:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--surface-border));
+  outline: 3px solid color-mix(in srgb, var(--accent) 13%, transparent);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .task-card:hover, .event-row:hover, .schedule-entry:hover, .feature-tile:hover,
+  .subject-row:hover { border-color: color-mix(in srgb, var(--accent) 24%, var(--surface-border)); }
+  .primary-button:hover, .sync-retry:hover { filter: brightness(1.035); }
+}
+@keyframes myday-soft-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.task-list > *, .event-list > *, .schedule-entry-list > *, .subject-list > * {
+  animation: myday-soft-enter .22s ease both;
+}
+.task-list > :nth-child(2), .event-list > :nth-child(2), .schedule-entry-list > :nth-child(2), .subject-list > :nth-child(2) { animation-delay: 25ms; }
+.task-list > :nth-child(3), .event-list > :nth-child(3), .schedule-entry-list > :nth-child(3), .subject-list > :nth-child(3) { animation-delay: 45ms; }
+@media (max-width: 420px) {
+  .app-shell { padding-right: 16px; padding-left: 16px; }
+  .task-modal { padding-right: 16px; padding-left: 16px; }
+  .form-grid:has(input[type="date"]), .form-grid:has(input[type="time"]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .form-grid:has(input[type="date"]) > div,
+  .form-grid:has(input[type="time"]) > div { width: 100%; }
+  .form-grid .field-label { min-height: 0; }
+  .page-heading { gap: 10px; margin-bottom: 20px; }
+  .page-heading h1 { font-size: 32px; }
+  .bottom-nav { right: 8px; left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
