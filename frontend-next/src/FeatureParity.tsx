@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap } from "lucide-react";
 import { workForDate } from "./domain/schedule";
 import { normalizeProfile, type MydayLesson, type MydayProfile, type MydayTask } from "./types/profile";
@@ -14,7 +14,43 @@ const today = () => keyOf(new Date());
 const uid = () => globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2, 11);
 const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 const patternKinds: Record<string, string> = { "Д": "day", "Н": "night", "О": "recovery", "В": "off", "Р": "work" };
-const kindLabels: Record<string, string> = { day: "Дневная смена", night: "Ночная смена", recovery: "Отсыпной", off: "Выходной", work: "Рабочая смена" };
+const startOfWeek = (date: Date) => { const value = new Date(date); value.setHours(12, 0, 0, 0); value.setDate(value.getDate() - ((value.getDay() + 6) % 7)); return keyOf(value); };
+const isoWeek = (date: Date) => { const value = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())); const day = value.getUTCDay() || 7; value.setUTCDate(value.getUTCDate() + 4 - day); return Math.ceil(((value.getTime() - Date.UTC(value.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7); };
+function studyWeekFor(profile: MydayProfile, date: Date): "odd" | "even" {
+  const anchor = String(profile.settings.weekAnchor || startOfWeek(new Date()));
+  const base = String(profile.settings.weekAnchorType || (((isoWeek(new Date()) + Number(profile.settings.shift || 0)) % 2) === 1 ? "odd" : "even"));
+  const [ay, am, ad] = anchor.split("-").map(Number);
+  const [by, bm, bd] = startOfWeek(date).split("-").map(Number);
+  const weeks = Math.floor((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 604800000);
+  return ((base === "odd" ? 0 : 1) + weeks % 2 + 2) % 2 === 0 ? "odd" : "even";
+}
+function lessonsForDate(profile: MydayProfile, key: string): MydayLesson[] {
+  const date = new Date(key + "T12:00:00"), day = String(date.getDay()), mode = String(profile.scheduleConfig.studyMode || "alternating");
+  let base: MydayLesson[] = [];
+  if (mode === "fixed") base = [...(profile.sched.fixed[day] || [])];
+  else if (mode === "dates") base = [...((profile.sched.dates[key] || {})[day] || [])];
+  else if (mode === "cycle") {
+    const anchor = String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || startOfWeek(date));
+    const [ay, am, ad] = anchor.split("-").map(Number), [by, bm, bd] = startOfWeek(date).split("-").map(Number);
+    const weeks = Math.floor((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 604800000);
+    const length = Math.max(2, Math.min(4, Number(profile.scheduleConfig.cycleWeeks) || 2));
+    const index = String(((weeks % length) + length) % length);
+    base = [...((profile.sched.cycle[index] || {})[day] || [])];
+  } else {
+    const week = studyWeekFor(profile, date);
+    base = [...(mode === "hybrid" ? profile.sched.fixed[day] || [] : []), ...(profile.sched[week][day] || [])];
+  }
+  const changes = profile.exc.filter((entry) => entry.date === key);
+  const updated = base.map((lesson) => {
+    const change = changes.find((entry) => entry.lid === lesson.id);
+    if (!change) return lesson;
+    return change.type === "cancel" ? null : { ...lesson, ...((change.o && typeof change.o === "object" ? change.o : {}) as object) };
+  }).filter(Boolean) as MydayLesson[];
+  changes.filter((entry) => entry.type === "add").forEach((entry) => updated.push({ id: String(entry.id || uid()), ...((entry.o && typeof entry.o === "object" ? entry.o : {}) as object) } as MydayLesson));
+  const unique = new Map<string, MydayLesson>();
+  updated.forEach((lesson) => { const signature = [lesson.subj, lesson.s, lesson.e, lesson.room, lesson.teacher].map((value) => String(value || "").trim().toLowerCase()).join("|"); if (!unique.has(signature)) unique.set(signature, lesson); });
+  return [...unique.values()].sort((a, b) => a.s.localeCompare(b.s));
+}
 
 export default function FeatureParity({ profile, updateProfile, onOpenDocument }: Props) {
   const [page, setPage] = useState("home");
@@ -34,6 +70,10 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
 
   const patch = (fn: (current: MydayProfile) => MydayProfile) => updateProfile((current) => normalizeProfile(fn(current)));
   const currentShift = workForDate(profile, workDate)[0];
+  useEffect(() => {
+    const pattern = Array.isArray(profile.workConfig.pattern) ? profile.workConfig.pattern : ["work", "work", "off", "off"];
+    setPatternText(pattern.map((item) => { const kind = typeof item === "object" && item ? String((item as Record<string, unknown>).type || "") : String(item); return kind === "day" ? "Д" : kind === "night" ? "Н" : kind === "recovery" ? "О" : kind === "off" ? "В" : "Р"; }).join(""));
+  }, [profile.workConfig.pattern]);
   const nextDays = useMemo(() => Array.from({ length: 14 }, (_, index) => {
     const date = new Date(workDate + "T12:00:00");
     date.setDate(date.getDate() + index);
@@ -133,11 +173,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     setBulkText("");
   };
   const copyLessons = () => patch((current) => {
-    const sourceDate = new Date(bulkDate + "T12:00:00");
-    const day = sourceDate.getDay();
-    const mode = String(current.scheduleConfig.studyMode || "alternating");
-    const week = mode === "fixed" ? "fixed" : mode === "alternating" || mode === "hybrid" ? "odd" : "odd";
-    const source = mode === "dates" ? ((current.sched.dates[bulkDate] || {})[String(day)] || []) : mode === "cycle" ? ((current.sched.cycle["0"] || {})[String(day)] || []) : mode === "fixed" ? (current.sched.fixed[String(day)] || []) : (current.sched[week] as Record<string, MydayLesson[]>)[String(day)] || [];
+    const source = lessonsForDate(current, bulkDate);
     const cloned = source.map((lesson) => ({ date: copyDate, id: uid(), type: "add", o: { subj: lesson.subj, s: lesson.s, e: lesson.e, room: lesson.room || "", teacher: lesson.teacher || "" } }));
     const currentTarget = current.exc.filter((entry) => entry.date === copyDate && entry.type === "add");
     const keys = new Set(currentTarget.map((entry) => {
@@ -160,6 +196,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     ["work", "Сменный график", "Цикл смен и выходных", BriefcaseBusiness],
     ["dashboard", "Главный экран", "Порядок дополнительных блоков", Settings2],
     ["week", "План недели", "Ближайшие семь дней", CalendarDays],
+    ["stats", "Статистика", "Прогресс по задачам и привычкам", Sparkles],
     ["university", "Университет", "Ссылки, преподаватели и заметки", GraduationCap],
     ["schedule", "Расписание списком", "Массовое добавление и копирование дня", ClipboardList],
     ["documents", "Документы", "Импорт PDF и фотографий", FileText],
@@ -212,15 +249,11 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h2>План недели</h2><p>Пары, работа, задачи и события на семь дней</p></div></div>
             {Array.from({ length: 7 }, (_, index) => {
               const date = new Date(today() + "T12:00:00"); date.setDate(date.getDate() + index);
-              const key = keyOf(date), lessons = profile.sched, day = date.getDay();
+              const key = keyOf(date);
               const taskCount = profile.tasks.filter((task) => task.status !== 2 && task.due === key).length;
               const events = profile.events.filter((event) => event.date === key);
               const shift = workForDate(profile, key)[0];
-              const dayLessons = (() => {
-                const mode = String(profile.scheduleConfig.studyMode || "alternating");
-                const bucket = mode === "fixed" ? profile.sched.fixed : mode === "dates" ? (profile.sched.dates[key] || {}) : mode === "cycle" ? (profile.sched.cycle["0"] || {}) : profile.sched.odd;
-                return (bucket[String(day)] || []);
-              })();
+              const dayLessons = lessonsForDate(profile, key);
               return <div className="feature-week-day" key={key}><div><strong>{dayNames[day]} · {key.slice(8, 10)}.{key.slice(5, 7)}</strong><small>{dayLessons.length} пар · {taskCount} задач · {events.length} событий</small></div><span>{shift ? String(shift.subj) : "Без смены"}</span></div>;
             })}
           </section>}
@@ -237,6 +270,12 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <label className="field-label" htmlFor="copy-date">Куда копировать</label><input id="copy-date" className="text-field" type="date" value={copyDate} onChange={(event) => setCopyDate(event.target.value)} />
             <button className="sync-retry" onClick={copyLessons}>Копировать пары с даты выше</button>
             <p className="settings-footnote">Копирование добавляет занятия только на выбранную дату и не меняет исходный недельный шаблон.</p>
+          </section>}
+          {page === "stats" && <section className="settings-card">
+            <div className="section-heading"><div><h2>Статистика</h2><p>Спокойный обзор прогресса без лишней геймификации</p></div></div>
+            <div className="task-summary"><div><strong>{profile.tasks.filter((task) => task.status !== 2).length}</strong><span>задач в работе</span></div><div><strong>{profile.tasks.filter((task) => task.status === 2).length}</strong><span>выполнено</span></div><div><strong>{profile.habits.length}</strong><span>привычек</span></div></div>
+            <div className="feature-list">{profile.habits.map((habit, index) => { const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>; const marks = Object.values(log).filter(Boolean).length; return <div className="feature-row" key={String(habit.id || index)}><div className="feature-copy"><strong>{String(habit.name || "Привычка")}</strong><small>{marks} отметок</small></div></div>; })}</div>
+            <p className="settings-footnote">Выполненные задачи и отметки привычек сохраняются в общем профиле.</p>
           </section>}
           {page === "documents" && <section className="settings-card">
             <div className="section-heading"><div><h2>Документы и импорт</h2><p>Фотографии и PDF с подтверждением перед сохранением</p></div></div>
