@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2,
+  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
