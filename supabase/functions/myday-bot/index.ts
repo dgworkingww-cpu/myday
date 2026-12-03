@@ -3,7 +3,7 @@
 import { inferDate, inferTime, inferTimeRange, inferFollowUpTime, isCancellation, isDateOnlyReply, validDate, validTime } from "./language.ts";
 import { extractScheduleDocument } from "./document-parser.ts";
 import { applyScheduleImport, normalizeScheduleEntries } from "./schedule-parser.ts";
-import { buildMydayHelpText, buildMydayWelcomeKeyboard, buildMydayWelcomeText } from "./onboarding.ts";
+import { buildMydayHelpText, buildMydayReactPreviewKeyboard, buildMydayWelcomeKeyboard, buildMydayWelcomeText } from "./onboarding.ts";
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
@@ -481,6 +481,10 @@ async function handleText(chatId: number, userId: number, text: string) {
   }
   if (/^\/help(?:@[a-z0-9_]+)?(?:\s|$)/i.test(cmd)) {
     await send(chatId, buildMydayHelpText(), buildMydayWelcomeKeyboard());
+    return;
+  }
+  if (/^\/preview(?:@[a-z0-9_]+)?(?:\s|$)/i.test(cmd)) {
+    await send(chatId, "🧪 <b>Новая версия MYDAY</b>\n\nЭто отдельная React-сборка для проверки. Текущая версия приложения и основная кнопка бота не меняются. Данные профиля загружаются из того же облака MYDAY.", buildMydayReactPreviewKeyboard());
     return;
   }
   const p = await getProfile(userId);
