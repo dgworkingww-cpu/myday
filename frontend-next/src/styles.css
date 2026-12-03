@@ -45,9 +45,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .app-shell { width: min(100%, 590px); min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 0 22px calc(105px + var(--safe-bottom)); }
 .topbar { height: 66px; display: flex; align-items: center; justify-content: space-between; }
 .wordmark { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; color: var(--ink); background: transparent; font-size: 11px; font-weight: 800; letter-spacing: .17em; cursor: pointer; }
-.wordmark-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 10px; color: #fff; background: #456b53; font-family: Georgia, serif; font-size: 17px; font-weight: 500; letter-spacing: -.08em; }
+.wordmark-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #fff; background: #456b53; font-family: Georgia, serif; font-size: 17px; font-weight: 500; letter-spacing: -.08em; }
 .topbar-actions { display: flex; gap: 8px; }
-.icon-button, .quiet-icon { display: grid; place-items: center; flex: 0 0 auto; width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: color-mix(in srgb, var(--surface) 78%, transparent); cursor: pointer; }
+.icon-button, .quiet-icon { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: color-mix(in srgb, var(--surface) 78%, transparent); cursor: pointer; }
 .main-content { padding-top: 21px; }
 .date-label { color: var(--accent-strong); font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 9px 0 25px; }
@@ -92,11 +92,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .task-summary strong { color: var(--ink); font-family: Georgia, serif; font-size: 23px; font-weight: 500; }
 .task-summary span { color: var(--muted); font-size: 9px; }
 .filter-row { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 78%, transparent); }
-.filter-row button { flex: 1; min-height: 34px; border: 0; border-radius: 10px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 650; cursor: pointer; }
+.filter-row button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 650; cursor: pointer; }
 .filter-row button.selected { color: var(--accent-strong); background: var(--accent-soft); }
 .task-list { display: grid; gap: 8px; }
 .task-card { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 13px 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 3px 12px rgba(40,40,30,.018); }
-.task-check { display: grid; place-items: center; flex: 0 0 auto; width: 29px; height: 29px; padding: 0; border: 0; border-radius: 10px; color: #9b9e91; background: transparent; cursor: pointer; }
+.task-check { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; color: #9b9e91; background: transparent; cursor: pointer; }
 .task-check.checked { color: #fff; background: var(--accent); }
 .task-copy { flex: 1; min-width: 0; display: grid; gap: 5px; }
 .task-title { overflow-wrap: anywhere; color: var(--ink); font-size: 11px; font-weight: 650; line-height: 1.4; }
@@ -105,20 +105,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: #b5b6ab; }
 .late { color: var(--danger); }
 .priority { padding: 2px 6px; border-radius: 5px; color: var(--danger); background: color-mix(in srgb, var(--danger) 11%, transparent); }
-.delete-task { width: 30px; height: 30px; border: 0; opacity: .65; }
+.delete-task { width: 44px; height: 44px; border: 0; opacity: .65; }
 .empty-panel { display: grid; justify-items: center; padding: 30px 22px; border: 1px dashed var(--line); border-radius: 21px; background: color-mix(in srgb, var(--surface) 60%, transparent); text-align: center; }
 .empty-symbol { display: grid; place-items: center; width: 47px; height: 47px; margin-bottom: 12px; border-radius: 16px; color: var(--accent); background: var(--accent-soft); }
 .empty-panel h3 { margin: 0; color: var(--ink); font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
 .empty-panel p { max-width: 270px; margin: 8px 0 17px; color: var(--muted); font-size: 10px; line-height: 1.6; }
-.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 43px; padding: 0 17px; border: 0; border-radius: 14px; color: #fff; background: #456b53; font-size: 11px; font-weight: 700; cursor: pointer; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 17px; border: 0; border-radius: 14px; color: #fff; background: #456b53; font-size: 11px; font-weight: 700; cursor: pointer; }
 .primary-button:disabled { opacity: .45; cursor: not-allowed; }
 .calendar-card { padding: 17px 15px 15px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); box-shadow: var(--shadow); }
 .calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
 .calendar-head strong { color: var(--ink); font-family: Georgia, serif; font-size: 17px; font-weight: 500; text-transform: capitalize; }
-.calendar-head .quiet-icon { width: 32px; height: 32px; border: 0; }
+.calendar-head .quiet-icon { width: 44px; height: 44px; border: 0; }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px 2px; }
 .calendar-weekday { padding: 4px 0 7px; color: var(--muted); font-size: 9px; text-align: center; }
-.calendar-day { position: relative; display: grid; place-items: center; min-width: 0; height: 39px; border: 0; border-radius: 12px; color: var(--ink); background: transparent; font-size: 11px; cursor: pointer; }
+.calendar-day { position: relative; display: grid; place-items: center; min-width: 0; height: 44px; border: 0; border-radius: 12px; color: var(--ink); background: transparent; font-size: 11px; cursor: pointer; }
 .calendar-day.today { box-shadow: inset 0 0 0 1px var(--accent); }
 .calendar-day.selected { color: #fff; background: var(--accent); }
 .calendar-day i { position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
@@ -163,7 +163,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .modal-submit { width: 100%; margin-top: 22px; }
 .search-modal { align-self: flex-start; margin-top: min(15vh, 100px); border-radius: 23px; padding-top: 19px; }
 .search-results { display: grid; gap: 5px; margin-top: 13px; }
-.search-results button { display: flex; align-items: center; gap: 10px; padding: 11px; border: 0; border-radius: 12px; color: var(--accent); background: var(--bg); text-align: left; cursor: pointer; }
+.search-results button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 11px; border: 0; border-radius: 12px; color: var(--accent); background: var(--bg); text-align: left; cursor: pointer; }
 .search-results button span { display: grid; gap: 3px; min-width: 0; }
 .search-results strong { overflow: hidden; color: var(--ink); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .search-results small, .search-results p { color: var(--muted); font-size: 9px; }
@@ -181,3 +181,49 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.sync-retry { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--accent-strong); background: color-mix(in srgb, var(--accent-soft) 65%, transparent); font-size: 10px; font-weight: 650; cursor: pointer; }
+.sync-retry:disabled { opacity: .55; cursor: wait; }
+
+.schedule-space-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; border-radius: 15px; background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.schedule-space-switch button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 11px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; }
+.schedule-space-switch button.active { color: var(--accent-strong); background: var(--accent-soft); }
+.schedule-day-strip { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 5px; }
+.schedule-day { display: grid; justify-items: center; gap: 5px; min-width: 0; min-height: 67px; padding: 8px 2px 6px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); background: var(--surface); cursor: pointer; }
+.schedule-day span { font-size: 9px; }
+.schedule-day strong { color: var(--ink); font-family: Georgia, serif; font-size: 17px; font-weight: 500; }
+.schedule-day i { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.schedule-day i.has-items { background: var(--accent); }
+.schedule-day.active { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent-strong); background: var(--accent-soft); }
+.schedule-day.active strong { color: var(--accent-strong); }
+.week-filter button { font-size: 9px; }
+.schedule-entry-list { display: grid; gap: 8px; }
+.schedule-entry { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 10px 12px 13px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.schedule-entry-time { display: grid; flex: 0 0 43px; gap: 3px; font-variant-numeric: tabular-nums; }
+.schedule-entry-time strong { color: var(--ink); font-size: 11px; }
+.schedule-entry-time span { color: var(--muted); font-size: 9px; }
+.schedule-entry-copy { display: grid; flex: 1; min-width: 0; gap: 4px; }
+.schedule-entry-copy strong { overflow-wrap: anywhere; color: var(--ink); font-size: 11px; font-weight: 650; line-height: 1.4; }
+.schedule-entry-copy span { overflow-wrap: anywhere; color: var(--muted); font-size: 9px; line-height: 1.4; }
+.schedule-delete { width: 44px; height: 44px; border: 0; }
+.repeat-choice { display: flex; align-items: flex-start; gap: 10px; margin-top: 15px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); cursor: pointer; }
+.repeat-choice input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+.repeat-choice span { display: grid; gap: 4px; }
+.repeat-choice strong { color: var(--ink); font-size: 10px; }
+.repeat-choice small, .modal-hint { color: var(--muted); font-size: 9px; line-height: 1.5; }
+.modal-hint { margin: 13px 0 0; }
+@media (max-width: 360px) {
+  .schedule-day { min-height: 61px; }
+  .schedule-day strong { font-size: 15px; }
+}
+
+.calendar-actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+@media (max-width: 360px) { .calendar-actions { gap: 7px; } .calendar-actions .text-action { font-size: 9px; } }
+
+.settings-toggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.settings-toggle span { display: grid; gap: 3px; min-width: 0; }
+.settings-toggle strong { color: var(--ink); font-size: 10px; font-weight: 650; }
+.settings-toggle small { color: var(--muted); font-size: 9px; line-height: 1.4; }
+.settings-toggle input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.backup-import { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--accent-strong); background: var(--bg); font-size: 10px; font-weight: 650; cursor: pointer; }
+.backup-import input { max-width: 55%; color: var(--muted); font-size: 9px; }

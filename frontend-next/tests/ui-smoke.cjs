@@ -1,0 +1,345 @@
+const { spawn } = require("node:child_process");
+const { chromium, webkit } = require("playwright");
+
+const port = process.env.BROWSER === "webkit" ? 4176 : 4175;
+const baseUrl = "http://127.0.0.1:" + port;
+let previewOutput = "";
+const userId = 42424242;
+const cloudUrl = "https://rzgsctbvgzerqizfjhuq.supabase.co/functions/v1/myday-sync";
+const pad = (n) => String(n).padStart(2, "0");
+const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const weekStart = (d) => {
+  const x = new Date(d);
+  x.setHours(12, 0, 0, 0);
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+  return key(x);
+};
+
+async function waitForCondition(predicate, message) {
+  for (let i = 0; i < 60; i += 1) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error(message);
+}
+
+async function waitForServer(child) {
+  for (let i = 0; i < 80; i += 1) {
+    if (child.exitCode !== null) throw new Error("Vite preview exited before starting. Output: " + previewOutput);
+    try {
+      const response = await fetch(baseUrl + "/myday/next/");
+      if (response.ok) return;
+    } catch { /* wait for preview server */ }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error("Vite preview did not start");
+}
+
+(async () => {
+  const today = new Date();
+  const day = String(today.getDay());
+  const todayKey = key(today);
+  const remoteData = {
+    v: 2,
+    settings: {
+      theme: "light", morning: "07:30", timezone: "Europe/Moscow", shift: 0,
+      notif: true, hwDelay: 60, weekAnchor: weekStart(today), weekAnchorType: "odd",
+      notifications: { study: true, work: true, personal: true, updates: true },
+    },
+    uni: {},
+    sched: {
+      odd: { [day]: [{ id: "seed-lesson", subj: "Теплотехника", s: "08:30", e: "10:00", room: "214" }] },
+      even: { [day]: [{ id: "seed-even-lesson", subj: "Тракторы и автомобили", s: "10:15", e: "11:45", room: "105" }] },
+      work: {}, workDates: {}, fixed: {}, cycle: {}, dates: {},
+    },
+    scheduleConfig: { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" },
+    workConfig: { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} },
+    tasks: [{ id: "from-bot", title: "Задача из Telegram", desc: "", space: "personal", cat: "Личные дела", due: todayKey, prio: 1, status: 0 }],
+    inbox: [], fired: {}, done: [], habits: [],
+    subjects: [{ id: "subject-1", name: "Теплотехника" }],
+    hw: [{ id: "homework-1", subj: "subject-1", title: "Подготовить лабораторную", due: todayKey, status: 0 }],
+    exc: [],
+    events: [{ id: "event-1", title: "Контрольная", date: todayKey, time: "13:00", type: "Событие" }],
+  };
+  let revision = 4;
+  const cloudActions = [];
+  const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+    cwd: __dirname + "/..", stdio: ["ignore", "pipe", "pipe"],
+  });
+  preview.stdout.on("data", (chunk) => { previewOutput += chunk.toString(); });
+  preview.stderr.on("data", (chunk) => { previewOutput += chunk.toString(); });
+  const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
+  const browser = await browserType.launch({ headless: true });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  const page = await context.newPage();
+  // Keep the reminder smoke test independent of the CI runner timezone and wall clock.
+  await page.clock.setFixedTime(new Date(today.getFullYear(), today.getMonth(), today.getDate(), 15, 30));
+  await page.addInitScript(() => {
+    window.__mydayNotifications = [];
+    class MockNotification {
+      static permission = "granted";
+      constructor(title, options) { window.__mydayNotifications.push({ title, body: options?.body || "" }); }
+      static requestPermission() { return Promise.resolve("granted"); }
+    }
+    Object.defineProperty(window, "Notification", { configurable: true, value: MockNotification });
+  });
+  const pageErrors = [], consoleErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
+
+  try {
+    await waitForServer(preview);
+    await page.route("**/backend-config.js", (route) => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      body: 'window.MYDAY_CONFIG={supabaseUrl:"https://rzgsctbvgzerqizfjhuq.supabase.co",supabaseAnonKey:"test-publishable-key",edgeFunctionName:"myday-sync"};',
+    }));
+    await page.route("https://telegram.org/**", (route) => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      body: 'window.Telegram={WebApp:{initData:"signed-test-init-data",initDataUnsafe:{user:{id:42424242}},colorScheme:"light",ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},onEvent(){},offEvent(){}}};',
+    }));
+    await page.route(cloudUrl, async (route) => {
+      if (route.request().method() === "OPTIONS") {
+        return route.fulfill({ status: 200, headers: {
+          "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "content-type, apikey",
+        }});
+      }
+      const body = route.request().postDataJSON();
+      cloudActions.push(body.action);
+      if (body.action === "load") {
+        return route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ data: remoteData, revision }) });
+      }
+      if (body.action === "save") {
+        if (Number(body.expectedRevision) !== revision) {
+          return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ conflict: true, data: remoteData, revision }) });
+        }
+        for (const name of Object.keys(remoteData)) delete remoteData[name];
+        Object.assign(remoteData, JSON.parse(JSON.stringify(body.data)));
+        revision += 1;
+        return route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, revision }) });
+      }
+      return route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "Unknown action" }) });
+    });
+
+    await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
+    await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
+    const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (taskTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
+    await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
+    await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
+    await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await page.getByText("Теплотехника", { exact: true }).first().waitFor();
+    const scheduleTouchTargets = await page.locator(".schedule-space-switch button, .schedule-delete").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (scheduleTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Schedule action touch target is smaller than 44px: " + JSON.stringify(scheduleTouchTargets));
+    await page.getByText("Подготовить лабораторную").waitFor();
+    await page.getByText("08:30").waitFor();
+
+    await page.getByRole("button", { name: "Изменить пару только на " + todayKey }).first().click();
+    await page.locator("#schedule-start").fill("08:45");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson" && item.type === "mod" && item.o?.s === "08:45"), "One-day lesson edit did not synchronize");
+    await page.getByText("08:45").waitFor();
+    await page.getByRole("button", { name: "Отменить пару только на " + todayKey }).first().click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson" && item.type === "cancel"), "One-day lesson cancellation did not synchronize");
+    await page.getByRole("button", { name: "Вернуть", exact: true }).click();
+    await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson"), "Restoring a cancelled lesson did not synchronize");
+    await page.getByText("08:30").waitFor();
+
+    await page.getByRole("button", { name: "На эту дату" }).click();
+    await page.locator("#schedule-title").fill("Тестовая дополнительная пара");
+    await page.locator("#schedule-start").fill("14:00");
+    await page.locator("#schedule-end").fill("15:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Тестовая дополнительная пара"), "One-day extra lesson did not synchronize");
+    await page.locator(".schedule-entry").filter({ hasText: "Тестовая дополнительная пара" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.exc.some((item) => item.date === todayKey && item.type === "add" && item.o?.subj === "Тестовая дополнительная пара"), "Removing one-day extra lesson did not synchronize");
+
+    await page.getByRole("button", { name: "На эту дату" }).click();
+    await page.getByRole("button", { name: "Закрыть" }).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Обычная пара после закрытия исключения");
+    await page.locator("#schedule-start").fill("15:00");
+    await page.locator("#schedule-end").fill("16:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Обычная пара после закрытия исключения"), "Closing an exception form did not reset the next regular lesson form");
+    await page.locator(".schedule-entry").filter({ hasText: "Обычная пара после закрытия исключения" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Обычная пара после закрытия исключения"), "Regular lesson after exception reset did not delete");
+
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Тестовая новая пара");
+    await page.locator("#schedule-start").fill("12:00");
+    await page.locator("#schedule-end").fill("13:30");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await page.waitForFunction(() => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return Object.values(profile.sched?.odd || {}).some((items) => Array.isArray(items) && items.some((item) => item.subj === "Тестовая новая пара"));
+    }, null, { timeout: 8000 });
+    await waitForCondition(() => remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "New study lesson was not synchronized into the active lower-week bucket");
+    await page.getByRole("button", { name: "Удалить запись" }).last().click();
+    await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "Study lesson deletion did not synchronize");
+
+    await page.locator(".schedule-space-switch button").nth(1).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Тестовая разовая смена");
+    await page.locator("#schedule-start").fill("17:00");
+    await page.locator("#schedule-end").fill("21:00");
+    if (await page.locator(".repeat-choice input").isChecked()) throw new Error("New work shift unexpectedly defaults to weekly repetition");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await page.waitForFunction((date) => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return (profile.sched?.workDates?.[date] || []).some((item) => item.subj === "Тестовая разовая смена");
+    }, todayKey, { timeout: 8000 });
+    await waitForCondition(() => remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift did not reach cloud profile");
+    if (Object.values(remoteData.sched.work || {}).flat().some((item) => item.subj === "Тестовая разовая смена")) throw new Error("One-off work shift leaked into weekly schedule");
+    await page.getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.workDates[todayKey]?.some((item) => item.subj === "Тестовая разовая смена"), "One-off work shift deletion did not synchronize");
+
+    await page.locator(".schedule-space-switch button").nth(0).click();
+    await page.getByRole("button", { name: "Добавить предмет" }).click();
+    await page.locator("#subject-name").fill("Тестовый предмет");
+    await page.getByRole("button", { name: "Сохранить предмет" }).click();
+    await page.getByText("Тестовый предмет", { exact: true }).waitFor();
+    await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "New subject did not synchronize to the cloud profile");
+
+    await page.getByRole("button", { name: "Добавить домашнее задание" }).click();
+    await page.locator("#homework-title").fill("Тестовое домашнее задание");
+    await page.locator("#homework-subject").selectOption({ label: "Тестовый предмет" });
+    await page.getByRole("button", { name: "Сохранить задание" }).click();
+    await page.getByText("Тестовое домашнее задание").waitFor();
+    await waitForCondition(() => remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "New homework did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Поиск" }).click();
+    await page.locator(".search-modal input").fill("Тестовое домашнее задание");
+    await page.locator(".search-results button").click();
+    await page.getByRole("heading", { name: "Учёба" }).waitFor();
+    await page.getByRole("button", { name: "Удалить предмет Тестовый предмет" }).click();
+    await waitForCondition(() => !remoteData.subjects.some((subject) => subject.name === "Тестовый предмет"), "Subject deletion did not synchronize to the cloud profile");
+    await waitForCondition(() => remoteData.hw.find((item) => item.title === "Тестовое домашнее задание")?.subj === "", "Deleting a subject orphaned or removed its homework");
+    await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
+    await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
+
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator("#study-mode").selectOption("hybrid");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
+    await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await page.getByRole("button", { name: "Постоянное", exact: true }).click();
+    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.locator("#schedule-title").fill("Постоянная пара для гибридного режима");
+    await page.locator("#schedule-start").fill("16:00");
+    await page.locator("#schedule-end").fill("17:00");
+    await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+    await waitForCondition(() => remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson was not saved to the fixed bucket");
+    await page.locator(".schedule-entry").filter({ hasText: "Постоянная пара для гибридного режима" }).getByRole("button", { name: "Удалить запись" }).click();
+    await waitForCondition(() => !remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson deletion targeted the wrong schedule bucket");
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator("#study-mode").selectOption("alternating");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Hybrid schedule mode did not return to alternating");
+    await page.locator("#study-mode").selectOption("cycle");
+    await page.locator("#cycle-weeks").selectOption("3");
+    await page.locator("#cycle-anchor").fill("2026-11-30");
+    await page.locator("#week-anchor").fill("2026-11-30");
+    await page.locator("#week-anchor-type").selectOption("odd");
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "cycle" && Number(remoteData.scheduleConfig.cycleWeeks) === 3 && remoteData.settings.weekAnchorType === "odd", "Study schedule preferences did not synchronize");
+    await page.locator("#study-mode").selectOption("alternating");
+    await page.locator("#cycle-anchor").count().then((count) => { if (count) return page.locator("#cycle-anchor").fill(""); });
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Study schedule mode did not return to alternating");
+
+    const backupDownloadPromise = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Скачать резервную копию" }).click();
+    const backupDownload = await backupDownloadPromise;
+    if (!backupDownload.suggestedFilename().startsWith("myday-backup-")) throw new Error("Backup export returned an unexpected filename");
+
+    page.on("dialog", (dialog) => { void dialog.accept(); });
+    const backupData = JSON.parse(JSON.stringify(remoteData));
+    backupData.settings.morning = "06:45";
+    await page.locator(".backup-import input").setInputFiles({
+      name: "myday-smoke-backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(backupData)),
+    });
+    await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
+
+    await page.locator(".bottom-nav .nav-item").nth(2).click();
+    await page.getByRole("button", { name: "Добавить задачу" }).click();
+    await page.locator("#task-title").fill("Задача из React smoke test");
+    await page.getByRole("button", { name: "Сохранить задачу" }).click();
+    await page.waitForFunction(() => {
+      const profile = JSON.parse(localStorage.getItem("myday2:user:42424242") || "{}");
+      return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
+    }, null, { timeout: 8000 });
+    await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Все", exact: true }).click();
+    const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
+    await smokeTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
+    await waitForCondition(() => remoteData.tasks.find((task) => task.title === "Задача из React smoke test")?.status === 2, "Task completion did not synchronize");
+    await page.getByRole("button", { name: "Готово", exact: true }).click();
+    await smokeTaskCard.getByRole("button", { name: "Удалить задачу" }).click();
+    await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "Task deletion did not synchronize");
+
+    await page.locator(".bottom-nav .nav-item").nth(1).click();
+    await page.getByText("Теплотехника", { exact: true }).waitFor();
+    await page.getByRole("button", { name: /Событие/ }).click();
+    await page.locator("#event-title").fill("Событие из React smoke test");
+    await page.locator("#event-time").fill("14:30");
+    await page.getByRole("button", { name: "Сохранить событие" }).click();
+    await page.getByText("Событие из React smoke test").waitFor();
+    await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Поиск" }).click();
+    await page.locator(".search-modal input").fill("Событие из React smoke test");
+    await page.locator(".search-results button").click();
+    await page.getByRole("heading", { name: "Календарь" }).waitFor();
+    await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
+    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
+
+    await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    const settingsTouchTargets = await page.locator(".sync-retry, .settings-toggle, .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (settingsTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
+    await page.getByRole("button", { name: "Тёмная" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    await page.getByRole("button", { name: "Светлая" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    const personalNotifications = page.locator(".settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");
+    await personalNotifications.uncheck();
+    await waitForCondition(() => remoteData.settings.notifications.personal === false, "Notification preference did not synchronize");
+    await personalNotifications.check();
+    await waitForCondition(() => remoteData.settings.notifications.personal === true, "Restored notification preference did not synchronize");
+    await page.getByRole("button", { name: "Разрешить уведомления" }).click();
+    await page.getByText(/Статус разрешения браузера: разрешено/).waitFor();
+    await page.getByRole("button", { name: "Разобрать документ" }).click();
+    await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
+    if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
+    await page.goBack();
+    await page.getByRole("heading", { name: "Твой день" }).waitFor();
+
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      const layout = await page.evaluate(() => {
+        const nav = document.querySelector(".bottom-nav");
+        const navRect = nav.getBoundingClientRect();
+        const buttons = [...nav.querySelectorAll("button")].map((button) => {
+          const rect = button.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+        });
+        return { width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, navLeft: navRect.left, navRight: navRect.right, buttons };
+      });
+      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 5 ||
+        layout.buttons.some((button) => button.left < layout.navLeft || button.right > layout.navRight || button.width < 40 || button.height < 42)) {
+        throw new Error("Responsive layout overflow/misalignment at " + width + "px: " + JSON.stringify(layout));
+      }
+    }
+
+    if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
+    console.log(JSON.stringify({ result: "passed", viewports: [320, 360, 390, 430], cloudActions, revision, tasks: remoteData.tasks.length }, null, 2));
+  } finally {
+    await context.close();
+    await browser.close();
+    if (preview.exitCode === null && preview.signalCode === null) {
+      const stopped = new Promise((resolve) => preview.once("close", resolve));
+      preview.kill("SIGTERM");
+      await Promise.race([stopped, new Promise((resolve) => setTimeout(resolve, 2500))]);
+      if (preview.exitCode === null && preview.signalCode === null) preview.kill("SIGKILL");
+    }
+  }
+})().catch((error) => { console.error(error); process.exitCode = 1; });
