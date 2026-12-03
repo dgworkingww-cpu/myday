@@ -72,6 +72,8 @@ async function waitForServer(child) {
   const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
+  // Keep the reminder smoke test independent of the CI runner timezone and wall clock.
+  await page.clock.setFixedTime(new Date(today.getFullYear(), today.getMonth(), today.getDate(), 15, 30));
   await page.addInitScript(() => {
     window.__mydayNotifications = [];
     class MockNotification {
