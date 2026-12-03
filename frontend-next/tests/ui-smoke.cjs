@@ -23,6 +23,23 @@ async function waitForCondition(predicate, message) {
   throw new Error(message);
 }
 
+async function assertModalFitsViewport(page, width, formName) {
+  const result = await page.locator(".modal-backdrop .task-modal").evaluate((modal) => {
+    const rect = modal.getBoundingClientRect();
+    const fields = [...modal.querySelectorAll('input[type="date"], input[type="time"], select, textarea')]
+      .filter((node) => node.getClientRects().length)
+      .map((node) => {
+        const r = node.getBoundingClientRect();
+        return { type: node.type || node.tagName.toLowerCase(), left: r.left, right: r.right, width: r.width, height: r.height };
+      });
+    return { left: rect.left, right: rect.right, width: rect.width, height: rect.height, fields };
+  });
+  if (result.left < -1 || result.right > width + 1 ||
+      result.fields.some((field) => field.left < -1 || field.right > width + 1 || field.width < 1)) {
+    throw new Error(formName + " modal/date-time control escapes viewport at " + width + "px: " + JSON.stringify(result));
+  }
+}
+
 async function waitForServer(child) {
   for (let i = 0; i < 80; i += 1) {
     if (child.exitCode !== null) throw new Error("Vite preview exited before starting. Output: " + previewOutput);
@@ -452,6 +469,57 @@ async function waitForServer(child) {
         layout.buttons.some((button) => button.left < layout.navLeft || button.right > layout.navRight || button.width < 40 || button.height < 42)) {
         throw new Error("Responsive layout overflow/misalignment at " + width + "px: " + JSON.stringify(layout));
       }
+
+      // Exercise every primary destination at every supported mobile width, not just
+      // the navigation shell. Catch clipped content and controls after tab changes.
+      const expectedHeadings = ["Твой день", "Календарь", "Задачи", "Учёба", "Настройки"];
+      for (let tab = 0; tab < expectedHeadings.length; tab += 1) {
+        await page.locator(".bottom-nav .nav-item").nth(tab).click();
+        await page.getByRole("heading", { name: expectedHeadings[tab], exact: true }).waitFor();
+        const tabLayout = await page.evaluate(() => {
+          const heading = document.querySelector("main h1");
+          const rect = heading?.getBoundingClientRect();
+          const visible = [...document.querySelectorAll("main input, main select, main textarea, main button")]
+            .filter((node) => node.getClientRects().length)
+            .map((node) => {
+              const r = node.getBoundingClientRect();
+              return { left: r.left, right: r.right, width: r.width, height: r.height };
+            });
+          return {
+            width: window.innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+            headingLeft: rect?.left ?? -1,
+            headingRight: rect?.right ?? window.innerWidth + 1,
+            controlsOutside: visible.filter((r) => r.left < -1 || r.right > window.innerWidth + 1),
+          };
+        });
+        if (tabLayout.scrollWidth > width + 1 || tabLayout.headingLeft < 0 ||
+            tabLayout.headingRight > width + 1 || tabLayout.controlsOutside.length) {
+          throw new Error("Tab layout overflow at " + width + "px in " + expectedHeadings[tab] + ": " + JSON.stringify(tabLayout));
+        }
+      }
+
+      // Check the three most-used date/time forms at narrow and regular phone sizes.
+      await page.locator(".bottom-nav .nav-item").nth(2).click();
+      await page.locator('.add-button[aria-label="Добавить задачу"]').click();
+      await page.locator(".modal-backdrop .task-modal").waitFor();
+      await assertModalFitsViewport(page, width, "task");
+      await page.locator('.modal-backdrop button[aria-label="Закрыть"]').click();
+      await page.locator(".modal-backdrop:has(#task-title)").waitFor({ state: "detached" });
+
+      await page.locator(".bottom-nav .nav-item").nth(1).click();
+      await page.getByRole("button", { name: /Событие/ }).click();
+      await page.locator(".modal-backdrop .task-modal").waitFor();
+      await assertModalFitsViewport(page, width, "event");
+      await page.locator('.modal-backdrop button[aria-label="Закрыть событие"]').click();
+      await page.locator(".modal-backdrop:has(#event-title)").waitFor({ state: "detached" });
+
+      await page.locator(".bottom-nav .nav-item").nth(3).click();
+      await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+      await page.locator(".modal-backdrop .task-modal").waitFor();
+      await assertModalFitsViewport(page, width, "schedule");
+      await page.locator('.modal-backdrop button[aria-label="Закрыть"]').click();
+      await page.locator(".modal-backdrop:has(#schedule-title)").waitFor({ state: "detached" });
     }
 
     if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
