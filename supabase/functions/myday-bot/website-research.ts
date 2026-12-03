@@ -24,8 +24,9 @@ function htmlText(html: string) {
     .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 async function fetchText(url: URL) {
-  let current = safePublicUrl(url.toString());
-  if (!current) throw new Error("Unsafe URL");
+  const initialUrl = safePublicUrl(url.toString());
+  if (!initialUrl) throw new Error("Unsafe URL");
+  let current: URL = initialUrl;
   let response: Response | null = null;
   for (let hop = 0; hop <= 5; hop++) {
     response = await fetch(current.toString(), {
@@ -34,11 +35,11 @@ async function fetchText(url: URL) {
       signal: AbortSignal.timeout(18000),
     });
     if (![301, 302, 303, 307, 308].includes(response.status)) break;
-    const location = response.headers.get("location");
+    const redirectLocation: string | null = response.headers.get("location");
     await response.body?.cancel();
-    const next = location ? safePublicUrl(location, current.toString()) : null;
-    if (!next) throw new Error("Unsafe redirect");
-    current = next;
+    const nextUrl: URL | null = redirectLocation ? safePublicUrl(redirectLocation, current.toString()) : null;
+    if (!nextUrl) throw new Error("Unsafe redirect");
+    current = nextUrl;
     response = null;
   }
   if (!response) throw new Error("Too many redirects");
