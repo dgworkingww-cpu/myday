@@ -443,15 +443,24 @@ window.close_ = function () {
 
 window.MYDAY_ADD_LESSON_TODAY = function () {
   const openLesson = function () {
+    const date = today();
+    const targetDate = new Date(date + 'T12:00:00');
     schedSpace = 'study';
-    if (window.MYDAY_LAB && typeof window.MYDAY_LAB.selectDate === 'function') window.MYDAY_LAB.selectDate(today());
-    else { sd = new Date().getDay(); st = wk(); }
+    sd = targetDate.getDay();
+    st = wk(targetDate);
+    if (window.MYDAY_LAB && typeof window.MYDAY_LAB.selectDate === 'function') {
+      window.MYDAY_LAB.selectDate(date);
+      // The schedule renderer may update shared selection state; pin the target day again
+      // before opening the editor so the save handler cannot write to a stale weekday.
+      sd = targetDate.getDay();
+      st = wk(targetDate);
+    }
     if (typeof window.lessonForm !== 'function') { toast('Форма добавления пары пока недоступна'); return; }
-    window.lessonForm(wk());
+    window.lessonForm(wk(targetDate));
   };
   if (document.querySelector('#ov')) {
     window.close_();
-    setTimeout(openLesson, 260);
+    setTimeout(openLesson, 300);
   } else openLesson();
 };
 window.addLessonToday = window.MYDAY_ADD_LESSON_TODAY;
