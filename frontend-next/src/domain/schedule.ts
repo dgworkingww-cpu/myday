@@ -14,8 +14,8 @@ function lessonKey(item: MydayLesson): string {
 
 export function workForDate(profile: MydayProfile, date: string): MydayLesson[] {
   const dated = profile.sched.workDates[date] || [];
-  const weekly = profile.sched.work[dayOf(date)] || [];
   const config = profile.workConfig || {};
+  const weekly = String(config.mode || "weekly") === "rotation" ? [] : profile.sched.work[dayOf(date)] || [];
   let generated: MydayLesson[] = [];
 
   if (String(config.mode || "weekly") === "rotation") {
