@@ -308,12 +308,18 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Сохранить событие" }).click();
     await page.getByText("Событие из React smoke test").waitFor();
     await waitForCondition(() => remoteData.events.some((event) => event.title === "Событие из React smoke test"), "New calendar event did not synchronize to the cloud profile");
+    await page.locator(".event-row").filter({ hasText: "Событие из React smoke test" }).getByRole("button", { name: "Изменить событие Событие из React smoke test" }).click();
+    await page.locator("#event-title").fill("Изменённое событие из React smoke test");
+    await page.locator("#event-note").fill("Описание события");
+    await page.locator("#event-end-time").fill("15:30");
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await waitForCondition(() => remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test" && event.note === "Описание события" && event.endTime === "15:30"), "Calendar event editing did not synchronize");
     await page.getByRole("button", { name: "Поиск" }).click();
-    await page.locator(".search-modal input").fill("Событие из React smoke test");
+    await page.locator(".search-modal input").fill("Изменённое событие из React smoke test");
     await page.locator(".search-results button").click();
     await page.getByRole("heading", { name: "Календарь" }).waitFor();
-    await page.getByRole("button", { name: "Удалить событие Событие из React smoke test" }).click();
-    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
+    await page.getByRole("button", { name: "Удалить событие Изменённое событие из React smoke test" }).click();
+    await waitForCondition(() => !remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
 
     // Restored legacy feature parity: habits, inbox, work rotation, dashboard, university and bulk schedule.
     await page.locator(".bottom-nav .nav-item").nth(4).click();
