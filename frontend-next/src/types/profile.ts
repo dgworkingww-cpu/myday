@@ -161,7 +161,7 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
   const notificationsChanged = Object.entries(defaultNotifications).some(([key, value]) =>
     settings.notifications[key] !== value);
   const dashboardChanged =
-    hasEntries(settings.dashboard) ||
+    (isRecord(settings.dashboard) && Object.keys(settings.dashboard).length > 0) ||
     JSON.stringify(settings.dashboardOrder || ["workShift", "habits", "notes"]) !== JSON.stringify(["workShift", "habits", "notes"]);
   const knownSettingsChanged =
     settings.theme !== "auto" || settings.morning !== "07:30" ||
