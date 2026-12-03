@@ -49,7 +49,7 @@ Deno.serve(async (req: Request) => {
       if (!response.ok) {
         const detail = (await response.text()).slice(0, 240);
         console.error("MYDAY profile load failed:", response.status, detail);
-        return json({ error: "Не удалось загрузить профиль из облака (HTTP " + response.status + "): " + detail }, 502);
+        return json({ error: "Не удалось загрузить профиль из облака. Повтори попытку чуть позже." }, 502);
       }
       const rows = await response.json();
       return json({ data: rows.length ? rows[0].data : null, revision: rows.length ? Number(rows[0].revision) : 0 });
@@ -74,7 +74,7 @@ Deno.serve(async (req: Request) => {
       if (!response.ok) {
         const detail = (await response.text()).slice(0, 240);
         console.error("MYDAY profile save failed:", response.status, detail);
-        return json({ error: "Не удалось сохранить профиль в облаке (HTTP " + response.status + "): " + detail }, 502);
+        return json({ error: "Не удалось сохранить изменения в облаке. Повтори попытку чуть позже." }, 502);
       }
       const rows = await response.json();
       const result = Array.isArray(rows) ? rows[0] : rows;
