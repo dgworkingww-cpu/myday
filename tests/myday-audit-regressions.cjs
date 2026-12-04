@@ -39,7 +39,7 @@ const server = http.createServer((req,res) => {
   page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
   await page.route('https://telegram.org/**',route=>route.fulfill({
     status:200,contentType:'application/javascript',
-    body:'window.Telegram={WebApp:{ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){}}}.'
+    body:'window.Telegram={WebApp:{ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){}}};'
   }));
   await page.addInitScript(() => {
     const profile = {
