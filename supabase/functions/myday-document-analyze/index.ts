@@ -120,7 +120,7 @@ function normalizeAnalysis(raw: Record<string, unknown>) {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "Метод не поддерживается.", }, 405);
+  if (req.method !== "POST") return json({ error: "Метод не поддерживается." }, 405);
   try {
     const length = Number(req.headers.get("content-length") || 0);
     if (length > MAX_BODY_BYTES) return json({ error: "Документ слишком большой для анализа. Уменьшите объём текста или разделите файл.", code: "BODY_TOO_LARGE" }, 413);
