@@ -37,11 +37,31 @@ export function splitTaskIntoSteps(title: string): string[] {
   return ["Уточнить результат и требования", "Выполнить основную часть", "Проверить и завершить"];
 }
 
+const RU_WORD_SPLIT = /[^\p{L}\p{N}]+/u;
+
+/** Rough Russian stem: trim the volatile case ending so "теплотехника", "теплотехнику" and "по теплотехнике" match. */
+function ruStem(word: string): string {
+  const clean = String(word || "").toLocaleLowerCase("ru");
+  if (!clean) return "";
+  return clean.length > 6 ? clean.slice(0, clean.length - 2) : clean;
+}
+
+function ruStemOverlap(needleStem: string, text: unknown): boolean {
+  if (needleStem.length < 5) return false;
+  return String(text || "")
+    .toLocaleLowerCase("ru")
+    .split(RU_WORD_SPLIT)
+    .some((word) => {
+      const stem = ruStem(word);
+      return stem.length >= 5 && (stem.startsWith(needleStem) || needleStem.startsWith(stem));
+    });
+}
+
 export function getFocusTasks(tasks: AnyRecord[], today: string, limit = 3): AnyRecord[] {
   return (Array.isArray(tasks) ? tasks : [])
     .filter((task) => Number(task.status || 0) !== 2)
     .map((task) => {
-      const due = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(task.due || "")) ? String(task.due) : "";
+      const due = /^\d{4}-\d{2}-\d{2}$/.test(String(task.due || "")) ? String(task.due) : "";
       const days = due ? Math.round((Date.parse(due + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / 86400000) : 999;
       const priority = Math.max(0, Math.min(2, Number(task.prio ?? 1)));
       const score = (days < 0 ? 100 : days === 0 ? 80 : days <= 2 ? 55 : days <= 7 ? 30 : 0) + priority * 12;
@@ -52,11 +72,13 @@ export function getFocusTasks(tasks: AnyRecord[], today: string, limit = 3): Any
 }
 
 export function buildWeeklyReview(tasks: AnyRecord[], today: string): AnyRecord {
+  // Review window: the current (Monday-based) week plus the whole next week,
+  // so a Sunday review still sees what is coming tomorrow and next week.
   const weekStart = new Date(today + "T12:00:00Z");
   weekStart.setUTCDate(weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7));
   const start = weekStart.toISOString().slice(0, 10);
   const endDate = new Date(weekStart);
-  endDate.setUTCDate(endDate.getUTCDate() + 6);
+  endDate.setUTCDate(endDate.getUTCDate() + 13);
   const end = endDate.toISOString().slice(0, 10);
   const list = Array.isArray(tasks) ? tasks : [];
   const completed = list.filter((task) => Number(task.status || 0) === 2 && String(task.doneAt || task.completedAt || "").slice(0, 10) >= start && String(task.completedAt || task.updatedAt || "").slice(0, 10) <= end);
@@ -68,15 +90,16 @@ export function buildWeeklyReview(tasks: AnyRecord[], today: string): AnyRecord 
 
 export function buildPrepCard(data: AnyRecord, query: string, today: string): AnyRecord {
   const needle = String(query || "").trim().toLocaleLowerCase("ru");
+  const needleStem = ruStem(needle);
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
   const subject = subjects.find((item) => {
     const name = String(item.name || "").toLocaleLowerCase("ru");
-    return name && (name.includes(needle) || needle.includes(name));
+    return name && (name.includes(needle) || needle.includes(name) || ruStemOverlap(needleStem, name) || ruStemOverlap(ruStem(name), needle));
   });
   const subjectId = subject ? String(subject.id) : "";
   const matches = (value: unknown) => {
     const title = String(value || "").toLocaleLowerCase("ru");
-    return needle.length >= 3 && title.includes(needle);
+    return (needle.length >= 3 && title.includes(needle)) || ruStemOverlap(needleStem, title);
   };
   const homework = (Array.isArray(data.hw) ? data.hw : [])
     .filter((item) => Number(item.status || 0) !== 2 && ((subjectId && String(item.subj) === subjectId) || matches(item.title)))
@@ -106,7 +129,9 @@ export function organizeBrainDump(raw: string): AnyRecord {
   const result: AnyRecord = { tasks: [], events: [], notes: [] };
   for (const item of items) {
     if (/(?:завтра|сегодня|послезавтра|в\s*\d{1,2}(?::\d{2})?|\d{1,2}\.\d{1,2})/i.test(item) && /(?:встреч|пара|созвон|поезд|трениров|приём|прием|экзамен|консультац)/i.test(item)) result.events.push(item);
-    else if (/^(?:надо|нужно|сделать|сдать|купить|позвонить|написать|подготовить|проверить|отправить|закончить|оплатить)\b/i.test(item)) result.tasks.push(item);
+    // "\b" never works after Cyrillic (JS word boundaries are ASCII-only), so require a
+    // space or end of line instead of a word boundary after the verb.
+    else if (/^(?:надо|нужно|сделать|сдать|купить|позвонить|написать|подготовить|проверить|отправить|закончить|оплатить)(?=\s|$)/i.test(item)) result.tasks.push(item);
     else result.notes.push(item);
   }
   return result;
