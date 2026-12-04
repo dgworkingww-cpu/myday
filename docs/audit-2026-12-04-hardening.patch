@@ -50,7 +50,7 @@ diff --git a/index.html b/index.html
 index d8fb184..d3fc0f5 100644
 --- a/index.html
 +++ b/index.html
-@@ -25,3 +25,3 @@ const tyP=l=>{const m=(l.room||'').split(' · ');return m.length>1&&TY[m[0]]?`<span class="pill" style="background:${TY[m[0]]}33;color:${TY[m[0]]}">${m[0]}</span>`:''};
+@@ -25,3 +25,3 @@ const tyP=l=>{const m=(l.room||'').split(' · ');return m.length>1&&TY[m[0]]?`<s
  const roomOf=l=>(l.room||'').split(' · ').pop();
 -const guess=s=>/(^|\s)послезавтра/i.test(s)?addDays(today(),2):/(^|\s)завтра/i.test(s)?addDays(today(),1):/(^|\s)сегодня/i.test(s)?today():'';
 +const guess=s=>/(^|\s)послезавтра(?![а-яё])/i.test(s)?addDays(today(),2):/(^|\s)завтра(?![а-яё])/i.test(s)?addDays(today(),1):/(^|\s)сегодня(?![а-яё])/i.test(s)?today():'';
@@ -59,14 +59,14 @@ index d8fb184..d3fc0f5 100644
   const base=seed(),d=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
 - return {...base,...d,
 + const out={...base,...d,
-  settings:{...base.settings,...(d.settings&&typeof d.settings==='object'?d.settings:{})},
+   settings:{...base.settings,...(d.settings&&typeof d.settings==='object'?d.settings:{})},
 @@ -132,2 +132,15 @@ function normalizeProfile(data){
   };
 + // Attachments can arrive from cloud sync and JSON imports. Anything that is not a
 + // known image data-URL, a https image link, or a safe document data-URL is dropped
 + // here instead of reaching the DOM (detail() renders photos in an src attribute).
-+ const safePhoto=p=>typeof p==='string'&&(p.length<=900000)&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=\r\n]+$/i.test(p)||/^https:\/\/\S+$/i.test(p));
-+ const safeFile=f=>!!f&&typeof f==='object'&&typeof f.name==='string'&&f.name.length<=120&&typeof f.data==='string'&&f.data.length<=900000&&/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+\/=\r\n]+$/i.test(f.data);
++ const safePhoto=p=>typeof p==='string'&&(p.length<=900000)&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i.test(p)||/^https:\/\/\S+$/i.test(p));
++ const safeFile=f=>!!f&&typeof f==='object'&&typeof f.name==='string'&&f.name.length<=120&&typeof f.data==='string'&&f.data.length<=900000&&/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+/=\r\n]+$/i.test(f.data);
 + out.hw=Array.isArray(out.hw)?out.hw.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
 + out.tasks=Array.isArray(out.tasks)?out.tasks.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
 + // Only sanitize attachment arrays that actually exist. Do not inject empty
@@ -81,7 +81,7 @@ index d8fb184..d3fc0f5 100644
 -function qadd(){const v=$('#qa').value.trim();if(!v)return;S.tasks.push(mk({title:v,due:guess(v)||today(),cat:catGuess(v)||'Учёба',space:'study'}));save();render()}
 +function qadd(){const v=$('#qa').value.trim();if(!v)return;const cat=catGuess(v)||'Другое';S.tasks.push(mk({title:v,due:guess(v)||today(),cat,space:cat==='Учёба'?'study':cat==='Работа и проекты'?'work':'personal'}));save();render()}
  const mk=o=>({id:id(),title:'',desc:'',cat:'Другое',space:'personal',due:'',prio:1,status:0,subs:[],repeat:'',created:today(),...o});
-@@ -623,3 +636,3 @@ function nextDue(d,r){if(!d)return '';const x=new Date(d+'T12:00');if(r=='d')x.setDate(x.getDate()+1);if(r=='w')x.setDate(x.getDate()+7);if(r=='m')x.setMonth(x.getMonth()+1);return ds(x)}
+@@ -623,3 +636,3 @@ function nextDue(d,r){if(!d)return '';const x=new Date(d+'T12:00');if(r=='d')x.s
  function finish(k,x){x.status=2;x.doneAt=today();S.done.push(today());if(k=='t'&&x.repeat){S.tasks.push(mk({...x,id:id(),status:0,doneAt:'',due:nextDue(x.due||today(),x.repeat),subs:x.subs.map(s=>({...s,d:false}))}))}}
 - function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
 + function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(!x){render();return}if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
@@ -91,7 +91,7 @@ index d8fb184..d3fc0f5 100644
 -  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${p}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
 +  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${e(p)}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
   <div class="row"><button class="btn grow" onclick="${k=='t'?`taskForm('${i}')`:`hwForm('${i}')`}">Изменить</button><button class="btn r" onclick="del('${k}','${i}')">Удалить</button></div>`)}
-@@ -819,3 +832,5 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Занятия закончились','Какие задания тебе задали?');
+@@ -819,3 +832,5 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Заня
  function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht'),'Опишите задание');S.hw.push({id:id(),subj:$('#hp').value,title:t,desc:'',due:$('#hd').value,status:0,subs:[],photos:[]});S.fired[today()+'h']=1;save();close_();render()}
 -function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},workDates:{},fixed:{},cycle:{},dates:{}};['odd','even','work','workDates','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
 +function migrate(){try{const previous=localStorage.getItem(localStoreKey);if(previous&&previous.length<350000)localStorage.setItem(localStoreKey+':session-bak',previous)}catch(_){}
@@ -106,7 +106,7 @@ index ce0f210..8172c81 100644
    if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось проанализировать документ.");
 -  analysis=data.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено.","success");
 +  const sanitized=sanitizeAnalysis(data.analysis);
-+  analysis=sanitized.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено."+(sanitized.dropped?" Пропущено нераспознанных записей: "+sanitized.dropped+"." :""),"success");
++  analysis=sanitized.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено."+(sanitized.dropped?" Пропущено нераспознанных записей: "+sanitized.dropped+".":""),"success");
    $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
 @@ -278,2 +279,30 @@ async function analyzeDocument(){
  function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
