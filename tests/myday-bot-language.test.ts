@@ -20,6 +20,15 @@ Deno.test("numeric dates are validated instead of silently accepted", () => {
   assertEquals(validDate("1001-12-31"), false);
 });
 
+Deno.test("bare numeric date replies resolve instead of looping the clarification", () => {
+  assertEquals(inferDate("25.12", "2026-11-27"), "2026-12-25");
+  assertEquals(inferDate("25.12.", "2026-11-27"), "2026-12-25");
+  assertEquals(inferDate("1.06", "2026-11-27"), "2027-06-01");
+  assertEquals(inferDate("3.09.2027", "2026-11-27"), "2027-09-03");
+  assertEquals(inferDate("31.02", "2026-11-27"), "");
+  assertEquals(inferDate("5 декабря", "2026-11-27"), "");
+});
+
 Deno.test("spoken Russian time ranges preserve both endpoints", () => {
   assertEquals(inferTimeRange("Работа завтра с 7 вечера до полдвенадцатого"), { start: "19:00", end: "23:30" });
   assertEquals(inferTimeRange("Тренировка с 9 до 11 утра"), { start: "09:00", end: "11:00" });
