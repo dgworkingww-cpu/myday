@@ -120,7 +120,7 @@ function normalizeAnalysis(raw: Record<string, unknown>) {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "Метод не поддерживается." }, 405);
+  if (req.method !== "POST") return json({ error: "Метод не поддерживается.", }, 405);
   try {
     const length = Number(req.headers.get("content-length") || 0);
     if (length > MAX_BODY_BYTES) return json({ error: "Документ слишком большой для анализа. Уменьшите объём текста или разделите файл.", code: "BODY_TOO_LARGE" }, 413);
@@ -156,8 +156,11 @@ Deno.serve(async (req: Request) => {
     } catch {
       today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     }
+    // Quota day is server-side UTC: the profile timezone is user-editable and
+    // must not shift the daily AI budget window. `today` remains for prompts.
+    const quotaDate = new Date().toISOString().slice(0, 10);
     const quotaResponse = await fetch(supabaseUrl + "/rest/v1/rpc/myday_consume_bot_ai", {
-      method: "POST", headers, body: JSON.stringify({ p_telegram_id: user.id, p_usage_date: today, p_limit: 100 })
+      method: "POST", headers, body: JSON.stringify({ p_telegram_id: user.id, p_usage_date: quotaDate, p_limit: 100 })
     });
     if (!quotaResponse.ok) throw new Error("Не удалось проверить лимит AI-запросов.");
     if (!await quotaResponse.json()) return json({ error: "Дневной лимит AI-запросов исчерпан. Попробуйте завтра.", code: "AI_LIMIT" }, 429);

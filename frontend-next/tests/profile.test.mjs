@@ -214,3 +214,23 @@ test("uses the legacy dashboard defaults without treating them as user edits", (
   assert.deepEqual(profile.settings.dashboardOrder, ["workShift", "habits", "notes"]);
   assert.equal(hasMeaningfulProfileData(profile), false);
 });
+
+test("keeps a remote inbox deletion when the local copy did not touch the note", () => {
+  const base = createEmptyProfile();
+  base.inbox = [
+    { id: "keep", text: "Оставить", d: "2026-12-04" },
+    { id: "deleted", text: "Удалить", d: "2026-12-04" },
+  ];
+  const local = structuredClone(base);
+  const remote = structuredClone(base);
+  remote.inbox = remote.inbox.filter((note) => note.id !== "deleted");
+
+  const merged = mergeProfileChanges(remote, local, base);
+  assert.deepEqual(merged.inbox.map((note) => note.id), ["keep"]);
+
+  // A locally created note survives the same merge round.
+  const localWithNew = structuredClone(merged);
+  localWithNew.inbox.unshift({ id: "fresh", text: "Новая заметка", d: "2026-12-04" });
+  const remerged = mergeProfileChanges(remote, localWithNew, base);
+  assert.deepEqual(remerged.inbox.map((note) => note.id), ["fresh", "keep"]);
+});
