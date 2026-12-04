@@ -270,24 +270,58 @@ async function analyzeDocument(){
   const response=await fetch(apiBase+"/functions/v1/myday-document-analyze",{method:"POST",headers:{"Content-Type":"application/json","apikey":anonKey},body:JSON.stringify({initData,filename:file&&file.name||"Документ",text:recognized})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось проанализировать документ.");
-  analysis=data.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено.","success");
+  const sanitized=sanitizeAnalysis(data.analysis);
+  analysis=sanitized.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено."+(sanitized.dropped?" Пропущено нераспознанных записей: "+sanitized.dropped+".":""),"success");
   $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(err){analysisStatus(err&&err.message||"Ошибка анализа. Текст сохранён на экране, можно повторить.","error")}
  finally{$("analyze").disabled=false}
 }
 function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+// AI-extracted fields are proposals, not facts: malformed dates, times or weekdays
+// from the model must never reach the profile and break date logic later.
+const validIsoDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T12:00:00Z"));
+const validTime=v=>typeof v==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const validWeekday=v=>v!==""&&v!=null&&Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=6;
+const cleanText=(v,max)=>typeof v==="string"?v.trim().slice(0,max):"";
+function sanitizeAnalysis(analysis){
+ const source=analysis&&typeof analysis==="object"?analysis:{};
+ const proposals=source.proposals&&typeof source.proposals==="object"?source.proposals:{};
+ let dropped=0;
+ const tasks=(Array.isArray(proposals.tasks)?proposals.tasks:[]).map(x=>{
+  const title=cleanText(x&&x.title,300);if(!title){dropped++;return null}
+  return {...x,title,dueDate:validIsoDate(x.dueDate)?x.dueDate:null,description:cleanText(x.description,2000),category:cleanText(x.category,60),priority:["high","medium","low"].includes(x.priority)?x.priority:"medium"};
+ });
+ const homework=(Array.isArray(proposals.homework)?proposals.homework:[]).map(x=>{
+  const title=cleanText(x&&x.title,300);if(!title){dropped++;return null}
+  return {...x,title,dueDate:validIsoDate(x.dueDate)?x.dueDate:null,description:cleanText(x.description,2000),subject:cleanText(x.subject,120)};
+ });
+ const events=(Array.isArray(proposals.events)?proposals.events:[]).map(x=>{
+  const title=cleanText(x&&x.title,300);if(!title||!validIsoDate(x.date)){dropped++;return null}
+  return {...x,title,date:x.date,time:validTime(x.time)?x.time:"",endTime:x.endTime&&validTime(x.endTime)?x.endTime:"",type:cleanText(x.type,80)};
+ });
+ const schedule=(Array.isArray(proposals.schedule)?proposals.schedule:[]).map(x=>{
+  const subject=cleanText(x&&x.subject,180);if(!subject||!validWeekday(x.weekday)||!validTime(x.start)||!validTime(x.end)||x.end<=x.start){dropped++;return null}
+  return {...x,subject,weekday:Number(x.weekday),start:x.start,end:x.end,room:cleanText(x.room,60),teacher:cleanText(x.teacher,120),weekType:["odd","even","both","unknown"].includes(x.weekType)?x.weekType:"unknown"};
+ });
+ return {analysis:{...source,proposals:{tasks:tasks.filter(Boolean),homework:homework.filter(Boolean),events:events.filter(Boolean),schedule:schedule.filter(Boolean)}},dropped};
+}
 async function alignLocalCache(data,revision){
  const userId=String(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id||"");
  if(!userId)return;
  const snapshot=JSON.stringify(data);
  try{
   localStorage.setItem("myday2:user:"+userId,snapshot);
+  // React preview keeps its base snapshot beside the profile key.
   localStorage.setItem("myday2:user:"+userId+":sync-base",snapshot);
   localStorage.setItem("myday2:user:"+userId+":sync-revision",String(revision));
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(snapshot));
   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
   localStorage.setItem("myday2:sync-base:"+userId,hash);
   localStorage.setItem("myday2:sync-revision:"+userId,String(revision));
+  // The classic Mini App keeps the merge base snapshot under this key; without it
+  // a later 409 conflict escalates to the manual conflict screen instead of the
+  // automatic three-way merge.
+  if(snapshot.length<=350000)localStorage.setItem("myday2:sync-base-data:"+userId,snapshot);
  }catch(err){console.warn("MYDAY local cache alignment skipped:",err)}
 }
 async function saveSelected(){
@@ -340,7 +374,7 @@ async function saveSelected(){
   await alignLocalCache(data,Number(saved.revision||revision+1));
   $("saveStatus").textContent="Сохранено в MYDAY: "+added+". Уже было: "+duplicates+". Пропущено из-за пересечений: "+conflicts+". Открой основное приложение заново, чтобы увидеть обновления.";
   $("saveStatus").className="status success";$("save").textContent="Сохранено";
-  try{tg&&tg.showAlert&&tg.showAlert("Сохранено в MYDAY: "+added+" записей. Уже существовало: "+duplicates+".")}catch(_){}
+  try{tg&&tg.showAlert&&tg.showAlert("Сохранено в MYDAY: "+added+" записей. Уже существовало: "+duplicates+"")}catch(_){}
  }catch(err){$("saveStatus").textContent=err&&err.message||"Не удалось сохранить. Данные не удалены, можно повторить попытку.";$("saveStatus").className="status error";$("save").disabled=false}
  finally{$("discard").disabled=false}
 }
