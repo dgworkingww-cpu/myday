@@ -214,10 +214,26 @@ export function mergeProfileChanges(remote: unknown, local: unknown, base: unkno
 
     if (Array.isArray(latest) && Array.isArray(incoming) && Array.isArray(previous)) {
       if (path === "inbox" || path.endsWith(".inbox")) {
-        const additions = incoming.filter((item) =>
-          !previous.some((old) => JSON.stringify(old) === JSON.stringify(item)) &&
-          !latest.some((old) => JSON.stringify(old) === JSON.stringify(item)));
-        return [...additions, ...latest].slice(0, 300);
+        // Mirror the bot's inbox merge: deletions performed by the remote side
+        // must stick when the local copy did not touch those notes, otherwise
+        // deleted notes resurrect on every conflict-resolution merge.
+        const baseKeys = new Set(previous.map((item) => itemKey(item, path)));
+        const incomingKeys = new Set(incoming.map((item) => itemKey(item, path)));
+        const latestKeys = new Set(latest.map((item) => itemKey(item, path)));
+        const deletedKeys = new Set([...baseKeys].filter((key) => key && !incomingKeys.has(key)));
+        const additions = incoming.filter((item) => {
+          const key = itemKey(item, path);
+          return !!key && !baseKeys.has(key) && !latestKeys.has(key);
+        });
+        const retained: unknown[] = [];
+        const seen = new Set<string>();
+        for (const item of latest) {
+          const key = itemKey(item, path);
+          if (key && (deletedKeys.has(key) || seen.has(key))) continue;
+          if (key) seen.add(key);
+          retained.push(item);
+        }
+        return [...additions, ...retained].slice(0, 300);
       }
       const all = [...latest, ...incoming, ...previous];
       if (!all.length || !all.every((item) => itemKey(item, path))) return incoming;

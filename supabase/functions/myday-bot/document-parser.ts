@@ -1,6 +1,40 @@
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
 import * as XLSX from "npm:xlsx@0.18.5";
 
+const MAX_ZIP_UNCOMPRESSED_BYTES = 128 * 1024 * 1024;
+
+// unzipSync decompresses the whole archive into memory at once, so the 20 MB
+// input cap does not bound the decompressed size. Scan the ZIP central
+// directory first and refuse archives whose declared contents exceed the
+// budget (zip-bomb guard); ZIP64-sized fields overflow past the cap anyway.
+function zipUncompressedBudget(bytes: Uint8Array): number {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const minEocd = Math.max(0, bytes.byteLength - 22 - 65557);
+  for (let i = bytes.byteLength - 22; i >= minEocd; i--) {
+    if (view.getUint32(i, true) !== 0x06054b50) continue;
+    const entries = view.getUint16(i + 10, true);
+    const cdSize = view.getUint32(i + 12, true);
+    const cdOffset = view.getUint32(i + 16, true);
+    if (entries > 4096 || cdOffset + cdSize > bytes.byteLength) return Number.POSITIVE_INFINITY;
+    let total = 0;
+    let pointer = cdOffset;
+    for (let n = 0; n < entries && pointer + 46 <= bytes.byteLength; n++) {
+      if (view.getUint32(pointer, true) !== 0x02014b50) return Number.POSITIVE_INFINITY;
+      total += view.getUint32(pointer + 24, true);
+      pointer += 46 + view.getUint16(pointer + 28, true) + view.getUint16(pointer + 30, true) + view.getUint16(pointer + 32, true);
+    }
+    return total;
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
+function unzipBounded(bytes: Uint8Array): Record<string, Uint8Array> {
+  if (zipUncompressedBudget(bytes) > MAX_ZIP_UNCOMPRESSED_BYTES) {
+    throw new Error("Файл слишком плотно упакован. Уменьшите документ или отправьте его по частям.");
+  }
+  return unzipSync(bytes);
+}
+
 export type ExtractedScheduleDocument = {
   text: string;
   format: string;
@@ -19,7 +53,7 @@ function wordXmlToText(xml: string): string {
   return decodeXml(xml
     .replace(/<w:tab\b[^>]*\/?\s*>/g, "\t")
     .replace(/<w:br\b[^>]*\/?\s*>/g, "\n")
-    .replace(/<\/w:(?:p|tr|tc)>/g, "\n")
+    .replace(/<\/(w:)(p|tr|tc)>/g, "\n")
     .replace(/<[^>]+>/g, " "))
     .replace(/[ \t]+/g, " ")
     .replace(/ *\n */g, "\n")
@@ -28,7 +62,7 @@ function wordXmlToText(xml: string): string {
 }
 
 function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
-  const files = unzipSync(bytes);
+  const files = unzipBounded(bytes);
   const warnings: string[] = [];
   const xml = (path: string) => files[path] ? strFromU8(files[path]) : "";
   const attr = (source: string, name: string) => source.match(new RegExp("\\b" + name + "=\"([^\"]*)\""))?.[1] || "";
@@ -125,7 +159,7 @@ function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
   return { text: chunks.join("\n\n"), warnings };
 }
 function pptxToText(bytes: Uint8Array): string {
-  const files = unzipSync(bytes);
+  const files = unzipBounded(bytes);
   const slides = Object.keys(files).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name)).sort((a, b) => Number(a.match(/slide(\d+)/)?.[1] || 0) - Number(b.match(/slide(\d+)/)?.[1] || 0));
   return slides.slice(0, 100).map((path, i) => {
     const xml = strFromU8(files[path]);
@@ -187,7 +221,7 @@ export async function extractScheduleDocument(
   }
   if (ext === "xml" || ext === "rtf") {
     let text = decodeText(bytes);
-    if (ext === "rtf") text = text.replace(/\\\\'[0-9a-f]{2}/gi, " ").replace(/\\\\[a-z]+-?\d* ?/gi, " ").replace(/[{}]/g, " ");
+    if (ext === "rtf") text = text.replace(/\\'[0-9a-f]{2}/gi, " ").replace(/\\[a-z]+-?\d* ?/gi, " ").replace(/[{}]/g, " ");
     else text = text.replace(/<[^>]+>/g, " ");
     text = decodeXml(text).replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
     if (!text) throw new Error("В файле не найден читаемый текст.");
@@ -204,7 +238,7 @@ export async function extractScheduleDocument(
     return { text: String(result.text).slice(0, 45000), format: "Изображение/OCR", warnings: Array.isArray(result.warnings) ? result.warnings : [] };
   }
   if (ext === "docx" || /wordprocessingml\.document/i.test(mime)) {
-    const files = unzipSync(bytes);
+    const files = unzipBounded(bytes);
     const document = files["word/document.xml"];
     if (!document) throw new Error("В DOCX не найден основной текст документа.");
     const text = wordXmlToText(strFromU8(document));
@@ -213,7 +247,7 @@ export async function extractScheduleDocument(
   }
 
   if (ext === "odt" || /opendocument\.text/i.test(mime)) {
-    const files = unzipSync(bytes);
+    const files = unzipBounded(bytes);
     const content = files["content.xml"];
     if (!content) throw new Error("В ODT не найден текст документа.");
     const text = wordXmlToText(strFromU8(content).replace(/<text:/g, "<w:").replace(/<\/text:/g, "</w:"));
