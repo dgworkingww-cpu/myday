@@ -53,7 +53,7 @@ function wordXmlToText(xml: string): string {
   return decodeXml(xml
     .replace(/<w:tab\b[^>]*\/?\s*>/g, "\t")
     .replace(/<w:br\b[^>]*\/?\s*>/g, "\n")
-    .replace(/<\/(w:)(p|tr|tc)>/g, "\n")
+    .replace(/<\/w:(?:p|tr|tc)>/g, "\n")
     .replace(/<[^>]+>/g, " "))
     .replace(/[ \t]+/g, " ")
     .replace(/ *\n */g, "\n")
@@ -221,7 +221,7 @@ export async function extractScheduleDocument(
   }
   if (ext === "xml" || ext === "rtf") {
     let text = decodeText(bytes);
-    if (ext === "rtf") text = text.replace(/\\'[0-9a-f]{2}/gi, " ").replace(/\\[a-z]+-?\d* ?/gi, " ").replace(/[{}]/g, " ");
+    if (ext === "rtf") text = text.replace(/\\\\'[0-9a-f]{2}/gi, " ").replace(/\\\\[a-z]+-?\d* ?/gi, " ").replace(/[{}]/g, " ");
     else text = text.replace(/<[^>]+>/g, " ");
     text = decodeXml(text).replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
     if (!text) throw new Error("В файле не найден читаемый текст.");
