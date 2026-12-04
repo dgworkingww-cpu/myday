@@ -103,7 +103,7 @@ export function parseClock(text: string): string {
   if (/полдень|полудня/.test(t)) return "12:00";
   const half = t.match(/пол(?:овин[аы])?\s*(первого|второго|третьего|четвертого|четвёртого|пятого|шестого|седьмого|восьмого|девятого|десятого|одиннадцатого|двенадцатого)/);
   if (half) {
-    let hour = HALF_HOURS\half[1]];
+    let hour = HALF_HOURS\u005bhalf[1]];
     if ((/вечера|ночи/.test(t)) && hour < 12) hour += 12;
     return String(hour).padStart(2, "0") + ":30";
   }
