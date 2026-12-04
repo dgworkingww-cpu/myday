@@ -20,7 +20,7 @@ if (!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('src="${e(p)}
 const { chromium } = require('playwright');
 const server = http.createServer((req,res) => {
   const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/,'');
   const file = path.resolve(root,relative);
   if (!file.startsWith(root + path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403).end(); return; }
   fs.readFile(file,(err,data) => {
