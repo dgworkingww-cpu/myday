@@ -1,6 +1,7 @@
 // MYDAY server-side reminder dispatcher.
 import { buildDailyPlanMessage, buildHomeworkPromptMessage, getDailyPlanAt, getHomeworkPromptAt, getLocalDateTime, hasConfiguredStudySchedule, isStudyNotificationEnabled, shiftIsoDate, zonedDateTimeToIso } from "./schedule-digests.ts";
 import { dispatchQueuedReleaseUpdates } from "./release-dispatch.ts";
+import { resolveProfileTimezone } from "../_shared/profile-timezone.ts";
 // Invoked every minute by Supabase Cron. Telegram messages are delivered even
 // when the Mini App is closed or the user's phone has restarted.
 type AnyRecord = Record<string, any>;
@@ -139,8 +140,7 @@ Deno.serve(async (request: Request) => {
         if (!Number.isSafeInteger(telegramId) || telegramId <= 0) continue;
         const data = profile.data || {};
         const settings = data.settings || {};
-        let timezone = String(settings.timezone || "Europe/Moscow");
-        try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }); } catch { timezone = "Europe/Moscow"; }
+        const timezone = resolveProfileTimezone(settings.timezone);
         const localNow = getLocalDateTime(new Date(now), timezone);
         const tasks = Array.isArray(data.tasks) ? data.tasks : [];
 
