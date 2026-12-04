@@ -374,7 +374,7 @@ async function saveSelected(){
   await alignLocalCache(data,Number(saved.revision||revision+1));
   $("saveStatus").textContent="Сохранено в MYDAY: "+added+". Уже было: "+duplicates+". Пропущено из-за пересечений: "+conflicts+". Открой основное приложение заново, чтобы увидеть обновления.";
   $("saveStatus").className="status success";$("save").textContent="Сохранено";
-  try{tg&&tg.showAlert&&tg.showAlert("Сохранено в MYDAY: "+added+" записей. Уже существовало: "+duplicates+"")}catch(_){}
+  try{tg&&tg.showAlert&&tg.showAlert("Сохранено в MYDAY: "+added+" записей. Уже существовало: "+duplicates+".")}catch(_){}
  }catch(err){$("saveStatus").textContent=err&&err.message||"Не удалось сохранить. Данные не удалены, можно повторить попытку.";$("saveStatus").className="status error";$("save").disabled=false}
  finally{$("discard").disabled=false}
 }
