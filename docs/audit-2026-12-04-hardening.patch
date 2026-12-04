@@ -1,0 +1,261 @@
+diff --git a/.github/workflows/frontend-checks.yml b/.github/workflows/frontend-checks.yml
+index 1627b97..120524c 100644
+--- a/.github/workflows/frontend-checks.yml
++++ b/.github/workflows/frontend-checks.yml
+@@ -64,2 +64,3 @@ jobs:
+           node tests/schedule-import-groups.cjs
++          node tests/myday-audit-regressions.cjs
+       - name: Check JavaScript syntax
+diff --git a/.github/workflows/myday-bot-checks.yml b/.github/workflows/myday-bot-checks.yml
+index 34ea07b..a71bfc8 100644
+--- a/.github/workflows/myday-bot-checks.yml
++++ b/.github/workflows/myday-bot-checks.yml
+@@ -71,3 +71,3 @@ jobs:
+       - name: Test Russian assistant date and time parsing
+-        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts tests/myday-release-dispatch.test.ts
++        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts tests/myday-release-dispatch.test.ts tests/myday-planning-intelligence.test.ts tests/myday-profile-timezone.test.ts
+       - name: Validate bot deployment configuration
+diff --git a/apple-ui.js b/apple-ui.js
+index 65960b9..d4272d1 100644
+--- a/apple-ui.js
++++ b/apple-ui.js
+@@ -99,4 +99,8 @@ window.vToday = function () {
+   const todayTasks = due.filter(x => (x.space || 'personal') !== 'work');
+-  const doneToday = [...(S.tasks || []), ...(S.hw || [])].filter(x => x.doneAt === t || (x.status == 2 && x.due === t)).length;
+-  const totalToday = todayTasks.length + work.length + doneToday;
++  // Honest progress: count only the items actually scheduled for today, not every
++  // completion that happened today (finishing three next-week tasks must not show
++  // "3 из 3 · 100%" for a day that had no open items).
++  const dueToday = [...(S.tasks || []), ...(S.hw || [])].filter(x => x.due === t);
++  const doneToday = dueToday.filter(x => x.status == 2).length;
++  const totalToday = dueToday.length;
+   const progress = totalToday ? Math.round(doneToday / totalToday * 100) : 0;
+diff --git a/design-system.css b/design-system.css
+index 08640e6..7635962 100644
+--- a/design-system.css
++++ b/design-system.css
+@@ -518 +518,11 @@ html,body,#app,.ov,.sheet{touch-action:pan-y;overscroll-behavior-x:none;}
+ @media(max-width:350px){#nav{width:calc(100vw - 16px)!important;height:66px!important;min-height:66px!important;padding:4px!important}#nav button span{font-size:8px!important}.cal-day{min-height:36px!important}}
++
++/* Audit 2026-12-04: primary controls get comfortable touch targets (>=44px effective
++   hit area via size + surrounding gap), and the floating tab bar keeps its paper
++   border only in the light theme. */
++.chk{width:32px;height:32px;min-width:32px;min-height:32px;flex:0 0 32px;border-width:2px}
++#app .task-check{width:30px;height:30px;min-width:30px;min-height:30px}
++.task-item{grid-template-columns:36px minmax(0,1fr) 16px}
++.sheet-close{width:44px;height:44px;top:9px;right:9px;font-size:20px}
++.chip,.chips>button{min-height:38px}
++[data-theme="dark"] #nav{border-color:#393129;box-shadow:0 10px 34px rgba(0,0,0,.42)}
+diff --git a/index.html b/index.html
+index d8fb184..d3fc0f5 100644
+--- a/index.html
++++ b/index.html
+@@ -25,3 +25,3 @@ const tyP=l=>{const m=(l.room||'').split(' · ');return m.length>1&&TY[m[0]]?`<span class="pill" style="background:${TY[m[0]]}33;color:${TY[m[0]]}">${m[0]}</span>`:''};
+ const roomOf=l=>(l.room||'').split(' · ').pop();
+-const guess=s=>/(^|\s)послезавтра/i.test(s)?addDays(today(),2):/(^|\s)завтра/i.test(s)?addDays(today(),1):/(^|\s)сегодня/i.test(s)?today():'';
++const guess=s=>/(^|\s)послезавтра(?![а-яё])/i.test(s)?addDays(today(),2):/(^|\s)завтра(?![а-яё])/i.test(s)?addDays(today(),1):/(^|\s)сегодня(?![а-яё])/i.test(s)?today():'';
+ function liveHtml(){const n=new Date(),L=lessons(n),m=n.getHours()*60+n.getMinutes(),mm=s=>+s.slice(0,2)*60+ +s.slice(3),cur=L.find(l=>mm(l.s)<=m&&m<mm(l.e));
+@@ -120,3 +120,3 @@ function normalizeProfile(data){
+  const base=seed(),d=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+- return {...base,...d,
++ const out={...base,...d,
+  settings:{...base.settings,...(d.settings&&typeof d.settings==='object'?d.settings:{})},
+@@ -132,2 +132,15 @@ function normalizeProfile(data){
+  };
++ // Attachments can arrive from cloud sync and JSON imports. Anything that is not a
++ // known image data-URL, a https image link, or a safe document data-URL is dropped
++ // here instead of reaching the DOM (detail() renders photos in an src attribute).
++ const safePhoto=p=>typeof p==='string'&&(p.length<=900000)&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=\r\n]+$/i.test(p)||/^https:\/\/\S+$/i.test(p));
++ const safeFile=f=>!!f&&typeof f==='object'&&typeof f.name==='string'&&f.name.length<=120&&typeof f.data==='string'&&f.data.length<=900000&&/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+\/=\r\n]+$/i.test(f.data);
++ out.hw=Array.isArray(out.hw)?out.hw.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
++ out.tasks=Array.isArray(out.tasks)?out.tasks.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
++ // Only sanitize attachment arrays that actually exist. Do not inject empty
++ // photos/files fields into every item: the three-way conflict merge compares
++ // raw JSON snapshots, and extra fields would make unchanged remote items look
++ // modified and resurrect deleted records.
++ for(const x of out.hw){if(Array.isArray(x.photos))x.photos=x.photos.filter(safePhoto).slice(0,12);if(Array.isArray(x.files))x.files=x.files.filter(safeFile).slice(0,12)}
++ return out;
+ }
+@@ -545,3 +558,3 @@ function vToday(){
+ }
+-function qadd(){const v=$('#qa').value.trim();if(!v)return;S.tasks.push(mk({title:v,due:guess(v)||today(),cat:catGuess(v)||'Учёба',space:'study'}));save();render()}
++function qadd(){const v=$('#qa').value.trim();if(!v)return;const cat=catGuess(v)||'Другое';S.tasks.push(mk({title:v,due:guess(v)||today(),cat,space:cat==='Учёба'?'study':cat==='Работа и проекты'?'work':'personal'}));save();render()}
+ const mk=o=>({id:id(),title:'',desc:'',cat:'Другое',space:'personal',due:'',prio:1,status:0,subs:[],repeat:'',created:today(),...o});
+@@ -623,3 +636,3 @@ function nextDue(d,r){if(!d)return '';const x=new Date(d+'T12:00');if(r=='d')x.setDate(x.getDate()+1);if(r=='w')x.setDate(x.getDate()+7);if(r=='m')x.setMonth(x.getMonth()+1);return ds(x)}
+ function finish(k,x){x.status=2;x.doneAt=today();S.done.push(today());if(k=='t'&&x.repeat){S.tasks.push(mk({...x,id:id(),status:0,doneAt:'',due:nextDue(x.due||today(),x.repeat),subs:x.subs.map(s=>({...s,d:false}))}))}}
+- function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
++ function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(!x){render();return}if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
+ function detail(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);
+@@ -628,3 +641,3 @@ function detail(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);
+  <div class="row"><input id="ns" placeholder="Новая подзадача"><button class="btn" onclick="subAdd('${k}','${i}')">+</button></div>
+-  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${p}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
++  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${e(p)}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
+  <div class="row"><button class="btn grow" onclick="${k=='t'?`taskForm('${i}')`:`hwForm('${i}')`}">Изменить</button><button class="btn r" onclick="del('${k}','${i}')">Удалить</button></div>`)}
+@@ -819,3 +832,5 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Занятия закончились','Какие задания тебе задали?');
+ function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht'),'Опишите задание');S.hw.push({id:id(),subj:$('#hp').value,title:t,desc:'',due:$('#hd').value,status:0,subs:[],photos:[]});S.fired[today()+'h']=1;save();close_();render()}
+-function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},workDates:{},fixed:{},cycle:{},dates:{}};['odd','even','work','workDates','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
++function migrate(){try{const previous=localStorage.getItem(localStoreKey);if(previous&&previous.length<350000)localStorage.setItem(localStoreKey+':session-bak',previous)}catch(_){}
++// The session backup is refreshed once at every start, so «Вернуть данные на момент начала последнего сеанса» offers the current session's starting point instead of a months-old first-run snapshot. The save()-side write below stays as a first-run fallback.
++S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},workDates:{},fixed:{},cycle:{},dates:{}};['odd','even','work','workDates','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});window.addEventListener('focus',()=>cloudPull());window.addEventListener('online',()=>{if(cloudReady&&!cloudConflict){cloudDirty?queueCloudSave(0):cloudPull()}});window.addEventListener('pageshow',()=>{if(!document.hidden)cloudPull()});
+diff --git a/ocr.html b/ocr.html
+index ce0f210..8172c81 100644
+--- a/ocr.html
++++ b/ocr.html
+@@ -272,3 +272,4 @@ async function analyzeDocument(){
+   if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось проанализировать документ.");
+-  analysis=data.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено.","success");
++  const sanitized=sanitizeAnalysis(data.analysis);
++  analysis=sanitized.analysis;renderAnalysis(analysis);analysisStatus("Анализ готов. Ничего ещё не сохранено."+(sanitized.dropped?" Пропущено нераспознанных записей: "+sanitized.dropped+"." :""),"success");
+   $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+@@ -278,2 +279,30 @@ async function analyzeDocument(){
+ function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
++// AI-extracted fields are proposals, not facts: malformed dates, times or weekdays
++// from the model must never reach the profile and break date logic later.
++const validIsoDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T12:00:00Z"));
++const validTime=v=>typeof v==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
++const validWeekday=v=>v!==""&&v!=null&&Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=6;
++const cleanText=(v,max)=>typeof v==="string"?v.trim().slice(0,max):"";
++function sanitizeAnalysis(analysis){
++ const source=analysis&&typeof analysis==="object"?analysis:{};
++ const proposals=source.proposals&&typeof source.proposals==="object"?source.proposals:{};
++ let dropped=0;
++ const tasks=(Array.isArray(proposals.tasks)?proposals.tasks:[]).map(x=>{
++  const title=cleanText(x&&x.title,300);if(!title){dropped++;return null}
++  return {...x,title,dueDate:validIsoDate(x.dueDate)?x.dueDate:null,description:cleanText(x.description,2000),category:cleanText(x.category,60),priority:["high","medium","low"].includes(x.priority)?x.priority:"medium"};
++ });
++ const homework=(Array.isArray(proposals.homework)?proposals.homework:[]).map(x=>{
++  const title=cleanText(x&&x.title,300);if(!title){dropped++;return null}
++  return {...x,title,dueDate:validIsoDate(x.dueDate)?x.dueDate:null,description:cleanText(x.description,2000),subject:cleanText(x.subject,120)};
++ });
++ const events=(Array.isArray(proposals.events)?proposals.events:[]).map(x=>{
++  const title=cleanText(x&&x.title,300);if(!title||!validIsoDate(x.date)){dropped++;return null}
++  return {...x,title,date:x.date,time:validTime(x.time)?x.time:"",endTime:x.endTime&&validTime(x.endTime)?x.endTime:"",type:cleanText(x.type,80)};
++ });
++ const schedule=(Array.isArray(proposals.schedule)?proposals.schedule:[]).map(x=>{
++  const subject=cleanText(x&&x.subject,180);if(!subject||!validWeekday(x.weekday)||!validTime(x.start)||!validTime(x.end)||x.end<=x.start){dropped++;return null}
++  return {...x,subject,weekday:Number(x.weekday),start:x.start,end:x.end,room:cleanText(x.room,60),teacher:cleanText(x.teacher,120),weekType:["odd","even","both","unknown"].includes(x.weekType)?x.weekType:"unknown"};
++ });
++ return {analysis:{...source,proposals:{tasks:tasks.filter(Boolean),homework:homework.filter(Boolean),events:events.filter(Boolean),schedule:schedule.filter(Boolean)}},dropped};
++}
+ async function alignLocalCache(data,revision){
+@@ -284,2 +313,3 @@ async function alignLocalCache(data,revision){
+   localStorage.setItem("myday2:user:"+userId,snapshot);
++  // React preview keeps its base snapshot beside the profile key.
+   localStorage.setItem("myday2:user:"+userId+":sync-base",snapshot);
+@@ -290,2 +320,6 @@ async function alignLocalCache(data,revision){
+   localStorage.setItem("myday2:sync-revision:"+userId,String(revision));
++  // The classic Mini App keeps the merge base snapshot under this key; without it
++  // a later 409 conflict escalates to the manual conflict screen instead of the
++  // automatic three-way merge.
++  if(snapshot.length<=350000)localStorage.setItem("myday2:sync-base-data:"+userId,snapshot);
+  }catch(err){console.warn("MYDAY local cache alignment skipped:",err)}
+diff --git a/schedule-lab.js b/schedule-lab.js
+index f93fa5b..f766b6d 100644
+--- a/schedule-lab.js
++++ b/schedule-lab.js
+@@ -264,8 +264,13 @@
+     if (test()) return Promise.resolve();
+-    if (window.__mydayScriptPromises && window.__mydayScriptPromises[src]) return window.__mydayScriptPromises[src];
++    const cached = window.__mydayScriptPromises && window.__mydayScriptPromises[src];
++    if (cached) return cached;
+     window.__mydayScriptPromises=window.__mydayScriptPromises||{};
+-    window.__mydayScriptPromises[src]=new Promise((resolve,reject)=>{
++    const pending=new Promise((resolve,reject)=>{
+       const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>test()?resolve():reject(new Error('Библиотека не загрузилась'));s.onerror=()=>reject(new Error('Не удалось загрузить компонент распознавания'));document.head.appendChild(s);
+     });
+-    return window.__mydayScriptPromises[src];
++    // A failed CDN attempt (offline blip) must not be remembered forever: forget
++    // the rejected promise so the next tap can retry the download.
++    pending.catch(()=>{if(window.__mydayScriptPromises&&window.__mydayScriptPromises[src]===pending)delete window.__mydayScriptPromises[src]});
++    window.__mydayScriptPromises[src]=pending;
++    return pending;
+   }
+diff --git a/supabase/functions/myday-bot/index.ts b/supabase/functions/myday-bot/index.ts
+index 1f8fd20..37a0630 100644
+--- a/supabase/functions/myday-bot/index.ts
++++ b/supabase/functions/myday-bot/index.ts
+@@ -9,2 +9,3 @@ import { mergeProfileChanges } from "./profile-merge.ts";
+ import { completeJson } from "../_shared/ai-gateway.ts";
++import { resolveProfileTimezone } from "../_shared/profile-timezone.ts";
+ import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
+@@ -42,2 +43,4 @@ async function readLimitedText(request: Request, maxBytes: number): Promise<stri
+ const TZ = "Europe/Moscow";
++// A corrupt timezone in a synced profile must never break every date computation.
++const profileTz = (data: unknown): string => resolveProfileTimezone((data as AnyRecord | null)?.settings?.timezone, TZ);
+ let failureStage = "запуск функции";
+@@ -80,4 +83,6 @@ function parseReminderAt(text: string, tz: string) {
+   if (!validTime(time)) return "";
++  // "напомни в 18:30" without an explicit date means today; the past-time check
++  // below rolls it over to tomorrow automatically.
+   let date = inferDate(text, isoToday(tz));
+-  if (!validDate(date)) return "";
++  if (!validDate(date)) date = isoToday(tz);
+   let result = zonedDateTimeToIso(date, time, tz);
+@@ -315,4 +320,4 @@ function studyWeekType(data: AnyRecord, date: string) {
+   const settings = data.settings || {};
+-  const anchor = settings.weekAnchor || dateWeekStart(isoToday(settings.timezone || TZ));
+-  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(settings.timezone || TZ)) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
++  const anchor = settings.weekAnchor || dateWeekStart(isoToday(profileTz({ settings })));
++  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(profileTz({ settings }))) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
+   const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(dateWeekStart(anchor) + "T12:00:00Z")) / 604800000);
+@@ -330,3 +335,3 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
+     const n = Math.max(2, Math.min(4, Number(cfg.cycleWeeks) || 2));
+-    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(data.settings?.timezone || TZ));
++    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(profileTz(data)));
+     const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 604800000);
+@@ -355,3 +360,3 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
+       const pattern = Array.isArray(workConfig.pattern) && workConfig.pattern.length ? workConfig.pattern : ["work", "work", "off", "off"];
+-      const anchor = workConfig.anchorDate || isoToday(data.settings?.timezone || TZ);
++      const anchor = workConfig.anchorDate || isoToday(profileTz(data));
+       const days = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 86400000);
+@@ -518,3 +523,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+   const p = await getProfile(userId);
+-  const today = isoToday(p.data.settings?.timezone || TZ);
++  const today = isoToday(profileTz(p.data));
+   const brainPending = p.data.botState?.pending;
+@@ -594,3 +599,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+   }
+-  const reminderTimezone = String(p.data.settings?.timezone || TZ);
++  const reminderTimezone = profileTz(p.data);
+   const hasReminderRequest = /напомни(?:ть)?|напоминани[ея]/i.test(cmd);
+@@ -960,3 +965,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+       const dateLabel = day.slice(8, 10) + "." + day.slice(5, 7);
+-      preview.push(item ? dateLabel + " · " + item.title + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
++      preview.push(item ? dateLabel + " · " + escapeHtml(item.title) + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
+       day = shiftDate(day, 1); count++;
+@@ -1358,4 +1363,6 @@ async function handleCallback(q: AnyRecord) {
+   await tg("answerCallbackQuery", { callback_query_id: q.id });
+-  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
+   if (q.message?.chat?.type !== "private") return;
++  // Group chats must never receive personal profile content, even from a
++  // forwarded welcome keyboard: every callback action is private-chat only.
++  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
+   const p = await getProfile(userId), parts = data.split(":"), action = parts[0], id = parts.slice(1).join(":");
+@@ -1374,3 +1381,3 @@ async function handleCallback(q: AnyRecord) {
+     p.data.inbox = Array.isArray(p.data.inbox) ? p.data.inbox : [];
+-    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(p.data.settings?.timezone || TZ) });
++    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(profileTz(p.data)) });
+     p.data.botState = { ...(p.data.botState || {}), pending: null };
+@@ -1480,4 +1487,4 @@ async function handleCallback(q: AnyRecord) {
+   if (!task) { await send(chatId, "Эта задача уже не найдена."); return; }
+-  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(p.data.settings?.timezone || TZ); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
+-  else if (action === "tomorrow") { task.due = shiftDate(isoToday(p.data.settings?.timezone || TZ), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
++  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(profileTz(p.data)); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
++  else if (action === "tomorrow") { task.due = shiftDate(isoToday(profileTz(p.data)), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
+   else if (action === "delete") { await send(chatId, "Точно удалить <b>" + escapeHtml(task.title) + "</b>?", [[{ text: "Да, удалить", callback_data: "delete_confirm:" + id }, { text: "Не удалять", callback_data: "delete_cancel:" + id }]]); }
+@@ -1530,3 +1537,3 @@ Deno.serve(async (req: Request) => {
+         const voiceProfile = await getProfile(userId);
+-        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(voiceProfile.data.settings?.timezone || TZ));
++        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(profileTz(voiceProfile.data)));
+         if (!transcript) { await send(chatId, "Голосовое получил, но распознавание пока не подключено. Для него нужен бесплатный GROQ_API_KEY в секретах проекта."); return json({ ok: true }); }
+@@ -1536,3 +1543,3 @@ Deno.serve(async (req: Request) => {
+         const photoProfile = await getProfile(userId);
+-        const photoToday = isoToday(photoProfile.data.settings?.timezone || TZ);
++        const photoToday = isoToday(profileTz(photoProfile.data));
+         const subjectNames = (Array.isArray(photoProfile.data.subjects) ? photoProfile.data.subjects : []).filter((x: AnyRecord) => !x.closed).map((x: AnyRecord) => String(x.name || "")).filter(Boolean);
+@@ -1603,3 +1610,3 @@ Deno.serve(async (req: Request) => {
+         const profile = await getProfile(userId);
+-        const documentToday = isoToday(profile.data.settings?.timezone || TZ);
++        const documentToday = isoToday(profileTz(profile.data));
+         const pendingWebsite = profile.data.botState?.pending?.kind === "website_context" ? profile.data.botState.pending : null;
