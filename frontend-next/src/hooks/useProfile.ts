@@ -152,6 +152,41 @@ export function useProfile() {
     }
   }, [persistLocal, pushLatest]);
 
+  // Live pull: the bot writes to the same profile, so returning to the app
+  // (or an interval while visible) should refresh remote changes. Failures stay
+  // silent here — retrySync remains the place where errors surface to the user.
+  const pullRemote = useCallback(async () => {
+    if (!isCloudAvailable()) return;
+    if (saving.current || dirty.current || document.hidden) return;
+    try {
+      const remote = await loadCloudProfile();
+      if (!mounted.current || saving.current || dirty.current) return;
+      revision.current = remote.revision;
+      const remoteProfile = remote.data ? normalizeProfile(remote.data) : createEmptyProfile();
+      const localProfile = profileRef.current;
+      const localChanged = localExists.current && JSON.stringify(localProfile) !== JSON.stringify(baseProfile.current);
+      const remoteChanged = JSON.stringify(remoteProfile) !== JSON.stringify(baseProfile.current);
+      if (localChanged || remoteChanged) {
+        const merged = mergeProfileChanges(remoteProfile, localProfile, baseProfile.current);
+        baseProfile.current = remoteProfile;
+        localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
+        localStorage.setItem(revisionKey(), String(remote.revision));
+        persistLocal(merged);
+        dirty.current = JSON.stringify(merged) !== JSON.stringify(remoteProfile);
+        if (dirty.current) {
+          if (timer.current !== undefined) window.clearTimeout(timer.current);
+          timer.current = window.setTimeout(() => {
+            timer.current = undefined;
+            void pushLatest();
+          }, 600);
+        }
+      }
+      if (dirty.current) return;
+      setSyncState("synced");
+      setSyncMessage("Синхронизация включена");
+    } catch { /* silent: transient poll failures must not alarm the user */ }
+  }, [persistLocal, pushLatest]);
+
   useEffect(() => {
     mounted.current = true;
     const mutationAtStart = mutation.current;
@@ -233,9 +268,20 @@ export function useProfile() {
 
   useEffect(() => {
     const onOnline = () => { if (dirty.current) void pushLatest(); };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void pullRemote();
+    };
     window.addEventListener("online", onOnline);
-    return () => window.removeEventListener("online", onOnline);
-  }, [pushLatest]);
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    const poll = window.setInterval(() => { void pullRemote(); }, 30000);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(poll);
+    };
+  }, [pushLatest, pullRemote]);
 
   return { profile, updateProfile, syncState, syncMessage, retrySync };
 }

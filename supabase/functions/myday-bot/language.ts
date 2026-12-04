@@ -85,6 +85,16 @@ export function inferDate(text: string, today: string): string {
     const current = new Date(today + "T12:00:00Z").getUTCDay();
     return shiftIsoDate(today, ((5 - current + 7) % 7) || 7);
   }
+  // A bare numeric date ("25.12", "1.06.2027") is a common answer to a date
+  // clarification question; without this branch the assistant would keep
+  // re-asking even though the reply itself was recognized as a date.
+  const bareDate = t.trim().replace(/[.!?]+$/, "").match(/^(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{2,4}))?$/);
+  if (bareDate) {
+    const year = bareDate[3] ? Number(bareDate[3].length === 2 ? "20" + bareDate[3] : bareDate[3]) : Number(today.slice(0, 4));
+    let candidate = year + "-" + bareDate[2].padStart(2, "0") + "-" + bareDate[1].padStart(2, "0");
+    if (!bareDate[3] && candidate < today) candidate = (year + 1) + candidate.slice(4);
+    return validDate(candidate) ? candidate : "";
+  }
   return "";
 }
 export function parseClock(text: string): string {
@@ -93,7 +103,7 @@ export function parseClock(text: string): string {
   if (/полдень|полудня/.test(t)) return "12:00";
   const half = t.match(/пол(?:овин[аы])?\s*(первого|второго|третьего|четвертого|четвёртого|пятого|шестого|седьмого|восьмого|девятого|десятого|одиннадцатого|двенадцатого)/);
   if (half) {
-    let hour = HALF_HOURS[half[1]];
+    let hour = HALF_HOURS\half[1]];
     if ((/вечера|ночи/.test(t)) && hour < 12) hour += 12;
     return String(hour).padStart(2, "0") + ":30";
   }
@@ -129,8 +139,14 @@ export function inferFollowUpTime(text: string): string {
   return parseClock(value.replace(/^в\s*/i, ""));
 }
 export function inferTime(text: string): string {
-  const m = text.toLocaleLowerCase("ru").match(/(?:^|[^а-яё])(?:в|к|на|с|до)\s+((?:\d{1,2}(?:[:.]\d{2})?\s*(?:утра|дня|вечера|ночи)?)|(?:пол(?:овина)?\s*[а-яе]+)|(?:[а-яе]+\s*(?:утра|дня|вечера|ночи)))/i);
-  return m ? parseClock(m[1]) : "";
+  const lower = text.toLocaleLowerCase("ru");
+  const m = lower.match(/(?:^|[^а-яё])(?:в|к|на|с|до)\s+((?:\d{1,2}(?:[:.]\d{2})?\s*(?:утра|дня|вечера|ночи)?)|(?:пол(?:овина)?\s*[а-яе]+)|(?:[а-яе]+\s*(?:утра|дня|вечера|ночи)))/i);
+  if (m) return parseClock(m[1]);
+  // A bare clock with explicit minutes ("завтра 15:00", "собрание 15.30") is
+  // unambiguous: plain digits with minutes are a time, not a date word. Bare
+  // month-day forms like "25.12" fail the hour<=23 validation and stay date-only.
+  const bare = lower.match(/(?:^|[^а-яё\d])(\d{1,2}[:.]\d{2})(?!\.?\d)/i);
+  return bare ? parseClock(bare[1]) : "";
 }
 export function inferTimeRange(text: string): { start: string; end: string } | null {
   const normalized = text.toLocaleLowerCase("ru");
@@ -164,5 +180,11 @@ export function isDateOnlyReply(text: string): boolean {
   return /^(?:сегодня|завтра|послезавтра|через\s+неделю|через\s+\d+\s+недел[юи]|через\s+\d+\s+д(?:ень|ня|ней)|(?:в|на|к|до)\s+(?:(?:следующ(?:ий|ую|ем|его)|эту|этот)\s+)?(?:понедельник|вторник|среду?|четверг|пятниц(?:у|а)|субботу?|воскресенье|пн|вт|ср|чт|пт|сб|вс)|(?:на\s+)?\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?|на\s+выходных|к\s+концу\s+недели|в\s+начале\s+следующей\s+недели)$/i.test(t);
 }
 export function isCancellation(text: string): boolean {
-  return /^(?:отмена|отмени|не надо|забудь|стоп|нет|не добавляй|пока|забей|неважно|не важно|закончить|выйти)[.! ]*$/i.test(text.trim());
+  const t = text.trim();
+  // Bare confirm-dialog replies must stay exact: "нет" is also how users open a
+  // correction ("нет, в 16:30"), so it only counts as a cancel when it is alone.
+  if (/^(?:отмена|нет|неважно|не важно)[.!? ]*$/i.test(t)) return true;
+  // An explicit cancellation verb cancels the pending flow no matter what follows:
+  // "отмени задачу молоко" is still a cancel of the dialog.
+  return /^(?:отмени|отменить|отменяй|отменяйте|забудь|забей|стоп|не надо|не добавляй|не сохраняй|пока|закончить|выйти)(?=$|[^а-яё])/i.test(t);
 }
