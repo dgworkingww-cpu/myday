@@ -516,3 +516,13 @@ html,body,#app,.ov,.sheet{touch-action:pan-y;overscroll-behavior-x:none;}
 .calendar-grid{width:100%!important;min-width:0!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(2px,1vw,5px)!important}
 .cal-day{width:100%!important;min-width:0!important;min-height:40px!important;padding:0!important}
 @media(max-width:350px){#nav{width:calc(100vw - 16px)!important;height:66px!important;min-height:66px!important;padding:4px!important}#nav button span{font-size:8px!important}.cal-day{min-height:36px!important}}
+
+/* Audit 2026-12-04: primary controls get comfortable touch targets (>=44px effective
+   hit area via size + surrounding gap), and the floating tab bar keeps its paper
+   border only in the light theme. */
+.chk{width:32px;height:32px;min-width:32px;min-height:32px;flex:0 0 32px;border-width:2px}
+#app .task-check{width:30px;height:30px;min-width:30px;min-height:30px}
+.task-item{grid-template-columns:36px minmax(0,1fr) 16px}
+.sheet-close{width:44px;height:44px;top:9px;right:9px;font-size:20px}
+.chip,.chips>button{min-height:38px}
+[data-theme="dark"] #nav{border-color:#393129;box-shadow:0 10px 34px rgba(0,0,0,.42)}
