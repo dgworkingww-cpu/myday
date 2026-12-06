@@ -1,0 +1,196 @@
+diff --git a/index.html b/index.html
+index d8fb184..12286c3 100644
+--- a/index.html
++++ b/index.html
+@@ -25,3 +25,3 @@ const tyP=l=>{const m=(l.room||'').split(' · ');return m.length>1&&TY[m[0]]?`<s
+ const roomOf=l=>(l.room||'').split(' · ').pop();
+-const guess=s=>/(^|\s)послезавтра/i.test(s)?addDays(today(),2):/(^|\s)завтра/i.test(s)?addDays(today(),1):/(^|\s)сегодня/i.test(s)?today():'';
++const guess=s=>/(^|\s)послезавтра(?![а-яё])/i.test(s)?addDays(today(),2):/(^|\s)завтра(?![а-яё])/i.test(s)?addDays(today(),1):/(^|\s)сегодня(?![а-яё])/i.test(s)?today():'';
+ function liveHtml(){const n=new Date(),L=lessons(n),m=n.getHours()*60+n.getMinutes(),mm=s=>+s.slice(0,2)*60+ +s.slice(3),cur=L.find(l=>mm(l.s)<=m&&m<mm(l.e));
+@@ -99,3 +99,3 @@ function copyForm(t){if(schedSpace!=='study')return;const o=t=='odd'?'even':'odd
+ function copyDay(t,o,all){if(!confirm('Заменить занятия в целевой неделе?'))return;const from=scheduleBucket('study',t),to=scheduleBucket('study',o);(all?[0,1,2,3,4,5,6]:[sd]).forEach(d=>{to[d]=JSON.parse(JSON.stringify(from[d]||[])).map(l=>({...l,id:id()}))});save();close_();st=o;render()}
+-const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
++const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function timeControl(id,value,label,onchange){const v=e(value||'09:00'),key=e(id),name=e(label||'Время');return `<div class="time-control"><span class="time-control-display" aria-hidden="true"><span class="time-control-value">${v}</span><span class="time-control-icon">◷</span></span><input id="${key}" type="time" value="${v}" aria-label="${name}" onchange="this.parentElement.querySelector('.time-control-value').textContent=this.value;${onchange||''}"></div>`}
+@@ -119,7 +119,12 @@ function seed(){
+ function normalizeProfile(data){
++ // Cloud lessons (bot writes, imports, other devices) render straight into the
++ // schedule grid: drop records with a broken shape, id or time pair, but never
++ // inject anything (the three-way conflict merge compares raw snapshots).
++ const okLesson=l=>l&&typeof l==='object'&&!Array.isArray(l)&&typeof l.id==='string'&&l.id.length<=64&&/^[A-Za-z0-9_-]*$/.test(l.id)&&typeof l.subj==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(l.s||'')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(l.e||'')&&String(l.e)>String(l.s);
++ const schedClean=v=>{if(!v||typeof v!=='object'||Array.isArray(v))return{};const o={};for(const[day,ls]of Object.entries(v))if(Array.isArray(ls))o[day]=ls.filter(okLesson);return o};
+  const base=seed(),d=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+- return {...base,...d,
++ const out={...base,...d,
+   settings:{...base.settings,...(d.settings&&typeof d.settings==='object'?d.settings:{})},
+   uni:{...base.uni,...(d.uni&&typeof d.uni==='object'?d.uni:{})},
+-  sched:{odd:d.sched&&d.sched.odd&&typeof d.sched.odd==='object'?d.sched.odd:{},even:d.sched&&d.sched.even&&typeof d.sched.even==='object'?d.sched.even:{},work:d.sched&&d.sched.work&&typeof d.sched.work==='object'?d.sched.work:{},workDates:d.sched&&d.sched.workDates&&typeof d.sched.workDates==='object'?d.sched.workDates:{},fixed:d.sched&&d.sched.fixed&&typeof d.sched.fixed==='object'?d.sched.fixed:{},cycle:d.sched&&d.sched.cycle&&typeof d.sched.cycle==='object'?d.sched.cycle:{},dates:d.sched&&d.sched.dates&&typeof d.sched.dates==='object'?d.sched.dates:{}},
++  sched:{odd:schedClean(d.sched&&d.sched.odd),even:schedClean(d.sched&&d.sched.even),work:schedClean(d.sched&&d.sched.work),workDates:schedClean(d.sched&&d.sched.workDates),fixed:schedClean(d.sched&&d.sched.fixed),cycle:schedClean(d.sched&&d.sched.cycle),dates:schedClean(d.sched&&d.sched.dates)},
+   scheduleConfig:{...base.scheduleConfig,...(d.scheduleConfig&&typeof d.scheduleConfig==='object'?d.scheduleConfig:{})},
+@@ -132,2 +137,15 @@ function normalizeProfile(data){
+  };
++ // Attachments can arrive from cloud sync and JSON imports. Anything that is not a
++ // known image data-URL, a https image link, or a safe document data-URL is dropped
++ // here instead of reaching the DOM (detail() renders photos in an src attribute).
++ const safePhoto=p=>typeof p==='string'&&(p.length<=900000)&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i.test(p)||/^https:\/\/\S+$/i.test(p));
++ const safeFile=f=>!!f&&typeof f==='object'&&typeof f.name==='string'&&f.name.length<=120&&typeof f.data==='string'&&f.data.length<=900000&&/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+/=\r\n]+$/i.test(f.data);
++ out.hw=Array.isArray(out.hw)?out.hw.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
++ out.tasks=Array.isArray(out.tasks)?out.tasks.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
++ // Only sanitize attachment arrays that actually exist. Do not inject empty
++ // photos/files fields into every item: the three-way conflict merge compares
++ // raw JSON snapshots, and extra fields would make unchanged remote items look
++ // modified and resurrect deleted records.
++ for(const x of out.hw){if(Array.isArray(x.photos))x.photos=x.photos.filter(safePhoto).slice(0,12);if(Array.isArray(x.files))x.files=x.files.filter(safeFile).slice(0,12)}
++ return out;
+ }
+@@ -496,3 +514,3 @@ let tab='today',tf={cat:'',show:'open'},taskSpace='all',schedSpace='study',sd=ne
+ 
+-function resolvedTheme(){const mode=S.settings.theme||'dark';if(mode!=='auto')return mode;const tgScheme=tgApp&&tgApp.colorScheme;if(tgScheme==='light'||tgScheme==='dark')return tgScheme;return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
++function resolvedTheme(){const mode=S.settings.theme||'dark';if(mode!=='auto')return mode;const tgScheme=tgInitData&&tgApp&&tgApp.colorScheme;if(tgScheme==='light'||tgScheme==='dark')return tgScheme;return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
+ function setTheme(mode){if(!['dark','light','auto'].includes(mode))return;S.settings.theme=mode;save();render()}
+@@ -545,3 +563,3 @@ function vToday(){
+ }
+-function qadd(){const v=$('#qa').value.trim();if(!v)return;S.tasks.push(mk({title:v,due:guess(v)||today(),cat:catGuess(v)||'Учёба',space:'study'}));save();render()}
++function qadd(){const v=$('#qa').value.trim();if(!v)return;const cat=catGuess(v)||'Другое';S.tasks.push(mk({title:v,due:guess(v)||today(),cat,space:cat==='Учёба'?'study':cat==='Работа и проекты'?'work':'personal'}));save();render()}
+ const mk=o=>({id:id(),title:'',desc:'',cat:'Другое',space:'personal',due:'',prio:1,status:0,subs:[],repeat:'',created:today(),...o});
+@@ -623,3 +641,3 @@ function nextDue(d,r){if(!d)return '';const x=new Date(d+'T12:00');if(r=='d')x.s
+ function finish(k,x){x.status=2;x.doneAt=today();S.done.push(today());if(k=='t'&&x.repeat){S.tasks.push(mk({...x,id:id(),status:0,doneAt:'',due:nextDue(x.due||today(),x.repeat),subs:x.subs.map(s=>({...s,d:false}))}))}}
+- function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
++ function tog(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);if(!x){render();return}if(x.status==2){const i2=S.done.indexOf(x.doneAt);if(i2>-1)S.done.splice(i2,1);x.status=0;x.doneAt=''}else{finish(k,x);const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest('.chk'):null;if(b){b.classList.add('on','pop');b.innerHTML='✓';const c=b.closest('.card');if(c)c.classList.add('out');save();toast('Выполнено',()=>tog(k,i));return setTimeout(render,320)}}save();render()}
+ function detail(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);
+@@ -628,3 +646,3 @@ function detail(k,i){const x=(k=='t'?S.tasks:S.hw).find(y=>y.id==i);
+  <div class="row"><input id="ns" placeholder="Новая подзадача"><button class="btn" onclick="subAdd('${k}','${i}')">+</button></div>
+-  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${p}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
++  ${k=='h'?`<div>${(x.photos||[]).map((p,j)=>`<img class="th" src="${e(p)}" alt="Фото к заданию" onclick="if(confirm('Удалить фото?')){S.hw.find(y=>y.id=='${i}').photos.splice(${j},1);save();detail('h','${i}')}">`).join('')}</div><div>${(x.files||[]).map((f,j)=>`<div class="row" style="margin:6px 0"><button class="btn g grow" onclick="downloadFile(event,'${i}',${j})">↓ ${e(f.name)}</button><button class="btn g" onclick="removeFile('${i}',${j})">×</button></div>`).join('')}</div><label>Фото или документ (до 512 КБ)</label><input type="file" accept="image/*,.pdf,.doc,.docx,.odt,.txt" onchange="addFile(this,'${i}')"><label>Прикрепить фото</label><input type="file" accept="image/*" onchange="addPhoto(this,'${i}')">`:''}
+  <div class="row"><button class="btn grow" onclick="${k=='t'?`taskForm('${i}')`:`hwForm('${i}')`}">Изменить</button><button class="btn r" onclick="del('${k}','${i}')">Удалить</button></div>`)}
+@@ -729,11 +747,11 @@ function normalizeBackup(d){
+  if(!d.tasks.every(validItem)||!d.hw.every(validItem))throw 0;
+- if(d.subjects!==undefined&&(!Array.isArray(d.subjects)||!d.subjects.every(s=>s&&typeof s.id=='string'&&/^[A-Za-z0-9]{1,40}$/.test(s.id)&&typeof s.name=='string')))throw 0;
++ if(d.subjects!==undefined&&(!Array.isArray(d.subjects)||!d.subjects.every(s=>s&&typeof s.id=='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.name=='string')))throw 0;
+  if(d.sched!==undefined&&(!d.sched||typeof d.sched!='object'||!d.sched.odd||!d.sched.even||typeof d.sched.odd!='object'||typeof d.sched.even!='object'))throw 0;
+  const time=/^([01]\d|2[0-3]):[0-5]\d$/;
+- for(const week of ['odd','even'])for(const [day,lessons] of Object.entries(d.sched?.[week]||{})){if(!/^[1-6]$/.test(day)||!Array.isArray(lessons))throw 0;for(const l of lessons)if(!l||typeof l.id!='string'||!/^[A-Za-z0-9]{1,40}$/.test(l.id)||typeof l.subj!='string'||!time.test(l.s)||!time.test(l.e)||l.e<=l.s)throw 0}
++ for(const week of ['odd','even'])for(const [day,lessons] of Object.entries(d.sched?.[week]||{})){if(!/^[1-6]$/.test(day)||!Array.isArray(lessons))throw 0;for(const l of lessons)if(!l||typeof l.id!='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(l.id)||typeof l.subj!='string'||!time.test(l.s)||!time.test(l.e)||l.e<=l.s)throw 0}
+  const base=seed(),out={...base,...d,settings:{...base.settings,...d.settings},uni:{...base.uni,...(d.uni||{})},sched:{odd:d.sched?.odd||{},even:d.sched?.even||{},work:d.sched?.work||{},workDates:d.sched?.workDates||{},fixed:d.sched?.fixed||{},cycle:d.sched?.cycle||{},dates:d.sched?.dates||{}},scheduleConfig:{...base.scheduleConfig,...(d.scheduleConfig||{})},workConfig:{...base.workConfig,...(d.workConfig||{})},habits:Array.isArray(d.habits)?d.habits:[],subjects:d.subjects||base.subjects,inbox:Array.isArray(d.inbox)?d.inbox:[],fired:d.fired&&typeof d.fired=='object'?d.fired:{},done:Array.isArray(d.done)?d.done:[],exc:Array.isArray(d.exc)?d.exc:[],focus:Array.isArray(d.focus)?d.focus:[]};
+  const validDate=v=>{if(typeof v!='string'||!/^​\d{4}-\d{2}-\d{2}$/.test(v))return false;const z=new Date(v+'T12:00:00');return !Number.isNaN(z.getTime())&&z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')===v};
+- const safeId=x=>{if(typeof x.id!='string'||!/^[A-Za-z0-9]{1,40}$/.test(x.id))throw 0;if(typeof x.desc!='string')x.desc='';if(!validDate(x.due))x.due='';if(!validDate(x.doneAt))x.doneAt='';if(!Number.isInteger(x.status)||x.status<0||x.status>2)x.status=0;if(!Number.isFinite(x.mins)||x.mins<0)x.mins=0;if(!Array.isArray(x.subs))x.subs=[];x.subs=x.subs.filter(s=>s&&typeof s.t=='string').map(s=>({t:s.t.slice(0,500),d:!!s.d}));if(!Array.isArray(x.photos))x.photos=[];if(!Array.isArray(x.files))x.files=[];if(x.photos.some(p=>typeof p!='string'||!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i.test(p)))throw 0;if(x.files.some(f=>!f||typeof f.name!='string'||f.name.length>120||typeof f.data!='string'||!/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+/=\r\n]+$/i.test(f.data)))throw 0};
++ const safeId=x=>{if(typeof x.id!='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(x.id))throw 0;if(typeof x.desc!='string')x.desc='';if(!validDate(x.due))x.due='';if(!validDate(x.doneAt))x.doneAt='';if(!Number.isInteger(x.status)||x.status<0||x.status>2)x.status=0;if(!Number.isFinite(x.mins)||x.mins<0)x.mins=0;if(!Array.isArray(x.subs))x.subs=[];x.subs=x.subs.filter(s=>s&&typeof s.t=='string').map(s=>({t:s.t.slice(0,500),d:!!s.d}));if(!Array.isArray(x.photos))x.photos=[];if(!Array.isArray(x.files))x.files=[];if(x.photos.some(p=>typeof p!='string'||!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i.test(p)))throw 0;if(x.files.some(f=>!f||typeof f.name!='string'||f.name.length>120||typeof f.data!='string'||!/^data:(image\/(jpeg|png|webp|gif)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.oasis\.opendocument\.text|octet-stream)|text\/plain);base64,[A-Za-z0-9+/=\r\n]+$/i.test(f.data)))throw 0};
+  for(const x of out.tasks){safeId(x);if(!CATS.includes(x.cat))x.cat='Другое';if(!Number.isInteger(x.prio)||x.prio<0||x.prio>2)x.prio=1;if(!['','d','w','m'].includes(x.repeat))x.repeat=''}
+- for(const x of out.hw){safeId(x);if(typeof x.subj!='string'||!/^[A-Za-z0-9]{1,40}$/.test(x.subj))throw 0}
++ for(const x of out.hw){safeId(x);if(typeof x.subj!='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(x.subj))throw 0}
+  for(const s of out.subjects)safeId(s);
+@@ -741,4 +759,4 @@ function normalizeBackup(d){
+  out.inbox=out.inbox.filter(x=>x&&typeof x.text=='string').map(x=>({text:x.text.slice(0,5000),d:validDate(x.d)?x.d:today()}));
+- out.events=Array.isArray(out.events)?out.events.filter(x=>x&&typeof x.id=='string'&&/^[A-Za-z0-9]{1,40}$/.test(x.id)&&typeof x.title=='string'&&validDate(x.date)).map(x=>({id:x.id,title:x.title.slice(0,500),type:typeof x.type=='string'?x.type.slice(0,80):'Событие',date:x.date}))":[];
++ out.events=Array.isArray(out.events)?out.events.filter(x=>x&&typeof x.id=='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x.id)&&typeof x.title=='string'&&validDate(x.date)).map(x=>({id:x.id,title:x.title.slice(0,500),type:typeof x.type=='string'?x.type.slice(0,80):'Событие',date:x.date}))":[];
++ out.exc=out.exc.filter(x=>x&&validDate(x.date)&&['add','cancel','edit'].includes(x.type)&&((typeof x.lid=='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x.lid))||(x.type=='add'&&typeof x.id=='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x.id))));
+  for(const x of out.exc){if(x.o){if(!time.test(x.o.s)||!time.test(x.o.e)||x.o.e<=x.o.s||typeof x.o.subj!='string')throw 0;x.o.room=typeof x.o.room=='string'?x.o.room:'';x.o.teacher=typeof x.o.teacher=='string'?x.o.teacher:''}}
+@@ -819,4 +837,6 @@ function hwPrompt(){S.fired[today()+'s']=Date.now()+18e5;save();notify('Заня
+ function hpSave(){const t=$('#ht').value.trim();if(!t)return fieldError($('#ht'),'Опишите задание');S.hw.push({id:id(),subj:$('#hp').value,title:t,desc:'',due:$('#hd').value,status:0,subs:[],photos:[]});S.fired[today()+'h']=1;save();close_();render()}
+-function migrate(){S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},workDates:{},fixed:{},cycle:{},dates:{}};['odd','even','work','workDates','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
+-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!(tgApp&&tgApp.colorScheme))render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});window.addEventListener('focus',()=>cloudPull());window.addEventListener('online',()=>{if(cloudReady&&!cloudConflict){cloudDirty?queueCloudSave(0):cloudPull()}});window.addEventListener('pageshow',()=>{if(!document.hidden)cloudPull()});
++function migrate(){try{const previous=localStorage.getItem(localStoreKey);if(previous&&previous.length<350000)localStorage.setItem(localStoreKey+':session-bak',previous)}catch(_){}
++// The session backup is refreshed once at every start, so «Вернуть данные на момент начала последнего сеанса» offers the current session's starting point instead of a months-old first-run snapshot. The save()-side write below stays as a first-run fallback.
++S=normalizeProfile(S);if(!S.settings.weekAnchor){S.settings.weekAnchor=weekStartKey();S.settings.weekAnchorType=((isoWeek(new Date())+(S.settings.shift||0))%2==1?'odd':'even')}S.sched=S.sched||{odd:{},even:{},work:{},workDates:{},fixed:{},cycle:{},dates:{}};['odd','even','work','workDates','fixed','cycle','dates'].forEach(k=>S.sched[k]=S.sched[k]||{});S.scheduleConfig=S.scheduleConfig||{studyMode:'alternating',cycleWeeks:2,cycleAnchor:'',selectedDate:''};if(!['alternating','fixed','cycle','dates','hybrid'].includes(S.scheduleConfig.studyMode))S.scheduleConfig.studyMode='alternating';S.scheduleConfig.cycleWeeks=Math.max(2,Math.min(4,Number(S.scheduleConfig.cycleWeeks)||2));S.workConfig=S.workConfig||{mode:'weekly',pattern:['work','work','off','off'],anchorDate:'',start:'09:00',end:'18:00',title:'Рабочая смена',exceptions:{}};if(!['weekly','rotation'].includes(S.workConfig.mode))S.workConfig.mode='weekly';if(!Array.isArray(S.workConfig.pattern)||!S.workConfig.pattern.length)S.workConfig.pattern=['work','work','off','off'];S.workConfig.exceptions=S.workConfig.exceptions||{};S.habits=Array.isArray(S.habits)?S.habits:[];S.settings.notifications={study:true,work:true,personal:true,...(S.settings.notifications||{})};S.settings.dashboard=S.settings.dashboard||{workShift:true,habits:false,notes:false};S.settings.dashboardOrder=Array.isArray(S.settings.dashboardOrder)?S.settings.dashboardOrder:['workShift','habits','notes'];S.subjects=S.subjects||[];S.hw=S.hw||[];S.exc=S.exc||[];S.events=S.events||[];save()}
++try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}migrate();render();try{const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?mq.addEventListener('change',()=>{if(S.settings.theme==='auto'&&!tgInitData)render()}):mq.addListener&&mq.addListener(()=>{if(S.settings.theme==='auto'&&!tgInitData)render()});tgApp&&tgApp.onEvent&&tgApp.onEvent('themeChanged',()=>{if(S.settings.theme==='auto')render()})}catch(_){}initCloud();setTimeout(()=>tick(),400);setInterval(tick,30000);setInterval(()=>{if(!document.hidden)cloudPull()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render();cloudPull()}});window.addEventListener('focus',()=>cloudPull());window.addEventListener('online',()=>{if(cloudReady&&!cloudConflict){cloudDirty?queueCloudSave(0):cloudPull()}});window.addEventListener('pageshow',()=>{if(!document.hidden)cloudPull()});
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js?v=20261201.29',{updateViaCache:'none'}).catch(()=>{});
+diff --git a/supabase/functions/myday-bot/index.ts b/supabase/functions/myday-bot/index.ts
+index 1f8fd20..855e6d2 100644
+--- a/supabase/functions/myday-bot/index.ts
++++ b/supabase/functions/myday-bot/index.ts
+@@ -9,2 +9,3 @@ import { mergeProfileChanges } from "./profile-merge.ts";
+ import { completeJson } from "../_shared/ai-gateway.ts";
++import { resolveProfileTimezone } from "../_shared/profile-timezone.ts";
+ import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
+@@ -42,2 +43,4 @@ async function readLimitedText(request: Request, maxBytes: number): Promise<stri
+ const TZ = "Europe/Moscow";
++// A corrupt timezone in a synced profile must never break every date computation.
++const profileTz = (data: unknown): string => resolveProfileTimezone((data as AnyRecord | null)?.settings?.timezone, TZ);
+ let failureStage = "запуск функции";
+@@ -80,4 +83,6 @@ function parseReminderAt(text: string, tz: string) {
+   if (!validTime(time)) return "";
++  // "напомни в 18:30" without an explicit date means today; the past-time check
++  // below rolls it over to tomorrow automatically.
+   let date = inferDate(text, isoToday(tz));
+-  if (!validDate(date)) return "";
++  if (!validDate(date)) date = isoToday(tz);
+   let result = zonedDateTimeToIso(date, time, tz);
+@@ -139,2 +144,6 @@ async function consumeAiQuota(telegramId: number, usageDate: string, limit = 100
+   failureStage = "проверка дневного лимита AI";
++  // The quota day must be server-side UTC. The profile timezone is user-editable,
++  // so letting it choose the quota date would let a user reset their daily budget
++  // by switching timezones. usageDate stays only for prompts and user-facing dates.
++  const quotaDate = new Date().toISOString().slice(0, 10);
+   const profile = await getProfile(telegramId);
+@@ -143,3 +152,3 @@ async function consumeAiQuota(telegramId: number, usageDate: string, limit = 100
+     headers: profile.headers,
+-    body: JSON.stringify({ p_telegram_id: telegramId, p_usage_date: usageDate, p_limit: limit })
++    body: JSON.stringify({ p_telegram_id: telegramId, p_usage_date: quotaDate, p_limit: limit })
+   });
+@@ -315,4 +324,4 @@ function studyWeekType(data: AnyRecord, date: string) {
+   const settings = data.settings || {};
+-  const anchor = settings.weekAnchor || dateWeekStart(isoToday(settings.timezone || TZ));
+-  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(settings.timezone || TZ)) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
++  const anchor = settings.weekAnchor || dateWeekStart(isoToday(profileTz({ settings })));
++  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(profileTz({ settings }))) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
+   const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(dateWeekStart(anchor) + "T12:00:00Z")) / 604800000);
+@@ -330,3 +339,3 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
+     const n = Math.max(2, Math.min(4, Number(cfg.cycleWeeks) || 2));
+-    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(data.settings?.timezone || TZ));
++    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(profileTz(data)));
+     const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 604800000);
+@@ -355,3 +364,3 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
+       const pattern = Array.isArray(workConfig.pattern) && workConfig.pattern.length ? workConfig.pattern : ["work", "work", "off", "off"];
+-      const anchor = workConfig.anchorDate || isoToday(data.settings?.timezone || TZ);
++      const anchor = workConfig.anchorDate || isoToday(profileTz(data));
+       const days = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 86400000);
+@@ -518,3 +527,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+   const p = await getProfile(userId);
+-  const today = isoToday(p.data.settings?.timezone || TZ);
++  const today = isoToday(profileTz(p.data));
+   const brainPending = p.data.botState?.pending;
+@@ -594,3 +603,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+   }
+-  const reminderTimezone = String(p.data.settings?.timezone || TZ);
++  const reminderTimezone = profileTz(p.data);
+   const hasReminderRequest = /напомни(?:ть)?|напоминани[ея]/i.test(cmd);
+@@ -960,3 +969,3 @@ async function handleText(chatId: number, userId: number, text: string) {
+       const dateLabel = day.slice(8, 10) + "." + day.slice(5, 7);
+-      preview.push(item ? dateLabel + " · " + item.title + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
++      preview.push(item ? dateLabel + " · " + escapeHtml(item.title) + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
+       day = shiftDate(day, 1); count++;
+@@ -1358,4 +1367,6 @@ async function handleCallback(q: AnyRecord) {
+   await tg("answerCallbackQuery", { callback_query_id: q.id });
+-  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
+   if (q.message?.chat?.type !== "private") return;
++  // Group chats must never receive personal profile content, even from a
++  // forwarded welcome keyboard: every callback action is private-chat only.
++  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
+   const p = await getProfile(userId), parts = data.split(":"), action = parts[0], id = parts.slice(1).join(":");
+@@ -1374,3 +1385,3 @@ async function handleCallback(q: AnyRecord) {
+     p.data.inbox = Array.isArray(p.data.inbox) ? p.data.inbox : [];
+-    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(p.data.settings?.timezone || TZ) });
++    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(profileTz(p.data)) });
+     p.data.botState = { ...(p.data.botState || {}), pending: null };
+@@ -1480,4 +1491,4 @@ async function handleCallback(q: AnyRecord) {
+   if (!task) { await send(chatId, "Эта задача уже не найдена."); return; }
+-  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(p.data.settings?.timezone || TZ); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
+-  else if (action === "tomorrow") { task.due = shiftDate(isoToday(p.data.settings?.timezone || TZ), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
++  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(profileTz(p.data)); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
++  else if (action === "tomorrow") { task.due = shiftDate(isoToday(profileTz(p.data)), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
+   else if (action === "delete") { await send(chatId, "Точно удалить <b>" + escapeHtml(task.title) + "</b>?", [[{ text: "Да, удалить", callback_data: "delete_confirm:" + id }, { text: "Не удалять", callback_data: "delete_cancel:" + id }]]); }
+@@ -1530,3 +1541,3 @@ Deno.serve(async (req: Request) => {
+         const voiceProfile = await getProfile(userId);
+-        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(voiceProfile.data.settings?.timezone || TZ));
++        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(profileTz(voiceProfile.data)));
+         if (!transcript) { await send(chatId, "Голосовое получил, но распознавание пока не подключено. Для него нужен бесплатный GROQ_API_KEY в секретах проекта."); return json({ ok: true }); }
+@@ -1536,3 +1547,3 @@ Deno.serve(async (req: Request) => {
+         const photoProfile = await getProfile(userId);
+-        const photoToday = isoToday(photoProfile.data.settings?.timezone || TZ);
++        const photoToday = isoToday(profileTz(photoProfile.data));
+         const subjectNames = (Array.isArray(photoProfile.data.subjects) ? photoProfile.data.subjects : []).filter((x: AnyRecord) => !x.closed).map((x: AnyRecord) => String(x.name || "")).filter(Boolean);
+@@ -1603,3 +1614,3 @@ Deno.serve(async (req: Request) => {
+         const profile = await getProfile(userId);
+-        const documentToday = isoToday(profile.data.settings?.timezone || TZ);
++        const documentToday = isoToday(profileTz(profile.data));
+         const pendingWebsite = profile.data.botState?.pending?.kind === "website_context" ? profile.data.botState.pending : null;
