@@ -172,7 +172,10 @@ function App() {
   useEffect(() => {
     const telegram = window.Telegram?.WebApp;
     const applyTheme = () => {
-      const telegramScheme = telegram?.colorScheme;
+      // Trust the Telegram color scheme only inside Telegram (initData present):
+      // outside it the SDK reports "light" unconditionally, which pinned auto
+      // mode to light in the PWA/preview.
+      const telegramScheme = telegram && telegram.initData ? telegram.colorScheme : undefined;
       const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
       document.documentElement.dataset.theme = resolved;
       const color = resolved === "dark" ? "#171a20" : "#f5f6f8";
