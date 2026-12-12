@@ -62,6 +62,7 @@ jobs:
           node tests/ocr-smoke.cjs
           BROWSER=webkit node tests/ocr-smoke.cjs
           node tests/schedule-import-groups.cjs
+          node tests/myday-audit-regressions.cjs
       - name: Check JavaScript syntax
         run: |
           node <<'NODE'

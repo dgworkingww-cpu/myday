@@ -437,7 +437,7 @@
       records=parseRows(rows);
       if(!records.length)records=text.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
     } else if(['xlsx','xls'].includes(ext)){
-      await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>!!window.XLSX);
+      await loadScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',()=>!!window.XLSX);
       const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
       wb.SheetNames.forEach(sheetName=>{
         const defaultGroup=groupLabel(sheetName);
@@ -451,7 +451,7 @@
     } else if(ext==='pdf'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>!!window.pdfjsLib);
       pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let rows=[],fallback=[];
+      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;let rows=[],fallback=[];
       for(let p=1;p<=pdf.numPages;p++){
         const page=await pdf.getPage(p),tc=await page.getTextContent();
         fallback.push(tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').split(/\r?\n/).filter(Boolean).join('\n'));

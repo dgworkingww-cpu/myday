@@ -262,12 +262,17 @@
 
   function loadScript(src, test) {
     if (test()) return Promise.resolve();
-    if (window.__mydayScriptPromises && window.__mydayScriptPromises[src]) return window.__mydayScriptPromises[src];
+    const cached = window.__mydayScriptPromises && window.__mydayScriptPromises[src];
+    if (cached) return cached;
     window.__mydayScriptPromises=window.__mydayScriptPromises||{};
-    window.__mydayScriptPromises[src]=new Promise((resolve,reject)=>{
+    const pending=new Promise((resolve,reject)=>{
       const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>test()?resolve():reject(new Error('Библиотека не загрузилась'));s.onerror=()=>reject(new Error('Не удалось загрузить компонент распознавания'));document.head.appendChild(s);
     });
-    return window.__mydayScriptPromises[src];
+    // A failed CDN attempt (offline blip) must not be remembered forever: forget
+    // the rejected promise so the next tap can retry the download.
+    pending.catch(()=>{if(window.__mydayScriptPromises&&window.__mydayScriptPromises[src]===pending)delete window.__mydayScriptPromises[src]});
+    window.__mydayScriptPromises[src]=pending;
+    return pending;
   }
   const timeRegex=/([01]?\d|2[0-3])[:.]([0-5]\d)\s*[-–—]\s*([01]?\d|2[0-3])[:.]([0-5]\d)/;
   function normalizeTime(h,m){return String(Number(h)).padStart(2,'0')+':'+m;}
@@ -463,7 +468,7 @@
       records=parseRows(rows);
       if(!records.length)records=text.split(/\r?\n/).flatMap(line=>parseLine(line,{day:null,week:''}));
     } else if(['xlsx','xls'].includes(ext)){
-      await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>!!window.XLSX);
+      await loadScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',()=>!!window.XLSX);
       const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
       wb.SheetNames.forEach(sheetName=>{
         const defaultGroup=groupLabel(sheetName);
@@ -477,7 +482,7 @@
     } else if(ext==='pdf'){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>!!window.pdfjsLib);
       pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let rows=[],fallback=[];
+      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;let rows=[],fallback=[];
       for(let p=1;p<=pdf.numPages;p++){
         const page=await pdf.getPage(p),tc=await page.getTextContent();
         fallback.push(tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').split(/\r?\n/).filter(Boolean).join('\n'));

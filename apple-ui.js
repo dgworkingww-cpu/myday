@@ -97,8 +97,12 @@ window.vToday = function () {
   const due = all.filter(x => x.due === t);
   const work = due.filter(x => (x.space || 'personal') === 'work');
   const todayTasks = due.filter(x => (x.space || 'personal') !== 'work');
-  const doneToday = [...(S.tasks || []), ...(S.hw || [])].filter(x => x.doneAt === t || (x.status == 2 && x.due === t)).length;
-  const totalToday = todayTasks.length + work.length + doneToday;
+  // Honest progress: count only the items actually scheduled for today, not every
+  // completion that happened today (finishing three next-week tasks must not show
+  // "3 из 3 · 100%" for a day that had no open items).
+  const dueToday = [...(S.tasks || []), ...(S.hw || [])].filter(x => x.due === t);
+  const doneToday = dueToday.filter(x => x.status == 2).length;
+  const totalToday = dueToday.length;
   const progress = totalToday ? Math.round(doneToday / totalToday * 100) : 0;
   const progressMarkup = totalToday ? '<div class="today-progress">' + ring(progress, 'Выполнено сегодня', progress + '%') + '<span class="today-progress-copy"><b>' + doneToday + ' из ' + totalToday + '</b><small>дел выполнено</small></span></div>' : '';
   const parts = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).formatToParts(n);

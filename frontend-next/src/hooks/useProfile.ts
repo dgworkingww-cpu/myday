@@ -32,7 +32,7 @@ export function useProfile() {
   const baseProfile = useRef(readBase());
   const profileRef = useRef(profile);
   const dirty = useRef(false);
-  const mutation = useRef(0);
+  const loading = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const saving = useRef(false);
   const mounted = useRef(true);
@@ -55,7 +55,7 @@ export function useProfile() {
       setSyncMessage("Локально сохранено · открой через Telegram для синхронизации");
       return;
     }
-    if (saving.current || !dirty.current) return;
+    if (loading.current || saving.current || !dirty.current) return;
     saving.current = true;
     setSyncState("syncing");
     setSyncMessage("Синхронизируем с Telegram…");
@@ -111,12 +111,13 @@ export function useProfile() {
 
   const updateProfile = useCallback((updater: (current: MydayProfile) => MydayProfile) => {
     const next = normalizeProfile(updater(profileRef.current));
-    mutation.current += 1;
     dirty.current = true;
     localExists.current = true;
+    const cloud = isCloudAvailable();
+    setSyncState(cloud ? "syncing" : "local");
+    setSyncMessage(cloud ? "Сохраняем изменения…" : "Сохранено на этом устройстве");
     persistLocal(next);
-    setSyncState(isCloudAvailable() ? "syncing" : "local");
-    setSyncMessage(isCloudAvailable() ? "Сохраняем изменения…" : "Сохранено на этом устройстве");
+    if (!cloud) return;
     if (timer.current !== undefined) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       timer.current = undefined;
@@ -124,118 +125,88 @@ export function useProfile() {
     }, 850);
   }, [persistLocal, pushLatest]);
 
-  const retrySync = useCallback(async () => {
-    if (dirty.current) {
-      await pushLatest();
-      return;
-    }
+  const pullLatest = useCallback(async (background = false) => {
+    if (loading.current || saving.current) return;
     if (!isCloudAvailable()) {
-      setSyncState("local");
-      setSyncMessage("Открой MYDAY через Telegram, чтобы проверить облако");
-      return;
-    }
-    setSyncState("loading");
-    setSyncMessage("Проверяем облачный профиль…");
-    try {
-      const remote = await loadCloudProfile();
-      const normalized = normalizeProfile(remote.data || createEmptyProfile());
-      revision.current = remote.revision;
-      baseProfile.current = normalized;
-      localStorage.setItem(baseKey(), JSON.stringify(normalized));
-      localStorage.setItem(revisionKey(), String(remote.revision));
-      persistLocal(normalized);
-      setSyncState("synced");
-      setSyncMessage("Синхронизация включена");
-    } catch (error) {
-      setSyncState("error");
-      setSyncMessage(error instanceof Error ? error.message : "Не удалось подключиться к облаку");
-    }
-  }, [persistLocal, pushLatest]);
-
-  useEffect(() => {
-    mounted.current = true;
-    const mutationAtStart = mutation.current;
-    let cancelled = false;
-    const sync = async () => {
-      if (!isCloudAvailable()) {
+      if (!background) {
         setSyncState("local");
         setSyncMessage("Локальный режим · открой через Telegram для синхронизации");
-        return;
       }
-      try {
-        const remote = await loadCloudProfile();
-        if (cancelled) return;
-        revision.current = remote.revision;
-        const remoteProfile = remote.data ? normalizeProfile(remote.data) : createEmptyProfile();
-        const localProfile = profileRef.current;
-        const localChanged = localExists.current && JSON.stringify(localProfile) !== JSON.stringify(baseProfile.current);
+      return;
+    }
 
-        if (!remote.data) {
-          baseProfile.current = remoteProfile;
-          localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
-          localStorage.setItem(revisionKey(), String(remote.revision));
-          if (hasMeaningfulData(localProfile)) {
-            dirty.current = true;
-            setSyncMessage("Сохраняем существующие данные в облако…");
-            timer.current = window.setTimeout(() => {
-              timer.current = undefined;
-              void pushLatest();
-            }, 250);
-            return;
-          }
-          persistLocal(remoteProfile);
-          dirty.current = false;
-          setSyncState("synced");
-          setSyncMessage("Облачный профиль создан");
-          return;
-        }
+    loading.current = true;
+    if (!background) {
+      setSyncState("loading");
+      setSyncMessage("Проверяем облачный профиль…");
+    }
+    let pushAfterLoad = false;
+    try {
+      const remote = await loadCloudProfile();
+      if (!mounted.current) return;
+      const remoteProfile = remote.data ? normalizeProfile(remote.data) : createEmptyProfile();
+      const localProfile = profileRef.current;
+      const localChanged = dirty.current ||
+        (localExists.current && JSON.stringify(localProfile) !== JSON.stringify(baseProfile.current));
 
-        if (mutation.current !== mutationAtStart || dirty.current || localChanged) {
-          const merged = mergeProfileChanges(remoteProfile, localProfile, baseProfile.current);
-          baseProfile.current = remoteProfile;
-          localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
-          localStorage.setItem(revisionKey(), String(remote.revision));
-          persistLocal(merged);
-          dirty.current = JSON.stringify(merged) !== JSON.stringify(remoteProfile);
-          if (dirty.current) {
-            setSyncMessage("Объединяем локальные изменения с облаком…");
-            timer.current = window.setTimeout(() => {
-              timer.current = undefined;
-              void pushLatest();
-            }, 300);
-          } else {
-            setSyncState("synced");
-            setSyncMessage("Синхронизация включена");
-          }
-          return;
-        }
+      // A load can finish after the user has edited a cached profile. Merge
+      // against the previous shared snapshot before moving the revision forward.
+      const merged = remote.data
+        ? (localChanged ? mergeProfileChanges(remoteProfile, localProfile, baseProfile.current) : remoteProfile)
+        : ((dirty.current || hasMeaningfulData(localProfile)) ? localProfile : remoteProfile);
 
-        baseProfile.current = remoteProfile;
-        localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
-        localStorage.setItem(revisionKey(), String(remote.revision));
-        persistLocal(remoteProfile);
-        dirty.current = false;
+      revision.current = remote.revision;
+      baseProfile.current = remoteProfile;
+      localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
+      localStorage.setItem(revisionKey(), String(remote.revision));
+      if (JSON.stringify(merged) !== JSON.stringify(localProfile) || !localExists.current) persistLocal(merged);
+      dirty.current = JSON.stringify(merged) !== JSON.stringify(remoteProfile);
+      pushAfterLoad = dirty.current;
+      if (!dirty.current) {
         setSyncState("synced");
         setSyncMessage("Синхронизация включена");
-      } catch (error) {
-        if (cancelled) return;
+      }
+    } catch (error) {
+      pushAfterLoad = background && dirty.current && mounted.current;
+      if (!background && mounted.current) {
         setSyncState("error");
         setSyncMessage(error instanceof Error ? error.message : "Не удалось загрузить профиль");
       }
-    };
-    void sync();
+    } finally {
+      loading.current = false;
+      if (pushAfterLoad) void pushLatest();
+    }
+  }, [persistLocal, pushLatest]);
+
+  const retrySync = useCallback(async () => {
+    if (dirty.current) await pushLatest();
+    else await pullLatest();
+  }, [pullLatest, pushLatest]);
+
+  useEffect(() => {
+    mounted.current = true;
+    void pullLatest();
     return () => {
-      cancelled = true;
       mounted.current = false;
       if (timer.current !== undefined) window.clearTimeout(timer.current);
     };
-  }, [persistLocal, pushLatest]);
+  }, [pullLatest]);
 
   useEffect(() => {
-    const onOnline = () => { if (dirty.current) void pushLatest(); };
-    window.addEventListener("online", onOnline);
-    return () => window.removeEventListener("online", onOnline);
-  }, [pushLatest]);
+    const refresh = () => {
+      if (document.visibilityState !== "visible") return;
+      if (dirty.current) void pushLatest();
+      else void pullLatest(true);
+    };
+    window.addEventListener("online", refresh);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [pullLatest, pushLatest]);
 
   return { profile, updateProfile, syncState, syncMessage, retrySync };
 }
