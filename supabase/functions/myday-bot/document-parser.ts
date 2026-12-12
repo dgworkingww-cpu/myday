@@ -1,6 +1,6 @@
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
-// @ts-types="https://cdn.sheetjs.com/xlsx-0.20.3/package/types/index.d.ts"
-import * as XLSX from "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs";
+// @ts-types="./vendor/sheetjs.d.mts"
+import { read as readWorkbook, sheetToCsv } from "./vendor/sheetjs.mjs";
 
 function unzipDocument(bytes: Uint8Array) {
   const maxBytes = 32 * 1024 * 1024;
@@ -184,10 +184,10 @@ export async function extractScheduleDocument(
   if (["xls", "xlsb"].includes(ext) || /application\/vnd\.ms-excel/i.test(mime)) {
     // The XLSX parser above intentionally handles OOXML workbooks itself so it can
     // preserve merged cells. Legacy BIFF/XLS and XLSB need a dedicated reader.
-    const book = XLSX.read(bytes, { type: "array", cellDates: true, dense: false });
+    const book = readWorkbook(bytes, { type: "array", cellDates: true, dense: false });
     const chunks = book.SheetNames.slice(0, 30).map((name) => {
       const sheet = book.Sheets[name];
-      return "ЛИСТ: " + name + "\n" + XLSX.utils.sheet_to_csv(sheet, { FS: "\t", RS: "\n", blankrows: false });
+      return "ЛИСТ: " + name + "\n" + sheetToCsv(sheet, { FS: "\t", RS: "\n", blankrows: false });
     }).filter((part) => part.trim());
     if (!chunks.length) throw new Error("В Excel-файле не найдены заполненные ячейки.");
     if (book.SheetNames.length > 30) warnings.push("Обработаны первые 30 листов Excel.");
