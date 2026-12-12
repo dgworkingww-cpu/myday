@@ -42,7 +42,7 @@ const server = http.createServer((req,res) => {
     const workDateSchema=await page.evaluate(()=>{const profile=normalizeBackup({settings:{},tasks:[],hw:[],sched:{odd:{},even:{},work:{},workDates:{'2026-12-03':[{id:'backup-once'}]}}});return {seedHas:Object.prototype.hasOwnProperty.call(seed().sched,'workDates'),backupHas:profile.sched.workDates['2026-12-03']?.[0]?.id==='backup-once'}});
     if(!workDateSchema.seedHas||!workDateSchema.backupHas) throw new Error('Date-specific work shifts must survive fresh profiles and backup restore');
 
-    // The Mini App must not pinch-zoom or pan sideways on mobile, while vertical scrolling remains available.
+    // Allow zoom and vertical scrolling while keeping the layout within the viewport.
     const viewportLock = await page.evaluate(() => ({
       viewport: document.querySelector('meta[name="viewport"]')?.content || '',
       htmlTouch: getComputedStyle(document.documentElement).touchAction,
@@ -50,10 +50,10 @@ const server = http.createServer((req,res) => {
       htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
       bodyOverflowX: getComputedStyle(document.body).overflowX
     }));
-    if(!/maximum-scale=1/.test(viewportLock.viewport) || !/user-scalable=no/.test(viewportLock.viewport)
-      || viewportLock.htmlTouch!=='pan-y' || viewportLock.bodyTouch!=='pan-y'
+    if(/maximum-scale|user-scalable=no/.test(viewportLock.viewport)
+      || !viewportLock.htmlTouch.includes('pinch-zoom') || !viewportLock.bodyTouch.includes('pinch-zoom')
       || viewportLock.htmlOverflowX!=='hidden' || viewportLock.bodyOverflowX!=='hidden') {
-      throw new Error('Mobile viewport lock is not active: '+JSON.stringify(viewportLock));
+      throw new Error('Mobile zoom or layout constraints are incorrect: '+JSON.stringify(viewportLock));
     }
 
     // A previous manual date must never become the default when MYDAY is opened again.

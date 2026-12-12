@@ -214,3 +214,14 @@ test("uses the legacy dashboard defaults without treating them as user edits", (
   assert.deepEqual(profile.settings.dashboardOrder, ["workShift", "habits", "notes"]);
   assert.equal(hasMeaningfulProfileData(profile), false);
 });
+
+test("keeps local note deletions and concurrent Telegram notes", () => {
+  const legacy = { text: "Старая заметка", d: "2026-12-01" };
+  const existing = { id: "local-note", text: "Удалить в приложении" };
+  const bot = { id: "bot-note", text: "Добавлено в Telegram" };
+  const local = { id: "new-note", text: "Добавлено в приложении" };
+  const base = { ...createEmptyProfile(), inbox: [existing, legacy] };
+  const remote = { ...base, inbox: [bot, existing, legacy] };
+  const localProfile = { ...base, inbox: [local] };
+  assert.deepEqual(mergeProfileChanges(remote, localProfile, base).inbox, [local, bot]);
+});

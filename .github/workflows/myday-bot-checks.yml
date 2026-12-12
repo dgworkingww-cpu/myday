@@ -51,7 +51,7 @@ jobs:
       - name: Type-check knowledge retrieval module
         run: deno check supabase/functions/_shared/knowledge-retrieval.ts
       - name: Type-check Telegram webhook
-        run: deno check supabase/functions/myday-bot/index.ts
+        run: deno check --allow-import=cdn.sheetjs.com:443 supabase/functions/myday-bot/index.ts
       - name: Type-check MYDAY reminder dispatcher
         run: deno check supabase/functions/myday-reminders/index.ts
       - name: Type-check MYDAY schedule digest helpers
@@ -69,7 +69,7 @@ jobs:
       - name: Type-check schedule parser and validator
         run: deno check supabase/functions/myday-bot/schedule-parser.ts
       - name: Test Russian assistant date and time parsing
-        run: deno test tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts tests/myday-release-dispatch.test.ts
+        run: deno test --allow-import=cdn.sheetjs.com:443 tests/myday-document-parser.test.ts tests/myday-bot-onboarding.test.ts tests/myday-bot-schedule-parser.test.ts tests/website-research.test.ts tests/ai-gateway.test.ts tests/unknown-signal.test.ts tests/user-memory.test.ts tests/knowledge-retrieval.test.ts tests/myday-bot-language.test.ts tests/myday-bot-event-helpers.test.ts tests/myday-profile-merge.test.ts tests/myday-edge-cases.test.ts tests/myday-profile-merge-edge-cases.test.ts tests/myday-telegram-auth.test.ts tests/myday-bot-intents.test.ts tests/myday-schedule-digests.test.ts tests/myday-release-notifications.test.ts tests/myday-release-dispatch.test.ts tests/myday-planning-intelligence.test.ts tests/myday-profile-timezone.test.ts
       - name: Validate bot deployment configuration
         run: |
           node <<'NODE'

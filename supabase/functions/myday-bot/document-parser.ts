@@ -1,5 +1,24 @@
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
-import * as XLSX from "npm:xlsx@0.18.5";
+// @ts-types="https://cdn.sheetjs.com/xlsx-0.20.3/package/types/index.d.ts"
+import * as XLSX from "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs";
+
+function unzipDocument(bytes: Uint8Array) {
+  const maxBytes = 32 * 1024 * 1024;
+  const maxEntries = 4096;
+  let total = 0;
+  let entries = 0;
+  // fflate calls the filter before allocating or copying an output entry.
+  return unzipSync(bytes, {
+    filter: ({ name, size, originalSize }) => {
+      entries += 1;
+      total += Math.max(size, originalSize);
+      if (entries > maxEntries || !Number.isSafeInteger(total) || total > maxBytes) {
+        throw new Error("Распакованный документ слишком большой. Раздели его на части.");
+      }
+      return name !== "__proto__";
+    },
+  });
+}
 
 export type ExtractedScheduleDocument = {
   text: string;
@@ -28,7 +47,7 @@ function wordXmlToText(xml: string): string {
 }
 
 function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
-  const files = unzipSync(bytes);
+  const files = unzipDocument(bytes);
   const warnings: string[] = [];
   const xml = (path: string) => files[path] ? strFromU8(files[path]) : "";
   const attr = (source: string, name: string) => source.match(new RegExp("\\b" + name + "=\"([^\"]*)\""))?.[1] || "";
@@ -125,7 +144,7 @@ function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
   return { text: chunks.join("\n\n"), warnings };
 }
 function pptxToText(bytes: Uint8Array): string {
-  const files = unzipSync(bytes);
+  const files = unzipDocument(bytes);
   const slides = Object.keys(files).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name)).sort((a, b) => Number(a.match(/slide(\d+)/)?.[1] || 0) - Number(b.match(/slide(\d+)/)?.[1] || 0));
   return slides.slice(0, 100).map((path, i) => {
     const xml = strFromU8(files[path]);
@@ -204,7 +223,7 @@ export async function extractScheduleDocument(
     return { text: String(result.text).slice(0, 45000), format: "Изображение/OCR", warnings: Array.isArray(result.warnings) ? result.warnings : [] };
   }
   if (ext === "docx" || /wordprocessingml\.document/i.test(mime)) {
-    const files = unzipSync(bytes);
+    const files = unzipDocument(bytes);
     const document = files["word/document.xml"];
     if (!document) throw new Error("В DOCX не найден основной текст документа.");
     const text = wordXmlToText(strFromU8(document));
@@ -213,7 +232,7 @@ export async function extractScheduleDocument(
   }
 
   if (ext === "odt" || /opendocument\.text/i.test(mime)) {
-    const files = unzipSync(bytes);
+    const files = unzipDocument(bytes);
     const content = files["content.xml"];
     if (!content) throw new Error("В ODT не найден текст документа.");
     const text = wordXmlToText(strFromU8(content).replace(/<text:/g, "<w:").replace(/<\/text:/g, "</w:"));

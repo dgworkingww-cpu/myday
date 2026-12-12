@@ -7,6 +7,7 @@ import { buildMydayHelpText, buildMydayReactPreviewKeyboard, buildMydayWelcomeKe
 import { researchWebsite, fetchWebsiteResource } from "./website-research.ts";
 import { mergeProfileChanges } from "./profile-merge.ts";
 import { completeJson } from "../_shared/ai-gateway.ts";
+import { resolveProfileTimezone } from "../_shared/profile-timezone.ts";
 import { isAffirmativeReply, isClearAllConfirmationContext, isWholeAppClearRequest, isWebsiteContextFollowUp, isWebsiteResearchRequest, normalizeGroupCorrection } from "./assistant-intents.ts";
 import { buildPrepCard, buildWeeklyReview, getFocusTasks, organizeBrainDump, splitTaskIntoSteps } from "../myday-reminders/planning-intelligence.ts";
 import { extractEventTitle, inferEventType, uniqueWorkItems, workItemsForDate } from "./event-helpers.ts";
@@ -40,6 +41,8 @@ async function readLimitedText(request: Request, maxBytes: number): Promise<stri
   return new TextDecoder().decode(bytes);
 }
 const TZ = "Europe/Moscow";
+// A corrupt timezone in a synced profile must never break every date computation.
+const profileTz = (data: unknown): string => resolveProfileTimezone((data as AnyRecord | null)?.settings?.timezone, TZ);
 let failureStage = "запуск функции";
 
 type AnyRecord = Record<string, any>;
@@ -78,8 +81,10 @@ function parseReminderAt(text: string, tz: string) {
   }
   const time = inferTime(text);
   if (!validTime(time)) return "";
+  // "напомни в 18:30" without an explicit date means today; the past-time check
+  // below rolls it over to tomorrow automatically.
   let date = inferDate(text, isoToday(tz));
-  if (!validDate(date)) return "";
+  if (!validDate(date)) date = isoToday(tz);
   let result = zonedDateTimeToIso(date, time, tz);
   if (Date.parse(result) <= Date.now() && date === isoToday(tz)) {
     date = shiftDate(date, 1);
@@ -313,8 +318,8 @@ function isoWeekNumber(date: string) {
 }
 function studyWeekType(data: AnyRecord, date: string) {
   const settings = data.settings || {};
-  const anchor = settings.weekAnchor || dateWeekStart(isoToday(settings.timezone || TZ));
-  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(settings.timezone || TZ)) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
+  const anchor = settings.weekAnchor || dateWeekStart(isoToday(profileTz({ settings })));
+  const base = settings.weekAnchorType || (((isoWeekNumber(isoToday(profileTz({ settings }))) + Number(settings.shift || 0)) % 2) === 1 ? "odd" : "even");
   const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(dateWeekStart(anchor) + "T12:00:00Z")) / 604800000);
   return (((base === "odd" ? 0 : 1) + weeks % 2 + 2) % 2) === 0 ? "odd" : "even";
 }
@@ -328,7 +333,7 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
   else if (mode === "dates") { const specific = (sched.dates || {})[date] || {}; study = [...(specific[day] || [])]; }
   else if (mode === "cycle") {
     const n = Math.max(2, Math.min(4, Number(cfg.cycleWeeks) || 2));
-    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(data.settings?.timezone || TZ));
+    const anchor = dateWeekStart(cfg.cycleAnchor || data.settings?.weekAnchor || isoToday(profileTz(data)));
     const weeks = Math.floor((Date.parse(dateWeekStart(date) + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 604800000);
     const index = ((weeks % n) + n) % n;
     study = [...(((sched.cycle || {})[index] || {})[day] || [])];
@@ -353,7 +358,7 @@ function scheduleItemsForDate(data: AnyRecord, date: string) {
     if (exception && exception.off === false) work = [{ subj: exception.title || workConfig.title || "Рабочая смена", s: exception.start || workConfig.start || "09:00", e: exception.end || workConfig.end || "18:00" }];
     else if (exception !== "off" && !(exception && exception.off === true)) {
       const pattern = Array.isArray(workConfig.pattern) && workConfig.pattern.length ? workConfig.pattern : ["work", "work", "off", "off"];
-      const anchor = workConfig.anchorDate || isoToday(data.settings?.timezone || TZ);
+      const anchor = workConfig.anchorDate || isoToday(profileTz(data));
       const days = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(anchor + "T12:00:00Z")) / 86400000);
       if (!workConfig.endDate || date <= workConfig.endDate) {
         const item = pattern[((days % pattern.length) + pattern.length) % pattern.length];
@@ -516,7 +521,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     return;
   }
   const p = await getProfile(userId);
-  const today = isoToday(p.data.settings?.timezone || TZ);
+  const today = isoToday(profileTz(p.data));
   const brainPending = p.data.botState?.pending;
   if (/^(?:\/dump|разгрузи голову|выгрузи мысли)$/i.test(cmd)) {
     p.data.botState = { ...(p.data.botState || {}), pending: { kind: "brain_dump_input", createdAt: Date.now() } };
@@ -592,7 +597,7 @@ async function handleText(chatId: number, userId: number, text: string) {
       "\n\nПока это предложение. В список задач ничего не добавлял.");
     return;
   }
-  const reminderTimezone = String(p.data.settings?.timezone || TZ);
+  const reminderTimezone = profileTz(p.data);
   const hasReminderRequest = /напомни(?:ть)?|напоминани[ея]/i.test(cmd);
   const reminderAt = hasReminderRequest ? parseReminderAt(cmd, reminderTimezone) : "";
   if (hasReminderRequest && !reminderAt) {
@@ -958,7 +963,7 @@ async function handleText(chatId: number, userId: number, text: string) {
     while (day <= endDate && count < 40) {
       const item = scheduleItemsForDate(p.data, day).find((x: AnyRecord) => x.kind === "Работа");
       const dateLabel = day.slice(8, 10) + "." + day.slice(5, 7);
-      preview.push(item ? dateLabel + " · " + item.title + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
+      preview.push(item ? dateLabel + " · " + escapeHtml(item.title) + (item.start ? " · " + item.start + "–" + item.end : "") : dateLabel + " · Выходной");
       day = shiftDate(day, 1); count++;
     }
     await send(chatId, "Сменный график сохранён в «Расписание → Работа» и синхронизирован с MYDAY.\n\n" + preview.join("\n") + "\n\nПериод: " + anchorDate + " — " + endDate + ". Ночная смена заканчивается на следующий день.", [[{ text: "Открыть рабочий график", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/" } }]]);
@@ -1356,8 +1361,10 @@ async function handleCallback(q: AnyRecord) {
   const userId = Number(q.from?.id), chatId = Number(q.message?.chat?.id), data = String(q.data || "");
   if (!userId || !chatId) return;
   await tg("answerCallbackQuery", { callback_query_id: q.id });
-  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
   if (q.message?.chat?.type !== "private") return;
+  // Group chats must never receive personal profile content, even from a
+  // forwarded welcome keyboard: every callback action is private-chat only.
+  if (data.startsWith("view:")) { await handleText(chatId, userId, "/" + data.slice(5)); return; }
   const p = await getProfile(userId), parts = data.split(":"), action = parts[0], id = parts.slice(1).join(":");
   if (action === "brain_dump_confirm" || action === "brain_dump_cancel") {
     const pending = p.data.botState?.pending;
@@ -1372,7 +1379,7 @@ async function handleCallback(q: AnyRecord) {
       return;
     }
     p.data.inbox = Array.isArray(p.data.inbox) ? p.data.inbox : [];
-    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(p.data.settings?.timezone || TZ) });
+    p.data.inbox.unshift({ id: uid(), text: String(pending.raw || "").slice(0, 5000), d: isoToday(profileTz(p.data)) });
     p.data.botState = { ...(p.data.botState || {}), pending: null };
     await saveProfile(userId, p.data, p.baseData);
     await send(chatId, "✓ Сохранил исходный список в заметки MYDAY. Задачи и события автоматически не создавал.");
@@ -1478,8 +1485,8 @@ async function handleCallback(q: AnyRecord) {
   }
   const task = (p.data.tasks || []).find((x: AnyRecord) => String(x.id) === id);
   if (!task) { await send(chatId, "Эта задача уже не найдена."); return; }
-  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(p.data.settings?.timezone || TZ); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
-  else if (action === "tomorrow") { task.due = shiftDate(isoToday(p.data.settings?.timezone || TZ), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
+  if (action === "done" || action === "complete") { task.status = 2; task.doneAt = isoToday(profileTz(p.data)); await saveProfile(userId, p.data, p.baseData); await send(chatId, "✓ Выполнено: <b>" + escapeHtml(task.title) + "</b>"); }
+  else if (action === "tomorrow") { task.due = shiftDate(isoToday(profileTz(p.data)), 1); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Перенёс на завтра: <b>" + escapeHtml(task.title) + "</b>"); }
   else if (action === "delete") { await send(chatId, "Точно удалить <b>" + escapeHtml(task.title) + "</b>?", [[{ text: "Да, удалить", callback_data: "delete_confirm:" + id }, { text: "Не удалять", callback_data: "delete_cancel:" + id }]]); }
   else if (action === "delete_confirm") { p.data.tasks = (p.data.tasks || []).filter((x: AnyRecord) => String(x.id) !== id); await saveProfile(userId, p.data, p.baseData); await send(chatId, "Удалил задачу: <b>" + escapeHtml(task.title) + "</b>"); }
   else if (action === "delete_cancel") { await send(chatId, "Оставил задачу без изменений."); }
@@ -1528,13 +1535,13 @@ Deno.serve(async (req: Request) => {
       }
       if (m.voice?.file_id || m.audio?.file_id) {
         const voiceProfile = await getProfile(userId);
-        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(voiceProfile.data.settings?.timezone || TZ));
+        const transcript = await transcribe(m.voice?.file_id || m.audio.file_id, userId, isoToday(profileTz(voiceProfile.data)));
         if (!transcript) { await send(chatId, "Голосовое получил, но распознавание пока не подключено. Для него нужен бесплатный GROQ_API_KEY в секретах проекта."); return json({ ok: true }); }
         await send(chatId, "🎙 Распознал: «" + escapeHtml(transcript) + "»\nСекунду, добавляю…");
         text = transcript;
       } else if (m.photo?.length) {
         const photoProfile = await getProfile(userId);
-        const photoToday = isoToday(photoProfile.data.settings?.timezone || TZ);
+        const photoToday = isoToday(profileTz(photoProfile.data));
         const subjectNames = (Array.isArray(photoProfile.data.subjects) ? photoProfile.data.subjects : []).filter((x: AnyRecord) => !x.closed).map((x: AnyRecord) => String(x.name || "")).filter(Boolean);
         const photoFileId = m.photo[m.photo.length - 1].file_id;
         let parsed: AnyRecord = {};
@@ -1588,7 +1595,7 @@ Deno.serve(async (req: Request) => {
         const declaredSize = Number(m.document.file_size || 0);
         const maxFileSize = 20 * 1024 * 1024;
         if (declaredSize > maxFileSize) {
-          await send(chatId, "Файл весит " + (declaredSize / 1024 / 1024).toFixed(1) + " МБ. Telegram не передаёт его боту напрямую, поэтому открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». Он извлечёт текст, проанализирует содержание и предложит записи для импорта. Ничего не сохранится без твоего подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/ocr.html?v=20261127-3" } }]]);
+          await send(chatId, "Файл весит " + (declaredSize / 1024 / 1024).toFixed(1) + " МБ. Telegram не передаёт его боту напрямую, поэтому открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». Он извлечёт текст, проанализирует содержание и предложит записи для импорта. Ничего не сохранится без твоего подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/ocr.html?from=next" } }]]);
           return json({ ok: true });
         }
         failureStage = "скачивание документа из Telegram";
@@ -1601,7 +1608,7 @@ Deno.serve(async (req: Request) => {
         const extracted = await extractScheduleDocument(new Uint8Array(await blob.arrayBuffer()), filename, mime);
         failureStage = "распознавание расписания в документе";
         const profile = await getProfile(userId);
-        const documentToday = isoToday(profile.data.settings?.timezone || TZ);
+        const documentToday = isoToday(profileTz(profile.data));
         const pendingWebsite = profile.data.botState?.pending?.kind === "website_context" ? profile.data.botState.pending : null;
         const targetGroup = String(pendingWebsite?.targetGroup || "");
         const parsed = await parseScheduleDocumentWithAI(extracted.text, documentToday, userId, targetGroup);
@@ -1646,7 +1653,7 @@ Deno.serve(async (req: Request) => {
       try {
         const errorText = error instanceof Error ? error.message : "неизвестная ошибка";
         if (errorText.includes("MYDAY_LOCAL_OCR_REQUIRED")) {
-          await send(fallbackChatId, "📄 Это скан или изображение. Открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». MYDAY распознает страницы, разберёт содержание с ИИ и покажет, что можно добавить в расписание и задачи. Никаких TXT-файлов вручную отправлять не нужно. Ничего не сохранится без подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/next/ocr.html?v=20261127-3" } }]]);
+          await send(fallbackChatId, "📄 Это скан или изображение. Открой обработчик MYDAY и выбери исходный документ из приложения «Файлы». MYDAY распознает страницы, разберёт содержание с ИИ и покажет, что можно добавить в расписание и задачи. Никаких TXT-файлов вручную отправлять не нужно. Ничего не сохранится без подтверждения.", [[{ text: "Открыть разбор документов MYDAY", web_app: { url: "https://dgworkingww-cpu.github.io/myday/ocr.html?from=next" } }]]);
         } else {
           const message = String(error).includes("MYDAY_AI_DAILY_LIMIT")
             ? "На сегодня исчерпан лимит AI-запросов MYDAY (100). Голосовые и фото временно недоступны; обычные команды и текстовые задачи продолжают работать в базовом режиме."

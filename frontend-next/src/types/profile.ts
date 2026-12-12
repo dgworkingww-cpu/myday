@@ -213,11 +213,25 @@ export function mergeProfileChanges(remote: unknown, local: unknown, base: unkno
     if (JSON.stringify(latest) === JSON.stringify(previous)) return incoming;
 
     if (Array.isArray(latest) && Array.isArray(incoming) && Array.isArray(previous)) {
-      if (path === "inbox" || path.endsWith(".inbox")) {
-        const additions = incoming.filter((item) =>
-          !previous.some((old) => JSON.stringify(old) === JSON.stringify(item)) &&
-          !latest.some((old) => JSON.stringify(old) === JSON.stringify(item)));
-        return [...additions, ...latest].slice(0, 300);
+      if (path === "inbox") {
+        const noteKey = (item: unknown) => {
+          if (!record(item)) return JSON.stringify(item);
+          if (item.id != null && item.id !== "") return "id:" + String(item.id);
+          return "note:" + JSON.stringify([item.d || item.date || "", String(item.text || "").trim()]);
+        };
+        const before = new Set(previous.map(noteKey));
+        const retained = new Set(incoming.map(noteKey));
+        const seen = new Set(latest.map(noteKey));
+        const additions = incoming.filter((item) => {
+          const key = noteKey(item);
+          if (before.has(key) || seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        return [...additions, ...latest.filter((item) => {
+          const key = noteKey(item);
+          return !before.has(key) || retained.has(key);
+        })].slice(0, 300);
       }
       const all = [...latest, ...incoming, ...previous];
       if (!all.length || !all.every((item) => itemKey(item, path))) return incoming;

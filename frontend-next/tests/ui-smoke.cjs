@@ -63,7 +63,9 @@ async function waitForServer(child) {
   };
   let revision = 4;
   const cloudActions = [];
-  const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+  let pauseLoad;
+  let loadPaused = false;
+  const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort", "--bypass-lock"], {
     cwd: __dirname + "/..", stdio: ["ignore", "pipe", "pipe"],
   });
   preview.stdout.on("data", (chunk) => { previewOutput += chunk.toString(); });
@@ -107,11 +109,15 @@ async function waitForServer(child) {
       const body = route.request().postDataJSON();
       cloudActions.push(body.action);
       if (body.action === "load") {
+        if (pauseLoad) {
+          loadPaused = true;
+          await pauseLoad;
+        }
         return route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ data: remoteData, revision }) });
       }
       if (body.action === "save") {
         if (Number(body.expectedRevision) !== revision) {
-          return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ conflict: true, data: remoteData, revision }) });
+          return route.fulfill({ status: 409, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ conflict: true, data: remoteData, revision }) });
         }
         for (const name of Object.keys(remoteData)) delete remoteData[name];
         Object.assign(remoteData, JSON.parse(JSON.stringify(body.data)));
@@ -123,7 +129,7 @@ async function waitForServer(child) {
 
     await page.goto(baseUrl + "/myday/next/", { waitUntil: "domcontentloaded" });
     const viewportContent = await page.locator('meta[name="viewport"]').getAttribute("content");
-    if (!viewportContent?.includes("maximum-scale=1") || !viewportContent?.includes("user-scalable=no")) throw new Error("Pinch zoom is not disabled in the Mini App viewport");
+    if (!viewportContent || /maximum-scale|user-scalable=no/.test(viewportContent)) throw new Error("The viewport blocks user-controlled zoom");
     const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
     await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
@@ -258,7 +264,9 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "cycle" && Number(remoteData.scheduleConfig.cycleWeeks) === 3 && remoteData.settings.weekAnchorType === "odd", "Study schedule preferences did not synchronize");
     await page.locator("#study-mode").selectOption("alternating");
     await page.locator("#cycle-anchor").count().then((count) => { if (count) return page.locator("#cycle-anchor").fill(""); });
-    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Study schedule mode did not return to alternating");
+    await page.locator("#week-anchor").fill(weekStart(today));
+    await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating" &&
+      remoteData.settings.weekAnchor === weekStart(today), "Study schedule mode and week anchor did not return to the initial settings");
 
     const backupDownloadPromise = page.waitForEvent("download");
     await page.getByRole("button", { name: "Скачать резервную копию" }).click();
@@ -276,6 +284,22 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
+    const taskOpener = page.locator('.add-button[aria-label="Добавить задачу"]');
+    await taskOpener.focus();
+    await page.keyboard.press("Enter");
+    const taskDialog = page.getByRole("dialog", { name: "Добавить задачу" });
+    await taskDialog.waitFor();
+    if (!await page.locator("#task-title").evaluate((input) => input === document.activeElement)) {
+      throw new Error("Opening the task form did not focus its title field");
+    }
+    await taskDialog.getByRole("button", { name: "Закрыть" }).focus();
+    await page.keyboard.press("Shift+Tab");
+    if (!await taskDialog.evaluate((dialog) => dialog.contains(document.activeElement))) {
+      throw new Error("Keyboard focus escaped the task form");
+    }
+    await page.keyboard.press("Escape");
+    await taskDialog.waitFor({ state: "hidden" });
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.add-button[aria-label="Добавить задачу"]'), null, { timeout: 5000 });
     await page.locator('.add-button[aria-label="Добавить задачу"]').click();
     await page.locator("#task-title").fill("Задача из React smoke test");
     await page.locator("#task-repeat").selectOption("w");
@@ -431,6 +455,32 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.notifications.personal === true, "Restored notification preference did not synchronize");
     await page.getByRole("button", { name: "Разрешить уведомления" }).click();
     await page.getByText(/Статус разрешения браузера: разрешено/).waitFor();
+    await page.locator(".bottom-nav .nav-item").nth(2).click();
+    await page.getByRole("heading", { name: "Задачи", exact: true }).waitFor();
+    await page.locator('.filter-row[aria-label="Фильтр задач"]').getByRole("button", { name: "Все", exact: true }).click();
+    const botTask = { id: "bot-during-refresh", title: "Задача из бота во время обновления", due: todayKey, status: 0 };
+    remoteData.tasks.push(botTask);
+    revision += 1;
+    let resumeLoad;
+    pauseLoad = new Promise((resolve) => { resumeLoad = resolve; });
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await waitForCondition(() => loadPaused, "Returning to the app did not refresh the cloud profile");
+    const savesBefore = cloudActions.filter((action) => action === "save").length;
+    await page.locator('.add-button[aria-label="Добавить задачу"]').click();
+    await page.locator("#task-title").fill("Задача во время загрузки профиля");
+    await page.getByRole("button", { name: "Сохранить задачу" }).click();
+    await page.waitForTimeout(1000);
+    if (cloudActions.filter((action) => action === "save").length !== savesBefore) {
+      resumeLoad();
+      throw new Error("A save raced ahead of the pending profile load");
+    }
+    pauseLoad = undefined;
+    resumeLoad();
+    await waitForCondition(() => remoteData.tasks.some((task) => task.id === botTask.id) &&
+      remoteData.tasks.some((task) => task.title === "Задача во время загрузки профиля"), "A concurrent Telegram or local edit was lost");
+    await page.locator(".task-card").getByText(botTask.title, { exact: true }).waitFor();
+
+    await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("button", { name: "Разобрать документ" }).click();
     await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
     if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");

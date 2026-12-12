@@ -9,7 +9,7 @@
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --ink: #202630;
-  --muted: #7c8491;
+  --muted: #606b7b;
   --line: rgba(44, 55, 72, .09);
   --accent: #667386;
   --accent-strong: #465263;
@@ -659,7 +659,7 @@ textarea.text-field { line-height: 1.5; }
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --ink: #202630;
-  --muted: #7c8491;
+  --muted: #606b7b;
   --line: rgba(44, 55, 72, .09);
   --accent: #68788f;
   --accent-strong: #465263;
@@ -1096,8 +1096,6 @@ button {
   .page-heading { gap: 10px; }
   .page-heading p { max-width: 31ch; }
   .task-card { gap: 8px; padding-inline: 9px; }
-  .task-card .quiet-icon { width: 40px; height: 40px; }
-  .task-check { width: 40px; height: 40px; }
   .calendar-card { padding-inline: 11px; }
   .calendar-grid { column-gap: 1px; }
   .calendar-day { height: 43px; border-radius: 11px; }

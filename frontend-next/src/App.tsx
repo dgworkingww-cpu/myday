@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
-  Sparkles, Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil,
+  Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
 import { normalizeProfile } from "./types/profile";
@@ -112,7 +112,49 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
   );
 }
 
+const modalFocusable = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]';
+
+function useModalFocus(headingId: string | null) {
+  const lastControl = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!headingId) return;
+    const dialog = document.getElementById(headingId)?.closest<HTMLElement>('[role="dialog"]');
+    if (!dialog) return;
+    const opener = lastControl.current;
+    const initialField = dialog.querySelector<HTMLElement>("[data-initial-focus]");
+    initialField?.focus({ preventScroll: true });
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog?.querySelector<HTMLButtonElement>("[data-close-modal]")?.click();
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = [...dialog.querySelectorAll<HTMLElement>(modalFocusable)].filter((element) => element.getClientRects().length);
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      const active = document.activeElement;
+      if (!dialog.contains(active) || (event.shiftKey ? active === first : active === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      queueMicrotask(() => opener?.focus({ preventScroll: true }));
+    };
+  }, [headingId]);
+  return (event: { target: EventTarget }) => {
+    if (headingId || !(event.target instanceof Element)) return;
+    const control = event.target.closest<HTMLElement>("button, input, select, textarea, a[href]");
+    if (control && !control.closest('[role="dialog"]')) lastControl.current = control;
+  };
+}
+
 function App() {
+  const reduceMotion = useReducedMotion();
   const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [showTaskForm, setShowTaskForm] = useState(false);
@@ -166,14 +208,20 @@ function App() {
   const [exceptionLessonId, setExceptionLessonId] = useState<string | null>(null);
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [notificationPermission, setNotificationPermission] = useState(() => typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+  const modalHeading = showScheduleForm ? "schedule-modal-title" : showSubjectForm ? "subject-modal-title"
+    : showHomeworkForm ? "homework-modal-title" : showEventForm ? "event-modal-title"
+      : showTaskForm ? "task-modal-title" : searchOpen ? "search-modal-title" : null;
+  const rememberModalOpener = useModalFocus(modalHeading);
   const theme = String(profile.settings.theme || "auto");
   const today = new Date();
   const heading = headings[activeTab];
   useEffect(() => {
-    const telegram = window.Telegram?.WebApp;
+    const webApp = window.Telegram?.WebApp;
+    const telegram = webApp?.initData ? webApp : undefined;
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     const applyTheme = () => {
       const telegramScheme = telegram?.colorScheme;
-      const resolved = theme === "auto" ? (telegramScheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : theme;
+      const resolved = theme === "auto" ? (telegramScheme || (systemTheme.matches ? "dark" : "light")) : theme;
       document.documentElement.dataset.theme = resolved;
       const color = resolved === "dark" ? "#171a20" : "#f5f6f8";
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
@@ -183,7 +231,11 @@ function App() {
     };
     applyTheme();
     telegram?.onEvent?.("themeChanged", applyTheme);
-    return () => telegram?.offEvent?.("themeChanged", applyTheme);
+    systemTheme.addEventListener("change", applyTheme);
+    return () => {
+      telegram?.offEvent?.("themeChanged", applyTheme);
+      systemTheme.removeEventListener("change", applyTheme);
+    };
   }, [theme]);
   useEffect(() => {
     if (typeof Notification === "undefined" || Notification.permission !== "granted" || profile.settings.notif === false) return;
@@ -700,15 +752,15 @@ function App() {
         <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
         <label className="backup-import"><span>Импортировать JSON-копию</span><input type="file" accept=".json,application/json" onChange={(event) => { void importBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} /></label>
       </section>
-      <section className="settings-card"><div className="settings-title"><div className="settings-icon"><Sparkles size={18} /></div><div><strong>MYDAY 2.0</strong><span>React + TypeScript</span></div></div><div className="settings-footnote">Новая версия проходит перенос функций и проверку. Production не переключается до завершения тестов.</div></section>
       <FeatureParity profile={profile} updateProfile={updateProfile} onOpenDocument={() => { window.location.href = "../ocr.html?from=next"; }} />
     </div>
   );
 
   return (
-    <div className="app-shell">
+    <MotionConfig reducedMotion="user" transition={reduceMotion ? { duration: 0 } : undefined}>
+    <div className="app-shell" onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
       <header className="topbar">
-        <button className="wordmark" onClick={() => setActiveTab("today")} aria-label="На главную"><span className="wordmark-mark">m.</span><span>MYDAY</span></button>
+        <button className="wordmark" type="button" onClick={() => setActiveTab("today")}><span className="wordmark-mark" aria-hidden="true">m.</span><span>MYDAY</span></button>
         <div className="topbar-actions">
           <button className="icon-button" type="button" aria-label="Поиск" onClick={() => setSearchOpen(true)}><Search size={18} /></button>
           <button className="icon-button" type="button" aria-label="Настройки" onClick={() => setActiveTab("more")}><Settings2 size={18} /></button>
@@ -716,10 +768,10 @@ function App() {
       </header>
       <main className="main-content">
         <div className="date-label">{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(today)}</div>
-        <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
+        <div className="page-heading"><div><motion.h1 key={activeTab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }}>{heading.title}</motion.h1><p>{heading.description}</p></div>
           <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => { if (activeTab === "study") { openScheduleForm(); } else { setEditingTaskId(null); setTaskTitle(""); setTaskDescription(""); setTaskDue(todayKey()); setTaskPriority(1); setTaskRepeat(""); setTaskMinutes(0); setTaskSubtasks([]); setNewTaskSubtask(""); setTaskSpace("personal"); setTaskCategory("Личные дела"); setShowTaskForm(true); } }}><Plus size={20} /></button>
         </div>
-        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.17 }}>
+        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.17 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
         </motion.section></AnimatePresence>
       </main>
@@ -727,9 +779,9 @@ function App() {
 
       <AnimatePresence>
         {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) closeScheduleForm(); }}>
-          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleException !== "none" ? "ИЗМЕНЕНИЕ НА ОДИН ДЕНЬ" : scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2>{scheduleException === "edit" ? "Изменить пару" : scheduleException === "add" ? "Дополнительная пара" : scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={closeScheduleForm}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" autoFocus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleException !== "none" ? "ИЗМЕНЕНИЕ НА ОДИН ДЕНЬ" : scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2 id="schedule-modal-title">{scheduleException === "edit" ? "Изменить пару" : scheduleException === "add" ? "Дополнительная пара" : scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={closeScheduleForm}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" data-initial-focus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
             <label className="field-label" htmlFor="schedule-date">Дата</label><input id="schedule-date" className="text-field" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><input id="schedule-start" className="text-field" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><input id="schedule-end" className="text-field" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-room">{scheduleSpace === "work" ? "Место / район" : "Аудитория"}</label><input id="schedule-room" className="text-field" value={scheduleRoom} onChange={(event) => setScheduleRoom(event.target.value)} placeholder="Необязательно" /></div><div><label className="field-label" htmlFor="schedule-teacher">{scheduleSpace === "work" ? "Примечание" : "Преподаватель"}</label><input id="schedule-teacher" className="text-field" value={scheduleTeacher} onChange={(event) => setScheduleTeacher(event.target.value)} placeholder="Необязательно" /></div></div>
@@ -740,17 +792,17 @@ function App() {
       </AnimatePresence>
       <AnimatePresence>
         {showSubjectForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowSubjectForm(false); }}>
-          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveSubject(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>{editingSubjectId ? "Редактировать предмет" : "Новый предмет"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть предмет" onClick={() => { setShowSubjectForm(false); setEditingSubjectId(null); }}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="subject-name">Название предмета</label><input id="subject-name" className="text-field" autoFocus value={subjectName} onChange={(event) => setSubjectName(event.target.value)} placeholder="Например, Теплотехника" maxLength={120} required />
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveSubject(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2 id="subject-modal-title">{editingSubjectId ? "Редактировать предмет" : "Новый предмет"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть предмет" onClick={() => { setShowSubjectForm(false); setEditingSubjectId(null); }}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="subject-name">Название предмета</label><input id="subject-name" className="text-field" data-initial-focus value={subjectName} onChange={(event) => setSubjectName(event.target.value)} placeholder="Например, Теплотехника" maxLength={120} required />
             <label className="repeat-choice"><input type="checkbox" checked={subjectClosed} onChange={(event) => setSubjectClosed(event.target.checked)} /><span><strong>Зачёт получен</strong><small>Предмет останется в истории, но больше не будет считаться активным.</small></span></label>
             <button className="primary-button modal-submit" type="submit" disabled={!subjectName.trim()}><Plus size={17} /> {editingSubjectId ? "Сохранить изменения" : "Сохранить предмет"}</button>
           </motion.form>
         </motion.div>}
         {showHomeworkForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowHomeworkForm(false); }}>
-          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveHomework(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2>{editingHomeworkId ? "Редактировать задание" : "Новое задание"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть задание" onClick={() => { setShowHomeworkForm(false); setEditingHomeworkId(null); }}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="homework-title">Что задали?</label><input id="homework-title" className="text-field" autoFocus value={homeworkTitle} onChange={(event) => setHomeworkTitle(event.target.value)} placeholder="Например, подготовить лабораторную" maxLength={180} required />
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="homework-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveHomework(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2 id="homework-modal-title">{editingHomeworkId ? "Редактировать задание" : "Новое задание"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть задание" onClick={() => { setShowHomeworkForm(false); setEditingHomeworkId(null); }}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="homework-title">Что задали?</label><input id="homework-title" className="text-field" data-initial-focus value={homeworkTitle} onChange={(event) => setHomeworkTitle(event.target.value)} placeholder="Например, подготовить лабораторную" maxLength={180} required />
             <label className="field-label" htmlFor="homework-subject">Предмет</label><select id="homework-subject" className="text-field" value={homeworkSubject} onChange={(event) => setHomeworkSubject(event.target.value)}><option value="">Без предмета</option>{profile.subjects.map((subject, index) => <option key={String(subject.id || index)} value={String(subject.id || "")}>{String(subject.name || "Предмет")}</option>)}</select>
             <label className="field-label" htmlFor="homework-description">Описание</label><textarea id="homework-description" className="text-field modal-textarea" value={homeworkDescription} onChange={(event) => setHomeworkDescription(event.target.value)} placeholder="Подробности задания (необязательно)" maxLength={1200} />
             <label className="field-label" htmlFor="homework-date">Срок</label><input id="homework-date" className="text-field" type="date" value={homeworkDue} onChange={(event) => setHomeworkDue(event.target.value)} />
@@ -759,9 +811,9 @@ function App() {
           </motion.form>
         </motion.div>}
         {showEventForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowEventForm(false); }}>
-          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2>{editingEventId ? "Редактировать событие" : "Новое событие"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => { setShowEventForm(false); setEditingEventId(null); }}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" autoFocus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2 id="event-modal-title">{editingEventId ? "Редактировать событие" : "Новое событие"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => { setShowEventForm(false); setEditingEventId(null); }}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" data-initial-focus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
             <label className="field-label" htmlFor="event-date">Дата</label><input id="event-date" className="text-field" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
             <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><input id="event-time" className="text-field" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><input id="event-end-time" className="text-field" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
             <label className="field-label" htmlFor="event-type">Тип</label><select id="event-type" className="text-field" value={eventType} onChange={(event) => setEventType(event.target.value)}><option>Событие</option><option>Встреча</option><option>Дедлайн</option><option>Личное</option><option>Работа</option><option>Учёба</option></select>
@@ -770,15 +822,15 @@ function App() {
           </motion.form>
         </motion.div>}
         {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
-          <motion.form className="task-modal" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
-            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2>{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" autoFocus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
+            <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{editingTaskId ? "ИЗМЕНЕНИЕ" : "НОВАЯ ЗАПИСЬ"}</span><h2 id="task-modal-title">{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
+            <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" data-initial-focus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
             <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
             <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
             <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Срок</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
             <div className="form-grid"><div><label className="field-label" htmlFor="task-minutes">Оценка времени, минут</label><input id="task-minutes" className="text-field" type="number" min={0} max={1440} step={5} value={taskMinutes} onChange={(event) => setTaskMinutes(Math.max(0, Math.min(1440, Number(event.target.value) || 0)))} /></div></div>
             <div className="task-subtasks-editor">
-              <label className="field-label">Подзадачи</label>
+              <label className="field-label" htmlFor="task-subtask-input">Подзадачи</label>
               {taskSubtasks.map((item) => <div className="subtask-editor-row" key={item.id}><button type="button" className={item.d ? "feature-check checked" : "feature-check"} aria-label={item.d ? "Вернуть подзадачу" : "Выполнить подзадачу"} onClick={() => toggleTaskSubtask(item.id)}>{item.d ? <Check size={16} /> : <Circle size={18} />}</button><span className={item.d ? "subtask-done" : ""}>{item.t}</span><button type="button" className="quiet-icon" aria-label="Удалить подзадачу" onClick={() => deleteTaskSubtask(item.id)}><Trash2 size={15} /></button></div>)}
               <div className="feature-inline-form"><input id="task-subtask-input" className="text-field" value={newTaskSubtask} onChange={(event) => setNewTaskSubtask(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addTaskSubtask(); } }} placeholder="Добавить подзадачу" maxLength={120} /><button type="button" className="sync-retry" onClick={addTaskSubtask} disabled={!newTaskSubtask.trim()}>Добавить</button></div>
             </div>
@@ -788,15 +840,16 @@ function App() {
           </motion.form>
         </motion.div>}
         {searchOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
-          <motion.div className="search-modal" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
-            <div className="modal-head"><h2>Поиск по MYDAY</h2><button className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
-            <input className="text-field" autoFocus value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
+          <motion.div className="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
+            <div className="modal-head"><h2 id="search-modal-title">Поиск по MYDAY</h2><button data-close-modal className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
+            <input className="text-field" data-initial-focus aria-label="Поиск по MYDAY" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
             <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); if (item.kind === "event") { setSelectedDate(item.date); setActiveTab("plan"); } else if (item.kind === "homework") { setSelectedScheduleDate(item.date); setScheduleSpace("study"); setActiveTab("study"); } else { setFilter("all"); setActiveTab("tasks"); } }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
               {searchText.trim() && !matchingSearch.length && <p>Ничего не найдено</p>}</div>
           </motion.div>
         </motion.div>}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }
 
