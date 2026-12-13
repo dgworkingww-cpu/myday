@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { initializeTelegramWebApp } from "./platform/telegram";
 import "./styles.css";
+import "./workspace.css";
 
 initializeTelegramWebApp();
 
