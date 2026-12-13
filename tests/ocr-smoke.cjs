@@ -39,7 +39,7 @@ function makePdf(lines) {
   await new Promise(resolve => server.listen(4174,'127.0.0.1',resolve));
   const browserType=process.env.BROWSER==='webkit'?webkit:chromium;
   const browser=await browserType.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:'light',serviceWorkers:'block'});
   const page=await context.newPage();
   page.setDefaultTimeout(120000);
   const errors=[],failed=[];
@@ -76,7 +76,7 @@ function makePdf(lines) {
       const colors={progress:getComputedStyle(bar).backgroundColor,success:getComputedStyle(status).color};
       status.remove();return colors;
     });
-    if(statusColors.progress!=='rgb(155, 139, 199)'||statusColors.success!=='rgb(49, 84, 107)') throw new Error('Document analyzer colors do not match the MYDAY palette: '+JSON.stringify(statusColors));
+    if(statusColors.progress!=='rgb(98, 65, 182)'||statusColors.success!=='rgb(35, 100, 73)') throw new Error('Document analyzer colors do not match the MYDAY palette: '+JSON.stringify(statusColors));
     await page.waitForFunction(()=>window.Tesseract&&typeof window.Tesseract.createWorker==='function',{timeout:30000});
     if(await page.locator('#extract').isDisabled()!==true) throw new Error('Extract must be disabled until a file is selected');
     await page.locator('#file').setInputFiles({name:'empty.pdf',mimeType:'application/pdf',buffer:Buffer.alloc(0)});

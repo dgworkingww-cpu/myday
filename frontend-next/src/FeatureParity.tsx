@@ -329,7 +329,7 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
       <div className="more-home" hidden={page !== "home"}>
           <div className="feature-grid quick-tools">
             {toolTiles(quickTools)}
-            <a className="feature-tile" href="../ocr.html?from=next"><span className="feature-tile-icon"><FileText size={18} aria-hidden="true" /></span><strong>Разобрать документ</strong><ChevronRight size={16} aria-hidden="true" /></a>
+            <a className="feature-tile" href={"../ocr.html?from=next" + (profile.settings.theme === "light" || profile.settings.theme === "dark" ? `&theme=${profile.settings.theme}` : "")}><span className="feature-tile-icon"><FileText size={18} aria-hidden="true" /></span><strong>Разобрать документ</strong><ChevronRight size={16} aria-hidden="true" /></a>
             <a className="feature-tile" href={telegramAssistant} onClick={(event) => {
               const telegram = getTelegramWebApp();
               if (telegram?.initData && telegram.openTelegramLink) {

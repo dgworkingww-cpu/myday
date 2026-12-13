@@ -194,7 +194,7 @@ async function waitForServer(child) {
 
     await page.getByRole("button", { name: "На эту дату" }).click();
     await page.getByRole("button", { name: "Закрыть" }).click();
-    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.getByRole("button", { name: "Добавить занятие", exact: true }).click();
     await page.locator("#schedule-title").fill("Обычная пара после закрытия исключения");
     await page.locator("#schedule-start").fill("15:00");
     await page.locator("#schedule-end").fill("16:00");
@@ -203,7 +203,7 @@ async function waitForServer(child) {
     await page.locator(".schedule-entry").filter({ hasText: "Обычная пара после закрытия исключения" }).getByRole("button", { name: "Удалить запись" }).click();
     await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Обычная пара после закрытия исключения"), "Regular lesson after exception reset did not delete");
 
-    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.getByRole("button", { name: "Добавить занятие", exact: true }).click();
     await page.locator("#schedule-title").fill("Тестовая новая пара");
     await page.locator("#schedule-start").fill("12:00");
     await page.locator("#schedule-end").fill("13:30");
@@ -217,7 +217,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.sched.odd[day]?.some((item) => item.subj === "Тестовая новая пара"), "Study lesson deletion did not synchronize");
 
     await page.locator(".schedule-space-switch button").nth(1).click();
-    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.getByRole("button", { name: "Добавить смену", exact: true }).click();
     await page.locator("#schedule-title").fill("Тестовая разовая смена");
     await page.locator("#schedule-start").fill("17:00");
     await page.locator("#schedule-end").fill("21:00");
@@ -271,7 +271,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
     await page.locator(".bottom-nav .nav-item").nth(3).click();
     await page.getByRole("button", { name: "Постоянное", exact: true }).click();
-    await page.getByRole("button", { name: "Добавить занятие или смену" }).click();
+    await page.getByRole("button", { name: "Добавить занятие", exact: true }).click();
     await page.locator("#schedule-title").fill("Постоянная пара для гибридного режима");
     await page.locator("#schedule-start").fill("16:00");
     await page.locator("#schedule-end").fill("17:00");
@@ -374,7 +374,13 @@ async function waitForServer(child) {
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
-    await page.getByRole("button", { name: /Событие/ }).click();
+    await page.getByRole("button", { name: "Следующий месяц" }).click();
+    const nextMonthDay = page.locator(".calendar-day").first();
+    await nextMonthDay.click();
+    if (await nextMonthDay.getAttribute("aria-pressed") !== "true") throw new Error("The selected calendar day is not announced");
+    await page.getByRole("button", { name: "К сегодня", exact: true }).click();
+    await page.locator('.calendar-day[aria-current="date"][aria-pressed="true"]').waitFor();
+    await page.getByRole("button", { name: "Добавить событие", exact: true }).click();
     await page.locator("#event-title").fill("Событие из React smoke test");
     await page.locator("#event-time").fill("14:30");
     await page.getByRole("button", { name: "Сохранить событие" }).click();

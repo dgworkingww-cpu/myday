@@ -30,6 +30,7 @@ const headings: Record<TabId, string> = {
   more: "Ещё",
 };
 const dayDateFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+const fullDate = new Intl.DateTimeFormat("ru-RU", { year: "numeric", month: "long", day: "numeric" });
 const timelineIcons = { study: GraduationCap, work: BriefcaseBusiness, event: CalendarDays };
 const pad = (n: number) => String(n).padStart(2, "0");
 const dateKey = (date: Date) => date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
@@ -243,7 +244,7 @@ function App() {
       const telegramScheme = telegram?.colorScheme;
       const resolved = theme === "auto" ? (telegramScheme || (systemTheme.matches ? "dark" : "light")) : theme;
       document.documentElement.dataset.theme = resolved;
-      const color = resolved === "dark" ? "#15171a" : "#f3f5f9";
+      const color = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
       telegram?.setHeaderColor?.(color);
       telegram?.setBackgroundColor?.(color);
@@ -470,6 +471,22 @@ function App() {
     }));
     setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setEditingEventId(null); setShowEventForm(false);
   };
+  const showCalendarDate = (key: string) => {
+    setSelectedDate(key);
+    const date = new Date(key + "T12:00:00");
+    if (!Number.isNaN(date.getTime())) setCalendarMonth(new Date(date.getFullYear(), date.getMonth(), 1));
+  };
+
+  const openEventComposer = () => {
+    setEditingEventId(null);
+    setEventTitle("");
+    setEventTime("12:00");
+    setEventEndTime("");
+    setEventType("Событие");
+    setEventNote("");
+    setShowEventForm(true);
+  };
+
   const openEventEditor = (event: MydayEvent) => {
     setEditingEventId(event.id);
     setSelectedDate(event.date);
@@ -669,6 +686,13 @@ function App() {
   const selectedEvents = profile.events.filter((event) => event.date === selectedDate);
   const selectedLessons = lessonsForDate(profile, new Date(selectedDate + "T12:00:00"));
   const selectedWorkShifts = workForDate(profile, selectedDate);
+  const calendarEntries: Array<{ key: string; title: string; caption: string; Icon: typeof House; kind: string; event?: MydayEvent }> = [
+    ...selectedEvents.map((event) => ({ key: `event-${event.id}`, title: event.title, caption: [event.type || "Событие", event.time].filter(Boolean).join(" · "), Icon: CalendarDays, kind: "event", event })),
+    ...selectedLessons.map((lesson, index) => ({ key: `lesson-${lesson.id || index}`, title: String(lesson.subj || "Занятие"), caption: `Пара · ${lesson.s}–${lesson.e}`, Icon: GraduationCap, kind: "study" })),
+    ...selectedWorkShifts.map((shift, index) => ({ key: `work-${shift.id || index}`, title: String(shift.subj || "Смена"), caption: `Работа · ${shift.s}–${shift.e}`, Icon: BriefcaseBusiness, kind: "work" })),
+    ...selectedTasks.map((task) => ({ key: `task-${task.id}`, title: task.title, caption: task.status === 2 ? "Задача · выполнена" : "Задача", Icon: CheckCircle2, kind: "task" })),
+    ...selectedHomework.map((item, index) => ({ key: `homework-${item.id || index}`, title: String(item.title || "Учебное задание"), caption: Number(item.status || 0) === 2 ? "Домашнее задание · выполнено" : "Домашнее задание", Icon: BookOpen, kind: "study" })),
+  ];
 
   const renderTaskList = (items: MydayTask[], canDelete = false) => (
     <div className="task-list"><AnimatePresence>{items.map((task) => (
@@ -681,8 +705,7 @@ function App() {
         <div className="section-heading">
           <h2 id="today-timeline">Расписание дня</h2>
           <button className="text-action" onClick={() => {
-            setSelectedDate(day);
-            setCalendarMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+            showCalendarDate(day);
             setActiveTab("plan");
           }}>Календарь <ChevronRight size={15} aria-hidden="true" /></button>
         </div>
@@ -769,22 +792,32 @@ function App() {
   );
 
   const renderCalendar = () => (
-    <div className="screen-stack">
+    <div className="screen-stack plan-screen">
       <section className="calendar-card">
         <div className="calendar-head"><button className="quiet-icon" aria-label="Предыдущий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}><ChevronLeft size={19} /></button><strong>{calendarMonth.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</strong><button className="quiet-icon" aria-label="Следующий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}><ChevronRight size={19} /></button></div>
         <div className="calendar-grid">{["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((day) => <span className="calendar-weekday" key={day}>{day}</span>)}
           {monthDays.map((key, index) => {
             if (!key) return <span key={"blank-" + index} />;
             const count = tasks.filter((task) => task.due === key && task.status !== 2).length + profile.hw.filter((item) => item.due === key && item.status !== 2).length + profile.events.filter((event) => event.date === key).length + lessonsForDate(profile, new Date(key + "T12:00:00")).length + workForDate(profile, key).length;
-            return <button key={key} className={`calendar-day ${key === selectedDate ? "selected" : ""} ${key === todayKey() ? "today" : ""}`} onClick={() => setSelectedDate(key)}><span>{Number(key.slice(-2))}</span>{count > 0 && <i />}</button>;
+            return <button key={key} className={`calendar-day ${key === selectedDate ? "selected" : ""} ${key === todayKey() ? "today" : ""}`} aria-label={fullDate.format(new Date(key + "T12:00:00")) + (count ? `, записей: ${count}` : "")} aria-current={key === day ? "date" : undefined} aria-pressed={key === selectedDate} onClick={() => setSelectedDate(key)}><span>{Number(key.slice(-2))}</span>{count > 0 && <i aria-hidden="true" />}</button>;
           })}
         </div>
       </section>
-      <section className="section-block">
-        <div className="section-heading"><div><h2>{selectedDate === todayKey() ? "Сегодня" : formatDate(selectedDate)}</h2><p>Задачи, события и планы на выбранную дату</p></div><div className="calendar-actions"><button className="text-action" onClick={() => setSelectedDate(todayKey())}>Сегодня</button><button className="text-action" onClick={() => { setEditingEventId(null); setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setShowEventForm(true); }}><Plus size={14} /> Событие</button></div></div>
-        {[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item, index) => ({ id: String(item.id || "homework-" + index), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onEdit: () => openEventEditor(event), onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].length ? (
-          <div className="event-list">{[...selectedTasks.map((task) => ({ id: task.id, title: task.title, sub: "Задача", time: task.status === 2 ? "Выполнено" : "В работе" })), ...selectedHomework.map((item) => ({ id: String(item.id), title: String(item.title || "Учебное задание"), sub: "Учёба", time: Number(item.status || 0) === 2 ? "Выполнено" : "В работе" })), ...selectedLessons.map((lesson) => ({ id: String(lesson.id || ""), title: String(lesson.subj || "Пара"), sub: "Пара", time: String(lesson.s || "") + "–" + String(lesson.e || "") })), ...selectedEvents.map((event) => ({ id: event.id, title: event.title, sub: event.type || "Событие", time: event.time || "", onEdit: () => openEventEditor(event), onDelete: () => deleteEvent(event.id) })), ...selectedWorkShifts.map((shift) => ({ id: shift.id, title: shift.subj, sub: "Рабочая смена", time: shift.s + "–" + shift.e }))].map((item) => <div className="event-row" key={item.id}><CalendarDays size={16} /><div><strong>{item.title}</strong><span>{item.sub} · {item.time}</span></div>{"onEdit" in item && typeof item.onEdit === "function" && <button className="quiet-icon schedule-delete" aria-label={"Изменить событие " + item.title} onClick={() => (item.onEdit as () => void)()}><Pencil size={14} /></button>}{"onDelete" in item && typeof item.onDelete === "function" && <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + item.title} onClick={() => (item.onDelete as () => void)()}><Trash2 size={15} /></button>}</div>)}</div>
-        ) : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>На эту дату записей нет</strong><span>Добавь задачу, чтобы не держать её в голове.</span></div></div>}
+      <section className="section-block plan-agenda" aria-labelledby="plan-agenda-title">
+        <div className="section-heading">
+          <h2 id="plan-agenda-title">{selectedDate === day ? "Сегодня" : formatDate(selectedDate)}</h2>
+          {(selectedDate !== day || !monthDays.includes(day)) && <button className="text-action" onClick={() => showCalendarDate(day)}>К сегодня <ChevronRight size={15} aria-hidden="true" /></button>}
+        </div>
+        {calendarEntries.length ? <div className="event-list">{calendarEntries.map(({ key, title, caption, Icon, kind, event }) => (
+          <article className="event-row agenda-row" data-kind={kind} key={key}>
+            <span className="agenda-icon"><Icon size={18} aria-hidden="true" /></span>
+            <div className="agenda-copy"><strong>{title}</strong><span>{caption}</span></div>
+            {event && <>
+              <button className="quiet-icon schedule-delete" aria-label={"Изменить событие " + title} onClick={() => openEventEditor(event)}><Pencil size={15} aria-hidden="true" /></button>
+              <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + title} onClick={() => deleteEvent(event.id)}><Trash2 size={15} aria-hidden="true" /></button>
+            </>}
+          </article>
+        ))}</div> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>На эту дату записей нет</strong></div>}
       </section>
     </div>
   );
@@ -802,10 +835,10 @@ function App() {
       : lessonsForDate(profile, selectedDateObject, resolvedWeek);
     const cancelledLessons = scheduleSpace === "study" ? profile.exc.filter((entry) => entry.date === selectedScheduleDate && entry.type === "cancel").map((entry) => ({ ...entry, lid: String(entry.lid || ""), details: entry.o && typeof entry.o === "object" ? entry.o as Record<string, unknown> : {} })) : [];
     const subjects = profile.subjects;
-    return <div className="screen-stack">
-      <div className="schedule-space-switch">
-        <button className={scheduleSpace === "study" ? "active" : ""} onClick={() => setScheduleSpace("study")}><GraduationCap size={15} /> Учёба</button>
-        <button className={scheduleSpace === "work" ? "active" : ""} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
+    return <div className="screen-stack study-screen" data-space={scheduleSpace}>
+      <div className="schedule-space-switch" role="group" aria-label="Раздел расписания">
+        <button className={scheduleSpace === "study" ? "active" : ""} aria-pressed={scheduleSpace === "study"} onClick={() => setScheduleSpace("study")}><GraduationCap size={15} /> Учёба</button>
+        <button className={scheduleSpace === "work" ? "active" : ""} aria-pressed={scheduleSpace === "work"} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
       </div>
       {scheduleSpace === "study" ? (
         <section className="study-banner"><BookOpen size={22} /><div><strong>{String(profile.scheduleConfig.studyMode || "alternating") === "cycle" ? "Циклическое расписание" : String(profile.scheduleConfig.studyMode || "alternating") === "dates" ? "Расписание по датам" : resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "Тип недели определяется настройками MYDAY" : "Выбранный вариант расписания"}</span></div></section>
@@ -817,7 +850,7 @@ function App() {
         const active = key === selectedScheduleDate;
         const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
         const count = scheduleSpace === "work" ? workForDate(profile, key).length : lessonsForDate(profile, date, scheduleWeek === "auto" ? undefined : scheduleWeek).length;
-        return <button key={key} className={active ? "schedule-day active" : "schedule-day"} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
+        return <button key={key} className={active ? "schedule-day active" : "schedule-day"} aria-pressed={active} aria-label={`${dayNames[date.getDay()]} ${fullDate.format(date)}`} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
       })}</div>
       {scheduleSpace === "study" && !["fixed", "cycle", "dates"].includes(String(profile.scheduleConfig.studyMode || "alternating")) && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
         {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
@@ -890,23 +923,27 @@ function App() {
     </FeatureParity>
   );
 
+  const addAction = activeTab === "study"
+    ? { label: scheduleSpace === "work" ? "Добавить смену" : "Добавить занятие", run: openScheduleForm }
+    : activeTab === "plan" ? { label: "Добавить событие", run: openEventComposer }
+      : { label: "Добавить задачу", run: openTaskComposer };
+
   return (
     <MotionConfig reducedMotion="user" transition={reduceMotion ? { duration: 0 } : undefined}>
-    <div className="app-shell" onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
+    <div className="app-shell" data-tab={activeTab} onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
       <header className="topbar" inert={!!modalHeading}>
-        <button className="wordmark" type="button" onClick={() => setActiveTab("today")}><span className="wordmark-mark" aria-hidden="true">m.</span><span>MYDAY</span></button>
+        <button className="wordmark" type="button" onClick={() => setActiveTab("today")}><span className="wordmark-mark" aria-hidden="true"><CalendarDays size={18} strokeWidth={2.2} /></span><span>MyDay</span></button>
         <div className="topbar-actions">
-          <button className="icon-button" type="button" aria-label="Поиск" onClick={() => setSearchOpen(true)}><Search size={18} /></button>
-          <button className="icon-button" type="button" aria-label="Настройки" onClick={() => setActiveTab("more")}><Settings2 size={18} /></button>
+          <button className="icon-button" type="button" aria-label="Поиск" onClick={() => setSearchOpen(true)}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
         <div className="page-heading">
-          <div>
-            <h1>{headings[activeTab]}</h1>
+          <div className="page-heading-copy">
             {activeTab === "today" && <time className="date-label" dateTime={day}>{dayDateFormat.format(today)}</time>}
+            <h1>{headings[activeTab]}</h1>
           </div>
-          <button className="add-button" type="button" aria-label={activeTab === "study" ? "Добавить занятие или смену" : "Добавить задачу"} onClick={() => activeTab === "study" ? openScheduleForm() : openTaskComposer()}><Plus size={23} aria-hidden="true" /></button>
+          {activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
         <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.17 }}>
@@ -987,7 +1024,7 @@ function App() {
           <motion.div className="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
             <div className="modal-head"><h2 id="search-modal-title">Поиск по MYDAY</h2><button data-close-modal className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
             <input className="text-field" data-initial-focus aria-label="Поиск по MYDAY" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
-            <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); if (item.kind === "event") { setSelectedDate(item.date); setActiveTab("plan"); } else if (item.kind === "homework") { setSelectedScheduleDate(item.date); setScheduleSpace("study"); setActiveTab("study"); } else { setFilter("all"); setActiveTab("tasks"); } }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
+            <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); if (item.kind === "event") { showCalendarDate(item.date); setActiveTab("plan"); } else if (item.kind === "homework") { setSelectedScheduleDate(item.date); setScheduleSpace("study"); setActiveTab("study"); } else { setFilter("all"); setActiveTab("tasks"); } }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
               {searchText.trim() && !matchingSearch.length && <p>Ничего не найдено</p>}</div>
           </motion.div>
         </motion.div>}
