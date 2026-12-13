@@ -16,3 +16,26 @@
 ## Что не менялось
 
 Профиль, расписание, задачи, задания, Telegram initData, Supabase sync, экспорт и импорт. Серверная схема и Edge Function не переписывались.
+
+## Экран дня в Telegram Mini App
+
+День начинается с расписания и задач. Занятия, смены и события идут в одной
+хронологии. Просроченное остаётся видимым рядом с задачами на сегодня.
+Свободное место на первом экране отдано ближайшим действиям.
+
+Быстрое создание задачи открывает название и срок. Повтор, приоритет,
+описание и подзадачи доступны по раскрытию. Тот же принцип применяется к
+расширенным фильтрам и инструментам в «Ещё».
+
+В отзывах о Structured ценят общую хронологию и перенос задач, в Todoist —
+быстрый ввод, а в Things 3 — порядок и работоспособную синхронизацию.
+Возможности TickTick полезны при сложном планировании. В MYDAY сохраняются
+настройки и отдельные рабочие сценарии, а видимая навигация ограничена
+пятью основными разделами.
+
+- [Apple HIG — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [Apple HIG — Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+- [Structured](https://apps.apple.com/us/app/structured-daily-planner-todo/id1499198946?see-all=reviews)
+- [Todoist](https://apps.apple.com/us/app/todoist-to-do-list-calendar/id572688855?see-all=reviews)
+- [Things 3](https://apps.apple.com/gb/app/things-3/id904237743?platform=iphone&see-all=reviews)
+- [TickTick](https://apps.apple.com/us/app/ticktick-to-do-list-calendar/id626144601?platform=iphone&see-all=reviews)

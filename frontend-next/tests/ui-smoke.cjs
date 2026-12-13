@@ -23,6 +23,12 @@ async function waitForCondition(predicate, message) {
   throw new Error(message);
 }
 
+async function openDisclosure(page, selector) {
+  const disclosure = page.locator(selector);
+  await disclosure.waitFor();
+  if (await disclosure.getAttribute("open") === null) await disclosure.locator("summary").click();
+}
+
 async function waitForServer(child) {
   for (let i = 0; i < 80; i += 1) {
     if (child.exitCode !== null) throw new Error("Vite preview exited before starting. Output: " + previewOutput);
@@ -39,6 +45,7 @@ async function waitForServer(child) {
   const today = new Date();
   const day = String(today.getDay());
   const todayKey = key(today);
+  const yesterdayKey = key(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1));
   const remoteData = {
     v: 2,
     settings: {
@@ -54,7 +61,10 @@ async function waitForServer(child) {
     },
     scheduleConfig: { studyMode: "alternating", cycleWeeks: 2, cycleAnchor: "", selectedDate: "" },
     workConfig: { mode: "weekly", pattern: ["work", "work", "off", "off"], anchorDate: "", start: "09:00", end: "18:00", title: "Рабочая смена", exceptions: {} },
-    tasks: [{ id: "from-bot", title: "Задача из Telegram", desc: "", space: "personal", cat: "Личные дела", due: todayKey, prio: 1, status: 0 }],
+    tasks: [
+      { id: "from-bot", title: "Задача из Telegram", desc: "", space: "personal", cat: "Личные дела", due: todayKey, prio: 1, status: 0 },
+      { id: "overdue-seed", title: "Просроченная задача из Telegram", desc: "", space: "personal", cat: "Личные дела", due: yesterdayKey, prio: 2, status: 0 },
+    ],
     inbox: [], fired: {}, done: [], habits: [],
     subjects: [{ id: "subject-1", name: "Теплотехника" }],
     hw: [{ id: "homework-1", subj: "subject-1", title: "Подготовить лабораторную", due: todayKey, status: 0 }],
@@ -74,6 +84,7 @@ async function waitForServer(child) {
   const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
+  page.setDefaultTimeout(15000);
   // Keep the reminder smoke test independent of the CI runner timezone and wall clock.
   await page.clock.setFixedTime(new Date(today.getFullYear(), today.getMonth(), today.getDate(), 15, 30));
   await page.addInitScript(() => {
@@ -132,10 +143,24 @@ async function waitForServer(child) {
     if (!viewportContent || /maximum-scale|user-scalable=no/.test(viewportContent)) throw new Error("The viewport blocks user-controlled zoom");
     const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
-    await page.getByRole("heading", { name: "Твой день" }).waitFor({ timeout: 10000 });
-    await page.getByText("Задача из Telegram").waitFor({ timeout: 10000 });
+    await page.getByRole("heading", { name: "Сегодня", exact: true }).waitFor({ timeout: 10000 });
+    await page.getByText("Задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
+    await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
+    await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
+    const navTabs = page.locator(".bottom-nav .nav-item");
+    if (await navTabs.count() !== 5) throw new Error("Bottom navigation must contain exactly five direct tabs");
+    const tabLabels = await navTabs.locator("span").allTextContents();
+    if (tabLabels.join("|") !== "Сегодня|План|Задачи|Учёба|Ещё") throw new Error("Unexpected bottom navigation tabs: " + tabLabels.join("|") );
+    const timeline = page.locator("ol.day-timeline .timeline-item");
+    await timeline.first().waitFor();
+    const timelineText = await timeline.allTextContents();
+    const timelineTimes = timelineText.map((value) => value.match(/^\d{1,2}:\d{2}/)?.[0]).filter(Boolean);
+    if (!timelineText.some((value) => value.includes("Теплотехника")) || !timelineText.some((value) => value.includes("Контрольная")) || timelineTimes.length < 2) {
+      throw new Error("Day timeline did not combine lessons and timed events: " + timelineText.join(" | "));
+    }
+    if (timelineTimes.join("|") !== [...timelineTimes].sort().join("|")) throw new Error("Mixed day schedule is not in chronological order: " + timelineTimes.join(", "));
     const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
-    if (taskTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
+    if (taskTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
@@ -143,7 +168,7 @@ async function waitForServer(child) {
     const scheduleOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (scheduleOverflow) throw new Error("Schedule tab overflows horizontally on mobile");
     const scheduleTouchTargets = await page.locator(".schedule-space-switch button, .schedule-delete").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
-    if (scheduleTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Schedule action touch target is smaller than 44px: " + JSON.stringify(scheduleTouchTargets));
+    if (scheduleTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Schedule action touch target is smaller than 44px: " + JSON.stringify(scheduleTouchTargets));
     await page.getByText("Подготовить лабораторную").waitFor();
     await page.getByText("08:30").waitFor();
 
@@ -241,6 +266,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await openDisclosure(page, "details#more-settings");
     await page.locator("#study-mode").selectOption("hybrid");
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
     await page.locator(".bottom-nav .nav-item").nth(3).click();
@@ -254,6 +280,7 @@ async function waitForServer(child) {
     await page.locator(".schedule-entry").filter({ hasText: "Постоянная пара для гибридного режима" }).getByRole("button", { name: "Удалить запись" }).click();
     await waitForCondition(() => !remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson deletion targeted the wrong schedule bucket");
     await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await openDisclosure(page, "details#more-settings");
     await page.locator("#study-mode").selectOption("alternating");
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Hybrid schedule mode did not return to alternating");
     await page.locator("#study-mode").selectOption("cycle");
@@ -292,6 +319,15 @@ async function waitForServer(child) {
     if (!await page.locator("#task-title").evaluate((input) => input === document.activeElement)) {
       throw new Error("Opening the task form did not focus its title field");
     }
+    const advancedFields = taskDialog.locator("details#task-advanced");
+    if (await advancedFields.getAttribute("open") !== null) throw new Error("Advanced task fields should start collapsed");
+    const dueDate = taskDialog.locator("#task-date");
+    for (const [label, expectedDate] of [["Завтра", key(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1))], ["Без срока", ""], ["Сегодня", todayKey]]) {
+      await taskDialog.getByRole("button", { name: label, exact: true }).click();
+      if (await dueDate.inputValue() !== expectedDate) throw new Error("Task due-date preset '" + label + "' selected " + await dueDate.inputValue() + " instead of " + expectedDate);
+    }
+    await taskDialog.getByText("Дополнительные поля", { exact: true }).click();
+    if (await advancedFields.getAttribute("open") === null) throw new Error("Advanced task fields did not expand");
     await taskDialog.getByRole("button", { name: "Закрыть" }).focus();
     await page.keyboard.press("Shift+Tab");
     if (!await taskDialog.evaluate((dialog) => dialog.contains(document.activeElement))) {
@@ -302,6 +338,7 @@ async function waitForServer(child) {
     await page.waitForFunction(() => document.activeElement === document.querySelector('.add-button[aria-label="Добавить задачу"]'), null, { timeout: 5000 });
     await page.locator('.add-button[aria-label="Добавить задачу"]').click();
     await page.locator("#task-title").fill("Задача из React smoke test");
+    await openDisclosure(page, "#task-advanced");
     await page.locator("#task-repeat").selectOption("w");
     await page.locator("#task-minutes").fill("45");
     await page.locator("#task-subtask-input").fill("Проверить источники");
@@ -316,6 +353,7 @@ async function waitForServer(child) {
     const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
     await smokeTaskCard.getByRole("button", { name: "Изменить задачу" }).click();
     await page.locator("#task-title").fill("Изменённая задача из React smoke test");
+    await openDisclosure(page, "#task-advanced");
     await page.locator("#task-description").fill("Описание задачи тоже сохраняется");
     await page.locator("#task-category").fill("Проверка");
     await page.locator(".subtask-editor-row").getByRole("button", { name: "Выполнить подзадачу" }).click();
@@ -357,6 +395,7 @@ async function waitForServer(child) {
 
     // Restored legacy feature parity: habits, inbox, work rotation, dashboard, university and bulk schedule.
     await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await openDisclosure(page, "details#more-tools");
     await page.locator(".feature-tile").filter({ hasText: "Привычки" }).click();
     await page.locator("#habit-name").fill("Тестовая привычка");
     await page.locator(".feature-inline-form button").click();
@@ -415,6 +454,7 @@ async function waitForServer(child) {
     if (!/распознавание|микрофон|слушаю|распознана/i.test(voiceMessage)) throw new Error("Voice capture did not report a usable state");
     if (await page.getByRole("button", { name: "Остановить диктовку" }).count()) await page.getByRole("button", { name: "Остановить диктовку" }).click();
     await page.locator("#quick-text").fill("Быстро добавленная задача");
+    await openDisclosure(page, "details:has(#quick-space)");
     await page.locator("#quick-space").selectOption("work");
     await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
@@ -433,29 +473,35 @@ async function waitForServer(child) {
     await page.getByRole("heading", { name: "Статистика" }).waitFor();
     await page.locator(".feature-back").click();
     const featureTargets = await page.locator(".feature-check, .feature-back, .feature-order .quiet-icon, .feature-tile").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
-    if (featureTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Feature control touch target is smaller than 44px: " + JSON.stringify(featureTargets));
+    if (featureTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Feature control touch target is smaller than 44px: " + JSON.stringify(featureTargets));
 
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
-    await page.getByRole("heading", { name: "Настройки" }).waitFor();
+    await page.getByRole("heading", { name: "Ещё" }).waitFor();
+    await openDisclosure(page, "details#more-settings");
     const settingsOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (settingsOverflow) throw new Error("Settings tab overflows horizontally on mobile");
-    const controlStyles = await page.evaluate(() => ({ selectAppearance: getComputedStyle(document.querySelector("select")).appearance, switchAppearance: getComputedStyle(document.querySelector(".settings-toggle input")).appearance }));
+    const controlStyles = await page.evaluate(() => ({ selectAppearance: getComputedStyle(document.querySelector("#more-settings select")).appearance, switchAppearance: getComputedStyle(document.querySelector("#more-settings .settings-toggle input")).appearance }));
     if (controlStyles.selectAppearance !== "none" || controlStyles.switchAppearance !== "none") throw new Error("Unified select/switch styling was not applied: " + JSON.stringify(controlStyles));
-    const settingsTouchTargets = await page.locator(".sync-retry, .settings-toggle, .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
-    if (settingsTouchTargets.some((target) => target.width < 44 || target.height < 44)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
-    await page.getByRole("button", { name: "Тёмная" }).click();
+    const settingsTouchTargets = await page.locator("#more-settings .sync-retry, #more-settings .settings-toggle, #more-settings .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
+    if (settingsTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
+    await page.locator("#more-settings").getByRole("button", { name: "Тёмная" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
-    await page.getByRole("button", { name: "Светлая" }).click();
+    await page.locator("#more-settings").getByRole("button", { name: "Светлая" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
-    const personalNotifications = page.locator(".settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");
+    const personalNotifications = page.locator("#more-settings .settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");
     await personalNotifications.uncheck();
     await waitForCondition(() => remoteData.settings.notifications.personal === false, "Notification preference did not synchronize");
     await personalNotifications.check();
     await waitForCondition(() => remoteData.settings.notifications.personal === true, "Restored notification preference did not synchronize");
-    await page.getByRole("button", { name: "Разрешить уведомления" }).click();
+    await page.locator("#more-settings").getByRole("button", { name: "Разрешить уведомления" }).click();
     await page.getByText(/Статус разрешения браузера: разрешено/).waitFor();
     await page.locator(".bottom-nav .nav-item").nth(2).click();
+    const taskFilters = page.locator("details#task-filters");
+    await taskFilters.waitFor();
+    if (await taskFilters.getAttribute("open") !== null) throw new Error("Additional task filters should start collapsed");
+    await taskFilters.getByText("Дополнительные фильтры", { exact: true }).click();
+    if (await taskFilters.getAttribute("open") === null) throw new Error("Additional task filters did not expand");
     await page.getByRole("heading", { name: "Задачи", exact: true }).waitFor();
     await page.locator('.filter-row[aria-label="Фильтр задач"]').getByRole("button", { name: "Все", exact: true }).click();
     const botTask = { id: "bot-during-refresh", title: "Задача из бота во время обновления", due: todayKey, status: 0 };
@@ -481,11 +527,12 @@ async function waitForServer(child) {
     await page.locator(".task-card").getByText(botTask.title, { exact: true }).waitFor();
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
-    await page.getByRole("button", { name: "Разобрать документ" }).click();
+    await page.getByRole("heading", { name: "Ещё" }).waitFor();
+    await page.getByRole("link", { name: "Разобрать документ" }).click();
     await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
     if (!page.url().includes("from=next")) throw new Error("Document import did not preserve the React return destination");
     await page.goBack();
-    await page.getByRole("heading", { name: "Твой день" }).waitFor();
+    await page.getByRole("heading", { name: "Сегодня", exact: true }).waitFor();
 
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });

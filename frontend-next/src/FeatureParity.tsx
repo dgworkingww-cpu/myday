@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap, Mic, MicOff } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap, Mic, MicOff, Send } from "lucide-react";
 import { workForDate } from "./domain/schedule";
+import { getTelegramWebApp } from "./platform/telegram";
+import DueChoices from "./DueChoices";
 import { normalizeProfile, type MydayLesson, type MydayProfile, type MydayTask } from "./types/profile";
 
 type SpeechResultEvent = { results: ArrayLike<ArrayLike<{ transcript?: string }>> };
@@ -19,11 +22,14 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 type Props = {
   profile: MydayProfile;
   updateProfile: (updater: (current: MydayProfile) => MydayProfile) => void;
-  onOpenDocument: () => void;
+  day: string;
+  tomorrow: string;
+  children: ReactNode;
 };
 
 const keyOf = (date: Date) => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
 const today = () => keyOf(new Date());
+const telegramAssistant = "https://t.me/MYDAY20_BOT";
 const uid = () => globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2, 11);
 const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 const patternKinds: Record<string, string> = { "Д": "day", "Н": "night", "О": "recovery", "В": "off", "Р": "work" };
@@ -65,11 +71,21 @@ function lessonsForDate(profile: MydayProfile, key: string): MydayLesson[] {
   return [...unique.values()].sort((a, b) => a.s.localeCompare(b.s));
 }
 
-export default function FeatureParity({ profile, updateProfile, onOpenDocument }: Props) {
+export default function FeatureParity({ profile, updateProfile, day, tomorrow, children }: Props) {
   const [page, setPage] = useState("home");
+  const openedTool = useRef<HTMLButtonElement | null>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (page === "home") openedTool.current?.focus();
+    else {
+      window.scrollTo(0, 0);
+      backButton.current?.focus({ preventScroll: true });
+    }
+  }, [page]);
   const [habitName, setHabitName] = useState("");
   const [noteText, setNoteText] = useState("");
   const [quickText, setQuickText] = useState("");
+  const [quickFeedback, setQuickFeedback] = useState("");
   const [quickType, setQuickType] = useState<"task" | "note">("task");
   const [quickDue, setQuickDue] = useState(today());
   const [quickSpace, setQuickSpace] = useState<"personal" | "study" | "work">("personal");
@@ -172,6 +188,7 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
       patch((current) => ({ ...current, tasks: [task, ...current.tasks] }));
     }
     setQuickText("");
+    setQuickFeedback(quickType === "task" ? "Задача добавлена" : "Заметка сохранена");
   };
 
   const addNote = () => {
@@ -213,13 +230,16 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
   });
 
   const dashboard = (profile.settings.dashboard && typeof profile.settings.dashboard === "object" ? profile.settings.dashboard : {}) as Record<string, boolean>;
-  const dashboardOrder = Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder.map(String) : ["workShift", "habits", "notes"];
+  const widgetKeys = ["habits", "notes"];
+  const storedOrder = Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder.map(String) : [];
+  const dashboardOrder = ["workShift", ...new Set([...storedOrder.filter((key) => widgetKeys.includes(key)), ...widgetKeys])];
   const toggleWidget = (key: string, enabled: boolean) => patch((current) => ({ ...current, settings: { ...current.settings, dashboard: { ...((current.settings.dashboard || {}) as object), [key]: enabled } } }));
-  const moveWidget = (index: number, direction: number) => patch((current) => {
-    const order = Array.isArray(current.settings.dashboardOrder) ? current.settings.dashboardOrder.map(String) : ["workShift", "habits", "notes"];
-    const target = index + direction;
-    if (target < 0 || target >= order.length) return current;
-    [order[index], order[target]] = [order[target], order[index]];
+  const moveWidget = (key: string, target: string) => patch((current) => {
+    const stored = Array.isArray(current.settings.dashboardOrder) ? current.settings.dashboardOrder.map(String) : [];
+    const order = [...new Set([...stored, ...dashboardOrder])];
+    const from = order.indexOf(key);
+    const to = order.indexOf(target);
+    [order[from], order[to]] = [order[to], order[from]];
     return { ...current, settings: { ...current.settings, dashboardOrder: order } };
   });
   const setUni = (field: string, value: string) => patch((current) => ({ ...current, uni: { ...current.uni, [field]: value } }));
@@ -282,37 +302,72 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
     return { ...current, exc: [...current.exc, ...unique] };
   });
 
-  const pages = [
-    ["quick", "Быстрый ввод", "Сразу записать задачу или заметку", Plus],
-    ["habits", "Привычки", "Ежедневные отметки", Sparkles],
-    ["inbox", "Входящие", "Быстрые заметки и идеи", StickyNote],
-    ["work", "Сменный график", "Цикл смен и выходных", BriefcaseBusiness],
-    ["dashboard", "Главный экран", "Порядок дополнительных блоков", Settings2],
-    ["week", "План недели", "Ближайшие семь дней", CalendarDays],
-    ["stats", "Статистика", "Прогресс по задачам и привычкам", Sparkles],
-    ["university", "Университет", "Ссылки, преподаватели и заметки", GraduationCap],
-    ["schedule", "Расписание списком", "Массовое добавление и копирование дня", ClipboardList],
-    ["documents", "Документы", "Импорт PDF и фотографий", FileText],
+  const quickTools = [
+    ["quick", "Быстрый ввод", Plus],
+    ["inbox", "Входящие", StickyNote],
+    ["week", "План недели", CalendarDays],
   ] as const;
-  const goBack = <button className="feature-back" onClick={() => setPage("home")}>‹ Все инструменты</button>;
+  const moreTools = [
+    ["habits", "Привычки", Sparkles],
+    ["work", "Сменный график", BriefcaseBusiness],
+    ["dashboard", "Главный экран", Settings2],
+    ["stats", "Статистика", ClipboardList],
+    ["university", "Университет", GraduationCap],
+    ["schedule", "Расписание списком", CalendarDays],
+  ] as const;
+  const toolTiles = (tools: ReadonlyArray<readonly [string, string, typeof Plus]>) => tools.map(([id, title, Icon]) => (
+    <button className="feature-tile" key={id} type="button" onClick={(event) => {
+      openedTool.current = event.currentTarget;
+      if (id === "quick" && !quickText) { setQuickDue(day); setQuickFeedback(""); }
+      setPage(id);
+    }}><span className="feature-tile-icon"><Icon size={18} aria-hidden="true" /></span><strong>{title}</strong><ChevronRight size={16} aria-hidden="true" /></button>
+  ));
+  const goBack = <button ref={backButton} className="feature-back" type="button" onClick={() => setPage("home")}>‹ Все инструменты</button>;
 
   return (
     <div className="feature-parity">
-      {page === "home" ? (
-        <div className="feature-grid">
-          {pages.map(([id, title, description, Icon]) => <button className="feature-tile" key={id} onClick={() => setPage(id)}><span className="feature-tile-icon"><Icon size={18} /></span><span><strong>{title}</strong><small>{description}</small></span><ChevronRight size={16} /></button>)}
-        </div>
-      ) : (
+      <div className="more-home" hidden={page !== "home"}>
+          <div className="feature-grid quick-tools">
+            {toolTiles(quickTools)}
+            <a className="feature-tile" href="../ocr.html?from=next"><span className="feature-tile-icon"><FileText size={18} aria-hidden="true" /></span><strong>Разобрать документ</strong><ChevronRight size={16} aria-hidden="true" /></a>
+            <a className="feature-tile" href={telegramAssistant} onClick={(event) => {
+              const telegram = getTelegramWebApp();
+              if (telegram?.initData && telegram.openTelegramLink) {
+                telegram.openTelegramLink(telegramAssistant);
+                event.preventDefault();
+              }
+            }}><span className="feature-tile-icon"><Send size={18} aria-hidden="true" /></span><strong>Telegram-ассистент</strong><ChevronRight size={16} aria-hidden="true" /></a>
+          </div>
+          <details className="disclosure" id="more-tools">
+            <summary><span>Другие инструменты</span><ChevronDown size={16} aria-hidden="true" /></summary>
+            <div className="disclosure-content feature-grid">
+              {toolTiles(moreTools)}
+              <a className="feature-tile" href="../index.html?open=schedule-import"><span className="feature-tile-icon"><FileText size={18} aria-hidden="true" /></span><strong>Импорт расписания из Excel/CSV</strong><ChevronRight size={16} aria-hidden="true" /></a>
+            </div>
+          </details>
+          {children}
+      </div>
+      {page !== "home" && (
         <>
           {goBack}
           {page === "quick" && <section className="settings-card">
             <div className="section-heading"><div><h2>Быстрый ввод</h2><p>Запиши мысль или сразу преврати её в задачу</p></div></div>
             <div className="filter-row"><button className={quickType === "task" ? "selected" : ""} onClick={() => setQuickType("task")}>Задача</button><button className={quickType === "note" ? "selected" : ""} onClick={() => setQuickType("note")}>Заметка</button></div>
-            <label className="field-label" htmlFor="quick-text">Что нужно записать?</label><textarea id="quick-text" className="text-field feature-textarea" value={quickText} onChange={(event) => setQuickText(event.target.value)} placeholder={quickType === "task" ? "Например, отправить преподавателю лабораторную" : "Идея, мысль или то, что нельзя забыть"} maxLength={500} />
+            <label className="field-label" htmlFor="quick-text">Что нужно записать?</label><textarea id="quick-text" className="text-field feature-textarea" value={quickText} onChange={(event) => { setQuickText(event.target.value); setQuickFeedback(""); }} placeholder={quickType === "task" ? "Например, отправить преподавателю лабораторную" : "Идея, мысль или то, что нельзя забыть"} maxLength={500} />
             <button type="button" className={voiceListening ? "sync-retry active" : "sync-retry"} onClick={toggleVoiceCapture}><>{voiceListening ? <MicOff size={16} /> : <Mic size={16} />}{voiceListening ? "Остановить диктовку" : "Продиктовать голосом"}</></button>
             {voiceMessage && <p className="settings-footnote" aria-live="polite">{voiceMessage}</p>}
-            {quickType === "task" && <><div className="form-grid"><div><label className="field-label" htmlFor="quick-due">Срок</label><input id="quick-due" className="text-field" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div><div><label className="field-label" htmlFor="quick-space">Пространство</label><select id="quick-space" className="text-field" value={quickSpace} onChange={(event) => setQuickSpace(event.target.value as typeof quickSpace)}><option value="personal">Личное</option><option value="study">Учёба</option><option value="work">Работа</option></select></div></div></>}
-            <button className="primary-button" onClick={saveQuickCapture} disabled={!quickText.trim()}><Plus size={15} /> {quickType === "task" ? "Добавить задачу" : "Сохранить заметку"}</button>
+            {quickType === "task" && <>
+              <DueChoices value={quickDue} today={day} tomorrow={tomorrow} onChange={setQuickDue} customLabel={quickDue && new Date(quickDue + "T12:00:00").toLocaleDateString("ru-RU")} />
+              <details className="disclosure">
+                <summary><span>Дополнительные поля</span><ChevronDown size={16} aria-hidden="true" /></summary>
+                <div className="disclosure-content form-grid">
+                  <div><label className="field-label" htmlFor="quick-due">Другая дата</label><input id="quick-due" className="text-field" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div>
+                  <div><label className="field-label" htmlFor="quick-space">Пространство</label><select id="quick-space" className="text-field" value={quickSpace} onChange={(event) => setQuickSpace(event.target.value as typeof quickSpace)}><option value="personal">Личное</option><option value="study">Учёба</option><option value="work">Работа</option></select></div>
+                </div>
+              </details>
+            </>}
+            <button type="button" className="primary-button" onClick={saveQuickCapture} disabled={!quickText.trim()}><Plus size={15} aria-hidden="true" /> {quickType === "task" ? "Добавить задачу" : "Сохранить заметку"}</button>
+            <div role="status" className="quick-feedback">{quickFeedback}</div>
           </section>}
           {page === "habits" && <section className="settings-card">
             <div className="section-heading"><div><h2>Привычки</h2><p>Небольшие повторяющиеся действия, без геймификации</p></div></div>
@@ -343,9 +398,14 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="section-heading"><div><h2>Главный экран</h2><p>Настрой дополнительные карточки и их порядок</p></div></div>
             {dashboardOrder.map((key, index) => {
               const label = key === "workShift" ? "Рабочая смена" : key === "habits" ? "Привычки" : "Быстрые заметки";
-              return <div className="feature-row" key={key}><label className="feature-copy"><strong>{label}</strong><small>Показывать на главном экране</small><input type="checkbox" checked={dashboard[key] !== false} onChange={(event) => toggleWidget(key, event.target.checked)} /></label><div className="feature-order"><button className="quiet-icon" disabled={index === 0} onClick={() => moveWidget(index, -1)}>↑</button><button className="quiet-icon" disabled={index === dashboardOrder.length - 1} onClick={() => moveWidget(index, 1)}>↓</button></div></div>;
+              return <div className="feature-row" key={key}>
+                <label className="feature-copy"><strong>{label}</strong><small>{key === "workShift" ? "Показывать смены в расписании дня" : "Показывать на главном экране"}</small><input type="checkbox" checked={dashboard[key] !== false} onChange={(event) => toggleWidget(key, event.target.checked)} /></label>
+                {key !== "workShift" && <div className="feature-order">
+                  <button className="quiet-icon" aria-label={`${label} — выше`} disabled={index === 1} onClick={() => moveWidget(key, dashboardOrder[index - 1])}>↑</button>
+                  <button className="quiet-icon" aria-label={`${label} — ниже`} disabled={index === dashboardOrder.length - 1} onClick={() => moveWidget(key, dashboardOrder[index + 1])}>↓</button>
+                </div>}
+              </div>;
             })}
-            <p className="settings-footnote">Основные разделы остаются доступны. Здесь настраиваются только дополнительные карточки.</p>
           </section>}
           {page === "week" && <section className="settings-card">
             <div className="section-heading"><div><h2>План недели</h2><p>Пары, работа, задачи и события на семь дней</p></div></div>
@@ -380,12 +440,6 @@ export default function FeatureParity({ profile, updateProfile, onOpenDocument }
             <div className="task-summary"><div><strong>{profile.tasks.filter((task) => task.status !== 2).length}</strong><span>задач в работе</span></div><div><strong>{profile.tasks.filter((task) => task.status === 2).length}</strong><span>выполнено</span></div><div><strong>{profile.habits.length}</strong><span>привычек</span></div></div>
             <div className="feature-list">{profile.habits.map((habit, index) => { const log = (habit.log && typeof habit.log === "object" ? habit.log : {}) as Record<string, unknown>; const marks = Object.values(log).filter(Boolean).length; return <div className="feature-row" key={String(habit.id || index)}><div className="feature-copy"><strong>{String(habit.name || "Привычка")}</strong><small>{marks} отметок</small></div></div>; })}</div>
             <p className="settings-footnote">Выполненные задачи и отметки привычек сохраняются в общем профиле.</p>
-          </section>}
-          {page === "documents" && <section className="settings-card">
-            <div className="section-heading"><div><h2>Документы и импорт</h2><p>Фотографии и PDF с подтверждением перед сохранением</p></div></div>
-            <p className="settings-footnote">Разбор документов использует существующий модуль MYDAY. После анализа можно проверить предложения перед записью.</p>
-            <button className="sync-retry" onClick={onOpenDocument}><BookOpen size={15} /> Открыть разбор документов</button>
-            <button className="sync-retry" onClick={() => { window.location.href = "../index.html?open=schedule-import"; }}><CalendarDays size={15} /> Открыть импорт расписания из Excel/CSV</button>
           </section>}
         </>
       )}

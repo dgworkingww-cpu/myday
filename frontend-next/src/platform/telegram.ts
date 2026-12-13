@@ -14,6 +14,7 @@ export interface TelegramWebApp {
   viewportStableHeight?: number;
   isExpanded?: boolean;
   ready(): void;
+  openTelegramLink?(url: string): void;
   expand(): void;
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
@@ -38,9 +39,9 @@ export function initializeTelegramWebApp(): TelegramWebApp | null {
 
   app.ready();
   app.expand();
-  app.setHeaderColor?.("#f5f6f8");
-  app.setBackgroundColor?.("#f5f6f8");
-  app.setBottomBarColor?.("#f5f6f8");
+  app.setHeaderColor?.("#f3f5f9");
+  app.setBackgroundColor?.("#f3f5f9");
+  app.setBottomBarColor?.("#f3f5f9");
   return app;
 }
 
