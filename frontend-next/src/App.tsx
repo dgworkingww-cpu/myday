@@ -850,7 +850,7 @@ function App() {
         const active = key === selectedScheduleDate;
         const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
         const count = scheduleSpace === "work" ? workForDate(profile, key).length : lessonsForDate(profile, date, scheduleWeek === "auto" ? undefined : scheduleWeek).length;
-        return <button key={key} className={active ? "schedule-day active" : "schedule-day"} aria-pressed={active} aria-label={`${dayNames[date.getDay()]} ${fullDate.format(date)}`} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
+        return <button key={key} className={active ? "schedule-day active" : "schedule-day"} aria-pressed={active} aria-description={fullDate.format(date)} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
       })}</div>
       {scheduleSpace === "study" && !["fixed", "cycle", "dates"].includes(String(profile.scheduleConfig.studyMode || "alternating")) && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
         {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
