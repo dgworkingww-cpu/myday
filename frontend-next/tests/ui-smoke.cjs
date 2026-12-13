@@ -1,5 +1,5 @@
 const { spawn } = require("node:child_process");
-const { chromium, webkit } = require("playwright");
+const { chromium, devices, webkit } = require("playwright");
 
 const port = process.env.BROWSER === "webkit" ? 4176 : 4175;
 const baseUrl = "http://127.0.0.1:" + port;
@@ -27,6 +27,28 @@ async function openDisclosure(page, selector) {
   const disclosure = page.locator(selector);
   await disclosure.waitFor();
   if (await disclosure.getAttribute("open") === null) await disclosure.locator("summary").click();
+}
+
+async function checkFormBounds(page, selector) {
+  const failures = await page.locator(selector).evaluateAll((controls) => controls.flatMap((control) => {
+    if (!control.getClientRects().length) return [];
+    const frame = control.closest(".date-time-frame");
+    const isPicker = control.matches('input[type="date"], input[type="time"]');
+    if (isPicker && (!frame || getComputedStyle(frame).overflowX !== "hidden")) {
+      return [`${control.id} lacks a clipping frame for the native picker`];
+    }
+    const container = control.closest(".settings-card, .task-modal, .search-modal, .form-grid, .disclosure-content");
+    const field = (frame || control).getBoundingClientRect();
+    if (container) {
+      const box = container.getBoundingClientRect();
+      const style = getComputedStyle(container);
+      const left = box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+      const right = box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+      if (field.left < left - 1 || field.right > right + 1) return [`${control.id || control.type} crosses its section (${field.left}–${field.right}, expected ${left}–${right})`];
+    }
+    return [];
+  }));
+  if (failures.length) throw new Error("Form alignment: " + failures.join(", "));
 }
 
 async function waitForServer(child) {
@@ -82,7 +104,8 @@ async function waitForServer(child) {
   preview.stderr.on("data", (chunk) => { previewOutput += chunk.toString(); });
   const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
   const browser = await browserType.launch({ headless: true });
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  const device = browserType === webkit ? devices["iPhone 13"] : {};
+  const context = await browser.newContext({ ...device, viewport: { width: 390, height: 844 }, locale: "ru-RU", serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   // Keep the reminder smoke test independent of the CI runner timezone and wall clock.
@@ -173,6 +196,7 @@ async function waitForServer(child) {
     await page.getByText("08:30").waitFor();
 
     await page.getByRole("button", { name: "Изменить пару только на " + todayKey }).first().click();
+    await checkFormBounds(page, ".task-modal .text-field");
     await page.locator("#schedule-start").fill("08:45");
     await page.getByRole("button", { name: "Сохранить", exact: true }).click();
     await waitForCondition(() => remoteData.exc.some((item) => item.date === todayKey && item.lid === "seed-lesson" && item.type === "mod" && item.o?.s === "08:45"), "One-day lesson edit did not synchronize");
@@ -245,6 +269,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.subjects.some((subject) => subject.name === "Изменённый тестовый предмет" && subject.closed === true), "Subject edit and completion status did not synchronize");
 
     await page.getByRole("button", { name: "Добавить домашнее задание" }).click();
+    await checkFormBounds(page, ".task-modal .text-field");
     await page.locator("#homework-title").fill("Тестовое домашнее задание");
     await page.locator("#homework-subject").selectOption({ label: "Изменённый тестовый предмет" });
     await page.getByRole("button", { name: "Сохранить задание" }).click();
@@ -267,6 +292,7 @@ async function waitForServer(child) {
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await openDisclosure(page, "details#more-settings");
+    await checkFormBounds(page, "#week-anchor, #morning-time");
     await page.locator("#study-mode").selectOption("hybrid");
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
     await page.locator(".bottom-nav .nav-item").nth(3).click();
@@ -285,6 +311,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Hybrid schedule mode did not return to alternating");
     await page.locator("#study-mode").selectOption("cycle");
     await page.locator("#cycle-weeks").selectOption("3");
+    await checkFormBounds(page, "#week-anchor, #cycle-anchor, #morning-time");
     await page.locator("#cycle-anchor").fill("2026-11-30");
     await page.locator("#week-anchor").fill("2026-11-30");
     await page.locator("#week-anchor-type").selectOption("odd");
@@ -328,6 +355,7 @@ async function waitForServer(child) {
     }
     await taskDialog.getByText("Дополнительные поля", { exact: true }).click();
     if (await advancedFields.getAttribute("open") === null) throw new Error("Advanced task fields did not expand");
+    await checkFormBounds(page, ".task-modal .text-field");
     await taskDialog.getByRole("button", { name: "Закрыть" }).focus();
     await page.keyboard.press("Shift+Tab");
     if (!await taskDialog.evaluate((dialog) => dialog.contains(document.activeElement))) {
@@ -381,6 +409,7 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "К сегодня", exact: true }).click();
     await page.locator('.calendar-day[aria-current="date"][aria-pressed="true"]').waitFor();
     await page.getByRole("button", { name: "Добавить событие", exact: true }).click();
+    await checkFormBounds(page, ".task-modal .text-field");
     await page.locator("#event-title").fill("Событие из React smoke test");
     await page.locator("#event-time").fill("14:30");
     await page.getByRole("button", { name: "Сохранить событие" }).click();
@@ -421,6 +450,7 @@ async function waitForServer(child) {
     await page.locator(".feature-tile").filter({ hasText: "Сменный график" }).click();
     const workFeatureOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (workFeatureOverflow) throw new Error("Work-cycle feature overflows horizontally on mobile");
+    await checkFormBounds(page, ".feature-parity .text-field");
     await page.locator("#work-pattern").fill("ДНОВ");
     await page.locator("#work-anchor").fill(todayKey);
     await page.getByRole("button", { name: "Сохранить цикл" }).click();
@@ -446,6 +476,7 @@ async function waitForServer(child) {
     await page.locator(".feature-tile").filter({ hasText: "Расписание списком" }).click();
     const tomorrow = new Date(todayKey + "T12:00:00"); tomorrow.setDate(tomorrow.getDate() + 1);
     const tomorrowKey = tomorrow.getFullYear() + "-" + String(tomorrow.getMonth() + 1).padStart(2, "0") + "-" + String(tomorrow.getDate()).padStart(2, "0");
+    await checkFormBounds(page, ".feature-parity .text-field");
     await page.locator("#bulk-date").fill(todayKey);
     await page.locator(".feature-textarea").fill("Пакетная пара | 18:00 | 19:00 | 225 | Преподаватель");
     await page.getByRole("button", { name: "Добавить все строки" }).click();
@@ -461,6 +492,7 @@ async function waitForServer(child) {
     if (await page.getByRole("button", { name: "Остановить диктовку" }).count()) await page.getByRole("button", { name: "Остановить диктовку" }).click();
     await page.locator("#quick-text").fill("Быстро добавленная задача");
     await openDisclosure(page, "details:has(#quick-space)");
+    await checkFormBounds(page, ".feature-parity .text-field");
     await page.locator("#quick-space").selectOption("work");
     await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
@@ -493,6 +525,11 @@ async function waitForServer(child) {
     if (settingsTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
     await page.locator("#more-settings").getByRole("button", { name: "Тёмная" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    for (const width of [320, 360, 390, 430, 768, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      await checkFormBounds(page, "#more-settings input.text-field, #more-settings select.text-field");
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("#more-settings").getByRole("button", { name: "Светлая" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
     const personalNotifications = page.locator("#more-settings .settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");

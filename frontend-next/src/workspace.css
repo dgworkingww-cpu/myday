@@ -225,3 +225,38 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .calendar-card { padding-inline: 8px; }
   .timeline-item { grid-template-columns: 53px minmax(0, 1fr); }
 }
+
+/* iOS paints native date and time controls differently from the other inputs. */
+.date-time-frame {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.date-time-frame > input.text-field:is([type="date"], [type="time"]) {
+  box-sizing: border-box;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(var(--control-height) - 2px);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+.date-time-frame > input::-webkit-date-and-time-value {
+  margin: 0;
+  min-height: 1.25em;
+  text-align: left;
+}
+.date-time-frame:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
