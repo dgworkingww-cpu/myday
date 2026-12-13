@@ -84,6 +84,7 @@ async function waitForServer(child) {
   const browser = await browserType.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
+  page.setDefaultTimeout(15000);
   // Keep the reminder smoke test independent of the CI runner timezone and wall clock.
   await page.clock.setFixedTime(new Date(today.getFullYear(), today.getMonth(), today.getDate(), 15, 30));
   await page.addInitScript(() => {
@@ -453,6 +454,7 @@ async function waitForServer(child) {
     if (!/распознавание|микрофон|слушаю|распознана/i.test(voiceMessage)) throw new Error("Voice capture did not report a usable state");
     if (await page.getByRole("button", { name: "Остановить диктовку" }).count()) await page.getByRole("button", { name: "Остановить диктовку" }).click();
     await page.locator("#quick-text").fill("Быстро добавленная задача");
+    await openDisclosure(page, "details:has(#quick-space)");
     await page.locator("#quick-space").selectOption("work");
     await page.locator(".feature-parity .settings-card").getByRole("button", { name: "Добавить задачу" }).click();
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Быстро добавленная задача" && task.space === "work"), "Quick task capture did not synchronize");
