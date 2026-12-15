@@ -168,12 +168,12 @@ async function waitForServer(child) {
     if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
     await page.getByRole("heading", { name: "Сегодня", exact: true }).waitFor({ timeout: 10000 });
     const wave = page.locator(".day-wave").first();
-    const transform = () => wave.evaluate(node => getComputedStyle(node).transform);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await wave.waitFor();
-    const before = await transform();
-    await page.waitForTimeout(360);
-    if (before === await transform()) throw new Error("Header wave is stationary");
+    const before = await wave.evaluate(node => node.getBoundingClientRect().left);
+    await page.waitForFunction(left =>
+      Math.abs(document.querySelector(".day-wave").getBoundingClientRect().left - left) > 5,
+      before, { timeout: 5000 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });

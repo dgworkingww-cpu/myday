@@ -976,23 +976,20 @@ function App() {
       <main className="main-content" inert={!!modalHeading}>
         <div className="page-heading">
           <div className="day-sky" aria-hidden="true">
-            <svg viewBox="0 0 360 100" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="tide" x1="0" x2="0" y1="0" y2="1">
-                  <stop stopColor="#d6baff" stopOpacity=".62" />
-                  <stop offset="1" stopColor="#927aff" stopOpacity=".08" />
-                </linearGradient>
-              </defs>
-              {[0, 1].map(layer => (
-                <g key={layer} className="day-wave">
-                  {[-360, 0, 360].map(x => (
-                    <path key={x} transform={`translate(${x} 0)`}
-                      d="M0 85 C60 85 105 60 180 78 S300 85 360 85 V120 H0Z"
-                      fill="url(#tide)" stroke="#eee3ff" strokeOpacity=".64" strokeWidth=".8" />
-                  ))}
-                </g>
-              ))}
-            </svg>
+            {[0, 1].map(layer => (
+              <div key={layer} className="day-wave">
+                <svg viewBox="0 0 720 100" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id={`tide-${layer}`} x1="0" x2="0" y1="0" y2="1">
+                      <stop stopColor="#d6baff" stopOpacity=".62" />
+                      <stop offset="1" stopColor="#927aff" stopOpacity=".08" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 85 C60 85 105 60 180 78 S300 85 360 85 C420 85 465 60 540 78 S660 85 720 85 V120 H0Z"
+                    fill={`url(#tide-${layer})`} stroke="#eee3ff" strokeOpacity=".64" strokeWidth=".8" />
+                </svg>
+              </div>
+            ))}
             <i className="day-orbit" /><i className="day-orbit" />
           </div>
           <div className="page-heading-copy">
