@@ -167,6 +167,23 @@ async function waitForServer(child) {
     const noHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
     await page.getByRole("heading", { name: "Сегодня", exact: true }).waitFor({ timeout: 10000 });
+    const wave = page.locator(".day-wave").first();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await wave.waitFor();
+    const assertHeaderMotion = async () => {
+      const before = await wave.evaluate(node => ({
+        left: node.getBoundingClientRect().left,
+        orbit: getComputedStyle(document.querySelector(".day-orbit")).transform,
+      }));
+      await page.waitForFunction(({ left, orbit }) =>
+        Math.abs(document.querySelector(".day-wave").getBoundingClientRect().left - left) > 5 &&
+        getComputedStyle(document.querySelector(".day-orbit")).transform !== orbit,
+        before, { timeout: 5000 });
+    };
+    await assertHeaderMotion();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.getByText("Задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
     await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
     await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
@@ -187,6 +204,7 @@ async function waitForServer(child) {
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await assertHeaderMotion();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
     const scheduleOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (scheduleOverflow) throw new Error("Schedule tab overflows horizontally on mobile");
@@ -291,6 +309,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await assertHeaderMotion();
     await openDisclosure(page, "details#more-settings");
     await checkFormBounds(page, "#week-anchor, #morning-time");
     await page.locator("#study-mode").selectOption("hybrid");
@@ -338,6 +357,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
+    await assertHeaderMotion();
     const taskOpener = page.locator('.add-button[aria-label="Добавить задачу"]');
     await taskOpener.focus();
     await page.keyboard.press("Enter");
@@ -408,6 +428,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Next recurring task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
+    await assertHeaderMotion();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Следующий месяц" }).click();
     const nextMonthDay = page.locator(".calendar-day").first();
