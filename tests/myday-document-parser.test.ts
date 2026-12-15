@@ -28,3 +28,9 @@ Deno.test("declines an office document above the archive entry limit", async () 
   }
   throw new Error("Document exceeded the allowed number of archive entries");
 });
+
+Deno.test("styled empty spreadsheet cells never consume the next cell's value", async()=>{
+  const bytes=zipSync({"xl/worksheets/sheet1.xml":strToU8('<worksheet><row r="1"><c r="A1" s="1"/><c r="B1" t="inlineStr"><is><t>Время</t></is></c><c r="C1" s="4"/><c r="D1" t="inlineStr"><is><t>Физика</t></is></c></row></worksheet>')});
+  const result=await extractScheduleDocument(bytes,"test.xlsx");
+  if(!result.text.includes("\tВремя\t\tФизика"))throw Error("Excel column shift");
+});

@@ -148,3 +148,29 @@ Deno.test("schedule validation accepts verified groups from different institutio
   }, "МТ-302");
   equal(neighbor.entries.length, 0, "neighboring group must be rejected");
 });
+
+import {matrixChoices,readColumn,reviewPhoto} from "../supabase/functions/myday-bot/timetable.ts";
+import {reviewPage} from "../supabase/functions/myday-bot/review.ts";
+
+Deno.test("Merged groups keep subgroups, blank slots and alternating weeks independent",()=>{
+  const text="ЛИСТ: Факультет\nЯрославский ГАУ\nГруппа\tГруппа\t24-ИБО3\t24-ИБО3\nПодгруппа\tПодгруппа\tа\tб\nПОНЕДЕЛЬНИК\t2 пара\tФизика Л (А. Б.) К-2\tХимия\nПОНЕДЕЛЬНИК\t2 пара\t\tАлгебра";
+  const choices=matrixChoices(text);
+  equal(choices.length,2,"subgroups");
+  const a=readColumn(choices[0]).entries;
+  equal(a.map(e=>[e.start,e.room,e.weekType]),[["10:10","К-2","even"]],"blank not filled");
+  equal(readColumn(choices[1]).entries.map(e=>e.weekType),["even","odd"],"order");
+  equal(readColumn({...choices[0],yar:false}).entries.length,0,"no implicit bells");
+});
+Deno.test("Independent photo checks flag discrepancies without inventing lessons",()=>{
+  const row={weekday:0,start:"9:00",end:"10:00",subject:"Лекция",weekType:"верхняя",room:"15",evidence:"9:00 Лекция",confidence:.98};
+  const out=reviewPhoto({schedule:[row,row]},{slots:[{...row,room:"16"},{...row,weekday:4}]});
+  equal(out.entries.length,1,"duplicates");
+  equal(out.entries[0].confidence<.75,true,"different rooms");
+  equal(out.warnings.some(w=>w.includes("пропуск")),true,"missing slot");
+  equal(reviewPhoto({schedule:[{...row,group:"A"},{...row,group:"B"}]}).entries.length,0,"mixed groups");
+  const profile={sched:{odd:{},even:{}}};
+  const page=reviewPage({entries:out.entries,token:"abc",sourceName:"<x>"},profile);
+  equal(page.text.includes("Вс 09:00"),true,"Sunday");
+  equal(page.text.includes("&lt;x&gt;"),true,"Telegram escaping");
+  equal(profile.sched.even,{},"preview is read-only");
+});
