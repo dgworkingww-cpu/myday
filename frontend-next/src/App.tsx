@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
@@ -95,12 +95,13 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
 }
 
 function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onToggle: () => void; onDelete?: () => void; onEdit?: () => void }) {
+  const present = useIsPresent();
   const completed = task.status === 2;
   const late = !!task.due && task.due < todayKey() && !completed;
   const subtasks = Array.isArray(task.subs) ? task.subs as Array<{ t?: string; d?: boolean }> : [];
   const completedSubtasks = subtasks.filter((item) => Boolean(item.d)).length;
   return (
-    <motion.article layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
+    <motion.article inert={!present} aria-hidden={!present} layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
       <button type="button" className={`task-check ${completed ? "checked" : ""}`} onClick={onToggle} aria-label={completed ? "Вернуть задачу в работу" : "Отметить выполненной"} aria-pressed={completed}>
         {completed ? <Check size={16} /> : <Circle size={19} />}
       </button>
