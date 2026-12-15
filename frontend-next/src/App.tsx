@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
@@ -12,6 +12,7 @@ import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, 
 import { dayTimeline, isOvernight, type DayEntry } from "./domain/day";
 import FeatureParity from "./FeatureParity";
 import DueChoices from "./DueChoices";
+import DateTimeField from "./DateTimeField";
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -94,12 +95,13 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
 }
 
 function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onToggle: () => void; onDelete?: () => void; onEdit?: () => void }) {
+  const present = useIsPresent();
   const completed = task.status === 2;
   const late = !!task.due && task.due < todayKey() && !completed;
   const subtasks = Array.isArray(task.subs) ? task.subs as Array<{ t?: string; d?: boolean }> : [];
   const completedSubtasks = subtasks.filter((item) => Boolean(item.d)).length;
   return (
-    <motion.article layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
+    <motion.article inert={!present} aria-hidden={!present} layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
       <button type="button" className={`task-check ${completed ? "checked" : ""}`} onClick={onToggle} aria-label={completed ? "Вернуть задачу в работу" : "Отметить выполненной"} aria-pressed={completed}>
         {completed ? <Check size={16} /> : <Circle size={19} />}
       </button>
@@ -116,6 +118,13 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
     </motion.article>
   );
 }
+
+type Completion = {
+  id: string;
+  previousStatus: number;
+  completedOn: string;
+  next?: MydayTask;
+};
 
 const modalFocusable = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], summary';
 
@@ -163,6 +172,12 @@ function App() {
   const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [today, setToday] = useState(() => new Date());
+  const [completion, setCompletion] = useState<Completion | null>(null);
+  useEffect(() => {
+    if (!completion) return;
+    const timeout = window.setTimeout(() => setCompletion(null), 8000);
+    return () => window.clearTimeout(timeout);
+  }, [completion]);
   const [taskFeedback, setTaskFeedback] = useState("");
   const feedbackTimer = useRef<number | undefined>(undefined);
   const [showTaskForm, setShowTaskForm] = useState(false);
@@ -358,6 +373,8 @@ function App() {
   const overdueTasks = openTasks.filter((task) => task.due && task.due < day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due)));
   const todayTasks = openTasks.filter((task) => task.due === day);
+  const completedToday = tasks.filter(task => task.due === day && task.status === 2).length;
+  const totalToday = todayTasks.length + completedToday;
   const upcomingTasks = openTasks.filter((task) => task.due && task.due > day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 3);
   const visibleTasks = tasks.filter((task) =>
@@ -435,17 +452,27 @@ function App() {
     setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
     setShowTaskForm(true);
   };
-  const toggleTask = (id: string) => updateProfile((current) => {
+  const toggleTask = (id: string, undo?: Completion) => updateProfile((current) => {
     const target = current.tasks.find((task) => task.id === id);
-    if (!target) return current;
+    if (!target || (undo && (target.status !== 2 || target.doneAt !== undo.completedOn))) return current;
     if (target.status === 2) {
+      const index = target.doneAt ? current.done.lastIndexOf(target.doneAt) : -1;
+      const done = current.done.slice();
+      if (index >= 0) done.splice(index, 1);
+      const generated = undo?.next;
+      const restored = current.tasks.filter(task =>
+        !generated || task.id !== generated.id || JSON.stringify(task) !== JSON.stringify(generated)
+      );
+      setCompletion(null);
       return {
         ...current,
-        tasks: current.tasks.map((task) => task.id === id ? { ...task, status: 0, doneAt: "" } : task),
-        done: current.done.filter((entry) => entry !== target.doneAt),
+        tasks: restored.map(task => task.id === id ? { ...task, status: undo?.previousStatus ?? 0, doneAt: "" } : task),
+        done,
       };
     }
-    const completed = { ...target, status: 2, doneAt: todayKey() };
+    const completedOn = todayKey();
+    const completed = { ...target, status: 2, doneAt: completedOn };
+    const action: Completion = { id, previousStatus: target.status ?? 0, completedOn };
     const repeat = String(target.repeat || "");
     let nextTasks = current.tasks.map((task) => task.id === id ? completed : task);
     if (repeat === "d" || repeat === "w" || repeat === "m") {
@@ -453,9 +480,11 @@ function App() {
       if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
       if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
       if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
-      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] }];
+      action.next = { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] };
+      nextTasks = [...nextTasks, action.next];
     }
-    return { ...current, tasks: nextTasks, done: [...current.done, todayKey()] };
+    setCompletion(action);
+    return { ...current, tasks: nextTasks, done: [...current.done, completedOn] };
   });
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
@@ -733,6 +762,13 @@ function App() {
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
         <div className="section-heading"><h2 id="today-tasks">Задачи на сегодня</h2><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
+        {totalToday > 0 && (
+          <div className="daily-progress">
+            <label htmlFor="day-completion">Выполнено из плана на сегодня</label>
+            <strong>{completedToday} из {totalToday}</strong>
+            <progress id="day-completion" max={totalToday} value={completedToday} />
+          </div>
+        )}
         {overdueTasks.length > 0 && <div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks)}</div>}
         {todayTasks.length > 0 && renderTaskList(todayTasks)}
         {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>Срочных задач нет</strong></div>}
@@ -895,17 +931,17 @@ function App() {
           <option value="alternating">Нижняя / верхняя недели</option><option value="fixed">Постоянное</option><option value="cycle">Цикл на несколько недель</option><option value="dates">По конкретным датам</option><option value="hybrid">Постоянное + недели</option>
         </select>
         <div className="form-grid">
-          <div><label className="field-label" htmlFor="week-anchor">Опорная неделя</label><input id="week-anchor" className="text-field" type="date" value={String(profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setProfileSetting("weekAnchor", event.target.value ? weekStart(new Date(event.target.value + "T12:00:00")) : "")} /></div>
+          <div><label className="field-label" htmlFor="week-anchor">Опорная неделя</label><DateTimeField id="week-anchor" type="date" value={String(profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setProfileSetting("weekAnchor", event.target.value ? weekStart(new Date(event.target.value + "T12:00:00")) : "")} /></div>
           <div><label className="field-label" htmlFor="week-anchor-type">Какая она?</label><select id="week-anchor-type" className="text-field" value={String(profile.settings.weekAnchorType || "odd")} onChange={(event) => setProfileSetting("weekAnchorType", event.target.value)}><option value="odd">Нижняя · нечётная</option><option value="even">Верхняя · чётная</option></select></div>
         </div>
-        {String(profile.scheduleConfig.studyMode || "alternating") === "cycle" && <div className="form-grid"><div><label className="field-label" htmlFor="cycle-weeks">Длина цикла</label><select id="cycle-weeks" className="text-field" value={Number(profile.scheduleConfig.cycleWeeks || 2)} onChange={(event) => setStudySetting("cycleWeeks", Number(event.target.value))}><option value={2}>2 недели</option><option value={3}>3 недели</option><option value={4}>4 недели</option></select></div><div><label className="field-label" htmlFor="cycle-anchor">Начало цикла</label><input id="cycle-anchor" className="text-field" type="date" value={String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setStudySetting("cycleAnchor", event.target.value ? weekStart(new Date(event.target.value + "T12:00:00")) : "")} /></div></div>}
+        {String(profile.scheduleConfig.studyMode || "alternating") === "cycle" && <div className="form-grid"><div><label className="field-label" htmlFor="cycle-weeks">Длина цикла</label><select id="cycle-weeks" className="text-field" value={Number(profile.scheduleConfig.cycleWeeks || 2)} onChange={(event) => setStudySetting("cycleWeeks", Number(event.target.value))}><option value={2}>2 недели</option><option value={3}>3 недели</option><option value={4}>4 недели</option></select></div><div><label className="field-label" htmlFor="cycle-anchor">Начало цикла</label><DateTimeField id="cycle-anchor" type="date" value={String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(new Date()))} onChange={(event) => setStudySetting("cycleAnchor", event.target.value ? weekStart(new Date(event.target.value + "T12:00:00")) : "")} /></div></div>}
         <p className="settings-footnote">Нижняя неделя считается нечётной. Изменения применяются к календарю и расписанию автоматически.</p>
       </section>
       <section className="settings-card">
         <div className="section-heading"><div><h2>Напоминания</h2><p>Настройки уведомлений на этом устройстве</p></div></div>
         <label className="settings-toggle"><span><strong>Напоминания включены</strong><small>Разрешить MYDAY показывать уведомления</small></span><input type="checkbox" checked={profile.settings.notif !== false} onChange={(event) => setProfileSetting("notif", event.target.checked)} /></label>
         <div className="form-grid">
-          <div><label className="field-label" htmlFor="morning-time">Утренний план</label><input id="morning-time" className="text-field" type="time" value={String(profile.settings.morning || "07:30")} onChange={(event) => setProfileSetting("morning", event.target.value)} /></div>
+          <div><label className="field-label" htmlFor="morning-time">Утренний план</label><DateTimeField id="morning-time" type="time" value={String(profile.settings.morning || "07:30")} onChange={(event) => setProfileSetting("morning", event.target.value)} /></div>
           <div><label className="field-label" htmlFor="homework-delay">Напомнить о ДЗ за (мин.)</label><input id="homework-delay" className="text-field" type="number" min="0" max="10080" value={Number(profile.settings.hwDelay ?? 60)} onChange={(event) => setProfileSetting("hwDelay", Math.max(0, Math.min(10080, Number(event.target.value) || 0)))} /></div>
         </div>
         {([{id:"study",label:"Учёба"},{id:"work",label:"Работа"},{id:"personal",label:"Личные задачи"},{id:"updates",label:"Обновления"}] as const).map(({id,label}) => <label className="settings-toggle" key={id}><span><strong>{label}</strong></span><input type="checkbox" checked={profile.settings.notifications[id] !== false} onChange={(event) => setNotificationSetting(id, event.target.checked)} /></label>)}
@@ -946,19 +982,32 @@ function App() {
           {activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
-        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.17 }}>
+        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
         </motion.section></AnimatePresence>
       </main>
-      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}><Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
+      <AnimatePresence>
+        {completion && !modalHeading && tasks.some(task => task.id === completion.id && task.status === 2 && task.doneAt === completion.completedOn) && (
+          <motion.div key={completion.id} className="completion-toast"
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: reduceMotion ? 0 : .18 }}>
+            <span role="status"><CheckCircle2 size={18} aria-hidden="true" />Задача выполнена</span>
+            <button type="button" onClick={() => toggleTask(completion.id, completion)}>Отменить</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}>
+        {activeTab === id && <motion.i className="tab-highlight" aria-hidden="true" layoutId="current-tab"
+          transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }} />}
+        <Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
 
       <AnimatePresence>
         {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) closeScheduleForm(); }}>
           <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleException !== "none" ? "ИЗМЕНЕНИЕ НА ОДИН ДЕНЬ" : scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2 id="schedule-modal-title">{scheduleException === "edit" ? "Изменить пару" : scheduleException === "add" ? "Дополнительная пара" : scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={closeScheduleForm}><X size={19} /></button></div>
             <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" data-initial-focus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
-            <label className="field-label" htmlFor="schedule-date">Дата</label><input id="schedule-date" className="text-field" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
-            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><input id="schedule-start" className="text-field" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><input id="schedule-end" className="text-field" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
+            <label className="field-label" htmlFor="schedule-date">Дата</label><DateTimeField id="schedule-date" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><DateTimeField id="schedule-start" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><DateTimeField id="schedule-end" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-room">{scheduleSpace === "work" ? "Место / район" : "Аудитория"}</label><input id="schedule-room" className="text-field" value={scheduleRoom} onChange={(event) => setScheduleRoom(event.target.value)} placeholder="Необязательно" /></div><div><label className="field-label" htmlFor="schedule-teacher">{scheduleSpace === "work" ? "Примечание" : "Преподаватель"}</label><input id="schedule-teacher" className="text-field" value={scheduleTeacher} onChange={(event) => setScheduleTeacher(event.target.value)} placeholder="Необязательно" /></div></div>
             {scheduleSpace === "work" ? <label className="repeat-choice"><input type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} /><span><strong>Повторять каждую неделю</strong><small>Если не включать, смена останется только на выбранную дату.</small></span></label> : <p className="modal-hint">{scheduleException !== "none" ? "Изменение коснётся только выбранной даты. Основная сетка расписания останется без изменений." : <>Пара сохранится в выбранном варианте недели: {scheduleWeek === "auto" ? (resolvedStudyWeekForModal(profile, selectedScheduleDate) === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)") : scheduleWeek === "fixed" ? "постоянное расписание" : scheduleWeek === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)"}.</>}</p>}
             <button className="primary-button modal-submit" type="submit" disabled={!scheduleTitle.trim() || scheduleEnd <= scheduleStart}><Plus size={17} /> Сохранить</button>
@@ -980,7 +1029,7 @@ function App() {
             <label className="field-label" htmlFor="homework-title">Что задали?</label><input id="homework-title" className="text-field" data-initial-focus value={homeworkTitle} onChange={(event) => setHomeworkTitle(event.target.value)} placeholder="Например, подготовить лабораторную" maxLength={180} required />
             <label className="field-label" htmlFor="homework-subject">Предмет</label><select id="homework-subject" className="text-field" value={homeworkSubject} onChange={(event) => setHomeworkSubject(event.target.value)}><option value="">Без предмета</option>{profile.subjects.map((subject, index) => <option key={String(subject.id || index)} value={String(subject.id || "")}>{String(subject.name || "Предмет")}</option>)}</select>
             <label className="field-label" htmlFor="homework-description">Описание</label><textarea id="homework-description" className="text-field modal-textarea" value={homeworkDescription} onChange={(event) => setHomeworkDescription(event.target.value)} placeholder="Подробности задания (необязательно)" maxLength={1200} />
-            <label className="field-label" htmlFor="homework-date">Срок</label><input id="homework-date" className="text-field" type="date" value={homeworkDue} onChange={(event) => setHomeworkDue(event.target.value)} />
+            <label className="field-label" htmlFor="homework-date">Срок</label><DateTimeField id="homework-date" type="date" value={homeworkDue} onChange={(event) => setHomeworkDue(event.target.value)} />
             <label className="field-label" htmlFor="homework-status">Статус</label><select id="homework-status" className="text-field" value={homeworkStatus} onChange={(event) => setHomeworkStatus(Number(event.target.value))}><option value={0}>В работе</option><option value={2}>Выполнено</option></select>
             <button className="primary-button modal-submit" type="submit" disabled={!homeworkTitle.trim()}><Plus size={17} /> {editingHomeworkId ? "Сохранить изменения" : "Сохранить задание"}</button>
           </motion.form>
@@ -989,8 +1038,8 @@ function App() {
           <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2 id="event-modal-title">{editingEventId ? "Редактировать событие" : "Новое событие"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => { setShowEventForm(false); setEditingEventId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" data-initial-focus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
-            <label className="field-label" htmlFor="event-date">Дата</label><input id="event-date" className="text-field" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
-            <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><input id="event-time" className="text-field" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><input id="event-end-time" className="text-field" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
+            <label className="field-label" htmlFor="event-date">Дата</label><DateTimeField id="event-date" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><DateTimeField id="event-time" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><DateTimeField id="event-end-time" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
             <label className="field-label" htmlFor="event-type">Тип</label><select id="event-type" className="text-field" value={eventType} onChange={(event) => setEventType(event.target.value)}><option>Событие</option><option>Встреча</option><option>Дедлайн</option><option>Личное</option><option>Работа</option><option>Учёба</option></select>
             <label className="field-label" htmlFor="event-note">Заметка</label><input id="event-note" className="text-field" value={eventNote} onChange={(event) => setEventNote(event.target.value)} placeholder="Необязательно" maxLength={300} />
             <button className="primary-button modal-submit" type="submit" disabled={!eventTitle.trim() || (!!eventEndTime && eventEndTime < eventTime)}><Plus size={17} /> {editingEventId ? "Сохранить изменения" : "Сохранить событие"}</button>
@@ -1006,7 +1055,7 @@ function App() {
               <div className="disclosure-content">
                 <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
                 <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
-                <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Другая дата</label><input id="task-date" className="text-field" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+                <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Другая дата</label><DateTimeField id="task-date" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
                 <div className="form-grid"><div><label className="field-label" htmlFor="task-minutes">Оценка времени, минут</label><input id="task-minutes" className="text-field" type="number" min={0} max={1440} step="any" value={taskMinutes} onChange={(event) => setTaskMinutes(Math.max(0, Math.min(1440, Number(event.target.value) || 0)))} /></div></div>
                 <div className="task-subtasks-editor">
                   <label className="field-label" htmlFor="task-subtask-input">Подзадачи</label>
