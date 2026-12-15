@@ -87,10 +87,10 @@ function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
   for (const sheet of sheets.slice(0, 30)) {
     const sheetXml = xml(sheet.path);
     const grid = new Map<number, Map<number, string>>();
-    for (const rowMatch of sheetXml.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)) {
+    for (const rowMatch of sheetXml.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
       const rowFallback = Number(attr(rowMatch[1], "r")) || 0;
-      for (const cellMatch of rowMatch[2].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>|<c\b([^>]*)\/>/g)) {
-        const attrs = cellMatch[1] || cellMatch[3] || "";
+      for (const cellMatch of (rowMatch[2] || "").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const attrs = cellMatch[1] || "";
         const body = cellMatch[2] || "";
         const ref = cellRef(attr(attrs, "r"));
         if (!ref || ref.col < 0 || ref.col > 250) continue;
@@ -109,6 +109,7 @@ function xlsxToText(bytes: Uint8Array): { text: string; warnings: string[] } {
             : decodeXml(value);
         }
         if (text) {
+          text = text.replace(/[\t\r\n]+/g, " ").trim();
           if (!grid.has(row)) grid.set(row, new Map());
           grid.get(row)!.set(ref.col, text);
         }
@@ -179,7 +180,7 @@ export async function extractScheduleDocument(
   if (["xlsx", "xlsm"].includes(ext) || /spreadsheetml|excel.sheet/i.test(mime)) {
     const workbook = xlsxToText(bytes);
     if (!workbook.text.trim()) throw new Error("В Excel-файле не найдены заполненные ячейки.");
-    return { text: workbook.text.slice(0, 90000), format: "Excel", warnings: workbook.warnings };
+    return { text: workbook.text.slice(0, 600000), format: "Excel", warnings: workbook.warnings };
   }
   if (["xls", "xlsb"].includes(ext) || /application\/vnd\.ms-excel/i.test(mime)) {
     // The XLSX parser above intentionally handles OOXML workbooks itself so it can

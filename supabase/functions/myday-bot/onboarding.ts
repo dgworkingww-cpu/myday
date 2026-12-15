@@ -1,19 +1,16 @@
 // Keep this versioned URL aligned with the Telegram menu refresh step in deploy-myday-bot.yml.
-export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/?v=20261201.23";
+export const MYDAY_APP_URL = "https://dgworkingww-cpu.github.io/myday/next/?v=20261215.3";
 export const MYDAY_REACT_PREVIEW_URL = "https://dgworkingww-cpu.github.io/myday/next/?v=react-preview";
 
 export function buildMydayWelcomeText(): string {
   return [
-    "👋 <b>Добро пожаловать в MYDAY</b>",
-    "Твой личный центр учёбы, работы и повседневных дел. Пиши обычными словами — команды запоминать не нужно.",
-    "<b>Что умеет MYDAY</b>",
-    "🗓 Расписание на день и неделю, включая чётные и нечётные недели.",
-    "📝 Задачи и домашка по предметам, сроки и отметки выполнения.",
-    "⏰ Напоминания о парах, работе и важных делах.",
-    "🎙 Быстрый ввод голосом и обычным сообщением.",
-    "📄 Помощь с разбором документов и поиском расписания.",
-    "🔄 Синхронизация Telegram и приложения.",
-    "Начни с кнопки ниже или напиши: <b>«Что у меня сегодня?»</b>",
+    "✦ <b>MyDay · Твой день в одном месте</b>",
+    "Когда следующая пара? Что сдать до пятницы? Успею после смены? Открой план или просто спроси меня.",
+    "📆 <b>Расписание</b>\nПришли фото или Excel. Проверь верхнюю и нижнюю недели, аудитории и преподавателей до сохранения.",
+    "🎯 <b>Задачи и домашка</b>\nЗаписывай дела голосом или текстом. Для старта попробуй «Сдать чертёж в пятницу». В /focus найдёшь три главных дела.",
+    "⏰ <b>Работа и напоминания</b>\nНапиши «Завтра смена с 9 до 18» или «Напомни в 20:00 проверить курсовую».",
+    "📎 <b>Помощь с учёбой</b>\nРазбирай документы, ищи расписание вуза и готовься к занятиям с /prepare.",
+    "Синхронизация с приложением сохраняет планы под рукой.\n\n<b>Попробуй спросить</b> «Что у меня сегодня?»",
   ].join("\n\n");
 }
 
@@ -49,7 +46,10 @@ export function buildMydayWelcomeKeyboard(): Record<string, unknown>[][] {
       { text: "Сегодня", callback_data: "view:today" },
       { text: "Мои задачи", callback_data: "view:tasks" },
     ],
-    [{ text: "Открыть MYDAY", web_app: { url: MYDAY_APP_URL } }],
+    [{ text: "Открыть MyDay ↗", web_app: { url: MYDAY_APP_URL } }],
+    [{ text: "Завтра", callback_data: "view:tomorrow" }, { text: "На неделю", callback_data: "view:week" }],
+    [{ text: "🎯 Фокус", callback_data: "view:focus" }, { text: "Домашка", callback_data: "view:homework" }],
+    [{ text: "Как загрузить расписание", callback_data: "view:import" }, { text: "Команды", callback_data: "view:help" }],
   ];
 }
 
