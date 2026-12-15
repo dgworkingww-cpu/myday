@@ -199,6 +199,44 @@ async function waitForServer(child) {
       throw new Error("Day timeline did not combine lessons and timed events: " + timelineText.join(" | "));
     }
     if (timelineTimes.join("|") !== [...timelineTimes].sort().join("|")) throw new Error("Mixed day schedule is not in chronological order: " + timelineTimes.join(", "));
+    const strip = page.locator(".week-days");
+    const selected = strip.locator('[aria-pressed="true"]');
+    const plusWeek = key(new Date(today.getFullYear(),today.getMonth(),today.getDate()+7));
+    if(await strip.locator("button").count()!==7 || await selected.getAttribute("data-date")!==todayKey) throw Error("Home week should start on today");
+    for (const width of [320,360,430,390]) {
+      await page.setViewportSize({width,height:844});
+      const fits=await strip.evaluate(el=>Array.from(el.querySelectorAll("button")).every(b=>{
+        const rect=b.getBoundingClientRect();
+        return rect.left>=0 && rect.right<=innerWidth && rect.height>=44 && b.scrollWidth<=b.clientWidth+1;
+      }));
+      if(!fits) throw Error("Home date buttons overflow at "+width);
+    }
+    const lastDate = strip.locator("button").last();
+    await lastDate.click();
+    if(await selected.getAttribute("data-date")!==await lastDate.getAttribute("data-date")) throw Error("Cannot pick day by tapping");
+    if(await selected.getAttribute("data-date")!==todayKey) await page.locator(".week-reset").click();
+    await page.getByRole("button",{name:"Следующая неделя",exact:true}).click();
+    if(await selected.getAttribute("data-date")!==plusWeek || await page.locator(".timeline-status").count()) throw Error("Week switch changed weekday or left live badges on future dates");
+    await page.locator(".add-button").click();
+    if(await page.locator("#task-date").inputValue()!==plusWeek) throw Error("Task ignored selected date");
+    await page.getByRole("dialog").getByRole("button",{name:"Закрыть"}).click();
+    await page.getByRole("dialog").waitFor({state:"hidden"});
+    await strip.evaluate(node=>{
+      for(const [name,x] of [["pointerdown",60],["pointerup",180]])
+        node.dispatchEvent(new PointerEvent(name,{bubbles:true,pointerType:"touch",pointerId:1,clientX:x,clientY:20}));
+    });
+    if(await selected.getAttribute("data-date")!==todayKey) throw Error("Swipe failed");
+    await page.getByRole("button",{name:"Предыдущая неделя",exact:true}).click();
+    await page.locator(".week-reset").click();
+    await page.getByRole("button",{name:"Открыть настройки"}).click();
+    const finder=page.getByRole("searchbox",{name:"Поиск по настройкам"});
+    await finder.fill("утрен");
+    if(await page.locator(".settings-browser .settings-card:visible").count()!==1 || !await page.locator("#morning-time").isVisible()) throw Error("Settings search mismatch");
+    await finder.fill("");
+    await page.locator("#rolling-week").check();
+    await page.getByRole("button",{name:"Закрыть настройки"}).click();
+    await strip.waitFor();
+    if(await strip.locator("button").first().getAttribute("data-date")!==todayKey) throw Error("Rolling week must start on today");
     const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
     if (taskTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
