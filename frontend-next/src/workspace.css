@@ -413,3 +413,54 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   @keyframes now-beat { from { box-shadow: 0 0 0 0 var(--accent-soft); } to { box-shadow: 0 0 0 11px transparent; } }
   @keyframes task-sparks { from { opacity: 1; scale: .35; } 45% { opacity: 1; } to { opacity: 0; scale: 1.6; rotate: 35deg; } }
 }
+
+.topbar .settings-shortcut { width:44px; height:44px; padding:0; }
+.home-week, .settings-browser { min-width:0; grid-column:1/-1; }
+.home-week { margin-top:-10px; }
+.week-controls, .week-days { display:grid; align-items:center; }
+.week-controls { grid-template-columns:44px minmax(0,1fr) auto 44px; margin-bottom:6px; gap:4px; }
+.week-controls div { display:grid; gap:2px; min-width:0; }
+.week-controls strong { font-size:15px; letter-spacing:-.02em; }
+.week-controls small { font-size:12px; color:var(--muted); }
+.week-controls button, .week-days button, .settings-links button {
+  display:flex; align-items:center; justify-content:center; min-width:0; min-height:44px;
+  padding:0; background:transparent; color:var(--ink); border:0; border-radius:14px; cursor:pointer;
+}
+.week-controls .week-reset { padding-inline:10px; color:var(--accent-strong); font-size:13px; font-weight:650; background:var(--accent-soft); }
+.week-reset:disabled { background:transparent; color:var(--muted); cursor:default; }
+.week-days {
+  grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; touch-action:pan-y pinch-zoom;
+  user-select:none; -webkit-user-select:none; background:var(--surface);
+  padding:4px; border:1px solid var(--line); border-radius:20px;
+}
+.week-days button { flex-direction:column; gap:4px; height:68px; color:var(--muted); }
+.week-days span { text-transform:capitalize; font-size:12px; font-weight:550; }
+.week-days strong { font-size:18px; font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums; }
+.week-days i { display:flex; gap:3px; height:4px; }
+.week-days b { height:4px; width:4px; background:var(--accent); border-radius:50%; }
+[data-dots="false"] .week-days i { visibility:hidden; }
+.week-days [aria-current="date"] { box-shadow:inset 0 0 0 1.5px var(--accent); }
+.week-days [aria-pressed="true"] { background:#6441b6; box-shadow:none; color:white; }
+.week-days [aria-pressed="true"] strong { color:white; }
+.week-days [aria-pressed="true"] b { background:#e2d5ff; }
+.settings-browser { display:grid; gap:14px; width:100%; max-width:760px; margin:auto; }
+.settings-search { display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:16px; padding:0 14px; }
+.settings-browser .settings-search input[type="search"] { box-shadow:none; min-width:0; flex:1; height:46px; padding:0; font-size:16px; color:var(--ink); border:none; background:transparent; appearance:none; }
+.settings-search:focus-within { outline:2px solid var(--accent); }
+.settings-links { display:flex; flex-wrap:wrap; gap:5px; }
+.settings-links button { flex:1 0 auto; padding:0 10px; font-size:13px; font-weight:600; background:var(--surface); border:1px solid var(--line); }
+.settings-links [aria-pressed="true"] { background:var(--accent-soft); color:var(--accent-strong); border-color:var(--accent); }
+.settings-browser .settings-card { min-width:0; gap:14px; }
+.settings-browser .settings-toggle span { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:355px) {
+  .topbar .icon-button[aria-label="Поиск"] span { display:none; }
+  .week-controls { gap:0; }
+  .week-controls .week-reset { padding-inline:6px; }
+  .week-controls strong { font-size:13px; }
+  .week-days { gap:0; padding:2px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .week-days button { transition:background-color .18s ease, color .18s ease; }
+  .week-days [aria-pressed="true"] strong { animation:confirm-selection .3s ease-out; }
+  .week-controls button:active, .settings-links button:active { scale:.96; }
+}

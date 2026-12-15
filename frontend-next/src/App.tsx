@@ -1,4 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import HomeWeek from "./HomeWeek";
+import SettingsBrowser from "./SettingsBrowser";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
@@ -10,9 +12,15 @@ import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
 import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
 import { dayTimeline, isOvernight, type DayEntry } from "./domain/day";
-import FeatureParity from "./FeatureParity";
+
 import DueChoices from "./DueChoices";
 import DateTimeField from "./DateTimeField";
+
+const FeatureParity = lazy(() => import("./FeatureParity").catch(() => ({
+  default: () => <section className="settings-card" role="alert">Не удалось загрузить инструменты.
+    <button className="sync-retry" type="button" onClick={()=>window.location.reload()}>Перезагрузить MyDay</button>
+  </section>,
+})));
 
 type TabId = "today" | "plan" | "tasks" | "study" | "more";
 type TaskFilter = "all" | "open" | "done";
@@ -171,6 +179,8 @@ function App() {
   const reduceMotion = useReducedMotion();
   const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
   const [activeTab, setActiveTab] = useState<TabId>("today");
+  const [homeSelection, setHomeSelection] = useState("");
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [today, setToday] = useState(() => new Date());
   const [completion, setCompletion] = useState<Completion | null>(null);
   useEffect(() => {
@@ -238,7 +248,7 @@ function App() {
   const theme = String(profile.settings.theme || "auto");
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [activeTab]);
+  }, [activeTab, settingsOpen]);
   const day = dateKey(today);
   const tomorrow = dateKey(plusDays(today, 1));
   useEffect(() => {
@@ -346,8 +356,13 @@ function App() {
     end: shift.e,
     carriedOver,
   });
-  const timeline = activeTab === "today" ? dayTimeline([
-    ...lessonsForDate(profile, today).map((lesson, index): DayEntry => ({
+  const homeDay = homeSelection || day;
+  const homeDate = homeSelection ? new Date(homeDay+"T12:00:00") : today;
+  const isToday = homeDay===day;
+  const pickDate = (key:string)=>setHomeSelection(key===day?"":key);
+  const homeTitle = isToday?"Сегодня":homeDay===tomorrow?"Завтра":homeDay===dateKey(plusDays(today,-1))?"Вчера":formatDate(homeDay);
+  const entriesFor = (date: Date, key: string): DayEntry[] => [
+    ...lessonsForDate(profile, date).map((lesson, index): DayEntry => ({
       id: `study-${String(lesson.id || index)}`,
       kind: "study",
       title: String(lesson.subj || "Занятие"),
@@ -356,7 +371,7 @@ function App() {
       start: String(lesson.s || ""),
       end: String(lesson.e || ""),
     })),
-    ...profile.events.filter((event) => event.date === day).map((event): DayEntry => ({
+    ...profile.events.filter((event) => event.date === key).map((event): DayEntry => ({
       id: `event-${event.id}`,
       kind: "event",
       title: event.title,
@@ -366,16 +381,25 @@ function App() {
       end: event.endTime,
     })),
     ...(dashboard.workShift === false ? [] : [
-      ...workForDate(profile, day).map((shift) => workEntry(shift)),
-      ...workForDate(profile, dateKey(plusDays(today, -1))).map((shift) => workEntry(shift, true)).filter(isOvernight),
+      ...workForDate(profile, key).map((shift) => workEntry(shift)),
+      ...workForDate(profile, dateKey(plusDays(date, -1))).map((shift) => workEntry(shift, true)).filter(isOvernight),
     ]),
-  ], today) : [];
-  const overdueTasks = openTasks.filter((task) => task.due && task.due < day)
+  ];
+  const timeline = activeTab === "today" ? dayTimeline(entriesFor(homeDate,homeDay),today)
+    .map(item=>isToday?item:{...item,status:undefined}) : [];
+  const rolling = profile.settings.rollingWeek === true;
+  const offset = (homeDate.getDay() - (rolling ? today.getDay() : 1) + 7) % 7;
+  const weekDays = activeTab === "today" ? Array.from({length:7},(_,i)=>{
+    const date=plusDays(homeDate,i-offset), key=dateKey(date);
+    const count=(key===homeDay?timeline.length:entriesFor(date,key).length) + openTasks.filter(t=>t.due===key).length;
+    return {date,key,label:dayDateFormat.format(date),count};
+  }) : [];
+  const overdueTasks = openTasks.filter((task) => isToday && profile.settings.homeOverdue !== false && task.due && task.due < day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due)));
-  const todayTasks = openTasks.filter((task) => task.due === day);
-  const completedToday = tasks.filter(task => task.due === day && task.status === 2).length;
+  const todayTasks = openTasks.filter((task) => task.due === homeDay);
+  const completedToday = tasks.filter(task => task.due === homeDay && task.status === 2).length;
   const totalToday = todayTasks.length + completedToday;
-  const upcomingTasks = openTasks.filter((task) => task.due && task.due > day)
+  const upcomingTasks = openTasks.filter((task) => isToday && profile.settings.homeUpcoming !== false && task.due && task.due > day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 3);
   const visibleTasks = tasks.filter((task) =>
     (filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)) &&
@@ -424,7 +448,7 @@ function App() {
     setEditingTaskId(null);
     setTaskTitle("");
     setTaskDescription("");
-    setTaskDue(todayKey());
+    setTaskDue(activeTab==="today"?homeDay:todayKey());
     setTaskPriority(1);
     setTaskRepeat("");
     setTaskMinutes(0);
@@ -730,11 +754,15 @@ function App() {
   );
   const renderToday = () => (
     <div className="screen-stack today-screen">
+      <HomeWeek days={weekDays} selected={homeDay} today={day} onPick={pickDate}
+        shift={step=>pickDate(dateKey(plusDays(homeDate,step)))}
+        weekLabel={["alternating","hybrid"].includes(String(profile.scheduleConfig.studyMode || "alternating"))
+          ? (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя" : String(homeDate.getFullYear())}/>
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
           <h2 id="today-timeline">Расписание дня</h2>
           <button className="text-action" onClick={() => {
-            showCalendarDate(day);
+            showCalendarDate(homeDay);
             setActiveTab("plan");
           }}>Календарь <ChevronRight size={15} aria-hidden="true" /></button>
         </div>
@@ -758,23 +786,23 @@ function App() {
               </div>
             </li>;
           })}
-        </ol> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>На сегодня ничего не запланировано</strong></div>}
+        </ol> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>{isToday?"На сегодня ничего не запланировано":"На этот день записей нет"}</strong></div>}
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
-        <div className="section-heading"><h2 id="today-tasks">Задачи на сегодня</h2><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
+        <div className="section-heading"><h2 id="today-tasks">{isToday?"Задачи на сегодня":"Задачи на день"}</h2><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
         {totalToday > 0 && (
           <div className="daily-progress">
-            <label htmlFor="day-completion">Выполнено из плана на сегодня</label>
+            <label htmlFor="day-completion">Выполнено по плану</label>
             <strong>{completedToday} из {totalToday}</strong>
             <progress id="day-completion" max={totalToday} value={completedToday} />
           </div>
         )}
         {overdueTasks.length > 0 && <div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks)}</div>}
         {todayTasks.length > 0 && renderTaskList(todayTasks)}
-        {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>Срочных задач нет</strong></div>}
+        {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>{completedToday?"Все задачи выполнены":isToday?"Срочных задач нет":"Задач на эту дату нет"}</strong></div>}
         {upcomingTasks.length > 0 && <div className="section-block upcoming-tasks"><h3>Дальше</h3>{renderTaskList(upcomingTasks)}</div>}
       </section>
-      {dashboard.habits !== false && profile.habits.length > 0 && (
+      {isToday && dashboard.habits !== false && profile.habits.length > 0 && (
         <section className="section-block" style={{ order: 20 + dashboardOrder.indexOf("habits") }} aria-labelledby="today-habits">
           <div className="section-heading"><h2 id="today-habits">Привычки</h2></div>
           <div className="task-list">{profile.habits.slice(0, 3).map((habit, index) => {
@@ -798,7 +826,7 @@ function App() {
           })}</div>
         </section>
       )}
-      {dashboard.notes !== false && profile.inbox.length > 0 && (
+      {isToday && dashboard.notes !== false && profile.inbox.length > 0 && (
         <section className="section-block" style={{ order: 20 + dashboardOrder.indexOf("notes") }} aria-labelledby="today-notes">
           <div className="section-heading"><h2 id="today-notes">Быстрые заметки</h2></div>
           <div className="task-list">{profile.inbox.slice(0, 3).map((item, index) => (
@@ -908,14 +936,11 @@ function App() {
     </div>;
   };
 
-  const renderMore = () => (
-    <FeatureParity profile={profile} updateProfile={updateProfile} day={day} tomorrow={tomorrow}>
-      <details className="disclosure" id="more-settings">
-        <summary><span>Настройки</span><ChevronDown size={16} aria-hidden="true" /></summary>
-        <div className="disclosure-content">
+  const renderSettings = () => (
+    <SettingsBrowser>
       <section className="settings-card">
         <div className="settings-title"><div className="settings-icon"><Cloud size={18} /></div><div><strong>Синхронизация</strong><span>{syncMessage}</span></div><span className={`sync-indicator ${syncState}`} /></div>
-        <div className="settings-footnote">Профиль общий для Mini App и Telegram-бота. Изменения сохраняются в облаке автоматически.</div>
+        <div className="settings-footnote">{syncState==="local"?"Открой MyDay из Telegram, чтобы связать данные с ботом.":"Изменения синхронизируются с Telegram автоматически."}</div>
         <button className="sync-retry" type="button" onClick={() => void retrySync()} disabled={syncState === "loading" || syncState === "syncing"}><RefreshCw size={14} /> {syncState === "loading" || syncState === "syncing" ? "Проверяем…" : "Проверить синхронизацию"}</button>
       </section>
       <section className="settings-card">
@@ -923,6 +948,15 @@ function App() {
         <div className="theme-options">
           {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
         </div>
+      </section>
+      <section className="settings-card">
+        <div className="section-heading"><h2>Главный экран</h2></div>
+        <label className="settings-toggle"><span><strong>Ближайшие 7 дней</strong><small>Начинать неделю с сегодняшнего дня вместо понедельника</small></span><input id="rolling-week" type="checkbox" checked={rolling} onChange={e=>setProfileSetting("rollingWeek",e.target.checked)}/></label>
+        {([["homeOverdue","Просроченные задачи"],["homeUpcoming","Блок «Дальше»"],["homeDots","Точки занятости"]] as const).map(([field,label])=>
+          <label key={field} className="settings-toggle"><span><strong>{label}</strong></span><input type="checkbox" checked={profile.settings[field]!==false} onChange={e=>setProfileSetting(field,e.target.checked)}/></label>)}
+        {([["workShift","Рабочие смены"],["habits","Привычки"],["notes","Быстрые заметки"]] as const).map(([field,label])=>
+          <label key={field} className="settings-toggle"><span><strong>{label}</strong></span><input type="checkbox" checked={dashboard[field]!==false} onChange={e=>setProfileSetting("dashboard",{...dashboard,[field]:e.target.checked})}/></label>)}
+        <p className="settings-footnote">Точки показывают, сколько дел в плане. Три точки означают три дела или больше. Скрытые блоки можно вернуть в любой момент.</p>
       </section>
       <section className="settings-card">
         <div className="section-heading"><div><h2>Учебное расписание</h2><p>Тип недели и схема чередования</p></div></div>
@@ -954,9 +988,19 @@ function App() {
         <button className="sync-retry" type="button" onClick={exportBackup}>Скачать резервную копию</button>
         <label className="backup-import"><span>Импортировать JSON-копию</span><input type="file" accept=".json,application/json" onChange={(event) => { void importBackup(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} /></label>
       </section>
+    </SettingsBrowser>
+  );
+  const renderMore = () => (
+    <Suspense fallback={<div className="quiet-empty" role="status">Загружаем инструменты…</div>}>
+    <FeatureParity profile={profile} updateProfile={updateProfile} day={day} tomorrow={tomorrow}>
+      <details className="disclosure" id="more-settings">
+        <summary><span>Настройки</span><ChevronDown size={16} aria-hidden="true" /></summary>
+        <div className="disclosure-content">
+          {renderSettings()}
         </div>
       </details>
     </FeatureParity>
+    </Suspense>
   );
 
   const addAction = activeTab === "study"
@@ -966,11 +1010,12 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user" transition={reduceMotion ? { duration: 0 } : undefined}>
-    <div className="app-shell" data-tab={activeTab} onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
+    <div className="app-shell" data-dots={profile.settings.homeDots!==false} data-tab={settingsOpen?"settings":activeTab} onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
       <header className="topbar" inert={!!modalHeading}>
-        <button className="wordmark" type="button" onClick={() => setActiveTab("today")}><span className="wordmark-mark" aria-hidden="true"><CalendarDays size={18} strokeWidth={2.2} /></span><span>MyDay</span></button>
+        <button className="wordmark" type="button" onClick={() => {setSettingsOpen(false);setHomeSelection("");setActiveTab("today");}}><span className="wordmark-mark" aria-hidden="true"><CalendarDays size={18} strokeWidth={2.2} /></span><span>MyDay</span></button>
         <div className="topbar-actions">
-          <button className="icon-button" type="button" aria-label="Поиск" onClick={() => setSearchOpen(true)}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
+          <button className="icon-button settings-shortcut" type="button" aria-label={settingsOpen?"Закрыть настройки":"Открыть настройки"} aria-pressed={settingsOpen} onClick={()=>setSettingsOpen(!settingsOpen)}>{settingsOpen?<X size={20}/>:<Settings2 size={20}/>}</button>
+          <button className="icon-button" type="button" aria-label="Поиск" onClick={() => {setSettingsOpen(false);setSearchOpen(true);}}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
@@ -993,14 +1038,14 @@ function App() {
             <i className="day-orbit" /><i className="day-orbit" />
           </div>
           <div className="page-heading-copy">
-            {activeTab === "today" && <time className="date-label" dateTime={day}>{dayDateFormat.format(today)}</time>}
-            <h1>{headings[activeTab]}</h1>
+            {!settingsOpen && activeTab === "today" && <time className="date-label" dateTime={homeDay}>{isToday||homeTitle==="Завтра"||homeTitle==="Вчера"?dayDateFormat.format(homeDate):homeDate.toLocaleDateString("ru-RU",{weekday:"long"})+" · "+homeDate.getFullYear()}</time>}
+            <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:headings[activeTab]}</h1>
           </div>
-          {activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
+          {!settingsOpen && activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
-        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : .1 } }} transition={{ duration: reduceMotion ? 0 : .34, ease: "easeOut" }}>
-          {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
+        <AnimatePresence mode="wait"><motion.section key={settingsOpen?"settings":activeTab} className="content-panel" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : .1 } }} transition={{ duration: reduceMotion ? 0 : .34, ease: "easeOut" }}>
+          {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
         </motion.section></AnimatePresence>
       </main>
       <AnimatePresence>
@@ -1013,7 +1058,7 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
-      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}>
+      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => {setSettingsOpen(false);if(id==="today" && !settingsOpen){setHomeSelection("");window.scrollTo(0,0);}setActiveTab(id);}}>
         {activeTab === id && <motion.i className="tab-highlight" aria-hidden="true" layoutId="current-tab"
           transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }} />}
         <Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
