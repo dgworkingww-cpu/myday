@@ -118,6 +118,13 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
   );
 }
 
+type Completion = {
+  id: string;
+  previousStatus: number;
+  completedOn: string;
+  next?: MydayTask;
+};
+
 const modalFocusable = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], summary';
 
 function useModalFocus(headingId: string | null) {
@@ -164,6 +171,12 @@ function App() {
   const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [today, setToday] = useState(() => new Date());
+  const [completion, setCompletion] = useState<Completion | null>(null);
+  useEffect(() => {
+    if (!completion) return;
+    const timeout = window.setTimeout(() => setCompletion(null), 8000);
+    return () => window.clearTimeout(timeout);
+  }, [completion]);
   const [taskFeedback, setTaskFeedback] = useState("");
   const feedbackTimer = useRef<number | undefined>(undefined);
   const [showTaskForm, setShowTaskForm] = useState(false);
@@ -359,6 +372,8 @@ function App() {
   const overdueTasks = openTasks.filter((task) => task.due && task.due < day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due)));
   const todayTasks = openTasks.filter((task) => task.due === day);
+  const completedToday = tasks.filter(task => task.due === day && task.status === 2).length;
+  const totalToday = todayTasks.length + completedToday;
   const upcomingTasks = openTasks.filter((task) => task.due && task.due > day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 3);
   const visibleTasks = tasks.filter((task) =>
@@ -436,17 +451,27 @@ function App() {
     setTaskCategory(String(task.cat || (task.space === "study" ? "Учёба" : task.space === "work" ? "Работа и проекты" : "Личные дела")));
     setShowTaskForm(true);
   };
-  const toggleTask = (id: string) => updateProfile((current) => {
+  const toggleTask = (id: string, undo?: Completion) => updateProfile((current) => {
     const target = current.tasks.find((task) => task.id === id);
-    if (!target) return current;
+    if (!target || (undo && (target.status !== 2 || target.doneAt !== undo.completedOn))) return current;
     if (target.status === 2) {
+      const index = target.doneAt ? current.done.lastIndexOf(target.doneAt) : -1;
+      const done = current.done.slice();
+      if (index >= 0) done.splice(index, 1);
+      const generated = undo?.next;
+      const restored = current.tasks.filter(task =>
+        !generated || task.id !== generated.id || JSON.stringify(task) !== JSON.stringify(generated)
+      );
+      setCompletion(null);
       return {
         ...current,
-        tasks: current.tasks.map((task) => task.id === id ? { ...task, status: 0, doneAt: "" } : task),
-        done: current.done.filter((entry) => entry !== target.doneAt),
+        tasks: restored.map(task => task.id === id ? { ...task, status: undo?.previousStatus ?? 0, doneAt: "" } : task),
+        done,
       };
     }
-    const completed = { ...target, status: 2, doneAt: todayKey() };
+    const completedOn = todayKey();
+    const completed = { ...target, status: 2, doneAt: completedOn };
+    const action: Completion = { id, previousStatus: target.status ?? 0, completedOn };
     const repeat = String(target.repeat || "");
     let nextTasks = current.tasks.map((task) => task.id === id ? completed : task);
     if (repeat === "d" || repeat === "w" || repeat === "m") {
@@ -454,9 +479,11 @@ function App() {
       if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
       if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
       if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
-      nextTasks = [...nextTasks, { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] }];
+      action.next = { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] };
+      nextTasks = [...nextTasks, action.next];
     }
-    return { ...current, tasks: nextTasks, done: [...current.done, todayKey()] };
+    setCompletion(action);
+    return { ...current, tasks: nextTasks, done: [...current.done, completedOn] };
   });
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
@@ -734,6 +761,13 @@ function App() {
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
         <div className="section-heading"><h2 id="today-tasks">Задачи на сегодня</h2><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
+        {totalToday > 0 && (
+          <div className="daily-progress">
+            <label htmlFor="day-completion">Выполнено из плана на сегодня</label>
+            <strong>{completedToday} из {totalToday}</strong>
+            <progress id="day-completion" max={totalToday} value={completedToday} />
+          </div>
+        )}
         {overdueTasks.length > 0 && <div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks)}</div>}
         {todayTasks.length > 0 && renderTaskList(todayTasks)}
         {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>Срочных задач нет</strong></div>}
@@ -947,11 +981,24 @@ function App() {
           {activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
-        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.17 }}>
+        <AnimatePresence mode="wait"><motion.section key={activeTab} className="content-panel" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
           {activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
         </motion.section></AnimatePresence>
       </main>
-      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}><Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
+      <AnimatePresence>
+        {completion && !modalHeading && tasks.some(task => task.id === completion.id && task.status === 2 && task.doneAt === completion.completedOn) && (
+          <motion.div key={completion.id} className="completion-toast"
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: reduceMotion ? 0 : .18 }}>
+            <span role="status"><CheckCircle2 size={18} aria-hidden="true" />Задача выполнена</span>
+            <button type="button" onClick={() => toggleTask(completion.id, completion)}>Отменить</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => setActiveTab(id)}>
+        {activeTab === id && <motion.i className="tab-highlight" aria-hidden="true" layoutId="current-tab"
+          transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }} />}
+        <Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
 
       <AnimatePresence>
         {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) closeScheduleForm(); }}>

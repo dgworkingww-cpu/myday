@@ -389,6 +389,13 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.desc === "Описание задачи тоже сохраняется" && task.cat === "Проверка" && task.mins === 45 && task.subs?.[0]?.d === true), "Task editing, subtask state and time estimate did not synchronize");
     const editedTaskCard = page.locator(".task-card").filter({ hasText: "Изменённая задача из React smoke test" });
     await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
+    await page.locator(".completion-toast button").click();
+    await page.waitForFunction(() => {
+      const tasks = JSON.parse(localStorage.getItem("myday2:user:42424242")).tasks
+        .filter(task => task.title === "Изменённая задача из React smoke test");
+      return tasks.length === 1 && tasks[0].status !== 2 && tasks[0].subs[0].d;
+    });
+    await editedTaskCard.getByRole("button", { name: "Отметить выполненной" }).click();
     const nextWeek = new Date(todayKey + "T12:00:00"); nextWeek.setDate(nextWeek.getDate() + 7);
     const nextWeekKey = key(nextWeek);
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test" && task.status === 2) &&

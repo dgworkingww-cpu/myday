@@ -244,6 +244,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   min-width: 0;
   max-width: 100%;
   min-height: calc(var(--control-height) - 2px);
+  padding-block: max(0px, (var(--control-height) - 2px - 1.25em) / 2);
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -259,4 +260,93 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .date-time-frame:focus-within {
   border-color: var(--focus);
   box-shadow: 0 0 0 1px var(--focus);
+}
+
+.nav-item { position: relative; isolation: isolate; }
+.bottom-nav .nav-item.active { background: transparent; }
+.tab-highlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-soft);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.daily-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.daily-progress strong { color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.daily-progress progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+  border: none;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  appearance: none;
+}
+.daily-progress progress::-webkit-progress-bar { background: var(--line); }
+.daily-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+.daily-progress progress::-moz-progress-bar { background: var(--accent); }
+.completion-toast {
+  position: fixed;
+  z-index: 22;
+  inset-inline: 12px;
+  bottom: calc(90px + var(--safe-bottom) + max(0px, env(safe-area-inset-bottom, 0px) - 7px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 430px;
+  margin: auto;
+  padding: 3px 6px 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+.completion-toast span { display: flex; align-items: center; gap: 6px; }
+.completion-toast svg { color: var(--work-ink); flex-shrink: 0; }
+.completion-toast button {
+  min-height: 44px;
+  padding-inline: 10px;
+  border: none;
+  border-radius: 12px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-weight: 650;
+  cursor: pointer;
+}
+.app-shell:has(.completion-toast) { padding-bottom: calc(180px + var(--safe-bottom)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .daily-progress progress::-webkit-progress-value { transition: width .36s ease-out; }
+  .disclosure > summary > svg { transition: transform .22s ease; }
+  .disclosure[open] > .disclosure-content, .feature-back + .settings-card {
+    animation: reveal-content .2s ease-out;
+  }
+  .nav-item.active svg, .task-check.checked svg, .feature-check.checked svg,
+  .completion-toast svg, .calendar-day.selected span, .schedule-day.active strong {
+    animation: confirm-selection .32s ease-out;
+  }
+  .task-check, .feature-check, .calendar-day, .schedule-day, .filter-row button {
+    transition: background-color .18s ease, color .18s ease, scale .14s ease;
+  }
+  .task-check:active, .feature-check:active, .calendar-day:active, .schedule-day:active,
+  .filter-row button:active { scale: .94; }
+  @keyframes reveal-content {
+    from { opacity: 0; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes confirm-selection {
+    0% { scale: .84; }
+    55% { scale: 1.13; }
+    100% { scale: 1; }
+  }
 }
