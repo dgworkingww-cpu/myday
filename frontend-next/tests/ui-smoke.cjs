@@ -170,6 +170,8 @@ async function waitForServer(child) {
     const wave = page.locator(".day-wave").first();
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await wave.waitFor();
+    await page.locator(".day-meter svg").waitFor();
+    await page.locator(".celestial").waitFor();
     const assertHeaderMotion = async () => {
       const before = await wave.evaluate(node => ({
         left: node.getBoundingClientRect().left,
@@ -181,7 +183,9 @@ async function waitForServer(child) {
         before, { timeout: 5000 });
     };
     await assertHeaderMotion();
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="sky-rise");
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="none");
     await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.getByText("Задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
@@ -210,6 +214,11 @@ async function waitForServer(child) {
         return rect.left>=0 && rect.right<=innerWidth && rect.height>=44 && b.scrollWidth<=b.clientWidth+1;
       }));
       if(!fits) throw Error("Home date buttons overflow at "+width);
+      const toolbarOK = await page.locator(".topbar button").evaluateAll(buttons=>buttons.every(b=>{
+        const r=b.getBoundingClientRect();
+        return r.left>=0 && r.right<=innerWidth && r.width>=44 && r.height>=44;
+      }));
+      if(!toolbarOK) throw Error("Toolbar touch targets at "+width);
     }
     const lastDate = strip.locator("button").last();
     await lastDate.click();
