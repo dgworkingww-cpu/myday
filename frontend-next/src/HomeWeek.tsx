@@ -7,7 +7,7 @@ const weekday = new Intl.DateTimeFormat("ru-RU", { weekday: "short" });
 
 export default function HomeWeek({ days, selected, today, onPick, shift, weekLabel }: {
   days: WeekDay[]; selected: string; today: string; onPick: (date: string) => void;
-  shift: (step: number) => void; weekLabel: string;
+  shift: (step: number) => void; weekLabel?: string;
 }) {
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const suppressUntil = useRef(0);
@@ -16,7 +16,7 @@ export default function HomeWeek({ days, selected, today, onPick, shift, weekLab
   return <div className="home-week" role="group" aria-label="Неделя">
     <div className="week-controls">
       <button type="button" aria-label="Предыдущая неделя" onClick={()=>shift(-7)}><ChevronLeft size={19}/></button>
-      <div aria-live="polite" aria-atomic="true"><strong>{range}</strong><small>{weekLabel}</small></div>
+      <div aria-live="polite" aria-atomic="true"><strong>{range}</strong>{weekLabel && <small>{weekLabel}</small>}</div>
       <button type="button" className="week-reset" onClick={()=>onPick(today)} disabled={today===selected}>Сегодня</button>
       <button type="button" aria-label="Следующая неделя" onClick={()=>shift(7)}><ChevronRight size={19}/></button>
     </div>

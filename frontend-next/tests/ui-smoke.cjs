@@ -64,7 +64,7 @@ async function waitForServer(child) {
 }
 
 (async () => {
-  const today = new Date();
+  const today = new Date(2026, 11, 17, 15, 30); // ЯрГАУ: lower week, followed by upper week on Dec 21.
   const day = String(today.getDay());
   const todayKey = key(today);
   const yesterdayKey = key(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1));
@@ -103,7 +103,7 @@ async function waitForServer(child) {
   preview.stdout.on("data", (chunk) => { previewOutput += chunk.toString(); });
   preview.stderr.on("data", (chunk) => { previewOutput += chunk.toString(); });
   const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
-  const browser = await browserType.launch({ headless: true });
+  const browser = await browserType.launch({ headless: true, ...(browserType === chromium && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   const device = browserType === webkit ? devices["iPhone 13"] : {};
   const context = await browser.newContext({ ...device, viewport: { width: 390, height: 844 }, locale: "ru-RU", serviceWorkers: "block" });
   const page = await context.newPage();
@@ -168,10 +168,6 @@ async function waitForServer(child) {
     if (!noHorizontalOverflow) throw new Error("The app shell overflows horizontally on a mobile viewport");
     await page.getByRole("heading", { name: "Сегодня", exact: true }).waitFor({ timeout: 10000 });
     const wave = page.locator(".day-wave").first();
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await wave.waitFor();
-    await page.locator(".day-meter svg").waitFor();
-    await page.locator(".celestial").waitFor();
     const assertHeaderMotion = async () => {
       const before = await wave.evaluate(node => ({
         left: node.getBoundingClientRect().left,
@@ -182,12 +178,8 @@ async function waitForServer(child) {
         Math.abs(document.querySelector(".day-orbit").getBoundingClientRect().width - orbitWidth) > 2,
         before, { timeout: 8000, polling: 100 });
     };
-    await assertHeaderMotion();
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="sky-rise");
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="none");
-    await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
+    if (await page.locator(".day-sky").count()) throw new Error("Decorative background should not occupy the Today header");
     await page.getByText("Задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
     await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
     await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
@@ -248,12 +240,26 @@ async function waitForServer(child) {
     await page.getByRole("button",{name:"Закрыть настройки"}).click();
     await strip.waitFor();
     if(await strip.locator("button").first().getAttribute("data-date")!==todayKey) throw Error("Rolling week must start on today");
+    const mixedWeek = page.locator(".week-controls small");
+    const visibleDates = await strip.locator("button").evaluateAll(nodes => nodes.map(node => node.dataset.date));
+    if (await mixedWeek.innerText() !== "Нижняя → верхняя") throw Error("Rolling week must describe both academic weeks");
+    await strip.locator('[data-date="2026-12-21"]').click();
+    if (await mixedWeek.innerText() !== "Нижняя → верхняя" ||
+        JSON.stringify(await strip.locator("button").evaluateAll(nodes => nodes.map(node => node.dataset.date))) !== JSON.stringify(visibleDates)) {
+      throw Error("Picking a date across the week boundary changed the visible range or its label");
+    }
+    await page.locator(".week-reset").click();
     const taskTouchTargets = await page.locator(".task-check, .delete-task").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
     if (taskTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Task action touch target is smaller than 44px: " + JSON.stringify(taskTouchTargets));
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
+    await page.locator(".celestial").waitFor();
+    await wave.waitFor();
     await assertHeaderMotion();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
     const selectedLessonDate=await page.locator(".schedule-day.active").innerText();
     await page.getByRole("button",{name:"Неделя вперёд"}).click();

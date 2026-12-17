@@ -400,6 +400,13 @@ function App() {
     const count=(key===homeDay?timeline.length:entriesFor(date,key).length) + openTasks.filter(t=>t.due===key).length + profile.hw.filter(h=>h.due===key && Number(h.status)!==2).length;
     return {date,key,label:dayDateFormat.format(date),count};
   }) : [];
+  const trackWeekType = ["alternating", "hybrid"].includes(String(profile.scheduleConfig.studyMode || "alternating"));
+  const homeWeekLabel = !trackWeekType || weekDays.length === 0 ? undefined : (() => {
+    const first = currentWeekType(profile, weekDays[0].date);
+    const last = currentWeekType(profile, weekDays[weekDays.length - 1].date);
+    if (first === last) return first === "odd" ? "Нижняя неделя" : "Верхняя неделя";
+    return first === "odd" ? "Нижняя → верхняя" : "Верхняя → нижняя";
+  })();
   const homeHomework=profile.hw.map((item,i)=>({item,id:String(item.id||i)})).filter(({item})=>item.due===homeDay);
   const nextBlock=timeline.find(t=>t.status==="next");
   const untilNext=clockValue(nextBlock?.start)-today.getHours()*60-today.getMinutes();
@@ -771,8 +778,7 @@ function App() {
     <div className="screen-stack today-screen">
       <HomeWeek days={weekDays} selected={homeDay} today={day} onPick={pickDate}
         shift={step=>pickDate(dateKey(plusDays(homeDate,step)))}
-        weekLabel={["alternating","hybrid"].includes(String(profile.scheduleConfig.studyMode || "alternating"))
-          ? (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя" : String(homeDate.getFullYear())}/>
+        weekLabel={homeWeekLabel}/>
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
           <h2 id="today-timeline">Расписание дня</h2>
@@ -989,7 +995,7 @@ function App() {
     }} theme={<section className="settings-card">
         <div className="section-heading"><div><h2>Оформление</h2></div></div>
         <div className="theme-options">
-          {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
+          {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} type="button" aria-pressed={theme === id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
         </div>
       </section>} panels={{
       home:<section className="settings-card">
@@ -1065,7 +1071,7 @@ function App() {
       </header>
       <main className="main-content" inert={!!modalHeading}>
         <div className={settingsOpen ? "page-heading prefs-heading" : "page-heading"}>
-          <div className="day-sky" aria-hidden="true">
+          {!settingsOpen && activeTab !== "today" && <div className="day-sky" aria-hidden="true">
             <div className="celestial"><i className="day-orbit" /><i className="day-orbit" /></div>
             <div className="sky-dust"><i/><i/><i/><i/><i/></div>
             {[0, 1].map(layer => (
@@ -1082,18 +1088,18 @@ function App() {
                 </svg>
               </div>
             ))}
-          </div>
+          </div>}
           <div className="page-heading-copy">
             {!settingsOpen && activeTab === "today" && <time className="date-label" dateTime={homeDay}>{isToday||homeTitle==="Завтра"||homeTitle==="Вчера"?dayDateFormat.format(homeDate):homeDate.toLocaleDateString("ru-RU",{weekday:"long"})+" · "+homeDate.getFullYear()}</time>}
             <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:headings[activeTab]}</h1>
-            {!settingsOpen && activeTab==="today" && <div className="day-meter">
+            {!settingsOpen && activeTab==="today" && totalToday>0 && <div className="day-meter">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" opacity=".17" fill="none" strokeWidth="3.5"/>
                 <motion.circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" strokeLinecap="round" strokeWidth="3.5"
-                  initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:isToday?(today.getHours()*60+today.getMinutes())/1440:0}}
+                  initial={{pathLength:0}} animate={{pathLength:completedToday/totalToday}}
                   transition={{duration:reduceMotion?0:.85,ease:"easeOut"}}/>
               </svg>
-              <span>{totalToday?"Задачи · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
+              <span>{completedToday} из {totalToday} задач выполнено</span>
             </div>}
           </div>
 

@@ -649,3 +649,60 @@ body,button,input,textarea,select { font-family:var(--font-ui); }
  .app-shell[data-tab] .page-heading.prefs-heading {min-height:44px;padding:4px 6px;margin-bottom:12px;background:none;box-shadow:none;color:var(--text)}
  .prefs-heading .day-sky {display:none}
 }
+
+/* Today: the selected date and task progress carry the accent, not the header. */
+.app-shell[data-tab="today"] .page-heading,
+.app-shell[data-tab="settings"] .page-heading {
+  min-height: 0;
+  margin: 0 0 16px;
+  padding: 8px 0 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app-shell:is([data-tab="today"], [data-tab="settings"]) .page-heading h1 {
+  color: var(--ink);
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.app-shell[data-tab="today"] .date-label,
+.app-shell[data-tab="today"] .day-meter {
+  color: var(--muted);
+  font-weight: 500;
+}
+.app-shell[data-tab="today"] .day-meter { margin-top: 8px; }
+.app-shell[data-tab="today"] .home-week { margin-top: 0; }
+.app-shell[data-tab="today"] .week-days {
+  padding: 4px;
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+.app-shell[data-tab="today"] .week-days button { border-radius: 12px; }
+.app-shell[data-tab="today"] .week-days button[aria-pressed="true"] { box-shadow: none; }
+.app-shell:is([data-tab="today"], [data-tab="settings"]) .wordmark-mark {
+  background: var(--action);
+  box-shadow: none;
+}
+
+/* Settings: one family of icons and light separators instead of colored tiles. */
+.app-shell[data-tab="settings"] .settings-browser { gap: 12px; }
+.app-shell[data-tab="settings"] :is(.settings-search, .prefs-list, .settings-browser > .settings-card) {
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+.app-shell[data-tab="settings"] .prefs-list details .prefs-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+.app-shell[data-tab="settings"] .prefs-list summary {
+  grid-template-columns: 32px minmax(0, 1fr) 18px;
+  min-height: 60px;
+  padding-block: 12px;
+}
+.app-shell[data-tab="settings"] .prefs-list summary strong { letter-spacing: 0; }
