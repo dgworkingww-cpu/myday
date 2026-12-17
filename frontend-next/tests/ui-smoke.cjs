@@ -91,7 +91,7 @@ async function waitForServer(child) {
     subjects: [{ id: "subject-1", name: "Теплотехника" }],
     hw: [{ id: "homework-1", subj: "subject-1", title: "Подготовить лабораторную", due: todayKey, status: 0 }],
     exc: [],
-    events: [{ id: "event-1", title: "Контрольная", date: todayKey, time: "13:00", type: "Событие" }],
+    events: [{ id: "event-1", title: "Контрольная", date: todayKey, time: "16:00", type: "Событие" }],
   };
   let revision = 4;
   const cloudActions = [];
@@ -183,6 +183,10 @@ async function waitForServer(child) {
         before, { timeout: 8000, polling: 100 });
     };
     await assertHeaderMotion();
+    const checkCompactHeading = async () => {
+      await page.locator(".app-shell:not([data-tab=today]) .page-heading").waitFor();
+      if(await page.locator(".day-sky").count() || await page.locator(".page-heading").evaluate(el=>el.offsetHeight>80)) throw Error("Oversized secondary heading");
+    };
     await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="sky-rise");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="none");
@@ -203,6 +207,11 @@ async function waitForServer(child) {
       throw new Error("Day timeline did not combine lessons and timed events: " + timelineText.join(" | "));
     }
     if (timelineTimes.join("|") !== [...timelineTimes].sort().join("|")) throw new Error("Mixed day schedule is not in chronological order: " + timelineTimes.join(", "));
+    const focus = page.locator(".day-focus");
+    if (await focus.count()!==1 || !(await focus.innerText()).includes("Контрольная") || !(await focus.innerText()).includes("30 мин")) throw Error("Next appointment missing from day header");
+    await focus.click();
+    if (!await page.locator('.timeline-item[data-status=next]').evaluate(el=>el===document.activeElement)) throw Error("Appointment shortcut did not focus the next item");
+    await page.evaluate(()=>window.scrollTo(0,0));
     const strip = page.locator(".week-days");
     const selected = strip.locator('[aria-pressed="true"]');
     const plusWeek = key(new Date(today.getFullYear(),today.getMonth(),today.getDate()+7));
@@ -225,7 +234,7 @@ async function waitForServer(child) {
     if(await selected.getAttribute("data-date")!==await lastDate.getAttribute("data-date")) throw Error("Cannot pick day by tapping");
     if(await selected.getAttribute("data-date")!==todayKey) await page.locator(".week-reset").click();
     await page.getByRole("button",{name:"Следующая неделя",exact:true}).click();
-    if(await selected.getAttribute("data-date")!==plusWeek || await page.locator(".timeline-status").count()) throw Error("Week switch changed weekday or left live badges on future dates");
+    if(await selected.getAttribute("data-date")!==plusWeek || await page.locator(".timeline-status, .day-focus").count()) throw Error("Week switch changed weekday or left live badges on future dates");
     await page.locator(".add-button").click();
     if(await page.locator("#task-date").inputValue()!==plusWeek) throw Error("Task ignored selected date");
     await page.getByRole("dialog").getByRole("button",{name:"Закрыть"}).click();
@@ -253,7 +262,7 @@ async function waitForServer(child) {
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Срок сегодня"), null, { timeout: 8000 });
     await page.waitForFunction(() => window.__mydayNotifications?.some((item) => item.title === "Занятия закончились"), null, { timeout: 8000 });
     await page.locator(".bottom-nav .nav-item").nth(3).click();
-    await assertHeaderMotion();
+    await checkCompactHeading();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
     const selectedLessonDate=await page.locator(".schedule-day.active").innerText();
     await page.getByRole("button",{name:"Неделя вперёд"}).click();
@@ -362,7 +371,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
-    await assertHeaderMotion();
+    await checkCompactHeading();
     await page.locator(".more-settings-link").click();
     await openDisclosure(page,"#prefs-study");
     await openDisclosure(page,"#prefs-alerts");
@@ -415,7 +424,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.settings.morning === "06:45", "Backup import did not restore the selected profile data");
 
     await page.locator(".bottom-nav .nav-item").nth(2).click();
-    await assertHeaderMotion();
+    await checkCompactHeading();
     const taskOpener = page.locator('.add-button[aria-label="Добавить задачу"]');
     await taskOpener.focus();
     await page.keyboard.press("Enter");
@@ -486,7 +495,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.tasks.some((task) => task.title === "Изменённая задача из React smoke test"), "Next recurring task deletion did not synchronize");
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
-    await assertHeaderMotion();
+    await checkCompactHeading();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
     await page.getByRole("button",{name:"Следующий день"}).click();
     await page.getByRole("button",{name:"Предыдущий день"}).click();

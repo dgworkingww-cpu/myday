@@ -40,6 +40,12 @@ const headings: Record<TabId, string> = {
 };
 const dayDateFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" });
 const fullDate = new Intl.DateTimeFormat("ru-RU", { year: "numeric", month: "long", day: "numeric" });
+const pluralRu = new Intl.PluralRules("ru");
+function scheduleCount(count:number, work:boolean) {
+  const forms = work ? {one:"смена",few:"смены",many:"смен"} : {one:"занятие",few:"занятия",many:"занятий"};
+  const rule=pluralRu.select(count);
+  return count+" "+(rule==="one"?forms.one:rule==="few"?forms.few:forms.many);
+}
 const durationText = (n:number) => [n>=60?Math.floor(n/60)+" ч":"",n%60?n%60+" мин":""].filter(Boolean).join(" ");
 const clockValue = (s?:string) => {
   if (!s || !/^([01]?\d|2[0-3]):[0-5]\d$/.test(s)) return Infinity;
@@ -401,7 +407,7 @@ function App() {
     return {date,key,label:dayDateFormat.format(date),count};
   }) : [];
   const homeHomework=profile.hw.map((item,i)=>({item,id:String(item.id||i)})).filter(({item})=>item.due===homeDay);
-  const nextBlock=timeline.find(t=>t.status==="next");
+  const nextBlock=timeline.find(t=>t.status);
   const untilNext=clockValue(nextBlock?.start)-today.getHours()*60-today.getMinutes();
   const overdueTasks = openTasks.filter((task) => isToday && profile.settings.homeOverdue !== false && task.due && task.due < day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due)));
@@ -775,17 +781,16 @@ function App() {
           ? (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя" : String(homeDate.getFullYear())}/>
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
-          <h2 id="today-timeline">Расписание дня</h2>
+          <h2 id="today-timeline">Расписание</h2>
           <button className="text-action" onClick={() => {
             showCalendarDate(homeDay);
             setActiveTab("plan");
           }}>Календарь <ChevronRight size={15} aria-hidden="true" /></button>
         </div>
-        {isToday && nextBlock && Number.isFinite(untilNext) && untilNext>0 && <div className="time-insight"><span>До следующей записи</span><strong>{durationText(untilNext)}</strong></div>}
         {timeline.length ? <ol className="day-timeline">
           {timeline.map(({ id, kind, title, label, detail, start, end, status, carriedOver }) => {
             const Icon = timelineIcons[kind];
-            return <li className="timeline-item" key={id} data-kind={kind} data-status={status} aria-current={status === "current" ? "time" : undefined}>
+            return <li className="timeline-item" key={id} id={status?"active-block":undefined} tabIndex={status?-1:undefined} data-kind={kind} data-status={status} aria-current={status === "current" ? "time" : undefined}>
               <div className="timeline-clock">
                 {start ? <time>{start}</time> : <span>Весь день</span>}
                 {end && <time className="timeline-end">{end}</time>}
@@ -802,7 +807,7 @@ function App() {
               </div>
             </li>;
           })}
-        </ol> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>{isToday?"На сегодня ничего не запланировано":"На этот день записей нет"}</strong></div>}
+        </ol> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>{isToday?"Сегодня без событий":"В этот день нет событий"}</strong></div>}
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
         <div className="section-heading"><h2 id="today-tasks">{isToday?"Задачи на сегодня":"Задачи на день"}</h2><button className="text-action" onClick={() => {resetFilters();setFilter("all");setActiveTab("tasks");}}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
@@ -876,7 +881,7 @@ function App() {
         {(filtered || estimated>0) && <div className="task-stats"><span>Задач · {visibleTasks.length}{estimated>0?" · "+durationText(estimated)+" по оценкам":""}</span>
           {filtered && <button className="text-action" onClick={resetFilters}>Сбросить фильтры</button>}</div>}
       </div>
-      {visibleTasks.length ? renderTaskList(visibleTasks, true) : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} aria-hidden="true" /></div><h3>{filtered?"Нет совпадений":filter === "done" ? "Пока нет выполненных задач" : "Здесь пока свободно"}</h3><button className="primary-button" onClick={openTaskComposer}><Plus size={17} aria-hidden="true" /> Добавить задачу</button></div>}
+      {visibleTasks.length ? renderTaskList(visibleTasks, true) : <div className="empty-panel"><div className="empty-symbol"><CheckCircle2 size={23} aria-hidden="true" /></div><h3>{filtered?"Нет совпадений":filter === "done" ? "Пока нет выполненных задач" : "Нет активных задач"}</h3><button className="primary-button" onClick={openTaskComposer}><Plus size={17} aria-hidden="true" /> Добавить задачу</button></div>}
     </div>
   );
 
@@ -943,7 +948,7 @@ function App() {
         <button className={scheduleSpace === "work" ? "active" : ""} aria-pressed={scheduleSpace === "work"} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
       </div>
       {scheduleSpace === "study" ? (
-        <section className="study-banner"><BookOpen size={22} /><div><strong>{String(profile.scheduleConfig.studyMode || "alternating") === "cycle" ? "Циклическое расписание" : String(profile.scheduleConfig.studyMode || "alternating") === "dates" ? "Расписание по датам" : resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "Тип недели определяется настройками MYDAY" : "Выбранный вариант расписания"}</span></div></section>
+        <section className="study-banner"><BookOpen size={22} /><div><strong>{String(profile.scheduleConfig.studyMode || "alternating") === "cycle" ? "Циклическое расписание" : String(profile.scheduleConfig.studyMode || "alternating") === "dates" ? "Расписание по датам" : resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "По настройкам расписания" : "Выбрано вручную"}</span></div></section>
       ) : (
         <section className="study-banner"><BriefcaseBusiness size={22} /><div><strong>Рабочее расписание</strong><span>Новые смены по умолчанию разовые, без еженедельного повтора</span></div></section>
       )}
@@ -963,7 +968,7 @@ function App() {
         {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
       </div>}
       <section className="section-block">
-        <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleItems.length + (scheduleSpace === "work" ? " смены" : " занятий") : "Пока нет записей"}</p></div><div className="calendar-actions">{scheduleSpace === "study" && <button className="text-action" onClick={addOneDayLesson}><Plus size={14} /> На эту дату</button>}<button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div></div>
+        <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleCount(scheduleItems.length,scheduleSpace==="work") : "Пока нет записей"}</p></div><div className="calendar-actions">{scheduleSpace === "study" && <button className="text-action" onClick={addOneDayLesson}><Plus size={14} /> На эту дату</button>}<button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div></div>
         {minutes>0 && <div className="time-insight"><strong>Занято · {durationText(minutes)}</strong>{longestBreak>0 && <span>Перерыв до {durationText(longestBreak)}</span>}</div>}
         {scheduleItems.length ? <div className="schedule-entry-list">{scheduleItems.map((item) => <div className="schedule-entry" key={String(item.id)}><div className="schedule-entry-time"><strong>{String(item.s)}</strong><span>{String(item.e)}</span></div><div className="schedule-entry-copy"><strong>{String(item.subj)}</strong><span>{String(item.room || (scheduleSpace === "work" ? "Рабочая смена" : "Аудитория не указана"))}{item.teacher ? " · " + String(item.teacher) : ""}{Boolean(item.changed) ? " · Изменено на эту дату" : ""}</span></div>{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Изменить пару только на " + selectedScheduleDate} onClick={() => openLessonException(item as MydayLesson)}><Settings2 size={15} /></button>}{scheduleSpace === "study" && <button className="quiet-icon" type="button" aria-label={"Отменить пару только на " + selectedScheduleDate} onClick={() => cancelLessonForDate(item as MydayLesson)}><X size={15} /></button>}{scheduleSpace === "study" && Boolean(item.changed) && <button className="quiet-icon" type="button" aria-label={"Вернуть пару как в расписании"} onClick={() => restoreLessonForDate(item as MydayLesson)}><RefreshCw size={14} /></button>}<button className="quiet-icon schedule-delete" aria-label="Удалить запись" onClick={() => removeScheduleEntry(String(item.id))}><Trash2 size={15} /></button></div>)}</div> : <div className="quiet-empty"><CalendarDays size={18} /><div><strong>{scheduleSpace === "work" ? "Смен на эту дату нет" : "Пар на этот день нет"}</strong><span>{scheduleSpace === "work" ? "Добавь разовую смену или настрой еженедельный график." : "Добавь занятие. Оно сохранится в нужном типе недели."}</span></div></div>}
         {cancelledLessons.length > 0 && <div className="cancelled-lessons"><div className="section-heading"><div><h3>Отменённые на эту дату</h3><p>Основное расписание не изменено</p></div></div>{cancelledLessons.map((entry) => <div className="event-row" key={String(entry.lid)}><CalendarDays size={16} /><div><strong>{String(entry.details.subj || "Пара")}</strong><span>{String(entry.details.s || "")}–{String(entry.details.e || "")}</span></div><button className="text-action" type="button" onClick={() => updateProfile((current) => ({ ...current, exc: current.exc.filter((item) => !(item.date === selectedScheduleDate && item.lid === entry.lid)) }))}>Вернуть</button></div>)}</div>}
@@ -1065,7 +1070,7 @@ function App() {
       </header>
       <main className="main-content" inert={!!modalHeading}>
         <div className={settingsOpen ? "page-heading prefs-heading" : "page-heading"}>
-          <div className="day-sky" aria-hidden="true">
+          {!settingsOpen && activeTab==="today" && <div className="day-sky" aria-hidden="true">
             <div className="celestial"><i className="day-orbit" /><i className="day-orbit" /></div>
             <div className="sky-dust"><i/><i/><i/><i/><i/></div>
             {[0, 1].map(layer => (
@@ -1082,7 +1087,7 @@ function App() {
                 </svg>
               </div>
             ))}
-          </div>
+          </div>}
           <div className="page-heading-copy">
             {!settingsOpen && activeTab === "today" && <time className="date-label" dateTime={homeDay}>{isToday||homeTitle==="Завтра"||homeTitle==="Вчера"?dayDateFormat.format(homeDate):homeDate.toLocaleDateString("ru-RU",{weekday:"long"})+" · "+homeDate.getFullYear()}</time>}
             <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:headings[activeTab]}</h1>
@@ -1093,8 +1098,16 @@ function App() {
                   initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:isToday?(today.getHours()*60+today.getMinutes())/1440:0}}
                   transition={{duration:reduceMotion?0:.85,ease:"easeOut"}}/>
               </svg>
-              <span>{totalToday?"Задачи · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
+              <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
             </div>}
+            {!settingsOpen && nextBlock && <button className="day-focus" type="button" aria-controls="active-block" onClick={()=>{
+              const row=document.getElementById("active-block");
+              row?.focus({preventScroll:true});
+              row?.scrollIntoView({block:"center",behavior:reduceMotion?"instant":"smooth"});
+            }}>
+              <span>{nextBlock.status==="current"?"Сейчас":Number.isFinite(untilNext) && untilNext>0?"Через "+durationText(untilNext):nextBlock.start}</span>
+              <strong>{nextBlock.title}</strong><ChevronRight size={17} aria-hidden="true"/>
+            </button>}
           </div>
 
         </div>

@@ -645,7 +645,66 @@ body,button,input,textarea,select { font-family:var(--font-ui); }
  .prefs-list details[open] .prefs-body,.time-insight {animation:reveal-content .2s ease-out}
  .deadline-picks button {transition:background .16s ease,color .16s ease}
 }
-@media(max-height:780px){
- .app-shell[data-tab] .page-heading.prefs-heading {min-height:44px;padding:4px 6px;margin-bottom:12px;background:none;box-shadow:none;color:var(--text)}
- .prefs-heading .day-sky {display:none}
+/* One illustrated day, compact workspaces. */
+.app-shell:not([data-tab=today]) .page-heading {
+ min-height:44px; margin:4px 0 16px; padding:2px 4px; background:none; box-shadow:none;
+ border-radius:0; color:var(--ink);
+}
+.app-shell .page-heading h1 {font-weight:650; letter-spacing:-.032em}
+.app-shell[data-tab=today] .page-heading {display:block; padding:16px; min-height:124px; border-radius:22px; box-shadow:none}
+.day-meter {margin-top:8px; font-weight:500}
+.day-focus {
+ display:flex; align-items:center; width:100%; min-height:44px; gap:8px; margin:12px 0 0;
+ padding:8px 10px; text-align:left; color:var(--hero-ink); background:color-mix(in srgb,var(--haze) 90%,transparent);
+ border:0; border-radius:12px; cursor:pointer; font-size:14px; line-height:1.35;
+}
+.day-focus span {font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; color:var(--hero-detail)}
+.day-focus strong {flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:600}
+.day-focus svg {flex:none}
+.day-focus:active {background:var(--surface)}
+.app-shell .topbar .icon-button,.wordmark .wordmark-mark {background:none; box-shadow:none; color:var(--ink)}
+.wordmark .wordmark-mark {width:24px;color:var(--accent-strong)}
+.wordmark-mark svg {width:24px; height:24px}
+.app-shell .topbar .add-button {background:var(--action); box-shadow:none}
+.app-shell .week-days button[aria-pressed=true],.app-shell .calendar-day.selected {box-shadow:none}
+.app-shell .week-reset:disabled {visibility:hidden}
+.app-shell .week-days {border-radius:18px; box-shadow:none}
+.app-shell .section-heading h2,.settings-browser .settings-card h2 {font-weight:600;letter-spacing:-.02em}
+.app-shell .day-timeline {gap:0; border-radius:18px; background:var(--surface); padding:0 12px}
+.day-timeline .timeline-item {grid-template-columns:64px minmax(0,1fr); align-items:center; scroll-margin-block:96px}
+.day-timeline .timeline-item + .timeline-item {border-top:1px solid var(--line)}
+.day-timeline .timeline-item .timeline-card {background:none; box-shadow:none; border:none; padding:12px 0; gap:10px;align-items:center}
+.day-timeline .timeline-item .timeline-clock {padding:0 4px 0 0}
+.day-timeline .timeline-icon {animation:none; width:32px; height:32px; border-radius:10px}
+.day-timeline .timeline-caption {font-weight:500;font-size:12px;gap:6px; flex-wrap:wrap}
+.day-timeline .timeline-copy strong {letter-spacing:0}
+.day-timeline .timeline-item:focus {outline:2px solid var(--accent);outline-offset:3px; border-radius:8px}
+.app-shell .study-banner {padding:8px 12px; border-radius:14px}
+.study-screen .schedule-entry-time strong {font-size:14px}
+.study-screen .schedule-entry-time span {font-size:12px}
+.study-screen .schedule-entry-time {min-width:42px}
+.app-shell .schedule-entry {gap:8px}
+.app-shell .plan-agenda .date-nav {flex:1;justify-content:space-between}
+.app-shell .bottom-nav {background:var(--surface-raised);box-shadow:0 2px 16px #081f3814}
+.app-shell .more-home .quick-tools {display:flex;flex-direction:column;gap:0; background:var(--surface);border-radius:18px}
+.app-shell .more-home .quick-tools > .feature-tile {display:flex;flex-direction:row;align-items:center;gap:12px;min-height:60px;height:auto;padding:10px 14px;box-shadow:none;background:none;border-radius:0}
+.more-home .quick-tools > .feature-tile + .feature-tile {border-top:1px solid var(--line)}
+.more-home .quick-tools > .feature-tile > svg:last-child {margin-left:auto}
+@media(max-width:370px){
+ .app-shell[data-tab=today] .page-heading {padding:12px}
+ .day-meter {font-size:12px}
+ .day-timeline .timeline-item {grid-template-columns:52px minmax(0,1fr)}
+ .day-timeline .timeline-icon {display:none}
+ .app-shell .schedule-entry {padding:10px 8px;gap:6px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .day-sky .day-wave,.day-sky .day-orbit,.day-sky .celestial,.day-sky .sky-dust i {animation-iteration-count:1;animation-fill-mode:forwards}
+ .day-focus {animation:reveal-content .24s ease-out}
+}
+@media(max-width:759px) {
+ .today-screen.screen-stack {gap:12px}
+ .today-screen .section-block {gap:6px}
+ .today-screen .section-heading {margin:0}
+ .app-shell[data-tab=today] .page-heading {margin-bottom:14px}
+ .day-timeline .timeline-item .timeline-card {padding-block:10px}
 }
