@@ -595,3 +595,57 @@ body,button,input,textarea,select { font-family:var(--font-ui); }
   .study-screen .week-filter { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .study-screen .week-filter button { font-size:13px; }
 }
+
+/* Settings are grouped by purpose. Only expanded rows expose controls. */
+.prefs-list { background:var(--surface); border-radius:22px; box-shadow:var(--shadow-card); min-width:0; }
+.prefs-list:empty {display:none}
+.prefs-list details + details {border-top:1px solid var(--line)}
+.prefs-list summary {
+  display:grid; grid-template-columns:34px minmax(0,1fr) 18px; gap:12px; align-items:center;
+  padding:15px 16px; list-style:none; cursor:pointer; min-height:64px;
+}
+.prefs-list summary::-webkit-details-marker {display:none}
+.prefs-list summary > span:nth-child(2) {display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.prefs-list summary strong {font-size:16px; letter-spacing:-.02em; font-weight:600}
+.prefs-list summary small {color:var(--muted); font-size:13px; line-height:1.28}
+.prefs-list summary > svg {color:var(--muted); transform:rotate(-90deg)}
+.prefs-list [open] summary > svg {transform:rotate(0)}
+.prefs-icon {display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:white; background:#0769d7}
+#prefs-study .prefs-icon {background:#6650d8}
+#prefs-alerts .prefs-icon {background:#d34230}
+#prefs-data .prefs-icon {background:#198269}
+.prefs-body .settings-card {box-shadow:none; border-radius:0; background:transparent; padding-top:6px; min-width:0}
+.prefs-body .settings-card + .settings-card {border-top:1px solid var(--line); padding-top:15px}
+.prefs-body .settings-toggle {padding-block:7px; min-height:46px}
+.prefs-body .settings-toggle strong {font-size:14px}
+.prefs-body .settings-card .text-action {min-height:44px;white-space:normal;text-align:left}
+.more-settings-link {width:100%; min-height:56px; padding:10px 14px; cursor:pointer}
+.date-nav,.task-stats,.time-insight {display:flex;align-items:center;gap:6px;min-width:0}
+.date-nav button,.deadline-picks button {
+  border:none; display:grid; place-items:center; border-radius:15px; background:var(--surface);
+  color:var(--accent-strong); min-width:44px; min-height:44px; font-size:13px; font-weight:600; cursor:pointer;
+}
+.study-nav,.task-stats,.time-insight {justify-content:space-between}
+.study-nav {grid-column:1/-1}
+.study-nav button:nth-child(2) {background:transparent}
+.plan-agenda .section-heading {flex-wrap:wrap}
+.plan-agenda .date-nav h2 {font-size:18px; text-align:center}
+.time-insight {font-size:13px; padding:12px; color:var(--accent-strong); background:var(--accent-soft); border-radius:15px; flex-wrap:wrap}
+.tasks-screen {grid-template-areas:"status" "overview" "filters" "list"}
+.task-overview {grid-area:overview;display:grid;gap:7px;min-width:0}
+.deadline-picks {display:flex;gap:6px}
+.deadline-picks button {flex:1 0 auto; padding-inline:6px; color:var(--muted); box-shadow:var(--shadow-card)}
+.deadline-picks [aria-pressed=true] {background:var(--action);color:white}
+.task-stats {font-size:13px;color:var(--muted);flex-wrap:wrap;padding-inline:4px}
+.task-stats button {min-height:44px}
+@media(min-width:760px){.tasks-screen {grid-template-areas:"status filters" "overview filters" "list filters"}}
+@media(max-width:350px){.deadline-picks button {font-size:12px}.prefs-list summary{gap:9px;padding-inline:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .prefs-list summary > svg {transition:transform .2s ease}
+ .prefs-list details[open] .prefs-body,.time-insight {animation:reveal-content .2s ease-out}
+ .deadline-picks button {transition:background .16s ease,color .16s ease}
+}
+@media(max-height:780px){
+ .app-shell[data-tab] .page-heading.prefs-heading {min-height:44px;padding:4px 6px;margin-bottom:12px;background:none;box-shadow:none;color:var(--text)}
+ .prefs-heading .day-sky {display:none}
+}

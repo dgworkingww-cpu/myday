@@ -1,27 +1,34 @@
-import { Children, useState, type ReactNode } from "react";
-import { Search } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Search, House, Bell, Cloud, GraduationCap, ChevronDown, X } from "lucide-react";
 
-const categories = [
-  ["Облако", "синхронизация профиль облако связь обновить повторить бот телеграм telegram"],
-  ["Вид", "внешний вид тема приложения светлая темная системная оформление цвет экран"],
-  ["Главная", "главная главный экран сегодня неделя семь 7 дней понедельник просрочено просроченные задачи дальше индикаторы точки загруженность рабочие смены привычки быстрые заметки"],
-  ["Учёба", "учебное расписание учеба пары опорная неделя четная нечетная верхняя нижняя смена тип цикл режим чередование дата"],
-  ["Напоминания", "напоминания уведомления разрешить утренний план время домашняя работа дз задание личные задачи обновления учеба"],
-  ["Копия", "резервная копия сохранить экспорт импорт данные скачать восстановить файл json"],
-];
-export default function SettingsBrowser({children}:{children:ReactNode}) {
+const sections = [
+  ["home","Главный экран","неделя семь 7 дней понедельник просроченные задачи дальше индикаторы точки занятости рабочие смены привычки заметки сегодня виджеты",House],
+  ["study","Учёба","учебное расписание пары опорная неделя четная нечетная верхняя нижняя смена тип цикл режим чередование дата",GraduationCap],
+  ["alerts","Напоминания","уведомления разрешить утренний план время домашняя работа дз задание личные задачи обновления учеба",Bell],
+  ["data","Данные","синхронизация профиль облако связь обновить повторить бот телеграм telegram резервная копия сохранить экспорт импорт скачать восстановить файл json",Cloud],
+] as const;
+type Section = typeof sections[number][0];
+type Props = { theme:ReactNode; panels:Record<Section,ReactNode>; hints:Record<Section,string> };
+
+export default function SettingsBrowser({theme,panels,hints}:Props) {
   const [query,setQuery]=useState("");
-  const [category,setCategory]=useState(-1);
-  const words=query.toLowerCase().replaceAll("ё","е").trim().split(/\s+/);
-  const cards=Children.toArray(children).filter((_,i)=> (category===-1 || category===i) && words.every(w=>categories[i][1].includes(w)));
-  return <div className="settings-browser">
+  const q=query.toLowerCase().replaceAll("ё","е").trim();
+  const matches=(text:string)=>q.split(/\s+/).every(w=>text.toLowerCase().replaceAll("ё","е").includes(w));
+  const showTheme=matches("внешний вид тема приложения светлая темная системная оформление цвет");
+  const results=sections.filter(([id,title,keywords])=>matches([title,keywords,hints[id]].join(" ")));
+  return <div id="more-settings" className="settings-browser">
     <label className="settings-search"><Search size={18} aria-hidden="true"/>
-      <input type="search" aria-label="Поиск по настройкам" placeholder="Поиск по настройкам" value={query} onChange={e=>{setQuery(e.target.value); setCategory(-1);}}/>
+      <input type="search" aria-label="Поиск по настройкам" placeholder="Поиск по настройкам" value={query} onChange={e=>setQuery(e.target.value)}/>
     </label>
-    {!query && <div className="settings-links" role="group" aria-label="Раздел настроек">
-      {["Все",...categories.map(c=>c[0])].map((label,i)=><button type="button" key={label} aria-pressed={category===i-1}
-        onClick={()=>setCategory(category===i-1?-1:i-1)}>{label}</button>)}
-    </div>}
-    {cards.length ? cards : <div className="settings-card" role="status">Ничего не найдено<button type="button" className="text-action" onClick={()=>setQuery("")}>Сбросить поиск</button></div>}
+    {showTheme && theme}
+    <div className="prefs-list">
+      {results.map(([id,title,,Icon])=><details key={id+(q?"-result":"")} id={"prefs-"+id} open={q?true:undefined}>
+        <summary><span className="prefs-icon"><Icon size={18} aria-hidden="true"/></span>
+          <span><strong>{title}</strong><small>{hints[id]}</small></span><ChevronDown size={17} aria-hidden="true"/>
+        </summary>
+        <div className="prefs-body">{panels[id]}</div>
+      </details>)}
+    </div>
+    {!showTheme && !results.length && <div className="settings-card" role="status">Ничего не найдено<button type="button" className="text-action" onClick={()=>setQuery("")}><X size={15}/>Сбросить поиск</button></div>}
   </div>;
 }

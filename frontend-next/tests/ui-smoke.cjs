@@ -242,6 +242,8 @@ async function waitForServer(child) {
     await finder.fill("утрен");
     if(await page.locator(".settings-browser .settings-card:visible").count()!==1 || !await page.locator("#morning-time").isVisible()) throw Error("Settings search mismatch");
     await finder.fill("");
+    if(await page.locator("#rolling-week").isVisible()) throw Error("Home settings should start collapsed");
+    await openDisclosure(page,"#prefs-home");
     await page.locator("#rolling-week").check();
     await page.getByRole("button",{name:"Закрыть настройки"}).click();
     await strip.waitFor();
@@ -253,6 +255,10 @@ async function waitForServer(child) {
     await page.locator(".bottom-nav .nav-item").nth(3).click();
     await assertHeaderMotion();
     await page.getByText("Теплотехника", { exact: true }).first().waitFor();
+    const selectedLessonDate=await page.locator(".schedule-day.active").innerText();
+    await page.getByRole("button",{name:"Неделя вперёд"}).click();
+    if(await page.locator(".schedule-day.active").innerText()===selectedLessonDate)throw Error("Schedule week did not shift");
+    await page.getByRole("button",{name:"Вернуть текущую неделю"}).click();
     const scheduleOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (scheduleOverflow) throw new Error("Schedule tab overflows horizontally on mobile");
     const scheduleTouchTargets = await page.locator(".schedule-space-switch button, .schedule-delete").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
@@ -357,7 +363,9 @@ async function waitForServer(child) {
 
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await assertHeaderMotion();
-    await openDisclosure(page, "details#more-settings");
+    await page.locator(".more-settings-link").click();
+    await openDisclosure(page,"#prefs-study");
+    await openDisclosure(page,"#prefs-alerts");
     await checkFormBounds(page, "#week-anchor, #morning-time");
     await page.locator("#study-mode").selectOption("hybrid");
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "hybrid", "Hybrid schedule mode did not synchronize");
@@ -372,7 +380,9 @@ async function waitForServer(child) {
     await page.locator(".schedule-entry").filter({ hasText: "Постоянная пара для гибридного режима" }).getByRole("button", { name: "Удалить запись" }).click();
     await waitForCondition(() => !remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson deletion targeted the wrong schedule bucket");
     await page.locator(".bottom-nav .nav-item").nth(4).click();
-    await openDisclosure(page, "details#more-settings");
+    await page.locator(".more-settings-link").click();
+    await openDisclosure(page,"#prefs-study");
+    await openDisclosure(page,"#prefs-alerts");
     await page.locator("#study-mode").selectOption("alternating");
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating", "Hybrid schedule mode did not return to alternating");
     await page.locator("#study-mode").selectOption("cycle");
@@ -388,6 +398,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.scheduleConfig.studyMode === "alternating" &&
       remoteData.settings.weekAnchor === weekStart(today), "Study schedule mode and week anchor did not return to the initial settings");
 
+    await openDisclosure(page,"#prefs-data");
     const backupDownloadPromise = page.waitForEvent("download");
     await page.getByRole("button", { name: "Скачать резервную копию" }).click();
     const backupDownload = await backupDownloadPromise;
@@ -477,6 +488,8 @@ async function waitForServer(child) {
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await assertHeaderMotion();
     await page.getByText("Теплотехника", { exact: true }).waitFor();
+    await page.getByRole("button",{name:"Следующий день"}).click();
+    await page.getByRole("button",{name:"Предыдущий день"}).click();
     await page.getByRole("button", { name: "Следующий месяц" }).click();
     const nextMonthDay = page.locator(".calendar-day").first();
     await nextMonthDay.click();
@@ -591,7 +604,11 @@ async function waitForServer(child) {
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
     await page.locator(".bottom-nav .nav-item").nth(4).click();
     await page.getByRole("heading", { name: "Ещё" }).waitFor();
-    await openDisclosure(page, "details#more-settings");
+    await page.locator(".more-settings-link").click();
+    await openDisclosure(page,"#prefs-study");
+    await openDisclosure(page,"#prefs-alerts");
+    await openDisclosure(page,"#prefs-data");
+    await openDisclosure(page,"#prefs-home");
     const settingsOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (settingsOverflow) throw new Error("Settings tab overflows horizontally on mobile");
     const controlStyles = await page.evaluate(() => ({ selectAppearance: getComputedStyle(document.querySelector("#more-settings select")).appearance, switchAppearance: getComputedStyle(document.querySelector("#more-settings .settings-toggle input")).appearance }));
@@ -615,6 +632,9 @@ async function waitForServer(child) {
     await page.locator("#more-settings").getByRole("button", { name: "Разрешить уведомления" }).click();
     await page.getByText(/Статус разрешения браузера: разрешено/).waitFor();
     await page.locator(".bottom-nav .nav-item").nth(2).click();
+    await page.locator(".deadline-picks").getByText("Без срока",{exact:true}).click();
+    await page.getByRole("button",{name:"Сбросить фильтры"}).click();
+    if(await page.locator(".deadline-picks [aria-pressed=true]").count()) throw Error("Deadline reset failed");
     const taskFilters = page.locator("details#task-filters");
     await taskFilters.waitFor();
     if (await taskFilters.getAttribute("open") !== null) throw new Error("Additional task filters should start collapsed");
