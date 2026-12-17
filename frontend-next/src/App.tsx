@@ -790,13 +790,6 @@ function App() {
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
         <div className="section-heading"><h2 id="today-tasks">{isToday?"Задачи на сегодня":"Задачи на день"}</h2><button className="text-action" onClick={() => setActiveTab("tasks")}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
-        {totalToday > 0 && (
-          <div className="daily-progress">
-            <label htmlFor="day-completion">Выполнено по плану</label>
-            <strong>{completedToday} из {totalToday}</strong>
-            <progress id="day-completion" max={totalToday} value={completedToday} />
-          </div>
-        )}
         {overdueTasks.length > 0 && <div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks)}</div>}
         {todayTasks.length > 0 && renderTaskList(todayTasks)}
         {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>{completedToday?"Все задачи выполнены":isToday?"Срочных задач нет":"Задач на эту дату нет"}</strong></div>}
@@ -1016,32 +1009,43 @@ function App() {
         <div className="topbar-actions">
           <button className="icon-button settings-shortcut" type="button" aria-label={settingsOpen?"Закрыть настройки":"Открыть настройки"} aria-pressed={settingsOpen} onClick={()=>setSettingsOpen(!settingsOpen)}>{settingsOpen?<X size={20}/>:<Settings2 size={20}/>}</button>
           <button className="icon-button" type="button" aria-label="Поиск" onClick={() => {setSettingsOpen(false);setSearchOpen(true);}}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
+          {!settingsOpen && activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
         <div className="page-heading">
           <div className="day-sky" aria-hidden="true">
+            <div className="celestial"><i className="day-orbit" /><i className="day-orbit" /></div>
+            <div className="sky-dust"><i/><i/><i/><i/><i/></div>
             {[0, 1].map(layer => (
               <div key={layer} className="day-wave">
                 <svg viewBox="0 0 720 100" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id={`tide-${layer}`} x1="0" x2="0" y1="0" y2="1">
-                      <stop stopColor="#d6baff" stopOpacity=".62" />
-                      <stop offset="1" stopColor="#927aff" stopOpacity=".08" />
+                      <stop stopColor="var(--crest)" stopOpacity=".82" />
+                      <stop offset="1" stopColor="var(--sea)" stopOpacity=".95" />
                     </linearGradient>
                   </defs>
-                  <path d="M0 85 C60 85 105 60 180 78 S300 85 360 85 C420 85 465 60 540 78 S660 85 720 85 V120 H0Z"
-                    fill={`url(#tide-${layer})`} stroke="#eee3ff" strokeOpacity=".64" strokeWidth=".8" />
+                  <path d="M0 76 C60 76 94 35 180 64 S300 76 360 76 C420 76 454 35 540 64 S660 76 720 76 V120 H0Z"
+                    fill={`url(#tide-${layer})`} stroke="var(--crest)" strokeOpacity=".64" strokeWidth=".8" />
                 </svg>
               </div>
             ))}
-            <i className="day-orbit" /><i className="day-orbit" />
           </div>
           <div className="page-heading-copy">
             {!settingsOpen && activeTab === "today" && <time className="date-label" dateTime={homeDay}>{isToday||homeTitle==="Завтра"||homeTitle==="Вчера"?dayDateFormat.format(homeDate):homeDate.toLocaleDateString("ru-RU",{weekday:"long"})+" · "+homeDate.getFullYear()}</time>}
             <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:headings[activeTab]}</h1>
+            {!settingsOpen && activeTab==="today" && <div className="day-meter">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" opacity=".17" fill="none" strokeWidth="3.5"/>
+                <motion.circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" strokeLinecap="round" strokeWidth="3.5"
+                  initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:isToday?(today.getHours()*60+today.getMinutes())/1440:0}}
+                  transition={{duration:reduceMotion?0:.85,ease:"easeOut"}}/>
+              </svg>
+              <span>{totalToday?"Задачи · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
+            </div>}
           </div>
-          {!settingsOpen && activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
+
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
         <AnimatePresence mode="wait"><motion.section key={settingsOpen?"settings":activeTab} className="content-panel" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : .1 } }} transition={{ duration: reduceMotion ? 0 : .34, ease: "easeOut" }}>
