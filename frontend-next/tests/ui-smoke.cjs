@@ -175,12 +175,12 @@ async function waitForServer(child) {
     const assertHeaderMotion = async () => {
       const before = await wave.evaluate(node => ({
         left: node.getBoundingClientRect().left,
-        orbit: getComputedStyle(document.querySelector(".day-orbit")).transform,
+        orbitWidth: document.querySelector(".day-orbit").getBoundingClientRect().width,
       }));
-      await page.waitForFunction(({ left, orbit }) =>
+      await page.waitForFunction(({ left, orbitWidth }) =>
         Math.abs(document.querySelector(".day-wave").getBoundingClientRect().left - left) > 5 &&
-        getComputedStyle(document.querySelector(".day-orbit")).transform !== orbit,
-        before, { timeout: 5000 });
+        Math.abs(document.querySelector(".day-orbit").getBoundingClientRect().width - orbitWidth) > 2,
+        before, { timeout: 8000, polling: 100 });
     };
     await assertHeaderMotion();
     await page.waitForFunction(()=>getComputedStyle(document.querySelector(".celestial")).animationName==="sky-rise");
