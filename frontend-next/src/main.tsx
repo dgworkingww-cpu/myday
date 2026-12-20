@@ -4,6 +4,8 @@ import App from "./App";
 import { initializeTelegramWebApp } from "./platform/telegram";
 import "./styles.css";
 import "./workspace.css";
+import "./prism.css";
+import "./prism-motion.css";
 
 initializeTelegramWebApp();
 
