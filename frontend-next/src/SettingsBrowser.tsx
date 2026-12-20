@@ -14,7 +14,7 @@ export default function SettingsBrowser({theme,panels,hints}:Props) {
   const [query,setQuery]=useState("");
   const q=query.toLowerCase().replaceAll("ё","е").trim();
   const matches=(text:string)=>q.split(/\s+/).every(w=>text.toLowerCase().replaceAll("ё","е").includes(w));
-  const showTheme=matches("внешний вид тема приложения светлая темная системная оформление цвет");
+  const showTheme=matches("внешний вид тема приложения светлая темная системная оформление цвет палитра тема стекло матовая анимация движение панель вкладки режим фокус смены импорт");
   const results=sections.filter(([id,title,keywords])=>matches([title,keywords,hints[id]].join(" ")));
   return <div id="more-settings" className="settings-browser">
     <label className="settings-search"><Search size={18} aria-hidden="true"/>
