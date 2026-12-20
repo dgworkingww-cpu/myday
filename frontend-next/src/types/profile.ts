@@ -172,7 +172,7 @@ export function hasMeaningfulProfileData(profile: MydayProfile): boolean {
     settings.theme !== "auto" || settings.morning !== "07:30" ||
     settings.notif !== true || settings.hwDelay !== 60 || Number(settings.shift || 0) !== 0 ||
     notificationsChanged || hasEntries(settings.weekAnchor) || hasEntries(settings.weekAnchorType) ||
-    dashboardChanged;
+    dashboardChanged || hasEntries(settings.prism);
   const studyConfigChanged =
     String(scheduleConfig.studyMode || "alternating") !== "alternating" ||
     Number(scheduleConfig.cycleWeeks || 2) !== 2 ||
