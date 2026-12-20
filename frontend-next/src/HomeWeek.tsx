@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type WeekDay = { key: string; date: Date; label: string; count: number };
@@ -11,16 +11,18 @@ export default function HomeWeek({ days, selected, today, onPick, shift, weekLab
 }) {
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const suppressUntil = useRef(0);
+  const [direction,setDirection]=useState<"prev"|"next">("next");
+  const move=(step:number)=>{setDirection(step<0?"prev":"next");shift(step);};
   const start = days[0].date, end = days[6].date;
   const range = (start.getMonth() === end.getMonth() ? start.getDate() : short.format(start)) + " – " + short.format(end);
   return <div className="home-week" role="group" aria-label="Неделя">
     <div className="week-controls">
-      <button type="button" aria-label="Предыдущая неделя" onClick={()=>shift(-7)}><ChevronLeft size={19}/></button>
+      <button type="button" aria-label="Предыдущая неделя" onClick={()=>move(-7)}><ChevronLeft size={19}/></button>
       <div aria-live="polite" aria-atomic="true"><strong>{range}</strong><small>{weekLabel}</small></div>
       <button type="button" className="week-reset" onClick={()=>onPick(today)} disabled={today===selected}>Сегодня</button>
-      <button type="button" aria-label="Следующая неделя" onClick={()=>shift(7)}><ChevronRight size={19}/></button>
+      <button type="button" aria-label="Следующая неделя" onClick={()=>move(7)}><ChevronRight size={19}/></button>
     </div>
-    <div className="week-days"
+    <div className="week-days" key={days[0].key} data-prism-dir={direction}
       onPointerDown={e=>{
         if(e.button!==0 || pointer.current) {pointer.current=null;return;}
         pointer.current={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -35,7 +37,7 @@ export default function HomeWeek({ days, selected, today, onPick, shift, weekLab
         const dx=e.clientX-origin.x;
         if(Math.abs(dx)>=42 && Math.abs(dx)>Math.abs(e.clientY-origin.y)*1.5){
           suppressUntil.current=performance.now()+400;
-          shift(dx<0?7:-7);
+          move(dx<0?7:-7);
         }
       }}
       onClickCapture={e=>{if(e.detail && performance.now()<suppressUntil.current) e.stopPropagation();}}>
