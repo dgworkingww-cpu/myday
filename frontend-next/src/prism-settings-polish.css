@@ -1,0 +1,351 @@
+/* Settings uses one surface per group. Inputs and controls never become nested cards. */
+#more-settings {
+  --prefs-rule: var(--line);
+  --prefs-pad: clamp(12px, 3.8vw, 19px);
+  --prefs-quiet: color-mix(in srgb, var(--ink) 6%, var(--surface));
+  --prefs-pressed: color-mix(in srgb, var(--surface) 85%, var(--accent-soft));
+  gap: 14px;
+}
+#more-settings [hidden] { display: none !important; }
+#more-settings .settings-search {
+  background: var(--prefs-quiet);
+  border: 1px solid var(--prefs-rule);
+  border-radius: 16px;
+  padding-inline: 12px 4px;
+  box-shadow: none;
+  gap: 9px;
+}
+#more-settings .settings-search:focus-within { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
+#more-settings .settings-search input[type="search"] { min-height: 46px; }
+#more-settings .settings-search input[type="search"]:focus-visible { outline: none; }
+#more-settings .settings-search input::-webkit-search-cancel-button { display: none; }
+#more-settings .prefs-search-clear {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+#more-settings .prefs-list,
+#more-settings .prism-studio,
+#more-settings .prefs-empty {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--prefs-rule);
+  border-radius: 21px;
+  box-shadow: none;
+}
+#more-settings .prefs-list details + details { border: 0; }
+#more-settings .prefs-list details:not([hidden]) ~ details:not([hidden]) { border-top: 1px solid var(--prefs-rule); }
+#more-settings .prefs-list summary {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, auto) 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 9px var(--prefs-pad);
+  border-radius: 16px;
+  list-style: none;
+}
+#more-settings .prefs-list summary::marker { content: ""; }
+#more-settings .prefs-list summary:hover,
+#more-settings .prism-editor-toggle:hover { background: var(--prefs-pressed); }
+#more-settings .prefs-list summary:focus-visible { outline-offset: -3px; }
+#more-settings .prefs-title,
+#more-settings .prism-studio-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.24;
+  letter-spacing: -.014em;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#more-settings .prefs-value {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#more-settings .prefs-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: white;
+  background: #24599e;
+}
+#more-settings #prefs-study .prefs-icon { background: #6347a4; }
+#more-settings #prefs-alerts .prefs-icon { background: #ad453e; }
+#more-settings #prefs-data .prefs-icon { background: #27705f; }
+#more-settings .prism-palette-icon { background: #6151a6; }
+#more-settings .prefs-chevron { color: var(--muted); justify-self: end; }
+#more-settings .prefs-body { border-top: 1px solid var(--prefs-rule); animation: none; }
+#more-settings .prefs-body .settings-card {
+  gap: 0;
+  padding: 5px var(--prefs-pad) 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+#more-settings .prefs-body .settings-card + .settings-card {
+  padding-top: 13px;
+  border-top: 1px solid var(--prefs-rule);
+}
+#more-settings .prefs-body .settings-toggle {
+  min-height: 48px;
+  padding-block: 9px;
+  align-items: center;
+  gap: 12px;
+}
+#more-settings .prefs-body .settings-toggle + .settings-toggle { border-top: 1px solid var(--prefs-rule); }
+#more-settings .prefs-body .settings-toggle strong { font-size: 15px; line-height: 1.25; }
+#more-settings .prefs-body .settings-toggle small { color: var(--muted); font-size: 13px; line-height: 1.34; }
+#more-settings .prefs-body .field-label { margin: 10px 0 5px; font-size: 14px; line-height: 1.35; }
+#more-settings .prefs-body .form-grid { min-width: 0; gap: 0 10px; }
+#more-settings .prefs-body .form-grid + .settings-toggle { margin-top: 9px; }
+#more-settings .prefs-body :is(input[type="time"], input[type="date"], input[type="number"], select) { font-variant-numeric: tabular-nums; }
+#more-settings .prefs-body .settings-footnote { margin: 9px 0 5px; font-size: 13px; line-height: 1.45; }
+#more-settings .prefs-body .settings-title { min-height: 44px; margin-block: 4px 8px; }
+#more-settings .prefs-body .settings-title strong { font-size: 16px; }
+#more-settings .prefs-body .settings-title span:not(.sync-indicator) { font-size: 13px; line-height: 1.35; }
+#more-settings .prefs-body :is(.sync-retry,.text-action,.backup-import) {
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 12px;
+  white-space: normal;
+}
+#more-settings .prefs-body .backup-import { justify-content: flex-start; margin-top: 5px; }
+#more-settings .prefs-empty { display: grid; justify-items: start; gap: 10px; padding: 18px; }
+#more-settings .prefs-empty p { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+#more-settings .prefs-empty > svg { color: var(--muted); }
+#more-settings .prefs-empty button { min-height: 44px; }
+#more-settings .prefs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Quick scheme control stays in the grouped menu. Detailed styling is opt-in. */
+#more-settings .settings-card.prism-studio { padding: 0; gap: 0; animation: none; }
+#more-settings .prism-studio-heading {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 11px var(--prefs-pad) 8px;
+}
+#more-settings .prism-studio .prism-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--prefs-quiet);
+  border-radius: 13px;
+  box-shadow: none;
+}
+#more-settings .prism-studio :is(.prism-scheme,.prism-studio-tabs) {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-inline: var(--prefs-pad);
+}
+#more-settings .prism-studio .prism-options button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 7px;
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: transparent;
+}
+#more-settings .prism-studio .prism-options button[aria-pressed=true] {
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--prefs-rule);
+  font-weight: 680;
+}
+#more-settings .prism-editor-toggle {
+  display: grid;
+  grid-template-columns: 20px minmax(0,1fr) 16px;
+  align-items: center;
+  text-align: start;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 9px var(--prefs-pad);
+  min-height: 56px;
+  border: 0;
+  border-top: 1px solid var(--prefs-rule);
+  border-radius: 0 0 20px 20px;
+  background: transparent;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+#more-settings .prism-editor-toggle[aria-expanded=true] { border-radius: 0; }
+#more-settings .prism-editor-toggle:focus-visible { outline-offset: -3px; }
+#more-settings .prism-editor-toggle strong { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
+#more-settings .prism-editor-toggle small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.25; color: var(--muted); }
+#more-settings .prism-editor-toggle > svg:last-child { transform: rotate(-90deg); color: var(--muted); }
+#more-settings .prism-editor-toggle[aria-expanded=true] > svg:last-child { transform: none; }
+#more-settings .prism-editor-body { display: grid; gap: 11px; padding: 3px var(--prefs-pad) 8px; min-width: 0; }
+#more-settings .prism-editor-body .prism-studio-tabs { margin: 0; }
+#more-settings .prism-editor-body .prism-sample {
+  grid-template-columns: minmax(0,1fr) 49px;
+  gap: 8px 11px;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+#more-settings .prism-sample small { font-size: 12px; letter-spacing: 0; }
+#more-settings .prism-sample > div:first-child > span { font-size: 13px; font-variant-numeric: tabular-nums; }
+#more-settings .prism-sample[data-text="large"] > div:first-child > span { font-size: 15px; }
+#more-settings .prism-sample-orbit { font-size: 12px; font-variant-numeric: tabular-nums; }
+#more-settings .prism-sample-dock { border: 0; border-radius: 10px; }
+#more-settings .prism-sample-dock span { border-radius: 8px; font-size: 10px; }
+#more-settings .prism-editor-body .prism-control {
+  gap: 7px;
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--prefs-rule);
+}
+#more-settings .prism-control > strong { font-size: 15px; line-height: 1.25; font-weight: 650; }
+#more-settings .prism-presets { gap: 7px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+#more-settings .prism-presets button {
+  border-radius: 11px;
+  padding: 5px;
+  font-size: 13px;
+  min-height: 60px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  border-color: var(--prefs-rule);
+}
+#more-settings .prism-presets button[aria-pressed=true] {
+  color: var(--ink);
+  border-color: var(--accent-strong);
+  background: var(--prefs-pressed);
+  font-weight: 680;
+}
+#more-settings .prism-swatches { gap: 3px; }
+#more-settings .prism-swatches button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  outline: 0;
+  background: none;
+}
+#more-settings .prism-swatches button i {
+  display: block;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--prefs-rule);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+#more-settings .prism-swatches button[aria-pressed=true] { border-color: var(--accent-strong); }
+#more-settings .prism-swatches button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#more-settings .prism-swatches label { gap: 6px; padding-inline: 4px; font-size: 13px; min-height: 44px; }
+#more-settings .prism-swatches input { width: 44px; height: 44px; }
+#more-settings .prism-pin-list { gap: 0; }
+#more-settings .prism-pin-list > div { min-height: 48px; }
+#more-settings .prism-pin-list > div + div { border-top: 1px solid var(--prefs-rule); }
+#more-settings .prism-pin-list label { min-height: 44px; font-size: 14px; }
+#more-settings .prism-pin-list button { width: 44px; min-height: 44px; margin-inline-start: 2px; border: 0; border-radius: 11px; background: var(--prefs-quiet); }
+#more-settings .prism-mode-list { gap: 0; }
+#more-settings .prism-mode-list button {
+  min-height: 58px;
+  padding: 9px 3px;
+  border: 0;
+  border-bottom: 1px solid var(--prefs-rule);
+  border-radius: 0;
+  background: none;
+}
+#more-settings .prism-mode-list button[aria-pressed=true] { color: var(--accent-strong); }
+#more-settings .prism-mode-list strong { font-size: 15px; line-height: 1.25; }
+#more-settings .prism-mode-list small { font-size: 13px; line-height: 1.35; }
+#more-settings .prism-mode-list button svg { flex: 0 0 auto; }
+#more-settings .prism-theme-files { justify-content: space-between; gap: 3px 8px; border-top: 1px solid var(--prefs-rule); }
+#more-settings .prism-theme-files .text-action, #more-settings .prism-import { font-size: 13px; }
+#more-settings .prism-apply-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 9px var(--prefs-pad) 11px;
+  border-top: 1px solid var(--prefs-rule);
+}
+#more-settings .prism-apply-status { flex: 1 1 115px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+#more-settings .prism-apply-row .primary-button { min-height: 44px; margin-inline-start: auto; font-size: 14px; }
+@media (max-width: 400px) {
+  #more-settings .prefs-list summary {
+    grid-template-columns: 34px minmax(0,1fr) 16px;
+    grid-template-areas: "icon title chevron" "icon value chevron";
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  #more-settings .prefs-list .prefs-icon { grid-area: icon; }
+  #more-settings .prefs-title { grid-area: title; align-self: end; }
+  #more-settings .prefs-list .prefs-value { grid-area: value; align-self: start; text-align: start; }
+  #more-settings .prefs-chevron { grid-area: chevron; }
+}
+@media (max-width: 350px) {
+  #more-settings .prism-presets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #more-settings .prism-studio .prism-options button { padding-inline: 5px; }
+  #more-settings .prism-theme-files { justify-content: flex-start; }
+}
+@media (forced-colors: active) {
+  #more-settings .prism-options button[aria-pressed=true],
+  #more-settings .prism-swatches button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #more-settings *,
+  #more-settings *::before,
+  #more-settings *::after { animation: none; transition: none; }
+}
+
+/* The in-app large text preference must win over the compact settings styles.
+ * Side values yield a line rather than squeezing the Russian section title. */
+.app-shell[data-prism-text=large] #more-settings :is(.prefs-title,.prism-studio-heading h2,.settings-title strong) {
+  font-size: max(18px, 1.125rem);
+  line-height: 1.28;
+}
+.app-shell[data-prism-text=large] #more-settings :is(.prefs-value,.settings-toggle small,.settings-footnote,.prism-editor-toggle small,.prism-control small) {
+  font-size: max(15px, .9375rem);
+  line-height: 1.34;
+}
+.app-shell[data-prism-text=large] #more-settings :is(.settings-toggle strong,.prism-editor-toggle strong,.prism-control > strong,.prism-mode-list strong,.field-label) {
+  font-size: max(17px, 1.0625rem);
+  line-height: 1.34;
+}
+.app-shell[data-prism-text=large] #more-settings :is(.prism-options button,.prefs-body .text-action,.prefs-body .sync-retry,.prefs-body .backup-import) {
+  font-size: max(15px, .9375rem);
+}
+@media (max-width: 390px) {
+  .app-shell[data-prism-text=large] #more-settings .prefs-list summary {
+    grid-template-columns: 34px minmax(0,1fr) 16px;
+    column-gap: 9px;
+    row-gap: 3px;
+  }
+  .app-shell[data-prism-text=large] #more-settings .prefs-list summary .prefs-icon { grid-area: 1 / 1 / 3 / 2; }
+  .app-shell[data-prism-text=large] #more-settings .prefs-list summary .prefs-title { grid-area: 1 / 2; }
+  .app-shell[data-prism-text=large] #more-settings .prefs-list summary .prefs-value { grid-area: 2 / 2; text-align: start; }
+  .app-shell[data-prism-text=large] #more-settings .prefs-list summary .prefs-chevron { grid-area: 1 / 3 / 3 / 4; }
+  .app-shell[data-prism-text=large] #more-settings .prefs-body .form-grid { grid-template-columns: minmax(0,1fr); }
+}
