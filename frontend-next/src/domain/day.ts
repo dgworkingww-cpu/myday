@@ -7,6 +7,7 @@ export type DayEntry = {
   start?: string;
   end?: string;
   carriedOver?: boolean;
+  source?: {kind: "study" | "work" | "event" | "task"; id: string; date: string};
 };
 
 function clockMinutes(value?: string) {
