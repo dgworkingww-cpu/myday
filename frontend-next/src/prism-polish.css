@@ -1,0 +1,207 @@
+/* Prism v3: one silhouette for a group, smaller nested radii, glass only over content. */
+.app-shell {
+  --prism-r-hero: clamp(29px, 8vw, 42px);
+  --prism-r-group: clamp(23px, 6.8vw, 30px);
+  --prism-r-control: 16px;
+  --prism-r-pill: 999px;
+  --prism-edge: color-mix(in srgb, var(--line) 75%, transparent);
+  --prism-top-light: color-mix(in srgb, var(--surface-raised) 64%, transparent);
+  --prism-lift: 0 1px 2px #15173e0a, 0 8px 26px #15173e0a;
+  --prism-release: cubic-bezier(.18,.75,.22,1);
+}
+
+.app-shell[data-tab=today] .page-heading {
+  border-radius: var(--prism-r-hero);
+  padding: clamp(14px, 4.5vw, 28px);
+  box-shadow: inset 0 0 0 1px var(--hero-ring), var(--prism-lift);
+}
+.app-shell .prism-next {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: calc(var(--prism-r-hero) - 12px);
+  border-color: color-mix(in srgb, var(--line) 40%, transparent);
+  background: radial-gradient(ellipse at 91% 50%, var(--accent-soft), transparent 68%),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: inset 0 1px 0 var(--prism-top-light);
+}
+.app-shell .prism-next-orb { width: clamp(49px, 15vw, 62px); height: auto; aspect-ratio: 1; border-width: 3px; }
+.app-shell .page-heading h1 { line-height: 1.07; }
+.app-shell .page-heading .date-label { letter-spacing: 0; }
+.app-shell .section-heading { align-items: center; }
+.app-shell .section-heading :is(h2,h3) { line-height: 1.2; text-wrap: pretty; }
+
+.app-shell :is(.task-list,.settings-card,.calendar-card,.prism-week-card,.quiet-empty,.empty-panel,.disclosure,.subject-row,.schedule-entry,.day-timeline,.study-banner,.prism-sample),
+.app-shell .more-home .quick-tools {
+  border-radius: var(--prism-r-group);
+}
+.app-shell :is(.task-list,.calendar-card,.prism-week-card,.day-timeline,.settings-browser .settings-card,.more-home .quick-tools) {
+  box-shadow: inset 0 0 0 1px var(--prism-edge), var(--prism-lift);
+}
+.app-shell .task-list { padding-inline: clamp(5px, 2vw, 12px); }
+.app-shell .task-list > :is(.task-card,.event-row) { border-radius: 0; }
+.app-shell .day-timeline { padding-inline: clamp(10px, 3.2vw, 17px); }
+.app-shell .timeline-item[data-status=current] .timeline-icon { box-shadow: inset 0 0 0 1px var(--prism-edge); }
+.app-shell .prism-grid-date b { border-radius: var(--prism-r-pill); }
+.app-shell .prism-grid-block { border-radius: 8px; }
+.app-shell .prism-grid-day:first-child { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+.app-shell .prism-grid-day:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+
+.app-shell :is(.filter-row,.schedule-space-switch,.week-filter,.prism-studio-tabs,.primary-button,.modal-submit,.sync-retry,.week-reset,.study-banner .text-action) {
+  border-radius: var(--prism-r-pill);
+}
+.app-shell :is(.filter-row,.schedule-space-switch,.week-filter,.prism-studio-tabs) > button { border-radius: var(--prism-r-pill); }
+.app-shell .topbar :is(.add-button,.icon-button) { border-radius: var(--prism-r-pill); }
+.app-shell .icon-button[aria-pressed=true] { color: var(--accent-strong); background: var(--accent-soft); }
+.app-shell :is(.prism-options button,.prism-slots button,.prism-mode-list button,.prism-pin-list button,.text-field,.date-time-frame,.settings-links button,.theme-option) {
+  border-radius: var(--prism-r-control);
+}
+.app-shell :is(.timeline-icon,.feature-tile-icon,.settings-icon) { border-radius: 38%; }
+.app-shell .prism-sample-dock, .app-shell .prism-sample-dock span { border-radius: var(--prism-r-pill); }
+
+.app-shell .week-days {
+  --week-pad: 5px;
+  position: relative; isolation: isolate;
+  grid-template-columns: repeat(7,minmax(0,1fr)); gap: 0;
+  padding: var(--week-pad);
+  border-radius: var(--prism-r-pill);
+  background: color-mix(in srgb,var(--surface) 94%,var(--accent-soft));
+  box-shadow: inset 0 0 0 1px var(--prism-edge);
+}
+.app-shell .week-days button { z-index: 1; border-radius: var(--prism-r-pill); }
+.app-shell .week-days button[aria-pressed=true] { background: transparent; color: var(--accent-strong); }
+.app-shell .week-days button[aria-pressed=true] strong { color: inherit; }
+.app-shell .week-days button[aria-pressed=true] b { background: currentColor; }
+.app-shell .week-days button[aria-current="date"]:not([aria-pressed=true]) { background: transparent; }
+.app-shell .prism-week-selection {
+  position: absolute; z-index: 0; inset: var(--week-pad); pointer-events: none;
+}
+.app-shell .prism-week-selection > div {
+  inline-size: calc(100% / 7);
+  block-size: 100%;
+  border-radius: var(--prism-r-pill);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent) 19%,transparent);
+  transform: translateX(calc(100% * var(--prism-week-index)));
+}
+.app-shell .week-days button[aria-pressed=true] :is(strong,b) { animation: none; }
+.app-shell .week-days button:focus-visible { outline-offset: -3px; }
+
+.app-shell .prism-nav { border-radius: var(--prism-r-pill); padding-inline: 5px; }
+.app-shell .prism-nav .prism-nav-lens { border-radius: var(--prism-r-pill); }
+.app-shell .prism-nav .nav-item { border-radius: var(--prism-r-pill); }
+.app-shell .completion-toast { border-radius: var(--prism-r-pill); }
+.app-shell :is(.task-modal,.search-modal,.prism-sheet) { border-radius: clamp(28px,8vw,38px); }
+.app-shell .modal-backdrop {
+  --prism-modal-top-padding: max(10px, calc(var(--prism-safe-top, 0px) - var(--prism-sheet-top, 0px)));
+  inset-block: var(--prism-sheet-top, 0px) var(--prism-sheet-bottom, 0px);
+  padding-block-start: var(--prism-modal-top-padding);
+  padding-inline-start: max(10px, env(safe-area-inset-left, 0px), var(--prism-tg-left, 0px));
+  padding-inline-end: max(10px, env(safe-area-inset-right, 0px), var(--prism-tg-right, 0px));
+  background: #10152a5c; backdrop-filter: none; -webkit-backdrop-filter:none;
+}
+.app-shell .modal-backdrop > :is(.task-modal,.search-modal,.prism-sheet) {
+  max-height: min(100%, 88dvh, calc(var(--tg-viewport-stable-height, 100dvh) - 24px));
+}
+.app-shell .modal-backdrop > .search-modal {
+  --prism-search-lead: max(0px, calc(min(15vh, 100px) - var(--prism-modal-top-padding) - var(--prism-sheet-top, 0px)));
+  margin-block-start: var(--prism-search-lead);
+  max-height: min(calc(100% - var(--prism-search-lead)), 88dvh);
+}
+.app-shell :is(.task-modal,.search-modal) .modal-head { margin-bottom: 4px; }
+
+@media (max-width: 370px) {
+  .app-shell .week-days { --week-pad: 3px; }
+  .app-shell .week-days button { height: 57px; gap: 3px; }
+  .app-shell .week-days span { font-size: 11px; }
+  .app-shell .prism-next { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell:not([data-prism-motion=off]) .prism-week-selection > div {
+    transition: transform 230ms var(--prism-release);
+  }
+  .app-shell:not([data-prism-motion=off]) .week-days:not([data-prism-pan=true]) {
+    transition: transform 190ms var(--prism-release);
+  }
+  .app-shell:not([data-prism-motion=off]) :is(.topbar button,.prism-pressable,.feature-tile,.settings-links button,.prism-options button,.task-check,.schedule-day,.calendar-day) {
+    transition: scale 210ms var(--prism-release),color 140ms ease,background-color 140ms ease;
+  }
+  .app-shell:not([data-prism-motion=off]) :is(.topbar button,.prism-pressable,.feature-tile,.settings-links button,.prism-options button,.task-check,.schedule-day,.calendar-day):active:not(:disabled) {
+    scale: .965;
+    transition-duration: 85ms;
+  }
+  /* Page motion already belongs to one route transition, not every row. */
+  .app-shell .content-panel :is(.timeline-item,.feature-tile,.settings-card,.task-card .task-check),
+  .app-shell .page-heading .day-meter {
+    animation: none;
+  }
+  .app-shell .prism-next[data-motion=auto] .prism-next-orb {
+    animation: prism-orb-rise 370ms var(--prism-release) both;
+  }
+  @keyframes prism-orb-rise {
+    from {opacity:.68;transform:scale(.92)}
+    to {opacity:1;transform:scale(1)}
+  }
+}
+
+/* On wide screens the column is a layout, not another card around the list. */
+@media (min-width: 760px) {
+  .app-shell .today-screen > section {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .app-shell .today-screen > section > .section-heading { padding-inline: 5px; }
+  .app-shell .home-week .week-controls { margin-inline: 3px; }
+}
+
+/* Bright custom fills in the dark theme need their computed foreground. */
+.app-shell .timeline-item[data-status=current] .timeline-status,
+.app-shell .settings-links button[aria-pressed=true],
+.app-shell .deadline-picks [aria-pressed=true],
+.app-shell .schedule-day.active {
+  color: var(--prism-on-action);
+}
+
+/* Let titles and form controls reflow in large text mode without stretching
+ * the seven-day grid. The agenda is the readable alternative to tiny blocks. */
+.app-shell[data-prism-text=large] :is(.timeline-copy strong,.schedule-entry-copy strong,.task-title,.agenda-row .agenda-copy strong) {
+  font-size: max(18px, 1.125rem);
+  line-height: 1.3;
+}
+.app-shell[data-prism-text=large] :is(.timeline-detail,.agenda-row .agenda-copy span,.schedule-entry-copy span,.task-meta) {
+  font-size: max(15px, .9375rem);
+  line-height: 1.38;
+}
+.app-shell[data-prism-text=large] .task-modal :is(.field-label,.modal-hint) { font-size: max(15px, .9375rem); line-height: 1.4; }
+@media (max-width: 390px) {
+  .app-shell[data-prism-text=large] .task-modal .form-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+.app-shell .prism-time-feedback { color: var(--muted); font-size: .9rem; line-height: 1.4; margin: 3px 0 0; }
+.app-shell .prism-time-feedback:empty { margin: 0; }
+.app-shell .prism-time-error { color: var(--danger); }
+.app-shell .text-field[aria-invalid=true] { border-color: var(--danger); }
+
+.app-shell .prism-storage-warning {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--danger);
+  border-radius: var(--prism-r-control);
+  padding: 8px 11px;
+  margin: 0 0 10px;
+  font-size: .94rem;
+  line-height: 1.4;
+}
+
+.app-shell .prism-search-query { position: relative; }
+.app-shell .prism-search-query .text-field { padding-inline-end: 48px; }
+.app-shell .prism-search-query .quiet-icon {
+  position: absolute; inset-block-start: 50%; inset-inline-end: 2px;
+  transform: translateY(-50%);
+  min-inline-size: 44px; min-block-size: 44px;
+}
+.app-shell .search-results strong { font-size: max(14px, .875rem); line-height: 1.3; }
+.app-shell .search-results :is(small,p) { font-size: max(12px, .75rem); line-height: 1.35; }
+.app-shell[data-prism-text=large] .search-results strong { font-size: max(16px, 1rem); }
