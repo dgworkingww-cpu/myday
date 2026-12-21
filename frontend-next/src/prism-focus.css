@@ -1,0 +1,23 @@
+.app-shell .prism-focus-surface{width:min(100%,440px);display:grid;gap:16px;padding-inline:clamp(14px,4vw,22px);color:var(--ink);text-align:start}
+.app-shell .prism-focus-surface .modal-grabber{margin-bottom:-9px}
+.app-shell .prism-focus-surface .prism-focus-header{margin:0;align-items:center}
+.app-shell .prism-focus-header h2{font-size:24px;letter-spacing:-.025em}
+.app-shell .prism-focus-header>button{width:44px;height:44px}
+.prism-focus-display{display:grid;gap:15px;min-width:0;padding:clamp(14px,4vw,20px);border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 96%,var(--action))}
+.prism-focus-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:580;color:var(--muted)}
+.prism-focus-digits{display:flex;justify-content:center;align-items:baseline;color:var(--ink);font-size:clamp(44px,18vw,76px);font-weight:570;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.065em;line-height:1.03;padding-block:4px 6px}
+.prism-focus-colon{color:var(--muted);margin-inline:.04em .07em}
+.prism-focus-track{background:var(--line);height:4px;overflow:hidden;border-radius:99px}
+.prism-focus-track>span{display:block;height:100%;border-radius:inherit;background-color:var(--action)}
+.prism-focus-context{display:grid;gap:3px;min-width:0;padding-inline:2px}
+.prism-focus-context>span,.prism-focus-hint{color:var(--muted);font-size:13px;line-height:1.4}
+.prism-focus-context>strong{color:var(--ink);font-size:16px;line-height:1.35;font-weight:640;overflow-wrap:anywhere}
+.prism-focus-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.app-shell .prism-focus-actions>button{min-height:46px;min-width:0;display:flex;justify-content:center;align-items:center;gap:7px;padding-inline:11px;border-radius:15px;font-size:14px;white-space:normal}
+.app-shell .prism-focus-actions .primary-button{background:var(--action);color:var(--prism-on-action,#fff)}
+.prism-focus-reset{border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.prism-focus-reset:disabled{opacity:.58;cursor:default}
+.prism-focus-hint{margin:-4px 0 0;padding-inline:2px}
+@media(min-width:760px){.app-shell .prism-focus-surface{padding-inline:23px}}
+@media(max-width:360px),(max-height:560px){.app-shell .prism-focus-surface{gap:12px}.prism-focus-display{gap:11px}}
+@media(forced-colors:active){.prism-focus-track{outline:1px solid CanvasText}.prism-focus-track>span{background:Highlight;forced-color-adjust:none}}
