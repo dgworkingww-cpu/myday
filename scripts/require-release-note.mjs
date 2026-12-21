@@ -50,6 +50,24 @@ if (!meaningfulRuntimeChanged.length) {
   process.exit(0);
 }
 
+// A Mini App-only release must not deploy the backend just to publish notes.
+const frontendNote = /^docs\/releases\/myday-\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/;
+const frontendOnly = changed.every((file) => file.startsWith("frontend-next/")
+  || frontendNote.test(file) || file === "scripts/require-release-note.mjs")
+  && meaningfulRuntimeChanged.every((file) => file.startsWith("frontend-next/"));
+if (frontendOnly) {
+  const newFiles = execFileSync("git", ["diff", "--name-only", "--diff-filter=A", base, head, "--", "docs/releases"], { encoding: "utf8" })
+    .split(/\r?\n/).filter(Boolean);
+  const notices = newFiles.filter((file) => frontendNote.test(file));
+  if (notices.length === 1) {
+    const note = fs.readFileSync(notices[0], "utf8").trim();
+    if (/^# .+\r?\n/.test(note) && note.split(/\r?\n/).some((line) => /^- .{10,}/.test(line)) && note.length <= 1350) {
+      console.log("User-facing Markdown release notes found for this Mini App-only release.");
+      process.exit(0);
+    }
+  }
+}
+
 const addedMigrations = execFileSync("git", ["diff", "--name-only", "--diff-filter=A", base, head, "--", "supabase/migrations/*.sql"], { encoding: "utf8" })
   .split(/\r?\n/).filter(Boolean);
 const releaseInsert = /insert\s+into\s+public\.myday_release_updates\s*\(\s*release_id\s*,\s*title\s*,\s*message\s*\)\s*values\s*\(\s*'[^']+'\s*,\s*'((?:''|[^'])*)'\s*,\s*'((?:''|[^'])*)'/is;
