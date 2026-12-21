@@ -1,0 +1,9 @@
+.app-shell .prism-planning .prism-planning-date { margin-block: 10px 0; }
+.app-shell .prism-planning .prism-plan-summary { margin-block: 8px; }
+.app-shell .prism-planning .prism-current-slot { display:flex; align-items:flex-start; gap:7px; }
+.app-shell .prism-planning .prism-current-slot svg { flex:none; margin-top:1px; }
+.app-shell .prism-planning .prism-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.app-shell .prism-planning .prism-slots button { padding:9px 10px; min-height:52px; }
+.app-shell .prism-planning .prism-slots strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.app-shell .prism-no-slot { border-block:1px solid var(--line); padding-block:8px; margin-block:8px; }
+.app-shell .prism-no-slot button { display:inline-flex; gap:6px; align-items:center; min-height:44px; margin-block:4px; }
