@@ -74,7 +74,7 @@ test("stores a repeating work shift only in the selected weekday bucket", () => 
   assert.equal(workForDate(next, "2026-12-10").length, 1);
 });
 
-import { addStudyLesson, removeStudyLesson } from "../src/domain/schedule.ts";
+import { addStudyLesson, removeStudyLesson, studyCycleLessonsForDate } from "../src/domain/schedule.ts";
 
 test("writes a lesson into the active date-based schedule bucket", () => {
   const profile = createEmptyProfile();
@@ -224,4 +224,27 @@ test("keeps local note deletions and concurrent Telegram notes", () => {
   const remote = { ...base, inbox: [bot, existing, legacy] };
   const localProfile = { ...base, inbox: [local] };
   assert.deepEqual(mergeProfileChanges(remote, localProfile, base).inbox, [local, bot]);
+});
+
+test("cycle week display, add and remove agree across local daylight saving", () => {
+  const priorTZ = process.env.TZ;
+  try {
+    process.env.TZ = "America/New_York";
+    const a = new Date("2027-03-08T12:00:00"), b = new Date("2027-03-15T12:00:00");
+    assert.equal((b.getTime() - a.getTime()) / 3600000, 167);
+    const first = {id:"one",subj:"Неделя 1",s:"08:00",e:"08:45"};
+    const second = {id:"two",subj:"Неделя 2",s:"09:00",e:"09:45"};
+    const extra = {id:"new",subj:"Новая пара",s:"10:00",e:"10:45"};
+    const base=normalizeProfile({scheduleConfig:{studyMode:"cycle",cycleWeeks:3,cycleAnchor:"2027-03-08"},sched:{cycle:{0:{1:[first]},1:{1:[second]}}}});
+    assert.deepEqual(studyCycleLessonsForDate(base,"2027-03-08"),[first]);
+    assert.deepEqual(studyCycleLessonsForDate(base,"2027-03-15"),[second]);
+    const added=addStudyLesson(base,"2027-03-15","odd",extra);
+    assert.deepEqual(studyCycleLessonsForDate(added,"2027-03-15"),[second,extra]);
+    assert.deepEqual(studyCycleLessonsForDate(added,"2027-03-08"),[first]);
+    const removed=removeStudyLesson(added,"2027-03-15","odd",extra.id);
+    assert.deepEqual(studyCycleLessonsForDate(removed,"2027-03-15"),[second]);
+  } finally {
+    if (priorTZ === undefined) delete process.env.TZ;
+    else process.env.TZ = priorTZ;
+  }
 });
