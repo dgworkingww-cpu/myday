@@ -207,7 +207,7 @@ async function waitForServer(child) {
       throw new Error("Day timeline did not combine lessons and timed events: " + timelineText.join(" | "));
     }
     if (timelineTimes.join("|") !== [...timelineTimes].sort().join("|")) throw new Error("Mixed day schedule is not in chronological order: " + timelineTimes.join(", "));
-    const focus = page.locator(".day-focus");
+    const focus = page.locator(".prism-next");
     if (await focus.count()!==1 || !(await focus.innerText()).includes("Контрольная") || !(await focus.innerText()).includes("30 мин")) throw Error("Next appointment missing from day header");
     await focus.click();
     if (!await page.locator('.timeline-item[data-status=next]').evaluate(el=>el===document.activeElement)) throw Error("Appointment shortcut did not focus the next item");
@@ -232,16 +232,24 @@ async function waitForServer(child) {
     const lastDate = strip.locator("button").last();
     await lastDate.click();
     if(await selected.getAttribute("data-date")!==await lastDate.getAttribute("data-date")) throw Error("Cannot pick day by tapping");
+    await page.waitForFunction(() => {
+      const current = document.querySelector('.week-days button[aria-pressed=true]');
+      const indicator = document.querySelector('.prism-week-selection > div');
+      if (!current || !indicator) return false;
+      const a = current.getBoundingClientRect(), b = indicator.getBoundingClientRect();
+      return Math.abs(a.left - b.left) < 1 && Math.abs(a.width - b.width) < 1;
+    }, null, {timeout: 2000});
+
     if(await selected.getAttribute("data-date")!==todayKey) await page.locator(".week-reset").click();
     await page.getByRole("button",{name:"Следующая неделя",exact:true}).click();
-    if(await selected.getAttribute("data-date")!==plusWeek || await page.locator(".timeline-status, .day-focus").count()) throw Error("Week switch changed weekday or left live badges on future dates");
+    if(await selected.getAttribute("data-date")!==plusWeek || await page.locator(".timeline-status, .prism-next").count()) throw Error("Week switch changed weekday or left live badges on future dates");
     await page.locator(".add-button").click();
     if(await page.locator("#task-date").inputValue()!==plusWeek) throw Error("Task ignored selected date");
     await page.getByRole("dialog").getByRole("button",{name:"Закрыть"}).click();
     await page.getByRole("dialog").waitFor({state:"hidden"});
     await strip.evaluate(node=>{
       for(const [name,x] of [["pointerdown",60],["pointerup",180]])
-        node.dispatchEvent(new PointerEvent(name,{bubbles:true,pointerType:"touch",pointerId:1,clientX:x,clientY:20}));
+        node.dispatchEvent(new PointerEvent(name,{bubbles:true,pointerType:"touch",pointerId:1,isPrimary:true,button:0,clientX:x,clientY:20}));
     });
     if(await selected.getAttribute("data-date")!==todayKey) throw Error("Swipe failed");
     await page.getByRole("button",{name:"Предыдущая неделя",exact:true}).click();
@@ -496,9 +504,28 @@ async function waitForServer(child) {
 
     await page.locator(".bottom-nav .nav-item").nth(1).click();
     await checkCompactHeading();
-    await page.getByText("Теплотехника", { exact: true }).waitFor();
+    await page.locator(".plan-agenda").getByText("Теплотехника", { exact: true }).waitFor();
     await page.getByRole("button",{name:"Следующий день"}).click();
     await page.getByRole("button",{name:"Предыдущий день"}).click();
+    const calendarViews = page.getByRole("group", {name: "Вид календаря"});
+    await calendarViews.getByRole("button", {name:"Неделя",exact:true}).click();
+    const weekGrid = page.getByRole("region", {name:"Сетка недели"});
+    const gridDates = weekGrid.locator(".prism-grid-date");
+    if (await gridDates.count() !== 7 || !(await gridDates.last().innerText()).startsWith("Вс")) throw Error("Weekly calendar is missing Sunday or has an incorrect number of days");
+    const initialWeek = await weekGrid.locator("[aria-live=polite]").innerText();
+    await weekGrid.getByRole("button", { name: "Вперёд на неделю" }).click();
+    if (await weekGrid.locator("[aria-live=polite]").innerText() === initialWeek) throw Error("Weekly calendar did not advance");
+    await weekGrid.getByRole("button", { name: "Назад на неделю" }).click();
+    await gridDates.last().click();
+    if (await gridDates.last().getAttribute("aria-pressed") !== "true") throw Error("Sunday cannot be selected in the weekly grid");
+    await weekGrid.locator(".prism-grid-day").last().locator(".prism-grid-free").press("Enter");
+    const railDraft = page.getByRole("dialog", {name:"Новое событие"});
+    await railDraft.waitFor();
+    if (new Date((await railDraft.locator("#event-date").inputValue()) + "T12:00:00").getDay() !== 0 ||
+        await railDraft.locator("#event-time").inputValue() !== "12:00") throw Error("Weekly rail did not prefill the clicked date and time");
+    await page.keyboard.press("Escape");
+    await railDraft.waitFor({state:"hidden"});
+    await calendarViews.getByRole("button", {name:"Месяц",exact:true}).click();
     await page.getByRole("button", { name: "Следующий месяц" }).click();
     const nextMonthDay = page.locator(".calendar-day").first();
     await nextMonthDay.click();
@@ -518,6 +545,14 @@ async function waitForServer(child) {
     await page.locator("#event-end-time").fill("15:30");
     await page.getByRole("button", { name: "Сохранить изменения" }).click();
     await waitForCondition(() => remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test" && event.note === "Описание события" && event.endTime === "15:30"), "Calendar event editing did not synchronize");
+    const beforeQuickEdit = remoteData.events.find(event=>event.title === "Изменённое событие из React smoke test");
+    await calendarViews.getByRole("button", {name:"Неделя",exact:true}).click();
+    await weekGrid.locator('.prism-grid-block[title="Изменённое событие из React smoke test"]').click();
+    const quickEdit = page.getByRole("dialog",{name:"Редактировать событие"});
+    if (await quickEdit.locator("#event-time").inputValue()!=="14:30") throw Error("Week edit opened the wrong event");
+    await quickEdit.locator("#event-end-time").fill("");
+    await quickEdit.getByRole("button",{name:"Сохранить изменения"}).click();
+    await waitForCondition(()=>remoteData.events.some(event=>event.id===beforeQuickEdit.id&&event.note==="Описание события"&&!event.endTime),"Quick week edit could not clear end time without replacing the event");
     await page.getByRole("button", { name: "Поиск" }).click();
     await page.locator(".search-modal input").fill("Изменённое событие из React smoke test");
     await page.locator(".search-results button").click();
@@ -625,6 +660,7 @@ async function waitForServer(child) {
     const settingsTouchTargets = await page.locator("#more-settings .sync-retry, #more-settings .settings-toggle, #more-settings .backup-import").evaluateAll((nodes) => nodes.map((node) => { const r = node.getBoundingClientRect(); return { width: r.width, height: r.height }; }));
     if (settingsTouchTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Settings action touch target is smaller than 44px: " + JSON.stringify(settingsTouchTargets));
     await page.locator("#more-settings").getByRole("button", { name: "Тёмная" }).click();
+    await page.locator(".prism-studio").getByRole("button", { name: "Применить", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     for (const width of [320, 360, 390, 430, 768, 1024]) {
       await page.setViewportSize({ width, height: 844 });
@@ -632,6 +668,7 @@ async function waitForServer(child) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("#more-settings").getByRole("button", { name: "Светлая" }).click();
+    await page.locator(".prism-studio").getByRole("button", { name: "Применить", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
     const personalNotifications = page.locator("#more-settings .settings-toggle").filter({ hasText: "Личные задачи" }).locator("input[type=checkbox]");
     await personalNotifications.uncheck();
