@@ -1,0 +1,51 @@
+/* Keep the date between the arrows without shifting it when “Сегодня” appears. */
+.app-shell .week-controls {
+  grid-template-columns: 44px minmax(54px, 1fr) minmax(0, 3fr) minmax(54px, 1fr) 44px;
+  column-gap: 0;
+}
+.app-shell .week-controls > [aria-live] {
+  grid-column: 3;
+  text-align: center;
+  line-height: 1.3;
+}
+.app-shell .week-controls > .week-reset { grid-column: 4; }
+.app-shell .week-controls > :last-child { grid-column: 5; }
+
+/* These controls belong to both columns, not to the first content cell. */
+@media (min-width: 760px) {
+  .today-screen > .prism-quick-tools { grid-column: 1 / -1; }
+}
+
+/* Give the lesson name the first row; place its full-size action targets below. */
+@media (max-width: 370px) {
+  .app-shell .study-screen[data-space=study] .schedule-entry-copy {
+    flex-basis: calc(100% - 50px);
+  }
+  .app-shell .study-screen[data-space=study] .schedule-entry-copy + .quiet-icon {
+    margin-inline-start: auto;
+  }
+}
+
+/* Keep sheets within the same native and Telegram side gutters as the shell. */
+@media (max-width: 759px) {
+  .modal-backdrop {
+    padding-inline-start: max(10px, env(safe-area-inset-left, 0px), var(--prism-tg-left, 0px));
+    padding-inline-end: max(10px, env(safe-area-inset-right, 0px), var(--prism-tg-right, 0px));
+  }
+}
+
+/* Keep the seven-day grid primary. A tablet should not run it in a half-width column. */
+@media (min-width: 760px) and (max-width: 979px) {
+  .app-shell .plan-screen { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 980px) {
+  .app-shell .plan-screen {
+    grid-template-columns: minmax(0, 1.65fr) minmax(268px, 1fr);
+    grid-template-areas: "switch switch" "calendar agenda" "tools agenda";
+    row-gap: 14px;
+  }
+  .app-shell .plan-screen > .prism-calendar-view { grid-area: switch; }
+  .app-shell .plan-screen > :is(.prism-week-edit, .calendar-card) { grid-area: calendar; }
+  .app-shell .plan-screen > .prism-quick-tools { grid-area: tools; }
+  .app-shell .plan-screen > .plan-agenda { grid-area: agenda; }
+}

@@ -6,19 +6,30 @@ type SyncState = "loading" | "synced" | "local" | "syncing" | "error";
 const baseKey = () => getLocalProfileKey() + ":sync-base";
 const revisionKey = () => getLocalProfileKey() + ":sync-revision";
 
+const ephemeralMessage = "Браузер не сохраняет изменения. Скачай резервную копию перед закрытием.";
+function readCache(key: string) {
+  try { return window.localStorage.getItem(key); } catch { return null; }
+}
+function writeCache(key: string, value: string) {
+  try { window.localStorage.setItem(key,value); return true; } catch { return false; }
+}
+function cacheReadable() {
+  try { window.localStorage.getItem(getLocalProfileKey()); return true; } catch { return false; }
+}
+
 function readLocal(): MydayProfile {
   try {
-    const raw = localStorage.getItem(getLocalProfileKey());
+    const raw = readCache(getLocalProfileKey());
     if (raw) return normalizeProfile(JSON.parse(raw));
     // Preserve the pre-account-scoped cache as a migration source, never overwrite it.
-    const legacy = window.Telegram?.WebApp?.initDataUnsafe?.user?.id ? localStorage.getItem("myday2") : null;
+    const legacy = window.Telegram?.WebApp?.initDataUnsafe?.user?.id ? readCache("myday2") : null;
     return legacy ? normalizeProfile(JSON.parse(legacy)) : createEmptyProfile();
   } catch { return createEmptyProfile(); }
 }
 
 function readBase(): MydayProfile {
   try {
-    const raw = localStorage.getItem(baseKey());
+    const raw = readCache(baseKey());
     return raw ? normalizeProfile(JSON.parse(raw)) : createEmptyProfile();
   } catch { return createEmptyProfile(); }
 }
@@ -28,7 +39,9 @@ export function useProfile() {
   const [profile, setProfile] = useState<MydayProfile>(() => readLocal());
   const [syncState, setSyncState] = useState<SyncState>("loading");
   const [syncMessage, setSyncMessage] = useState("Загружаем твой профиль…");
-  const revision = useRef(Number(localStorage.getItem(revisionKey()) || 0));
+  const [cacheFailed, setCacheFailed] = useState(()=>!cacheReadable());
+  const lastCacheFailed=useRef(cacheFailed);
+  const revision = useRef(Number(readCache(revisionKey()) || 0));
   const baseProfile = useRef(readBase());
   const profileRef = useRef(profile);
   const dirty = useRef(false);
@@ -36,14 +49,16 @@ export function useProfile() {
   const timer = useRef<number | undefined>(undefined);
   const saving = useRef(false);
   const mounted = useRef(true);
-  const localExists = useRef(!!localStorage.getItem(getLocalProfileKey()) || !!(window.Telegram?.WebApp?.initDataUnsafe?.user?.id && localStorage.getItem("myday2")));
+  const localExists = useRef(!!readCache(getLocalProfileKey()) || !!(window.Telegram?.WebApp?.initDataUnsafe?.user?.id && readCache("myday2")));
 
   const persistLocal = useCallback((next: MydayProfile) => {
     profileRef.current = next;
     setProfile(next);
-    try { localStorage.setItem(getLocalProfileKey(), JSON.stringify(next)); }
-    catch {
-      setSyncMessage("Не удалось сохранить локальную копию. Освободи место в памяти браузера.");
+    const failed=!writeCache(getLocalProfileKey(),JSON.stringify(next));
+    lastCacheFailed.current=failed;
+    setCacheFailed(failed);
+    if(failed&&!isCloudAvailable()){
+      setSyncMessage(ephemeralMessage);
       setSyncState("error");
     }
   }, []);
@@ -51,8 +66,8 @@ export function useProfile() {
   const pushLatest = useCallback(async () => {
     if (!isCloudAvailable()) {
       dirty.current = false;
-      setSyncState("local");
-      setSyncMessage("Локально сохранено · открой через Telegram для синхронизации");
+      setSyncState(lastCacheFailed.current?"error":"local");
+      setSyncMessage(lastCacheFailed.current?ephemeralMessage:"Локально сохранено · открой через Telegram для синхронизации");
       return;
     }
     if (loading.current || saving.current || !dirty.current) return;
@@ -68,8 +83,8 @@ export function useProfile() {
           revision.current = nextRevision;
           baseProfile.current = snapshot;
           savedSnapshot = true;
-          localStorage.setItem(baseKey(), JSON.stringify(snapshot));
-          localStorage.setItem(revisionKey(), String(nextRevision));
+          writeCache(baseKey(), JSON.stringify(snapshot));
+          writeCache(revisionKey(), String(nextRevision));
           if (JSON.stringify(profileRef.current) === JSON.stringify(snapshot)) {
             dirty.current = false;
             if (mounted.current) {
@@ -86,8 +101,8 @@ export function useProfile() {
           const normalizedRemote = normalizeProfile(remote);
           const merged = mergeProfileChanges(normalizedRemote, profileRef.current, baseProfile.current);
           baseProfile.current = normalizedRemote;
-          localStorage.setItem(baseKey(), JSON.stringify(normalizedRemote));
-          localStorage.setItem(revisionKey(), String(revision.current));
+          writeCache(baseKey(), JSON.stringify(normalizedRemote));
+          writeCache(revisionKey(), String(revision.current));
           persistLocal(merged);
           dirty.current = true;
           if (attempt === 2) throw new Error("Не удалось завершить синхронизацию после трёх попыток");
@@ -129,8 +144,8 @@ export function useProfile() {
     if (loading.current || saving.current) return;
     if (!isCloudAvailable()) {
       if (!background) {
-        setSyncState("local");
-        setSyncMessage("Локальный режим · открой через Telegram для синхронизации");
+        setSyncState(lastCacheFailed.current?"error":"local");
+        setSyncMessage(lastCacheFailed.current?ephemeralMessage:"Локальный режим · открой через Telegram для синхронизации");
       }
       return;
     }
@@ -157,8 +172,8 @@ export function useProfile() {
 
       revision.current = remote.revision;
       baseProfile.current = remoteProfile;
-      localStorage.setItem(baseKey(), JSON.stringify(remoteProfile));
-      localStorage.setItem(revisionKey(), String(remote.revision));
+      writeCache(baseKey(), JSON.stringify(remoteProfile));
+      writeCache(revisionKey(), String(remote.revision));
       if (JSON.stringify(merged) !== JSON.stringify(localProfile) || !localExists.current) persistLocal(merged);
       dirty.current = JSON.stringify(merged) !== JSON.stringify(remoteProfile);
       pushAfterLoad = dirty.current;
@@ -208,5 +223,5 @@ export function useProfile() {
     };
   }, [pullLatest, pushLatest]);
 
-  return { profile, updateProfile, syncState, syncMessage, retrySync };
+  return { profile, updateProfile, syncState, syncMessage, retrySync, temporaryOnly:cacheFailed&&!isCloudAvailable() };
 }

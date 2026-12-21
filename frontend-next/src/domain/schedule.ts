@@ -99,6 +99,12 @@ function cycleIndex(profile: MydayProfile, date: string): number {
   return ((weeks % length) + length) % length;
 }
 
+/** The visible cycle and edit operations must use the same local calendar week.
+ *  Between two local Mondays there can be 167 or 169 elapsed hours across DST. */
+export function studyCycleLessonsForDate(profile: MydayProfile, date: string): MydayLesson[] {
+  return profile.sched.cycle[String(cycleIndex(profile, date))]?.[dayOf(date)] || [];
+}
+
 export function addStudyLesson(profile: MydayProfile, date: string, week: StudyWeekKey, lesson: MydayLesson): MydayProfile {
   const day = dayOf(date);
   const mode = String(profile.scheduleConfig.studyMode || "alternating");

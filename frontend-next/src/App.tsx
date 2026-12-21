@@ -1,16 +1,24 @@
 import HomeWeek from "./HomeWeek";
 import SettingsBrowser from "./SettingsBrowser";
+import PrismStudio from "./PrismStudio";
+import PrismWeek from "./PrismWeek";
+import PrismNav from "./PrismNav";
+import { PrismBackdrop, PrismFocusPanel, prismEaseOut, prismSheetMotion, type PrismTimerState } from "./PrismTools";
+import PrismPlanner from "./PrismPlanner";
+import { prismClock, prismFreeSlots, prismPlanDuration, prismPlannerHours, prismSlotOverlaps, readPrismSlot, timeFromMinute } from "./domain/prismSchedule";
+import { getPrismPrefs, prismColors, prismScheme, type PrismPrefs, type PrismScheme } from "./domain/prism";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useIsPresent } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
   GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
-  Sun, Moon, Laptop, X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil, ChevronDown,
+  X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil, ChevronDown,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
+import { useSystemReducedMotion } from "./hooks/useSystemReducedMotion";
 import { normalizeProfile } from "./types/profile";
 import type { MydayEvent, MydayLesson, MydayTask } from "./types/profile";
-import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, removeWorkShift, workForDate, type StudyWeekKey } from "./domain/schedule";
+import { addStudyLesson, addWorkShift, homeworkForReminders, removeStudyLesson, removeWorkShift, studyCycleLessonsForDate, workForDate, type StudyWeekKey } from "./domain/schedule";
 import { dayTimeline, isOvernight, type DayEntry } from "./domain/day";
 
 import DueChoices from "./DueChoices";
@@ -46,6 +54,7 @@ function scheduleCount(count:number, work:boolean) {
   const rule=pluralRu.select(count);
   return count+" "+(rule==="one"?forms.one:rule==="few"?forms.few:forms.many);
 }
+const inputTime = (value:unknown) => {const minute=prismClock(String(value??""));return minute===null?"":timeFromMinute(minute);};
 const durationText = (n:number) => [n>=60?Math.floor(n/60)+" ч":"",n%60?n%60+" мин":""].filter(Boolean).join(" ");
 const clockValue = (s?:string) => {
   if (!s || !/^([01]?\d|2[0-3]):[0-5]\d$/.test(s)) return Infinity;
@@ -90,12 +99,7 @@ function lessonsForDate(profile: ReturnType<typeof useProfile>["profile"], date:
   let base: Array<Record<string, unknown>> = [];
   if (mode === "fixed" || weekOverride === "fixed") base = [...(sched.fixed[day] || [])];
   else if (mode === "cycle") {
-    const anchor = String(profile.scheduleConfig.cycleAnchor || profile.settings.weekAnchor || weekStart(date));
-    const a = new Date(anchor + "T12:00:00"), b = new Date(weekStart(date) + "T12:00:00");
-    const weeks = Math.floor((b.getTime() - a.getTime()) / 604800000);
-    const length = Math.max(2, Math.min(4, Number(profile.scheduleConfig.cycleWeeks) || 2));
-    const index = ((weeks % length) + length) % length;
-    base = [...((sched.cycle[index] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
+    base = [...studyCycleLessonsForDate(profile, key)];
   } else if (mode === "dates") base = [...((sched.dates[key] as Record<string, typeof sched.odd[number]>)?.[day] || [])];
   else if (mode === "hybrid") base = [...(sched.fixed[day] || []), ...(sched[weekOverride === "odd" || weekOverride === "even" ? weekOverride : currentWeekType(profile, date)][day] || [])];
   else base = [...(sched[weekOverride === "odd" || weekOverride === "even" ? weekOverride : currentWeekType(profile, date)][day] || [])];
@@ -154,7 +158,7 @@ function useModalFocus(headingId: string | null) {
     const dialog = document.getElementById(headingId)?.closest<HTMLElement>('[role="dialog"]');
     if (!dialog) return;
     const opener = lastControl.current;
-    const initialField = dialog.querySelector<HTMLElement>("[data-initial-focus]");
+    const initialField = dialog.querySelector<HTMLElement>("[data-initial-focus]") || dialog.querySelector<HTMLElement>(modalFocusable);
     initialField?.focus({ preventScroll: true });
 
     function onKeyDown(event: KeyboardEvent) {
@@ -176,7 +180,17 @@ function useModalFocus(headingId: string | null) {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      queueMicrotask(() => opener?.focus({ preventScroll: true }));
+      queueMicrotask(() => {
+        if (document.querySelector(".main-content[inert]")) return;
+        const fallback = document.querySelector<HTMLElement>(".prism-grid-date[aria-pressed=true], .calendar-day[aria-pressed=true], .prism-nav [aria-current=page]");
+        const target = opener?.isConnected ? opener : fallback;
+        if(!target)return;
+        target.focus({preventScroll:true});
+        if(target.closest(".bottom-nav,.topbar"))return;
+        const bounds=target.getBoundingClientRect();
+        const dockTop=document.querySelector(".bottom-nav")?.getBoundingClientRect().top??window.innerHeight;
+        if(bounds.top<0||bounds.bottom>dockTop)target.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      });
     };
   }, [headingId]);
   return (event: { target: EventTarget }) => {
@@ -187,9 +201,26 @@ function useModalFocus(headingId: string | null) {
 }
 
 function App() {
-  const reduceMotion = useReducedMotion();
-  const { profile, updateProfile, syncState, syncMessage, retrySync } = useProfile();
-  const [activeTab, setActiveTab] = useState<TabId>("today");
+  const systemReduceMotion = useSystemReducedMotion();
+  const { profile, updateProfile, syncState, syncMessage, retrySync, temporaryOnly } = useProfile();
+  const prism = useMemo(() => getPrismPrefs(profile.settings.prism), [profile.settings.prism]);
+  const reduceMotion = prism.motion === "off" || Boolean(systemReduceMotion);
+  const [preferredDark, setPreferredDark] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>(()=>prism.start);
+  const [calendarView,setCalendarView] = useState<"week"|"month">("week");
+  const [planner,setPlanner]=useState<{date:string;taskId:string}|null>(null);
+  const [plannerFeedback,setPlannerFeedback]=useState("");
+  const [focusOpen,setFocusOpen]=useState(false);
+  const [focusClock,setFocusClock]=useState(Date.now);
+  const [focusTimer,setFocusTimer]=useState<PrismTimerState>({total:1500,remaining:1500,until:0,title:"Тихий блок"});
+  useEffect(()=>{
+    if(!focusOpen||focusTimer.until<=Date.now())return;
+    const tick=()=>{const now=Date.now();setFocusClock(now);if(now>=focusTimer.until)window.clearInterval(id);};
+    const id=window.setInterval(tick,250);
+    document.addEventListener("visibilitychange",tick);
+    return ()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);};
+  },[focusOpen,focusTimer.until]);
+  const visibleTabs = prism.tabs.map(id=>tabs.find(tab=>tab.id===id)!).map(tab=>tab.id==="study"&&prism.mode==="work"?{...tab,label:"Смены",Icon:BriefcaseBusiness}:tab);
   const [homeSelection, setHomeSelection] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [today, setToday] = useState(() => new Date());
@@ -221,11 +252,14 @@ function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [selectedDate, setSelectedDate] = useState(todayKey());
-  const [scheduleSpace, setScheduleSpace] = useState<"study" | "work">("study");
+  const [scheduleSpace, setScheduleSpace] = useState<"study" | "work">(()=>prism.mode==="work"?"work":"study");
   const [selectedScheduleDate, setSelectedScheduleDate] = useState(todayKey());
   const [scheduleWeek, setScheduleWeek] = useState<"auto" | StudyWeekKey>("auto");
   const [showScheduleForm, setShowScheduleForm] = useState(false);
   const [showEventForm, setShowEventForm] = useState(false);
+  const [eventDate, setEventDate] = useState(todayKey());
+  const [eventQuickTime, setEventQuickTime] = useState(false);
+  const [slotEdit,setSlotEdit]=useState<{id:string;date:string;start:string;end:string;title:string;kind:"task"|"work"|"read-work"}|null>(null);
   const [eventTitle, setEventTitle] = useState("");
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [eventTime, setEventTime] = useState("12:00");
@@ -253,16 +287,42 @@ function App() {
   const [exceptionLessonId, setExceptionLessonId] = useState<string | null>(null);
   const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [notificationPermission, setNotificationPermission] = useState(() => typeof Notification === "undefined" ? "unsupported" : Notification.permission);
-  const modalHeading = showScheduleForm ? "schedule-modal-title" : showSubjectForm ? "subject-modal-title"
+  const modalHeading = planner ? "prism-plan-title" : focusOpen ? "prism-focus-title" : slotEdit ? "prism-slot-edit-title" : showScheduleForm ? "schedule-modal-title" : showSubjectForm ? "subject-modal-title"
     : showHomeworkForm ? "homework-modal-title" : showEventForm ? "event-modal-title"
       : showTaskForm ? "task-modal-title" : searchOpen ? "search-modal-title" : null;
   const rememberModalOpener = useModalFocus(modalHeading);
-  const theme = String(profile.settings.theme || "auto");
+  const theme = prismScheme(profile.settings.theme);
+  const route: TabId | "settings" = settingsOpen ? "settings" : activeTab;
+  const previousRoute = useRef<TabId | "settings">(route);
+  const previous = previousRoute.current;
+  const tabIndex = (id: TabId) => {
+    const index = prism.tabs.indexOf(id);
+    return index >= 0 ? index : tabs.findIndex(tab => tab.id === id);
+  };
+  // Replace old content immediately. Only the new body moves, so controls,
+  // the header and the dock stay available even when a user changes tabs fast.
+  const routeEntry = reduceMotion || route === previous ? false
+    : route === "settings" || previous === "settings" ? {opacity:.85,y:route==="settings"?9:-6}
+    : {opacity:.85,x:tabIndex(route)>tabIndex(previous)?13:-13};
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, [activeTab, settingsOpen]);
+    previousRoute.current = route;
+    window.scrollTo({top:0,left:0,behavior:"instant"});
+  }, [route]);
   const day = dateKey(today);
   const tomorrow = dateKey(plusDays(today, 1));
+  const previousToday = useRef(day);
+  useLayoutEffect(() => {
+    const previous=previousToday.current;
+    if(previous===day)return;
+    previousToday.current=day;
+    // Follow Today only if the planner was already on Today. A manually
+    // browsed date and an open draft must remain independent of midnight.
+    if(selectedDate===previous){
+      setSelectedDate(day);
+      setCalendarMonth(new Date(today.getFullYear(),today.getMonth(),1));
+    }
+    if(!showScheduleForm)setSelectedScheduleDate(current=>current===previous?day:current);
+  },[day,selectedDate,showScheduleForm,today]);
   useEffect(() => {
     const refresh = () => setToday(new Date());
     const timer = window.setInterval(refresh, 15_000);
@@ -278,14 +338,22 @@ function App() {
     const telegram = webApp?.initData ? webApp : undefined;
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     const applyTheme = () => {
-      const telegramScheme = telegram?.colorScheme;
-      const resolved = theme === "auto" ? (telegramScheme || (systemTheme.matches ? "dark" : "light")) : theme;
-      document.documentElement.dataset.theme = resolved;
-      const color = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", color);
-      telegram?.setHeaderColor?.(color);
-      telegram?.setBackgroundColor?.(color);
-      telegram?.setBottomBarColor?.(color);
+      const automatic = telegram?.colorScheme || (systemTheme.matches ? "dark" : "light");
+      const dark = (theme === "auto" ? automatic : theme) === "dark";
+      setPreferredDark(automatic === "dark");
+      const root = document.documentElement;
+      const colors = prismColors(prism, dark);
+      root.dataset.theme = dark ? "dark" : "light";
+      for (const [name,color] of Object.entries({
+        bg:colors.bg, ink:colors.ink, muted:colors.muted, surface:colors.surface, "surface-raised":colors.raised,
+        accent:colors.accent, "accent-strong":colors.accent, "accent-soft":colors.soft, action:colors.action,
+        "prism-on-action":colors.onAction, "prism-grid-study":colors.gridStudy,
+        "prism-grid-event":colors.gridEvent, "prism-grid-work":colors.gridWork, haze:colors.surface, crest:colors.raw, sea:colors.soft,
+      })) root.style.setProperty("--"+name,color);
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", colors.bg);
+      for(const setColor of [telegram?.setHeaderColor,telegram?.setBackgroundColor,telegram?.setBottomBarColor]){
+        try {setColor?.call(telegram,colors.bg);} catch { /* Older Telegram versions can reject RGB overrides. */ }
+      }
     };
     applyTheme();
     telegram?.onEvent?.("themeChanged", applyTheme);
@@ -294,7 +362,7 @@ function App() {
       telegram?.offEvent?.("themeChanged", applyTheme);
       systemTheme.removeEventListener("change", applyTheme);
     };
-  }, [theme]);
+  }, [theme, prism]);
   useEffect(() => {
     if (typeof Notification === "undefined" || Notification.permission !== "granted" || profile.settings.notif === false) return;
     const deliver = (key: string, title: string, body: string) => {
@@ -358,8 +426,9 @@ function App() {
   const openTasks = tasks.filter((task) => task.status !== 2);
   const dashboard = profile.settings.dashboard as Record<string, boolean>;
   const dashboardOrder = Array.isArray(profile.settings.dashboardOrder) ? profile.settings.dashboardOrder : ["workShift", "habits", "notes"];
-  const workEntry = (shift: MydayLesson, carriedOver = false): DayEntry => ({
-    id: `work-${shift.id}-${carriedOver ? "yesterday" : day}`,
+  const workEntry = (shift: MydayLesson, date: string, carriedOver = false): DayEntry => ({
+    id: `work-${shift.id}-${date}`,
+    source: {kind:"work",id:shift.id,date},
     kind: "work",
     title: shift.subj || "Рабочая смена",
     label: "Работа",
@@ -373,10 +442,11 @@ function App() {
   const isToday = homeDay===day;
   const pickDate = (key:string)=>setHomeSelection(key===day?"":key);
   const homeTitle = isToday?"Сегодня":homeDay===tomorrow?"Завтра":homeDay===dateKey(plusDays(today,-1))?"Вчера":formatDate(homeDay);
-  const entriesFor = (date: Date, key: string): DayEntry[] => [
+  const entriesFor = (date: Date, key: string, includeWork = dashboard.workShift !== false, ignoreTask = ""): DayEntry[] => [
     ...lessonsForDate(profile, date).map((lesson, index): DayEntry => ({
       id: `study-${String(lesson.id || index)}`,
       kind: "study",
+      source: lesson.id ? {kind:"study",id:String(lesson.id),date:key} : undefined,
       title: String(lesson.subj || "Занятие"),
       label: "Занятие",
       detail: [lesson.room, lesson.teacher].filter(Boolean).join(" · "),
@@ -385,6 +455,7 @@ function App() {
     })),
     ...profile.events.filter((event) => event.date === key).map((event): DayEntry => ({
       id: `event-${event.id}`,
+      source: {kind:"event",id:event.id,date:key},
       kind: "event",
       title: event.title,
       label: event.type || "Событие",
@@ -392,9 +463,14 @@ function App() {
       start: event.time,
       end: event.endTime,
     })),
-    ...(dashboard.workShift === false ? [] : [
-      ...workForDate(profile, key).map((shift) => workEntry(shift)),
-      ...workForDate(profile, dateKey(plusDays(date, -1))).map((shift) => workEntry(shift, true)).filter(isOvernight),
+    ...openTasks.flatMap((task):DayEntry[]=>{
+      const slot=readPrismSlot(task.prismSlot);
+      if(!slot||task.id===ignoreTask||slot.date!==key)return [];
+      return [{id:"prism-slot-"+task.id,source:{kind:"task",id:task.id,date:key},kind:"event",label:"Блок задачи",title:task.title,start:slot.start,end:slot.end,detail:task.due?"Срок · "+dueLabel(task.due):undefined}];
+    }),
+    ...(!includeWork ? [] : [
+      ...workForDate(profile, key).map((shift) => workEntry(shift,key)),
+      ...workForDate(profile, dateKey(plusDays(date, -1))).map((shift) => workEntry(shift,dateKey(plusDays(date,-1)),true)).filter(isOvernight),
     ]),
   ];
   const timeline = activeTab === "today" ? dayTimeline(entriesFor(homeDate,homeDay),today)
@@ -416,6 +492,68 @@ function App() {
   const totalToday = todayTasks.length + completedToday;
   const upcomingTasks = openTasks.filter((task) => isToday && profile.settings.homeUpcoming !== false && task.due && task.due > day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 3);
+  const planCandidates = useMemo(()=>profile.tasks.filter(t=>t.status!==2)
+    .sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999") || Number(b.prio||0)-Number(a.prio||0)),[profile.tasks]);
+  const plannedTask=planner?planCandidates.find(t=>t.id===planner.taskId):undefined;
+  const getPlanOptions=(date:string,task?:MydayTask)=>{
+    const now=new Date(), nowDay=dateKey(now);
+    if(!task||date<nowDay||(task.due&&task.due>=nowDay&&date>task.due))return [];
+    const min=date===nowDay?now.getHours()*60+now.getMinutes()+(now.getSeconds()||now.getMilliseconds()?1:0):0;
+    return prismFreeSlots(entriesFor(new Date(date+"T12:00:00"),date,true,task.id),min,prismPlanDuration(Number(task.mins)));
+  };
+  const plannerOptions=planner?getPlanOptions(planner.date,plannedTask):[];
+  const duration=prismPlanDuration(Number(plannedTask?.mins));
+  const overdue=!!plannedTask?.due&&plannedTask.due<day;
+  const afterDeadline=!!plannedTask?.due&&!overdue&&!!planner&&planner.date>plannedTask.due;
+  const nextPlanDate=planner&&plannedTask&&!plannerOptions.length&&!afterDeadline?
+    Array.from({length:7},(_,i)=>dateKey(plusDays(new Date(planner.date+"T12:00:00"),i+1)))
+      .find(date=>getPlanOptions(date,plannedTask).length>0):undefined;
+  const plannerReason=duration>prismPlannerHours.end-prismPlannerHours.start?
+    "Задача длиннее рабочего диапазона поиска (08:00–22:00). Уменьши оценку или разбей её на несколько задач."
+    :afterDeadline?"Этот день позже срока задачи. Выбери дату не позже срока."
+    :planner?.date===day&&(today.getHours()*60+today.getMinutes())>=prismPlannerHours.end?
+      "На сегодня поиск закончен: окна подбираются до 22:00."
+      :`Нет свободных ${duration} мин подряд с 08:00 до 22:00.`;
+  const beginPlanner=(date:string)=>{
+    const startDate=date<day?day:date;
+    const task=planCandidates.find(t=>getPlanOptions(startDate,t).length>0)
+      ||planCandidates.find(t=>!t.due||t.due>=startDate||t.due<day)||planCandidates[0];
+    setPlannerFeedback("");setPlanner({date:startDate,taskId:task?.id||""});
+  };
+  const setPlannerDate=(date:string)=>{
+    if(!planner||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<day)return;
+    setPlanner({...planner,date});setPlannerFeedback("");
+  };
+  const confirmPrismSlot=(start:number)=>{
+    if(!planner||!plannedTask)return;
+    const available=getPlanOptions(planner.date,plannedTask).find(x=>x.start===start);
+    if(!available){setPlannerFeedback("Окно уже изменилось. Проверь предложенное время.");return;}
+    const slot={date:planner.date,start:timeFromMinute(available.start),end:timeFromMinute(available.end)};
+    updateProfile(current=>({...current,tasks:current.tasks.map(t=>t.id===plannedTask.id?{...t,prismSlot:slot}:t)}));
+    setPlanner(null);showCalendarDate(slot.date);setActiveTab("plan");setTaskFeedback("Блок в плане · "+slot.start+"–"+slot.end);
+    window.clearTimeout(feedbackTimer.current);
+    feedbackTimer.current=window.setTimeout(()=>setTaskFeedback(""),3500);
+  };
+  const clearPrismSlot=()=>{
+    if(!plannedTask)return;
+    updateProfile(current=>({...current,tasks:current.tasks.map(t=>{
+      if(t.id!==plannedTask.id)return t; const next={...t};delete next.prismSlot;return next;
+    })}));setPlannerFeedback("Блок убран. Задача и дедлайн остались.");
+  };
+  const beginFocus=()=>{
+    const task=planCandidates[0], now=Date.now();
+    const title=task?.title||"Тихий блок";
+    if(!focusTimer.until||focusTimer.until<=now){
+      const seconds=Math.max(5,Math.min(90,Number(task?.mins||25)||25))*60;
+      if(focusTimer.title!==title||focusTimer.total!==seconds)setFocusTimer({remaining:seconds,total:seconds,until:0,title});
+    }
+    setFocusClock(now);setFocusOpen(true);
+  };
+  const togglePrismTimer=()=>{
+    const now=Date.now();setFocusClock(now);
+    setFocusTimer(t=>t.until>now?{...t,until:0,paused:true,remaining:Math.max(1,Math.ceil((t.until-now)/1000))}
+      :{...t,paused:false,until:now+((t.until&&t.until<=now?t.total:t.remaining)||t.total)*1000});
+  };
   const resetFilters=()=>{
     setTaskSpaceFilter("all");setTaskCategoryFilter("all");setDeadline("");setPriorityMode(false);
   };
@@ -525,7 +663,7 @@ function App() {
       if (repeat === "d") nextDate.setDate(nextDate.getDate() + 1);
       if (repeat === "w") nextDate.setDate(nextDate.getDate() + 7);
       if (repeat === "m") nextDate.setMonth(nextDate.getMonth() + 1);
-      action.next = { ...target, id: uid(), status: 0, doneAt: "", due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] };
+      action.next = { ...target, id: uid(), status: 0, doneAt: "", prismSlot: undefined, due: dateKey(nextDate), subs: Array.isArray(target.subs) ? target.subs.map((value) => ({ ...(value as Record<string, unknown>), d: false })) : [] };
       nextTasks = [...nextTasks, action.next];
     }
     setCompletion(action);
@@ -533,16 +671,18 @@ function App() {
   });
   const deleteTask = (id: string) => updateProfile((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
   const toggleHomework = (id: string) => updateProfile((current) => ({ ...current, hw: current.hw.map((item, index) => String(item.id || index) === id ? { ...item, status: Number(item.status || 0) === 2 ? 0 : 2 } : item) }));
+  const eventTimeError = !!eventEndTime && (!eventTime || eventEndTime <= eventTime);
+  const eventInvalid = !eventTitle.trim() || !eventDate || eventTimeError;
   const saveEvent = () => {
-    const title = eventTitle.trim();
-    if (!title) return;
-    const values = { title, date: selectedDate, time: eventTime, ...(eventEndTime ? { endTime: eventEndTime } : {}), type: eventType, note: eventNote.trim() };
+    if (eventInvalid) return;
+    const values = { title: eventTitle.trim(), date: eventDate, time: eventTime, endTime: eventEndTime || undefined, type: eventType, note: eventNote.trim() };
     updateProfile((current) => ({
       ...current,
       events: editingEventId
         ? current.events.map((event) => event.id === editingEventId ? { ...event, ...values } : event)
         : [...current.events, { id: uid(), ...values }],
     }));
+    showCalendarDate(eventDate);
     setEventTitle(""); setEventTime("12:00"); setEventEndTime(""); setEventType("Событие"); setEventNote(""); setEditingEventId(null); setShowEventForm(false);
   };
   const showCalendarDate = (key: string) => {
@@ -551,22 +691,32 @@ function App() {
     if (!Number.isNaN(date.getTime())) setCalendarMonth(new Date(date.getFullYear(), date.getMonth(), 1));
   };
 
-  const openEventComposer = () => {
+  const moveCalendarMonth = (step: number) => {
+    const year = calendarMonth.getFullYear(), month = calendarMonth.getMonth() + step;
+    const requestedDay = Number(selectedDate.slice(-2)) || 1;
+    const maxDay = new Date(year, month + 1, 0).getDate();
+    showCalendarDate(dateKey(new Date(year, month, Math.min(requestedDay, maxDay), 12)));
+  };
+
+  const openEventComposer = (date = selectedDate, time = "12:00") => {
     setEditingEventId(null);
+    setEventDate(date);
+    setEventQuickTime(false);
     setEventTitle("");
-    setEventTime("12:00");
+    setEventTime(time);
     setEventEndTime("");
     setEventType("Событие");
     setEventNote("");
     setShowEventForm(true);
   };
 
-  const openEventEditor = (event: MydayEvent) => {
+  const openEventEditor = (event: MydayEvent, quickTime = false) => {
     setEditingEventId(event.id);
-    setSelectedDate(event.date);
+    setEventDate(event.date);
+    setEventQuickTime(quickTime);
     setEventTitle(event.title);
-    setEventTime(String(event.time || "12:00"));
-    setEventEndTime(String(event.endTime || ""));
+    setEventTime(inputTime(event.time));
+    setEventEndTime(inputTime(event.endTime));
     setEventType(String(event.type || "Событие"));
     setEventNote(String(event.note || ""));
     setShowEventForm(true);
@@ -633,9 +783,11 @@ function App() {
     setScheduleException("none");
     setExceptionLessonId(null);
   };
+  const scheduleTimeError = !!scheduleStart && !!scheduleEnd &&
+    (scheduleEnd === scheduleStart || (scheduleSpace==="study" && scheduleEnd<scheduleStart));
   const saveScheduleEntry = () => {
     const title = scheduleTitle.trim();
-    if (!title || scheduleEnd <= scheduleStart) return;
+    if (!title || !selectedScheduleDate || !scheduleStart || !scheduleEnd || scheduleTimeError) return;
     const entry: MydayLesson = { id: uid(), subj: title, s: scheduleStart, e: scheduleEnd, room: scheduleRoom.trim(), teacher: scheduleTeacher.trim() };
     updateProfile((current) => {
       if (scheduleSpace === "study" && scheduleException !== "none") {
@@ -655,18 +807,58 @@ function App() {
     setExceptionLessonId(null);
     setShowScheduleForm(false);
   };
-  const openLessonException = (lesson: MydayLesson) => {
+  const openLessonException = (lesson: MydayLesson, date = selectedScheduleDate) => {
     setScheduleSpace("study");
-    const isOneDayExtra = profile.exc.some((item) => item.date === selectedScheduleDate && item.type === "add" && item.id === lesson.id);
+    setSelectedScheduleDate(date);
+    const isOneDayExtra = profile.exc.some((item) => item.date === date && item.type === "add" && item.id === lesson.id);
     setScheduleException(isOneDayExtra ? "add" : "edit");
     setExceptionLessonId(lesson.id);
     setScheduleTitle(lesson.subj);
-    setScheduleStart(lesson.s);
-    setScheduleEnd(lesson.e);
+    setScheduleStart(inputTime(lesson.s));
+    setScheduleEnd(inputTime(lesson.e));
     setScheduleRoom(lesson.room || "");
     setScheduleTeacher(lesson.teacher || "");
     setRepeatWeekly(false);
     setShowScheduleForm(true);
+  };
+  const openWeekEntry = (entry: DayEntry, visualDate: string) => {
+    const source=entry.source;
+    if(!source){showCalendarDate(visualDate);return;}
+    if(source.kind==="event"){
+      const event=profile.events.find(item=>item.id===source.id&&item.date===source.date);
+      if(event)openEventEditor(event,true);
+    }else if(source.kind==="study"){
+      const lesson=lessonsForDate(profile,new Date(source.date+"T12:00:00")).find(item=>String(item.id)===source.id);
+      if(lesson)openLessonException({id:source.id,subj:String(lesson.subj||""),s:String(lesson.s||""),e:String(lesson.e||""),room:String(lesson.room||""),teacher:String(lesson.teacher||"")},source.date);
+    }else if(source.kind==="task"){
+      const task=openTasks.find(item=>item.id===source.id);
+      const slot=readPrismSlot(task?.prismSlot);
+      if(task&&slot?.date===source.date)setSlotEdit({...slot,id:task.id,title:task.title,kind:"task"});
+    }else{
+      const shift=workForDate(profile,source.date).find(item=>item.id===source.id);
+      if(shift){
+        const dated=(profile.sched.workDates[source.date]||[]).some(item=>item.id===source.id);
+        setSlotEdit({id:shift.id,date:source.date,start:inputTime(shift.s),end:inputTime(shift.e),title:shift.subj,kind:dated?"work":"read-work"});
+      }
+    }
+  };
+  const slotStart=prismClock(slotEdit?.start),slotEnd=prismClock(slotEdit?.end);
+  const slotTimeInvalid = slotStart===null||slotEnd===null||slotStart===slotEnd||
+    (slotEdit?.kind==="task"&&slotStart>slotEnd);
+  const slotCollision=!!slotEdit&&slotEdit.kind==="task"&&!slotTimeInvalid&&slotStart!==null&&slotEnd!==null&&
+    prismSlotOverlaps(entriesFor(new Date(slotEdit.date+"T12:00:00"),slotEdit.date,true,slotEdit.id),slotStart,slotEnd);
+  const saveWeekTime=(remove=false)=>{
+    if(!slotEdit||slotEdit.kind==="read-work"||(!remove&&(slotTimeInvalid||slotCollision)))return;
+    const {id,date,start,end,kind}=slotEdit;
+    updateProfile(current=>{
+      if(kind==="task")return {...current,tasks:current.tasks.map(task=>task.id===id&&readPrismSlot(task.prismSlot)?.date===date
+        ? {...task,prismSlot:remove?undefined:{date,start,end}} : task)};
+      const shifts=current.sched.workDates[date];
+      if(!shifts?.some(shift=>shift.id===id))return current;
+      return {...current,sched:{...current.sched,workDates:{...current.sched.workDates,
+        [date]:shifts.map(shift=>shift.id===id?{...shift,s:start,e:end}:shift)}}};
+    });
+    setSlotEdit(null);
   };
   const addOneDayLesson = () => {
     setScheduleSpace("study");
@@ -707,8 +899,12 @@ function App() {
       return removeWorkShift(current, selectedScheduleDate, id, !isDated);
     });
   };
-  const setAppTheme = (next: string) => {
-    updateProfile((current) => ({ ...current, settings: { ...current.settings, theme: next } }));
+  const savePrism = (next: PrismPrefs, scheme: PrismScheme) => {
+    updateProfile((current) => ({ ...current, settings: { ...current.settings, prism: next, theme: scheme } }));
+    if (prism.mode !== next.mode) {
+      setScheduleSpace(next.mode === "work" ? "work" : "study");
+      setActiveTab(next.start);
+    } else if(!next.tabs.includes(activeTab)) setActiveTab(next.start);
   };
   const setStudySetting = (key: string, value: unknown) => {
     if (key === "studyMode") setScheduleWeek("auto");
@@ -758,13 +954,23 @@ function App() {
   const selectedTasks = tasks.filter((task) => task.due === selectedDate);
   const selectedHomework = profile.hw.filter((item) => item.due === selectedDate);
   const selectedEvents = profile.events.filter((event) => event.date === selectedDate);
-  const selectedLessons = lessonsForDate(profile, new Date(selectedDate + "T12:00:00"));
-  const selectedWorkShifts = workForDate(profile, selectedDate);
-  const calendarEntries: Array<{ key: string; title: string; caption: string; Icon: typeof House; kind: string; start?:string; task?:MydayTask; event?: MydayEvent }> = [
-    ...selectedEvents.map((event) => ({ key: `event-${event.id}`, title: event.title, caption: [event.type || "Событие", event.time].filter(Boolean).join(" · "), Icon: CalendarDays, kind: "event", event, start:event.time })),
-    ...selectedLessons.map((lesson, index) => ({ key: `lesson-${lesson.id || index}`, title: String(lesson.subj || "Занятие"), start:String(lesson.s||""), caption: `Пара · ${lesson.s}–${lesson.e}`, Icon: GraduationCap, kind: "study" })),
-    ...selectedWorkShifts.map((shift, index) => ({ key: `work-${shift.id || index}`, title: String(shift.subj || "Смена"), start:String(shift.s||""), caption: `Работа · ${shift.s}–${shift.e}`, Icon: BriefcaseBusiness, kind: "work" })),
-    ...selectedTasks.map((task) => ({ key: `task-${task.id}`, title: task.title, caption: task.status === 2 ? "Задача · выполнена" : "Задача", Icon: CheckCircle2, kind: "task", task })),
+  const selectedTimeline = entriesFor(new Date(selectedDate + "T12:00:00"), selectedDate, true);
+  const timedTaskIds = new Set(selectedTimeline.flatMap(entry=>entry.source?.kind==="task"?[entry.source.id]:[]));
+  const calendarEntries: Array<{ key: string; title: string; caption: string; Icon: typeof House; kind: string; start?:string; allDay?:boolean; task?:MydayTask; event?: MydayEvent; timed?:DayEntry }> = [
+    ...selectedEvents.map((event) => ({ key: `event-${event.id}`, title: event.title, caption: [event.type || "Событие", event.time?[event.time,event.endTime].filter(Boolean).join("–"):"Весь день"].join(" · "), Icon: CalendarDays, kind: "event", event, start:event.time, allDay:prismClock(event.time)===null })),
+    ...selectedTimeline.flatMap((entry)=>{
+      const source=entry.source;
+      const window=[entry.carriedOver?"00:00":entry.start,entry.end].filter(Boolean).join("–");
+      if(entry.kind==="study")return [{key:entry.id,title:entry.title,start:entry.start,caption:["Пара",window].filter(Boolean).join(" · "),Icon:GraduationCap,kind:"study",timed:entry}];
+      if(entry.kind==="work")return [{key:entry.id,title:entry.title,start:entry.carriedOver?"00:00":entry.start,caption:[entry.carriedOver?"Смена с прошлого дня":"Работа",window].filter(Boolean).join(" · "),Icon:BriefcaseBusiness,kind:"work",timed:entry,allDay:prismClock(entry.start)===null}];
+      if(source?.kind==="task"){
+        const task=openTasks.find(t=>t.id===source.id);
+        const sameDayDue=task?.due===selectedDate ? (selectedDate===day?"Срок сегодня":"Срок в этот день") : "";
+        return task?[{key:entry.id,title:entry.title,caption:["Блок задачи",window,sameDayDue].filter(Boolean).join(" · "),Icon:CheckCircle2,kind:"task",task,start:entry.start,timed:entry}]:[];
+      }
+      return [];
+    }),
+    ...selectedTasks.filter(task=>!timedTaskIds.has(task.id)).map((task) => ({ key: `task-${task.id}`, title: task.title, caption: task.status === 2 ? "Задача · выполнена" : "Задача", Icon: CheckCircle2, kind: "task", task })),
     ...selectedHomework.map((item, index) => ({ key: `homework-${item.id || index}`, title: String(item.title || "Учебное задание"), caption: Number(item.status || 0) === 2 ? "Домашнее задание · выполнено" : "Домашнее задание", Icon: BookOpen, kind: "study" })),
   ];
 
@@ -778,7 +984,10 @@ function App() {
       <HomeWeek days={weekDays} selected={homeDay} today={day} onPick={pickDate}
         shift={step=>pickDate(dateKey(plusDays(homeDate,step)))}
         weekLabel={["alternating","hybrid"].includes(String(profile.scheduleConfig.studyMode || "alternating"))
-          ? (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя" : String(homeDate.getFullYear())}/>
+          ? (weekDays.length && weekStart(weekDays[0].date)!==weekStart(weekDays[6].date)
+              ? (currentWeekType(profile,weekDays[0].date)==="odd"?"Нижняя → верхняя":"Верхняя → нижняя")
+              : (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя") : String(homeDate.getFullYear())}/>
+      <div className="prism-quick-tools">{planCandidates.length>0&&<button type="button" className="sync-retry prism-pressable" onClick={()=>beginPlanner(homeDay)}><CalendarDays size={16}/> Найти окно</button>}<button type="button" className="sync-retry prism-pressable" onClick={beginFocus}>Фокус</button></div>
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
           <h2 id="today-timeline">Расписание</h2>
@@ -861,6 +1070,8 @@ function App() {
 
   const renderTasks = () => (
     <div className="screen-stack tasks-screen">
+      <div className="prism-quick-tools"><button type="button" className="sync-retry prism-pressable" onClick={beginFocus}>Фокус</button>
+        {planCandidates.length>0&&<button type="button" className="sync-retry prism-pressable" onClick={()=>beginPlanner(day)}>Найти окно</button>}</div>
       <div className="filter-row" role="group" aria-label="Фильтр задач">
         {(["open", "all", "done"] as TaskFilter[]).map((value) => <button key={value} className={filter === value ? "selected" : ""} aria-pressed={filter === value} onClick={() => {setFilter(value);if(value==="done" && deadline==="late")setDeadline("");}}>{value === "open" ? "Активные" : value === "all" ? "Все" : "Готово"}</button>)}
       </div>
@@ -885,18 +1096,36 @@ function App() {
     </div>
   );
 
-  const renderCalendar = () => (
+  const renderCalendar = () => {
+    const start = new Date(weekStart(new Date(selectedDate+"T12:00:00"))+"T12:00:00");
+    const plannerDay = (date: Date, key: string) => {
+      const entries=entriesFor(date,key,true);
+      const deadlines=openTasks.filter(task=>task.due===key);
+      const homeworkDueCount=profile.hw.filter(h=>h.due===key&&Number(h.status)!==2).length;
+      const timedIds=new Set(entries.flatMap(entry=>entry.source?.kind==="task"?[entry.source.id]:[]));
+      return {date,key,entries,due:deadlines.length+homeworkDueCount,count:entries.length+homeworkDueCount+deadlines.filter(task=>!timedIds.has(task.id)).length};
+    };
+    const plannerWeek = calendarView==="week" ? Array.from({length:7},(_,i)=>{
+      const date=plusDays(start,i);
+      return plannerDay(date,dateKey(date));
+    }) : [];
+    return (
     <div className="screen-stack plan-screen">
-      <section className="calendar-card">
-        <div className="calendar-head"><button className="quiet-icon" aria-label="Предыдущий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}><ChevronLeft size={19} /></button><strong>{calendarMonth.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</strong><button className="quiet-icon" aria-label="Следующий месяц" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}><ChevronRight size={19} /></button></div>
+      <div className="filter-row prism-calendar-view" role="group" aria-label="Вид календаря">
+        {([["week","Неделя"],["month","Месяц"]] as const).map(([v,label])=><button type="button" className={calendarView===v?"selected":""} key={v} aria-pressed={calendarView===v} onClick={()=>setCalendarView(v)}>{label}</button>)}
+      </div>
+      {calendarView==="week" ? <PrismWeek days={plannerWeek} today={day} selected={selectedDate} onPick={showCalendarDate}
+        onShift={step=>showCalendarDate(dateKey(plusDays(new Date(selectedDate+"T12:00:00"),step)))} onCreate={openEventComposer} onEdit={openWeekEntry}/> : <section className="calendar-card">
+        <div className="calendar-head"><button className="quiet-icon" aria-label="Предыдущий месяц" onClick={() => moveCalendarMonth(-1)}><ChevronLeft size={19} /></button><strong>{calendarMonth.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</strong><button className="quiet-icon" aria-label="Следующий месяц" onClick={() => moveCalendarMonth(1)}><ChevronRight size={19} /></button></div>
         <div className="calendar-grid">{["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((day) => <span className="calendar-weekday" key={day}>{day}</span>)}
           {monthDays.map((key, index) => {
             if (!key) return <span key={"blank-" + index} />;
-            const count = tasks.filter((task) => task.due === key && task.status !== 2).length + profile.hw.filter((item) => item.due === key && item.status !== 2).length + profile.events.filter((event) => event.date === key).length + lessonsForDate(profile, new Date(key + "T12:00:00")).length + workForDate(profile, key).length;
+            const {count} = plannerDay(new Date(key + "T12:00:00"),key);
             return <button key={key} className={`calendar-day ${key === selectedDate ? "selected" : ""} ${key === todayKey() ? "today" : ""}`} aria-label={fullDate.format(new Date(key + "T12:00:00")) + (count ? `, записей: ${count}` : "")} aria-current={key === day ? "date" : undefined} aria-pressed={key === selectedDate} onClick={() => setSelectedDate(key)}><span>{Number(key.slice(-2))}</span>{count > 0 && <i aria-hidden="true" />}</button>;
           })}
         </div>
-      </section>
+      </section>}
+      <div className="prism-quick-tools"><button type="button" className="sync-retry prism-pressable" onClick={()=>beginPlanner(selectedDate)}>Найти окно</button></div>
       <section className="section-block plan-agenda" aria-labelledby="plan-agenda-title">
         <div className="section-heading">
           <div className="date-nav"><button aria-label="Предыдущий день" onClick={()=>showCalendarDate(dateKey(plusDays(new Date(selectedDate+"T12:00:00"),-1)))}><ChevronLeft size={18}/></button>
@@ -904,11 +1133,12 @@ function App() {
           <button aria-label="Следующий день" onClick={()=>showCalendarDate(dateKey(plusDays(new Date(selectedDate+"T12:00:00"),1)))}><ChevronRight size={18}/></button></div>
           {(selectedDate !== day || !monthDays.includes(day)) && <button className="text-action" onClick={() => showCalendarDate(day)}>К сегодня <ChevronRight size={15} aria-hidden="true" /></button>}
         </div>
-        {calendarEntries.length ? <div className="event-list">{calendarEntries.sort((a,b)=>clockValue(a.start)-clockValue(b.start)).map(({ key, title, caption, Icon, kind, event, task }) => (
+        {calendarEntries.length ? <div className="event-list">{calendarEntries.sort((a,b)=>Number(!!b.allDay)-Number(!!a.allDay)||clockValue(a.start)-clockValue(b.start)).map(({ key, title, caption, Icon, kind, event, task, timed }) => (
           <article className="event-row agenda-row" data-kind={kind} key={key}>
             <span className="agenda-icon"><Icon size={18} aria-hidden="true" /></span>
             <div className="agenda-copy"><strong>{title}</strong><span>{caption}</span></div>
             {task && <button className={task.status===2?"task-check checked":"task-check"} onClick={()=>toggleTask(task.id)} aria-pressed={task.status===2} aria-label={"Выполнение задачи · "+task.title}>{task.status===2?<Check/>:<Circle/>}</button>}
+            {timed?.source && <button className="quiet-icon schedule-delete" type="button" aria-label={"Изменить время · "+title} onClick={()=>openWeekEntry(timed,selectedDate)}><Pencil size={15} aria-hidden="true"/></button>}
             {event && <>
               <button className="quiet-icon schedule-delete" aria-label={"Изменить событие " + title} onClick={() => openEventEditor(event)}><Pencil size={15} aria-hidden="true" /></button>
               <button className="quiet-icon schedule-delete" aria-label={"Удалить событие " + title} onClick={() => deleteEvent(event.id)}><Trash2 size={15} aria-hidden="true" /></button>
@@ -917,7 +1147,8 @@ function App() {
         ))}</div> : <div className="quiet-empty"><CalendarDays size={20} aria-hidden="true" /><strong>На эту дату записей нет</strong></div>}
       </section>
     </div>
-  );
+    );
+  };
 
   const renderStudy = () => {
     const selectedDateObject = new Date(selectedScheduleDate + "T12:00:00");
@@ -991,12 +1222,7 @@ function App() {
       study:({fixed:"Постоянное",dates:"По датам",cycle:"Цикл",hybrid:"Смешанное"} as Record<string,string>)[String(profile.scheduleConfig.studyMode)] || "Верхняя и нижняя недели",
       alerts:profile.settings.notif?"Утренний план · "+profile.settings.morning:"Выключены",
       data:"Синхронизация и копии",
-    }} theme={<section className="settings-card">
-        <div className="section-heading"><div><h2>Оформление</h2></div></div>
-        <div className="theme-options">
-          {[{ id: "light", label: "Светлая", Icon: Sun }, { id: "dark", label: "Тёмная", Icon: Moon }, { id: "auto", label: "Системная", Icon: Laptop }].map(({ id, label, Icon }) => <button key={id} className={theme === id ? "theme-option active" : "theme-option"} onClick={() => setAppTheme(id)}><Icon size={17} /><span>{label}</span></button>)}
-        </div>
-      </section>} panels={{
+    }} theme={<PrismStudio prefs={prism} scheme={theme} preferredDark={preferredDark} onSave={savePrism}/>} panels={{
       home:<section className="settings-card">
         <label className="settings-toggle"><span><strong>Ближайшие 7 дней</strong><small>Начинать неделю с сегодняшнего дня вместо понедельника</small></span><input id="rolling-week" type="checkbox" checked={rolling} onChange={e=>setProfileSetting("rollingWeek",e.target.checked)}/></label>
         {([["homeOverdue","Просроченные задачи"],["homeUpcoming","Блок «Дальше»"],["homeDots","Точки занятости"]] as const).map(([field,label])=>
@@ -1058,8 +1284,8 @@ function App() {
       : { label: "Добавить задачу", run: openTaskComposer };
 
   return (
-    <MotionConfig reducedMotion="user" transition={reduceMotion ? { duration: 0 } : undefined}>
-    <div className="app-shell" data-dots={profile.settings.homeDots!==false} data-tab={settingsOpen?"settings":activeTab} onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
+    <MotionConfig reducedMotion={reduceMotion ? "always" : "user"} transition={reduceMotion ? { duration: 0 } : { type:"spring",stiffness:420,damping:39,mass:.78 }}>
+    <div className="app-shell" data-prism-motion={reduceMotion?"off":"auto"} data-prism-ambient={prism.wallpaper==="plain"?"off":"auto"} data-prism-material={prism.material} data-prism-wallpaper={prism.wallpaper} data-prism-density={prism.density} data-prism-text={prism.text} data-dots={profile.settings.homeDots!==false} data-tab={settingsOpen?"settings":activeTab} onPointerDownCapture={rememberModalOpener} onFocusCapture={rememberModalOpener}>
       <header className="topbar" inert={!!modalHeading}>
         <button className="wordmark" type="button" onClick={() => {setSettingsOpen(false);setHomeSelection("");setActiveTab("today");}}><span className="wordmark-mark" aria-hidden="true"><CalendarDays size={18} strokeWidth={2.2} /></span><span>MyDay</span></button>
         <div className="topbar-actions">
@@ -1069,6 +1295,7 @@ function App() {
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
+        {temporaryOnly&&<p className="prism-storage-warning" role="status">Изменения видны только в этой вкладке. Скачай копию в настройках перед закрытием.</p>}
         <div className={settingsOpen ? "page-heading prefs-heading" : "page-heading"}>
           {!settingsOpen && activeTab==="today" && <div className="day-sky" aria-hidden="true">
             <div className="celestial"><i className="day-orbit" /><i className="day-orbit" /></div>
@@ -1090,7 +1317,7 @@ function App() {
           </div>}
           <div className="page-heading-copy">
             {!settingsOpen && activeTab === "today" && <time className="date-label" dateTime={homeDay}>{isToday||homeTitle==="Завтра"||homeTitle==="Вчера"?dayDateFormat.format(homeDate):homeDate.toLocaleDateString("ru-RU",{weekday:"long"})+" · "+homeDate.getFullYear()}</time>}
-            <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:headings[activeTab]}</h1>
+            <h1>{settingsOpen?"Настройки":activeTab==="today"?homeTitle:activeTab==="study"&&prism.mode==="work"?"Смены":headings[activeTab]}</h1>
             {!settingsOpen && activeTab==="today" && <div className="day-meter">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" opacity=".17" fill="none" strokeWidth="3.5"/>
@@ -1100,21 +1327,23 @@ function App() {
               </svg>
               <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
             </div>}
-            {!settingsOpen && nextBlock && <button className="day-focus" type="button" aria-controls="active-block" onClick={()=>{
+            {!settingsOpen && nextBlock && <button className="prism-next" data-motion={reduceMotion?"off":"auto"} type="button" aria-controls="active-block" onClick={()=>{
               const row=document.getElementById("active-block");
               row?.focus({preventScroll:true});
               row?.scrollIntoView({block:"center",behavior:reduceMotion?"instant":"smooth"});
             }}>
-              <span>{nextBlock.status==="current"?"Сейчас":Number.isFinite(untilNext) && untilNext>0?"Через "+durationText(untilNext):nextBlock.start}</span>
-              <strong>{nextBlock.title}</strong><ChevronRight size={17} aria-hidden="true"/>
+              <div><small>{nextBlock.status==="current"?"Сейчас":"Дальше"} · {nextBlock.label}</small>
+                <strong>{nextBlock.start||"Весь день"}</strong><b>{nextBlock.title}</b>{nextBlock.detail&&<em>{nextBlock.detail}</em>}</div>
+              <span className="prism-next-orb">{nextBlock.status==="current"?"Идёт":Number.isFinite(untilNext)&&untilNext>0?durationText(untilNext):"Далее"}</span>
             </button>}
           </div>
 
         </div>
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
-        <AnimatePresence mode="wait"><motion.section key={settingsOpen?"settings":activeTab} className="content-panel" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : .1 } }} transition={{ duration: reduceMotion ? 0 : .34, ease: "easeOut" }}>
+        <motion.section key={route} className="content-panel" initial={routeEntry}
+          animate={{opacity:1,x:0,y:0}} transition={reduceMotion?{duration:0}:{duration:.21,ease:prismEaseOut}}>
           {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
-        </motion.section></AnimatePresence>
+        </motion.section>
       </main>
       <AnimatePresence>
         {completion && !modalHeading && tasks.some(task => task.id === completion.id && task.status === 2 && task.doneAt === completion.completedOn) && (
@@ -1126,35 +1355,62 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
-      <nav className="bottom-nav" aria-label="Основная навигация" inert={!!modalHeading}>{tabs.map(({ id, label, Icon }) => <button key={id} className={`nav-item ${activeTab === id ? "active" : ""}`} type="button" aria-current={activeTab === id ? "page" : undefined} onClick={() => {setSettingsOpen(false);if(id==="today" && !settingsOpen){setHomeSelection("");window.scrollTo(0,0);}setActiveTab(id);}}>
-        {activeTab === id && <motion.i className="tab-highlight" aria-hidden="true" layoutId="current-tab"
-          transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }} />}
-        <Icon size={19} strokeWidth={activeTab === id ? 2.1 : 1.7} /><span>{label}</span></button>)}</nav>
+      <PrismNav items={visibleTabs} active={activeTab} showActive={!settingsOpen} inert={!!modalHeading} reduce={reduceMotion}
+        onPick={id=>{setSettingsOpen(false);if(id==="today"&&!settingsOpen){setHomeSelection("");window.scrollTo({top:0,left:0,behavior:"instant"});}if(id==="study"&&prism.mode==="work")setScheduleSpace("work");setActiveTab(id);}}/>
 
       <AnimatePresence>
-        {showScheduleForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) closeScheduleForm(); }}>
-          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
+        {slotEdit&&<PrismBackdrop key="week-time" reduce={reduceMotion} onDismiss={()=>setSlotEdit(null)}>
+          <motion.form className="task-modal prism-time-editor" role="dialog" aria-modal="true" aria-labelledby="prism-slot-edit-title"
+            {...prismSheetMotion(reduceMotion)} onSubmit={event=>{event.preventDefault();saveWeekTime();}}>
+            <div className="modal-grabber"/><div className="modal-head"><div>
+              <span className="modal-kicker">{formatDate(slotEdit.date)}</span>
+              <h2 id="prism-slot-edit-title">{slotEdit.kind==="task"?"Время блока задачи":slotEdit.kind==="work"?"Время смены":"Смена по графику"}</h2>
+            </div><button type="button" className="quiet-icon" data-close-modal aria-label="Закрыть" onClick={()=>setSlotEdit(null)}><X size={19}/></button></div>
+            <p className="prism-time-title">{slotEdit.title}</p>
+            {slotEdit.kind==="read-work"?<>
+              <p className="modal-hint">{slotEdit.start}–{slotEdit.end}. Это часть повторяющегося графика. В недельном плане он не меняется.</p>
+              <button type="button" className="primary-button modal-submit" onClick={()=>{setSelectedScheduleDate(slotEdit.date);setScheduleSpace("work");setSlotEdit(null);setActiveTab("study");}}>Открыть смены</button>
+            </>:<>
+              <div className="form-grid"><div><label className="field-label" htmlFor="slot-time">Начало</label>
+                <DateTimeField type="time" id="slot-time" data-initial-focus required value={slotEdit.start} onChange={event=>setSlotEdit({...slotEdit,start:event.target.value})}/></div>
+              <div><label className="field-label" htmlFor="slot-end">Окончание</label>
+                <DateTimeField type="time" id="slot-end" aria-describedby="slot-time-hint" aria-invalid={slotTimeInvalid||slotCollision||undefined} required value={slotEdit.end} onChange={event=>setSlotEdit({...slotEdit,end:event.target.value})}/></div></div>
+              <p id="slot-time-hint" className={slotTimeInvalid||slotCollision?"modal-hint prism-time-error":"modal-hint"} aria-live="polite">{slotTimeInvalid?(slotEdit.kind==="work"?"Начало и окончание не должны совпадать.":"Укажи окончание позже начала."):slotCollision?"Это время пересекается с другой записью.":slotEdit.kind==="task"?"Меняется только блок в плане, срок задачи останется прежним.":slotStart!==null&&slotEnd!==null&&slotEnd<slotStart?"Смена закончится на следующий день.":"Меняется только эта смена."}</p>
+              <button type="submit" className="primary-button modal-submit" disabled={slotTimeInvalid||slotCollision}>Сохранить время</button>
+              {slotEdit.kind==="task"&&<button type="button" className="text-action" onClick={()=>saveWeekTime(true)}>Убрать блок, оставить задачу</button>}
+            </>}
+          </motion.form>
+        </PrismBackdrop>}
+        {planner&&<PrismPlanner key="prism-planner" reduce={reduceMotion} date={planner.date} minDate={day} onDate={setPlannerDate} nextDate={nextPlanDate}
+          duration={duration} overdue={overdue} reason={plannerReason} tasks={planCandidates} chosen={planner.taskId}
+          onTask={taskId=>{setPlanner({...planner,taskId});setPlannerFeedback("");}} options={plannerOptions} feedback={plannerFeedback}
+          plan={readPrismSlot(plannedTask?.prismSlot)} onConfirm={confirmPrismSlot} onClear={clearPrismSlot} onClose={()=>setPlanner(null)}/>}
+        {focusOpen&&<PrismFocusPanel key="prism-focus" reduce={reduceMotion} timer={focusTimer} clock={focusClock} onToggle={togglePrismTimer}
+          onReset={()=>setFocusTimer(t=>({...t,remaining:t.total,until:0,paused:false}))} onClose={()=>setFocusOpen(false)}/>}
+        {showScheduleForm && <PrismBackdrop key="schedule" reduce={reduceMotion} onDismiss={closeScheduleForm}>
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">{scheduleException !== "none" ? "ИЗМЕНЕНИЕ НА ОДИН ДЕНЬ" : scheduleSpace === "work" ? "РАБОЧИЙ ГРАФИК" : "УЧЕБНОЕ РАСПИСАНИЕ"}</span><h2 id="schedule-modal-title">{scheduleException === "edit" ? "Изменить пару" : scheduleException === "add" ? "Дополнительная пара" : scheduleSpace === "work" ? "Добавить смену" : "Добавить пару"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={closeScheduleForm}><X size={19} /></button></div>
             <label className="field-label" htmlFor="schedule-title">{scheduleSpace === "work" ? "Название смены" : "Предмет"}</label><input id="schedule-title" className="text-field" data-initial-focus value={scheduleTitle} onChange={(event) => setScheduleTitle(event.target.value)} placeholder={scheduleSpace === "work" ? "Например, доставка" : "Например, Теплотехника"} maxLength={140} required />
-            <label className="field-label" htmlFor="schedule-date">Дата</label><DateTimeField id="schedule-date" type="date" value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
-            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><DateTimeField id="schedule-start" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><DateTimeField id="schedule-end" type="time" value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
+            <label className="field-label" htmlFor="schedule-date">Дата</label><DateTimeField id="schedule-date" type="date" disabled={!!exceptionLessonId} value={selectedScheduleDate} onChange={(event) => setSelectedScheduleDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="schedule-start">Начало</label><DateTimeField id="schedule-start" type="time" value={scheduleStart} onChange={(event) => setScheduleStart(event.target.value)} required /></div><div><label className="field-label" htmlFor="schedule-end">Конец</label><DateTimeField id="schedule-end" type="time" aria-describedby={scheduleTimeError?"schedule-time-hint":undefined} aria-invalid={scheduleTimeError||undefined} value={scheduleEnd} onChange={(event) => setScheduleEnd(event.target.value)} required /></div></div>
             <div className="form-grid"><div><label className="field-label" htmlFor="schedule-room">{scheduleSpace === "work" ? "Место / район" : "Аудитория"}</label><input id="schedule-room" className="text-field" value={scheduleRoom} onChange={(event) => setScheduleRoom(event.target.value)} placeholder="Необязательно" /></div><div><label className="field-label" htmlFor="schedule-teacher">{scheduleSpace === "work" ? "Примечание" : "Преподаватель"}</label><input id="schedule-teacher" className="text-field" value={scheduleTeacher} onChange={(event) => setScheduleTeacher(event.target.value)} placeholder="Необязательно" /></div></div>
             {scheduleSpace === "work" ? <label className="repeat-choice"><input type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} /><span><strong>Повторять каждую неделю</strong><small>Если не включать, смена останется только на выбранную дату.</small></span></label> : <p className="modal-hint">{scheduleException !== "none" ? "Изменение коснётся только выбранной даты. Основная сетка расписания останется без изменений." : <>Пара сохранится в выбранном варианте недели: {scheduleWeek === "auto" ? (resolvedStudyWeekForModal(profile, selectedScheduleDate) === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)") : scheduleWeek === "fixed" ? "постоянное расписание" : scheduleWeek === "odd" ? "нижняя (нечётная)" : "верхняя (чётная)"}.</>}</p>}
-            <button className="primary-button modal-submit" type="submit" disabled={!scheduleTitle.trim() || scheduleEnd <= scheduleStart}><Plus size={17} /> Сохранить</button>
+            <p id="schedule-time-hint" className="prism-time-error prism-time-feedback" aria-live="polite">{scheduleTimeError?(scheduleSpace==="work"?"Начало и окончание не должны совпадать.":"Окончание пары должно быть позже начала."):""}</p>
+            <button className="primary-button modal-submit" type="submit" disabled={!scheduleTitle.trim() || !selectedScheduleDate || !scheduleStart || !scheduleEnd || scheduleTimeError}><Plus size={17} /> Сохранить</button>
           </motion.form>
-        </motion.div>}
+        </PrismBackdrop>}
       </AnimatePresence>
       <AnimatePresence>
-        {showSubjectForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowSubjectForm(false); }}>
-          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveSubject(); }}>
+        {showSubjectForm && <PrismBackdrop key="subject" reduce={reduceMotion} onDismiss={()=>setShowSubjectForm(false)}>
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveSubject(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2 id="subject-modal-title">{editingSubjectId ? "Редактировать предмет" : "Новый предмет"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть предмет" onClick={() => { setShowSubjectForm(false); setEditingSubjectId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="subject-name">Название предмета</label><input id="subject-name" className="text-field" data-initial-focus value={subjectName} onChange={(event) => setSubjectName(event.target.value)} placeholder="Например, Теплотехника" maxLength={120} required />
             <label className="repeat-choice"><input type="checkbox" checked={subjectClosed} onChange={(event) => setSubjectClosed(event.target.checked)} /><span><strong>Зачёт получен</strong><small>Предмет останется в истории, но больше не будет считаться активным.</small></span></label>
             <button className="primary-button modal-submit" type="submit" disabled={!subjectName.trim()}><Plus size={17} /> {editingSubjectId ? "Сохранить изменения" : "Сохранить предмет"}</button>
           </motion.form>
-        </motion.div>}
-        {showHomeworkForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowHomeworkForm(false); }}>
-          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="homework-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveHomework(); }}>
+        </PrismBackdrop>}
+        {showHomeworkForm && <PrismBackdrop key="homework" reduce={reduceMotion} onDismiss={()=>setShowHomeworkForm(false)}>
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="homework-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveHomework(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">УЧЁБА</span><h2 id="homework-modal-title">{editingHomeworkId ? "Редактировать задание" : "Новое задание"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть задание" onClick={() => { setShowHomeworkForm(false); setEditingHomeworkId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="homework-title">Что задали?</label><input id="homework-title" className="text-field" data-initial-focus value={homeworkTitle} onChange={(event) => setHomeworkTitle(event.target.value)} placeholder="Например, подготовить лабораторную" maxLength={180} required />
             <label className="field-label" htmlFor="homework-subject">Предмет</label><select id="homework-subject" className="text-field" value={homeworkSubject} onChange={(event) => setHomeworkSubject(event.target.value)}><option value="">Без предмета</option>{profile.subjects.map((subject, index) => <option key={String(subject.id || index)} value={String(subject.id || "")}>{String(subject.name || "Предмет")}</option>)}</select>
@@ -1163,20 +1419,22 @@ function App() {
             <label className="field-label" htmlFor="homework-status">Статус</label><select id="homework-status" className="text-field" value={homeworkStatus} onChange={(event) => setHomeworkStatus(Number(event.target.value))}><option value={0}>В работе</option><option value={2}>Выполнено</option></select>
             <button className="primary-button modal-submit" type="submit" disabled={!homeworkTitle.trim()}><Plus size={17} /> {editingHomeworkId ? "Сохранить изменения" : "Сохранить задание"}</button>
           </motion.form>
-        </motion.div>}
-        {showEventForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowEventForm(false); }}>
-          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
+        </PrismBackdrop>}
+        {/* Calendar edits close only through explicit controls, not accidental backdrop taps. */}
+        {showEventForm && <PrismBackdrop key="event" reduce={reduceMotion}>
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveEvent(); }}>
             <div className="modal-grabber" /><div className="modal-head"><div><span className="modal-kicker">КАЛЕНДАРЬ</span><h2 id="event-modal-title">{editingEventId ? "Редактировать событие" : "Новое событие"}</h2></div><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть событие" onClick={() => { setShowEventForm(false); setEditingEventId(null); }}><X size={19} /></button></div>
-            <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" data-initial-focus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
-            <label className="field-label" htmlFor="event-date">Дата</label><DateTimeField id="event-date" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} required />
-            <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><DateTimeField id="event-time" type="time" value={eventTime} onChange={(event) => setEventTime(event.target.value)} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><DateTimeField id="event-end-time" type="time" value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
+            <label className="field-label" htmlFor="event-title">Название</label><input id="event-title" className="text-field" data-initial-focus={!eventQuickTime||undefined} value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="Например, встреча или дедлайн" maxLength={140} required />
+            <label className="field-label" htmlFor="event-date">Дата</label><DateTimeField id="event-date" type="date" value={eventDate} onChange={(event) => setEventDate(event.target.value)} required />
+            <div className="form-grid"><div><label className="field-label" htmlFor="event-time">Начало</label><DateTimeField id="event-time" type="time" aria-describedby={!eventTime?"event-time-hint":undefined} data-initial-focus={eventQuickTime||undefined} value={eventTime} onChange={(event) => {setEventTime(event.target.value);if(!event.target.value)setEventEndTime("");}} /></div><div><label className="field-label" htmlFor="event-end-time">Окончание</label><DateTimeField id="event-end-time" type="time" aria-describedby={eventTimeError?"event-time-hint":undefined} aria-invalid={eventTimeError||undefined} disabled={!eventTime} value={eventEndTime} onChange={(event) => setEventEndTime(event.target.value)} /></div></div>
+            <p id="event-time-hint" className={eventTimeError?"prism-time-feedback prism-time-error":"prism-time-feedback"} aria-live="polite">{eventTimeError?"Окончание события должно быть позже начала.":!eventTime?"Без времени событие будет на весь день.":""}</p>
             <label className="field-label" htmlFor="event-type">Тип</label><select id="event-type" className="text-field" value={eventType} onChange={(event) => setEventType(event.target.value)}><option>Событие</option><option>Встреча</option><option>Дедлайн</option><option>Личное</option><option>Работа</option><option>Учёба</option></select>
             <label className="field-label" htmlFor="event-note">Заметка</label><input id="event-note" className="text-field" value={eventNote} onChange={(event) => setEventNote(event.target.value)} placeholder="Необязательно" maxLength={300} />
-            <button className="primary-button modal-submit" type="submit" disabled={!eventTitle.trim() || (!!eventEndTime && eventEndTime < eventTime)}><Plus size={17} /> {editingEventId ? "Сохранить изменения" : "Сохранить событие"}</button>
+            <button className="primary-button modal-submit" type="submit" disabled={eventInvalid}><Plus size={17} /> {editingEventId ? "Сохранить изменения" : "Сохранить событие"}</button>
           </motion.form>
-        </motion.div>}
-        {showTaskForm && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowTaskForm(false); }}>
-          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 18, opacity: 0 }} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
+        </PrismBackdrop>}
+        {showTaskForm && <PrismBackdrop key="task" reduce={reduceMotion} onDismiss={()=>setShowTaskForm(false)}>
+          <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveTask(); }}>
             <div className="modal-grabber" /><div className="modal-head"><h2 id="task-modal-title">{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" data-initial-focus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
             <DueChoices value={taskDue} today={day} tomorrow={tomorrow} onChange={setTaskDue} customLabel={formatDate(taskDue)} />
@@ -1198,15 +1456,18 @@ function App() {
             </details>
             <button className="primary-button modal-submit" type="submit" disabled={!taskTitle.trim()}><Plus size={17} /> {editingTaskId ? "Сохранить изменения" : "Сохранить задачу"}</button>
           </motion.form>
-        </motion.div>}
-        {searchOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
-          <motion.div className="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
+        </PrismBackdrop>}
+        {searchOpen && <PrismBackdrop key="search" reduce={reduceMotion} onDismiss={()=>setSearchOpen(false)}>
+          <motion.div className="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" {...prismSheetMotion(reduceMotion,"top")}>
             <div className="modal-head"><h2 id="search-modal-title">Поиск по MYDAY</h2><button data-close-modal className="quiet-icon" aria-label="Закрыть поиск" onClick={() => setSearchOpen(false)}><X size={19} /></button></div>
-            <input className="text-field" data-initial-focus aria-label="Поиск по MYDAY" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
+            <div className="prism-search-query">
+              <input id="prism-global-search" className="text-field" data-initial-focus aria-label="Поиск по MYDAY" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Задачи и события…" />
+              {searchText && <button className="quiet-icon" type="button" aria-label="Очистить запрос" onClick={()=>{setSearchText("");document.getElementById("prism-global-search")?.focus();}}><X size={16} aria-hidden="true"/></button>}
+            </div>
             <div className="search-results">{matchingSearch.map((item) => <button key={item.id} onClick={() => { setSearchOpen(false); if (item.kind === "event") { showCalendarDate(item.date); setActiveTab("plan"); } else if (item.kind === "homework") { setSelectedScheduleDate(item.date); setScheduleSpace("study"); setActiveTab("study"); } else { resetFilters(); setFilter("all"); setActiveTab("tasks"); } }}><Search size={15} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
-              {searchText.trim() && !matchingSearch.length && <p>Ничего не найдено</p>}</div>
+              {searchText.trim() && !matchingSearch.length && <p role="status">Ничего не найдено</p>}</div>
           </motion.div>
-        </motion.div>}
+        </PrismBackdrop>}
       </AnimatePresence>
     </div>
     </MotionConfig>
