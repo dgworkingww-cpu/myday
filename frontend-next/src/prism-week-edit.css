@@ -1,0 +1,123 @@
+/* Weekly plan: a readable clock scale and one interaction surface per column. */
+.app-shell .prism-week-edit {
+  --prism-grid-head: 50px;
+  --prism-grid-time: clamp(35px, 10vw, 56px);
+  --prism-grid-height: clamp(286px, 40svh, 370px);
+  --prism-grid-stroke: color-mix(in srgb,var(--line) 79%,transparent);
+  padding: clamp(9px, 3vw, 15px);
+}
+.app-shell .prism-week-edit .calendar-head {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 44px;
+  text-align: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.app-shell .prism-week-edit .calendar-head strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.024em;
+  font-size: clamp(14px, 4vw, 17px);
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.app-shell .prism-week-viewport { overflow: clip; overflow-clip-margin: 2px; padding-block-end: 2px; }
+.app-shell .prism-week-edit .prism-week-track {
+  grid-template-columns: var(--prism-grid-time) minmax(0,1fr);
+  gap: 1px;
+  touch-action: pan-y pinch-zoom;
+}
+.app-shell .prism-week-edit .prism-grid-axis {
+  margin-block-start: var(--prism-grid-head);
+  block-size: var(--prism-grid-height);
+}
+.app-shell .prism-grid-axis > svg {
+  position: absolute;
+  inset-block-start: -36px;
+  inset-inline-end: 11px;
+  color: var(--muted);
+}
+.app-shell .prism-grid-axis > button {
+  position: absolute; inset-inline: 0 2px; z-index: 1;
+  height: 32px; border: 0; border-radius: 12px; padding: 0 3px 0 0;
+  transform: translateY(-50%);
+  background: transparent; color: var(--muted); cursor: pointer;
+  font: inherit; font-size: clamp(9px, 2.8vw, 12px);
+  line-height: 1; text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.app-shell .prism-grid-axis > button:is(:hover,:focus-visible) {
+  color: var(--accent-strong); background: var(--accent-soft);
+}
+.app-shell .prism-grid-days { gap: 1px; }
+.app-shell .prism-week-edit .prism-grid-day[data-active=true] {
+  border-radius: 17px 17px 10px 10px;
+  background: color-mix(in srgb,var(--accent-soft) 46%,transparent);
+}
+.app-shell .prism-week-edit .prism-grid-date {
+  min-height: var(--prism-grid-head);
+  height: var(--prism-grid-head);
+  border-radius: 16px;
+  gap: 2px;
+  line-height: 1.08; font-size: 13px;
+}
+.app-shell .prism-week-edit .prism-grid-date b { font-size: clamp(14px, 4vw, 18px); line-height: 1; }
+.app-shell .prism-week-edit .prism-grid-date span { font-size: clamp(10px, 3vw, 12px); }
+.app-shell .prism-week-edit .prism-grid-date[aria-pressed=true] b { color: var(--accent-strong); }
+.app-shell .prism-week-edit .prism-grid-date[aria-current=date]:not([aria-pressed=true]) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent);
+}
+.app-shell .prism-week-edit .prism-grid-rail {
+  block-size: var(--prism-grid-height);
+  min-width: 0;
+  border-inline-end: 0;
+  box-shadow: inset -1px 0 var(--prism-grid-stroke);
+}
+.app-shell .prism-week-edit .prism-grid-day:last-child .prism-grid-rail {box-shadow: none}
+.app-shell .prism-week-edit .prism-grid-rule { border-color: var(--prism-grid-stroke); }
+.app-shell .prism-grid-free {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  width: 100%; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--accent-strong); cursor: pointer;
+}
+.app-shell .prism-grid-free svg { visibility:hidden; pointer-events: none; }
+.app-shell .prism-grid-free:focus-visible { background:var(--accent-soft); outline-offset:-2px; }
+.app-shell .prism-grid-free:focus-visible svg { visibility:visible; }
+@media (hover:hover) {
+  .app-shell .prism-grid-free:hover { background:color-mix(in srgb,var(--accent-soft) 48%,transparent); }
+  .app-shell .prism-grid-free:hover svg { visibility:visible; }
+}
+.app-shell .prism-week-edit .prism-grid-block {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; gap:1px; z-index:1; border-radius:clamp(4px,1.8vw,9px);
+  border:1px solid var(--surface);
+  color:var(--ink); background:var(--prism-grid-study,var(--accent-soft));
+  font-size:clamp(8px,2.4vw,11px); line-height:1.04; letter-spacing:-.03em; font-weight:650;
+  font-variant-numeric:tabular-nums;
+  padding-inline:1px;
+}
+.app-shell .prism-week-edit .prism-grid-block[data-kind=event]{background:var(--prism-grid-event,var(--accent-soft))}
+.app-shell .prism-week-edit .prism-grid-block[data-kind=work]{background:var(--prism-grid-work,var(--accent-soft))}
+.app-shell .prism-week-edit .prism-grid-block[data-kind=task]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 38%,transparent)}
+.app-shell .prism-grid-block :is(span,b){min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.app-shell .prism-grid-block b { display:none; }
+.app-shell .prism-week-edit .prism-grid-block:focus-visible {outline-offset:-2px; z-index:2}
+.app-shell .prism-week-edit .prism-week-hint {margin:9px 1px 0;font-size:clamp(11px,3vw,13px);line-height:1.35;text-wrap:pretty;}
+.app-shell .prism-time-title {font-weight:620;letter-spacing:-.018em;margin:0 0 6px;overflow-wrap:anywhere}
+.app-shell .prism-time-editor :is(input,label) {font-variant-numeric:tabular-nums}
+.app-shell .prism-time-editor .text-action {min-height:44px;text-align:center;justify-content:center}
+@media(min-width: 630px) {
+  .app-shell .prism-grid-block b {display:block;font-size:.95em;font-weight:550;padding-inline:2px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .app-shell:not([data-prism-motion=off]) .prism-week-track:not([data-prism-pan=true]) {
+    transition:transform 205ms cubic-bezier(.18,.75,.22,1);
+  }
+  .app-shell:not([data-prism-motion=off]) .prism-week-track[data-prism-pan=true] {
+    animation:none;transform:translateX(var(--prism-pan,0px));
+  }
+  .app-shell:not([data-prism-motion=off]) .prism-grid-block {
+    transition:scale 175ms cubic-bezier(.18,.75,.22,1),box-shadow 150ms ease;
+  }
+  .app-shell:not([data-prism-motion=off]) .prism-grid-block:active {scale:.962}
+}
