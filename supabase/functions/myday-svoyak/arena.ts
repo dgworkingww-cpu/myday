@@ -6,6 +6,7 @@ import { editorial,type Tuple } from "./bank/editorial.ts";
 import { factualA } from "./bank/factual-a.ts";
 import { factualB } from "./bank/factual-b.ts";
 import { factualC } from "./bank/factual-c.ts";
+import { fusionQuestions } from "./bank/hybrids.ts";
 
 type Item={key:string;tier:number;q:Question};
 const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
@@ -48,6 +49,7 @@ function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out
 function shuffleAnswers(q:Question,random:()=>number):Question{
  const order=mix([0,1,2,3],random);return {...q,choices:order.map(i=>q.choices[i]),correct:order.indexOf(q.correct)};
 }
+const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж/i.test(n);
 function topicsFor(name:string):Topic[]{
  if(name===names.fish)return ["fusion","retro"];
@@ -64,7 +66,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(categoryBank).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(categoryBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -74,12 +76,13 @@ export function arenaSetupError(rules:ArenaRules):string|undefined{
 const cache=new Map<string,Deck[]>();
 export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
  const custom=rules.topics??[];
- const key=[seed,rules.pack,rules.size,custom.join(",")].join(":");
+ const key=[seed,rules.pack,rules.size,custom.join(","),rules.artwork?2:1].join(":");
  let saved=cache.get(key);
  if(!saved){
   const random=rng(seed);
   const items=eligible(rules);
   const all=mix(items.map(([name])=>name),random);
+  const lookup=new Map(items);
   const available=new Map(items.map(([name,qs])=>[name,Math.min(3,Math.floor(qs.length/5))]));
   const isMedia=(n:string)=>topicsFor(n).some(t=>t==="video"||t==="trend");
   const isClassic=(n:string)=>topicsFor(n).includes("retro");
@@ -120,7 +123,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   }
   saved=plan.map(categories=>{
    return {rounds:categories.map(name=>{
-    const candidates=mix(categoryBank.get(name)??[],random);
+    const candidates=mix(lookup.get(name)??[],random);
     const chosen=Array.from({length:5},(_,i)=>{
      const tier=i+1;
      const item=candidates.filter(x=>!used.has(x.key)).sort((a,b)=>Math.abs(a.tier-tier)-Math.abs(b.tier-tier))[0];

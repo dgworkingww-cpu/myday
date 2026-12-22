@@ -19,13 +19,13 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[]};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean};
 export function parseArenaRules(raw:unknown):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
  const size=r.size;
  const topics=Array.isArray(r.topics)?(Object.keys(topicNames) as Topic[]).filter(n=>(r.topics as unknown[]).includes(n)):[];
- return {...parsed,size:size===3||size===4?size:5,topics};
+ return {...parsed,size:size===3||size===4?size:5,topics,twists:r.twists!==false,typed:r.typed!==false};
 }
 
 export const topicNames={

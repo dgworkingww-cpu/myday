@@ -740,11 +740,7 @@ async function waitForServer(child) {
     const savesBeforeGame=cloudActions.filter(a=>a==="save").length;
     await gamesTab.click();
     await page.getByRole("heading",{name:"Свояк",exact:true}).waitFor();
-    await page.getByRole("button",{name:/^Шлакоблокунь/}).click();
-    await page.getByRole("heading",{name:"Шлакоблокунь",exact:true}).waitFor();
-    await page.getByRole("button",{name:"Подсказка",exact:true}).click();
-    await page.getByText("карп + пенал",{exact:true}).waitFor();
-    await page.getByRole("button",{name:"К «Свояку»",exact:true}).click();
+    if(await page.getByRole("button",{name:/^Шлакоблокунь/}).count())throw Error("Word fusion should be a question category, not a separate lobby tile");
     await page.getByRole("button",{name:"Онлайн с друзьями",exact:true}).click();
     await page.getByRole("heading",{name:"Каждый со своего телефона",exact:true}).waitFor();
     const answerTime=page.getByRole("group",{name:"Сколько секунд на ответ?"});

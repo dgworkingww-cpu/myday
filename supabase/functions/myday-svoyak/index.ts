@@ -10,7 +10,7 @@ const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{statu
 const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
 function code(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join("");}
-const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass"]);
+const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass","gift","bid"]);
 const clean=(input:unknown)=>typeof input==="string"?input.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,22):"";
 async function body(req:Request){
  const limit=16000;
@@ -43,7 +43,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:3},r.ok?200:503);
+   return json({ok:r.ok,version:4},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -71,7 +71,10 @@ Deno.serve(async(req)=>{
    const max=typeof data.max==="number"&&[2,3,4].includes(data.max)?data.max:4;
    for(let i=0;i<5;i++){
     const arena=data.format==="arena";
-    const rules=arena?parseArenaRules(data.rules):data.rules===undefined?undefined:parseRules(data.rules);
+    const options=parseArenaRules(data.rules);
+    // Old clients never create rooms with mechanics they cannot render.
+    const {twists,typed,...compatible}=options;
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?crypto.getRandomValues(new Uint32Array(1))[0]:undefined;
@@ -87,7 +90,8 @@ Deno.serve(async(req)=>{
   const c=typeof data.code==="string"?data.code.trim().toUpperCase():"";
   if(!roomPattern.test(c))return json({error:"Введите код из шести символов комнаты."},400);
   const a:Action={type:action,name:clean(data.name)||"Игрок"};
-  for(const f of ["cell","window","choice","amount","round"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
+  for(const f of ["cell","window","choice","amount","round","target"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
+  if(typeof data.text==="string")a.text=data.text.trim().slice(0,120);
   const path=db+"?code=eq."+c+"&expires_at=gt."+encodeURIComponent(new Date().toISOString());
   for(let i=0;i<8;i++){
    const r=await dbCall(path+"&select=state,rev,expires_at");
