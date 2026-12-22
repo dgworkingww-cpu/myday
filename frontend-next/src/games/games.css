@@ -120,3 +120,9 @@
  .game-cover{min-height:342px}
  .game-cover-actions{margin-top:3px}
 }
+.games-zone{width:100%}
+.game-question-top>div:first-child{display:grid;min-width:0;gap:4px}
+.game-question,.game-special{animation:deck-open 185ms ease-out both}
+@keyframes deck-open{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.app-shell[data-prism-motion=off] .game-question,.app-shell[data-prism-motion=off] .game-special{animation:none}
+@media(prefers-reduced-motion:reduce){.game-question,.game-special{animation:none}}

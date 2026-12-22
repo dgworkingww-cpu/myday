@@ -1,7 +1,5 @@
 # Игры в MyDay: «Свояк»
 
-Новая вкладка «Игры» внутри действующего Telegram Mini App. В первом сезоне шесть тем, 30 оригинальных вопросов, пять собственных векторных иллюстраций, ребусы, три особых клетки и финал. Играйте соло или 2–4 командами по очереди на одном устройстве. Таймер можно выключить; очки и текущая партия сохраняются только на этом устройстве. Сервер, бот-сценарии, профиль и данные задач не меняются.
-
-Неофициальная игра. Вдохновение: [интеллектуально-юмористическое шоу Димы Коваля](https://etokoval.ru/) и [выпуск на канале Коваля](https://www.youtube.com/watch?v=S_RgvOA7CpE). Кадры шоу, его музыка, логотип и вопросы не копировались.
-
-Источники фактов: [Pixar](https://www.pixar.com/ratatouille), [Amblin](https://amblin.com/movie/back-to-the-future/), [Sony](https://www.sonypictures.com/movies/groundhogday), [Paramount: «Шоу Трумана»](https://www.paramountmovies.com/movies/the-truman-show), [Paramount: «Прибытие»](https://www.paramount.com/movies/arrival), [Казанский Кремль](https://kazan-kremlin.ru/architectural-objects/mechet-kul-sharif), [Ярославский турпортал](https://visityaroslavia.ru/places/1132), [Уральские авиалинии](https://www.uralairlines.ru/en/airports/led/), [Культура.РФ](https://www.culture.ru/institutes/12064/kolskii-poluostrov), [Заповедное Прибайкалье](https://baikal-1.ru/tourism/baikal-natural-territory/), [Chrome](https://support.google.com/chrome/answer/2391819), [DENSO Wave](https://www.qrcode.com/en/about/), [MDN: значки](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel) и [фрагменты](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment). Логические задачи с оригинальными формулировками решаются по условиям.
+- В новой вкладке «Игры» доступны 30 авторских вопросов, иллюстрации, особые клетки со ставками и финал.
+- Играй соло или 2–4 командами по очереди на одном устройстве. Таймер можно выключить.
+- Прогресс партии и личный рекорд сохраняются на устройстве; задачи и расписание остаются отдельно.
