@@ -12,7 +12,7 @@ type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;r
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;max:number;picker:number;
  rules?:Rules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
  clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
- question:null|{prompt:string;visual?:string;photo?:string;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
+ question:null|{prompt:string;visual?:string;photo?:string;media?:{kind:"audio"|"video";file:string};alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
 type Reply={room?:State;error?:string;code?:string};
 type Params=Record<string,string|number|ArenaRules>;
@@ -26,7 +26,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -55,6 +55,8 @@ export default function Online({onBack}:{onBack:()=>void}){
  const request=useRef<AbortController|null>(null);
  const header=useRef<HTMLHeadingElement>(null);
  const artworkDialog=useRef<HTMLDialogElement>(null);
+ const cluePlayer=useRef<HTMLMediaElement|null>(null);
+ const pauseClue=()=>cluePlayer.current?.pause();
  const report=useCallback((result:Reply,t0:number,token:number)=>{
   if(token!==seq.current)return;
   if(result.room){
@@ -236,7 +238,7 @@ export default function Online({onBack}:{onBack:()=>void}){
       <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
-     <figcaption>{hybrid?"Архив несуществующих видов":"Снято в реальном мире"}
+     <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":"Снято в реальном мире"}
       {q.credit&&<span className="party-photo-credit">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Оригинал</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</span>}
      </figcaption>
      <dialog ref={artworkDialog} className="arena-hybrid-modal" aria-label="Иллюстрация крупным планом" onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}}>
@@ -250,7 +252,14 @@ export default function Online({onBack}:{onBack:()=>void}){
    {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
    {title(q.prompt)}
-   {audible&&<VoiceControls voice={voice} question/>}
+   {q.media&&<figure className="game-clue-media" key={q.media.file}>
+    <figcaption>{q.media.kind==="audio"?"Трек задом наперёд":"Короткий фрагмент"}</figcaption>
+    {q.media.kind==="audio"
+     ?<audio ref={node=>{cluePlayer.current=node;}} controls preload="metadata" aria-label="Послушать фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>
+     :<video ref={node=>{cluePlayer.current=node;}} controls playsInline preload="metadata" aria-label="Посмотреть фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>}
+    {q.credit&&<small>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</small>}
+   </figure>}
+   {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {phase==="buzz"&&<><button type="button" className="game-primary online-buzzer" disabled={waiting||pending||!seconds||turn.tried.includes(room.me)} onClick={()=>void act("buzz",{cell:turn.cell,window:turn.window})}>
     <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
     {turn.window>1&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}

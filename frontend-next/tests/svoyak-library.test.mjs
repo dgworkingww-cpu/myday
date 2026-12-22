@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arenaDeck,arenaBankCount,libraryBankCount,chaosBankCount,arenaSetupError } from "../../supabase/functions/myday-svoyak/arena.ts";
+import { arenaDeck,secondCatalogCount,libraryBankCount,chaosBankCount,arenaSetupError } from "../../supabase/functions/myday-svoyak/arena.ts";
 import { afterHours } from "../../supabase/functions/myday-svoyak/bank/after-hours.ts";
 import { filmCredits } from "../../supabase/functions/myday-svoyak/bank/film-credits.ts";
 import { chaos } from "../../supabase/functions/myday-svoyak/bank/chaos.ts";
@@ -12,7 +12,7 @@ const current={...old,catalog:1};
 const books={...afterHours,...filmCredits};
 const boards=(seed,rules)=>[0,1,2].flatMap(n=>arenaDeck(seed,n,rules).rounds);
 test("catalog counts only distinct playable cards and valid options",()=>{
-  assert.equal(arenaBankCount,1478+libraryBankCount+chaosBankCount);
+  assert.equal(secondCatalogCount,1478+libraryBankCount+chaosBankCount);
   let rows=Object.values(books).flat();
   assert.equal(rows.length,libraryBankCount);
   assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
