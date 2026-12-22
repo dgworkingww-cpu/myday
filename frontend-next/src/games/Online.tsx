@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, X, Flag, MoveRight, Trophy } from "lucide-react";
+import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Trophy } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
 import { parseArenaRules, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
@@ -8,9 +8,9 @@ import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
-type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid";me:number;host:boolean;max:number;picker:number;
+type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;max:number;picker:number;
  rules?:Rules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
- clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
+ clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
  question:null|{prompt:string;visual?:string;photo?:string;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
 type Reply={room?:State;error?:string;code?:string};
@@ -25,7 +25,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -102,7 +102,7 @@ export default function Online({onBack}:{onBack:()=>void}){
      } else report(r,started,token);
     }
    }catch{if(!closed&&!current.signal.aborted&&controller===current)setConnection("retry");}
-   finally{clearTimeout(guard);if(!closed&&!document.hidden&&controller===current)timer=window.setTimeout(poll,phase==="buzz"||phase==="answer"?650:1150);}
+   finally{clearTimeout(guard);if(!closed&&!document.hidden&&controller===current)timer=window.setTimeout(poll,phase==="buzz"||phase==="answer"||phase==="race"?650:1150);}
   };
   const visible=()=>{clearTimeout(timer);controller?.abort();controller=undefined;if(!document.hidden&&!closed)timer=window.setTimeout(poll,25);};
   timer=window.setTimeout(poll,250);
@@ -143,14 +143,21 @@ export default function Online({onBack}:{onBack:()=>void}){
  const q=room.question;
  const turn=room.clue;
  const hybrid=q?.photo?.startsWith("hybrid/")===true;
- const answerable=phase==="answer"&&turn?.winner===room.me;
+ const photoZoom=hybrid||q?.photo?.startsWith("late/")===true;
+ const surprise=turn?.big&&!turn.twist?{title:"Двойная цена",text:"Этот вопрос стоит вдвое больше.",icon:<Sparkles size={21}/>}:
+  turn?.twist==="race"?{title:"Все в кадре",text:"Пиши или нажимай вариант без кнопки. Первый верный ответ забирает очки.",icon:<Gauge size={21}/>}:
+  turn?.twist==="wild"?{title:"Ценник в конверте",text:`Сегодня ${turn.rawPrice} → ${turn.value} очков.`,icon:<Sparkles size={21}/>}:
+  turn?.twist==="comeback"?{title:"Шанс отстающего",text:`Право ответа только у игрока «${room.players[turn.winner??-1]?.name??"—"}».`,icon:<TrendingUp size={21}/>}:
+  null;
+ const raced=phase==="race";
+ const answerable=(phase==="answer"&&turn?.winner===room.me)||(raced&&now>=room.openAt&&!turn?.tried.includes(room.me));
  const canPick=room.picker===room.me||(!room.arena&&room.host);
  const canAdvance=room.host||room.picker===room.me;
  const values=room.prices??prices;
  const rowSize=values.length;
  const cells=room.themes.length*rowSize;
  const ended=phase==="end";
- const waiting=phase==="buzz"&&now<room.openAt;
+ const waiting=(phase==="buzz"||raced)&&now<room.openAt;
  const seconds=Math.max(0,Math.ceil(((waiting?room.openAt:room.deadline)-now)/1000));
  const finish=()=>{active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
  const copy=async()=>{
@@ -193,14 +200,14 @@ export default function Online({onBack}:{onBack:()=>void}){
    {!canPick&&<p className="game-note">{room.arena?"После правильного ответа право выбора перейдёт к тебе.":"Выбирает игрок, который взял прошлый вопрос, или ведущий."}</p>}
    {room.arena&&room.picker===room.me&&<button type="button" className="game-ghost arena-pass" disabled={pending} onClick={()=>void act("pass")}>Передать выбор <MoveRight size={16}/></button>}
   </article>}
-  {phase==="gift"&&turn&&<article className="game-card game-question arena-special">
+  {phase==="gift"&&turn&&<article className="game-card game-question arena-special party-surprise">
    <div className="game-question-top"><div className="studio-eyebrow"><Gift size={16}/> МОДИФИКАТОР · {turn.value} ОЧКОВ</div>{timer}</div>
    {title("Вопрос с секретом")}
    <p>{room.picker===room.me?"Выбери, кому передать закрытый вопрос. Он ответит без гонки за кнопку.":"Игрок "+nameAt(room.picker)+" решает, кому достанется закрытый вопрос."}</p>
    {room.picker===room.me&&<div className="game-choices">{room.players.map((p,i)=>i===room.me?null:<button type="button" disabled={pending||!seconds} key={i} onClick={()=>void act("gift",{target:i})}><Gift size={17}/><strong>{p.name}</strong></button>)}</div>}
    <p className="game-note">Если не выбрать, вопрос уйдёт следующему игроку.</p>
   </article>}
-  {phase==="bid"&&turn&&<form className="game-card game-finale arena-special" onSubmit={e=>{e.preventDefault();void act("bid",{amount:Number(bid||turn.value)});}}>
+  {phase==="bid"&&turn&&<form className="game-card game-finale arena-special party-surprise" onSubmit={e=>{e.preventDefault();void act("bid",{amount:Number(bid||turn.value)});}}>
    <div className="game-question-top"><div className="studio-eyebrow"><Gavel size={17}/> СКРЫТЫЕ СТАВКИ</div>{timer}</div>
    {title("Аукцион на фантики")}
    <p>Кто поставит больше, тот заберёт закрытый вопрос. При ошибке ставка сгорает. Ставим только игровые очки. При равной ставке преимущество у игрока с правом хода.</p>
@@ -208,21 +215,24 @@ export default function Online({onBack}:{onBack:()=>void}){
     <button type="submit" className="game-primary" disabled={pending||!seconds}>Поставить {bid||turn.value}</button>
     <button type="button" className="game-ghost" disabled={pending||!seconds} onClick={()=>void act("bid",{amount:0})}>Пас</button></>:<p>{turn.ownBid===0?"Ты пасуешь.":`Ставка принята: ${turn.ownBid}.`} Ответили {turn.offered}/{room.players.length}.</p>}
   </form>}
-  {q&&turn&&["buzz","answer","reveal"].includes(phase||"")&&<article className="game-card game-question">
+  {q&&turn&&["buzz","answer","race","reveal"].includes(phase||"")&&<article className="game-card game-question">
    <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[Math.floor(turn.cell/rowSize)]}</div><b>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
-   {turn.twist==="free"&&<div className="arena-mod-chip"><ShieldCheck size={16}/> Страховка: за ошибку очки не снимут</div>}
+   {turn.twist==="free"&&<div className="arena-mod-chip party-surprise"><ShieldCheck size={16}/> Страховка: за ошибку очки не снимут</div>}
    {turn.twist==="gift"&&<div className="arena-mod-chip"><Gift size={16}/> Вопрос достался {nameAt(turn.winner)}</div>}
    {turn.twist==="auction"&&<div className="arena-mod-chip"><Gavel size={16}/> Аукцион взял игрок {nameAt(turn.winner)}</div>}
+   {surprise&&<div className="party-reveal party-surprise"><span aria-hidden="true">{surprise.icon}</span><div><small>СЕКРЕТНАЯ КЛЕТКА</small><strong>{surprise.title}</strong><p>{surprise.text}</p></div></div>}
    <div className="studio-stage" role="status" data-active={answerable||(phase==="buzz"&&!waiting&&!turn.tried.includes(room.me))}>
-    {phase==="buzz"?(waiting?"1. Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?"3. Твой ответ":"Отвечает "+nameAt(turn.winner)):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
+    {phase==="buzz"?(waiting?"1. Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?"3. Твой ответ":"Отвечает "+nameAt(turn.winner)):raced?(waiting?"Читай. Старт через "+seconds+" с":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Отвечай без кнопки сейчас"):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
    </div>
-   {q.photo&&!photoError&&(hybrid?
+   {q.photo&&!photoError&&(photoZoom?
     <figure className="arena-hybrid">
      <button type="button" className="arena-hybrid-zoom" aria-label="Рассмотреть иллюстрацию" onClick={()=>artworkDialog.current?.showModal()}>
       <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
-     <figcaption>Архив несуществующих видов</figcaption>
+     <figcaption>{hybrid?"Архив несуществующих видов":"Снято в реальном мире"}
+      {q.credit&&<span className="party-photo-credit">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Оригинал</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</span>}
+     </figcaption>
      <dialog ref={artworkDialog} className="arena-hybrid-modal" aria-label="Иллюстрация крупным планом" onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}}>
       <div><button type="button" aria-label="Закрыть иллюстрацию" onClick={()=>artworkDialog.current?.close()}><X size={21}/></button>
        <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"}/>

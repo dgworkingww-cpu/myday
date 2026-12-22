@@ -43,7 +43,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:4},r.ok?200:503);
+   return json({ok:r.ok,version:5},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -74,7 +74,7 @@ Deno.serve(async(req)=>{
     const options=parseArenaRules(data.rules);
     // Old clients never create rooms with mechanics they cannot render.
     const {twists,typed,...compatible}=options;
-    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?crypto.getRandomValues(new Uint32Array(1))[0]:undefined;
@@ -98,7 +98,7 @@ Deno.serve(async(req)=>{
    if(!r.ok)throw Error("load:"+r.status);
    const rows:Row[]=await r.json();const current=rows[0];
    if(!current||current.state.phase==="closed")return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
-   if(current.state.arena&&data.format!=="arena")return json({error:"Это комната нового «Свояка». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
+   if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.

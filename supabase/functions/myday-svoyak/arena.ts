@@ -7,6 +7,9 @@ import { factualA } from "./bank/factual-a.ts";
 import { factualB } from "./bank/factual-b.ts";
 import { factualC } from "./bank/factual-c.ts";
 import { fusionQuestions } from "./bank/hybrids.ts";
+import { lateA } from "./bank/late-a.ts";
+import { editorialB as lateB } from "./bank/late-b.ts";
+import { partyPhotos } from "./bank/real-party.ts";
 
 type Item={key:string;tier:number;q:Question};
 const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
@@ -35,8 +38,17 @@ for(const rule of ["mix","stream","dark","classic"] as const){
 const photoRound=DECK.rounds[1].cells;
 photoRound.forEach((q,i)=>add(names.photos,i+1,q));
 add(names.photos,5,{prompt:"Для фотоархива остался единственный исходник. В какой из предложенных форматов можно сохранить его без потерь и с прозрачностью, если режим вывода позволяет RGB с альфа-каналом?",choices:["JPEG","PNG","MP3","BMP без альфа-канала"],correct:1,explanation:"PNG поддерживает сжатие без потерь и альфа-канал. JPEG в этом списке потеряет и детали, и прозрачность.",reference:"https://www.w3.org/TR/png-3/"});
+const legacyBank=new Map(Array.from(categoryBank,([name,list])=>[name,[...list]]));
+const lateNames=new Set<string>();
+for(const book of [lateA,lateB])for(const [name,rows] of Object.entries(book)){
+ lateNames.add(name);for(const q of rows)tuple(name,q);
+}
+for(const [name,rows] of Object.entries(partyPhotos)){
+ lateNames.add(name);for(const {tier,q} of rows)add(name,tier,q);
+}
 export const arenaBankCount=unique.size;
 export const arenaTopicCounts=Object.fromEntries(Array.from(categoryBank,([n,a])=>[n,a.length]));
+export const partyBankCounts=Object.fromEntries(Array.from(lateNames,n=>[n,categoryBank.get(n)?.length??0]));
 
 const finals:Question[]=[
  {prompt:"Монтажёр взял четыре разных клипа: 6, 6, 6 и 7 секунд. На каждом соседнем стыке они ровно на секунду перекрываются, тройных перекрытий нет. Сколько длится результат?",choices:["18 секунд","20 секунд","22 секунды","25 секунд"],correct:2,explanation:"Общая длина клипов 25 секунд, три перекрытия убирают 3. Остаётся 22."},
@@ -44,17 +56,24 @@ const finals:Question[]=[
  {prompt:"В студии пять кресел в ряд, крайние различаются. Коваль слева от Сатира, Сатир слева от Доры. Сколько способов рассадить именно этих трёх по пяти креслам с таким условием, оставив два пустыми?",choices:["6","8","10","20"],correct:2,explanation:"Нужно выбрать три занятых кресла из пяти. Порядок трёх уже фиксирован: 5 × 4 × 3 / 6 = 10."},
  {prompt:"Робот из барахолки начинает на клетке 0. Он делает ход на 5 вперёд, потом на 2 назад, и повторяет цикл. После какого по счёту хода он впервые окажется на клетке 11?",choices:["Четвёртого","Пятого","Шестого","Седьмого"],correct:1,explanation:"Позиции после ходов: 5, 3, 8, 6, 11. Впервые это пятый ход."},
 ];
+const lateFinals:Question[]=[
+ {prompt:"Курьер приехал к дому с двумя подъездами. Одна табличка говорит «Квартира 67 не слева», другая «Квартира 67 справа». Одна табличка точно врёт, вторая говорит правду. Слева или справа он найдёт квартиру?",choices:["Слева","Справа","Обе стороны подходят","Условия противоречат друг другу"],correct:3,explanation:"При двух подъездах это одно и то же утверждение. Они не могут различаться по истинности. Не зови на помощь чат дома."},
+ {prompt:"Бармен заявляет: «Кто не взял салфетку, тому не принесли напиток». Что следует строго из его слов?",choices:["Каждому с салфеткой налили","Каждый с напитком взял салфетку","Кому не налили, тот не брал салфетку","В этом баре никто не пьёт"],correct:1,explanation:"Если напиток принесли, посетитель не мог быть без салфетки. Про тех, кто взял салфетку и всё ещё ждёт, обещаний не было."},
+ {prompt:"В ремонте играют трое: хозяин, сосед и мастер. Один точно врёт, остальные говорят правду. Хозяин: «Не мастер разбил вазу». Сосед: «Это сделал хозяин». Мастер: «Это был сосед». Кто виноват, если вазу разбил ровно один из них?",choices:["Мастер","Только хозяин","Только сосед","Однозначно не определить"],correct:3,explanation:"Хозяин и сосед по отдельности подходят: каждый вариант делает истинным первое и ровно одно из двух остальных утверждений. Мастер не подходит. Вазу это не склеит."},
+ {prompt:"У кафе четыре закрытых двери: А, Б, В, Г. Вход ровно один. А: «вход здесь». Б: «вход не в А». В: «вход в Б или Г». Г: «вход не в Г». Верны ровно три таблички, вход не в Б. Где он?",choices:["А","Б","В","Ни одна: условия противоречат"],correct:3,explanation:"А и Б дают ровно одну истину. Тогда В и Г должны быть правы одновременно, а это возможно только при входе в Б. Но Б исключён. Кафе закрылось ещё до открытия."},
+];
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function shuffleAnswers(q:Question,random:()=>number):Question{
  const order=mix([0,1,2,3],random);return {...q,choices:order.map(i=>q.choices[i]),correct:order.indexOf(q.correct)};
 }
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
-const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж/i.test(n);
+const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни/i.test(n);
 function topicsFor(name:string):Topic[]{
  if(name===names.fish)return ["fusion","retro"];
- if(name===names.photos)return ["photo"];
- if(/тик.?ток|свежее|лента|мемы декабря/i.test(name))return ["trend","tiktok"];
+ if(name===names.photos||Object.hasOwn(partyPhotos,name))return ["photo"];
+ if(/ночная вывеска|заведения|доставк|жизнь|быт|сосед/i.test(name))return ["culture"];
+ if(/тик.?ток|свежее|лента|мемы декабря|мемы после полуночи/i.test(name))return ["trend","tiktok"];
  if(/спорт|олимпи|футбол|хоккей|физкульт/i.test(name))return ["sports"];
  if(/стрим|студию|шоу|ютуб|терапи/i.test(name))return ["video"];
  if(isDark(name))return ["dark"];
@@ -66,7 +85,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(categoryBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.variety?categoryBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -76,7 +95,7 @@ export function arenaSetupError(rules:ArenaRules):string|undefined{
 const cache=new Map<string,Deck[]>();
 export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
  const custom=rules.topics??[];
- const key=[seed,rules.pack,rules.size,custom.join(","),rules.artwork?2:1].join(":");
+ const key=[seed,rules.pack,rules.size,custom.join(","),rules.artwork?2:1,rules.variety?2:1].join(":");
  let saved=cache.get(key);
  if(!saved){
   const random=rng(seed);
@@ -86,12 +105,15 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const available=new Map(items.map(([name,qs])=>[name,Math.min(3,Math.floor(qs.length/5))]));
   const isMedia=(n:string)=>topicsFor(n).some(t=>t==="video"||t==="trend");
   const isClassic=(n:string)=>topicsFor(n).includes("retro");
-  const anchors=[names.fish,names.photos,all.filter(n=>n!==names.fish&&n!==names.photos).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
+  const newPhoto=rules.variety?all.find(n=>Object.hasOwn(partyPhotos,n)):undefined;
+  const photoAnchor=newPhoto??names.photos;
+  const anchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const final=shuffleAnswers(finals[Math.floor(random()*finals.length)],random);
+  const seasonFinals=rules.variety?[...finals,...lateFinals]:finals;
+  const final=shuffleAnswers(seasonFinals[Math.floor(random()*seasonFinals.length)],random);
   const plan:string[][]=[[],[],[]];
   const feasible=()=>{
    for(let mask=1;mask<8;mask++){
@@ -110,7 +132,12 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
    const later=new Set(eligibleAnchors.slice(ri+1));
    const candidates=all.filter(n=>!plan[ri].includes(n)&&(available.get(n)??0)>0);
    candidates.sort((a,b)=>{
-    const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?-20:0)+(touched.has(n)?0:20)+(primary.includes(n)?1:0)+(available.get(n)??0);
+    const pickedNew=plan[ri].filter(n=>lateNames.has(n)).length;
+    const quota=rules.size<5?2:2+((seed>>>(ri*2))&1);
+    const freshWeight=rules.variety?(pickedNew<quota?12:-6):0;
+    const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
+      +(primary.includes(n)?(rules.variety?5:1):0)+(available.get(n)??0)
+      +(lateNames.has(n)&&!touched.has(n)?freshWeight:0);
     return score(b)-score(a);
    });
    let placed=false;
