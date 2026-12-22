@@ -13,6 +13,9 @@ function Segment<T extends number>({label,values,value,change,suffix=""}:{label:
 export function RoomRules({rules,setRules,max,setMax}:{rules:ArenaRules;setRules:(r:ArenaRules)=>void;max:number;setMax:(n:number)=>void}){
  const set=<K extends keyof ArenaRules,>(key:K,value:ArenaRules[K])=>setRules({...rules,[key]:value});
  return <div className="studio-settings">
+  <button type="button" className="sv-quick-preset" aria-pressed={rules.pack==="mix"&&rules.size===3&&!rules.topics.length&&!rules.penalty} onClick={()=>setRules({...rules,pack:"mix",size:3,topics:[],penalty:false})}>
+   <Zap size={18} aria-hidden="true"/><span><strong>Быстрая партия</strong><small>3 темы в раунде, случайный микс, без штрафа</small></span>
+  </button>
   <label className="studio-select">Готовая подборка
    <select value={rules.pack} onChange={e=>set("pack",e.target.value as Rules["pack"])}>{Object.entries(packNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
    <small>{rules.pack==="dark"?"Вымышленные похороны и чёрный юмор.":rules.pack==="mix"?"Короткие мемы, фото, ролики и хиты из чартов.":rules.pack==="stream"?"ТикТок-мемы, стримеры и раунд по фотографиям.":"Лёгкие вопросы для компании без чёрного юмора."}</small>

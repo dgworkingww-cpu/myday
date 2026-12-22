@@ -1,0 +1,75 @@
+"""Render public question lines with the pinned Piper Russian voice, no API."""
+import concurrent.futures
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import wave
+
+import onnxruntime as ort
+from piper_tts import PiperVoice, SynthesisConfig
+from piper_tts.config import PiperConfig
+
+INTRO = "Ведущий включён. Следующий вопрос прочитаю вслух."
+REPLACE = [
+ (r"6\s*[–−-]\s*7","сикс севен"),(r"\bTikTok\b","ТикТок"),(r"\bReels\b","Рилс"),
+ (r"\bDiscord\b","Дискорд"),(r"\bYouTube\b","Ютуб"),(r"\bMACAN\b","Макан"),
+ (r"\bOG Buda\b","Оу Джи Буда"),(r"\bVILLIAN\b","Виллиан"),(r"\bmadk1d\b","мэдкид"),
+ (r"\bErling Core\b","Эрлинг кор"),(r"\bJet2holiday\b","Джет ту холидейс"),
+ (r"\bScuba Dance\b","Скуба дэнс"),(r"\bMosquito Squish\b","Москито сквиш"),
+ (r"\bASMR\b","эй эс эм ар"),(r"\bAFK\b","а эф ка"),(r"\bPOV\b","пи оу ви"),
+ (r"\bWi[- ]?Fi\b","вай фай"),(r"\bNPC\b","эн пи си"),(r"\bDLC\b","ди эл си"),
+]
+VOICE=None
+OUT=None
+
+def init(source, output):
+    global VOICE, OUT
+    opts=ort.SessionOptions()
+    opts.intra_op_num_threads=1
+    opts.inter_op_num_threads=1
+    with open(str(source)+".json",encoding="utf-8") as f:
+        config=PiperConfig.from_dict(json.load(f))
+    VOICE=PiperVoice(session=ort.InferenceSession(str(source),sess_options=opts,providers=["CPUExecutionProvider"]),config=config)
+    OUT=output
+
+def render(line):
+    script="Ну что, погнали? Начинаем." if line==INTRO else line
+    for pattern,read in REPLACE:
+        script=re.sub(pattern,read,script,flags=re.IGNORECASE)
+    script=re.sub(r"[\U0001F000-\U0001FAFF\uFE0E\uFE0F]", " ", script).strip()
+    name="q-"+hashlib.sha256(line.encode()).hexdigest()[:16]+".mp3"
+    with tempfile.TemporaryDirectory() as d:
+        wav=pathlib.Path(d)/"line.wav"
+        with wave.open(str(wav),"wb") as w:
+            VOICE.synthesize_wav(script,w,syn_config=SynthesisConfig(length_scale=.98,noise_scale=.53,noise_w_scale=.68,sentence_silence=.08))
+        with wave.open(str(wav),"rb") as w:
+            secs=w.getnframes()/w.getframerate()
+        if not .25 <= secs <= 18:
+            print("Unexpected speech length:",repr(line),secs,file=sys.stderr)
+            return line,None
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-y","-threads","1","-i",str(wav),"-map_metadata","-1","-af","highpass=f=65,alimiter=limit=0.87","-ar","22050","-ac","1","-b:a","32k",str(OUT/name)],check=True)
+    assert (OUT/name).stat().st_size>1000
+    return line,name
+
+def main():
+    source=pathlib.Path(sys.argv[1])
+    output=pathlib.Path(sys.argv[2])
+    output.mkdir(parents=True,exist_ok=True)
+    lines=json.load(sys.stdin)
+    assert isinstance(lines,list) and 1 <= len(lines) <= 600
+    assert all(isinstance(line,str) and 1<=len(line)<=240 for line in lines)
+    count=max(1,min(4,os.cpu_count() or 1,len(lines)))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=count,initializer=init,initargs=(source,output)) as pool:
+        manifest={line:name for line,name in pool.map(render,lines,chunksize=3) if name}
+    assert len(manifest)>=max(1,len(lines)*.97)
+    (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    (output/"CREDITS.txt").write_text("Русский голос синтезирован Libre Piper. Дмитрий (medium), модель Rhasspy / OHF-Voice, набор данных CC0. https://huggingface.co/rhasspy/piper-voices/tree/0ca208a/ru/ru_RU/dmitri/medium\n")
+    print(f"Rendered {len(manifest)} of {len(lines)} question lines.")
+
+if __name__=="__main__":
+    main()

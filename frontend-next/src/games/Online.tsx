@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Trophy } from "lucide-react";
+import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Trophy, Check, ListChecks, UserRound } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
 import { parseArenaRules, partyTopics, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
@@ -26,7 +26,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -171,10 +171,18 @@ export default function Online({onBack}:{onBack:()=>void}){
  const values=room.prices??prices;
  const rowSize=values.length;
  const cells=room.themes.length*rowSize;
+ const seen=new Set(room.seen.filter(index=>Number.isInteger(index)&&index>=0&&index<cells));
+ const remaining=cells-seen.size;
+ const countLabel=(n:number)=>n%10===1&&n%100!==11?"вопрос":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"вопроса":"вопросов";
  const ended=phase==="end";
  const waiting=!room.reading&&(phase==="buzz"||raced)&&now<room.openAt;
  const seconds=Math.max(0,Math.ceil(((waiting?room.openAt:room.deadline)-now)/1000));
  const finish=()=>{active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
+ const shareResults=async()=>{
+  const results=[...room.players].sort((a,b)=>b.points-a.points).map(p=>p.name+": "+fmt(p.points)).join("\n");
+  try{await navigator.clipboard.writeText("Свояк в MyDay\n"+winner(room.players)+"\n"+results);setNotice("Итоги скопированы.");}
+  catch{setNotice("Не получилось скопировать итоги.");}
+ };
  const copy=async()=>{
   const text=`Свояк в MyDay: https://t.me/MYDAY20_BOT\nОткрой MyDay → Игры → Свояк → Онлайн. Код комнаты: ${room.code}`;
   try{await navigator.clipboard.writeText(text);setNotice("Приглашение скопировано.");}
@@ -188,7 +196,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const timer=!room.reading&&room.deadline>0&&<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>;
  const closed=phase==="closed";
  return <section className="games-zone online-game sv-studio" data-phase={phase}>
-  <div className="online-top">{back}<span className="online-chip"><Radio size={13}/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
+  <div className="online-top">{back}<span className="online-chip" role="status" data-retry={connection==="retry"}><Radio size={13} aria-hidden="true"/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
   {!audible&&phase!=="closed"&&phase!=="end"&&phase!=="reveal"&&<VoiceControls voice={voice}/>}
   {room.arena&&phase!=="lobby"&&<ol className="arena-rounds" aria-label="Раунды матча">{[1,2,3].map(n=><li key={n} data-now={room.arena?.round===n&&!["wager","final","end"].includes(phase??"")} data-done={(room.arena?.round??0)>n}><span>0{n}</span><strong>{n===1?"Разминка":n===2?"Разгон":"Высокие ставки"}</strong></li>)}<li data-now={["wager","final","end"].includes(phase??"")}><span><Flag size={14}/></span><strong>Финал</strong></li></ol>}
   {phase!=="lobby"&&roster}
@@ -198,6 +206,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    <div className="online-code" aria-label="Код комнаты">{room.code}</div>
    <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> Скопировать приглашение</button>
    <RuleHints rules={room.rules} people={room.max}/>{roster}
+   {room.players.length<room.max&&<div className="sv-waitline"><Users size={15} aria-hidden="true"/>Свободно мест: {room.max-room.players.length}</div>}
    {room.host?<button type="button" disabled={pending||room.players.length<2} className="game-primary" onClick={()=>void act("start")}>Начать игру <ChevronRight size={17}/></button>:<p>Как только ведущий нажмёт «Начать», табло откроется у всех.</p>}
    {room.host&&room.players.length<2&&<p className="game-note">Нужен хотя бы ещё один игрок.</p>}
   </article>}
@@ -208,12 +217,19 @@ export default function Online({onBack}:{onBack:()=>void}){
    {canAdvance?<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("round")}>Открыть следующий раунд <MoveRight size={18}/></button>:<p>Ждём ведущего или того, кто выбирает вопрос.</p>}
   </article>}
   {phase==="board"&&<article className="game-card game-board">
-   <div className="game-board-top"><div><div className="studio-eyebrow">{room.arena?"ЭФИР · РАУНД "+room.arena.round:"ЭФИР · ТАБЛО"}</div>{title("Выбор вопроса")}<span>{room.picker===room.me?"Твой ход. Выбирай тему и цену.":"Выбирает "+nameAt(room.picker)+"."}</span></div><b>{room.seen.length}/{cells}</b></div>
+   <div className="game-board-top"><div><div className="studio-eyebrow">{room.arena?"ЭФИР · РАУНД "+room.arena.round:"ЭФИР · ТАБЛО"}</div>{title("Выбор вопроса")}</div></div>
+   <div className="sv-board-context">
+    <div className="sv-turn-pill" data-own={room.picker===room.me}><UserRound size={15} aria-hidden="true"/><strong>{room.picker===room.me?"Твой ход":nameAt(room.picker)?"Выбирает "+nameAt(room.picker):"Ждём выбора"}</strong>{canPick&&room.picker!==room.me&&<span>Ведущий тоже может выбрать</span>}</div>
+    {cells>0&&<div className="sv-round-progress"><span>На табло: <b>{remaining} {countLabel(remaining)}</b></span><progress aria-label="Сыграно вопросов в раунде" max={cells} value={seen.size}/></div>}
+   </div>
    {room.arena&&<div className="arena-difficulty"><span>Легче</span><i/><span>Сложнее</span></div>}
-   {room.themes.map((category,c)=><div className="game-category" data-color={c%3} key={category}><h3>{category}</h3>
-    <div className="game-values online-values" data-five={rowSize===5}>{values.map((points,i)=>{const cell=c*rowSize+i,used=room.seen.includes(cell);return <button type="button" key={cell} data-tier={i+1} disabled={!canPick||pending||used}
-     aria-label={category+", "+points+" очков"+(used?", сыграно":"")} onClick={()=>void act("pick",{cell})}>{used?"✓":points}</button>;})}</div>
-   </div>)}
+   {room.themes.map((category,c)=>{
+    const left=values.reduce((n,_,i)=>n+Number(!seen.has(c*rowSize+i)),0);
+    return <div className="game-category" data-color={c%3} data-exhausted={left===0} key={category}>
+    <div className="sv-theme-title"><h3>{category}</h3><span>{left===0?"Сыграно":left+" из "+rowSize}</span></div>
+    <div className="game-values online-values" data-five={rowSize===5}>{values.map((points,i)=>{const cell=c*rowSize+i,used=seen.has(cell);return <button type="button" key={cell} data-tier={i+1} disabled={!canPick||pending||used}
+     aria-label={category+", "+points+" очков"+(used?", сыграно":"")} onClick={()=>void act("pick",{cell})}>{used?<Check size={15} aria-hidden="true"/>:points}</button>;})}</div>
+   </div>;})}
    {!canPick&&<p className="game-note">{room.arena?"После правильного ответа право выбора перейдёт к тебе.":"Выбирает игрок, который взял прошлый вопрос, или ведущий."}</p>}
    {room.arena&&room.picker===room.me&&<button type="button" className="game-ghost arena-pass" disabled={pending} onClick={()=>void act("pass")}>Передать выбор <MoveRight size={16}/></button>}
   </article>}
@@ -249,7 +265,7 @@ export default function Online({onBack}:{onBack:()=>void}){
       <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
-     <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":"Снято в реальном мире"}
+     <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":q.photo.startsWith("late/mz26-")?"Иллюстрация мема":"Снято в реальном мире"}
       {q.credit&&<span className="party-photo-credit">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Оригинал</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</span>}
      </figcaption>
      <dialog ref={artworkDialog} className="arena-hybrid-modal" aria-label="Иллюстрация крупным планом" onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}}>
@@ -265,7 +281,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    {title(q.prompt)}
    {readStage}
    {q.dj&&phase!=="reveal"&&<div className="game-clue-media">
-    {room.host?<><p className="game-note">Ты диджей. Включи хит на своём телефоне, потом открой ответы. В этом вопросе ведущий не играет.</p>
+    {room.host?<><p className="game-note">Ты диджей, не игрок в этом вопросе. Сначала включи трек, затем открой ответы.</p>
      {q.djUrl&&<a href={q.djUrl} target="_blank" rel="noreferrer" className="game-ghost" onClick={()=>voice.hush()}>Включить оригинал</a>}
      {djWaiting&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("dj-start",{cell:turn.cell})}>Открыть ответы</button>}
      {phase==="buzz"&&<button type="button" className="game-plain" disabled={pending} onClick={()=>void act("dj-skip",{cell:turn.cell})}>Пропустить трек</button>}
@@ -294,7 +310,9 @@ export default function Online({onBack}:{onBack:()=>void}){
    {answerable&&turn.partyMod?.targeted&&!turn.partyMod.spent&&<label className="game-stake">На кого действует<select value={modifierTarget??""} onChange={e=>setModifierTarget(e.target.value?Number(e.target.value):undefined)}><option value="">Ближайший по счёту</option>{room.players.map((p,i)=>i===room.me?null:<option key={i} value={i}>{p.name}</option>)}</select></label>}
    {q.choices&&<div className={"game-choices"+(room.arena?" arena-public-options":"")}>{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
     data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i,...(modifierTarget===undefined?{}:{target:modifierTarget})})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
-   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
+   {phase==="reveal"&&<><div className="game-explanation sv-reveal-card" data-outcome={turn.outcome}>
+     <span className="sv-reveal-kicker">{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</span>
+     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale" onSubmit={e=>{e.preventDefault();void act("wager",{amount:Number(wager)});}}>
@@ -312,6 +330,7 @@ export default function Online({onBack}:{onBack:()=>void}){
   {(ended||closed)&&<article className="game-card game-finale"><div className="game-kicker">ОНЛАЙН</div>{title(closed?"Комната закрыта":winner(room.players))}
    {ended&&room.arena&&<div className="arena-recap" aria-label="Итоги матча">{[...room.players].sort((a,b)=>b.points-a.points).map((p,i)=><div key={i}><span>{i===0&&<Trophy size={16}/>} {p.name}<small>{p.correct??0} верно · серия {p.best??0}</small></span><b>{fmt(p.points)}</b></div>)}</div>}
    {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
+   {ended&&<button type="button" className="game-ghost sv-share-results" onClick={()=>void shareResults()}><Copy size={17} aria-hidden="true"/> Скопировать итоги</button>}
    <button type="button" className="game-primary" onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
   </article>}
   {err}
