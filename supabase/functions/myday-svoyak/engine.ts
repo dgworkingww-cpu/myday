@@ -1,10 +1,10 @@
 import type { ArenaRules,Rules } from "./rules.ts";
 export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;alt?:string;credit?:string;source?:string;license?:string};
 export type Deck={rounds:{name:string;cells:Question[]}[];final:Question;finalTheme?:string};
-type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid";
+type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};
-type Twist="gift"|"auction"|"free";
-type ClueState={cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection:number|null;value:number;doubled?:boolean;typed?:boolean;twist?:Twist;bids?:(number|null)[];written?:string|null;outcome?:"right"|"missed"|"timeout"};
+export type Twist="gift"|"auction"|"free"|"race"|"wild"|"comeback";
+type ClueState={cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection:number|null;value:number;rawPrice?:number;doubled?:boolean;typed?:boolean;twist?:Twist;bids?:(number|null)[];written?:string|null;outcome?:"right"|"missed"|"timeout"};
 export type Room={phase:Phase;players:Player[];picker:number;seen:number[];clue:ClueState|null;deadline:number;openAt:number;bonus:number;max:number;rules?:Rules;arena?:{seed:number;round:number;roundBaseline:number[]}};
 export type Action={type:string;name?:string;cell?:number;window?:number;choice?:number;amount?:number;round?:number;target?:number;text?:string};
 export const prices=[100,200,300,400];
@@ -20,7 +20,8 @@ const getQuestion=(s:Room,deck:Deck,cell:number)=>deck.rounds[Math.floor(cell/ro
 const answerKey=(text:string)=>text.normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu,"");
 const modOptions=(s:Room)=>s.rules as ArenaRules|undefined;
 const bidMax=(s:Room,i:number)=>Math.max(s.clue!.value,s.players[i].points);
-const penalty=(s:Room)=>s.clue?.twist==="auction"||(s.rules?.penalty!==false&&s.clue?.twist!=="free");
+const penalty=(s:Room)=>s.clue?.twist==="auction"||(s.rules?.penalty!==false&&s.clue?.twist!=="free"&&s.clue?.twist!=="race");
+const soloTwist=(s:Room)=>["gift","auction","comeback"].includes(s.clue?.twist??"");
 function exclusive(s:Room,seat:number,now:number) {
  s.phase="answer";s.clue!.winner=seat;s.openAt=0;s.deadline=now+(s.rules?s.rules.answer*1000:11500);
 }
@@ -63,11 +64,12 @@ export function normalize(s:Room,d:Deck,now:number):boolean{
  switch(s.phase){
   case "gift": exclusive(s,(s.picker+1)%s.players.length,when);break;
   case "bid": finishBids(s,when);break;
+  case "race":
   case "buzz": reveal(s,when,"timeout"); break;
   case "answer": {
    const c=s.clue!;const w=c.winner!;
    c.tried.push(w);c.lastName=s.players[w].name;s.players[w].streak=0;if(penalty(s))points(s,w,-c.value);
-   if(c.twist==="gift"||c.twist==="auction")reveal(s,when,"timeout");else retry(s,when);break;
+   if(soloTwist(s))reveal(s,when,"timeout");else retry(s,when);break;
   }
   case "reveal": next(s,d,when);break;
   case "wager": finalStart(s,when);break;
@@ -105,12 +107,23 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
   const doubleCell=s.arena?(s.arena.seed+s.arena.round*17)%size(s,d):s.bonus;
   const doubled=s.rules?.bonus!==false&&cell===doubleCell;
   const config=modOptions(s);
-  const twist=s.arena&&config?.twists===true?([["gift",3],["auction",7],["free",11]] as const).find(([,offset])=>(doubleCell+offset)%size(s,d)===cell)?.[0]:undefined;
+  const roster:Twist[]=["gift","auction","free","race","wild","comeback"];
+  const variant=config?.variety===true&&s.arena;
+  const stride=variant&&((s.arena!.seed+s.arena!.round)%2===1)?size(s,d)-1:1;
+  const order=variant?Array.from({length:6},(_,i)=>[roster[(i+((s.arena!.seed>>>9)%6)+s.arena!.round)%6],(i+1)*stride] as const):([["gift",3],["auction",7],["free",11]] as const);
+  const twist=s.arena&&config?.twists===true?order.find(([,offset])=>(doubleCell+offset)%size(s,d)===cell)?.[0]:undefined;
+  const rawPrice=priceAt(s,cell%rowSize(s));
+  const wildScale=twist==="wild"?[0.5,1.5,2][((s.arena!.seed>>>16)+cell+s.arena!.round)%3]:1;
+  const price=rawPrice*(doubled?2:1)*wildScale;
   const clueQuestion=getQuestion(s,d,cell);
-  s.seen.push(cell);s.clue={cell,window:1,winner:null,tried:[],lastName:null,selection:null,value:priceAt(s,cell%rowSize(s))*(doubled?2:1),doubled,twist,
+  s.seen.push(cell);s.clue={cell,window:1,winner:null,tried:[],lastName:null,selection:null,value:price,rawPrice:twist==="wild"?rawPrice:undefined,doubled,twist,
    typed:config?.typed===true&&clueQuestion.typed===true,
    ...(twist==="auction"?{bids:s.players.map(()=>null)}:{})};
   if(twist==="gift"||twist==="auction"){s.phase=twist==="gift"?"gift":"bid";s.openAt=0;s.deadline=now+25000;}
+  else if(twist==="comeback"){
+   const ranks=s.players.map((p,i)=>({i,points:p.points})).sort((a,b)=>a.points-b.points||Number(a.i===s.picker)-Number(b.i===s.picker)||a.i-b.i);
+   exclusive(s,ranks[0].i,now);
+  } else if(twist==="race"){s.phase="race";s.openAt=now+3000;s.deadline=s.openAt+(s.rules?.answer??30)*1000;}
   else shared(s,now);
   changed=true;return out();
  }
@@ -126,16 +139,17 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
   if(now<s.openAt)return out("Кнопка ещё не открылась.");
   exclusive(s,seat,now);changed=true;return out();
  }
- if(a.type==="answer"&&s.phase==="answer"&&c&&a.cell===c.cell&&a.window===c.window&&c.winner===seat){
+ if(a.type==="answer"&&c&&a.cell===c.cell&&a.window===c.window&&((s.phase==="answer"&&c.winner===seat)||(s.phase==="race"&&now>=s.openAt&&!c.tried.includes(seat)))){
   const q=getQuestion(s,d,c.cell);
   if(c.typed?(!a.text||!answerKey(a.text)):(!Number.isInteger(a.choice)||a.choice!<0||a.choice!>=4))return out("Сначала дай ответ.");
   const right=c.typed?[q.choices[q.correct],...(q.aliases??[])].some(x=>answerKey(x)===answerKey(a.text!)):a.choice===q.correct;
-  c.lastName=s.players[seat].name;c.selection=c.typed?null:a.choice!;c.written=c.typed?a.text!.slice(0,120):null;c.tried.push(seat);
+  c.tried.push(seat);
+  if(s.phase!=="race"||right){c.lastName=s.players[seat].name;c.selection=c.typed?null:a.choice!;c.written=c.typed?a.text!.slice(0,120):null;}
   if(right||penalty(s))points(s,seat,right?c.value:-c.value);changed=true;
   if(right){
    const p=s.players[seat];p.correct=(p.correct??0)+1;p.streak=(p.streak??0)+1;p.best=Math.max(p.best??0,p.streak);
-   s.picker=seat;reveal(s,now,"right");
-  } else{s.players[seat].streak=0;if(c.twist==="gift"||c.twist==="auction")reveal(s,now,"missed");else retry(s,now);}
+   s.picker=seat;c.winner=seat;reveal(s,now,"right");
+  } else{s.players[seat].streak=0;if(s.phase==="race"){if(c.tried.length===s.players.length)reveal(s,now,"missed");}else if(soloTwist(s))reveal(s,now,"missed");else retry(s,now);}
   return out();
  }
  if(a.type==="next"&&s.phase==="reveal"&&(seat===0||seat===s.picker)){next(s,d,now);changed=true;return out();}
@@ -160,8 +174,8 @@ export function view(s:Room,d:Deck,actor:string,code:string,rev:number,now:numbe
   arena:s.arena?{round:s.arena.round+1,total:3}:undefined, prices:s.arena?Array.from({length:5},(_,i)=>priceAt(s,i)):undefined,
   themes:d.rounds.map(r=>r.name),finalTheme:d.finalTheme??"Умом дурь не понять",rules:s.rules,openAt:s.openAt,deadline:s.deadline,
   ownWager:s.players[me]?.wager??null,ownFinal:s.players[me]?.final!==null&&s.players[me]?.final!==undefined,
-  clue:c?{cell:c.cell,window:c.window,winner:c.winner,tried:c.tried,lastName:c.lastName,value:c.value,big:c.doubled??(c.cell===s.bonus),selection:revealed?c.selection:undefined,outcome:revealed?c.outcome:undefined,twist:c.twist,typed:c.typed,written:revealed?c.written:undefined,ownBid:c.bids?.[me],offered:c.bids?.filter(x=>x!==null).length,bidMax:s.phase==="bid"?bidMax(s,me):undefined}:null,
+  clue:c?{cell:c.cell,window:c.window,winner:c.winner,tried:c.tried,lastName:c.lastName,value:c.value,rawPrice:c.rawPrice,big:c.doubled??(c.cell===s.bonus),selection:revealed?c.selection:undefined,outcome:revealed?c.outcome:undefined,twist:c.twist,typed:c.typed,written:revealed?c.written:undefined,ownBid:c.bids?.[me],offered:c.bids?.filter(x=>x!==null).length,bidMax:s.phase==="bid"?bidMax(s,me):undefined}:null,
   question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,alt:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
-    choices:!c?.typed&&(revealed||s.phase==="final"||(s.arena&&(s.phase==="buzz"||s.phase==="answer"))||(s.phase==="answer"&&c?.winner===me))?q.choices:undefined,
+    choices:!c?.typed&&(revealed||s.phase==="final"||(s.arena&&(s.phase==="buzz"||s.phase==="answer"||s.phase==="race"))||(s.phase==="answer"&&c?.winner===me))?q.choices:undefined,
     correct:revealed&&!c?.typed?q.correct:undefined,answer:revealed&&c?.typed?q.choices[q.correct]:undefined,explanation:revealed?q.explanation:undefined}:null};
 }
