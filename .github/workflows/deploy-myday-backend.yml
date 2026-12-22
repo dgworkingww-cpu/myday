@@ -7,7 +7,8 @@ on:
       - main
     paths:
       - 'supabase/**'
-      - '.github/workflows/deploy-myday-backend.yml'
+      - '!supabase/functions/myday-svoyak/**'
+      - '!supabase/migrations/20261222193330_myday_svoyak_rooms.sql'
 permissions:
   contents: read
 

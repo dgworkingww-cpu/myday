@@ -1,0 +1,103 @@
+import { validateTelegramInitData } from "./telegram-auth.ts";
+import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
+import { DECK } from "./deck.ts";
+
+const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
+const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
+const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
+function code(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join("");}
+const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close"]);
+const clean=(input:unknown)=>typeof input==="string"?input.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,22):"";
+async function body(req:Request){
+ const limit=16000;
+ if(Number(req.headers.get("content-length"))>limit)throw Error("TOO_LARGE");
+ const reader=req.body?.getReader();
+ if(!reader)throw Error("BAD_INPUT");
+ const decoder=new TextDecoder();
+ let total=0,text="";
+ while(true){
+  const item=await reader.read();
+  if(item.done)break;
+  total+=item.value.length;
+  if(total>limit){await reader.cancel();throw Error("TOO_LARGE");}
+  text+=decoder.decode(item.value,{stream:true});
+ }
+ return JSON.parse(text+decoder.decode()) as Record<string,unknown>;
+}
+function credentials(){
+ const base=Deno.env.get("SUPABASE_URL")?.replace(/\/+$/,"");
+ let key:string|undefined;
+ try{key=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}").default;}catch{/* Legacy deployments use service_role. */}
+ key||=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ return {base,key};
+}
+type Row={state:Room;rev:number;expires_at:string};
+Deno.serve(async(req)=>{
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
+ if(req.method==="GET"){
+  const {base,key}=credentials();
+  if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
+  try{
+   const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
+   return json({ok:r.ok,version:1},r.ok?200:503);
+  }catch{return json({ok:false},503);}
+ }
+ if(req.method!=="POST")return json({error:"Доступен только POST."},405);
+ let data:Record<string,unknown>;
+ try {data=await body(req);} catch(e){return json({error:e instanceof Error&&e.message==="TOO_LARGE"?"Запрос слишком большой.":"Некорректный запрос."},400);}
+ if(!data||typeof data!=="object"||Array.isArray(data)||typeof data.action!=="string"||!allowed.has(data.action))return json({error:"Некорректное действие."},400);
+ const action=data.action;
+ const telegram=Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
+ const {base,key}=credentials();
+ if(!telegram||!base||!key)return json({error:"Онлайн пока недоступен."},503);
+ let actor:string;
+ try{actor=await validateTelegramInitData(typeof data.initData==="string"?data.initData:"",telegram);}
+ catch{return json({error:"Закрой и заново открой MyDay через Telegram.",code:"AUTH_REQUIRED"},401);}
+ const headers={apikey:key,"Content-Type":"application/json",Prefer:"return=representation"};
+ const db="/rest/v1/myday_svoyak_rooms";
+ const dbCall=(path:string,method="GET",value?:unknown)=>fetch(base+path,{method,headers,body:value===undefined?undefined:JSON.stringify(value),signal:AbortSignal.timeout(6000)});
+ try{
+  if(action==="create"||action==="join"){
+   const admitted=await dbCall("/rest/v1/rpc/myday_svoyak_admit","POST",{p_actor:actor,p_action:action});
+   if(!admitted.ok)throw Error("admit:"+admitted.status);
+   if(await admitted.json()!==true)return json({error:"Слишком много попыток. Попробуй через минуту."},429);
+  }
+  if(action==="create"){
+   const name=clean(data.name)||"Ведущий";
+   const max=typeof data.max==="number"&&[2,3,4].includes(data.max)?data.max:4;
+   for(let i=0;i<5;i++){
+    const c=code(),state=create(actor,name,max,crypto.getRandomValues(new Uint8Array(1))[0]%(DECK.rounds.length*4));
+    const r=await dbCall(db,"POST",{code:c,state});
+    if(r.status===409)continue;
+    if(!r.ok)throw Error("create:"+r.status);
+    return json({room:view(state,DECK,actor,c,0,Date.now())});
+   }
+   throw Error("code collision");
+  }
+  const c=typeof data.code==="string"?data.code.trim().toUpperCase():"";
+  if(!roomPattern.test(c))return json({error:"Введите код из шести символов комнаты."},400);
+  const a:Action={type:action,name:clean(data.name)||"Игрок"};
+  for(const f of ["cell","window","choice","amount"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
+  const path=db+"?code=eq."+c+"&expires_at=gt."+encodeURIComponent(new Date().toISOString());
+  for(let i=0;i<8;i++){
+   const r=await dbCall(path+"&select=state,rev,expires_at");
+   if(!r.ok)throw Error("load:"+r.status);
+   const rows:Row[]=await r.json();const current=rows[0];
+   if(!current||current.state.phase==="closed")return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
+   if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
+   // Derive scores and answer rights from the server state. Only the matching
+   // revision can commit; competing clients re-read the winner before proceeding.
+   const now=Date.now();
+   const change=apply(current.state,actor,a,DECK,now);
+   if(change.changed){
+    const commit=await dbCall(path+"&rev=eq."+current.rev,"PATCH",{state:change.room,rev:current.rev+1});
+    if(!commit.ok)throw Error("commit:"+commit.status);
+    if(!(await commit.json() as Row[]).length)continue;
+   }
+   if(authSeat(change.room,actor)<0)return json({error:change.error||"Не удалось войти."},409);
+   return json({room:view(change.room,DECK,actor,c,current.rev+Number(change.changed),now),error:change.error});
+  }
+  return json({error:"Комната занята. Повтори действие."},409);
+ }catch(e){console.error("myday-svoyak storage:",e instanceof Error?e.message:"request failed");return json({error:"Онлайн временно недоступен. Попробуй ещё раз."},503);}
+});

@@ -740,6 +740,15 @@ async function waitForServer(child) {
     const savesBeforeGame=cloudActions.filter(a=>a==="save").length;
     await gamesTab.click();
     await page.getByRole("heading",{name:"Свояк",exact:true}).waitFor();
+    await page.getByRole("button",{name:"Онлайн с друзьями",exact:true}).click();
+    await page.getByRole("heading",{name:"Каждый со своего телефона",exact:true}).waitFor();
+    await page.getByRole("button",{name:/По коду друга/}).click();
+    const roomCode=page.getByRole("textbox",{name:"Код комнаты"});
+    await roomCode.fill("abc234");
+    if(await roomCode.inputValue()!=="ABC234")throw Error("Room code is not normalized");
+    if(!await page.getByRole("button",{name:"Войти в игру",exact:true}).isEnabled())throw Error("Valid room code is not accepted");
+    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Online game lobby overflows at 320px");
+    await page.getByRole("button",{name:"К «Свояку»",exact:true}).click();
     await page.getByRole("button",{name:"Играть",exact:true}).click();
     await page.getByRole("checkbox",{name:"Вопросы на время"}).uncheck();
     await page.getByRole("button",{name:"Открыть табло"}).click();
