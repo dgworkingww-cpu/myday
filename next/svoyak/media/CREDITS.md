@@ -45,3 +45,9 @@
 - `late/mq-03.webp` — © 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org · CC BY 2.5; архивная копия также помечена CC BY 3.0 NL · отдельный кадр, размер изменён [Источник](https://orange.blender.org/page/2/) · [Лицензия](https://creativecommons.org/licenses/by/2.5/)
 - `late/mq-04.webp` — © Blender Foundation / Blender Studio, режиссёр Pablo Vazquez · CC BY-SA 3.0 (этот фрагмент и кадр размещаются под той же лицензией) · отдельный кадр, размер изменён [Источник](https://commons.wikimedia.org/wiki/File:Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm) · [Лицензия](https://creativecommons.org/licenses/by-sa/3.0/)
 - `late/mq-05.webp` — © Blender Foundation | cloud.blender.org/spring · CC BY 4.0 · отдельный кадр, размер изменён [Источник](https://studio.blender.org/projects/spring/pages/about/) · [Лицензия](https://creativecommons.org/licenses/by/4.0/)
+
+## Молодёжный микс
+
+- `beat-01.mp3` – `beat-05.mp3`: биты и синтез MyDay, без чужих записей.
+- `short-v*.mp4`: оригинальная графика и анимация MyDay. Ролик с жестом 6–7 вдохновлён [описанием мема в декабрьском исследовании](https://www.mlg.ru/ratings/research/15270/), без заимствованных кадров и озвучки.
+- Ссылки на официальные релизы известных треков показываются после ответов; аудио из этих релизов в банк не загружено.
