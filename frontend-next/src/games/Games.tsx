@@ -5,6 +5,7 @@ import { ClueArt } from "./ClueArt";
 import { BANK, FINAL } from "./bank";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
 import "./games.css";
+import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 
 const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
 const store = (k:string,v:string)=>{try {localStorage.setItem(k,v);} catch { /* Still playable without storage. */ }};
@@ -37,6 +38,8 @@ export default function Games(){
  const dispatch=(a:Action)=>{setNow(Date.now());setGame(g=>g?play(g,a):g);};
  const phase=game?.phase;
  const turn=game?.turn;
+ const audible=view==="game"&&!!turn&&(phase==="clue"||phase==="finalClue");
+ const voice=useQuestionVoice(audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null,audible&&turn?clueAt(turn.id).prompt:null);
  const activeClock = !!turn?.deadline && view==="game" && (phase==="clue" || phase==="finalClue");
  const remaining=activeClock&&turn?Math.max(0,Math.ceil((turn.deadline-now)/1000)):0;
  const newBest=game?.phase==="end"&&game.mode==="solo"?Math.max(0,game.teams[0].score):0;
@@ -109,6 +112,7 @@ export default function Games(){
     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>setTeamNames(ns=>ns.map((s,j)=>j===i?e.target.value:s))} maxLength={22} placeholder={namesDefault[i]}/></label>)}
    </div>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
+   <VoiceControls voice={voice}/>
    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
    {confirmReset&&<p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>}
    <button className="game-primary" type="submit">{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
@@ -170,6 +174,7 @@ export default function Games(){
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
+   {audible&&<VoiceControls voice={voice} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
     {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered}
       data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
@@ -184,7 +189,7 @@ export default function Games(){
   </section></div>;
  }
  return <div className="games-zone">{back}{scoreStrip}
-  <section className="game-card game-board">
+  <section className="game-card game-board"><VoiceControls voice={voice}/>
    <div className="game-board-top"><div>{title("Табло")}<span>{game.mode==="party"?`Ходит: ${player.name}`:"Выбирай любую клетку"}</span></div><b>{game.seen.length}<span> / {CLUE_COUNT}</span></b></div>
    <div className="game-board-progress" aria-hidden="true"><i style={{width:`${(game.seen.length/CLUE_COUNT)*100}%`}}/></div>
    {BANK.map((category,c)=><div className="game-category" data-color={c%3} key={category.title}>

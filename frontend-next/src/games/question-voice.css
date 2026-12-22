@@ -1,0 +1,4 @@
+.question-voice{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin-block:4px 8px}
+.question-voice-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.81rem;font-weight:650;line-height:1.2;cursor:pointer}
+.question-voice-btn[aria-pressed=true]{background:color-mix(in srgb,currentColor 9%,transparent)}
+.question-voice-help{flex-basis:100%;font-size:.77rem;line-height:1.35;opacity:.8}
