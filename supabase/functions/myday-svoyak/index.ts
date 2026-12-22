@@ -3,7 +3,7 @@ import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
 import { deckFor } from "./packs.ts";
 import { parseRules,parseArenaRules,type ArenaRules } from "./rules.ts";
-import { arenaDeck,arenaSetupError } from "./arena.ts";
+import { arenaDeck,arenaSetupError,arenaBankCount } from "./arena.ts";
 
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
@@ -43,7 +43,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:5},r.ok?200:503);
+   return json({ok:r.ok,version:5,catalog:1,questions:arenaBankCount},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -74,7 +74,7 @@ Deno.serve(async(req)=>{
     const options=parseArenaRules(data.rules);
     // Old clients never create rooms with mechanics they cannot render.
     const {twists,typed,...compatible}=options;
-    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:1 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?crypto.getRandomValues(new Uint32Array(1))[0]:undefined;
