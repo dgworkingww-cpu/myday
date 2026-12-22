@@ -14,6 +14,9 @@ import { partyPhotos } from "./bank/real-party.ts";
 import { filmCredits } from "./bank/film-credits.ts";
 import { afterHours } from "./bank/after-hours.ts";
 import { chaos } from "./bank/chaos.ts";
+import { media } from "./bank/media.ts";
+import { december } from "./bank/december.ts";
+import { shortPrompts } from "./bank/short.ts";
 
 type Item={key:string;tier:number;q:Question};
 const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
@@ -59,7 +62,20 @@ export const libraryBankCount=Array.from(categoryBank).reduce((n,[k,v])=>n+(part
 const firstCatalog=new Map(categoryBank);
 for(const [name,rows] of Object.entries(chaos))for(const row of rows)tuple(name,row);
 export const chaosBankCount=unique.size-Array.from(firstCatalog.values()).reduce((n,rows)=>n+rows.length,0);
+const secondCatalog=new Map(categoryBank);
+export const secondCatalogCount=unique.size;
+for(const [name,rows] of Object.entries(december))for(const row of rows)tuple(name,row);
+for(const [name,rows] of Object.entries(media))for(const {tier,q} of rows)add(name,tier,q);
 export const arenaBankCount=unique.size;
+const mediaTopics=(name:string):Topic[]=>{
+ const items=media[name];
+ if(!items)return [];
+ if(items.some(({q})=>q.media?.kind==="audio"))return ["audio"];
+ if(items.some(({q})=>q.media?.kind==="video"))return ["film","video"];
+ return /кино|фильм/i.test(name)?["photo","film"]:["photo"];
+};
+const short=(q:Question):Question=>Object.hasOwn(shortPrompts,q.prompt)?{...q,prompt:shortPrompts[q.prompt]}:q;
+
 export const arenaTopicCounts=Object.fromEntries(Array.from(categoryBank,([n,a])=>[n,a.length]));
 export const partyBankCounts=Object.fromEntries(Array.from(lateNames,n=>[n,categoryBank.get(n)?.length??0]));
 
@@ -83,6 +99,8 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(december,name))return ["trend","tiktok","video"];
+ if(Object.hasOwn(media,name))return mediaTopics(name);
  if(Object.hasOwn(chaos,name))return name==="Нечисть на удалёнке"?["dark"]:name==="Съёмки фильма за шаверму"?["culture","video"]:["culture"];
  if(Object.hasOwn(afterHours,name))return isDark(name)?["dark"]:["culture"];
  if(Object.hasOwn(filmCredits,name))return ["culture"];
@@ -101,7 +119,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===2?categoryBank:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===3?categoryBank:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -123,13 +141,23 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const isClassic=(n:string)=>topicsFor(n).includes("retro");
   const newPhoto=rules.variety?all.find(n=>Object.hasOwn(partyPhotos,n)):undefined;
   const photoAnchor=newPhoto??names.photos;
-  const anchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
+  const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
+  const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
+  const audiovisual=all.filter(n=>Object.hasOwn(media,n)&&lookup.get(n)?.some(({q})=>q.media));
+  // One visual category per round when enough are eligible; rotate the type and
+  // position, prioritizing an audio/clip category on the opening board.
+  const openingMedia=audiovisual[0]??visual[0];
+  const pictures=visual.filter(n=>n!==openingMedia);
+  const firstPicture=rules.catalog===3&&audiovisual.length?pictures[0]:undefined;
+ const nextPictures=firstPicture?pictures.slice(1):pictures;
+ const anchors=rules.catalog===3?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
   const seasonFinals=rules.variety?[...finals,...lateFinals]:finals;
-  const final=shuffleAnswers(seasonFinals[Math.floor(random()*seasonFinals.length)],random);
+  const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
+  const final=shuffleAnswers(rules.catalog===3?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
   // An editorial theme can still get a spotlight without pushing photo/meme anchors out.
   const broad=rules.catalog!==undefined&&custom.length===0&&rules.pack==="mix";
@@ -159,6 +187,10 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const libraryWeight=(n:string)=>Object.hasOwn(afterHours,n)?(chooseNew?32:-10):Object.hasOwn(filmCredits,n)?(broad?(ri===2&&!filmUsed?27:-30):0):0;
     const hasChaos=plan[ri].some(n=>Object.hasOwn(chaos,n));
     const chaosWeight=(n:string)=>rules.catalog===2&&Object.hasOwn(chaos,n)?(hasChaos?-22:40):0;
+    if(rules.catalog===3){
+     const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(ri===0&&n===firstPicture?700:0)-(later.has(n)?25:0)+(touched.has(n)?-18:18)+(primary.includes(n)?5:0);
+     return score(b)-score(a);
+    }
     const score=(n:string)=>chaosWeight(n)+libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
       +(primary.includes(n)?(rules.variety?5:1):0)+(available.get(n)??0)
       +(lateNames.has(n)&&!touched.has(n)?freshWeight:0);
@@ -183,11 +215,46 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
      if(!item)throw Error("incomplete arena category");
      used.add(item.key);return item;
     }).sort((a,b)=>a.tier-b.tier);
-    return {name,cells:chosen.map(i=>shuffleAnswers(i.q,random))};
+    return {name,cells:chosen.map(i=>shuffleAnswers(rules.catalog===3?short(i.q):i.q,random))};
    }),final,finalTheme:"Последняя кнопка"};
   });
   if(cache.size>=64)cache.delete(cache.keys().next().value!);
   cache.set(key,saved);
  }
  return saved[round]??saved[0];
+}
+
+type Draw={seed:number;rules:ArenaRules};
+function signature(draw:Draw){
+ const boards=[0,1,2].map(n=>arenaDeck(draw.seed,n,draw.rules));
+ const questionIds=(qs:Question[])=>new Set(qs.map(q=>q.media?.file??q.photo??normalize(short(q).prompt)));
+ const start=boards[0].rounds;
+ return {
+  leadThemes:new Set(start.map(r=>r.name)),
+  themes:new Set(boards.flatMap(b=>b.rounds.map(r=>r.name))),
+  lead:questionIds(start.flatMap(r=>r.cells)),
+  all:questionIds(boards.flatMap(b=>b.rounds.flatMap(r=>r.cells))),
+  final:normalize(short(boards[0].final).prompt),
+ };
+}
+const shared=(a:Set<string>,b:Set<string>)=>Array.from(a).filter(x=>b.has(x)).length;
+export function chooseRemixSeed(candidates:readonly number[],rules:ArenaRules,recent:readonly Draw[]){
+ if(!candidates.length)throw Error("no candidates for remix");
+ if(!recent.length)return candidates[0];
+ const previous=recent.slice(0,2).map(signature);
+ let best=candidates[0],lowest=Infinity;
+ for(const seed of candidates.slice(0,18)){
+  const signatureNow=signature({seed,rules});
+  const penalty=previous.reduce((sum,last,i)=>sum+(i===0?2:1)*(
+    shared(signatureNow.leadThemes,last.leadThemes)*80
+    +shared(signatureNow.lead,last.lead)*30
+    +shared(signatureNow.lead,last.all)*7
+    +shared(signatureNow.themes,last.themes)*3
+    +shared(signatureNow.all,last.all)
+    +(signatureNow.final===last.final?7:0)
+  ),0);
+  if(penalty<lowest){lowest=penalty;best=seed;}
+  if(lowest===0)break;
+ }
+ return best;
 }

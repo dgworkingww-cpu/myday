@@ -1,5 +1,5 @@
 import type { ArenaRules,Rules } from "./rules.ts";
-export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;alt?:string;credit?:string;source?:string;license?:string};
+export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;media?:{kind:"audio"|"video";file:string};alt?:string;credit?:string;source?:string;license?:string};
 export type Deck={rounds:{name:string;cells:Question[]}[];final:Question;finalTheme?:string};
 type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};
@@ -175,7 +175,7 @@ export function view(s:Room,d:Deck,actor:string,code:string,rev:number,now:numbe
   themes:d.rounds.map(r=>r.name),finalTheme:d.finalTheme??"Умом дурь не понять",rules:s.rules,openAt:s.openAt,deadline:s.deadline,
   ownWager:s.players[me]?.wager??null,ownFinal:s.players[me]?.final!==null&&s.players[me]?.final!==undefined,
   clue:c?{cell:c.cell,window:c.window,winner:c.winner,tried:c.tried,lastName:c.lastName,value:c.value,rawPrice:c.rawPrice,big:c.doubled??(c.cell===s.bonus),selection:revealed?c.selection:undefined,outcome:revealed?c.outcome:undefined,twist:c.twist,typed:c.typed,written:revealed?c.written:undefined,ownBid:c.bids?.[me],offered:c.bids?.filter(x=>x!==null).length,bidMax:s.phase==="bid"?bidMax(s,me):undefined}:null,
-  question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,alt:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
+  question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,media:q.media,alt:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
     choices:!c?.typed&&(revealed||s.phase==="final"||(s.arena&&(s.phase==="buzz"||s.phase==="answer"||s.phase==="race"))||(s.phase==="answer"&&c?.winner===me))?q.choices:undefined,
     correct:revealed&&!c?.typed?q.correct:undefined,answer:revealed&&c?.typed?q.choices[q.correct]:undefined,explanation:revealed?q.explanation:undefined}:null};
 }

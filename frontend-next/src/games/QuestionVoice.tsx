@@ -70,7 +70,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
   if(!id||!text)return;
   last.current=id;setEnabled(true);speak(text);
  };
- return {enabled,status,supported,toggle,replay};
+ return {enabled,status,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
 }
 
 export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof useQuestionVoice>;question?:boolean}){

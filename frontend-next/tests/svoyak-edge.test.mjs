@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 import { DECK } from "../../supabase/functions/myday-svoyak/deck.ts";
 
 test("Edge API: two authenticated clients share scores, only one wins a simultaneous buzzer, wrong answer passes the turn", async (t) => {
- let handler, row, conflicts=0, arrive=null;
+ let handler, row, conflicts=0, arrive=null, historyReads=0;
  const token="test-only-fixture-token-not-a-credential";
  const env={TELEGRAM_BOT_TOKEN:token,SUPABASE_URL:"https://quiz-db.test",SUPABASE_SERVICE_ROLE_KEY:"test-only-storage"};
  t.mock.method(Date,"now",()=>Date.parse("2026-12-22T21:00:00Z")+offset);
@@ -18,6 +18,12 @@ test("Edge API: two authenticated clients share scores, only one wins a simultan
   assert.ok(u.pathname.endsWith("/myday_svoyak_rooms"));
   if(init.method==="POST"){row={...JSON.parse(init.body),rev:0,expires_at:"2026-12-23T00:00:00Z"};return Response.json([row]);}
   if(u.searchParams.get("limit")==="0")return Response.json([]);
+  if(u.searchParams.has("state->players->0->>id")){
+   historyReads++;
+   assert.equal(u.searchParams.get("state->players->0->>id"),"eq.10001");
+   assert.equal(u.searchParams.get("select"),"previous_rules:state->rules,previous_arena:state->arena");
+   return Response.json([{previous_rules:row.state.rules,previous_arena:row.state.arena}]);
+  }
   assert.equal(u.searchParams.get("code"),"eq."+row.code);
   assert.ok(Date.parse(u.searchParams.get("expires_at").slice(3))<Date.parse(row.expires_at));
   if(init.method==="PATCH"){
@@ -82,4 +88,13 @@ test("Edge API: two authenticated clients share scores, only one wins a simultan
  assert.equal(ready.deadline-ready.now,45000);
  assert.equal(ready.clue.big,false);
  assert.equal(ready.question.choices.length,4);
+ const mediaEdition={format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true};
+ const recent=(await (await req(a,"create",mediaEdition)).json()).room;
+ const remix=(await (await req(a,"create",mediaEdition)).json()).room;
+ assert.equal(remix.rules.catalog,3);
+ assert.equal(historyReads,2);
+ assert.ok(remix.themes.filter(n=>recent.themes.includes(n)).length<=2);
+ const stale=await req(b,"join",{code:remix.code,format:"arena",partyEdition:true});
+ assert.equal(stale.status,409);
+ assert.equal((await stale.json()).code,"UPDATE_REQUIRED");
 });
