@@ -51,3 +51,5 @@ jobs:
         run: |
           node tests/ui-smoke.cjs
           BROWSER=webkit node tests/ui-smoke.cjs
+          node tests/svoyak-voice-smoke.cjs
+          BROWSER=webkit node tests/svoyak-voice-smoke.cjs

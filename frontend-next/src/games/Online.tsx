@@ -6,6 +6,7 @@ import { getLocalProfileKey } from "../platform/cloud";
 import { parseArenaRules, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
 import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
+import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;max:number;picker:number;
@@ -82,6 +83,9 @@ export default function Online({onBack}:{onBack:()=>void}){
  };
  useEffect(()=>()=>{seq.current++;request.current?.abort();},[]);
  const activeCode=room?.code, phase=room?.phase, question=room?.question?.photo;
+ const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
+ const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
+ const voice=useQuestionVoice(voiceId,audible?room?.question?.prompt??null:null);
  useEffect(()=>{setPhotoError(false);artworkDialog.current?.close();},[question,room?.clue?.cell]);
  useEffect(()=>{setWager("0");setWritten("");setBid("");setLeaveConfirm(false);header.current?.focus({preventScroll:true});},[phase,room?.clue?.cell,room?.clue?.window]);
  useEffect(()=>{
@@ -127,6 +131,7 @@ export default function Online({onBack}:{onBack:()=>void}){
   <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code}));}}>
    <div className="studio-banner"><span><Radio size={14}/> СВОЯК · ОНЛАЙН</span><strong>01<span> / СТУДИЯ</span></strong></div>{title("Каждый со своего телефона")}
    <p>Один создаёт комнату. Остальные заходят по коду.</p>
+   <VoiceControls voice={voice}/>
    <div className="game-modes" role="group" aria-label="Подключение">
     <button type="button" aria-pressed={preview==="create"} onClick={()=>setPreview("create")}><Gamepad2 size={20}/><strong>Создать</strong><small>Новая комната</small></button>
     <button type="button" aria-pressed={preview==="join"} onClick={()=>setPreview("join")}><DoorOpen size={20}/><strong>Войти</strong><small>По коду друга</small></button>
@@ -173,6 +178,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const closed=phase==="closed";
  return <section className="games-zone online-game sv-studio" data-phase={phase}>
   <div className="online-top">{back}<span className="online-chip"><Radio size={13}/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
+  {!audible&&phase!=="closed"&&phase!=="end"&&phase!=="reveal"&&<VoiceControls voice={voice}/>}
   {room.arena&&phase!=="lobby"&&<ol className="arena-rounds" aria-label="Раунды матча">{[1,2,3].map(n=><li key={n} data-now={room.arena?.round===n&&!["wager","final","end"].includes(phase??"")} data-done={(room.arena?.round??0)>n}><span>0{n}</span><strong>{n===1?"Разминка":n===2?"Разгон":"Высокие ставки"}</strong></li>)}<li data-now={["wager","final","end"].includes(phase??"")}><span><Flag size={14}/></span><strong>Финал</strong></li></ol>}
   {phase!=="lobby"&&roster}
   {phase==="lobby"&&<article className="game-card online-room">
@@ -244,6 +250,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
    {title(q.prompt)}
+   {audible&&<VoiceControls voice={voice} question/>}
    {phase==="buzz"&&<><button type="button" className="game-primary online-buzzer" disabled={waiting||pending||!seconds||turn.tried.includes(room.me)} onClick={()=>void act("buzz",{cell:turn.cell,window:turn.window})}>
     <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
     {turn.window>1&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}
@@ -267,6 +274,7 @@ export default function Online({onBack}:{onBack:()=>void}){
   </form>}
   {phase==="final"&&q&&<article className="game-card game-question" data-final><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
    {title(q.prompt)}
+   {audible&&<VoiceControls voice={voice} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}
   </article>}
   {(ended||closed)&&<article className="game-card game-finale"><div className="game-kicker">ОНЛАЙН</div>{title(closed?"Комната закрыта":winner(room.players))}
