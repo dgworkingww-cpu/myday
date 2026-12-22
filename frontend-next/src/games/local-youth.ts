@@ -1,5 +1,6 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
 import { BANK, FINAL } from "./bank.ts";
+import { localPartyGroups,localPartyFinal } from "./local-party.ts";
 
 type Row=readonly [string,readonly string[],number,string,Clue["media"]?];
 const q=([prompt,choices,answer,explanation,media]:Row):Clue=>({prompt,choices:[...choices],answer,explanation,media});
@@ -62,6 +63,7 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed">|null){
+ if(game?.edition==="party-2026")return {groups:localPartyGroups,final:localPartyFinal};
  if(game?.edition!=="youth-2026")return {groups:BANK,final:FINAL};
  // The catalog ID pins the candidates; the saved seed pins the ordering and final.
  const ordered=[...groups];

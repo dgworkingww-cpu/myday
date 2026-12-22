@@ -19,7 +19,7 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6};
 export function parseArenaRules(raw:unknown):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
@@ -37,3 +37,5 @@ export type Topic=keyof typeof topicNames;
 
 // Release 4 rooms are a curated party pack, not a reskin of the general-school bank.
 export const youthTopics:readonly Topic[]=["trend","tiktok","video","audio","hits","gaming","film","dark","fusion","photo","culture"];
+
+export const partyTopics:readonly Topic[]=["trend","tiktok","video","audio","hits","gaming","dark","photo","culture"];

@@ -1,6 +1,6 @@
 import { ChevronDown, CircleHelp, Clock3, Gauge, Layers3, Users, Zap, SlidersHorizontal, Shuffle } from "lucide-react";
-import { answerOptions, buzzOptions, finalOptions, type Rules, type ArenaRules, topicNames, youthTopics } from "../../../supabase/functions/myday-svoyak/rules";
-export const packNames:Record<Rules["pack"],string>={mix:"Молодёжный микс",stream:"Лента и стримеры",dark:"Чёрный юмор",classic:"Поп-культура"};
+import { answerOptions, buzzOptions, finalOptions, type Rules, type ArenaRules, topicNames, partyTopics } from "../../../supabase/functions/myday-svoyak/rules";
+export const packNames:Record<Rules["pack"],string>={mix:"Туса без душноты",stream:"Лента и стримеры",dark:"Чёрный юмор",classic:"Без жести"};
 export function RuleHints({rules,people}:{rules?:Rules;people:number}){
  return <ul className="studio-meta" aria-label="Правила матча">
   <li><Users size={15}/>{people} места</li>
@@ -15,14 +15,14 @@ export function RoomRules({rules,setRules,max,setMax}:{rules:ArenaRules;setRules
  return <div className="studio-settings">
   <label className="studio-select">Готовая подборка
    <select value={rules.pack} onChange={e=>set("pack",e.target.value as Rules["pack"])}>{Object.entries(packNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
-   <small>{rules.pack==="dark"?"Вымышленные похороны и чёрный юмор.":rules.pack==="mix"?"Мемы, новая музыка, игры, короткие ролики и абсурд.":rules.pack==="stream"?"ТикТок-мемы, стримеры и раунд по фотографиям.":"Кино и сериалы, игры, мемы и фото."}</small>
+   <small>{rules.pack==="dark"?"Вымышленные похороны и чёрный юмор.":rules.pack==="mix"?"Короткие мемы, фото, ролики и хиты из чартов.":rules.pack==="stream"?"ТикТок-мемы, стримеры и раунд по фотографиям.":"Лёгкие вопросы для компании без чёрного юмора."}</small>
   </label>
   <details className="studio-details arena-topics"><summary><SlidersHorizontal size={17}/> Темы: {rules.topics.length?rules.topics.length+" выбрано":"случайные"} <ChevronDown size={16}/></summary><div>
    <div className="arena-topic-list" role="group" aria-label="Какие темы включить">
-    {youthTopics.map(v=><button type="button" key={v} aria-pressed={rules.topics.includes(v)} onClick={()=>set("topics",rules.topics.includes(v)?rules.topics.filter(x=>x!==v):[...rules.topics,v])}>{topicNames[v]}</button>)}
+    {partyTopics.map(v=><button type="button" key={v} aria-pressed={rules.topics.includes(v)} onClick={()=>set("topics",rules.topics.includes(v)?rules.topics.filter(x=>x!==v):[...rules.topics,v])}>{topicNames[v]}</button>)}
    </div>
    <small>{rules.topics.length?"Будут только отмеченные направления. Если для трёх раундов их мало, добавь ещё или сократи число тем.":"Сейчас темы случайные, с учётом выбранной подборки. Чтобы убрать спорт или чёрный юмор, отметь только нужное."}</small>
-   <div className="arena-topic-actions"><button type="button" onClick={()=>set("topics",[...youthTopics])}>Выбрать всё</button><button type="button" onClick={()=>set("topics",[])}><Shuffle size={14}/> Случайные</button></div>
+   <div className="arena-topic-actions"><button type="button" onClick={()=>set("topics",[...partyTopics])}>Выбрать всё</button><button type="button" onClick={()=>set("topics",[])}><Shuffle size={14}/> Случайные</button></div>
   </div></details>
   <div className="studio-settings-main">
    <Segment label="Мест" values={[2,3,4]} value={max} change={setMax}/>
@@ -40,4 +40,4 @@ export function RoomRules({rules,setRules,max,setMax}:{rules:ArenaRules;setRules
   </div></details>
  </div>;
 }
-export function HowTo(){return <details className="studio-details studio-how"><summary><CircleHelp size={17}/> Как играть <ChevronDown size={16}/></summary><ol><li>Ведущий выбирает первый вопрос. Дальше тему и цену выбирает тот, кто ответил правильно.</li><li>Все видят варианты сразу. Ответ отправляет только тот, кто первым нажал кнопку.</li><li>После ошибки кнопка снова открывается для остальных. За три раунда ставки растут, потом финал.</li><li>В теме «Шлакоблокунь» найди два образа в одном существе. Общие буквы в их названиях пишутся один раз. Картинку можно открыть крупнее.</li><li>В медиа-вопросах нажми play на ролике или звуке. <a href={import.meta.env.BASE_URL+"svoyak/media/CREDITS.md"} target="_blank" rel="noreferrer">Источники и лицензии</a>.</li></ol></details>;}
+export function HowTo(){return <details className="studio-details studio-how"><summary><CircleHelp size={17}/> Как играть <ChevronDown size={16}/></summary><ol><li>Ведущий выбирает первый вопрос. Дальше тему и цену выбирает тот, кто ответил правильно.</li><li>Все видят варианты сразу. Ответ отправляет только тот, кто первым нажал кнопку.</li><li>После ошибки кнопка снова открывается для остальных. За три раунда ставки растут, потом финал.</li><li>В теме «Шлакоблокунь» найди два образа в одном существе. Общие буквы в их названиях пишутся один раз. Картинку можно открыть крупнее.</li><li>На треках ведущий включает оригинал для компании, остальные угадывают. В остальных медиа-вопросах нажми play. <a href={import.meta.env.BASE_URL+"svoyak/media/CREDITS.md"} target="_blank" rel="noreferrer">Источники и лицензии</a>.</li></ol></details>;}

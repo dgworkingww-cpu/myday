@@ -42,7 +42,12 @@ export default function Games(){
  const phase=game?.phase;
  const turn=game?.turn;
  const audible=view==="game"&&!!turn&&(phase==="clue"||phase==="finalClue");
- const voice=useQuestionVoice(audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null,audible&&turn?clueAt(turn.id).prompt:null);
+ const voiceId=audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null;
+ const voice=useQuestionVoice(voiceId,audible&&turn?clueAt(turn.id).prompt:null);
+ useEffect(()=>{
+  if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl)return;
+  dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});
+ },[turn?.reading,voiceId,voice.completed]);
  const activeClock = !!turn?.deadline && view==="game" && (phase==="clue" || phase==="finalClue");
  const remaining=activeClock&&turn?Math.max(0,Math.ceil((turn.deadline-now)/1000)):0;
  const newBest=game?.phase==="end"&&game.mode==="solo"?Math.max(0,game.teams[0].score):0;
@@ -72,7 +77,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"youth-2026"));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"party-2026"));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -177,13 +182,15 @@ export default function Games(){
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
+   {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
+   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl?"Запусти отсчёт, когда все услышат трек.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
    {clue.media&&audible&&<figure className="game-clue-media" key={clue.media.file}>
     <figcaption>{clue.media.kind==="audio"?"Вопрос на слух":"Короткий ролик"}</figcaption>
     {clue.media.kind==="audio"?<audio aria-label="Послушать фрагмент" controls preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>:<video aria-label="Посмотреть ролик" controls playsInline preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>}
    </figure>}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
-    {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered}
+    {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading}
       data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
       aria-label={clue.choices[i]+(answered?i===clue.answer?", верный ответ":i===turn.selection?", неверный ответ":"":"")}
       onClick={()=>answer(i)}><span className="game-letter" aria-hidden="true">{keyHint[index]}</span><strong>{clue.choices[i]}</strong>
@@ -192,7 +199,7 @@ export default function Games(){
    {answered?<><div className="game-explanation" role="status"><strong>{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p></div>
     <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button></>:
     final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
-    <button type="button" className="game-plain" onClick={()=>answer(null,true)}>Пропустить</button>}
+    <button type="button" className="game-plain" disabled={turn.reading} onClick={()=>answer(null,true)}>Пропустить</button>}
   </section></div>;
  }
  return <div className="games-zone">{back}{scoreStrip}
