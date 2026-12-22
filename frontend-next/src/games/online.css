@@ -157,3 +157,5 @@
 .fish-letters button:disabled{opacity:.42}
 .games-zone.sv-studio .fish-tools .game-ghost{font-size:12px;padding:5px 7px;min-height:42px}
 .fish-reference{font-size:11px;color:var(--studio-softer);text-underline-offset:2px}
+.games-zone.sv-studio .game-clock[data-low=true]{background:#432620;color:#ffd69c;border-color:#c78d59;}
+.games-zone.sv-studio .arena-public-options button[data-answer=wrong]:disabled{color:#ffe8f0;}
