@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "frontend-next/**"
+      - "supabase/functions/myday-svoyak/**"
+      - "supabase/migrations/20261222193330_myday_svoyak_rooms.sql"
       - ".github/workflows/publish-myday-react-preview.yml"
   workflow_dispatch:
 
@@ -39,6 +41,39 @@ jobs:
       - name: Build React frontend
         working-directory: frontend-next
         run: npm run build
+
+      - name: Determine whether to deploy the isolated online game backend
+        id: online
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BEFORE" ]] || git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -E '^supabase/(functions/myday-svoyak/|migrations/20261222193330_myday_svoyak_rooms\.sql$)' >/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Supabase CLI for the online game
+        if: steps.online.outputs.deploy == 'true'
+        uses: supabase/setup-cli@v3
+        with:
+          version: v2.stable
+
+      - name: Deploy and verify online rooms before publishing frontend assets
+        if: steps.online.outputs.deploy == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: rzgsctbvgzerqizfjhuq
+        run: |
+          set -euo pipefail
+          # Storage is provisioned separately to avoid applying unrelated pending migrations.
+          # Each request uses the existing Telegram initData validator inside this isolated function.
+          supabase functions deploy myday-svoyak --project-ref "$PROJECT_REF" --no-verify-jwt --use-api
+          endpoint="https://$PROJECT_REF.supabase.co/functions/v1/myday-svoyak"
+          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 1' >/dev/null
+          status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/myday-room-auth.json" -X POST "$endpoint" --header 'Content-Type: application/json' --data '{"action":"create"}')
+          test "$status" = "401"
+          jq -e '.code == "AUTH_REQUIRED"' "$RUNNER_TEMP/myday-room-auth.json" >/dev/null
+          echo "Online room storage is ready and unsigned Telegram requests are rejected."
 
       - name: Publish preview under /next without replacing the current app
         run: |

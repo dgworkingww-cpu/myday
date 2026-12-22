@@ -1,0 +1,210 @@
+/// <reference types="vite/client" />
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap } from "lucide-react";
+import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
+import { getLocalProfileKey } from "../platform/cloud";
+import "./online.css";
+
+type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number};
+type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed";me:number;host:boolean;max:number;picker:number;
+ players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
+ clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;big:boolean};
+ question:null|{prompt:string;photo?:string;alt?:string;credit?:string;source?:string;license?:string;choices?:string[];correct?:number;explanation?:string};
+};
+type Reply={room?:State;error?:string;code?:string};
+type Params=Record<string,string|number>;
+const prices=[100,200,300,400];
+const re=/^[A-HJ-NP-Z2-9]{6}$/;
+function storage(){return getLocalProfileKey()+":svoyak-online";}
+function read(){try{return localStorage.getItem(storage())||"";}catch{return "";}}
+function save(code:string){try{if(code)localStorage.setItem(storage(),code);else localStorage.removeItem(storage());}catch{/* optional */}}
+async function post(action:string,data:Params,signal:AbortSignal){
+ const p=window.MYDAY_CONFIG;
+ if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
+ const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
+  method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
+  body:JSON.stringify({action,...data,initData:getTelegramInitData()}),
+ });
+ const result=await res.json().catch(()=>({})) as Reply;
+ if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
+ return result;
+}
+const fmt=(n:number)=>n<0?"−"+Math.abs(n):String(n);
+const photoUrl=(file:string)=>new URL(import.meta.env.BASE_URL+"svoyak/"+file,window.location.origin).href;
+export default function Online({onBack}:{onBack:()=>void}){
+ const [room,setRoom]=useState<State|null>(null);
+ const [code,setCode]=useState(()=>read());
+ const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
+ const [max,setMax]=useState(4);
+ const [pending,setPending]=useState(false);
+ const [notice,setNotice]=useState("");
+ const [connection,setConnection]=useState<"ok"|"retry">("ok");
+ const [now,setNow]=useState(Date.now);
+ const [wager,setWager]=useState("0");
+ const [leaveConfirm,setLeaveConfirm]=useState(false);
+ const [preview,setPreview]=useState<"create"|"join">("create");
+ const [photoError,setPhotoError]=useState(false);
+ const active=useRef<string|null>(null),offset=useRef(0),lastClock=useRef(-1),seq=useRef(0),busy=useRef(false);
+ const request=useRef<AbortController|null>(null);
+ const header=useRef<HTMLHeadingElement>(null);
+ const report=useCallback((result:Reply,t0:number,token:number)=>{
+  if(token!==seq.current)return;
+  if(result.room){
+   const next=result.room;
+   if(active.current&&active.current!==next.code)return;
+   if(!active.current){active.current=next.code;save(next.code);lastClock.current=-1;}
+   if(next.now>=lastClock.current){lastClock.current=next.now;offset.current=next.now-(t0+Date.now())/2;setNow(Date.now()+offset.current);}
+   setRoom(prev=>!prev||prev.code!==next.code||next.rev>=prev.rev?next:prev);
+   setConnection("ok");
+  }
+  if(result.code==="ROOM_CLOSED"||result.code==="NOT_JOINED"){
+   active.current=null;save("");setRoom(null);seq.current++;setPending(false);
+  }
+  if(result.error)setNotice(result.error);
+ },[]);
+ const act=async(action:string,data:Params={})=>{
+  if(busy.current)return;
+  busy.current=true;setPending(true);setNotice("");
+  const token=seq.current,t0=Date.now();
+  const controller=new AbortController();request.current=controller;
+  const guard=window.setTimeout(()=>controller.abort(),9000);
+  try{
+   report(await post(action,{code:active.current||code,...data},controller.signal),t0,token);
+  }catch{if(token===seq.current)setNotice("Связь прервалась. Попробуй ещё раз.");}
+  finally{clearTimeout(guard);busy.current=false;if(token===seq.current)setPending(false);}
+ };
+ useEffect(()=>()=>{seq.current++;request.current?.abort();},[]);
+ const activeCode=room?.code, phase=room?.phase, question=room?.question?.photo;
+ useEffect(()=>{setPhotoError(false);},[question,room?.clue?.cell]);
+ useEffect(()=>{setWager("0");setLeaveConfirm(false);header.current?.focus({preventScroll:true});},[phase,room?.clue?.cell]);
+ useEffect(()=>{
+  if(!activeCode||phase==="closed"||phase==="end")return;
+  let timer:number|undefined,closed=false,controller:AbortController|undefined;
+  const token=seq.current;
+  const poll=async()=>{
+   if(closed||document.hidden)return;
+   const current=new AbortController();
+   controller=current;
+   const guard=window.setTimeout(()=>current.abort(),6000);
+   const started=Date.now();
+   try{
+    const r=await post("state",{code:activeCode},current.signal);
+    if(!closed&&controller===current){
+     if(!r.room&&r.code!=="ROOM_CLOSED"&&r.code!=="NOT_JOINED"){
+      setConnection("retry");if(r.code==="AUTH_REQUIRED"){setNotice(r.error||"Открой MyDay заново.");closed=true;}
+     } else report(r,started,token);
+    }
+   }catch{if(!closed&&!current.signal.aborted&&controller===current)setConnection("retry");}
+   finally{clearTimeout(guard);if(!closed&&!document.hidden&&controller===current)timer=window.setTimeout(poll,phase==="buzz"||phase==="answer"?650:1150);}
+  };
+  const visible=()=>{clearTimeout(timer);controller?.abort();controller=undefined;if(!document.hidden&&!closed)timer=window.setTimeout(poll,25);};
+  timer=window.setTimeout(poll,250);
+  document.addEventListener("visibilitychange",visible);
+  return ()=>{closed=true;clearTimeout(timer);controller?.abort();document.removeEventListener("visibilitychange",visible);};
+ },[activeCode,phase,report]);
+ useEffect(()=>{
+  if(!room?.deadline&&!room?.openAt)return;
+  const id=window.setInterval(()=>setNow(Date.now()+offset.current),120);
+  return ()=>clearInterval(id);
+ },[room?.deadline,room?.openAt]);
+ const back=<button type="button" className="game-back" onClick={onBack}><ArrowLeft size={17} aria-hidden="true"/>К «Свояку»</button>;
+ const title=(s:string)=> <h2 tabIndex={-1} ref={header}>{s}</h2>;
+ const err=notice&&<p className="online-error" role="status">{notice}</p>;
+
+ if(!getTelegramInitData())return <section className="games-zone">{back}<div className="game-card online-room">
+  <div className="game-kicker"><Radio size={16}/> ОНЛАЙН-ИГРА</div>{title("Каждый со своего телефона")}
+  <p>Открой MyDay через Telegram. Для онлайн-партии нужен вход через бота; офлайн-режим работает и без него.</p>
+  <a className="online-link" href="https://t.me/MYDAY20_BOT" target="_blank" rel="noreferrer">Открыть @MYDAY20_BOT <ChevronRight size={17}/></a>
+ </div></section>;
+ if(!room)return <section className="games-zone">{back}
+  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max}):act("join",{name,code}));}}>
+   <div className="game-kicker"><Radio size={15}/> СВОЯК В СЕТИ</div>{title("Каждый со своего телефона")}
+   <p>Ведущий создаёт комнату, друзья вводят её код. Очки, вопросы и право ответа общие.</p>
+   <div className="game-modes" role="group" aria-label="Подключение">
+    <button type="button" aria-pressed={preview==="create"} onClick={()=>setPreview("create")}><Gamepad2 size={20}/><strong>Создать</strong><small>Новая комната</small></button>
+    <button type="button" aria-pressed={preview==="join"} onClick={()=>setPreview("join")}><DoorOpen size={20}/><strong>Войти</strong><small>По коду друга</small></button>
+   </div>
+   <label className="game-stake">Имя в игре<input autoComplete="nickname" maxLength={22} placeholder="Как тебя звать?" value={name} onChange={e=>setName(e.target.value)}/></label>
+   {preview==="create"?<fieldset><legend>Мест за столом</legend><div className="game-segments">{[2,3,4].map(i=><button type="button" aria-pressed={max===i} key={i} onClick={()=>setMax(i)}>{i}</button>)}</div></fieldset>:
+    <label className="game-stake">Код комнаты<input className="online-code-input" autoCapitalize="characters" spellCheck={false} autoCorrect="off" value={code} placeholder="K7PT5M" onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6))}/></label>}
+   {err}
+   <button type="submit" className="game-primary" disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
+   {preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name})}>Вернуться в {code}</button>}
+  </form></section>;
+
+ const me=room.players[room.me];
+ const q=room.question;
+ const turn=room.clue;
+ const answerable=phase==="answer"&&turn?.winner===room.me;
+ const canPick=room.host||room.picker===room.me;
+ const ended=phase==="end";
+ const waiting=phase==="buzz"&&now<room.openAt;
+ const seconds=Math.max(0,Math.ceil(((waiting?room.openAt:room.deadline)-now)/1000));
+ const finish=()=>{active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
+ const copy=async()=>{
+  const text=`Свояк в MyDay: https://t.me/MYDAY20_BOT\nОткрой MyDay → Игры → Свояк → Онлайн. Код комнаты: ${room.code}`;
+  try{await navigator.clipboard.writeText(text);setNotice("Приглашение скопировано.");}
+  catch{setNotice("Код можно выделить и скопировать: "+room.code);}
+ };
+ const nameAt=(i:number|null|undefined)=>typeof i==="number"?room.players[i]?.name:"";
+ const roster=<div className="online-roster" role="list" aria-label="Табло игроков">
+  {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}</span><strong>{fmt(p.points)}</strong></div>)}
+ </div>;
+ const timer=room.deadline>0&&<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>;
+ const closed=phase==="closed";
+ return <section className="games-zone online-game">
+  <div className="online-top">{back}<span className="online-chip"><Radio size={13}/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
+  {roster}
+  {phase==="lobby"&&<article className="game-card online-room">
+   <div className="game-kicker"><Users size={15}/> ОЖИДАНИЕ ИГРОКОВ · {room.players.length}/{room.max}</div>
+   {title("Собираем компанию")}
+   <div className="online-code" aria-label="Код комнаты">{room.code}</div>
+   <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> Скопировать приглашение</button>
+   {room.host?<button type="button" disabled={pending||room.players.length<2} className="game-primary" onClick={()=>void act("start")}>Начать игру <ChevronRight size={17}/></button>:<p>Как только ведущий нажмёт «Начать», табло откроется у всех.</p>}
+   {room.host&&room.players.length<2&&<p className="game-note">Нужен хотя бы ещё один игрок.</p>}
+  </article>}
+  {phase==="board"&&<article className="game-card game-board">
+   <div className="game-board-top"><div>{title("Табло")}<span>Выбирает {nameAt(room.picker)}</span></div><b>{room.seen.length} / {room.themes.length*4}</b></div>
+   {room.themes.map((category,c)=><div className="game-category" data-color={c%3} key={category}><h3>{category}</h3>
+    <div className="game-values online-values">{prices.map((points,i)=>{const cell=c*4+i,used=room.seen.includes(cell);return <button type="button" key={cell} disabled={!canPick||pending||used}
+     aria-label={category+", "+points+" очков"+(used?", сыграно":"")} onClick={()=>void act("pick",{cell})}>{used?"✓":points}</button>;})}</div>
+   </div>)}
+   {!canPick&&<p className="game-note">Выбирает игрок, который взял прошлый вопрос, или ведущий.</p>}
+  </article>}
+  {q&&turn&&["buzz","answer","reveal"].includes(phase||"")&&<article className="game-card game-question">
+   <div className="game-question-top"><div><div className="game-kicker">{room.themes[(turn.cell/4)|0]}{turn.big?" · ×2":""}</div><b>{turn.value} очков</b></div>{timer}</div>
+   {q.photo&&!photoError&&<figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>}
+   {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
+   {title(q.prompt)}
+   {phase==="buzz"&&<><button type="button" className="game-primary online-buzzer" disabled={waiting||pending||!seconds||turn.tried.includes(room.me)} onClick={()=>void act("buzz",{cell:turn.cell,window:turn.window})}>
+    <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
+    {turn.window>1&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}
+   </>}
+   {phase==="answer"&&!answerable&&<p className="online-turn" role="status">Право ответа у {nameAt(turn.winner)}.</p>}
+   {q.choices&&<div className="game-choices">{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
+    data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
+   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>
+    {canPick&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}</>}
+  </article>}
+  {phase==="wager"&&<form className="game-card game-finale" onSubmit={e=>{e.preventDefault();void act("wager",{amount:Number(wager)});}}>
+   <div className="game-question-top"><div className="game-kicker">ФИНАЛ · СТАВКИ</div>{timer}</div>{title(room.finalTheme)}
+   <p>Только игровые очки. Поставь от 0 до {Math.max(me.points,0)}. Ставки остальных скрыты.</p>
+   {room.ownWager===null?<><label className="game-stake">Твоя ставка<input type="number" step={1} min={0} max={Math.max(me.points,0)} inputMode="numeric" value={wager} onChange={e=>setWager(e.target.value)}/></label>
+    <button type="submit" className="game-primary" disabled={pending}>Подтвердить ставку</button></>:<p>Ставка принята: {room.ownWager}. Ждём остальных.</p>}
+  </form>}
+  {phase==="final"&&q&&<article className="game-card game-question" data-final><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
+   {title(q.prompt)}
+   {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}
+  </article>}
+  {(ended||closed)&&<article className="game-card game-finale"><div className="game-kicker">ОНЛАЙН</div>{title(closed?"Комната закрыта":winner(room.players))}
+   {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
+   <button type="button" className="game-primary" onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
+  </article>}
+  {err}
+  {phase==="lobby"&&room.host&&<button className="game-back" type="button" disabled={pending} onClick={()=>leaveConfirm?void act("close"):setLeaveConfirm(true)}>{leaveConfirm?"Да, закрыть комнату для всех":"Закрыть комнату"}</button>}
+ </section>;
+}
+function winner(players:Member[]){
+ const max=Math.max(...players.map(p=>p.points)), names=players.filter(p=>p.points===max).map(p=>p.name);
+ return names.length===1?"Победил: "+names[0]:"Ничья: "+names.join(", ");
+}

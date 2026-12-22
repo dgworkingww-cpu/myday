@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, Image, RotateCcw, Sparkles, Trophy, Users, X } from "lucide-react";
+import Online from "./Online";
 import { ClueArt } from "./ClueArt";
 import { BANK, FINAL } from "./bank";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
@@ -21,7 +22,7 @@ const specialMeta={
 
 export default function Games(){
  const [game,setGame]=useState<Game|null>(initial);
- const [view,setView]=useState<"lobby"|"setup"|"game">("lobby");
+ const [view,setView]=useState<"lobby"|"setup"|"game"|"online">("lobby");
  const [mode,setMode]=useState<Mode>("solo");
  const [size,setSize]=useState(2);
  const [teamNames,setTeamNames]=useState(namesDefault);
@@ -76,6 +77,7 @@ export default function Games(){
   <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
  </details>;
+ if(view==="online")return <Online onBack={()=>setView("lobby")}/>;
  if(view==="lobby")return <div className="games-zone">
   <article className="game-cover">
    <div className="game-lights" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
@@ -87,6 +89,7 @@ export default function Games(){
     {game&&game.phase!=="end"?<><button type="button" className="game-primary" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-primary" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
    </div>
   </article>
+  <button type="button" className="game-record" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/><strong style={{marginInlineStart:0}}>Онлайн с друзьями</strong><ChevronRight size={17} aria-hidden="true" style={{marginInlineStart:"auto"}}/></button>
   {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
   {rules}
  </div>;

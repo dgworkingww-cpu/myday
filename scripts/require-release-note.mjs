@@ -52,10 +52,19 @@ if (!meaningfulRuntimeChanged.length) {
 
 // A Mini App-only release must not deploy the backend just to publish notes.
 const frontendNote = /^docs\/releases\/myday-\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/;
+// This additive, isolated game has in-app release notes; it does not queue a bot broadcast.
+const isolatedRoomRuntime = file => file.startsWith("supabase/functions/myday-svoyak/")
+  || file === "supabase/migrations/20261222193330_myday_svoyak_rooms.sql";
+const isolatedRoomRelease = changed.some(isolatedRoomRuntime)
+  && changed.every(file => file.startsWith("frontend-next/") || frontendNote.test(file)
+    || isolatedRoomRuntime(file) || ["scripts/require-release-note.mjs",
+      ".github/workflows/publish-myday-react-preview.yml",
+      ".github/workflows/deploy-myday-backend.yml",
+      ".github/workflows/frontend-next-checks.yml"].includes(file));
 const frontendOnly = changed.every((file) => file.startsWith("frontend-next/")
   || frontendNote.test(file) || file === "scripts/require-release-note.mjs")
   && meaningfulRuntimeChanged.every((file) => file.startsWith("frontend-next/"));
-if (frontendOnly) {
+if (frontendOnly || isolatedRoomRelease) {
   const newFiles = execFileSync("git", ["diff", "--name-only", "--diff-filter=A", base, head, "--", "docs/releases"], { encoding: "utf8" })
     .split(/\r?\n/).filter(Boolean);
   const notices = newFiles.filter((file) => frontendNote.test(file));
