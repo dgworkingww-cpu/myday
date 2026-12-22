@@ -4,18 +4,46 @@ import "./question-voice.css";
 
 const intro="Ведущий включён. Следующий вопрос прочитаю вслух.";
 type Status="idle"|"starting"|"speaking"|"unavailable";
+const studioBase=import.meta.env.BASE_URL+"svoyak/studio-voice/";
+let manifest:Promise<Record<string,string>|null>|undefined;
+function loadManifest(){
+ if(!manifest)manifest=fetch(studioBase+"manifest.json",{signal:AbortSignal.timeout(1800)})
+  .then(r=>r.ok?r.json() as Promise<Record<string,string>>:null)
+  .catch(()=>{manifest=undefined;return null;});
+ return manifest;
+}
 
 export function useQuestionVoice(id:string|null,text:string|null){
- const supported=typeof window!=="undefined"&&!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function";
+ const nativeSupported=typeof window!=="undefined"&&!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function";
+ const studioSupported=typeof window!=="undefined"&&typeof window.AudioContext==="function";
+ const supported=nativeSupported||studioSupported;
  const [enabled,setEnabled]=useState(false);
  const [completed,setCompleted]=useState<string|null>(null);
  const [status,setStatus]=useState<Status>("idle");
  const last=useRef<string|null>(null);
  const current=useRef<SpeechSynthesisUtterance|null>(null);
  const watchdog=useRef<number|undefined>(undefined);
+ const context=useRef<AudioContext|null>(null);
+ const studioNode=useRef<AudioBufferSourceNode|null>(null);
+ const serial=useRef(0);
+ const [studioUsed,setStudioUsed]=useState(false);
+ const ready=()=>{
+  if(!studioSupported)return;
+  try {
+   context.current??=new AudioContext();
+   if(context.current.state!=="running")void context.current.resume().catch(()=>{});
+   void loadManifest();
+  } catch{/* Native fallback remains available. */}
+ };
 
  const cancel=useCallback(()=>{
+  serial.current++;
   window.clearTimeout(watchdog.current);
+  if(studioNode.current){
+   studioNode.current.onended=null;
+   try{studioNode.current.stop();}catch{/* Already ended. */}
+   studioNode.current.disconnect();studioNode.current=null;
+  }
   if(!current.current)return;
   // Ignore a cancellation event from an earlier question after the next starts.
   current.current.onstart=null;current.current.onend=null;current.current.onerror=null;
@@ -23,9 +51,10 @@ export function useQuestionVoice(id:string|null,text:string|null){
   window.speechSynthesis.cancel();
  },[]);
 
- const speak=useCallback((line:string,clueId?:string|null)=>{
-  if(!supported||document.hidden||!line.trim())return;
-  cancel();
+ const speakNative=useCallback((line:string,clueId?:string|null)=>{
+  if(document.hidden||!line.trim())return;
+  setStudioUsed(false);
+  if(!nativeSupported){setStatus("unavailable");return;}
   try{
    const synthesis=window.speechSynthesis;
    const utterance=new SpeechSynthesisUtterance(line.trim().replace(/\s+/gu," "));
@@ -44,7 +73,56 @@ export function useQuestionVoice(id:string|null,text:string|null){
    watchdog.current=window.setTimeout(()=>{if(current.current===utterance){cancel();setStatus("unavailable");}},3200);
    synthesis.speak(utterance);
   }catch{cancel();setStatus("unavailable");}
- },[cancel,supported]);
+ },[cancel,nativeSupported]);
+
+ const speak=useCallback((line:string,clueId?:string|null)=>{
+  if(!supported||document.hidden||!line.trim())return;
+  cancel();
+  const version=serial.current;
+  const ctx=context.current;
+  let fellBack=false;
+  const fallback=()=>{
+   if(fellBack||version!==serial.current||document.hidden)return;
+   fellBack=true;speakNative(line,clueId);
+  };
+  if(!ctx){fallback();return;}
+  setStatus("starting");
+  // Keep the game moving on a slow connection or a phone without Web Audio.
+  let pending=true;
+  const stopWaiting=()=>{
+   if(!pending)return false;
+   pending=false;window.clearTimeout(watchdog.current);
+   return serial.current===version&&!document.hidden;
+  };
+  watchdog.current=window.setTimeout(()=>{if(stopWaiting())fallback();},3000);
+  void (async()=>{
+   try{
+    const list=await loadManifest();
+    const filename=list?.[line.trim().replace(/\s+/gu," ")];
+    if(!filename||!/^q-[a-f0-9]{16}\.mp3$/.test(filename)||!pending)throw Error("voice asset unavailable");
+    const result=await fetch(studioBase+filename,{signal:AbortSignal.timeout(2000)});
+    if(!result.ok)throw Error("voice asset failed");
+    const audio=await ctx.decodeAudioData(await result.arrayBuffer());
+    if(ctx.state!=="running")await ctx.resume();
+    if(!stopWaiting())return;
+    if(ctx.state!=="running")throw Error("audio locked");
+    const node=ctx.createBufferSource();
+    node.buffer=audio;node.connect(ctx.destination);
+    node.onended=()=>{
+     if(studioNode.current!==node)return;
+     node.disconnect();studioNode.current=null;
+     setStatus("idle");
+     if(clueId)setCompleted(clueId);
+    };
+    studioNode.current=node;
+    try{node.start();}catch(e){studioNode.current=null;node.disconnect();throw e;}
+    setStudioUsed(true);setStatus("speaking");
+   } catch{
+    if(pending){if(stopWaiting())fallback();}
+    else if(!studioNode.current)fallback();
+   }
+  })();
+ },[cancel,speakNative,supported]);
 
  useEffect(()=>{
   if(!id){setStatus(prev=>prev==="unavailable"?prev:"idle");return;}
@@ -59,19 +137,20 @@ export function useQuestionVoice(id:string|null,text:string|null){
  useEffect(()=>{
   const hide=()=>{if(document.hidden){cancel();setStatus("idle");}};
   document.addEventListener("visibilitychange",hide);
-  return ()=>{document.removeEventListener("visibilitychange",hide);cancel();};
+  return ()=>{document.removeEventListener("visibilitychange",hide);cancel();if(context.current)void context.current.close().catch(()=>{});context.current=null;};
  },[cancel]);
 
  const toggle=()=>{
   if(enabled){cancel();setEnabled(false);setStatus("idle");return;}
+  ready();
   if(id&&text)last.current=id;
   setEnabled(true);speak(text??intro,id);
  };
  const replay=()=>{
   if(!id||!text)return;
-  last.current=id;setEnabled(true);speak(text,id);
+  ready();last.current=id;setEnabled(true);speak(text,id);
  };
- return {enabled,status,completed,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
+ return {enabled,status,completed,studioUsed,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
 }
 
 export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof useQuestionVoice>;question?:boolean}){
@@ -83,6 +162,7 @@ export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof us
    <span>Ведущий</span>
   </button>
   {question&&voice.enabled&&<button type="button" className="question-voice-btn" onClick={voice.replay}>Повторить вопрос</button>}
+  {voice.studioUsed&&voice.enabled&&<small className="question-voice-help">Студийный голос</small>}
   {voice.status==="unavailable"&&<small className="question-voice-help" role="status">{question?"Звук не запустился. Нажми «Повторить вопрос».":"Звук не запустился. Его можно включить ещё раз на вопросе."}</small>}
  </div>;
 }

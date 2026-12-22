@@ -137,7 +137,7 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
   const twist=!dj&&s.arena&&config?.twists===true?order.find(([,offset])=>(doubleCell+offset)%size(s,d)===cell)?.[0]:undefined;
   const specialOffset=(cell+size(s,d)-doubleCell)%size(s,d);
   const extraSlot=[2,5,8,11,14,17,20,23].indexOf(specialOffset);
-  const partyMod=!dj&&!twist&&s.arena&&config?.catalog===6&&config.twists===true&&extraSlot>=0
+  const partyMod=!dj&&!twist&&s.arena&&(config?.catalog??0)>=6&&config?.twists===true&&extraSlot>=0
     ?partyModifierAt(s.arena.seed,s.arena.round*8+extraSlot,s.players.length,{timer:true,streak:true}).id:undefined;
   const rawPrice=priceAt(s,cell%rowSize(s));
   const wildScale=twist==="wild"?[0.5,1.5,2][((s.arena!.seed>>>16)+cell+s.arena!.round)%3]:1;

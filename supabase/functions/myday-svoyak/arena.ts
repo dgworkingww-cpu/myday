@@ -24,6 +24,8 @@ import { hooks } from "./bank/renew-hooks.ts";
 import { renewPhotos } from "./bank/renew-photo.ts";
 import { easy } from "./bank/easy.ts";
 import { djCards,hitTheme } from "./bank/party-dj.ts";
+import { studioMemes,secondHitTheme,secondHits } from "./bank/late-december.ts";
+import { studioPhotos } from "./bank/studio-photos.ts";
 import { shortPrompts } from "./bank/short.ts";
 
 type Item={key:string;tier:number;q:Question};
@@ -98,6 +100,12 @@ for(const {tier,q} of djCards)add(hitTheme,tier,q);
 const easyNames=new Set([...Object.keys(easy),hitTheme,"Что было в шорте?",...Object.keys(renewPhotos)]);
 const easyBank=new Map(Array.from(categoryBank).filter(([name])=>easyNames.has(name)));
 export const easyBankCount=Array.from(easyBank.values()).reduce((n,rows)=>n+rows.length,0);
+for(const [name,rows] of Object.entries(studioMemes))for(const row of rows)tuple(name,row);
+for(const {tier,q} of secondHits)add(secondHitTheme,tier,q);
+for(const [name,rows] of Object.entries(studioPhotos))for(const {tier,q} of rows)add(name,tier,q);
+const studioNames=new Set([...easyNames,secondHitTheme,...Object.keys(studioMemes),...Object.keys(studioPhotos)]);
+const studioBank=new Map(Array.from(categoryBank).filter(([name])=>studioNames.has(name)));
+export const studioBankCount=Array.from(studioBank.values()).reduce((n,rows)=>n+rows.length,0);
 export const arenaBankCount=unique.size;
 const mediaTopics=(name:string):Topic[]=>{
  const items=media[name];
@@ -139,6 +147,9 @@ const easyFinals:Question[]=[
  {prompt:"«Я уже выхожу». Следом фото в пижаме. Что это?",choices:["Торжественный запуск отмазки","Телепортация","Прогноз погоды","Финиш марафона"],correct:0,explanation:"Пока из дома вышло только сообщение."},
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
+export function partyNarrationPrompts(){
+ return Array.from(new Set([...easyBank.values(),...studioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat(easyFinals.map(q=>q.prompt))));
+}
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function shuffleAnswers(q:Question,random:()=>number):Question{
@@ -147,6 +158,9 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(name===secondHitTheme)return ["audio","hits"];
+ if(Object.hasOwn(studioPhotos,name))return ["photo","trend","tiktok"];
+ if(Object.hasOwn(studioMemes,name))return ["trend","tiktok","culture"];
  if(name===hitTheme)return ["audio","hits"];
  if(Object.hasOwn(easy,name)){
   if(/мрачн|покойн|гроб/i.test(name))return ["dark","culture"];
@@ -187,7 +201,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -218,14 +232,14 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=rules.catalog===7?all.find(n=>n===hitTheme||n===secondHitTheme):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
  const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=rules.catalog===6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
   const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
