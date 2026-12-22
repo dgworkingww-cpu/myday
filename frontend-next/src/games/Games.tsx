@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
 import { ClueArt } from "./ClueArt";
-import { BANK, FINAL } from "./bank";
+import { localDeck } from "./local-youth";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
 import "./games.css";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
@@ -13,7 +13,7 @@ const read = (k:string)=>{try{return localStorage.getItem(k);}catch{return null;
 const initial = ()=>{try {return restore(JSON.parse(read(STORAGE_KEY)??"null"));} catch {return null;}};
 const record = ()=>Math.max(0,Number(read(BEST_KEY))||0);
 const namesDefault=["Команда 1","Команда 2","Команда 3","Команда 4"];
-const clueAt=(id:number):Clue=>id===CLUE_COUNT?FINAL:BANK[Math.floor(id/5)].clues[id%5];
+
 const keyHint=["А","Б","В","Г"];
 const specialMeta={
  double:{tag:"ДВОЙНОЙ ХОД",title:"Удваиваем очки",detail:"Правильный ответ принесёт вдвое больше. Ошибка столько же отнимет."},
@@ -36,6 +36,9 @@ export default function Games(){
  const [best,setBest]=useState(record);
  const heading=useRef<HTMLHeadingElement>(null);
  const dispatch=(a:Action)=>{setNow(Date.now());setGame(g=>g?play(g,a):g);};
+ const {groups:board,final:finalQuestion}=localDeck(game);
+ const clueAt=(id:number):Clue=>id===CLUE_COUNT?finalQuestion:board[Math.floor(id/5)].clues[id%5];
+ const mediaRef=useRef<HTMLMediaElement|null>(null);
  const phase=game?.phase;
  const turn=game?.turn;
  const audible=view==="game"&&!!turn&&(phase==="clue"||phase==="finalClue");
@@ -51,7 +54,7 @@ export default function Games(){
   const tick=()=>{
    const ts=Date.now();
    setNow(ts);
-   if(ts>=turn.deadline)setGame(g=>g?play(g,{type:"answer",correct:clueAt(turn.id).answer,selection:null,now:ts,id:turn.id,player:turn.player}):g);
+   if(ts>=turn.deadline)setGame(g=>g?play(g,{type:"answer",correct:(()=>{const deck=localDeck(g);return turn.id===CLUE_COUNT?deck.final.answer:deck.groups[Math.floor(turn.id/5)].clues[turn.id%5].answer;})(),selection:null,now:ts,id:turn.id,player:turn.player}):g);
   };
   tick();
   const interval=window.setInterval(tick,150);
@@ -69,7 +72,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"youth-2026"));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -140,8 +143,8 @@ export default function Games(){
    {title(game.mode==="solo"?"Твой результат":winners.length>1?"Ничья":winners[0].name+" побеждает")}
    {scoreStrip}
    {game.mode==="solo"&&<p>Верных ответов: {game.found} из {CLUE_COUNT} до финала.</p>}
-   <div className="game-explanation"><strong>Финал: {FINAL.choices[FINAL.answer]}</strong><p>{FINAL.explanation}</p></div>
-   <ul className="game-final-log">{game.finalLog.map((x,i)=><li key={i}><span>{game.teams[i].name} · {x.selection===null?"без ответа":FINAL.choices[x.selection]}</span><b>{signed(x.delta)}</b></li>)}</ul>
+   <div className="game-explanation"><strong>Финал: {finalQuestion.choices[finalQuestion.answer]}</strong><p>{finalQuestion.explanation}</p></div>
+   <ul className="game-final-log">{game.finalLog.map((x,i)=><li key={i}><span>{game.teams[i].name} · {x.selection===null?"без ответа":finalQuestion.choices[x.selection]}</span><b>{signed(x.delta)}</b></li>)}</ul>
    <button type="button" className="game-primary" onClick={openSetup}><RotateCcw size={17} aria-hidden="true"/> Новая партия</button>
   </section></div>;
  }
@@ -165,7 +168,7 @@ export default function Games(){
   </form></div>;
  if(clue&&turn&&phase!=="board"){
   const final=phase==="finalClue";
-  const type=final?"ФИНАЛ":BANK[Math.floor(turn.id/5)].title;
+  const type=final?"ФИНАЛ":board[Math.floor(turn.id/5)].title;
   return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final}>
    <div className="game-question-top">
     <div><div className="game-kicker">{type}</div><b>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
@@ -174,7 +177,11 @@ export default function Games(){
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
-   {audible&&<VoiceControls voice={voice} question/>}
+   {clue.media&&audible&&<figure className="game-clue-media" key={clue.media.file}>
+    <figcaption>{clue.media.kind==="audio"?"Вопрос на слух":"Короткий ролик"}</figcaption>
+    {clue.media.kind==="audio"?<audio aria-label="Послушать фрагмент" controls preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>:<video aria-label="Посмотреть ролик" controls playsInline preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>}
+   </figure>}
+   {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
     {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered}
       data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
@@ -192,7 +199,7 @@ export default function Games(){
   <section className="game-card game-board"><VoiceControls voice={voice}/>
    <div className="game-board-top"><div>{title("Табло")}<span>{game.mode==="party"?`Ходит: ${player.name}`:"Выбирай любую клетку"}</span></div><b>{game.seen.length}<span> / {CLUE_COUNT}</span></b></div>
    <div className="game-board-progress" aria-hidden="true"><i style={{width:`${(game.seen.length/CLUE_COUNT)*100}%`}}/></div>
-   {BANK.map((category,c)=><div className="game-category" data-color={c%3} key={category.title}>
+   {board.map((category,c)=><div className="game-category" data-color={c%3} key={category.title}>
     <h3><span aria-hidden="true">{String(c+1).padStart(2,"0")}</span>{category.title}</h3>
     <div role="group" aria-label={category.title} className="game-values">{category.clues.map((_q,i)=>{
      const id=c*5+i,used=game.seen.includes(id);
