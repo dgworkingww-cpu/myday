@@ -2,7 +2,7 @@ import HomeWeek from "./HomeWeek";
 import SettingsBrowser from "./SettingsBrowser";
 import PrismStudio from "./PrismStudio";
 import PrismWeek from "./PrismWeek";
-import PrismNav from "./PrismNav";
+import PrismNav, { type NavTab } from "./PrismNav";
 import { PrismBackdrop, PrismFocusPanel, prismEaseOut, prismSheetMotion, type PrismTimerState } from "./PrismTools";
 import PrismPlanner from "./PrismPlanner";
 import { prismClock, prismFreeSlots, prismPlanDuration, prismPlannerHours, prismSlotOverlaps, readPrismSlot, timeFromMinute } from "./domain/prismSchedule";
@@ -11,7 +11,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { AnimatePresence, MotionConfig, motion, useIsPresent } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
-  GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness,
+  GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness, Gamepad2,
   X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil, ChevronDown,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
@@ -30,13 +30,19 @@ const FeatureParity = lazy(() => import("./FeatureParity").catch(() => ({
   </section>,
 })));
 
-type TabId = "today" | "plan" | "tasks" | "study" | "more";
+const Games = lazy(() => import("./games/Games").catch(() => ({
+  default: () => <section className="settings-card" role="alert">Не удалось загрузить игры.
+    <button className="sync-retry" type="button" onClick={()=>window.location.reload()}>Перезагрузить MyDay</button>
+  </section>,
+})));
+type TabId = NavTab;
 type TaskFilter = "all" | "open" | "done";
 const tabs: Array<{ id: TabId; label: string; Icon: typeof House }> = [
   { id: "today", label: "Сегодня", Icon: House },
   { id: "plan", label: "План", Icon: CalendarDays },
   { id: "tasks", label: "Задачи", Icon: CheckCircle2 },
   { id: "study", label: "Учёба", Icon: GraduationCap },
+  { id: "games", label: "Игры", Icon: Gamepad2 },
   { id: "more", label: "Ещё", Icon: Layers3 },
 ];
 const headings: Record<TabId, string> = {
@@ -44,6 +50,7 @@ const headings: Record<TabId, string> = {
   plan: "Календарь",
   tasks: "Задачи",
   study: "Учёба",
+  games: "Игры",
   more: "Ещё",
 };
 const dayDateFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" });
@@ -220,7 +227,7 @@ function App() {
     document.addEventListener("visibilitychange",tick);
     return ()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);};
   },[focusOpen,focusTimer.until]);
-  const visibleTabs = prism.tabs.map(id=>tabs.find(tab=>tab.id===id)!).map(tab=>tab.id==="study"&&prism.mode==="work"?{...tab,label:"Смены",Icon:BriefcaseBusiness}:tab);
+  const visibleTabs = prism.tabs.flatMap<NavTab>(id=>id==="more"?["games","more"]:[id]).map(id=>tabs.find(tab=>tab.id===id)!).map(tab=>tab.id==="study"&&prism.mode==="work"?{...tab,label:"Смены",Icon:BriefcaseBusiness}:tab);
   const [homeSelection, setHomeSelection] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [today, setToday] = useState(() => new Date());
@@ -296,7 +303,7 @@ function App() {
   const previousRoute = useRef<TabId | "settings">(route);
   const previous = previousRoute.current;
   const tabIndex = (id: TabId) => {
-    const index = prism.tabs.indexOf(id);
+    const index = visibleTabs.findIndex(tab=>tab.id===id);
     return index >= 0 ? index : tabs.findIndex(tab => tab.id === id);
   };
   // Replace old content immediately. Only the new body moves, so controls,
@@ -904,7 +911,7 @@ function App() {
     if (prism.mode !== next.mode) {
       setScheduleSpace(next.mode === "work" ? "work" : "study");
       setActiveTab(next.start);
-    } else if(!next.tabs.includes(activeTab)) setActiveTab(next.start);
+    } else if(activeTab!=="games"&&!next.tabs.includes(activeTab)) setActiveTab(next.start);
   };
   const setStudySetting = (key: string, value: unknown) => {
     if (key === "studyMode") setScheduleWeek("auto");
@@ -1291,7 +1298,7 @@ function App() {
         <div className="topbar-actions">
           <button className="icon-button settings-shortcut" type="button" aria-label={settingsOpen?"Закрыть настройки":"Открыть настройки"} aria-pressed={settingsOpen} onClick={()=>setSettingsOpen(!settingsOpen)}>{settingsOpen?<X size={20}/>:<Settings2 size={20}/>}</button>
           <button className="icon-button" type="button" aria-label="Поиск" onClick={() => {setSettingsOpen(false);setSearchOpen(true);}}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
-          {!settingsOpen && activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
+          {!settingsOpen && activeTab !== "more" && activeTab !== "games" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
@@ -1342,7 +1349,7 @@ function App() {
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
         <motion.section key={route} className="content-panel" initial={routeEntry}
           animate={{opacity:1,x:0,y:0}} transition={reduceMotion?{duration:0}:{duration:.21,ease:prismEaseOut}}>
-          {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
+          {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : activeTab === "games" ? <Suspense fallback={<div className="quiet-empty" role="status">Загружаем игры…</div>}><Games /></Suspense> : renderMore()}
         </motion.section>
       </main>
       <AnimatePresence>

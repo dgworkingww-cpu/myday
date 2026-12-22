@@ -3,8 +3,9 @@ import { animate, motion, useMotionValue } from "motion/react";
 import type { House } from "lucide-react";
 import type { PrismTab } from "./domain/prism";
 
-type Item={id:PrismTab;label:string;Icon:typeof House};
-type Cell={id:PrismTab;left:number;width:number};
+export type NavTab=PrismTab | "games";
+type Item={id:NavTab;label:string;Icon:typeof House};
+type Cell={id:NavTab;left:number;width:number};
 type Finger={id:number;x:number;y:number;drag:boolean;kind:string;sampleX:number;sampleAt:number;velocity:number};
 const lensEase: [number, number, number, number]=[.22,.78,.26,1];
 // Allow a little finger drift but don't commit when the user pulls away
@@ -19,13 +20,13 @@ const nearest=(cells:Cell[],px:number)=>cells.reduce<Cell|undefined>((best,cell)
 },undefined);
 
 export default function PrismNav({items,active,showActive,inert,reduce,onPick}:{
- items:Item[];active:PrismTab;showActive:boolean;inert:boolean;reduce:boolean;onPick:(id:PrismTab)=>void;
+ items:Item[];active:NavTab;showActive:boolean;inert:boolean;reduce:boolean;onPick:(id:NavTab)=>void;
 }){
  const ref=useRef<HTMLElement>(null),layout=useRef<Cell[]>([]),pointer=useRef<Finger|null>(null);
  const clickGuard=useRef(0), hold=useRef<number|undefined>(undefined), goal=useRef<string>("");
  const movers=useRef<Array<{stop:()=>void}>>([]);
  const x=useMotionValue(0),w=useMotionValue(0),scale=useMotionValue(1),glintX=useMotionValue(0);
- const [held,setHeld]=useState(false),[hover,setHover]=useState<PrismTab|null>(null),[dragging,setDragging]=useState(false);
+ const [held,setHeld]=useState(false),[hover,setHover]=useState<NavTab|null>(null),[dragging,setDragging]=useState(false);
  const indexKey=items.map(i=>i.id).join(":");
  const live=useRef({active,reduce});live.current={active,reduce};
  const stop=()=>{movers.current.forEach(a=>a.stop());movers.current=[];goal.current="";};
@@ -54,7 +55,7 @@ export default function PrismNav({items,active,showActive,inert,reduce,onPick}:{
    const nav=ref.current;if(!nav)return;
    const rect=nav.getBoundingClientRect();
    const cells=[...nav.querySelectorAll<HTMLButtonElement>("[data-prism-tab]")].map(btn=>{
-     const b=btn.getBoundingClientRect();return {id:btn.dataset.prismTab as PrismTab,left:b.left-rect.left-nav.clientLeft,width:b.width};
+     const b=btn.getBoundingClientRect();return {id:btn.dataset.prismTab as NavTab,left:b.left-rect.left-nav.clientLeft,width:b.width};
    });
    layout.current=cells;return rect.left+nav.clientLeft;
  };
