@@ -1,0 +1,137 @@
+import { DECK } from "./deck.ts";
+import { deckFor } from "./packs.ts";
+import type { Deck,Question } from "./engine.ts";
+import type { ArenaRules,Topic } from "./rules.ts";
+import { editorial,type Tuple } from "./bank/editorial.ts";
+import { factualA } from "./bank/factual-a.ts";
+import { factualB } from "./bank/factual-b.ts";
+import { factualC } from "./bank/factual-c.ts";
+
+type Item={key:string;tier:number;q:Question};
+const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
+const categoryBank=new Map<string,Item[]>();
+const unique=new Set<string>();
+const normalize=(p:string)=>p.normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function add(category:string,tier:number,input:Question){
+ const key=normalize(input.prompt);
+ if(!key||unique.has(key)||input.choices.length!==4||new Set(input.choices.map(normalize)).size!==4||!input.choices[input.correct]||!input.explanation||!Number.isInteger(tier)||tier<1||tier>5)return;
+ unique.add(key);const list=categoryBank.get(category)??[];list.push({key,tier,q:input});categoryBank.set(category,list);
+}
+function tuple(name:string,row:Tuple){const [prompt,choices,correct,explanation,tier,reference]=row;
+ const emoji=name===names.fish?prompt.match(/^((?:\p{Extended_Pictographic}\uFE0F?\s*){2,})\s*(.+)$/u):null;
+ add(name,tier,{prompt:emoji?emoji[2]:prompt,choices:[...choices],correct,explanation,reference:reference??(name===names.fish?"https://slovomut.ru/pravila":undefined),...(emoji?{visual:emoji[1].trim()}:{} )});
+}
+// Source data is retained server-side; never send this module or its answer keys to the browser.
+for(const book of [editorial,factualA,factualB,factualC] as Record<string,readonly Tuple[]>[]){
+ for(const [name,rows] of Object.entries(book))for(const row of rows)tuple(name,row);
+}
+for(const rule of ["mix","stream","dark","classic"] as const){
+ for(const group of deckFor({pack:rule,length:6,answer:30,buzz:20,final:40,penalty:true,bonus:true,review:"host"}).rounds){
+  if(group.cells.some(q=>q.photo))continue;
+  group.cells.forEach((q,i)=>add(group.name,i+1,q));
+ }
+}
+const photoRound=DECK.rounds[1].cells;
+photoRound.forEach((q,i)=>add(names.photos,i+1,q));
+add(names.photos,5,{prompt:"Для фотоархива остался единственный исходник. В какой из предложенных форматов можно сохранить его без потерь и с прозрачностью, если режим вывода позволяет RGB с альфа-каналом?",choices:["JPEG","PNG","MP3","BMP без альфа-канала"],correct:1,explanation:"PNG поддерживает сжатие без потерь и альфа-канал. JPEG в этом списке потеряет и детали, и прозрачность.",reference:"https://www.w3.org/TR/png-3/"});
+export const arenaBankCount=unique.size;
+export const arenaTopicCounts=Object.fromEntries(Array.from(categoryBank,([n,a])=>[n,a.length]));
+
+const finals:Question[]=[
+ {prompt:"Монтажёр взял четыре разных клипа: 6, 6, 6 и 7 секунд. На каждом соседнем стыке они ровно на секунду перекрываются, тройных перекрытий нет. Сколько длится результат?",choices:["18 секунд","20 секунд","22 секунды","25 секунд"],correct:2,explanation:"Общая длина клипов 25 секунд, три перекрытия убирают 3. Остаётся 22."},
+ {prompt:"На табло три закрытых номера: 2, 4 и 8. Редактор хочет получить 24, используя каждый ровно один раз, с обычными +, −, ×, ÷ и скобками, без склейки чисел. Какая запись даёт 24?",choices:["(8 + 4) × 2","8 × (4 − 2)","(8 + 2) × 4","8 ÷ 2 + 4"],correct:0,explanation:"12 × 2 = 24. Остальные дают 16, 40 и 8."},
+ {prompt:"В студии пять кресел в ряд, крайние различаются. Коваль слева от Сатира, Сатир слева от Доры. Сколько способов рассадить именно этих трёх по пяти креслам с таким условием, оставив два пустыми?",choices:["6","8","10","20"],correct:2,explanation:"Нужно выбрать три занятых кресла из пяти. Порядок трёх уже фиксирован: 5 × 4 × 3 / 6 = 10."},
+ {prompt:"Робот из барахолки начинает на клетке 0. Он делает ход на 5 вперёд, потом на 2 назад, и повторяет цикл. После какого по счёту хода он впервые окажется на клетке 11?",choices:["Четвёртого","Пятого","Шестого","Седьмого"],correct:1,explanation:"Позиции после ходов: 5, 3, 8, 6, 11. Впервые это пятый ход."},
+];
+function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
+function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+function shuffleAnswers(q:Question,random:()=>number):Question{
+ const order=mix([0,1,2,3],random);return {...q,choices:order.map(i=>q.choices[i]),correct:order.indexOf(q.correct)};
+}
+const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж/i.test(n);
+function topicsFor(name:string):Topic[]{
+ if(name===names.fish)return ["fusion","retro"];
+ if(name===names.photos)return ["photo"];
+ if(/тик.?ток|свежее|лента|мемы декабря/i.test(name))return ["trend","tiktok"];
+ if(/спорт|олимпи|футбол|хоккей|физкульт/i.test(name))return ["sports"];
+ if(/стрим|студию|шоу|ютуб|терапи/i.test(name))return ["video"];
+ if(isDark(name))return ["dark"];
+ if(/ретро|рунета|мемн/i.test(name))return ["retro"];
+ if(/геогр|столиц|карта|регио|валют|деньги|рек[аи]|города|росси|страны|миров/i.test(name))return ["map"];
+ if(/логик|матема|абсурд|казик|технадзор|шлакоблок/i.test(name))return ["logic"];
+ if(/хим|наук|физик|космо|астро|мер|единиц|таблиц|элемент|мисси/i.test(name))return ["science"];
+ return ["culture"];
+}
+function eligible(rules:ArenaRules){
+ const custom=rules.topics??[];
+ return Array.from(categoryBank).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+}
+export function arenaSetupError(rules:ArenaRules):string|undefined{
+ const available=eligible(rules);
+ const capacity=available.reduce((total,[,rows])=>total+Math.min(3,Math.floor(rows.length/5)),0);
+ if(available.length<rules.size||capacity<rules.size*3)return "Для трёх раундов с этим набором пока мало разных вопросов. Выбери больше направлений или уменьши число тем в раунде.";
+}
+const cache=new Map<string,Deck[]>();
+export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
+ const custom=rules.topics??[];
+ const key=[seed,rules.pack,rules.size,custom.join(",")].join(":");
+ let saved=cache.get(key);
+ if(!saved){
+  const random=rng(seed);
+  const items=eligible(rules);
+  const all=mix(items.map(([name])=>name),random);
+  const available=new Map(items.map(([name,qs])=>[name,Math.min(3,Math.floor(qs.length/5))]));
+  const isMedia=(n:string)=>topicsFor(n).some(t=>t==="video"||t==="trend");
+  const isClassic=(n:string)=>topicsFor(n).includes("retro");
+  const anchors=[names.fish,names.photos,all.filter(n=>n!==names.fish&&n!==names.photos).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
+  const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
+  const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
+  const used=new Set<string>();
+  const touched=new Set<string>();
+  const final=shuffleAnswers(finals[Math.floor(random()*finals.length)],random);
+  const plan:string[][]=[[],[],[]];
+  const feasible=()=>{
+   for(let mask=1;mask<8;mask++){
+    let slots=0,capacity=0;
+    for(let r=0;r<3;r++)if(mask&(1<<r))slots+=rules.size-plan[r].length;
+    for(const n of all){
+     let edges=0;
+     for(let r=0;r<3;r++)if((mask&(1<<r))&&plan[r].length<rules.size&&!plan[r].includes(n))edges++;
+     capacity+=Math.min(available.get(n)??0,edges);
+    }
+    if(capacity<slots)return false;
+   }
+   return true;
+  };
+  for(let ri=0;ri<3;ri++)while(plan[ri].length<rules.size){
+   const later=new Set(eligibleAnchors.slice(ri+1));
+   const candidates=all.filter(n=>!plan[ri].includes(n)&&(available.get(n)??0)>0);
+   candidates.sort((a,b)=>{
+    const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?-20:0)+(touched.has(n)?0:20)+(primary.includes(n)?1:0)+(available.get(n)??0);
+    return score(b)-score(a);
+   });
+   let placed=false;
+   for(const name of candidates){
+    plan[ri].push(name);available.set(name,available.get(name)!-1);
+    if(feasible()){touched.add(name);placed=true;break;}
+    plan[ri].pop();available.set(name,available.get(name)!+1);
+   }
+   if(!placed)throw Error("insufficient arena categories");
+  }
+  saved=plan.map(categories=>{
+   return {rounds:categories.map(name=>{
+    const candidates=mix(categoryBank.get(name)??[],random);
+    const chosen=Array.from({length:5},(_,i)=>{
+     const tier=i+1;
+     const item=candidates.filter(x=>!used.has(x.key)).sort((a,b)=>Math.abs(a.tier-tier)-Math.abs(b.tier-tier))[0];
+     if(!item)throw Error("incomplete arena category");
+     used.add(item.key);return item;
+    }).sort((a,b)=>a.tier-b.tier);
+    return {name,cells:chosen.map(i=>shuffleAnswers(i.q,random))};
+   }),final,finalTheme:"Последняя кнопка"};
+  });
+  if(cache.size>=64)cache.delete(cache.keys().next().value!);
+  cache.set(key,saved);
+ }
+ return saved[round]??saved[0];
+}

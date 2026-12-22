@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio, Fish as FishIcon } from "lucide-react";
 import Online from "./Online";
+import Fish from "./Fish";
 import { ClueArt } from "./ClueArt";
 import { BANK, FINAL } from "./bank";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
@@ -22,7 +23,7 @@ const specialMeta={
 
 export default function Games(){
  const [game,setGame]=useState<Game|null>(initial);
- const [view,setView]=useState<"lobby"|"setup"|"game"|"online">("lobby");
+ const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"fish">("lobby");
  const [mode,setMode]=useState<Mode>("solo");
  const [size,setSize]=useState(2);
  const [teamNames,setTeamNames]=useState(namesDefault);
@@ -78,12 +79,13 @@ export default function Games(){
   <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
  </details>;
+ if(view==="fish")return <Fish onBack={()=>setView("lobby")}/>;
  if(view==="online")return <Online onBack={()=>setView("lobby")}/>;
  if(view==="lobby")return <div className="games-zone sv-studio">
   <article className="game-card studio-cover">
-   <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>02<span> / СЕЗОН</span></strong></div>
+   <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>03<span> / СЕЗОН</span></strong></div>
    {title("Свояк")}
-   <p>Шлакоблок, мемы и кнопка, которую друзья нажмут раньше тебя. Или нет.</p>
+   <p>Три раунда, Шлакоблокунь и кнопка, которую друзья нажмут раньше тебя. Или нет.</p>
    <div className="studio-cover-controls"><button type="button" className="game-primary" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/> Онлайн с друзьями <ChevronRight size={17} aria-hidden="true"/></button><small>2–4 человека · каждый со своего телефона</small></div>
   </article>
   <article className="game-card studio-offline">
@@ -93,6 +95,7 @@ export default function Games(){
     {game&&game.phase!=="end"?<><button type="button" className="game-ghost" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-ghost" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
    </div>
   </article>
+  <button type="button" className="game-record arena-fish-entry" onClick={()=>setView("fish")}><FishIcon size={19}/><span><b>Шлакоблокунь</b><small>Склей слова по картинкам</small></span><ChevronRight size={17}/></button>
   {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
   {rules}
  </div>;

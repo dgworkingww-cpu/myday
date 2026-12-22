@@ -2,14 +2,15 @@ import { validateTelegramInitData } from "./telegram-auth.ts";
 import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
 import { deckFor } from "./packs.ts";
-import { parseRules } from "./rules.ts";
+import { parseRules,parseArenaRules,type ArenaRules } from "./rules.ts";
+import { arenaDeck,arenaSetupError } from "./arena.ts";
 
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
 const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
 function code(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join("");}
-const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close"]);
+const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass"]);
 const clean=(input:unknown)=>typeof input==="string"?input.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,22):"";
 async function body(req:Request){
  const limit=16000;
@@ -42,7 +43,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:2},r.ok?200:503);
+   return json({ok:r.ok,version:3},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -69,9 +70,13 @@ Deno.serve(async(req)=>{
    const name=clean(data.name)||"Ведущий";
    const max=typeof data.max==="number"&&[2,3,4].includes(data.max)?data.max:4;
    for(let i=0;i<5;i++){
-    const rules=data.rules===undefined?undefined:parseRules(data.rules);
-    const deck=rules?deckFor(rules):DECK;
-    const c=code(),state=create(actor,name,max,rules?.bonus===false?-1:crypto.getRandomValues(new Uint8Array(1))[0]%(deck.rounds.length*4),rules);
+    const arena=data.format==="arena";
+    const rules=arena?parseArenaRules(data.rules):data.rules===undefined?undefined:parseRules(data.rules);
+    const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
+    if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
+    const seed=arena?crypto.getRandomValues(new Uint32Array(1))[0]:undefined;
+    const deck=seed!==undefined?arenaDeck(seed,0,rules as ArenaRules):rules?deckFor(rules):DECK;
+    const c=code(),state=create(actor,name,max,rules?.bonus===false?-1:crypto.getRandomValues(new Uint8Array(1))[0]%(deck.rounds.length*4),rules,seed);
     const r=await dbCall(db,"POST",{code:c,state});
     if(r.status===409)continue;
     if(!r.ok)throw Error("create:"+r.status);
@@ -82,18 +87,20 @@ Deno.serve(async(req)=>{
   const c=typeof data.code==="string"?data.code.trim().toUpperCase():"";
   if(!roomPattern.test(c))return json({error:"Введите код из шести символов комнаты."},400);
   const a:Action={type:action,name:clean(data.name)||"Игрок"};
-  for(const f of ["cell","window","choice","amount"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
+  for(const f of ["cell","window","choice","amount","round"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
   const path=db+"?code=eq."+c+"&expires_at=gt."+encodeURIComponent(new Date().toISOString());
   for(let i=0;i<8;i++){
    const r=await dbCall(path+"&select=state,rev,expires_at");
    if(!r.ok)throw Error("load:"+r.status);
    const rows:Row[]=await r.json();const current=rows[0];
    if(!current||current.state.phase==="closed")return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
+   if(current.state.arena&&data.format!=="arena")return json({error:"Это комната нового «Свояка». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.
    const now=Date.now();
-   const deck=current.state.rules?deckFor(current.state.rules):DECK;
+   const oldArena=current.state.arena;
+   const deck=oldArena?arenaDeck(oldArena.seed,oldArena.round,current.state.rules as ArenaRules):current.state.rules?deckFor(current.state.rules):DECK;
    const change=apply(current.state,actor,a,deck,now);
    if(change.changed){
     const commit=await dbCall(path+"&rev=eq."+current.rev,"PATCH",{state:change.room,rev:current.rev+1});
@@ -101,7 +108,9 @@ Deno.serve(async(req)=>{
     if(!(await commit.json() as Row[]).length)continue;
    }
    if(authSeat(change.room,actor)<0)return json({error:change.error||"Не удалось войти."},409);
-   return json({room:view(change.room,deck,actor,c,current.rev+Number(change.changed),now),error:change.error});
+   const nextArena=change.room.arena;
+   const currentDeck=nextArena&&oldArena?.round!==nextArena.round?arenaDeck(nextArena.seed,nextArena.round,change.room.rules as ArenaRules):deck;
+   return json({room:view(change.room,currentDeck,actor,c,current.rev+Number(change.changed),now),error:change.error});
   }
   return json({error:"Комната занята. Повтори действие."},409);
  }catch(e){console.error("myday-svoyak storage:",e instanceof Error?e.message:"request failed");return json({error:"Онлайн временно недоступен. Попробуй ещё раз."},503);}
