@@ -23,7 +23,7 @@
 
 /* Studio: a game show inside MyDay, with explicit phase cues and a single main action. */
 .sv-studio{
- --studio-paper:#fff9f5;--studio-deck:#291421;--studio-deeper:#170f19;
+ --studio-deck:#291421;--studio-deeper:#170f19;
  --studio-text:#fff5ee;--studio-softer:#e2c6d3;--studio-line:#735567;
  --studio-signal:#ffca76;--studio-signal-text:#301a25;
  --studio-rose:#f08caf;--studio-r:22px;
@@ -47,13 +47,14 @@
  color:var(--studio-signal-text);background:var(--studio-signal);border-color:transparent;font-weight:800;
 }
 .sv-studio .game-modes button[aria-pressed=true] small{color:#52344a}
-.sv-studio .game-primary{background:var(--studio-signal);color:var(--studio-signal-text);border-color:transparent;border-radius:15px;box-shadow:none;font-weight:820;min-height:50px}
+.games-zone.sv-studio .game-primary{background:var(--studio-signal);color:var(--studio-signal-text);border-color:transparent;border-radius:15px;box-shadow:none;font-weight:820;min-height:50px}
+.games-zone.sv-studio .game-primary:hover{background:#ffda99;color:var(--studio-signal-text)}
 .sv-studio .game-primary:disabled{opacity:.55}
-.sv-studio .game-ghost,.sv-studio .online-link{color:var(--studio-signal);border-color:var(--studio-line);background:#351c2d;border-radius:14px}
+.games-zone.sv-studio .game-ghost,.sv-studio .online-link{color:var(--studio-signal);border-color:var(--studio-line);background:#351c2d;border-radius:14px}
 .sv-studio .game-stake,.studio-select{color:var(--studio-softer);min-width:0}
-.sv-studio .game-stake input,.studio-select select{
+.games-zone.sv-studio .game-stake input,.studio-select select{
  min-width:0;max-width:100%;width:100%;box-sizing:border-box;color:var(--studio-text);color-scheme:dark;
- background:var(--studio-deeper);border:1px solid var(--studio-line);border-radius:12px;padding:10px 12px;font:inherit;min-height:44px;
+ background:var(--studio-deeper);border:1px solid var(--studio-line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px;
 }
 .sv-studio .game-stake input::placeholder{color:#c39cb3}
 .studio-settings,.studio-select,.studio-details>div{display:grid;gap:10px}
@@ -63,6 +64,7 @@
 .studio-setting{min-inline-size:0;border:0;margin:0;padding:0}
 .studio-setting legend{font-size:13px;color:var(--studio-softer);margin-bottom:6px;font-weight:660;padding:0}
 .studio-segments{display:flex;gap:5px;flex-wrap:wrap}
+.studio-segments[data-count="6"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
 .studio-segments button{flex:1 0 auto;min-width:32px;min-height:40px;padding:3px 7px;font:inherit;font-weight:650;font-size:13px;white-space:nowrap;cursor:pointer}
 .studio-details{border:1px solid var(--studio-line);background:var(--studio-deeper);border-radius:14px;color:var(--studio-text);}
 .studio-details summary{cursor:pointer;list-style:none;padding:11px 10px;display:flex;gap:8px;align-items:center;min-height:45px;font-size:13px;font-weight:700;}

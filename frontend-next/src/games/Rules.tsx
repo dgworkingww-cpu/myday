@@ -8,7 +8,7 @@ export function RuleHints({rules,people}:{rules?:Rules;people:number}){
  </ul>;
 }
 function Segment<T extends number>({label,values,value,change,suffix=""}:{label:string;values:readonly T[];value:T;change:(n:T)=>void;suffix?:string}){
- return <fieldset className="studio-setting"><legend>{label}</legend><div className="studio-segments">{values.map(n=><button type="button" aria-pressed={n===value} key={n} onClick={()=>change(n)}>{n}{suffix}</button>)}</div></fieldset>;
+ return <fieldset className="studio-setting"><legend>{label}</legend><div className="studio-segments" data-count={values.length}>{values.map(n=><button type="button" aria-pressed={n===value} key={n} onClick={()=>change(n)}>{n}{suffix}</button>)}</div></fieldset>;
 }
 export function RoomRules({rules,setRules,max,setMax}:{rules:Rules;setRules:(r:Rules)=>void;max:number;setMax:(n:number)=>void}){
  const set=<K extends keyof Rules,>(key:K,value:Rules[K])=>setRules({...rules,[key]:value});
@@ -19,7 +19,7 @@ export function RoomRules({rules,setRules,max,setMax}:{rules:Rules;setRules:(r:R
   </label>
   <div className="studio-settings-main">
    <Segment label="Мест" values={[2,3,4]} value={max} change={setMax}/>
-   <fieldset className="studio-setting"><legend>Вопросов до финала</legend><div className="studio-segments">{([3,4,6] as const).map(n=><button type="button" key={n} aria-pressed={rules.length===n} onClick={()=>set("length",n)}>{n*4}</button>)}</div></fieldset>
+   <fieldset className="studio-setting"><legend>Вопросов</legend><div className="studio-segments">{([3,4,6] as const).map(n=><button type="button" key={n} aria-pressed={rules.length===n} onClick={()=>set("length",n)}>{n*4}</button>)}</div></fieldset>
   </div>
   <Segment label="Сколько секунд на ответ?" values={answerOptions} value={rules.answer} change={n=>set("answer",n)} suffix=" с"/>
   <details className="studio-details"><summary><Gauge size={17}/> Дополнительные правила <ChevronDown size={16}/></summary><div>
