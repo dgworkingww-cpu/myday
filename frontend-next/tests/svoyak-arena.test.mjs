@@ -40,7 +40,7 @@ test("custom topic filters do not secretly fill missing questions or include exc
  }
 });
 test("all 75 questions, three prices, visible choices and exclusive picker, round summaries, final scoring",()=>{
- const rules=parseArenaRules({size:5,bonus:false,answer:45});
+ const rules=parseArenaRules({size:5,bonus:false,answer:45,twists:false,typed:false});
  const host="01",guest="02",seed=55;
  let s=create(host,"Ведущий",2,-1,rules,seed),now=1000;
  let d=arenaDeck(seed,0,rules);
