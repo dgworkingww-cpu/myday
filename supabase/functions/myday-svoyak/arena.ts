@@ -11,6 +11,9 @@ import { lateA } from "./bank/late-a.ts";
 import { editorialB as lateB } from "./bank/late-b.ts";
 import { partyPhotos } from "./bank/real-party.ts";
 
+import { filmCredits } from "./bank/film-credits.ts";
+import { afterHours } from "./bank/after-hours.ts";
+
 type Item={key:string;tier:number;q:Question};
 const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
 const categoryBank=new Map<string,Item[]>();
@@ -46,6 +49,12 @@ for(const book of [lateA,lateB])for(const [name,rows] of Object.entries(book)){
 for(const [name,rows] of Object.entries(partyPhotos)){
  lateNames.add(name);for(const {tier,q} of rows)add(name,tier,q);
 }
+// Rooms created before the catalog update reconstruct the exact same boards.
+const partyBank=new Map(categoryBank);
+for(const [name,rows] of Object.entries({...filmCredits,...afterHours})){
+ for(const row of rows)tuple(name,row);
+}
+export const libraryBankCount=Array.from(categoryBank).reduce((n,[k,v])=>n+(partyBank.has(k)?0:v.length),0);
 export const arenaBankCount=unique.size;
 export const arenaTopicCounts=Object.fromEntries(Array.from(categoryBank,([n,a])=>[n,a.length]));
 export const partyBankCounts=Object.fromEntries(Array.from(lateNames,n=>[n,categoryBank.get(n)?.length??0]));
@@ -68,8 +77,10 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
  const order=mix([0,1,2,3],random);return {...q,choices:order.map(i=>q.choices[i]),correct:order.indexOf(q.correct)};
 }
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
-const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни/i.test(n);
+const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(afterHours,name))return isDark(name)?["dark"]:["culture"];
+ if(Object.hasOwn(filmCredits,name))return ["culture"];
  if(name===names.fish)return ["fusion","retro"];
  if(name===names.photos||Object.hasOwn(partyPhotos,name))return ["photo"];
  if(/ночная вывеска|заведения|доставк|жизнь|быт|сосед/i.test(name))return ["culture"];
@@ -85,7 +96,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.variety?categoryBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===1?categoryBank:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -95,7 +106,7 @@ export function arenaSetupError(rules:ArenaRules):string|undefined{
 const cache=new Map<string,Deck[]>();
 export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
  const custom=rules.topics??[];
- const key=[seed,rules.pack,rules.size,custom.join(","),rules.artwork?2:1,rules.variety?2:1].join(":");
+ const key=[seed,rules.pack,rules.size,custom.join(","),rules.artwork?2:1,rules.variety?2:1,rules.catalog??0].join(":");
  let saved=cache.get(key);
  if(!saved){
   const random=rng(seed);
@@ -114,6 +125,9 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const touched=new Set<string>();
   const seasonFinals=rules.variety?[...finals,...lateFinals]:finals;
   const final=shuffleAnswers(seasonFinals[Math.floor(random()*seasonFinals.length)],random);
+  // Keep film credits behind the regular mix, with a late-round spotlight.
+  // An editorial theme can still get a spotlight without pushing photo/meme anchors out.
+  const broad=rules.catalog===1&&custom.length===0&&rules.pack==="mix";
   const plan:string[][]=[[],[],[]];
   const feasible=()=>{
    for(let mask=1;mask<8;mask++){
@@ -135,7 +149,10 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const pickedNew=plan[ri].filter(n=>lateNames.has(n)).length;
     const quota=rules.size<5?2:2+((seed>>>(ri*2))&1);
     const freshWeight=rules.variety?(pickedNew<quota?12:-6):0;
-    const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
+    const chooseNew=rules.catalog===1&&!plan[ri].some(n=>Object.hasOwn(afterHours,n));
+    const filmUsed=plan.flat().some(n=>Object.hasOwn(filmCredits,n));
+    const libraryWeight=(n:string)=>Object.hasOwn(afterHours,n)?(chooseNew?32:-10):Object.hasOwn(filmCredits,n)?(broad?(ri===2&&!filmUsed?27:-30):0):0;
+    const score=(n:string)=>libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
       +(primary.includes(n)?(rules.variety?5:1):0)+(available.get(n)??0)
       +(lateNames.has(n)&&!touched.has(n)?freshWeight:0);
     return score(b)-score(a);
@@ -153,7 +170,9 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const candidates=mix(lookup.get(name)??[],random);
     const chosen=Array.from({length:5},(_,i)=>{
      const tier=i+1;
-     const item=candidates.filter(x=>!used.has(x.key)).sort((a,b)=>Math.abs(a.tier-tier)-Math.abs(b.tier-tier))[0];
+     const item=rules.catalog===1
+      ? candidates.reduce<Item|undefined>((best,x)=>used.has(x.key)||(best&&Math.abs(best.tier-tier)<=Math.abs(x.tier-tier))?best:x,undefined)
+      : candidates.filter(x=>!used.has(x.key)).sort((a,b)=>Math.abs(a.tier-tier)-Math.abs(b.tier-tier))[0];
      if(!item)throw Error("incomplete arena category");
      used.add(item.key);return item;
     }).sort((a,b)=>a.tier-b.tier);
