@@ -33,7 +33,7 @@ const assert=require("node:assert/strict");
    if(req.action==="pick"){opened++;lastCell=req.cell;mediaKind=opened===1?"audio":"video";}
    if(req.action==="create"){assert.equal(req.rules.answer,45);assert.equal(req.rules.pack,"dark");assert.equal(req.rules.bonus,false);assert.equal(req.rules.size,5);assert.ok(!req.rules.topics.includes("sports"));assert.equal(req.format,"arena");assert.equal(req.hybridArt,true);assert.equal(req.partyEdition,true);assert.equal(req.rules.typed,true);}
 
-   return r.fulfill({headers,json:{room:{code:"ABC234",now:Date.now(),rev:opened,phase:gamePhase,me:["board","race","answer","reveal"].includes(gamePhase)?0:1,host:req.action!=="join",rules:req.rules,arena:{round:2,total:3},prices:[200,400,600,800,1000],max:2,picker:0,players:[{name:"Первый",points:0},{name:"Дима",points:0,own:true}],themes:["Шлакоблокунь","Мемы декабря","География","Логика","Улики на барахолке"], seen:["race","answer","reveal"].includes(gamePhase)?[0]:[],openAt:Date.now()-1,deadline:Date.now()+23000,clue:["race","answer","reveal"].includes(gamePhase)?{cell:lastCell,window:1,tried:[],winner:gamePhase==="reveal"?0:null,value:200,big:false,twist:"race",typed:false,tried:[]}:null,question:["race","answer","reveal"].includes(gamePhase)?{prompt:mediaKind==="audio"?"Что за мелодия?":"Что за фильм?",media:{kind:mediaKind,file:mediaKind==="audio"?"media/rev-01.mp3":"media/mq-01.mp4"},choices:["Ночная прачечная","Бывшая утиная лавка","Вокзал для чаек","Ремонт лодок"],...(gamePhase==="reveal"?{correct:1,explanation:"Фотография реального здания.",credit:"Jemattox · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Big_Duck.JPG",license:"https://creativecommons.org/licenses/by-sa/3.0"}:{})}:null}}});
+   return r.fulfill({headers,json:{room:{code:"ABC234",now:Date.now(),rev:opened,phase:gamePhase,me:["board","race","answer","reveal"].includes(gamePhase)?0:1,host:req.action!=="join",rules:req.rules,arena:{round:2,total:3},prices:[200,400,600,800,1000],max:2,picker:0,players:[{name:"Первый",points:0},{name:"Дима",points:0,own:true}],themes:["Шлакоблокунь","Мемы декабря","География","Логика","Улики на барахолке"], seen:["race","answer","reveal"].includes(gamePhase)?[0]:[],openAt:Date.now()-1,deadline:Date.now()+23000,clue:["race","answer","reveal"].includes(gamePhase)?{cell:lastCell,window:1,tried:[],winner:gamePhase==="reveal"?0:null,value:200,big:false,twist:"race",typed:false,tried:[]}:null,question:["race","answer","reveal"].includes(gamePhase)?{prompt:mediaKind==="audio"?"Что за мелодия?":"Что за фильм?",media:{kind:mediaKind,file:mediaKind==="audio"?"media/beat-01.mp3":"media/short-v071.mp4"},choices:["Ночная прачечная","Бывшая утиная лавка","Вокзал для чаек","Ремонт лодок"],...(gamePhase==="reveal"?{correct:1,explanation:"Фотография реального здания.",credit:"Jemattox · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Big_Duck.JPG",license:"https://creativecommons.org/licenses/by-sa/3.0"}:{})}:null}}});
   });
   await p.goto(addr,{waitUntil:"domcontentloaded"});
   await p.locator('[data-prism-tab="games"]').click();
@@ -45,7 +45,7 @@ const assert=require("node:assert/strict");
   await p.locator(".studio-select select").selectOption("dark");
   await p.getByText("Дополнительные правила",{exact:true}).click();
   await p.getByRole("checkbox",{name:/Случайный вопрос/}).uncheck();
-  await p.getByText("Темы: случайные",{exact:true}).click(); await p.getByRole("button",{name:"Выбрать всё",exact:true}).click();await p.getByRole("button",{name:"Спорт",exact:true}).click();
+  await p.getByText("Темы: случайные",{exact:true}).click(); await p.getByRole("button",{name:"Выбрать всё",exact:true}).click();assert.equal(await p.getByRole("button",{name:"Спорт",exact:true}).count(),0);
   await p.getByRole("button",{name:"Создать комнату",exact:true}).click();
   await p.getByRole("heading",{name:"Собираем компанию"}).waitFor();
   await p.getByText("45 с на ответ",{exact:true}).waitFor();
@@ -69,7 +69,7 @@ const assert=require("node:assert/strict");
   await p.locator("video").evaluate(v=>{v.muted=true;return v.play();});
   await p.waitForFunction(()=>document.querySelector("video")?.currentTime>0.15);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-  assert.equal(await p.locator("video").evaluate(v=>v.playsInline&&v.videoWidth>300),true);
-  console.log("320px: reverse MP3 and H.264 MP4 play; screen fits; narrator/media do not overlap");
+  assert.equal(await p.locator("video").evaluate(v=>v.playsInline&&v.videoWidth===320&&v.videoHeight===568),true);
+  console.log("320px: original beat and vertical short play; screen fits; narrator/media do not overlap");
  }finally{if(b)await b.close();preview.kill("SIGTERM");}
 })().catch(e=>{console.error(e);process.exitCode=1;});

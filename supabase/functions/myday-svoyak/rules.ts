@@ -19,7 +19,7 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4};
 export function parseArenaRules(raw:unknown):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
@@ -31,6 +31,9 @@ export function parseArenaRules(raw:unknown):ArenaRules{
 export const topicNames={
  trend:"Свежие мемы",retro:"Старые мемы",tiktok:"TikTok",video:"YouTube и стримы",
  sports:"Спорт",logic:"Логика и задачи",science:"Наука и космос",map:"География",
- culture:"Культура",dark:"Чёрный юмор",fusion:"Шлакоблокунь",photo:"Фотораунд",audio:"Музыка на слух",film:"Кино по кадру",
+ culture:"Культура",dark:"Чёрный юмор",fusion:"Шлакоблокунь",photo:"Фотораунд",audio:"Музыка на слух",film:"Кино по кадру",hits:"Новая музыка",gaming:"Игры и Discord",
 } as const;
 export type Topic=keyof typeof topicNames;
+
+// Release 4 rooms are a curated party pack, not a reskin of the general-school bank.
+export const youthTopics:readonly Topic[]=["trend","tiktok","video","audio","hits","gaming","film","dark","fusion","photo","culture"];

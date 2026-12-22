@@ -44,7 +44,7 @@ const assert=require("node:assert/strict");
   await p.locator(".studio-select select").selectOption("dark");
   await p.getByText("Дополнительные правила",{exact:true}).click();
   await p.getByRole("checkbox",{name:/Случайный вопрос/}).uncheck();
-  await p.getByText("Темы: случайные",{exact:true}).click(); await p.getByRole("button",{name:"Выбрать всё",exact:true}).click();await p.getByRole("button",{name:"Спорт",exact:true}).click();
+  await p.getByText("Темы: случайные",{exact:true}).click(); await p.getByRole("button",{name:"Выбрать всё",exact:true}).click();assert.equal(await p.getByRole("button",{name:"Спорт",exact:true}).count(),0);
   await p.getByRole("button",{name:"Создать комнату",exact:true}).click();
   await p.getByRole("heading",{name:"Собираем компанию"}).waitFor();
   await p.getByText("45 с на ответ",{exact:true}).waitFor();
