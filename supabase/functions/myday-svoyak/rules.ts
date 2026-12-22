@@ -18,3 +18,19 @@ export function parseRules(raw:unknown):Rules{
   review:r.review==="auto"?"auto":"host",
  };
 }
+
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[]};
+export function parseArenaRules(raw:unknown):ArenaRules{
+ const parsed=parseRules(raw);
+ const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
+ const size=r.size;
+ const topics=Array.isArray(r.topics)?(Object.keys(topicNames) as Topic[]).filter(n=>(r.topics as unknown[]).includes(n)):[];
+ return {...parsed,size:size===3||size===4?size:5,topics};
+}
+
+export const topicNames={
+ trend:"Свежие мемы",retro:"Старые мемы",tiktok:"TikTok",video:"YouTube и стримы",
+ sports:"Спорт",logic:"Логика и задачи",science:"Наука и космос",map:"География",
+ culture:"Культура",dark:"Чёрный юмор",fusion:"Шлакоблокунь",photo:"Фотораунд",
+} as const;
+export type Topic=keyof typeof topicNames;
