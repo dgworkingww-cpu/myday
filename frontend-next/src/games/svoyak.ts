@@ -4,17 +4,17 @@ export type Mode = "solo" | "party";
 export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "finalClue" | "end";
 export type Special = "double" | "auction" | "mystery";
 export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null};
-export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean};
+export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number};
 export const VALUES = [100, 200, 300, 400, 500];
 export const CLUE_COUNT = 30;
 export const TIMER_SECONDS = 25;
 export const FINAL_SECONDS = 30;
 export const STORAGE_KEY = "myday-svoyak-s01-v1";
 export const BEST_KEY = "myday-svoyak-record-s01-v1";
-export function newGame(mode:Mode, names:string[], timer:boolean, seed:number):Game {
+export function newGame(mode:Mode, names:string[], timer:boolean, seed:number,answerSeconds?:number):Game {
  const limited = mode==="solo"?["Ты"]:names.slice(0,4);
  const teams=limited.length>=2||mode==="solo"?limited:["Команда 1","Команда 2"];
- return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer};
+ return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer,answerSeconds};
 }
 export function eventAt(id:number, seed:number):Special|undefined {
  const c=seed%6, r=(seed>>>5)%3;
@@ -46,14 +46,14 @@ export function play(g:Game,a:Action):Game {
  if(a.type==="pick"){
   if(g.phase!=="board"||!Number.isInteger(a.id)||a.id<0||a.id>=CLUE_COUNT||g.seen.includes(a.id))return g;
   const event=eventAt(a.id,g.seed);
-  return {...g,phase:event?"special":"clue",turn:{id:a.id,player:g.active,stake:cellValue(a.id),deadline:event?0:deadline(g,a.now,TIMER_SECONDS),selection:null,outcome:null}};
+  return {...g,phase:event?"special":"clue",turn:{id:a.id,player:g.active,stake:cellValue(a.id),deadline:event?0:deadline(g,a.now,g.answerSeconds??TIMER_SECONDS),selection:null,outcome:null}};
  }
  if(a.type==="startClue"){
   if(g.phase!=="special"||!g.turn)return g;
   const event=eventAt(g.turn.id,g.seed);
   const player=event==="mystery"&&g.mode==="party"&&Number.isInteger(a.player)&&a.player!>=0&&a.player!<g.teams.length&&a.player!==g.active?a.player!:g.active;
   const stake=event==="double"?g.turn.stake*2:event==="auction"?bet(a.stake,auctionMax(g,g.turn.id)):g.turn.stake;
-  return {...g,phase:"clue",turn:{...g.turn,player,stake,deadline:deadline(g,a.now,TIMER_SECONDS)}};
+  return {...g,phase:"clue",turn:{...g.turn,player,stake,deadline:deadline(g,a.now,g.answerSeconds??TIMER_SECONDS)}};
  }
  if(a.type==="answer"){
   const t=g.turn;
@@ -93,7 +93,7 @@ export function restore(raw: unknown):Game|null {
   x.teams.some(t=>!t||typeof t.name!=="string"||!t.name||t.name.length>22||!integer(t.score,-20000,40000))||
   !Array.isArray(x.seen)||x.seen.some(i=>!integer(i,0,CLUE_COUNT-1))||new Set(x.seen).size!==x.seen.length||
   !integer(x.active,0,x.teams.length-1)||!integer(x.found,0,x.seen.length)||!integer(x.attempted,0,x.seen.length)||x.found!>x.attempted!||
-  !integer(x.finalIndex,0,x.teams.length)||!integer(x.seed,0,0xffffffff)||typeof x.timer!=="boolean"||
+  !integer(x.finalIndex,0,x.teams.length)||!integer(x.seed,0,0xffffffff)||typeof x.timer!=="boolean"||(x.answerSeconds!==undefined&&![10,15,20,25,30,45,60].includes(x.answerSeconds))||
   !Array.isArray(x.finalLog)||x.finalLog.length!==x.finalIndex||x.finalLog.some(l=>!l||!integer(l.stake,0,40000)||(l.selection!==null&&!integer(l.selection,0,3))||![l.stake,-l.stake].includes(l.delta)))return null;
  const isTurn=["special","clue","result","finalClue"].includes(x.phase!);
  if(isTurn!==!!x.turn)return null;

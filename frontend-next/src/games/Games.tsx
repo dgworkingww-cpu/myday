@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, Image, RotateCcw, Sparkles, Trophy, Users, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
 import { ClueArt } from "./ClueArt";
 import { BANK, FINAL } from "./bank";
@@ -27,6 +27,7 @@ export default function Games(){
  const [size,setSize]=useState(2);
  const [teamNames,setTeamNames]=useState(namesDefault);
  const [timer,setTimer]=useState(true);
+ const [answerSeconds,setAnswerSeconds]=useState(30);
  const [now,setNow]=useState(Date.now);
  const [stake,setStake]=useState("");
  const [chosen,setChosen]=useState(0);
@@ -65,7 +66,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -78,18 +79,20 @@ export default function Games(){
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
  </details>;
  if(view==="online")return <Online onBack={()=>setView("lobby")}/>;
- if(view==="lobby")return <div className="games-zone">
-  <article className="game-cover">
-   <div className="game-lights" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
-   <div className="game-kicker"><span/> ВИКТОРИНА · СЕЗОН 01</div>
+ if(view==="lobby")return <div className="games-zone sv-studio">
+  <article className="game-card studio-cover">
+   <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>02<span> / СЕЗОН</span></strong></div>
    {title("Свояк")}
-   <p>Выбирай тему. Рискуй очками. Спорь с друзьями.</p>
-   <div className="game-cover-meta"><span><Image size={15} aria-hidden="true"/> 30 вопросов</span><span><Users size={15} aria-hidden="true"/> 1–4 команды</span></div>
+   <p>Шлакоблок, мемы и кнопка, которую друзья нажмут раньше тебя. Или нет.</p>
+   <div className="studio-cover-controls"><button type="button" className="game-primary" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/> Онлайн с друзьями <ChevronRight size={17} aria-hidden="true"/></button><small>2–4 человека · каждый со своего телефона</small></div>
+  </article>
+  <article className="game-card studio-offline">
+   <div className="studio-eyebrow"><Gamepad2 size={16}/> На одном телефоне</div>
+   <p>Соло или по очереди. Без комнаты и кода.</p>
    <div className="game-cover-actions">
-    {game&&game.phase!=="end"?<><button type="button" className="game-primary" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-primary" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
+    {game&&game.phase!=="end"?<><button type="button" className="game-ghost" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-ghost" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
    </div>
   </article>
-  <button type="button" className="game-record" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/><strong style={{marginInlineStart:0}}>Онлайн с друзьями</strong><ChevronRight size={17} aria-hidden="true" style={{marginInlineStart:"auto"}}/></button>
   {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
   {rules}
  </div>;
@@ -106,6 +109,7 @@ export default function Games(){
     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>setTeamNames(ns=>ns.map((s,j)=>j===i?e.target.value:s))} maxLength={22} placeholder={namesDefault[i]}/></label>)}
    </div>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
+   {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
    {confirmReset&&<p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>}
    <button className="game-primary" type="submit">{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
   </section>
@@ -163,7 +167,7 @@ export default function Games(){
     <div><div className="game-kicker">{type}</div><b>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
     {activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
-   {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:TIMER_SECONDS))})`}}/></div>}
+   {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
    <div className="game-choices" role="group" aria-label="Варианты ответа">

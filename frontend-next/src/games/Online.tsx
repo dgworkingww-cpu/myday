@@ -3,16 +3,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
+import { defaults, parseRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
+import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed";me:number;host:boolean;max:number;picker:number;
- players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
- clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;big:boolean};
- question:null|{prompt:string;photo?:string;alt?:string;credit?:string;source?:string;license?:string;choices?:string[];correct?:number;explanation?:string};
+ rules?:Rules;players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
+ clue:null|{cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;big:boolean;outcome?:"right"|"missed"|"timeout"};
+ question:null|{prompt:string;photo?:string;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;explanation?:string};
 };
 type Reply={room?:State;error?:string;code?:string};
-type Params=Record<string,string|number>;
+type Params=Record<string,string|number|Rules>;
 const prices=[100,200,300,400];
 const re=/^[A-HJ-NP-Z2-9]{6}$/;
 function storage(){return getLocalProfileKey()+":svoyak-online";}
@@ -36,6 +38,8 @@ export default function Online({onBack}:{onBack:()=>void}){
  const [code,setCode]=useState(()=>read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
+ const [rules,setRules]=useState<Rules>(()=>{try{return parseRules(JSON.parse(localStorage.getItem(storage()+":rules")||"null"));}catch{return defaults;}});
+ useEffect(()=>{try{localStorage.setItem(storage()+":rules",JSON.stringify(rules));}catch{/* optional */}},[rules]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");
  const [connection,setConnection]=useState<"ok"|"retry">("ok");
@@ -111,26 +115,26 @@ export default function Online({onBack}:{onBack:()=>void}){
  const title=(s:string)=> <h2 tabIndex={-1} ref={header}>{s}</h2>;
  const err=notice&&<p className="online-error" role="status">{notice}</p>;
 
- if(!getTelegramInitData())return <section className="games-zone">{back}<div className="game-card online-room">
+ if(!getTelegramInitData())return <section className="games-zone sv-studio">{back}<div className="game-card online-room">
   <div className="game-kicker"><Radio size={16}/> ОНЛАЙН-ИГРА</div>{title("Каждый со своего телефона")}
   <p>Открой MyDay через Telegram. Для онлайн-партии нужен вход через бота; офлайн-режим работает и без него.</p>
   <a className="online-link" href="https://t.me/MYDAY20_BOT" target="_blank" rel="noreferrer">Открыть @MYDAY20_BOT <ChevronRight size={17}/></a>
  </div></section>;
- if(!room)return <section className="games-zone">{back}
-  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max}):act("join",{name,code}));}}>
-   <div className="game-kicker"><Radio size={15}/> СВОЯК В СЕТИ</div>{title("Каждый со своего телефона")}
-   <p>Ведущий создаёт комнату, друзья вводят её код. Очки, вопросы и право ответа общие.</p>
+ if(!room)return <section className="games-zone sv-studio">{back}
+  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code}));}}>
+   <div className="studio-banner"><span><Radio size={14}/> СВОЯК · ОНЛАЙН</span><strong>01<span> / СТУДИЯ</span></strong></div>{title("Каждый со своего телефона")}
+   <p>Один создаёт комнату. Остальные заходят по коду.</p>
    <div className="game-modes" role="group" aria-label="Подключение">
     <button type="button" aria-pressed={preview==="create"} onClick={()=>setPreview("create")}><Gamepad2 size={20}/><strong>Создать</strong><small>Новая комната</small></button>
     <button type="button" aria-pressed={preview==="join"} onClick={()=>setPreview("join")}><DoorOpen size={20}/><strong>Войти</strong><small>По коду друга</small></button>
    </div>
    <label className="game-stake">Имя в игре<input autoComplete="nickname" maxLength={22} placeholder="Как тебя звать?" value={name} onChange={e=>setName(e.target.value)}/></label>
-   {preview==="create"?<fieldset><legend>Мест за столом</legend><div className="game-segments">{[2,3,4].map(i=><button type="button" aria-pressed={max===i} key={i} onClick={()=>setMax(i)}>{i}</button>)}</div></fieldset>:
+   {preview==="create"?<RoomRules rules={rules} setRules={setRules} max={max} setMax={setMax}/>:
     <label className="game-stake">Код комнаты<input className="online-code-input" autoCapitalize="characters" spellCheck={false} autoCorrect="off" value={code} placeholder="K7PT5M" onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6))}/></label>}
    {err}
    <button type="submit" className="game-primary" disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
    {preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name})}>Вернуться в {code}</button>}
-  </form></section>;
+  </form><HowTo/></section>;
 
  const me=room.players[room.me];
  const q=room.question;
@@ -152,19 +156,20 @@ export default function Online({onBack}:{onBack:()=>void}){
  </div>;
  const timer=room.deadline>0&&<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>;
  const closed=phase==="closed";
- return <section className="games-zone online-game">
+ return <section className="games-zone online-game sv-studio" data-phase={phase}>
   <div className="online-top">{back}<span className="online-chip"><Radio size={13}/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
-  {roster}
+  {phase!=="lobby"&&roster}
   {phase==="lobby"&&<article className="game-card online-room">
    <div className="game-kicker"><Users size={15}/> ОЖИДАНИЕ ИГРОКОВ · {room.players.length}/{room.max}</div>
-   {title("Собираем компанию")}
+   {title("Собираем компанию")}<p>Отправь код друзьям. Им нужно открыть «Онлайн с друзьями» и нажать «Войти».</p>
    <div className="online-code" aria-label="Код комнаты">{room.code}</div>
    <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> Скопировать приглашение</button>
+   <RuleHints rules={room.rules} people={room.max}/>{roster}
    {room.host?<button type="button" disabled={pending||room.players.length<2} className="game-primary" onClick={()=>void act("start")}>Начать игру <ChevronRight size={17}/></button>:<p>Как только ведущий нажмёт «Начать», табло откроется у всех.</p>}
    {room.host&&room.players.length<2&&<p className="game-note">Нужен хотя бы ещё один игрок.</p>}
   </article>}
   {phase==="board"&&<article className="game-card game-board">
-   <div className="game-board-top"><div>{title("Табло")}<span>Выбирает {nameAt(room.picker)}</span></div><b>{room.seen.length} / {room.themes.length*4}</b></div>
+   <div className="game-board-top"><div><div className="studio-eyebrow">ЭФИР · ТАБЛО</div>{title("Выбор вопроса")}<span>{room.picker===room.me?"Твой ход. Выбирай тему и цену.":room.host?"Выбирает "+nameAt(room.picker)+". Как ведущий ты тоже можешь выбрать.":"Выбирает "+nameAt(room.picker)+"."}</span></div><b>{room.seen.length}/{room.themes.length*4}</b></div>
    {room.themes.map((category,c)=><div className="game-category" data-color={c%3} key={category}><h3>{category}</h3>
     <div className="game-values online-values">{prices.map((points,i)=>{const cell=c*4+i,used=room.seen.includes(cell);return <button type="button" key={cell} disabled={!canPick||pending||used}
      aria-label={category+", "+points+" очков"+(used?", сыграно":"")} onClick={()=>void act("pick",{cell})}>{used?"✓":points}</button>;})}</div>
@@ -172,7 +177,10 @@ export default function Online({onBack}:{onBack:()=>void}){
    {!canPick&&<p className="game-note">Выбирает игрок, который взял прошлый вопрос, или ведущий.</p>}
   </article>}
   {q&&turn&&["buzz","answer","reveal"].includes(phase||"")&&<article className="game-card game-question">
-   <div className="game-question-top"><div><div className="game-kicker">{room.themes[(turn.cell/4)|0]}{turn.big?" · ×2":""}</div><b>{turn.value} очков</b></div>{timer}</div>
+   <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[(turn.cell/4)|0]}</div><b>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
+   <div className="studio-stage" role="status" data-active={answerable||(phase==="buzz"&&!waiting&&!turn.tried.includes(room.me))}>
+    {phase==="buzz"?(waiting?"1. Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?"3. Твой ответ":"Отвечает "+nameAt(turn.winner)):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
+   </div>
    {q.photo&&!photoError&&<figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>}
    {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {title(q.prompt)}
@@ -180,11 +188,11 @@ export default function Online({onBack}:{onBack:()=>void}){
     <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
     {turn.window>1&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}
    </>}
-   {phase==="answer"&&!answerable&&<p className="online-turn" role="status">Право ответа у {nameAt(turn.winner)}.</p>}
+   {phase==="answer"&&!answerable&&<p className="online-turn">Варианты видит только игрок, который нажал первым.</p>}
    {q.choices&&<div className="game-choices">{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
     data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
-   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>
-    {canPick&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}</>}
+   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">Первичный источник</a>}</div>
+    {canPick&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canPick&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale" onSubmit={e=>{e.preventDefault();void act("wager",{amount:Number(wager)});}}>
    <div className="game-question-top"><div className="game-kicker">ФИНАЛ · СТАВКИ</div>{timer}</div>{title(room.finalTheme)}

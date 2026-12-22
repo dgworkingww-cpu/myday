@@ -54,7 +54,7 @@ jobs:
           # Backend releases are deployed with the Supabase connector first.
           # Bump version in the health response and here for an incompatible backend.
           endpoint="https://$PROJECT_REF.supabase.co/functions/v1/myday-svoyak"
-          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 1' >/dev/null
+          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 2' >/dev/null
           status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/myday-room-auth.json" -X POST "$endpoint" --header 'Content-Type: application/json' --data '{"action":"create"}')
           test "$status" = "401"
           jq -e '.code == "AUTH_REQUIRED"' "$RUNNER_TEMP/myday-room-auth.json" >/dev/null
