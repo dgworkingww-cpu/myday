@@ -16,6 +16,9 @@ import { afterHours } from "./bank/after-hours.ts";
 import { chaos } from "./bank/chaos.ts";
 import { media } from "./bank/media.ts";
 import { december } from "./bank/december.ts";
+import { youth } from "./bank/youth.ts";
+import { chart2026 } from "./bank/chart-2026.ts";
+import { youthMedia } from "./bank/youth-media.ts";
 import { shortPrompts } from "./bank/short.ts";
 
 type Item={key:string;tier:number;q:Question};
@@ -66,6 +69,18 @@ const secondCatalog=new Map(categoryBank);
 export const secondCatalogCount=unique.size;
 for(const [name,rows] of Object.entries(december))for(const row of rows)tuple(name,row);
 for(const [name,rows] of Object.entries(media))for(const {tier,q} of rows)add(name,tier,q);
+const remixCatalog=new Map(categoryBank);
+for(const [name,rows] of Object.entries({...youth,...chart2026}))for(const row of rows)tuple(name,row);
+for(const [name,rows] of Object.entries(youthMedia))for(const {tier,q} of rows)add(name,tier,q);
+const youthKeep=new Set([
+ names.fish,"Лента и стримеры","Мемы декабря","YouTube и стримы",
+ "Мемы после полуночи","Мем буквально","Из ленты в декабре",
+ "Заведения, куда нас не пустили","Ночная вывеска","Управляйка из ада","Покойники против офиса",
+ "Что я только что увидел?","Реальные места, странные кадры","Здания, которые не стесняются","Такое реально было",
+ ...Object.keys(youth),...Object.keys(chart2026),...Object.keys(youthMedia),
+]);
+const youthBank=new Map(Array.from(categoryBank).filter(([name])=>youthKeep.has(name)));
+export const youthBankCount=Array.from(youthBank.values()).reduce((n,rows)=>n+rows.length,0);
 export const arenaBankCount=unique.size;
 const mediaTopics=(name:string):Topic[]=>{
  const items=media[name];
@@ -91,6 +106,12 @@ const lateFinals:Question[]=[
  {prompt:"В ремонте играют трое: хозяин, сосед и мастер. Один точно врёт, остальные говорят правду. Хозяин: «Не мастер разбил вазу». Сосед: «Это сделал хозяин». Мастер: «Это был сосед». Кто виноват, если вазу разбил ровно один из них?",choices:["Мастер","Только хозяин","Только сосед","Однозначно не определить"],correct:3,explanation:"Хозяин и сосед по отдельности подходят: каждый вариант делает истинным первое и ровно одно из двух остальных утверждений. Мастер не подходит. Вазу это не склеит."},
  {prompt:"У кафе четыре закрытых двери: А, Б, В, Г. Вход ровно один. А: «вход здесь». Б: «вход не в А». В: «вход в Б или Г». Г: «вход не в Г». Верны ровно три таблички, вход не в Б. Где он?",choices:["А","Б","В","Ни одна: условия противоречат"],correct:3,explanation:"А и Б дают ровно одну истину. Тогда В и Г должны быть правы одновременно, а это возможно только при входе в Б. Но Б исключён. Кафе закрылось ещё до открытия."},
 ];
+const youthFinals:Question[]=[
+ {prompt:"На таймкодах dogs over people три фита подряд: «Вода», «Хахахихи», «Город Плачет Вместе С Тобой». Кто на третьем?",choices:["STRANIZA","Toxi$","Рем Дигга","4n Way"],correct:2,explanation:"В официальном треклисте третий трек из этой цепочки записан с Рем Диггой.",reference:"https://www.youtube.com/watch?v=mgFm8CZUcEg"},
+ {prompt:"Тиммейт просит войти в голосовой и выключить только входящий звук. Какой орган управления ищем?",choices:["Громкость вывода","Чувствительность микрофона","Громкость уведомлений","Настройку FPS"],correct:0,explanation:"Входящий для тебя звук идёт через устройство вывода; твой микрофон — отдельная настройка."},
+ {prompt:"Друг смотрит стрим с задержкой, а ты играешь вживую. Почему его «слева!» пришло уже после момента?",choices:["Стрим отстаёт от игры","Стрим идёт вперёд","Поздний звук быстрее","Ему отключили чат"],correct:0,explanation:"Друг реагирует на картинку, которая доходит до него позже событий в игре."},
+ {prompt:"Клип в ленте уже пошёл по кругу, а на экране всё тот же движ. Как называется такой монтаж?",choices:["Луп","Дубляж","Мультистрим","Переозвучка"],correct:0,explanation:"Луп — зацикленный отрывок; конец возвращает к началу."},
+];
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function shuffleAnswers(q:Question,random:()=>number):Question{
@@ -99,6 +120,10 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(chart2026,name))return ["hits","video"];
+ if(Object.hasOwn(youth,name))return /лобби|голосовом/i.test(name)?["gaming","culture"]:name==="Оставь на следующий эпизод"?["film","culture"]:["trend","culture"];
+ if(Object.hasOwn(youthMedia,name))return youthMedia[name].some(({q})=>q.media?.kind==="audio")?["audio","hits"]:["tiktok","video","trend"];
+
  if(Object.hasOwn(december,name))return ["trend","tiktok","video"];
  if(Object.hasOwn(media,name))return mediaTopics(name);
  if(Object.hasOwn(chaos,name))return name==="Нечисть на удалёнке"?["dark"]:name==="Съёмки фильма за шаверму"?["culture","video"]:["culture"];
@@ -119,7 +144,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===3?categoryBank:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -143,21 +168,23 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>Object.hasOwn(media,n)&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
   const openingMedia=audiovisual[0]??visual[0];
   const pictures=visual.filter(n=>n!==openingMedia);
-  const firstPicture=rules.catalog===3&&audiovisual.length?pictures[0]:undefined;
+  const rotating=(rules.catalog??0)>=3;
+ const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
+ const hitLead=rules.catalog===4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
- const anchors=rules.catalog===3?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
+ const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
-  const final=shuffleAnswers(rules.catalog===3?short(finalQ):finalQ,random);
+  const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
   // An editorial theme can still get a spotlight without pushing photo/meme anchors out.
   const broad=rules.catalog!==undefined&&custom.length===0&&rules.pack==="mix";
@@ -187,8 +214,8 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const libraryWeight=(n:string)=>Object.hasOwn(afterHours,n)?(chooseNew?32:-10):Object.hasOwn(filmCredits,n)?(broad?(ri===2&&!filmUsed?27:-30):0):0;
     const hasChaos=plan[ri].some(n=>Object.hasOwn(chaos,n));
     const chaosWeight=(n:string)=>rules.catalog===2&&Object.hasOwn(chaos,n)?(hasChaos?-22:40):0;
-    if(rules.catalog===3){
-     const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(ri===0&&n===firstPicture?700:0)-(later.has(n)?25:0)+(touched.has(n)?-18:18)+(primary.includes(n)?5:0);
+    if(rotating){
+     const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(ri===0&&n===firstPicture?700:0)+(ri===0&&n===hitLead?630:0)-(later.has(n)?25:0)+(touched.has(n)?-18:18)+(primary.includes(n)?5:0);
      return score(b)-score(a);
     }
     const score=(n:string)=>chaosWeight(n)+libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
@@ -215,7 +242,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
      if(!item)throw Error("incomplete arena category");
      used.add(item.key);return item;
     }).sort((a,b)=>a.tier-b.tier);
-    return {name,cells:chosen.map(i=>shuffleAnswers(rules.catalog===3?short(i.q):i.q,random))};
+    return {name,cells:chosen.map(i=>shuffleAnswers(rotating?short(i.q):i.q,random))};
    }),final,finalTheme:"Последняя кнопка"};
   });
   if(cache.size>=64)cache.delete(cache.keys().next().value!);

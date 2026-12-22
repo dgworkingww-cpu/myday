@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Trophy } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
-import { parseArenaRules, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
+import { parseArenaRules, youthTopics, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
 import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
@@ -26,7 +26,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -39,7 +39,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const [code,setCode]=useState(()=>read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
- const [rules,setRules]=useState<ArenaRules>(()=>{try{return parseArenaRules(JSON.parse(localStorage.getItem(storage()+":rules")||"null"));}catch{return parseArenaRules(null);}});
+ const [rules,setRules]=useState<ArenaRules>(()=>{try{const saved=parseArenaRules(JSON.parse(localStorage.getItem(storage()+":rules")||"null"));return {...saved,topics:saved.topics.filter(t=>youthTopics.includes(t))};}catch{return parseArenaRules(null);}});
  useEffect(()=>{try{localStorage.setItem(storage()+":rules",JSON.stringify(rules));}catch{/* optional */}},[rules]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");
@@ -253,7 +253,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
    {title(q.prompt)}
    {q.media&&<figure className="game-clue-media" key={q.media.file}>
-    <figcaption>{q.media.kind==="audio"?"Трек задом наперёд":"Короткий фрагмент"}</figcaption>
+    <figcaption>{q.media.kind==="audio"?(q.media.file.startsWith("media/beat-")?"Вопрос на слух":"Трек задом наперёд"):"Короткий фрагмент"}</figcaption>
     {q.media.kind==="audio"
      ?<audio ref={node=>{cluePlayer.current=node;}} controls preload="metadata" aria-label="Послушать фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>
      :<video ref={node=>{cluePlayer.current=node;}} controls playsInline preload="metadata" aria-label="Посмотреть фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>}
@@ -272,7 +272,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    </form>}
    {q.choices&&<div className={"game-choices"+(room.arena?" arena-public-options":"")}>{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
     data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
-   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">Первичный источник</a>}</div>
+   {phase==="reveal"&&<><div className="game-explanation"><strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale" onSubmit={e=>{e.preventDefault();void act("wager",{amount:Number(wager)});}}>
