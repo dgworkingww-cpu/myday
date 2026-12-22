@@ -13,6 +13,7 @@ import { partyPhotos } from "./bank/real-party.ts";
 
 import { filmCredits } from "./bank/film-credits.ts";
 import { afterHours } from "./bank/after-hours.ts";
+import { chaos } from "./bank/chaos.ts";
 
 type Item={key:string;tier:number;q:Question};
 const names={fish:"Шлакоблокунь",photos:"Улики на барахолке"};
@@ -55,6 +56,9 @@ for(const [name,rows] of Object.entries({...filmCredits,...afterHours})){
  for(const row of rows)tuple(name,row);
 }
 export const libraryBankCount=Array.from(categoryBank).reduce((n,[k,v])=>n+(partyBank.has(k)?0:v.length),0);
+const firstCatalog=new Map(categoryBank);
+for(const [name,rows] of Object.entries(chaos))for(const row of rows)tuple(name,row);
+export const chaosBankCount=unique.size-Array.from(firstCatalog.values()).reduce((n,rows)=>n+rows.length,0);
 export const arenaBankCount=unique.size;
 export const arenaTopicCounts=Object.fromEntries(Array.from(categoryBank,([n,a])=>[n,a.length]));
 export const partyBankCounts=Object.fromEntries(Array.from(lateNames,n=>[n,categoryBank.get(n)?.length??0]));
@@ -77,8 +81,9 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
  const order=mix([0,1,2,3],random);return {...q,choices:order.map(i=>q.choices[i]),correct:order.indexOf(q.correct)};
 }
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
-const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души/i.test(n);
+const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(chaos,name))return name==="Нечисть на удалёнке"?["dark"]:name==="Съёмки фильма за шаверму"?["culture","video"]:["culture"];
  if(Object.hasOwn(afterHours,name))return isDark(name)?["dark"]:["culture"];
  if(Object.hasOwn(filmCredits,name))return ["culture"];
  if(name===names.fish)return ["fusion","retro"];
@@ -96,7 +101,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===1?categoryBank:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===2?categoryBank:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -127,7 +132,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const final=shuffleAnswers(seasonFinals[Math.floor(random()*seasonFinals.length)],random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
   // An editorial theme can still get a spotlight without pushing photo/meme anchors out.
-  const broad=rules.catalog===1&&custom.length===0&&rules.pack==="mix";
+  const broad=rules.catalog!==undefined&&custom.length===0&&rules.pack==="mix";
   const plan:string[][]=[[],[],[]];
   const feasible=()=>{
    for(let mask=1;mask<8;mask++){
@@ -152,7 +157,9 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const chooseNew=rules.catalog===1&&!plan[ri].some(n=>Object.hasOwn(afterHours,n));
     const filmUsed=plan.flat().some(n=>Object.hasOwn(filmCredits,n));
     const libraryWeight=(n:string)=>Object.hasOwn(afterHours,n)?(chooseNew?32:-10):Object.hasOwn(filmCredits,n)?(broad?(ri===2&&!filmUsed?27:-30):0):0;
-    const score=(n:string)=>libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
+    const hasChaos=plan[ri].some(n=>Object.hasOwn(chaos,n));
+    const chaosWeight=(n:string)=>rules.catalog===2&&Object.hasOwn(chaos,n)?(hasChaos?-22:40):0;
+    const score=(n:string)=>chaosWeight(n)+libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)
       +(primary.includes(n)?(rules.variety?5:1):0)+(available.get(n)??0)
       +(lateNames.has(n)&&!touched.has(n)?freshWeight:0);
     return score(b)-score(a);
@@ -170,7 +177,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const candidates=mix(lookup.get(name)??[],random);
     const chosen=Array.from({length:5},(_,i)=>{
      const tier=i+1;
-     const item=rules.catalog===1
+     const item=rules.catalog!==undefined
       ? candidates.reduce<Item|undefined>((best,x)=>used.has(x.key)||(best&&Math.abs(best.tier-tier)<=Math.abs(x.tier-tier))?best:x,undefined)
       : candidates.filter(x=>!used.has(x.key)).sort((a,b)=>Math.abs(a.tier-tier)-Math.abs(b.tier-tier))[0];
      if(!item)throw Error("incomplete arena category");

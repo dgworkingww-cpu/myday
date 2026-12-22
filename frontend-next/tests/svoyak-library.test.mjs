@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arenaDeck,arenaBankCount,libraryBankCount,arenaSetupError } from "../../supabase/functions/myday-svoyak/arena.ts";
+import { arenaDeck,arenaBankCount,libraryBankCount,chaosBankCount,arenaSetupError } from "../../supabase/functions/myday-svoyak/arena.ts";
 import { afterHours } from "../../supabase/functions/myday-svoyak/bank/after-hours.ts";
 import { filmCredits } from "../../supabase/functions/myday-svoyak/bank/film-credits.ts";
+import { chaos } from "../../supabase/functions/myday-svoyak/bank/chaos.ts";
+import { partyPhotos } from "../../supabase/functions/myday-svoyak/bank/real-party.ts";
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 const old={...parseArenaRules(null),artwork:true,variety:true};
@@ -10,7 +12,7 @@ const current={...old,catalog:1};
 const books={...afterHours,...filmCredits};
 const boards=(seed,rules)=>[0,1,2].flatMap(n=>arenaDeck(seed,n,rules).rounds);
 test("catalog counts only distinct playable cards and valid options",()=>{
-  assert.equal(arenaBankCount,1478+libraryBankCount);
+  assert.equal(arenaBankCount,1478+libraryBankCount+chaosBankCount);
   let rows=Object.values(books).flat();
   assert.equal(rows.length,libraryBankCount);
   assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
@@ -41,4 +43,19 @@ test("new content respects narrow topic filters",()=>{
   const rules={...current,size:3,topics:["science"]};
   assert.equal(arenaSetupError(rules),undefined);
   for(const g of boards(1199,rules))assert.ok(!Object.hasOwn(books,g.name));
+});
+
+test("chaos rooms feature all new themes across seeds with no repeats and keep media anchors",()=>{
+  assert.equal(chaosBankCount,40);
+  const seen=new Set();
+  for(let seed=0;seed<64;seed++){
+    const current=boards(seed,{...old,catalog:2});
+    const oldNames=new Set(boards(seed,{...old,catalog:1}).map(g=>g.name));
+    assert.equal(current[0].name,"Шлакоблокунь");
+    assert.ok(Object.hasOwn(partyPhotos,current[5].name));
+    const prompts=current.flatMap(g=>g.cells.map(c=>c.prompt));
+    assert.equal(new Set(prompts).size,75);
+    for(const g of current)if(!oldNames.has(g.name)&&Object.hasOwn(chaos,g.name))seen.add(g.name);
+  }
+  assert.equal(seen.size,8);
 });
