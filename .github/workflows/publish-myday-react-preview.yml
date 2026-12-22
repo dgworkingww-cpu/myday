@@ -42,6 +42,57 @@ jobs:
         working-directory: frontend-next
         run: npm run build
 
+      - name: Verify the independently deployed online rooms
+        env:
+          BEFORE: ${{ github.event.before }}
+          PROJECT_REF: rzgsctbvgzerqizfjhuq
+        run: |
+          set -euo pipefail
+          if [[ -n "$BEFORE" ]] && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -E '^(supabase/(functions/myday-svoyak/|migrations/20261222193330_myday_svoyak_rooms\.sql$)|frontend-next/(src/games/|public/svoyak/)|\.github/workflows/publish-myday-react-preview\.yml$)' >/dev/null; then
+            exit 0
+          fi
+          # Backend releases are deployed with the Supabase connector first.
+          # Bump version in the health response and here for an incompatible backend.
+          endpoint="https://$PROJECT_REF.supabase.co/functions/v1/myday-svoyak"
+          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 5' >/dev/null
+          status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/myday-room-auth.json" -X POST "$endpoint" --header 'Content-Type: application/json' --data '{"action":"create"}')
+          test "$status" = "401"
+          jq -e '.code == "AUTH_REQUIRED"' "$RUNNER_TEMP/myday-room-auth.json" >/dev/null
+          echo "Online room storage is ready and unsigned Telegram requests are rejected."
+
+      - name: Publish preview under /next without replacing the current app
+        run: |
+          previous_voice="$RUNNER_TEMP/previous-studio-voice"
+          if [[ -d next/svoyak/studio-voice ]]; then cp -R next/svoyak/studio-voice "$previous_voice"; fi
+          rm -rf next
+          mkdir -p next
+          cp -R frontend-next/dist/. next/
+          if [[ -d "$previous_voice" ]]; then
+            mkdir -p next/svoyak
+            cp -R "$previous_voice" next/svoyak/studio-voice
+          fi
+          test -s next/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add next
+          if git diff --cached --quiet; then
+            echo "Preview assets are already up to date."
+            exit 0
+          fi
+          git commit -m "chore(deploy): publish React preview under /next"
+          git push origin HEAD:main
+      - name: Refresh Telegram Mini App URL after every frontend release
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
+            echo "Telegram bot token is not configured; menu URL refresh skipped."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
+          echo "Telegram menu button cache version refreshed."
+
       - name: Load cached Svoyak studio voice
         id: studio-voice
         uses: actions/cache@v4
@@ -72,47 +123,16 @@ jobs:
           node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
             python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice
 
-      - name: Verify the independently deployed online rooms
-        env:
-          BEFORE: ${{ github.event.before }}
-          PROJECT_REF: rzgsctbvgzerqizfjhuq
+      - name: Publish optional studio voice without delaying app updates
         run: |
           set -euo pipefail
-          if [[ -n "$BEFORE" ]] && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -E '^(supabase/(functions/myday-svoyak/|migrations/20261222193330_myday_svoyak_rooms\.sql$)|frontend-next/(src/games/|public/svoyak/)|\.github/workflows/publish-myday-react-preview\.yml$)' >/dev/null; then
-            exit 0
-          fi
-          # Backend releases are deployed with the Supabase connector first.
-          # Bump version in the health response and here for an incompatible backend.
-          endpoint="https://$PROJECT_REF.supabase.co/functions/v1/myday-svoyak"
-          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 5' >/dev/null
-          status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/myday-room-auth.json" -X POST "$endpoint" --header 'Content-Type: application/json' --data '{"action":"create"}')
-          test "$status" = "401"
-          jq -e '.code == "AUTH_REQUIRED"' "$RUNNER_TEMP/myday-room-auth.json" >/dev/null
-          echo "Online room storage is ready and unsigned Telegram requests are rejected."
-
-      - name: Publish preview under /next without replacing the current app
-        run: |
-          rm -rf next
-          mkdir -p next
-          cp -R frontend-next/dist/. next/
-          test -s next/index.html
+          test -s frontend-next/dist/svoyak/studio-voice/manifest.json
+          rm -rf next/svoyak/studio-voice
+          mkdir -p next/svoyak
+          cp -R frontend-next/dist/svoyak/studio-voice next/svoyak/studio-voice
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add next
-          if git diff --cached --quiet; then
-            echo "Preview assets are already up to date."
-            exit 0
-          fi
-          git commit -m "chore(deploy): publish React preview under /next"
+          git add next/svoyak/studio-voice
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(deploy): publish Svoyak studio narration"
           git push origin HEAD:main
-      - name: Refresh Telegram Mini App URL after every frontend release
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
-            echo "Telegram bot token is not configured; menu URL refresh skipped."
-            exit 0
-          fi
-          curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
-          echo "Telegram menu button cache version refreshed."

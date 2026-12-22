@@ -56,3 +56,5 @@
 
 - `late/mz26-*.webp`: оригинальные иллюстрации для MyDay, не фотографии реальных героев мемов и не исходные кадры. Контекст: [рейтинг Рунета за декабрь](https://www.mlg.ru/ratings/research/15270/), [Year on TikTok](https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss?lang=en-GB).
 - Голос ведущего синтезируется локально при сборке в Piper; модель [Dmitri medium](https://huggingface.co/rhasspy/piper-voices/tree/0ca208a/ru/ru_RU/dmitri/medium), набор данных CC0. Не имитация конкретного ведущего.
+- `media/kx*.mp4`: оригинальные короткие анимации для игры, с символами [Noto Emoji](https://github.com/googlefonts/noto-emoji); не выгрузки из чужих соцсетей.
+- `late/pxv-*.webp`: адаптированные фотографии Wikimedia Commons; автор, ссылка на оригинал и лицензия выводятся после ответа к каждому фото.

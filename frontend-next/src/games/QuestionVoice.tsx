@@ -5,6 +5,7 @@ import "./question-voice.css";
 const intro="Ведущий включён. Следующий вопрос прочитаю вслух.";
 type Status="idle"|"starting"|"speaking"|"unavailable";
 const studioBase=import.meta.env.BASE_URL+"svoyak/studio-voice/";
+const modeKey="myday-svoyak-narrator";
 let manifest:Promise<Record<string,string>|null>|undefined;
 function loadManifest(){
  if(!manifest)manifest=fetch(studioBase+"manifest.json",{signal:AbortSignal.timeout(1800)})
@@ -27,6 +28,8 @@ export function useQuestionVoice(id:string|null,text:string|null){
  const studioNode=useRef<AudioBufferSourceNode|null>(null);
  const serial=useRef(0);
  const [studioUsed,setStudioUsed]=useState(false);
+ const [mode,setMode]=useState<"studio"|"native">(()=>{try{return localStorage.getItem(modeKey)==="native"?"native":"studio";}catch{return "studio";}});
+ const preferred=useRef(mode);
  const ready=()=>{
   if(!studioSupported)return;
   try {
@@ -85,7 +88,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
    if(fellBack||version!==serial.current||document.hidden)return;
    fellBack=true;speakNative(line,clueId);
   };
-  if(!ctx){fallback();return;}
+  if(preferred.current==="native"||!ctx){fallback();return;}
   setStatus("starting");
   // Keep the game moving on a slow connection or a phone without Web Audio.
   let pending=true;
@@ -150,7 +153,13 @@ export function useQuestionVoice(id:string|null,text:string|null){
   if(!id||!text)return;
   ready();last.current=id;setEnabled(true);speak(text,id);
  };
- return {enabled,status,completed,studioUsed,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
+ const chooseMode=(value:"studio"|"native")=>{
+  preferred.current=value;setMode(value);
+  try{localStorage.setItem(modeKey,value);}catch{/* preference is optional */}
+  if(value==="studio")ready();
+  if(enabled&&text&&id)speak(text,id);
+ };
+ return {enabled,status,completed,studioUsed,supported,toggle,replay,mode,chooseMode,hush:()=>{cancel();setStatus("idle");}};
 }
 
 export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof useQuestionVoice>;question?:boolean}){
@@ -162,6 +171,11 @@ export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof us
    <span>Ведущий</span>
   </button>
   {question&&voice.enabled&&<button type="button" className="question-voice-btn" onClick={voice.replay}>Повторить вопрос</button>}
+  {voice.enabled&&<label className="question-voice-style" aria-label="Голос ведущего">
+   <select aria-label="Голос ведущего" value={voice.mode} onChange={e=>voice.chooseMode(e.target.value==="native"?"native":"studio")}>
+    <option value="studio">Живее</option><option value="native">Как раньше</option>
+   </select>
+  </label>}
   {voice.studioUsed&&voice.enabled&&<small className="question-voice-help">Студийный голос</small>}
   {voice.status==="unavailable"&&<small className="question-voice-help" role="status">{question?"Звук не запустился. Нажми «Повторить вопрос».":"Звук не запустился. Его можно включить ещё раз на вопросе."}</small>}
  </div>;

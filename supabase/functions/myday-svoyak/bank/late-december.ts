@@ -33,3 +33,42 @@ export const secondHits:readonly {tier:number;q:Question}[]=hits.map((x,i)=>({ti
  prompt:cues[i],choices:[x.title,...x.distractors],correct:0,reference:x.url,djUrl:x.url,
  explanation:x.title+" · "+x.by+"."
 }}));
+
+type Song = readonly [title:string,artist:string,url:string];
+const moreCharts:Record<string,readonly Song[]>={
+ "Из топа на колонку":[
+  ["Украсть тебя","МАЯК X","https://zvuk.com/track/188593280"],
+  ["Сгореть","NAVAI","https://www.youtube.com/watch?v=ZE1Af3MPDE8"],
+  ["Шадэ","By Индия, Xcho, МОТ","https://music.mts.ru/artist/1636897/albums/41920857/151020719"],
+  ["ЭКСПОНАТ","MIA BOYKA","https://zvuk.com/track/180260193"],
+  ["Феникс","BEARWOLF","https://zvuk.com/track/175307447"],
+ ],
+ "Лента на максималках":[
+  ["А её демоны имба","NoНейма, ANAKIRA","https://zvuk.com/track/188973230"],
+  ["Туча","Miyagi","https://zvuk.com/track/192618963"],
+  ["МАТРИАРХАТ","Остап Парфёнов","https://zvuk.com/track/191643179"],
+  ["Корабли","MACAN","https://www.youtube.com/watch?v=57J1dhqxnRE"],
+  ["Божья коровка","Хаски","https://zvuk.com/track/191712212"],
+ ],
+ "TikTok: мировой топ":[
+  ["hate that i made you love me","Ariana Grande","https://www.youtube.com/watch?v=82-jTNka3uc"],
+  ["Raindance","Dave, Tems","https://www.youtube.com/watch?v=SOJpE1KMUbo"],
+  ["Stateside + Zara Larsson","PinkPantheress, Zara Larsson","https://zvuk.com/track/174086447"],
+  ["REDRED","CORTIS","https://music.apple.com/us/music-video/redred/1894784433"],
+  ["PINKY UP","KATSEYE","https://www.youtube.com/watch?v=7F1ET2XHQfk"],
+ ],
+};
+const moreCues=[
+ ["Как называется трек, который сейчас крутится?","Что диджей вкинул в очередь?","Угадай музыку с этого фрагмента.","Узнай трек, пока не кончился припев.","Что играет на колонке?"],
+ ["Какую песню сейчас крутит ведущий?","Назови трек, пока играет.","Как называется песня у диджея?","Какой хит играет сейчас?","Что за песня у нас в колонке?"],
+ ["Какой хит мирового TikTok включили?","Узнай трек из мировой ленты.","Как называется этот звук из TikTok?","Что за хит из глобальных трендов?","Какая песня играет в этом фрагменте?"],
+];
+// The DJ title index is kept server-side. The app plays links to licensed
+// platforms, never a copied master or stripped-down provider player.
+export const moreHits=Object.fromEntries(Object.entries(moreCharts).map(([name,songs],n)=>[name,songs.map(([title,by,url],i)=>({
+ tier:i+1,
+ q:{
+  prompt:moreCues[n][i],choices:[title,...[1,2,3].map(offset=>songs[(i+offset)%songs.length][0])],correct:0,
+  reference:url,djUrl:url,explanation:title+" · "+by+(n===2?". По итоговому мировому списку TikTok 2026 года.":". В российском чарте 22 декабря."),
+ } satisfies Question
+}))])) as Record<string,readonly {tier:number;q:Question}[]>;
