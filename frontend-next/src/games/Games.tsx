@@ -1,0 +1,194 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, Image, RotateCcw, Sparkles, Trophy, Users, X } from "lucide-react";
+import { ClueArt } from "./ClueArt";
+import { BANK, FINAL } from "./bank";
+import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
+import "./games.css";
+
+const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
+const store = (k:string,v:string)=>{try {localStorage.setItem(k,v);} catch { /* Still playable without storage. */ }};
+const read = (k:string)=>{try{return localStorage.getItem(k);}catch{return null;}};
+const initial = ()=>{try {return restore(JSON.parse(read(STORAGE_KEY)??"null"));} catch {return null;}};
+const record = ()=>Math.max(0,Number(read(BEST_KEY))||0);
+const namesDefault=["Команда 1","Команда 2","Команда 3","Команда 4"];
+const clueAt=(id:number):Clue=>id===CLUE_COUNT?FINAL:BANK[Math.floor(id/5)].clues[id%5];
+const keyHint=["А","Б","В","Г"];
+const specialMeta={
+ double:{tag:"ДВОЙНОЙ ХОД",title:"Удваиваем очки",detail:"Правильный ответ принесёт вдвое больше. Ошибка столько же отнимет."},
+ auction:{tag:"АУКЦИОН",title:"Сколько ставишь?",detail:"Сначала ставка, потом вопрос. На кону только игровые очки."},
+ mystery:{tag:"КОТ В МЕШКЕ",title:"Вопрос с подвохом",detail:"Тема откроется только после выбора отвечающего."},
+};
+
+export default function Games(){
+ const [game,setGame]=useState<Game|null>(initial);
+ const [view,setView]=useState<"lobby"|"setup"|"game">("lobby");
+ const [mode,setMode]=useState<Mode>("solo");
+ const [size,setSize]=useState(2);
+ const [teamNames,setTeamNames]=useState(namesDefault);
+ const [timer,setTimer]=useState(true);
+ const [now,setNow]=useState(Date.now);
+ const [stake,setStake]=useState("");
+ const [chosen,setChosen]=useState(0);
+ const [confirmReset,setConfirmReset]=useState(false);
+ const [best,setBest]=useState(record);
+ const heading=useRef<HTMLHeadingElement>(null);
+ const dispatch=(a:Action)=>{setNow(Date.now());setGame(g=>g?play(g,a):g);};
+ const phase=game?.phase;
+ const turn=game?.turn;
+ const activeClock = !!turn?.deadline && view==="game" && (phase==="clue" || phase==="finalClue");
+ const remaining=activeClock&&turn?Math.max(0,Math.ceil((turn.deadline-now)/1000)):0;
+ const newBest=game?.phase==="end"&&game.mode==="solo"?Math.max(0,game.teams[0].score):0;
+
+ useEffect(()=>{if(game)store(STORAGE_KEY,JSON.stringify(game));},[game]);
+ useEffect(()=>{if(newBest>best){store(BEST_KEY,String(newBest));setBest(newBest);}},[newBest,best]);
+ useEffect(()=>{
+  if(!activeClock||!turn)return;
+  const tick=()=>{
+   const ts=Date.now();
+   setNow(ts);
+   if(ts>=turn.deadline)setGame(g=>g?play(g,{type:"answer",correct:clueAt(turn.id).answer,selection:null,now:ts,id:turn.id,player:turn.player}):g);
+  };
+  tick();
+  const interval=window.setInterval(tick,150);
+  document.addEventListener("visibilitychange",tick);
+  return ()=>{window.clearInterval(interval);document.removeEventListener("visibilitychange",tick);};
+ },[activeClock,turn]);
+ useEffect(()=>{
+  heading.current?.focus({preventScroll:true});
+  if(view==="game")window.scrollTo({top:0,left:0,behavior:"instant"});
+ },[view,phase,turn?.id]);
+ useEffect(()=>{
+  setStake("");
+  if(phase==="special"&&game)setChosen((game.active+1)%game.teams.length);
+ },[phase,game?.active,turn?.id,game?.finalIndex]);
+
+ function start(){
+  const seed=Math.floor(Math.random()*0x100000000);
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed));
+  setNow(Date.now());
+  setConfirmReset(false);
+  setView("game");
+ }
+ function openSetup(){setConfirmReset(false);setView("setup");}
+ const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
+ const title=(s:string)=> <h2 tabIndex={-1} ref={heading}>{s}</h2>;
+ const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
+  <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
+  <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
+ </details>;
+ if(view==="lobby")return <div className="games-zone">
+  <article className="game-cover">
+   <div className="game-lights" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+   <div className="game-kicker"><span/> ВИКТОРИНА · СЕЗОН 01</div>
+   {title("Свояк")}
+   <p>Выбирай тему. Рискуй очками. Спорь с друзьями.</p>
+   <div className="game-cover-meta"><span><Image size={15} aria-hidden="true"/> 30 вопросов</span><span><Users size={15} aria-hidden="true"/> 1–4 команды</span></div>
+   <div className="game-cover-actions">
+    {game&&game.phase!=="end"?<><button type="button" className="game-primary" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-primary" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
+   </div>
+  </article>
+  {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
+  {rules}
+ </div>;
+ if(view==="setup")return <form className="games-zone" onSubmit={e=>{e.preventDefault();if(game&&game.phase!=="end"&&!confirmReset)setConfirmReset(true);else start();}}>
+  {back}
+  <section className="game-card">
+   <div className="game-kicker">НАСТРОЙКА ПАРТИИ</div>{title("Как играем?")}
+   <div className="game-modes" role="group" aria-label="Режим">
+    <button type="button" aria-pressed={mode==="solo"} onClick={()=>setMode("solo")}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
+    <button type="button" aria-pressed={mode==="party"} onClick={()=>setMode("party")}><Users size={20} aria-hidden="true"/><strong>Компания</strong><small>На одном телефоне</small></button>
+   </div>
+   {mode==="party"&&<div className="game-teams">
+    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>setSize(n)}>{n}</button>)}</div></fieldset>
+    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>setTeamNames(ns=>ns.map((s,j)=>j===i?e.target.value:s))} maxLength={22} placeholder={namesDefault[i]}/></label>)}
+   </div>}
+   <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
+   {confirmReset&&<p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>}
+   <button className="game-primary" type="submit">{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
+  </section>
+  {rules}
+ </form>;
+ if(!game)return <div className="games-zone">{back}<p>Сначала начни партию.</p></div>;
+ const player=game.teams[turn?.player??(phase==="finalStake"?game.finalIndex:game.active)]??game.teams[0];
+ const clue=turn?clueAt(turn.id):null;
+ const event=turn?eventAt(turn.id,game.seed):undefined;
+ const eventText=event?specialMeta[event]:null;
+ const answer=(i:number|null,skip=false)=>{
+  if(!turn||!clue)return;
+  dispatch({type:"answer",selection:i,correct:clue.answer,now:Date.now(),id:turn.id,player:turn.player,skip});
+ };
+ const max=phase==="finalStake"?finalMax(game):turn?auctionMax(game,turn.id):100;
+ const scoreStrip=<div className="game-score-strip" aria-label="Счёт команд">{game.teams.map((team,i)=><div className="game-score" data-current={player===team&&phase!=="end"} key={i}>
+  <span>{team.name}</span><strong>{team.score<0?"−"+Math.abs(team.score):team.score}</strong></div>)}</div>;
+ const answered=phase==="result";
+ if(phase==="end"){
+  const highest=Math.max(...game.teams.map(t=>t.score));
+  const winners=game.teams.filter(t=>t.score===highest);
+  return <div className="games-zone">{back}<section className="game-card game-end">
+   <div className="game-medal"><Trophy size={26} aria-hidden="true"/></div><div className="game-kicker">ПАРТИЯ ОКОНЧЕНА</div>
+   {title(game.mode==="solo"?"Твой результат":winners.length>1?"Ничья":winners[0].name+" побеждает")}
+   {scoreStrip}
+   {game.mode==="solo"&&<p>Верных ответов: {game.found} из {CLUE_COUNT} до финала.</p>}
+   <div className="game-explanation"><strong>Финал: {FINAL.choices[FINAL.answer]}</strong><p>{FINAL.explanation}</p></div>
+   <ul className="game-final-log">{game.finalLog.map((x,i)=><li key={i}><span>{game.teams[i].name} · {x.selection===null?"без ответа":FINAL.choices[x.selection]}</span><b>{signed(x.delta)}</b></li>)}</ul>
+   <button type="button" className="game-primary" onClick={openSetup}><RotateCcw size={17} aria-hidden="true"/> Новая партия</button>
+  </section></div>;
+ }
+ if((phase==="special"&&turn&&eventText)||phase==="finalStake")return <div className="games-zone">{back}{scoreStrip}
+  <form className={"game-card game-special"+(phase==="finalStake"?" game-finale":"")} onSubmit={e=>{
+   e.preventDefault();
+   const val=stake===""?(phase==="finalStake"?0:100):Number(stake);
+   if(phase==="finalStake")dispatch({type:"final",stake:val,now:Date.now()});
+   else dispatch({type:"startClue",stake:val,player:chosen,now:Date.now()});
+  }}>
+   <div className="game-kicker"><Sparkles size={16} aria-hidden="true"/> {phase==="finalStake"?"ФИНАЛ":eventText?.tag}</div>
+   {title(phase==="finalStake"?(game.mode==="party"?"Передай телефон":"Твоя финальная ставка"):eventText!.title)}
+   <p>{phase==="finalStake"?`Отвечает ${player.name}. Открой вопрос после ставки.`:eventText?.detail}</p>
+   {(event==="auction"||phase==="finalStake")&&<label className="game-stake">Ставка: от {phase==="finalStake"?0:100} до {max}
+    <input type="number" step={1} min={phase==="finalStake"?0:100} max={max} inputMode="numeric" placeholder={phase==="finalStake"?"0":"100"} value={stake} onChange={e=>setStake(e.target.value)}/>
+   </label>}
+   {event==="mystery"&&game.mode==="party"&&<fieldset><legend>Кому отдаёшь вопрос?</legend><div className="game-choices compact">
+    {game.teams.map((t,i)=>i===game.active?null:<button type="button" aria-pressed={chosen===i} key={i} onClick={()=>setChosen(i)}>{t.name}</button>)}
+   </div></fieldset>}
+   <button type="submit" className="game-primary">Показать вопрос <ArrowRight size={17} aria-hidden="true"/></button>
+  </form></div>;
+ if(clue&&turn&&phase!=="board"){
+  const final=phase==="finalClue";
+  const type=final?"ФИНАЛ":BANK[Math.floor(turn.id/5)].title;
+  return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final}>
+   <div className="game-question-top">
+    <div><div className="game-kicker">{type}</div><b>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
+    {activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
+   </div>
+   {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:TIMER_SECONDS))})`}}/></div>}
+   {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
+   {title(clue.prompt)}
+   <div className="game-choices" role="group" aria-label="Варианты ответа">
+    {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered}
+      data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
+      aria-label={clue.choices[i]+(answered?i===clue.answer?", верный ответ":i===turn.selection?", неверный ответ":"":"")}
+      onClick={()=>answer(i)}><span className="game-letter" aria-hidden="true">{keyHint[index]}</span><strong>{clue.choices[i]}</strong>
+      {answered&&i===clue.answer?<Check size={18} aria-hidden="true"/>:answered&&i===turn.selection?<X size={18} aria-hidden="true"/>:null}</button>)}
+   </div>
+   {answered?<><div className="game-explanation" role="status"><strong>{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p></div>
+    <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button></>:
+    final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
+    <button type="button" className="game-plain" onClick={()=>answer(null,true)}>Пропустить</button>}
+  </section></div>;
+ }
+ return <div className="games-zone">{back}{scoreStrip}
+  <section className="game-card game-board">
+   <div className="game-board-top"><div>{title("Табло")}<span>{game.mode==="party"?`Ходит: ${player.name}`:"Выбирай любую клетку"}</span></div><b>{game.seen.length}<span> / {CLUE_COUNT}</span></b></div>
+   <div className="game-board-progress" aria-hidden="true"><i style={{width:`${(game.seen.length/CLUE_COUNT)*100}%`}}/></div>
+   {BANK.map((category,c)=><div className="game-category" data-color={c%3} key={category.title}>
+    <h3><span aria-hidden="true">{String(c+1).padStart(2,"0")}</span>{category.title}</h3>
+    <div role="group" aria-label={category.title} className="game-values">{category.clues.map((_q,i)=>{
+     const id=c*5+i,used=game.seen.includes(id);
+     return <button type="button" key={id} disabled={used} aria-label={category.title+", "+cellValue(id)+" очков"+(used?", сыграно":"")}
+      onClick={()=>dispatch({type:"pick",id,now:Date.now()})}>{used?<Check size={16} aria-hidden="true"/>:cellValue(id)}</button>;
+    })}</div>
+   </div>)}
+   <p className="game-note"><Flag size={14} aria-hidden="true"/> После всех клеток открывается финал.</p>
+  </section>{rules}
+ </div>;
+}

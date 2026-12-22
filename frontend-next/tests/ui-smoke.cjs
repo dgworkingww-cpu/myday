@@ -103,7 +103,7 @@ async function waitForServer(child) {
   preview.stdout.on("data", (chunk) => { previewOutput += chunk.toString(); });
   preview.stderr.on("data", (chunk) => { previewOutput += chunk.toString(); });
   const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
-  const browser = await browserType.launch({ headless: true });
+  const browser = await browserType.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE && browserType === chromium ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {}) });
   const device = browserType === webkit ? devices["iPhone 13"] : {};
   const context = await browser.newContext({ ...device, viewport: { width: 390, height: 844 }, locale: "ru-RU", serviceWorkers: "block" });
   const page = await context.newPage();
@@ -196,9 +196,9 @@ async function waitForServer(child) {
     await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
     await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
     const navTabs = page.locator(".bottom-nav .nav-item");
-    if (await navTabs.count() !== 5) throw new Error("Bottom navigation must contain exactly five direct tabs");
+    if (await navTabs.count() !== 6) throw new Error("Bottom navigation must contain exactly six direct tabs");
     const tabLabels = await navTabs.locator("span").allTextContents();
-    if (tabLabels.join("|") !== "Сегодня|План|Задачи|Учёба|Ещё") throw new Error("Unexpected bottom navigation tabs: " + tabLabels.join("|") );
+    if (tabLabels.join("|") !== "Сегодня|План|Задачи|Учёба|Игры|Ещё") throw new Error("Unexpected bottom navigation tabs: " + tabLabels.join("|") );
     const timeline = page.locator("ol.day-timeline .timeline-item");
     await timeline.first().waitFor();
     const timelineText = await timeline.allTextContents();
@@ -378,7 +378,7 @@ async function waitForServer(child) {
     await page.getByRole("button", { name: "Удалить домашнее задание Тестовое домашнее задание" }).click();
     await waitForCondition(() => !remoteData.hw.some((item) => item.title === "Тестовое домашнее задание"), "Homework deletion did not synchronize to the cloud profile");
 
-    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator('.bottom-nav [data-prism-tab="more"]').click();
     await checkCompactHeading();
     await page.locator(".more-settings-link").click();
     await openDisclosure(page,"#prefs-study");
@@ -396,7 +396,7 @@ async function waitForServer(child) {
     await waitForCondition(() => remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson was not saved to the fixed bucket");
     await page.locator(".schedule-entry").filter({ hasText: "Постоянная пара для гибридного режима" }).getByRole("button", { name: "Удалить запись" }).click();
     await waitForCondition(() => !remoteData.sched.fixed[day]?.some((item) => item.subj === "Постоянная пара для гибридного режима"), "Hybrid fixed lesson deletion targeted the wrong schedule bucket");
-    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator('.bottom-nav [data-prism-tab="more"]').click();
     await page.locator(".more-settings-link").click();
     await openDisclosure(page,"#prefs-study");
     await openDisclosure(page,"#prefs-alerts");
@@ -561,7 +561,7 @@ async function waitForServer(child) {
     await waitForCondition(() => !remoteData.events.some((event) => event.title === "Изменённое событие из React smoke test"), "Calendar event deletion did not synchronize to the cloud profile");
 
     // Restored legacy feature parity: habits, inbox, work rotation, dashboard, university and bulk schedule.
-    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator('.bottom-nav [data-prism-tab="more"]').click();
     await openDisclosure(page, "details#more-tools");
     await page.locator(".feature-tile").filter({ hasText: "Привычки" }).click();
     await page.locator("#habit-name").fill("Тестовая привычка");
@@ -646,7 +646,7 @@ async function waitForServer(child) {
     if (featureTargets.some((target) => target.width < 43.9 || target.height < 43.9)) throw new Error("Feature control touch target is smaller than 44px: " + JSON.stringify(featureTargets));
 
     await page.route("**/ocr.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>MYDAY document import test</title>" }));
-    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator('.bottom-nav [data-prism-tab="more"]').click();
     await page.getByRole("heading", { name: "Ещё" }).waitFor();
     await page.locator(".more-settings-link").click();
     await openDisclosure(page,"#prefs-study");
@@ -710,7 +710,7 @@ async function waitForServer(child) {
       remoteData.tasks.some((task) => task.title === "Задача во время загрузки профиля"), "A concurrent Telegram or local edit was lost");
     await page.locator(".task-card").getByText(botTask.title, { exact: true }).waitFor();
 
-    await page.locator(".bottom-nav .nav-item").nth(4).click();
+    await page.locator('.bottom-nav [data-prism-tab="more"]').click();
     await page.getByRole("heading", { name: "Ещё" }).waitFor();
     await page.getByRole("link", { name: "Разобрать документ" }).click();
     await page.waitForURL((url) => url.pathname.endsWith("/ocr.html") && url.searchParams.get("from") === "next");
@@ -729,11 +729,34 @@ async function waitForServer(child) {
         });
         return { width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, navLeft: navRect.left, navRight: navRect.right, buttons };
       });
-      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 5 ||
+      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 6 ||
         layout.buttons.some((button) => button.left < layout.navLeft || button.right > layout.navRight || button.width < 40 || button.height < 42)) {
         throw new Error("Responsive layout overflow/misalignment at " + width + "px: " + JSON.stringify(layout));
       }
     }
+
+    await page.setViewportSize({ width:320, height:760 });
+    const gamesTab=page.locator('[data-prism-tab="games"]');
+    const savesBeforeGame=cloudActions.filter(a=>a==="save").length;
+    await gamesTab.click();
+    await page.getByRole("heading",{name:"Свояк",exact:true}).waitFor();
+    await page.getByRole("button",{name:"Играть",exact:true}).click();
+    await page.getByRole("checkbox",{name:"Вопросы на время"}).uncheck();
+    await page.getByRole("button",{name:"Открыть табло"}).click();
+    await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
+    if(await page.locator(".game-values button").count()!==30)throw Error("Game board does not have 30 cells");
+    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Game board overflows at 320px");
+    await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков",exact:true}).click();
+    await page.getByRole("button",{name:"Рататуй",exact:true}).click();
+    await page.getByText("Верно · +100",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"К табло",exact:true}).click();
+    if(!await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Played cell can be replayed");
+    await page.locator('[data-prism-tab="today"]').click();
+    await gamesTab.click();
+    await page.getByRole("button",{name:"Продолжить",exact:true}).click();
+    await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
+    if(!await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Game progress was not restored");
+    if(cloudActions.filter(a=>a==="save").length!==savesBeforeGame)throw Error("Game changed the profile");
 
     if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
     console.log(JSON.stringify({ result: "passed", viewports: [320, 360, 390, 430], cloudActions, revision, tasks: remoteData.tasks.length }, null, 2));
