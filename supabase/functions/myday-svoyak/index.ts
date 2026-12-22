@@ -3,14 +3,14 @@ import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
 import { deckFor } from "./packs.ts";
 import { parseRules,parseArenaRules,type ArenaRules } from "./rules.ts";
-import { arenaDeck,arenaSetupError,arenaBankCount,chooseRemixSeed,renewedBankCount } from "./arena.ts";
+import { arenaDeck,arenaSetupError,arenaBankCount,chooseRemixSeed,easyBankCount } from "./arena.ts";
 
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
 const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
 function code(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join("");}
-const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass","gift","bid"]);
+const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass","gift","bid","dj-start","dj-skip","read-done"]);
 const clean=(input:unknown)=>typeof input==="string"?input.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,22):"";
 async function body(req:Request){
  const limit=16000;
@@ -43,7 +43,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:5,catalog:5,questions:arenaBankCount,currentPool:renewedBankCount},r.ok?200:503);
+   return json({ok:r.ok,version:5,catalog:6,questions:arenaBankCount,currentPool:easyBankCount},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -70,6 +70,7 @@ Deno.serve(async(req)=>{
    const remix=data.format==="arena"&&data.partyEdition===true&&data.mediaEdition===true;
    const youth=remix&&data.youthEdition===true;
    const renew=youth&&data.renewEdition===true;
+   const party=renew&&data.partyRoom===true;
    let recent:{rules:ArenaRules;seed:number}[]=[];
    if(remix){
     try{
@@ -88,7 +89,7 @@ Deno.serve(async(req)=>{
     const options=parseArenaRules(data.rules);
     // Old clients never create rooms with mechanics they cannot render.
     const {twists,typed,...compatible}=options;
-    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:party?6 as const:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?(remix?chooseRemixSeed([...crypto.getRandomValues(new Uint32Array(18))],rules as ArenaRules,recent):crypto.getRandomValues(new Uint32Array(1))[0]):undefined;
@@ -114,6 +115,7 @@ Deno.serve(async(req)=>{
    if(!current||current.state.phase==="closed")return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
    if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=3&&data.mediaEdition!==true)return json({error:"Эта комната с музыкой и видео. Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
+   if((current.state.rules as ArenaRules|undefined)?.catalog===6&&data.partyRoom!==true)return json({error:"Это комната «Туса без душноты». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.

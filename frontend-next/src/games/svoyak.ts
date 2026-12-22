@@ -1,10 +1,10 @@
-export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string}};
+export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string};djUrl?:string};
 export type Category = {title:string;clues:Clue[]};
 export type Mode = "solo" | "party";
 export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "finalClue" | "end";
 export type Special = "double" | "auction" | "mystery";
-export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null};
-export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;edition?:"youth-2026"};
+export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null;reading?:true};
+export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;edition?:"youth-2026"|"party-2026"};
 export const VALUES = [100, 200, 300, 400, 500];
 export const CLUE_COUNT = 30;
 export const TIMER_SECONDS = 25;
@@ -35,9 +35,13 @@ export type Action =
  | {type:"pick";id:number;now:number}
  | {type:"startClue";now:number;stake?:number;player?:number}
  | {type:"answer";selection:number|null;correct:number;now:number;id:number;player:number;skip?:boolean}
+ | {type:"read";id:number;player:number;now:number}
  | {type:"continue"}
  | {type:"final";now:number;stake:number};
 function deadline(g:Game,now:number,seconds:number){return g.timer?now+seconds*1000:0;}
+function newClock(g:Game,now:number,seconds:number){
+ return g.edition==="party-2026"&&g.timer?{deadline:0,reading:true as const}:{deadline:deadline(g,now,seconds)};
+}
 function bet(value:number|undefined,max:number,minimum=100){
  const n=value??minimum;
  return !Number.isFinite(n)?minimum:Math.min(max,Math.max(minimum,Math.floor(n)));
@@ -46,18 +50,23 @@ export function play(g:Game,a:Action):Game {
  if(a.type==="pick"){
   if(g.phase!=="board"||!Number.isInteger(a.id)||a.id<0||a.id>=CLUE_COUNT||g.seen.includes(a.id))return g;
   const event=eventAt(a.id,g.seed);
-  return {...g,phase:event?"special":"clue",turn:{id:a.id,player:g.active,stake:cellValue(a.id),deadline:event?0:deadline(g,a.now,g.answerSeconds??TIMER_SECONDS),selection:null,outcome:null}};
+  return {...g,phase:event?"special":"clue",turn:{id:a.id,player:g.active,stake:cellValue(a.id),...(event?{deadline:0}:newClock(g,a.now,g.answerSeconds??TIMER_SECONDS)),selection:null,outcome:null}};
  }
  if(a.type==="startClue"){
   if(g.phase!=="special"||!g.turn)return g;
   const event=eventAt(g.turn.id,g.seed);
   const player=event==="mystery"&&g.mode==="party"&&Number.isInteger(a.player)&&a.player!>=0&&a.player!<g.teams.length&&a.player!==g.active?a.player!:g.active;
   const stake=event==="double"?g.turn.stake*2:event==="auction"?bet(a.stake,auctionMax(g,g.turn.id)):g.turn.stake;
-  return {...g,phase:"clue",turn:{...g.turn,player,stake,deadline:deadline(g,a.now,g.answerSeconds??TIMER_SECONDS)}};
+  return {...g,phase:"clue",turn:{...g.turn,player,stake,...newClock(g,a.now,g.answerSeconds??TIMER_SECONDS)}};
+ }
+ if(a.type==="read"){
+  const t=g.turn;
+  if(!t?.reading||t.id!==a.id||t.player!==a.player)return g;
+  return {...g,turn:{...t,reading:undefined,deadline:deadline(g,a.now,t.id===CLUE_COUNT?FINAL_SECONDS:g.answerSeconds??TIMER_SECONDS)}};
  }
  if(a.type==="answer"){
   const t=g.turn;
-  if(!t||(g.phase!=="clue"&&g.phase!=="finalClue")||a.id!==t.id||a.player!==t.player)return g;
+  if(!t||t.reading||(g.phase!=="clue"&&g.phase!=="finalClue")||a.id!==t.id||a.player!==t.player)return g;
   if(!Number.isInteger(a.correct)||a.correct<0||a.correct>3)return g;
   const expired=!!t.deadline&&a.now>=t.deadline;
   if(a.selection===null&&!a.skip&&!expired)return g;
@@ -80,14 +89,14 @@ export function play(g:Game,a:Action):Game {
  }
  if(a.type==="final"){
   if(g.phase!=="finalStake")return g;
-  return {...g,phase:"finalClue",turn:{id:CLUE_COUNT,player:g.finalIndex,stake:bet(a.stake,finalMax(g),0),deadline:deadline(g,a.now,FINAL_SECONDS),selection:null,outcome:null}};
+  return {...g,phase:"finalClue",turn:{id:CLUE_COUNT,player:g.finalIndex,stake:bet(a.stake,finalMax(g),0),...newClock(g,a.now,FINAL_SECONDS),selection:null,outcome:null}};
  }
  return g;
 }
 export function restore(raw: unknown):Game|null {
  if(!raw||typeof raw!=="object")return null;
  const x=raw as Partial<Game>;
- if(x.edition!==undefined&&x.edition!=="youth-2026")return null;
+ if(x.edition!==undefined&&x.edition!=="youth-2026"&&x.edition!=="party-2026")return null;
  const integer=(n:unknown,min:number,max:number)=>Number.isInteger(n)&&Number(n)>=min&&Number(n)<=max;
  if(!["solo","party"].includes(x.mode??"")||!["board","special","clue","result","finalStake","finalClue","end"].includes(x.phase??"")||
   !Array.isArray(x.teams)||x.teams.length<(x.mode==="solo"?1:2)||x.teams.length>(x.mode==="solo"?1:4)||
@@ -100,6 +109,7 @@ export function restore(raw: unknown):Game|null {
  if(isTurn!==!!x.turn)return null;
  if(x.turn){
   const t=x.turn;
+  if(t.reading!==undefined&&(t.reading!==true||t.deadline!==0||x.edition!=="party-2026"||!["clue","finalClue"].includes(x.phase!)))return null;
   if(!integer(t.id,0,CLUE_COUNT)||!integer(t.player,0,x.teams.length-1)||!integer(t.stake,0,40000)||!integer(t.deadline,0,1e15)||
    (t.selection!==null&&!integer(t.selection,0,3))||![null,"correct","wrong","timeout","skip"].includes(t.outcome)||
    (x.phase==="finalClue"?t.id!==CLUE_COUNT||t.player!==x.finalIndex:t.id===CLUE_COUNT)||

@@ -8,6 +8,7 @@ type Status="idle"|"starting"|"speaking"|"unavailable";
 export function useQuestionVoice(id:string|null,text:string|null){
  const supported=typeof window!=="undefined"&&!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function";
  const [enabled,setEnabled]=useState(false);
+ const [completed,setCompleted]=useState<string|null>(null);
  const [status,setStatus]=useState<Status>("idle");
  const last=useRef<string|null>(null);
  const current=useRef<SpeechSynthesisUtterance|null>(null);
@@ -22,7 +23,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
   window.speechSynthesis.cancel();
  },[]);
 
- const speak=useCallback((line:string)=>{
+ const speak=useCallback((line:string,clueId?:string|null)=>{
   if(!supported||document.hidden||!line.trim())return;
   cancel();
   try{
@@ -38,7 +39,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
    };
    current.current=utterance;setStatus("starting");
    utterance.onstart=()=>{if(current.current===utterance){window.clearTimeout(watchdog.current);setStatus("speaking");}};
-   utterance.onend=()=>settle("idle");
+   utterance.onend=()=>{if(current.current===utterance&&clueId)setCompleted(clueId);settle("idle");};
    utterance.onerror=()=>settle("unavailable");
    watchdog.current=window.setTimeout(()=>{if(current.current===utterance){cancel();setStatus("unavailable");}},3200);
    synthesis.speak(utterance);
@@ -50,7 +51,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
   if(!enabled||!text||last.current===id||document.hidden)return;
   const timer=window.setTimeout(()=>{
    if(document.hidden)return;
-   last.current=id;speak(text);
+   last.current=id;speak(text,id);
   },0);
   return ()=>{window.clearTimeout(timer);cancel();};
  },[id,text,enabled,speak,cancel]);
@@ -64,13 +65,13 @@ export function useQuestionVoice(id:string|null,text:string|null){
  const toggle=()=>{
   if(enabled){cancel();setEnabled(false);setStatus("idle");return;}
   if(id&&text)last.current=id;
-  setEnabled(true);speak(text??intro);
+  setEnabled(true);speak(text??intro,id);
  };
  const replay=()=>{
   if(!id||!text)return;
-  last.current=id;setEnabled(true);speak(text);
+  last.current=id;setEnabled(true);speak(text,id);
  };
- return {enabled,status,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
+ return {enabled,status,completed,supported,toggle,replay,hush:()=>{cancel();setStatus("idle");}};
 }
 
 export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof useQuestionVoice>;question?:boolean}){
