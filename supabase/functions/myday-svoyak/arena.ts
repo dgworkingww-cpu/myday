@@ -19,6 +19,9 @@ import { december } from "./bank/december.ts";
 import { youth } from "./bank/youth.ts";
 import { chart2026 } from "./bank/chart-2026.ts";
 import { youthMedia } from "./bank/youth-media.ts";
+import { renew } from "./bank/renew.ts";
+import { hooks } from "./bank/renew-hooks.ts";
+import { renewPhotos } from "./bank/renew-photo.ts";
 import { shortPrompts } from "./bank/short.ts";
 
 type Item={key:string;tier:number;q:Question};
@@ -81,6 +84,13 @@ const youthKeep=new Set([
 ]);
 const youthBank=new Map(Array.from(categoryBank).filter(([name])=>youthKeep.has(name)));
 export const youthBankCount=Array.from(youthBank.values()).reduce((n,rows)=>n+rows.length,0);
+for(const [name,rows] of Object.entries({...renew,...hooks}))for(const row of rows)tuple(name,row);
+for(const [name,rows] of Object.entries(renewPhotos))for(const {tier,q} of rows)add(name,tier,q);
+// Catalog 5 serves only purpose-written youth cards, the recent hit lineup,
+// original audio/shorts and the illustrated fusion round; no fallback to trivia.
+const renewNames=new Set([...Object.keys(renew),...Object.keys(hooks),...Object.keys(youth),...Object.keys(chart2026),...Object.keys(youthMedia),...Object.keys(renewPhotos),names.fish]);
+const renewedBank=new Map(Array.from(categoryBank).filter(([name])=>renewNames.has(name)));
+export const renewedBankCount=Array.from(renewedBank).reduce((n,[k,rows])=>n+(k===names.fish?fusionQuestions.length:rows.length),0);
 export const arenaBankCount=unique.size;
 const mediaTopics=(name:string):Topic[]=>{
  const items=media[name];
@@ -112,6 +122,11 @@ const youthFinals:Question[]=[
  {prompt:"Друг смотрит стрим с задержкой, а ты играешь вживую. Почему его «слева!» пришло уже после момента?",choices:["Стрим отстаёт от игры","Стрим идёт вперёд","Поздний звук быстрее","Ему отключили чат"],correct:0,explanation:"Друг реагирует на картинку, которая доходит до него позже событий в игре."},
  {prompt:"Клип в ленте уже пошёл по кругу, а на экране всё тот же движ. Как называется такой монтаж?",choices:["Луп","Дубляж","Мультистрим","Переозвучка"],correct:0,explanation:"Луп — зацикленный отрывок; конец возвращает к началу."},
 ];
+const newFinals:Question[]=[
+ {prompt:"На коротком видео победу показали первой, а потом её причину. Какой приём использовал автор?",choices:["Начал с результата","Спрятал ответ в субтитры","Развернул звук","Вырезал исход"],correct:0,explanation:"Хук показывает итог, а монтаж дальше объясняет, как к нему пришли."},
+ {prompt:"В клипе герой заходит в Discord и говорит «я уже в катке». Что про саму игру ещё неизвестно?",choices:["Какой там счёт","В какой мессенджер он зашёл","Какие слова он сказал","Есть ли звук у ролика"],correct:0,explanation:"Сам счёт нельзя вывести ни из звонка, ни из реплики."},
+ {prompt:"Официальный клип подписан VILLIAN и madk1d, а на фестивальной версии есть OG Buda. Чьё имя из трёх добавилось именно в лайве?",choices:["OG Buda","VILLIAN","madk1d","Добавились все"],correct:0,explanation:"Официальное видео Random Fest указывает OG Buda вместе с двумя артистами сингла.",reference:"https://www.youtube.com/watch?v=MXWDiIACMUg"},
+];
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function shuffleAnswers(q:Question,random:()=>number):Question{
@@ -120,6 +135,15 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(renewPhotos,name))return ["photo"];
+ if(Object.hasOwn(renew,name)||Object.hasOwn(hooks,name)){
+  if(isDark(name))return ["dark","culture"];
+  if(/fortnite|майнкрафт|minecraft|roblox|valorant|бравл|brawl|standoff|катк|геймер|гейм/i.test(name))return ["gaming","culture"];
+  if(/трек|репер|рэп|релиз|альбом|музык/i.test(name))return ["hits","video","culture"];
+  if(/сериал|кино|фильм|экран|эпизод/i.test(name))return ["film","culture"];
+  return ["trend","tiktok","culture"];
+ }
+
  if(Object.hasOwn(chart2026,name))return ["hits","video"];
  if(Object.hasOwn(youth,name))return /лобби|голосовом/i.test(name)?["gaming","culture"]:name==="Оставь на следующий эпизод"?["film","culture"]:["trend","culture"];
  if(Object.hasOwn(youthMedia,name))return youthMedia[name].some(({q})=>q.media?.kind==="audio")?["audio","hits"]:["tiktok","video","trend"];
@@ -144,7 +168,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -175,14 +199,14 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=rules.catalog===4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
  const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
   const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.

@@ -1,20 +1,20 @@
-export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string};
+export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string}};
 export type Category = {title:string;clues:Clue[]};
 export type Mode = "solo" | "party";
 export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "finalClue" | "end";
 export type Special = "double" | "auction" | "mystery";
 export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null};
-export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number};
+export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;edition?:"youth-2026"};
 export const VALUES = [100, 200, 300, 400, 500];
 export const CLUE_COUNT = 30;
 export const TIMER_SECONDS = 25;
 export const FINAL_SECONDS = 30;
 export const STORAGE_KEY = "myday-svoyak-s01-v1";
 export const BEST_KEY = "myday-svoyak-record-s01-v1";
-export function newGame(mode:Mode, names:string[], timer:boolean, seed:number,answerSeconds?:number):Game {
+export function newGame(mode:Mode, names:string[], timer:boolean, seed:number,answerSeconds?:number,edition?:Game["edition"]):Game {
  const limited = mode==="solo"?["Ты"]:names.slice(0,4);
  const teams=limited.length>=2||mode==="solo"?limited:["Команда 1","Команда 2"];
- return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer,answerSeconds};
+ return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer,answerSeconds,edition};
 }
 export function eventAt(id:number, seed:number):Special|undefined {
  const c=seed%6, r=(seed>>>5)%3;
@@ -87,6 +87,7 @@ export function play(g:Game,a:Action):Game {
 export function restore(raw: unknown):Game|null {
  if(!raw||typeof raw!=="object")return null;
  const x=raw as Partial<Game>;
+ if(x.edition!==undefined&&x.edition!=="youth-2026")return null;
  const integer=(n:unknown,min:number,max:number)=>Number.isInteger(n)&&Number(n)>=min&&Number(n)<=max;
  if(!["solo","party"].includes(x.mode??"")||!["board","special","clue","result","finalStake","finalClue","end"].includes(x.phase??"")||
   !Array.isArray(x.teams)||x.teams.length<(x.mode==="solo"?1:2)||x.teams.length>(x.mode==="solo"?1:4)||
