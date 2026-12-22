@@ -1,6 +1,8 @@
 import { validateTelegramInitData } from "./telegram-auth.ts";
 import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
+import { deckFor } from "./packs.ts";
+import { parseRules } from "./rules.ts";
 
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
@@ -40,7 +42,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:1},r.ok?200:503);
+   return json({ok:r.ok,version:2},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -67,11 +69,13 @@ Deno.serve(async(req)=>{
    const name=clean(data.name)||"Ведущий";
    const max=typeof data.max==="number"&&[2,3,4].includes(data.max)?data.max:4;
    for(let i=0;i<5;i++){
-    const c=code(),state=create(actor,name,max,crypto.getRandomValues(new Uint8Array(1))[0]%(DECK.rounds.length*4));
+    const rules=data.rules===undefined?undefined:parseRules(data.rules);
+    const deck=rules?deckFor(rules):DECK;
+    const c=code(),state=create(actor,name,max,rules?.bonus===false?-1:crypto.getRandomValues(new Uint8Array(1))[0]%(deck.rounds.length*4),rules);
     const r=await dbCall(db,"POST",{code:c,state});
     if(r.status===409)continue;
     if(!r.ok)throw Error("create:"+r.status);
-    return json({room:view(state,DECK,actor,c,0,Date.now())});
+    return json({room:view(state,deck,actor,c,0,Date.now())});
    }
    throw Error("code collision");
   }
@@ -89,14 +93,15 @@ Deno.serve(async(req)=>{
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.
    const now=Date.now();
-   const change=apply(current.state,actor,a,DECK,now);
+   const deck=current.state.rules?deckFor(current.state.rules):DECK;
+   const change=apply(current.state,actor,a,deck,now);
    if(change.changed){
     const commit=await dbCall(path+"&rev=eq."+current.rev,"PATCH",{state:change.room,rev:current.rev+1});
     if(!commit.ok)throw Error("commit:"+commit.status);
     if(!(await commit.json() as Row[]).length)continue;
    }
    if(authSeat(change.room,actor)<0)return json({error:change.error||"Не удалось войти."},409);
-   return json({room:view(change.room,DECK,actor,c,current.rev+Number(change.changed),now),error:change.error});
+   return json({room:view(change.room,deck,actor,c,current.rev+Number(change.changed),now),error:change.error});
   }
   return json({error:"Комната занята. Повтори действие."},409);
  }catch(e){console.error("myday-svoyak storage:",e instanceof Error?e.message:"request failed");return json({error:"Онлайн временно недоступен. Попробуй ещё раз."},503);}

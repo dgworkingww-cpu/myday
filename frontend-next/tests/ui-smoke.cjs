@@ -742,6 +742,13 @@ async function waitForServer(child) {
     await page.getByRole("heading",{name:"Свояк",exact:true}).waitFor();
     await page.getByRole("button",{name:"Онлайн с друзьями",exact:true}).click();
     await page.getByRole("heading",{name:"Каждый со своего телефона",exact:true}).waitFor();
+    const answerTime=page.getByRole("group",{name:"Сколько секунд на ответ?"});
+    if(await answerTime.getByRole("button",{name:"30 с",exact:true}).getAttribute("aria-pressed")!=="true")throw Error("Online default answer duration is not 30s");
+    await answerTime.getByRole("button",{name:"45 с",exact:true}).click();
+    await page.locator(".studio-select select").selectOption("dark");
+    await page.getByText("Дополнительные правила",{exact:true}).click();
+    await page.getByRole("checkbox",{name:/Снимать баллы/}).uncheck();
+    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Studio settings overflow at 320px");
     await page.getByRole("button",{name:/По коду друга/}).click();
     const roomCode=page.getByRole("textbox",{name:"Код комнаты"});
     await roomCode.fill("abc234");

@@ -1,0 +1,20 @@
+export const answerOptions=[10,15,20,30,45,60] as const;
+export const buzzOptions=[10,15,20,30] as const;
+export const finalOptions=[25,40,60] as const;
+export type Pack="mix"|"stream"|"dark"|"classic";
+export type Rules={pack:Pack; length:3|4|6; answer:number; buzz:number; final:number; penalty:boolean; bonus:boolean; review:"host"|"auto"};
+export const defaults:Rules={pack:"mix",length:4,answer:30,buzz:20,final:40,penalty:true,bonus:true,review:"host"};
+export function parseRules(raw:unknown):Rules{
+ const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
+ const has=(arr:readonly unknown[],x:unknown)=>arr.includes(x);
+ return {
+  pack:has(["mix","stream","dark","classic"],r.pack)?r.pack as Pack:defaults.pack,
+  length:has([3,4,6],r.length)?r.length as Rules["length"]:defaults.length,
+  answer:has(answerOptions,r.answer)?r.answer as number:defaults.answer,
+  buzz:has(buzzOptions,r.buzz)?r.buzz as number:defaults.buzz,
+  final:has(finalOptions,r.final)?r.final as number:defaults.final,
+  penalty:typeof r.penalty==="boolean"?r.penalty:defaults.penalty,
+  bonus:typeof r.bonus==="boolean"?r.bonus:defaults.bonus,
+  review:r.review==="auto"?"auto":"host",
+ };
+}
