@@ -13,6 +13,7 @@ import "./games.css";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia } from "./ClueMedia";
 import CluePhoto from "./CluePhoto";
+import {legacyVisualPhoto,legacyPromptPhoto,tusnyaCluePrompt} from "./legacy-visual";
 import MoodCards,{type Mood} from "./MoodCards";
 
 const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
@@ -52,7 +53,7 @@ export default function Games(){
  const turn=game?.turn;
  const audible=view==="game"&&!!turn&&(phase==="clue"||phase==="finalClue");
  const voiceId=audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null;
- const voice=useQuestionVoice(voiceId,audible&&turn?clueAt(turn.id).prompt:null);
+ const voice=useQuestionVoice(voiceId,audible&&turn?(isTusnya()?tusnyaCluePrompt(clueAt(turn.id).prompt):clueAt(turn.id).prompt):null);
  useEffect(()=>{
   if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl||clueAt(turn.id).media)return;
   dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});
@@ -190,16 +191,17 @@ export default function Games(){
   </form></div>;
  if(clue&&turn&&phase!=="board"){
   const final=phase==="finalClue";
+  const legacyPhoto=isTusnya()&&!clue.photo?(legacyVisualPhoto(clue.visual)??legacyPromptPhoto(clue.prompt)):undefined;
   const type=final?"ФИНАЛ":board[Math.floor(turn.id/5)].title;
   return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final} data-tusnya-stage={isTusnya()?"question":undefined}>
    <div className="game-question-top">
-    <div><div className="game-kicker">{type}</div>{isTusnya()&&<SceneFormat kind={clue.media?.kind??(clue.djUrl?"audio":clue.photo?"photo":clue.visual?"visual":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.id}>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
+    <div><div className="game-kicker">{type}</div>{isTusnya()&&<SceneFormat kind={clue.media?.kind??(clue.djUrl?"audio":(clue.photo||legacyPhoto)?"photo":clue.visual?"visual":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.id}>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
     {isTusnya()&&!activeClock&&phase!=="result"&&<span className="sv-clock-space" aria-hidden="true"/>}{activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
-   {clue.photo&&<CluePhoto key={clue.photo} file={clue.photo} alt={clue.alt}/>}
-   {!clue.photo&&clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
-   {title(clue.prompt,isTusnya()?String(turn.id):undefined)}
+   {clue.photo&&<CluePhoto key={clue.photo} file={clue.photo} alt={isTusnya()&&(clue.visual||legacyPromptPhoto(clue.prompt))&&!answered?undefined:clue.alt}/>}
+   {!clue.photo&&(clue.visual||legacyPhoto)&&(isTusnya()?legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="game-note clue-photo-error" role="status">Картинка недоступна. Можно пропустить вопрос.</p>:turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
+   {title(isTusnya()?tusnyaCluePrompt(clue.prompt):clue.prompt,isTusnya()?String(turn.id):undefined)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
    {clue.media&&audible&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
    {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
