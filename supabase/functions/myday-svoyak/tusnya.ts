@@ -2,7 +2,7 @@
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content17";
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
 const parseHex=(s:string)=>Uint8Array.from(s.match(/../g)??[],x=>parseInt(x,16));
@@ -35,5 +35,5 @@ export function tusnyaBotReply(update:unknown):Record<string,unknown>{
  if(!m||m.chat?.type!=="private"||!Number.isSafeInteger(m.chat.id)||typeof m.text!=="string")return {};
  if(!/^\/(?:start|games|help)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
  // Telegram executes this Bot API method from an authenticated webhook response.
- return {method:"sendMessage",chat_id:m.chat.id,text:"ТУСНЯ ⚡ Игры для компании.\n\nПервая игра — «Свояк»: вопросы, мемы, треки, видео, три раунда и финал. Заходи один или собери друзей по коду комнаты. Ставки — только на игровые очки.",reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}};
+ return {method:"sendMessage",chat_id:m.chat.id,text:"🔥 ТУСНЯ — когда просто сидеть уже скучно.\n\n12 игр для друзей: «Свояк» онлайн по коду, «Шпион», «Крокодил», «Правда или действие», «Самозванец» и другие.\n\nВыбирай настроение, собирай компанию и жми кнопку. Весь движ прямо здесь, в Telegram!",reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}};
 }

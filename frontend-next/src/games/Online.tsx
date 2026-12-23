@@ -29,7 +29,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?17:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -294,7 +294,7 @@ export default function Online({onBack}:{onBack:()=>void}){
     </figure>:
     <figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
 
-   {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
+   {isTusnya()&&q.photo&&photoError&&phase!=="reveal"?<p className="online-alt" role="status">Картинка не загрузилась. Ответ не раскрывается.</p>:(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
    {title(q.prompt)}
    {q.dj&&phase!=="reveal"&&<div className="game-clue-media">

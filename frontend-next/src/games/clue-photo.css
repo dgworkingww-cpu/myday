@@ -1,0 +1,5 @@
+.tusnya-clue-photo{margin:0;min-width:0;display:block}
+.tusnya-clue-photo-zoom{display:block;width:100%;border:1px solid #ffc69440;border-radius:17px;background:#1a0c15;padding:6px;position:relative;overflow:hidden;color:#ffe4cc;text-align:center;cursor:pointer}
+.tusnya-clue-photo-zoom img{width:100%;height:auto;max-height:min(230px,35dvh);object-fit:contain;display:block;border-radius:12px}
+.tusnya-clue-photo-zoom span{position:absolute;right:9px;bottom:9px;background:#201019d9;border:1px solid #ffe4cc33;border-radius:999px;padding:8px 10px;display:flex;align-items:center;gap:5px;font-size:12px}
+.clue-photo-error{display:flex;align-items:center;gap:8px}
