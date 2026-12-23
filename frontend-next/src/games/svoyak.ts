@@ -1,10 +1,10 @@
-export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string};
+export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string;credit?:string;source?:string;license?:string};
 export type Category = {title:string;clues:Clue[]};
 export type Mode = "solo" | "party";
 export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "finalClue" | "end";
 export type Special = "double" | "auction" | "mystery";
 export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null;reading?:true};
-export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;edition?:"youth-2026"|"party-2026"};
+export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;edition?:"youth-2026"|"party-2026"|"party-inline-2026"};
 export const VALUES = [100, 200, 300, 400, 500];
 export const CLUE_COUNT = 30;
 export const TIMER_SECONDS = 25;
@@ -40,7 +40,7 @@ export type Action =
  | {type:"final";now:number;stake:number};
 function deadline(g:Game,now:number,seconds:number){return g.timer?now+seconds*1000:0;}
 function newClock(g:Game,now:number,seconds:number){
- return g.edition==="party-2026"&&g.timer?{deadline:0,reading:true as const}:{deadline:deadline(g,now,seconds)};
+ return (g.edition==="party-2026"||g.edition==="party-inline-2026")&&g.timer?{deadline:0,reading:true as const}:{deadline:deadline(g,now,seconds)};
 }
 function bet(value:number|undefined,max:number,minimum=100){
  const n=value??minimum;
@@ -96,7 +96,7 @@ export function play(g:Game,a:Action):Game {
 export function restore(raw: unknown):Game|null {
  if(!raw||typeof raw!=="object")return null;
  const x=raw as Partial<Game>;
- if(x.edition!==undefined&&x.edition!=="youth-2026"&&x.edition!=="party-2026")return null;
+ if(x.edition!==undefined&&x.edition!=="youth-2026"&&x.edition!=="party-2026"&&x.edition!=="party-inline-2026")return null;
  const integer=(n:unknown,min:number,max:number)=>Number.isInteger(n)&&Number(n)>=min&&Number(n)<=max;
  if(!["solo","party"].includes(x.mode??"")||!["board","special","clue","result","finalStake","finalClue","end"].includes(x.phase??"")||
   !Array.isArray(x.teams)||x.teams.length<(x.mode==="solo"?1:2)||x.teams.length>(x.mode==="solo"?1:4)||
@@ -109,7 +109,7 @@ export function restore(raw: unknown):Game|null {
  if(isTurn!==!!x.turn)return null;
  if(x.turn){
   const t=x.turn;
-  if(t.reading!==undefined&&(t.reading!==true||t.deadline!==0||x.edition!=="party-2026"||!["clue","finalClue"].includes(x.phase!)))return null;
+  if(t.reading!==undefined&&(t.reading!==true||t.deadline!==0||(x.edition!=="party-2026"&&x.edition!=="party-inline-2026")||!["clue","finalClue"].includes(x.phase!)))return null;
   if(!integer(t.id,0,CLUE_COUNT)||!integer(t.player,0,x.teams.length-1)||!integer(t.stake,0,40000)||!integer(t.deadline,0,1e15)||
    (t.selection!==null&&!integer(t.selection,0,3))||![null,"correct","wrong","timeout","skip"].includes(t.outcome)||
    (x.phase==="finalClue"?t.id!==CLUE_COUNT||t.player!==x.finalIndex:t.id===CLUE_COUNT)||

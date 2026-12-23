@@ -78,7 +78,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"party-2026"));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"party-inline-2026"));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -184,8 +184,8 @@ export default function Games(){
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
-   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
    {clue.media&&audible&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
+   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
     {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading}
@@ -194,7 +194,7 @@ export default function Games(){
       onClick={()=>answer(i)}><span className="game-letter" aria-hidden="true">{keyHint[index]}</span><strong>{clue.choices[i]}</strong>
       {answered&&i===clue.answer?<Check size={18} aria-hidden="true"/>:answered&&i===turn.selection?<X size={18} aria-hidden="true"/>:null}</button>)}
    </div>
-   {answered?<><div className="game-explanation" role="status"><strong>{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p></div>
+   {answered?<><div className="game-explanation" role="status"><strong>{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}</div>
     <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button></>:
     final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
     <button type="button" className="game-plain" disabled={turn.reading} onClick={()=>answer(null,true)}>Пропустить</button>}

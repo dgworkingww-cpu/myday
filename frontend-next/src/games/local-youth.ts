@@ -1,4 +1,5 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
+import { localInlineMedia,localInlineText,localInlineFinals } from "./local-inline.ts";
 import { BANK, FINAL } from "./bank.ts";
 import { localPartyGroups,localPartyFinal } from "./local-party.ts";
 
@@ -63,6 +64,11 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed">|null){
+ if(game?.edition==="party-inline-2026"){
+  let seed=game.seed>>>0;
+  const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
+  return {groups:shuffle([...localInlineMedia,...shuffle(localInlineText).slice(0,4)]),final:localInlineFinals[(game.seed>>>5)%localInlineFinals.length]};
+ }
  if(game?.edition==="party-2026")return {groups:localPartyGroups,final:localPartyFinal};
  if(game?.edition!=="youth-2026")return {groups:BANK,final:FINAL};
  // The catalog ID pins the candidates; the saved seed pins the ordering and final.
