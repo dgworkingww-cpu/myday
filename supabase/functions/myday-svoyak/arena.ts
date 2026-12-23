@@ -31,6 +31,7 @@ import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
 import {partyEditorial17,partyEditorial17Topics} from "./bank/party-editorial-17.ts";
 import {partyEditorial18,partyEditorial18Topics} from "./bank/party-editorial-18.ts";
+import {partyEditorial19,partyEditorial19Topics} from "./bank/party-editorial-19.ts";
 import { partyEditorial16,partyEditorial16Topics } from "./bank/party-editorial-16.ts";
 import { inlineTrends15 } from "./bank/inline-trends-15.ts";
 import { lateTrends15 } from "./bank/late-trends-15.ts";
@@ -168,6 +169,10 @@ const editorialTusnya18=new Map<string,Item[]>(Object.entries(partyEditorial18).
 const editorialTusnyaCards18=Array.from(editorialTusnya18.values()).flat().map(x=>x.q);
 export const tusnyaEditorial18Count=editorialTusnyaCards18.length;
 export const tusnyaEditorial18Counts={tracks:editorialTusnyaCards18.filter(q=>q.media?.kind==="audio").length,video:editorialTusnyaCards18.filter(q=>q.media?.kind==="video").length,photo:editorialTusnyaCards18.filter(q=>q.photo).length,text:editorialTusnyaCards18.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
+const editorialTusnya19=new Map<string,Item[]>(Object.entries(partyEditorial19).map(([name,rows])=>[name,rows.map(({tier,q})=>({key:normalize(q.prompt),tier,q}))]));
+const editorialTusnyaCards19=Array.from(editorialTusnya19.values()).flat().map(x=>x.q);
+export const tusnyaEditorial19Count=editorialTusnyaCards19.length;
+export const tusnyaEditorial19Counts={tracks:editorialTusnyaCards19.filter(q=>q.media?.kind==="audio").length,video:editorialTusnyaCards19.filter(q=>q.media?.kind==="video").length,photo:editorialTusnyaCards19.filter(q=>q.photo).length,text:editorialTusnyaCards19.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 const inStudio=Array.from(richerStudioBank.values()).flat().map(row=>row.q);
 export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
@@ -255,7 +260,7 @@ export const editorialFinals17:Record<ArenaRules["pack"],Question[]>={
  {prompt:"На трёх ящиках неверные этикетки «А», «Б», «В». На ящике А наклейка Б. Где наклейка В?",choices:["На ящике Б","На ящике В","На ящике А","Не определить"],correct:0,explanation:"На ящике А уже наклейка Б; наклейка В должна быть на Б."}],
 };
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values(),...currentTusnyaBank.values(),...editorialTusnya16.values(),...editorialTusnya17.values(),...editorialTusnya18.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals,...Object.values(editorialFinals16).flat(),...Object.values(editorialFinals17).flat()].map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values(),...currentTusnyaBank.values(),...editorialTusnya16.values(),...editorialTusnya17.values(),...editorialTusnya18.values(),...editorialTusnya19.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals,...Object.values(editorialFinals16).flat(),...Object.values(editorialFinals17).flat()].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -322,9 +327,9 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- if(rules.catalog===17||rules.catalog===18){
-  return Array.from(rules.catalog===18?editorialTusnya18:editorialTusnya17).filter(([name,rows])=>{
-   const topics=(rules.catalog===18?partyEditorial18Topics:partyEditorial17Topics)[name]??[];
+ if(rules.catalog===17||rules.catalog===18||rules.catalog===19){
+  return Array.from(rules.catalog===19?editorialTusnya19:rules.catalog===18?editorialTusnya18:editorialTusnya17).filter(([name,rows])=>{
+   const topics=(rules.catalog===19?partyEditorial19Topics:rules.catalog===18?partyEditorial18Topics:partyEditorial17Topics)[name]??[];
    const hot=topics.includes("dark"),smart=topics.includes("logic")&&!hot;
    const stream=!hot&&!smart&&topics.some(t=>t==="trend"||t==="tiktok"||t==="video"||t==="hits"||t==="audio");
    const ok=rules.pack==="dark"?hot:rules.pack==="classic"?smart:rules.pack==="stream"?stream:!hot&&!smart;
@@ -343,6 +348,7 @@ function eligible(rules:ArenaRules){
  }
  return Array.from((rules.catalog===15||rules.catalog===16)?currentTusnyaBank:rules.catalog===14?richerStudioBank:rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
+export function editorial19Available(rules:ArenaRules){return eligible({...rules,catalog:19}).map(([name,rows])=>({name,count:rows.length}));}
 export function editorial18Available(rules:ArenaRules){return eligible({...rules,catalog:18}).map(([name,rows])=>({name,count:rows.length}));}
 export function editorial17Available(rules:ArenaRules){return eligible({...rules,catalog:17}).map(([name,rows])=>({name,count:rows.length}));}
 export function editorial16Available(rules:ArenaRules){return eligible({...rules,catalog:16}).map(([name,rows])=>({name,count:rows.length}));}
@@ -359,7 +365,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
  if(!saved){
   const random=rng(seed);
   let items=eligible(rules);
-  if((rules.catalog===17||rules.catalog===18)&&(rules.pack==="mix"||rules.pack==="stream")){
+  if((rules.catalog===17||rules.catalog===18||rules.catalog===19)&&(rules.pack==="mix"||rules.pack==="stream")){
    const audio=items.filter(([,rows])=>rows.every(({q})=>q.media?.kind==="audio"));
    const video=items.filter(([,rows])=>rows.every(({q})=>q.media?.kind==="video"));
    const keptAudio=audio.length?audio[Math.floor(random()*audio.length)][0]:undefined;
@@ -371,32 +377,32 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const all=mix(items.map(([name])=>name),random);
   const lookup=new Map(items);
   const available=new Map(items.map(([name,qs])=>[name,Math.min(3,Math.floor(qs.length/5))]));
-  const catalogTopics=(n:string)=>rules.catalog===18?(partyEditorial18Topics[n]??[]):rules.catalog===17?(partyEditorial17Topics[n]??[]):topicsFor(n);
+  const catalogTopics=(n:string)=>rules.catalog===19?(partyEditorial19Topics[n]??[]):rules.catalog===18?(partyEditorial18Topics[n]??[]):rules.catalog===17?(partyEditorial17Topics[n]??[]):topicsFor(n);
   const isMedia=(n:string)=>catalogTopics(n).some(t=>t==="video"||t==="trend");
   const isClassic=(n:string)=>catalogTopics(n).includes("retro");
   const newPhoto=rules.variety?all.find(n=>Object.hasOwn(partyPhotos,n)):undefined;
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>(rules.catalog===18||rules.catalog===17||Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n)||Object.hasOwn(inlineTrends15,n)||(rules.catalog===16&&n===soundName16))&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(rules.catalog===19||rules.catalog===18||rules.catalog===17||Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n)||Object.hasOwn(inlineTrends15,n)||(rules.catalog===16&&n===soundName16))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
-  const openingMedia=(rules.catalog===15||rules.catalog===16||rules.catalog===17||rules.catalog===18)?(audiovisual.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio"))??audiovisual[0]??visual[0]):audiovisual[0]??visual[0];
+  const openingMedia=(rules.catalog===15||rules.catalog===16||rules.catalog===17||rules.catalog===18||rules.catalog===19)?(audiovisual.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio"))??audiovisual[0]??visual[0]):audiovisual[0]??visual[0];
   const rich=(rules.catalog??0)>=14;
-  const audioAnchors=(rules.catalog===17||rules.catalog===18)?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,1):rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
-  const videoAnchors=(rules.catalog===15||rules.catalog===16||rules.catalog===17||rules.catalog===18)?[undefined,all.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="video"))]:rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
+  const audioAnchors=(rules.catalog===17||rules.catalog===18||rules.catalog===19)?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,1):rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
+  const videoAnchors=(rules.catalog===15||rules.catalog===16||rules.catalog===17||rules.catalog===18||rules.catalog===19)?[undefined,all.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="video"))]:rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
 
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=(rules.catalog===17||rules.catalog===18)?all.find(n=>n==="Плейлист на тусовке"||n==="Кто на фите сегодня"):(rules.catalog===15||rules.catalog===16)?all.find(n=>Object.hasOwn(lateTrends15,n)&&/Плейлист|Топ VK/.test(n)):(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=(rules.catalog===17||rules.catalog===18||rules.catalog===19)?all.find(n=>n==="Плейлист на тусовке"||n==="Кто на фите сегодня"):(rules.catalog===15||rules.catalog===16)?all.find(n=>Object.hasOwn(lateTrends15,n)&&/Плейлист|Топ VK/.test(n)):(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
- const anchors=(rules.catalog===17||rules.catalog===18)?[openingMedia,nextPictures[0],nextPictures[1]]:(rules.catalog===15||rules.catalog===16)?[openingMedia,nextPictures[0],nextPictures[1]]:rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
+ const anchors=(rules.catalog===17||rules.catalog===18||rules.catalog===19)?[openingMedia,nextPictures[0],nextPictures[1]]:(rules.catalog===15||rules.catalog===16)?[openingMedia,nextPictures[0],nextPictures[1]]:rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=(rules.catalog===17||rules.catalog===18)?editorialFinals17[rules.pack]:rules.catalog===16?editorialFinals16[rules.pack]:(rules.catalog??0)>=12?partyFinals:(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=(rules.catalog===17||rules.catalog===18||rules.catalog===19)?editorialFinals17[rules.pack]:rules.catalog===16?editorialFinals16[rules.pack]:(rules.catalog??0)>=12?partyFinals:(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
   const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.

@@ -87,7 +87,7 @@ export default function Games(){
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v6":"party-inline-2026",isTusnya()?localMood:undefined));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v7":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
