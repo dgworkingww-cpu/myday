@@ -180,3 +180,28 @@
 [data-tusnya=true] .tusnya-shell{width:100%;overscroll-behavior-x:none;touch-action:pan-y}
 [data-tusnya=true] :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:max(16px,1em)}
 [data-tusnya=true] img{-webkit-user-drag:none}
+/* Mobile interaction refinements: a single navigation bar, no competing back buttons. */
+.tusnya-shell{overscroll-behavior-x:none;overflow-wrap:anywhere}
+.tusnya-shell[data-section]:not([data-section=home]):not([data-section=svoyak]){max-width:650px;padding-inline:max(8px,env(safe-area-inset-left),var(--prism-tg-left,0px))}
+.tusnya-shell button{touch-action:manipulation}
+.tusnya-shell .games-zone input,.tusnya-shell .games-zone textarea,.tusnya-shell .games-zone select{font-size:16px;max-width:100%}
+.tusnya-shell .game-choices button,.tusnya-shell .game-values button,.tusnya-shell .game-segments button,.tusnya-shell .studio-segments button{min-height:48px}
+.tusnya-shell .game-values button{border-radius:14px;font-variant-numeric:tabular-nums}
+.tusnya-shell .game-choices button{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.25}
+.tusnya-shell .game-choices button[data-answer=right],.tusnya-shell .game-choices button[data-answer=wrong]{border-width:2px}
+.tusnya-shell .game-board-top{align-items:center}
+.tusnya-shell .game-category h3{line-height:1.25}
+.tusnya-shell .games-zone .game-primary,.tusnya-shell .games-zone .game-ghost{min-height:52px}
+.tusnya-shell .game-buzz-slot .online-buzzer:not(:disabled){min-height:60px}
+.tusnya-exit-shade{position:fixed;inset:0;z-index:1200;display:grid;align-items:center;justify-items:center;backdrop-filter:blur(8px);background:#170812ce;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.tusnya-exit-dialog{max-width:370px;width:100%;display:grid;gap:12px;border:1px solid #ffc29b50;background:#44222e;color:#ffe9d7;border-radius:25px;padding:20px;box-shadow:0 12px 48px #0c040b8c}
+.tusnya-exit-dialog h2{margin:0;font-size:24px;letter-spacing:-.03em}.tusnya-exit-dialog p{margin:0;color:#eac8b5;font-size:14px;line-height:1.4}
+.tusnya-exit-dialog .tusnya-play{justify-content:center;margin:0;font-size:16px}
+.tusnya-exit-secondary{min-height:52px;border-radius:16px;border:1px solid #ffbe9b3b;background:#63303e;color:#ffe6d2;cursor:pointer;font-weight:750}
+.tusnya-pregame{display:grid;gap:14px;max-width:620px;margin:0 auto;background:linear-gradient(145deg,#492432,#2c1722);border:1px solid #ffc39c29;border-radius:25px;padding:14px}
+.tusnya-pregame>.tusnya-return{justify-self:start}
+.tusnya-pregame-title{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px;padding:3px 0}
+.tusnya-pregame-title img{width:78px;height:78px;object-fit:cover;border-radius:19px;border:1px solid #ffc39c55}
+.tusnya-pregame-title h1{font-size:clamp(23px,6.6vw,32px);line-height:1.04;margin:0 0 6px;letter-spacing:-.04em}
+.tusnya-pregame-title p{font-size:13px;color:var(--muted);line-height:1.4;margin:0}
+.tusnya-pregame .tusnya-play{margin-top:0;position:sticky;bottom:max(9px,env(safe-area-inset-bottom),var(--prism-tg-bottom,0px));z-index:3}

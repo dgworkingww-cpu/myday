@@ -29,7 +29,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -43,8 +43,15 @@ export default function Online({onBack}:{onBack:()=>void}){
  const [code,setCode]=useState(()=>read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
- const [rules,setRules]=useState<ArenaRules>(()=>{try{const tuned=localStorage.getItem(storage()+":party-rules");const saved=parseArenaRules(JSON.parse(tuned??localStorage.getItem(storage()+":rules")??"null"));return {...saved,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):[]};}catch{return parseArenaRules(null);}});
- useEffect(()=>{try{localStorage.setItem(storage()+":party-rules",JSON.stringify(rules));}catch{/* optional */}},[rules]);
+ const ruleKey=storage()+(isTusnya()?":party-rules-v4":":party-rules");
+ const [rules,setRules]=useState<ArenaRules>(()=>{try{
+  const tuned=localStorage.getItem(ruleKey);
+  const old=localStorage.getItem(storage()+":party-rules")??localStorage.getItem(storage()+":rules");
+  const saved=parseArenaRules(JSON.parse(tuned??old??"null"));
+  // The new spicy theme must never be enabled by an older “dark humour” preference.
+  return {...saved,pack:isTusnya()&&!tuned&&saved.pack==="dark"?"mix":saved.pack,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):[]};
+ }catch{return parseArenaRules(null);}});
+ useEffect(()=>{try{localStorage.setItem(ruleKey,JSON.stringify(rules));}catch{/* optional */}},[rules,ruleKey]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");
  const [connection,setConnection]=useState<"ok"|"retry">("ok");
@@ -148,7 +155,8 @@ export default function Online({onBack}:{onBack:()=>void}){
   <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code}));}}>
    <div className="studio-banner"><span><Radio size={14}/> СВОЯК · ОНЛАЙН</span><strong>01<span> / СТУДИЯ</span></strong></div>{title("Каждый со своего телефона")}
    <p>Один создаёт комнату. Остальные заходят по коду.</p>
-   <VoiceControls voice={voice}/>
+   {isTusnya()&&re.test(code)&&preview!=="join"&&<button type="button" className="game-ghost tusnya-resume" disabled={pending} onClick={()=>void act("join",{code,name})}><DoorOpen size={18}/> Вернуться в свою комнату · {code}</button>}
+   {!isTusnya()&&<VoiceControls voice={voice}/>}
    <div className="game-modes" role="group" aria-label="Подключение">
     <button type="button" aria-pressed={preview==="create"} onClick={()=>setPreview("create")}><Gamepad2 size={20}/><strong>Создать</strong><small>Новая комната</small></button>
     <button type="button" aria-pressed={preview==="join"} onClick={()=>setPreview("join")}><DoorOpen size={20}/><strong>Войти</strong><small>По коду друга</small></button>
@@ -156,9 +164,10 @@ export default function Online({onBack}:{onBack:()=>void}){
    <label className="game-stake">Имя в игре<input autoComplete="nickname" maxLength={22} placeholder="Как тебя звать?" value={name} onChange={e=>setName(e.target.value)}/></label>
    {preview==="create"?<RoomRules rules={rules} setRules={setRules} max={max} setMax={setMax}/>:
     <label className="game-stake">Код комнаты<input className="online-code-input" autoCapitalize="characters" spellCheck={false} autoCorrect="off" value={code} placeholder="K7PT5M" onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6))}/></label>}
+   {isTusnya()&&preview==="create"&&<details className="studio-details tusnya-voice-settings"><summary>Голос ведущего <ChevronRight size={16}/></summary><VoiceControls voice={voice}/></details>}
    {err}
-   <button type="submit" className="game-primary" disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
-   {preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name})}>Вернуться в {code}</button>}
+   <button type="submit" className={"game-primary"+(isTusnya()?" tusnya-room-submit":"")} disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
+   {!isTusnya()&&preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name})}>Вернуться в {code}</button>}
   </form><HowTo/></section>;
 
  const me=room.players[room.me];
@@ -212,7 +221,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    <div className="game-kicker"><Users size={15}/> ОЖИДАНИЕ ИГРОКОВ · {room.players.length}/{room.max}</div>
    {title("Собираем компанию")}<p>Отправь код друзьям. Им нужно открыть «Онлайн с друзьями» и нажать «Войти».</p>
    <div className="online-code" aria-label="Код комнаты">{room.code}</div>
-   <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> Скопировать приглашение</button>
+   <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> {isTusnya()?"Пригласить друзей · копировать код":"Скопировать приглашение"}</button>
    <RuleHints rules={room.rules} people={room.max}/>{roster}
    {room.players.length<room.max&&<div className="sv-waitline"><Users size={15} aria-hidden="true"/>Свободно мест: {room.max-room.players.length}</div>}
    {room.host?<button type="button" disabled={pending||room.players.length<2} className="game-primary" onClick={()=>void act("start")}>Начать игру <ChevronRight size={17}/></button>:<p>Как только ведущий нажмёт «Начать», табло откроется у всех.</p>}
@@ -264,8 +273,9 @@ export default function Online({onBack}:{onBack:()=>void}){
    {turn.twist==="gift"&&<div className="arena-mod-chip"><Gift size={16}/> Вопрос достался {nameAt(turn.winner)}</div>}
    {turn.twist==="auction"&&<div className="arena-mod-chip"><Gavel size={16}/> Аукцион взял игрок {nameAt(turn.winner)}</div>}
    {surprise&&<div className="party-reveal party-surprise"><span aria-hidden="true">{surprise.icon}</span><div><small>СЕКРЕТНАЯ КЛЕТКА</small><strong>{surprise.title}</strong><p>{surprise.text}</p></div></div>}
+   {isTusnya()&&phase!=="reveal"&&<ol className="tusnya-answer-steps" aria-label="Этап вопроса"><li data-active={room.reading||waiting}>1. Слушай</li><li data-active={!room.reading&&!waiting&&phase==="buzz"}>2. Жми</li><li data-active={phase==="answer"||phase==="race"&&!waiting}>3. Ответь</li></ol>}
    <div className="studio-stage" role="status" data-active={answerable||(phase==="buzz"&&!waiting&&!turn.tried.includes(room.me))}>
-    {room.reading?"Слушай вопрос":phase==="buzz"?(djWaiting?"Диджей подбирает момент":waiting?"1. Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?"3. Твой ответ":"Отвечает "+nameAt(turn.winner)):raced?(waiting?"Читай. Старт через "+seconds+" с":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Отвечай без кнопки сейчас"):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
+    {room.reading?"Слушай вопрос":phase==="buzz"?(djWaiting?"Диджей подбирает момент":waiting?"Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":isTusnya()?"Знаешь? Жми кнопку!":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?(isTusnya()?"Твой ход — выбери ответ":"3. Твой ответ"):"Отвечает "+nameAt(turn.winner)):raced?(waiting?"Читай. Старт через "+seconds+" с":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Отвечай без кнопки сейчас"):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
    </div>
    {q.photo&&!photoError&&(photoZoom?
     <figure className="arena-hybrid">
@@ -274,7 +284,7 @@ export default function Online({onBack}:{onBack:()=>void}){
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
      <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":q.photo.startsWith("late/mz26-")?"Иллюстрация мема":"Снято в реальном мире"}
-      {q.credit&&<span className="party-photo-credit">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Оригинал</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</span>}
+      {(!isTusnya()||phase==="reveal")&&q.credit&&<span className="party-photo-credit">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Оригинал</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</span>}
      </figcaption>
      <dialog ref={artworkDialog} className="arena-hybrid-modal" aria-label="Иллюстрация крупным планом" onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}}>
       <div><button type="button" aria-label="Закрыть иллюстрацию" onClick={()=>artworkDialog.current?.close()}><X size={21}/></button>
@@ -282,7 +292,7 @@ export default function Online({onBack}:{onBack:()=>void}){
       </div>
      </dialog>
     </figure>:
-    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
+    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
 
    {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
@@ -294,7 +304,7 @@ export default function Online({onBack}:{onBack:()=>void}){
      {phase==="buzz"&&<button type="button" className="game-plain" disabled={pending} onClick={()=>void act("dj-skip",{cell:turn.cell})}>Пропустить трек</button>}
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
-   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={q.credit} sourceUrl={q.source} license={q.license}/>}
+   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">

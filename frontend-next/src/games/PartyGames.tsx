@@ -1,6 +1,7 @@
-import {useEffect,useRef,useState} from "react";
+import {createContext,useContext,useLayoutEffect,useEffect,useRef,useState} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,SkipForward,Timer,Users} from "lucide-react";
-import {charadePrompts,normalizePlayers,shuffleParty,spyDeal,voteLeaders,whoPrompts,truthPrompts,darePrompts,fivePrompts,aliasPrompts,neverPrompts,validStatements,scoreLie,type PartyGame} from "./party-data";
+import {normalizePlayers,shuffleParty,spyDeal,voteLeaders,moodPrompts,validStatements,scoreLie,type PartyGame} from "./party-data";
+import MoodCards,{type Mood} from "./MoodCards";
 import "./party-games.css";
 
 const meta={
@@ -13,8 +14,22 @@ const meta={
  charades:{title:"Крокодил",sub:"Объясняй руками. Ни единого слова.",tag:"2 КОМАНДЫ · 4+ ИГРОКА",icon:"🐊",rules:"Один игрок показывает то, что на экране, без слов и звуков. За каждый правильный ответ команда получает балл. Можно пропускать сколько угодно."},
  who:{title:"Кто из нас?",sub:"Устройте дружеское голосование.",tag:"ГОЛОСОВАНИЕ · 3–10 ИГРОКОВ",icon:"👀",rules:"Прочитайте вопрос вслух. Каждый выбирает, кому из компании подходит описание. Голосуйте за любого, включая себя, или пропустите. Результат виден только после всех голосов."},
 };
+type StageInfo={phase:string;step?:number;total?:number;label?:string};
+const StageContext=createContext<(info:StageInfo)=>void>(()=>{});
+const MoodContext=createContext<Mood>("party");
+const moodLabel:Record<Mood,string>={party:"Тусовка",memes:"Мемы",smart:"Умное",spicy:"Горячее · 18+",mix:"Микс"};
+function usePartyStage(phase:string,step?:number,total?:number,label?:string){
+ const update=useContext(StageContext);
+ useLayoutEffect(()=>update({phase,step,total,label}),[update,phase,step,total,label]);
+}
+function stageLabel(phase:string){return ({setup:"Настройка",ready:"Подготовка хода",handoff:"Передайте телефон",role:"Секретная роль",discussion:"Обсуждение", "vote-handoff":"Передайте телефон",vote:"Голосование",result:"Результат",question:"Вопрос",play:"Игра",summary:"Итоги хода",done:"Итоги партии",choose:"Выбор карточки",card:"Твой ход",judge:"Оценка ответа","author-handoff":"Передайте телефон",write:"Личная карточка"} as Record<string,string>)[phase]??"Игра";}
+function ConfirmEnd({children,confirmLabel="Закончить",onConfirm}:{children:React.ReactNode;confirmLabel?:string;onConfirm:()=>void}){
+ const [asking,setAsking]=useState(false);
+ if(!asking)return <button type="button" className="pg-ghost pg-end-action" onClick={()=>setAsking(true)}>{children}</button>;
+ return <div className="pg-confirm-end" role="group" aria-label="Подтверждение завершения"><p>Точно закончить сейчас?</p><div className="pg-actions"><button type="button" className="pg-secondary" onClick={()=>setAsking(false)}>Нет, играем</button><button type="button" className="pg-primary" onClick={onConfirm}>{confirmLabel}</button></div></div>;
+}
 function Primary({children,onClick,disabled=false}:{children:React.ReactNode;onClick:()=>void;disabled?:boolean}){
- return <button className="pg-primary" onClick={onClick} disabled={disabled}>{children}</button>;
+ return <button type="button" className="pg-primary" onClick={onClick} disabled={disabled}>{children}</button>;
 }
 function useCountdown(deadline:number|null,onDone:()=>void){
  const [left,setLeft]=useState(0);const latest=useRef(onDone);latest.current=onDone;
@@ -31,7 +46,8 @@ function useCountdown(deadline:number|null,onDone:()=>void){
 function TimerBadge({seconds}:{seconds:number}){return <div className={"pg-timer"+(seconds<=10?" pg-timer-hot":"")} aria-label="Осталось времени"><Timer size={19}/>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</div>}
 function NameSetup({players,setPlayers}:{players:string[];setPlayers:(p:string[])=>void}){
  return <div className="pg-panel"><div className="pg-label"><Users size={17}/> ИГРОКИ <small>{players.length}/10</small></div>
- <div className="pg-names">{players.map((n,i)=><div className="pg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={"Имя игрока "+(i+1)} value={n} placeholder={"Игрок "+(i+1)} maxLength={24} onChange={e=>setPlayers(players.map((v,j)=>j===i?e.target.value:v))}/>{players.length>3&&<button aria-label={"Удалить "+(n||"игрока")} onClick={()=>setPlayers(players.filter((_,j)=>i!==j))}>×</button>}</div>)}</div>
+ <p className="pg-field-hint">Оставьте имена по умолчанию или введите свои. Можно играть от 3 до 10 человек.</p>
+ <div className="pg-names">{players.map((n,i)=><div className="pg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={"Имя игрока "+(i+1)} autoComplete="off" enterKeyHint="next" value={n} placeholder={"Игрок "+(i+1)} maxLength={24} onChange={e=>setPlayers(players.map((v,j)=>j===i?e.target.value:v))}/>{players.length>3&&<button aria-label={"Удалить "+(n||"игрока")} onClick={()=>setPlayers(players.filter((_,j)=>i!==j))}>×</button>}</div>)}</div>
  {players.length<10&&<button className="pg-ghost" onClick={()=>setPlayers([...players,"Игрок "+(players.length+1)])}>＋ Добавить игрока</button>}
  </div>
 }
@@ -39,6 +55,7 @@ function Durations({values,current,onChange}:{values:number[];current:number;onC
  return <div className="pg-options">{values.map(n=><button type="button" className={n===current?"pg-selected":""} key={n} aria-pressed={n===current} onClick={()=>onChange(n)}>{n<60?`${n} сек`:`${n/60} мин`}</button>)}</div>;
 }
 function Spy(){
+ const mood=useContext(MoodContext);
  type Phase="setup"|"handoff"|"role"|"discussion"|"vote-handoff"|"vote"|"result";
  const [phase,setPhase]=useState<Phase>("setup");
  const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3","Игрок 4"]);
@@ -48,8 +65,9 @@ function Spy(){
  const [deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setSeat(0);setVotes([]);setPhase("vote-handoff")});
  const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setDeal(spyDeal(names,deal?.place));setSeat(0);setVotes([]);setDeadline(null);setPhase("handoff")};
+ const start=()=>{if(!names)return;setPlayers(names);setDeal(spyDeal(names,deal?.place,Math.random,mood));setSeat(0);setVotes([]);setDeadline(null);setPhase("handoff")};
  const voteStart=()=>{setDeadline(null);setSeat(0);setVotes([]);setPhase("vote-handoff")};
+ usePartyStage(phase,["handoff","role","vote-handoff","vote"].includes(phase)?seat+1:undefined,players.length,phase.startsWith("vote")?"Голос":undefined);
  const voted=(index:number)=>{const updated=[...votes,index];setVotes(updated);if(seat===players.length-1)setPhase("result");else{setSeat(seat+1);setPhase("vote-handoff")}};
  if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><div className="pg-panel"><div className="pg-label">Время обсуждения</div><Durations values={[120,180,300,480]} current={discussion} onChange={setDiscussion}/></div>{!names&&<p className="pg-alert">Имена должны быть непустыми и разными.</p>}<Primary onClick={start} disabled={!names}>Раздать роли <ArrowRight size={20}/></Primary></>;
  if(!deal)return null;
@@ -62,43 +80,50 @@ function Spy(){
  return <div className="pg-stage"><div className="pg-big-icon">{caught?"🎯":"🕶️"}</div><h2>{caught?"Шпион раскрыт!":"Шпион ушёл от погони!"}</h2><p>{summary.winners.length>1?"Голоса разделились поровну.":summary.winners.length===0?"Никто не проголосовал.":""} Место: <strong>{deal.place}</strong>. Шпион — <strong>{players[deal.spy]}</strong>.</p><div className="pg-results">{players.map((n,i)=><div key={n}><span>{n}{i===deal.spy?" 🕶️":""}</span><b>{summary.scores[i]}</b></div>)}</div><Primary onClick={start}><RotateCcw size={20}/> Новый раунд</Primary><button className="pg-ghost" onClick={()=>{setPhase("setup");setDeadline(null)}}>Изменить игроков</button></div>;
 }
 function Charades(){
+ const mood=useContext(MoodContext);
  type Phase="setup"|"ready"|"play"|"summary"|"done";
  const [phase,setPhase]=useState<Phase>("setup"),[teams,setTeams]=useState(["Команда 1","Команда 2"]);
  const [duration,setDuration]=useState(60),[rounds,setRounds]=useState(3),[team,setTeam]=useState(0),[turn,setTurn]=useState(0);
  const [score,setScore]=useState([0,0]),[turnScore,setTurnScore]=useState(0);
- const [deck,setDeck]=useState(()=>shuffleParty(charadePrompts)),[pos,setPos]=useState(0);
+ const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("charades",mood))),[pos,setPos]=useState(0);
  const [deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setPhase("summary")});
  const valid=teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
- const reset=()=>{setScore([0,0]);setTurnScore(0);setDeck(shuffleParty(charadePrompts));setPos(0);setTeam(0);setTurn(0);setDeadline(null);setPhase("ready")};
+ const reset=()=>{setScore([0,0]);setTurnScore(0);setDeck(shuffleParty(moodPrompts("charades",mood)));setPos(0);setTeam(0);setTurn(0);setDeadline(null);setPhase("ready")};
  const advance=(right:boolean)=>{if(phase!=="play"||deadline===null||Date.now()>=deadline||pos>=deck.length)return;
   if(right){setScore(s=>s.map((n,i)=>i===team?n+1:n));setTurnScore(n=>n+1)}
   if(pos+1>=deck.length){setPos(pos+1);setDeadline(null);setPhase("summary")}else setPos(p=>p+1);
  };
  const continueGame=()=>{if(turn+1>=rounds*2||pos>=deck.length){setPhase("done");return}setTurn(t=>t+1);setTeam(t=>1-t);setPhase("ready");setTurnScore(0)};
+ usePartyStage(phase,turn+1,rounds*2,"Ход");
  const scoreboard=<div className="pg-scoreboard">{teams.map((n,i)=><div className={i===team?"pg-current-team":""} key={i}><small>{n}</small><b>{score[i]}</b></div>)}</div>;
  if(phase==="setup")return <><div className="pg-panel"><div className="pg-label">Команды</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">На один ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,5].map(n=><button key={n} className={rounds===n?"pg-selected":""} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary onClick={reset} disabled={!valid}>Играть <ArrowRight size={20}/></Primary></>;
  if(phase==="ready")return <>{scoreboard}<div className="pg-stage"><div className="pg-step">ХОД {turn+1} / {rounds*2}</div><div className="pg-big-icon">🤫</div><h2>{teams[team]}</h2><p>Телефон только у того, кто будет показывать. Остальные смотрят на актёра, а не на экран.</p><Primary onClick={()=>{setTurnScore(0);setDeadline(Date.now()+duration*1000);setPhase("play")}}>Начать показ <Timer size={20}/></Primary></div></>;
- if(phase==="play")return <>{scoreboard}<div className="pg-stage pg-charade"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{turnScore}</div><h2>{deck[pos]}</h2><p>Покажи жестами. Не произноси слова.</p><div className="pg-actions"><button onClick={()=>advance(false)} className="pg-secondary"><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={22}/> Угадали</Primary></div><button className="pg-ghost" onClick={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</button></div></>;
+ if(phase==="play")return <>{scoreboard}<div className="pg-stage pg-charade"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{turnScore}</div><h2>{deck[pos]}</h2><p>Покажи жестами. Не произноси слова.</p><div className="pg-actions pg-play-actions"><button onClick={()=>advance(false)} className="pg-secondary"><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={22}/> Угадали</Primary></div><ConfirmEnd confirmLabel="Закончить ход" onConfirm={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</ConfirmEnd></div></>;
  if(phase==="summary")return <>{scoreboard}<div className="pg-stage"><div className="pg-big-icon">⏱️</div><h2>+{turnScore} за ход!</h2><p>{teams[team]} закончили показ.{pos>=deck.length?" Все карточки сыграны.":""}</p><Primary onClick={continueGame}>Продолжить <ArrowRight size={20}/></Primary></div></>;
  return <>{scoreboard}<div className="pg-stage"><div className="pg-big-icon">🏆</div><h2>{score[0]===score[1]?"Ничья!":teams[score[0]>score[1]?0:1]+" побеждает!"}</h2><p>Вот и выяснили, кто актёр века.</p><Primary onClick={reset}><RotateCcw size={20}/> Реванш</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить настройки</button></div></>;
 }
 function Who(){
+ const mood=useContext(MoodContext);
  type Phase="setup"|"question"|"handoff"|"vote"|"result"|"done";
  const [phase,setPhase]=useState<Phase>("setup"),[players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
- const [deck,setDeck]=useState(()=>shuffleParty(whoPrompts)),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
+ const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("who",mood))),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [votes,setVotes]=useState<number[]>([]),[won,setWon]=useState<number[]>([]);
+ const [voting,setVoting]=useState<"secret"|"fast">("secret"),[voteCooling,setVoteCooling]=useState(false);
+ const voteLock=useRef(false);
+ useEffect(()=>{if(!voteCooling)return;const id=window.setTimeout(()=>{voteLock.current=false;setVoteCooling(false);},380);return ()=>window.clearTimeout(id);},[voteCooling]);
  const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(whoPrompts));setPos(0);setSeat(0);setVotes([]);setWon(names.map(()=>0));setPhase("question")};
+ const start=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(moodPrompts("who",mood)));setPos(0);setSeat(0);setVotes([]);setWon(names.map(()=>0));voteLock.current=false;setVoteCooling(false);setPhase("question")};
  const next=()=>{if(pos+1>=deck.length){setPhase("done");return};setPos(p=>p+1);setSeat(0);setVotes([]);setPhase("question")};
- const vote=(choice:number)=>{const v=[...votes,choice];setVotes(v);if(seat+1>=players.length){
+ usePartyStage(phase,["handoff","vote"].includes(phase)?seat+1:pos+1,["handoff","vote"].includes(phase)?players.length:undefined,["handoff","vote"].includes(phase)?"Голос":"Вопрос");
+ const vote=(choice:number)=>{if(voteLock.current||phase!=="vote")return;if(voting==="fast"){voteLock.current=true;setVoteCooling(true);}const v=[...votes,choice];setVotes(v);if(seat+1>=players.length){
   const winners=voteLeaders(v,players.length).winners;setWon(old=>old.map((n,i)=>n+(winners.includes(i)?1:0)));setPhase("result");
- }else{setSeat(s=>s+1);setPhase("handoff")}};
- if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/>{!names&&<p className="pg-alert">Имена должны быть непустыми и разными.</p>}<Primary onClick={start} disabled={!names}>Первый вопрос <ArrowRight size={20}/></Primary></>;
+ }else{setSeat(s=>s+1);setPhase(voting==="fast"?"vote":"handoff")}};
+ if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><div className="pg-panel"><div className="pg-label">Как голосуем?</div><div className="pg-vote-modes" role="group" aria-label="Режим голосования"><button type="button" className={voting==="secret"?"pg-selected":""} aria-pressed={voting==="secret"} onClick={()=>setVoting("secret")}><EyeOff size={20}/><strong>Тайно</strong><small>Передача телефона перед каждым голосом</small></button><button type="button" className={voting==="fast"?"pg-selected":""} aria-pressed={voting==="fast"} onClick={()=>setVoting("fast")}><Eye size={20}/><strong>Быстро</strong><small>Выбор по очереди на общем экране</small></button></div><p className="pg-field-hint">{voting==="secret"?"Голоса скрыты до общего результата.":"Все могут увидеть выбор игрока на экране. Итоги подсчитываются после всех голосов."}</p></div>{!names&&<p className="pg-alert">Имена должны быть непустыми и разными.</p>}<Primary onClick={start} disabled={!names}>Первый вопрос <ArrowRight size={20}/></Primary></>;
  if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">👑</div><h2>Финальное табло</h2><p>Сколько раз человек получил большинство голосов.</p><div className="pg-results">{players.map((n,i)=>({n,s:won[i]})).sort((a,b)=>b.s-a.s).map(x=><div key={x.n}><span>{x.n}</span><b>{x.s}</b></div>)}</div><Primary onClick={start}>Ещё партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
- if(phase==="question")return <div className="pg-stage"><div className="pg-step">ВОПРОС {pos+1} / {deck.length}</div><div className="pg-big-icon">👀</div><h2>{deck[pos]}</h2><p>Прочитайте вслух, не выкрикивайте ответ. Дальше каждый проголосует тайно.</p><Primary onClick={()=>{setSeat(0);setVotes([]);setPhase("handoff")}}>Голосование <ArrowRight size={20}/></Primary><button className="pg-ghost" onClick={next}>Пропустить вопрос</button><button className="pg-ghost" onClick={()=>setPhase("done")}>Посмотреть итоги</button></div>;
+ if(phase==="question")return <div className="pg-stage"><div className="pg-step">ВОПРОС {pos+1} / {deck.length}</div><div className="pg-big-icon">👀</div><h2>{deck[pos]}</h2><p>{voting==="secret"?"Прочитайте вслух, не выкрикивайте ответ. Дальше каждый проголосует тайно.":"Прочитайте вслух. Каждый выбирает на общем экране по очереди."}</p><Primary onClick={()=>{setSeat(0);setVotes([]);voteLock.current=false;setVoteCooling(false);setPhase(voting==="fast"?"vote":"handoff")}}>Голосование <ArrowRight size={20}/></Primary><button className="pg-ghost" onClick={next}>Пропустить вопрос</button><button className="pg-ghost" onClick={()=>setPhase("done")}>Посмотреть итоги</button></div>;
  if(phase==="handoff")return <div className="pg-stage"><div className="pg-step">ГОЛОС {seat+1} / {players.length}</div><div className="pg-big-icon"><EyeOff/></div><h2>Телефон к {players[seat]}</h2><p>Другие не подсматривают. Голос тайный.</p><Primary onClick={()=>setPhase("vote")}>Мне можно смотреть <Eye size={20}/></Primary></div>;
- if(phase==="vote")return <div className="pg-stage"><div className="pg-step">{players[seat]}, ТВОЙ ГОЛОС</div><h2>{deck[pos]}</h2><div className="pg-votes">{players.map((n,i)=><button key={n} onClick={()=>vote(i)}>{n}<span>{i===seat?"Это ты":"Выбрать"}</span></button>)}</div><button className="pg-ghost" onClick={()=>vote(-1)}>Воздержаться</button></div>;
+ if(phase==="vote")return <div className="pg-stage"><div className="pg-step">{voting==="fast"?"ОТКРЫТЫЙ ГОЛОС":"ТАЙНЫЙ ГОЛОС"} · {seat+1}/{players.length}</div><div className="pg-voter-label" aria-live="polite"><Users size={17}/> {players[seat]}, твой выбор</div><h2>{deck[pos]}</h2><div className="pg-votes">{players.map((n,i)=><button key={n} disabled={voteCooling} onClick={()=>vote(i)}>{n}<span>{i===seat?"Это ты":"Выбрать"}</span></button>)}</div><button className="pg-ghost" disabled={voteCooling} onClick={()=>vote(-1)}>Воздержаться</button></div>;
  const result=voteLeaders(votes,players.length);
  return <div className="pg-stage"><div className="pg-big-icon">✨</div><h2>{result.winners.length?result.winners.map(i=>players[i]).join(" и "):"Без победителя"}</h2><p>{deck[pos]}</p><div className="pg-results">{players.map((n,i)=><div key={n}><span>{n}</span><b>{result.scores[i]}</b></div>)}</div><Primary onClick={next}>Следующий вопрос <ArrowRight size={20}/></Primary><button className="pg-ghost" onClick={()=>setPhase("done")}>Посмотреть итоги</button></div>;
 }
@@ -106,57 +131,65 @@ function ScoreList({players,points}:{players:string[],points:number[]}){
  return <div className="pg-results">{players.map((n,i)=>({n,s:points[i]??0})).sort((a,b)=>b.s-a.s).map(x=><div key={x.n}><span>{x.n}</span><b>{x.s}</b></div>)}</div>;
 }
 function TruthDare(){
+ const mood=useContext(MoodContext);
  const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
  const [phase,setPhase]=useState<"setup"|"choose"|"card"|"done">("setup"),[seat,setSeat]=useState(0);
- const [truths,setTruths]=useState(()=>shuffleParty(truthPrompts)),[dares,setDares]=useState(()=>shuffleParty(darePrompts));
+ const [truths,setTruths]=useState(()=>shuffleParty(moodPrompts("truth",mood))),[dares,setDares]=useState(()=>shuffleParty(moodPrompts("dare",mood)));
  const [ti,setTi]=useState(0),[di,setDi]=useState(0),[kind,setKind]=useState<"truth"|"dare">("truth");
  const [card,setCard]=useState(""),[count,setCount]=useState(0),[done,setDone]=useState(0);
  const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setSeat(0);setTruths(shuffleParty(truthPrompts));setDares(shuffleParty(darePrompts));setTi(0);setDi(0);setCount(0);setDone(0);setPhase("choose")};
+ const start=()=>{if(!names)return;setPlayers(names);setSeat(0);setTruths(shuffleParty(moodPrompts("truth",mood)));setDares(shuffleParty(moodPrompts("dare",mood)));setTi(0);setDi(0);setCount(0);setDone(0);setPhase("choose")};
  const draw=(which:"truth"|"dare")=>{const bank=which==="truth"?truths:dares,pos=which==="truth"?ti:di;if(pos>=bank.length)return;setCard(bank[pos]);setKind(which);which==="truth"?setTi(p=>p+1):setDi(p=>p+1);setPhase("card")};
+ usePartyStage(phase,count+1,undefined,"Ход");
  const next=(completed:boolean)=>{if(completed)setDone(n=>n+1);setCount(n=>n+1);setSeat(s=>(s+1)%players.length);setPhase(ti>=truths.length&&di>=dares.length?"done":"choose")};
  if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><Primary onClick={start} disabled={!names}>Начать <ArrowRight size={20}/></Primary></>;
  if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🎭</div><h2>Партия завершена</h2><p>Карточек сыграно: {count}. Выполнено: {done}. Главное — никто никому ничего не должен.</p><Primary onClick={start}><RotateCcw size={20}/> Новая партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
- if(phase==="choose")return <div className="pg-stage"><div className="pg-step">ХОД {count+1} · {players[seat]}</div><h2>Правда или действие?</h2><p>Выбирай то, что хочется. Пропускать тоже можно.</p><div className="pg-actions"><button className="pg-secondary" disabled={ti>=truths.length} onClick={()=>draw("truth")}>Правда</button><Primary disabled={di>=dares.length} onClick={()=>draw("dare")}>Действие</Primary></div><button className="pg-ghost" onClick={()=>next(false)}>Передать ход</button><button className="pg-ghost" onClick={()=>setPhase("done")}>Завершить партию</button></div>;
+ if(phase==="choose")return <div className="pg-stage"><div className="pg-step">ХОД {count+1} · {players[seat]}</div><h2>Правда или действие?</h2><p>Выбирай то, что хочется. Пропускать тоже можно.</p><div className="pg-actions"><button className="pg-secondary" disabled={ti>=truths.length} onClick={()=>draw("truth")}>Правда</button><Primary disabled={di>=dares.length} onClick={()=>draw("dare")}>Действие</Primary></div><button className="pg-ghost" onClick={()=>next(false)}>Передать ход</button><ConfirmEnd confirmLabel="Завершить партию" onConfirm={()=>setPhase("done")}>Завершить партию</ConfirmEnd></div>;
  return <div className="pg-stage"><div className="pg-step">{players[seat]} · {kind==="truth"?"ПРАВДА":"ДЕЙСТВИЕ"}</div><div className="pg-big-icon">{kind==="truth"?"💭":"🎬"}</div><h2>{card}</h2><Primary onClick={()=>next(true)}><Check size={20}/> {kind==="truth"?"Ответил":"Выполнил"}</Primary><button className="pg-ghost" onClick={()=>next(false)}>Пропустить без штрафа</button></div>;
 }
 function FiveSeconds(){
+ const mood=useContext(MoodContext);
  const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]),[duration,setDuration]=useState(5),[rounds,setRounds]=useState(3);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"judge"|"done">("setup"),[turn,setTurn]=useState(0),[score,setScore]=useState<number[]>([]);
- const [deck,setDeck]=useState(()=>shuffleParty(fivePrompts)),[deadline,setDeadline]=useState<number|null>(null);
+ const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("five",mood))),[deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setPhase("judge")});
  const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setScore(names.map(()=>0));setTurn(0);setDeck(shuffleParty(fivePrompts));setDeadline(null);setPhase("ready")};
- const seat=turn%players.length,total=Math.min(deck.length,rounds*players.length);
+ const start=()=>{if(!names)return;setPlayers(names);setScore(names.map(()=>0));setTurn(0);setDeck(shuffleParty(moodPrompts("five",mood)));setDeadline(null);setPhase("ready")};
+ const seat=turn%players.length,total=Math.min(Math.floor(deck.length/players.length),rounds)*players.length;
+ usePartyStage(phase,turn+1,total,"Ход");
  const next=(right:boolean)=>{if(right)setScore(s=>s.map((n,i)=>i===seat?n+1:n));setDeadline(null);if(turn+1>=total)setPhase("done");else{setTurn(n=>n+1);setPhase("ready")}};
- if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><div className="pg-panel"><div className="pg-label">Время на ответ</div><Durations values={[5,10,15]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на игрока</div><div className="pg-options">{[2,3,4].map(n=><button key={n} className={rounds===n?"pg-selected":""} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary disabled={!names} onClick={start}>Играть</Primary></>;
+ if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><div className="pg-panel"><div className="pg-label">Время на ответ</div><Durations values={[5,10,15]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на игрока</div><p className="pg-field-hint">Для выбранного настроения доступны {Math.min(Math.floor(moodPrompts("five",mood).length/players.length),rounds)} равных ходов на каждого.</p><div className="pg-options">{[2,3,4].map(n=><button key={n} className={rounds===n?"pg-selected":""} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary disabled={!names} onClick={start}>Играть</Primary></>;
  if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🏆</div><h2>Финальное табло</h2><ScoreList players={players} points={score}/><Primary onClick={start}><RotateCcw size={20}/> Реванш</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Настройки</button></div>;
  if(phase==="ready")return <div className="pg-stage"><div className="pg-step">ХОД {turn+1} / {total}</div><div className="pg-big-icon">⚡</div><h2>{players[seat]}, приготовься</h2><p>После запуска появится задание и начнётся отсчёт.</p><Primary onClick={()=>{setDeadline(Date.now()+duration*1000);setPhase("play")}}>Старт <Timer size={20}/></Primary><button className="pg-ghost" onClick={()=>next(false)}>Пропустить ход</button></div>;
  return <div className="pg-stage"><div className="pg-step">{players[seat]} · ХОД {turn+1}</div><TimerBadge seconds={phase==="play"?left:0}/><h2>{deck[turn]}</h2>{phase==="play"?<><p>Отвечайте вслух. Судья оценивает ответы.</p><Primary onClick={()=>{if(deadline!==null&&Date.now()<deadline)next(true);else{setDeadline(null);setPhase("judge")}}}><Check size={20}/> Все три названы</Primary><button className="pg-ghost" onClick={()=>next(false)}>Не получилось</button></>:<><p>Время вышло. Три подходящих ответа прозвучали до сигнала?</p><div className="pg-actions"><button className="pg-secondary" onClick={()=>next(false)}>Не успел</button><Primary onClick={()=>next(true)}>Успел</Primary></div></>}</div>;
 }
 function Alias(){
+ const mood=useContext(MoodContext);
  const [teams,setTeams]=useState(["Команда 1","Команда 2"]),[duration,setDuration]=useState(60),[rounds,setRounds]=useState(2);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"summary"|"done">("setup");
- const [score,setScore]=useState([0,0]),[turn,setTurn]=useState(0),[earned,setEarned]=useState(0),[pos,setPos]=useState(0),[deck,setDeck]=useState(()=>shuffleParty(aliasPrompts));
+ const [score,setScore]=useState([0,0]),[turn,setTurn]=useState(0),[earned,setEarned]=useState(0),[pos,setPos]=useState(0),[deck,setDeck]=useState(()=>shuffleParty(moodPrompts("alias",mood)));
  const [deadline,setDeadline]=useState<number|null>(null),left=useCountdown(deadline,()=>{setDeadline(null);setPhase("summary")});
+ usePartyStage(phase,turn+1,rounds*2,"Ход");
  const team=turn%2,valid=teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
- const reset=()=>{setTeams(teams.map(n=>n.trim()));setScore([0,0]);setTurn(0);setEarned(0);setPos(0);setDeck(shuffleParty(aliasPrompts));setDeadline(null);setPhase("ready")};
+ const reset=()=>{setTeams(teams.map(n=>n.trim()));setScore([0,0]);setTurn(0);setEarned(0);setPos(0);setDeck(shuffleParty(moodPrompts("alias",mood)));setDeadline(null);setPhase("ready")};
  const advance=(right:boolean)=>{if(phase!=="play"||deadline===null||Date.now()>=deadline||pos>=deck.length)return;if(right){setScore(s=>s.map((n,i)=>i===team?n+1:n));setEarned(n=>n+1)};setPos(p=>p+1);if(pos+1>=deck.length){setDeadline(null);setPhase("summary")}};
  const scoreboard=<div className="pg-scoreboard">{teams.map((n,i)=><div className={i===team?"pg-current-team":""} key={i}><small>{n}</small><b>{score[i]}</b></div>)}</div>;
  if(phase==="setup")return <><div className="pg-panel"><div className="pg-label">Команды</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">Время на ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,4].map(n=><button key={n} className={n===rounds?"pg-selected":""} aria-pressed={n===rounds} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary disabled={!valid} onClick={reset}>Играть</Primary></>;
  if(phase==="ready")return <>{scoreboard}<div className="pg-stage"><div className="pg-step">ХОД {turn+1} / {rounds*2}</div><h2>{teams[team]}</h2><p>Передайте телефон объясняющему. Он видит слово и три запретных подсказки, остальные слушают.</p><Primary onClick={()=>{setEarned(0);setDeadline(Date.now()+duration*1000);setPhase("play")}}>Начать <Timer size={20}/></Primary></div></>;
- if(phase==="play"&&deck[pos])return <>{scoreboard}<div className="pg-stage"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{earned}</div><h2>{deck[pos].word}</h2><div className="pg-label" style={{justifyContent:"center"}}>ЗАПРЕЩЁННЫЕ СЛОВА</div><div className="pg-list">{deck[pos].forbidden.map(x=><span key={x} style={{textDecoration:"line-through",color:"#ffb6ac"}}>{x}</span>)}</div><div className="pg-actions"><button className="pg-secondary" onClick={()=>advance(false)}><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={20}/> Угадали</Primary></div><button className="pg-ghost" onClick={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</button></div></>;
+ if(phase==="play"&&deck[pos])return <>{scoreboard}<div className="pg-stage"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{earned}</div><h2>{deck[pos].word}</h2><div className="pg-label" style={{justifyContent:"center"}}>ЗАПРЕЩЁННЫЕ СЛОВА</div><div className="pg-list">{deck[pos].forbidden.map(x=><span key={x} style={{textDecoration:"line-through",color:"#ffb6ac"}}>{x}</span>)}</div><div className="pg-actions pg-play-actions"><button className="pg-secondary" onClick={()=>advance(false)}><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={20}/> Угадали</Primary></div><ConfirmEnd confirmLabel="Закончить ход" onConfirm={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</ConfirmEnd></div></>;
  if(phase==="summary")return <>{scoreboard}<div className="pg-stage"><h2>+{earned} за ход</h2><p>{pos>=deck.length?"Все карточки сыграны.":teams[team]+" закончили объяснять."}</p><Primary onClick={()=>{if(turn+1>=rounds*2||pos>=deck.length)setPhase("done");else{setTurn(n=>n+1);setPhase("ready")}}}>Продолжить <ArrowRight size={20}/></Primary></div></>;
  return <>{scoreboard}<div className="pg-stage"><div className="pg-big-icon">🏆</div><h2>{score[0]===score[1]?"Ничья!":teams[score[0]>score[1]?0:1]+" побеждает!"}</h2><Primary onClick={reset}><RotateCcw size={20}/> Реванш</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Настройки</button></div></>;
 }
 function Never(){
+ const mood=useContext(MoodContext);
  const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
  const [phase,setPhase]=useState<"setup"|"question"|"handoff"|"vote"|"result"|"done">("setup");
- const [deck,setDeck]=useState(()=>shuffleParty(neverPrompts)),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
+ const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("never",mood))),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [votes,setVotes]=useState<number[]>([]),[played,setPlayed]=useState(0),[positive,setPositive]=useState(0);
  const names=normalizePlayers(players);
- const reset=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(neverPrompts));setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
+ const reset=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(moodPrompts("never",mood)));setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
  const next=()=>{if(pos+1>=deck.length)setPhase("done");else{setPos(n=>n+1);setVotes([]);setSeat(0);setPhase("question")}};
+ usePartyStage(phase,["handoff","vote"].includes(phase)?seat+1:pos+1,["handoff","vote"].includes(phase)?players.length:undefined,["handoff","vote"].includes(phase)?"Голос":"Карточка");
  const vote=(v:number)=>{const a=[...votes,v];setVotes(a);if(seat+1===players.length){setPlayed(n=>n+1);setPositive(n=>n+a.filter(x=>x===1).length);setPhase("result")}else{setSeat(n=>n+1);setPhase("handoff")}};
  if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><Primary disabled={!names} onClick={reset}>Начать</Primary></>;
  if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🙈</div><h2>Вот это история!</h2><p>Обсудили {played} карточек. Всего ответов «Было»: {positive}. Все голоса остались анонимными.</p><Primary onClick={reset}><RotateCcw size={20}/> Ещё партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
@@ -167,10 +200,14 @@ function Never(){
  return <div className="pg-stage"><div className="pg-big-icon">😎</div><h2>{yes} из {yes+no} ответивших</h2><p>Признались, что такое было. {votes.length-yes-no?("Воздержались: "+(votes.length-yes-no)+"."):""}</p><div className="pg-scoreboard"><div><small>Было</small><b>{yes}</b></div><div><small>Не было</small><b>{no}</b></div></div><Primary onClick={next}>Следующая карточка <ArrowRight size={20}/></Primary><button className="pg-ghost" onClick={()=>setPhase("done")}>Итоги партии</button></div>;
 }
 function TwoTruths(){
+ const mood=useContext(MoodContext);
  type Phase="setup"|"author-handoff"|"write"|"question"|"vote-handoff"|"vote"|"result"|"done";
  const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]),[phase,setPhase]=useState<Phase>("setup");
  const [author,setAuthor]=useState(0),[seat,setSeat]=useState(0),[statements,setStatements]=useState(["","",""]),[lie,setLie]=useState(-1);
  const [votes,setVotes]=useState<number[]>([]),[score,setScore]=useState<number[]>([]),[delta,setDelta]=useState<number[]>([]);
+ const [idea,setIdea]=useState(-1),liePrompts=moodPrompts("lie",mood);
+ usePartyStage(phase,author+1,players.length,"Раунд");
+ useEffect(()=>{setIdea(-1);},[author,phase]);
  const names=normalizePlayers(players);
  const reset=()=>{if(!names)return;setPlayers(names);setAuthor(0);setSeat(0);setStatements(["","",""]);setLie(-1);setVotes([]);setScore(names.map(()=>0));setDelta([]);setPhase("author-handoff")};
  const beginVotes=()=>{if(!validStatements(statements,lie))return;const order=shuffleParty([0,1,2]);setStatements(order.map(i=>statements[i].trim()));setLie(order.indexOf(lie));setVotes(players.map(()=>-1));setSeat(author===0?1:0);setPhase("question")};
@@ -179,20 +216,31 @@ function TwoTruths(){
  if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><Primary onClick={reset} disabled={!names}>Играть</Primary></>;
  if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🏆</div><h2>Мастера блефа</h2><ScoreList players={players} points={score}/><Primary onClick={reset}><RotateCcw size={20}/> Новая партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
  if(phase==="author-handoff")return <div className="pg-stage"><div className="pg-step">РАУНД {author+1}/{players.length}</div><div className="pg-big-icon"><EyeOff/></div><h2>Телефон к {players[author]}</h2><p>Напиши два факта о себе и одну выдумку. Остальные отвернитесь.</p><Primary onClick={()=>setPhase("write")}>Готов писать</Primary><button className="pg-ghost" onClick={next}>Пропустить мой раунд</button></div>;
- if(phase==="write")return <div className="pg-stage"><div className="pg-step">ЛИЧНАЯ КАРТОЧКА · {players[author]}</div><h2>Две правды и ложь</h2><p>Напиши три разных утверждения. Отметь ровно одно как ложь; порядок перемешается.</p><div className="pg-lie-inputs">{statements.map((s,i)=><div className="pg-lie-row" key={i}><textarea rows={2} maxLength={100} aria-label={"Утверждение "+(i+1)} placeholder={"Утверждение "+(i+1)} value={s} onChange={e=>setStatements(old=>old.map((x,j)=>i===j?e.target.value:x))}/><button type="button" className={lie===i?"pg-secondary pg-lie-active":"pg-secondary"} aria-pressed={lie===i} onClick={()=>setLie(i)}>{lie===i?"✓ Ложь":"Отметить ложью"}</button></div>)}</div><Primary disabled={!validStatements(statements,lie)} onClick={beginVotes}><EyeOff size={20}/> Скрыть ответ</Primary><button className="pg-ghost" onClick={next}>Пропустить раунд</button></div>;
+ if(phase==="write")return <div className="pg-stage"><div className="pg-step">ЛИЧНАЯ КАРТОЧКА · {players[author]}</div><h2>Две правды и ложь</h2><p>Напиши три разных утверждения. Отметь ровно одно как ложь; порядок перемешается автоматически.</p><div className="pg-idea"><button type="button" className="pg-secondary" disabled={!liePrompts.length} onClick={()=>setIdea(i=>i<0?Math.floor(Math.random()*liePrompts.length):(i+1)%liePrompts.length)}>💡 Подкинь идею</button>{idea>=0&&<p role="status">{liePrompts[idea]}</p>}</div><div className="pg-lie-inputs">{statements.map((s,i)=><div className="pg-lie-row" key={i}><textarea rows={2} maxLength={100} aria-label={"Утверждение "+(i+1)} placeholder={"Утверждение "+(i+1)} value={s} onChange={e=>setStatements(old=>old.map((x,j)=>i===j?e.target.value:x))}/><button type="button" className={lie===i?"pg-secondary pg-lie-active":"pg-secondary"} aria-pressed={lie===i} onClick={()=>setLie(i)}>{lie===i?"✓ Ложь":"Отметить ложью"}</button></div>)}</div><Primary disabled={!validStatements(statements,lie)} onClick={beginVotes}><EyeOff size={20}/> Скрыть ответ</Primary><button className="pg-ghost" onClick={next}>Пропустить раунд</button></div>;
  if(phase==="question")return <div className="pg-stage"><div className="pg-step">АВТОР · {players[author]}</div><h2>Что здесь ложь?</h2><div className="pg-results">{statements.map((s,i)=><div key={i}><span>{i+1}. {s}</span></div>)}</div><p>Прочитайте карточки вслух, обсудите и проголосуйте по очереди.</p><Primary onClick={()=>setPhase("vote-handoff")}>К голосованию</Primary></div>;
  if(phase==="vote-handoff")return <div className="pg-stage"><div className="pg-big-icon"><EyeOff/></div><h2>Телефон к {players[seat]}</h2><p>Покажи телефон только этому игроку. Не подсматривайте.</p><Primary onClick={()=>setPhase("vote")}>Мне можно смотреть</Primary></div>;
  if(phase==="vote")return <div className="pg-stage"><div className="pg-step">{players[seat]} · ТВОЙ ГОЛОС</div><h2>Где блеф?</h2><div className="pg-votes">{statements.map((s,i)=><button onClick={()=>vote(i)} key={i}>{i+1}. {s}</button>)}</div><button className="pg-ghost" onClick={()=>vote(-1)}>Воздержаться</button></div>;
  return <div className="pg-stage"><div className="pg-big-icon">🃏</div><h2>Ложь раскрыта!</h2><p>{statements[lie]}</p><div className="pg-results">{players.map((p,i)=><div key={p}><span>{p}{i===author?" · автор":""}</span><b>+{delta[i]??0}</b></div>)}</div><Primary onClick={next}>Следующий раунд <ArrowRight size={20}/></Primary></div>;
 }
 export default function PartyGames({game,onBack}:{game:PartyGame;onBack:()=>void}){
- const m=meta[game];const [showRules,setShowRules]=useState(false);
- const [askExit,setAskExit]=useState(false);const body=game==="spy"?<Spy key="spy"/>:game==="charades"?<Charades key="charades"/>:game==="who"?<Who key="who"/>:game==="truth"?<TruthDare key="truth"/>:game==="five"?<FiveSeconds key="five"/>:game==="alias"?<Alias key="alias"/>:game==="never"?<Never key="never"/>:<TwoTruths key="lie"/>;
- return <section className="pg-root" aria-label={m.title}>
-  <header className="pg-header"><button className="pg-round-icon" onClick={()=>setAskExit(true)} aria-label="Назад"><ArrowLeft size={22}/></button><span>ТУСНЯ / {m.title.toUpperCase()}</span><button className="pg-round-icon" onClick={()=>setShowRules(s=>!s)} aria-label="Правила" aria-expanded={showRules}>?</button></header>
-  {askExit&&<div className="pg-dialog-shade"><div className="pg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из игры?</h2><p>Текущая партия не сохранится.</p><Primary onClick={onBack}>Выйти</Primary><button className="pg-ghost" onClick={()=>setAskExit(false)}>Продолжить игру</button></div></div>}
-  <div className="pg-intro"><span className="pg-kicker"><Flame size={14}/>{m.tag}</span><div className="pg-headline"><h1>{m.title}</h1><span className="pg-cover"><img src={import.meta.env.BASE_URL+"tusnya/games/"+game+".webp"} alt="" width={76} height={76}/></span></div><p>{m.sub}</p></div>
-  {showRules&&<div className="pg-panel pg-rules"><strong>Как играть</strong><p>{m.rules}</p><button className="pg-ghost" onClick={()=>setShowRules(false)}>Понятно</button></div>}
-  <div className="pg-body">{body}</div>
+ const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>("party");
+ const [askExit,setAskExit]=useState(false),cancelExit=useRef<HTMLButtonElement>(null),backRef=useRef<HTMLButtonElement>(null);
+ const active=stage.phase!=="setup"&&stage.phase!=="done",setup=stage.phase==="setup";
+ const requestExit=()=>{if(active)setAskExit(true);else onBack();};
+ const closeExit=()=>{setAskExit(false);requestAnimationFrame(()=>backRef.current?.focus());};
+ useEffect(()=>{setShowRules(false);if(stage.phase!=="setup")window.scrollTo({top:0,left:0,behavior:"instant"});},[stage.phase]);
+ useEffect(()=>{if(!askExit)return;cancelExit.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();closeExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
+ const body=game==="spy"?<Spy key="spy"/>:game==="charades"?<Charades key="charades"/>:game==="who"?<Who key="who"/>:game==="truth"?<TruthDare key="truth"/>:game==="five"?<FiveSeconds key="five"/>:game==="alias"?<Alias key="alias"/>:game==="never"?<Never key="never"/>:<TwoTruths key="lie"/>;
+ const art=import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
+ const progress=stage.total&&stage.step?Math.min(1,stage.step/stage.total):0;
+ return <section className="pg-root" data-phase={stage.phase} aria-label={m.title}>
+  <div inert={askExit}>
+   <header className="pg-header"><button type="button" ref={backRef} className="pg-round-icon" onClick={requestExit} aria-label="Все игры"><ArrowLeft size={22}/></button><span>{setup?"ТУСНЯ / НОВАЯ ПАРТИЯ":m.title}</span><button type="button" className="pg-round-icon" onClick={()=>setShowRules(s=>!s)} aria-label="Правила" aria-expanded={showRules}>?</button></header>
+   {setup?<div className="pg-intro"><span className="pg-kicker"><Flame size={14}/>{m.tag}</span><div className="pg-headline"><h1>{m.title}</h1><span className="pg-cover"><img src={art} alt="" width={76} height={76}/></span></div><p>{m.sub}</p><details className="pg-quick-rules"><summary>Как играть <ArrowRight size={17}/></summary><p>{m.rules}</p></details></div>:
+    <div className="pg-status" aria-live="polite"><div className="pg-status-icon"><img src={art} alt="" width={44} height={44}/></div><div className="pg-status-main"><strong>{stageLabel(stage.phase)}</strong>{stage.step!==undefined&&<small>{stage.label??"Этап"} {stage.step}{stage.total?"/"+stage.total:""}</small>}{progress>0&&<div className="pg-progress" aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>}</div><span className="pg-status-local"><Flame size={15}/> {moodLabel[mood]}</span></div>}
+   {showRules&&<div className="pg-panel pg-rules"><strong>Как играть</strong><p>{m.rules}</p><button type="button" className="pg-ghost" onClick={()=>setShowRules(false)}>Понятно</button></div>}
+   <div className="pg-body">{setup&&<MoodCards value={mood} onChange={setMood}/>}<MoodContext.Provider value={mood}><StageContext.Provider value={setStage}>{body}</StageContext.Provider></MoodContext.Provider></div>
+  </div>
+  {askExit&&<div className="pg-dialog-shade"><div className="pg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из игры?</h2><p>Текущая партия не сохранится.</p><button type="button" ref={cancelExit} className="pg-primary" onClick={closeExit}>Продолжить игру</button><button type="button" className="pg-secondary" onClick={onBack}>Выйти из партии</button></div></div>}
  </section>;
 }

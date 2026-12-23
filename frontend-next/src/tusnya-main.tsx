@@ -1,8 +1,10 @@
-import React,{useEffect,useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import ReactDOM from "react-dom/client";
 import {ArrowLeft,ArrowRight,Gamepad2,Radio,Users,Zap} from "lucide-react";
 import Games from "./games/Games";
 import PartyGames from "./games/PartyGames";
+import TrendingGames from "./games/TrendingGames";
+import MoodCards,{type Mood} from "./games/MoodCards";
 import {initializeTelegramWebApp} from "./platform/telegram";
 import "./tusnya.css";
 
@@ -26,8 +28,11 @@ document.addEventListener("touchmove",event=>{if(event.touches.length>1)suppress
 document.addEventListener("dragstart",event=>{if(event.target instanceof HTMLImageElement)suppressGesture(event);});
 
 type PartySection="spy"|"charades"|"who"|"truth"|"five"|"alias"|"never"|"lie";
-type Section="home"|"svoyak"|PartySection;
-const gameArt:Record<PartySection,{name:string;desc:string;tag:string}>={
+type TrendingSection="imposter"|"phone"|"wrong";
+type LocalSection=PartySection|TrendingSection;
+type Section="home"|"svoyak"|LocalSection;
+const isTrending=(game:Section):game is TrendingSection=>game==="imposter"||game==="phone"||game==="wrong";
+const gameArt:Record<LocalSection,{name:string;desc:string;tag:string}>={
  spy:{name:"Шпион",desc:"Одна локация. Один лишний. Найдите его.",tag:"Блеф и дедукция"},
  charades:{name:"Крокодил",desc:"Показывай без слов. Чем нелепее, тем веселее.",tag:"Пантомима"},
  who:{name:"Кто из нас?",desc:"Смешные ситуации, тайные голоса, неожиданные итоги.",tag:"Голосование"},
@@ -36,8 +41,11 @@ const gameArt:Record<PartySection,{name:string;desc:string;tag:string}>={
  alias:{name:"Скажи иначе",desc:"Объясни слово, не называя его. Команда угадывает.",tag:"Командная"},
  never:{name:"Я никогда не",desc:"Узнайте, что ваши друзья скрывают за улыбкой.",tag:"Секреты компании"},
  lie:{name:"Две правды, одна ложь",desc:"Три истории. Две настоящие. Раскусите обман.",tag:"Блеф"},
+ imposter:{name:"Самозванец",desc:"Все знают слово. Кто из компании не в теме?",tag:"Блеф"},
+ phone:{name:"Испорченный телефон",desc:"Передавайте фразу по кругу и сравните, что получилось.",tag:"Абсурд"},
+ wrong:{name:"Ответь неправильно",desc:"Знакомый вопрос. Нельзя дать правильный ответ!",tag:"Блиц"},
 };
-const gameImage=(game:PartySection|"svoyak")=>import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
+const gameImage=(game:LocalSection|"svoyak")=>import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
 
 const brandArt=import.meta.env.BASE_URL+"tusnya/brand.webp";
 
@@ -47,13 +55,20 @@ class GameGuard extends React.Component<{children:React.ReactNode;onBack:()=>voi
  render(){return this.state.failed?<article className="game-card"><h2>Не удалось открыть игру</h2><p>Попробуй ещё раз.</p><button className="tusnya-play" onClick={this.props.onBack}>Все игры</button></article>:this.props.children;}
 }
 function Tusnya(){
- const [section,setSection]=useState<Section>("home");
- useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});},[section]);
+ const [section,setSection]=useState<Section>("home"),[askExit,setAskExit]=useState(false),[trendMood,setTrendMood]=useState<Mood>("party"),[trendReady,setTrendReady]=useState(false);
+ const keepPlaying=useRef<HTMLButtonElement>(null),allGames=useRef<HTMLButtonElement>(null);
+ const localGame=section!=="home"&&section!=="svoyak";
+ const chooseGame=(game:LocalSection)=>{setTrendReady(false);setTrendMood("party");setSection(game);};
+ const requestHome=()=>{if(section==="svoyak")setAskExit(true);};
+ const cancelExit=()=>{setAskExit(false);requestAnimationFrame(()=>allGames.current?.focus());};
+ useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});setAskExit(false);},[section,trendReady]);
+ useEffect(()=>{if(!askExit)return;keepPlaying.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();cancelExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
  return <main className="tusnya-shell app-shell" data-prism-motion="on" data-section={section}>
-  <header className="tusnya-top">
-   <button type="button" className="tusnya-brand" onClick={()=>setSection("home")} aria-label="ТУСНЯ — все игры"><span className="tusnya-mark"><Zap size={23} strokeWidth={2.9} fill="currentColor"/></span><strong>ТУСНЯ<span>.</span></strong></button>
-   {section==="home"?<span className="tusnya-version"><i/> PARTY MODE</span>:<button type="button" className="tusnya-return" onClick={()=>setSection("home")}><ArrowLeft size={17}/> Все игры</button>}
-  </header>
+  <div inert={askExit}>
+  {!localGame&&<header className="tusnya-top">
+   <button type="button" className="tusnya-brand" onClick={requestHome} aria-label="ТУСНЯ — все игры"><span className="tusnya-mark"><Zap size={23} strokeWidth={2.9} fill="currentColor"/></span><strong>ТУСНЯ<span>.</span></strong></button>
+   {section==="home"?<span className="tusnya-version"><i/> PARTY MODE</span>:<button type="button" ref={allGames} className="tusnya-return" onClick={requestHome}><ArrowLeft size={17}/> Все игры</button>}
+  </header>}
   {section==="home"?<div className="tusnya-home" key="home">
    <section className="tusnya-hero">
     <div className="tusnya-hero-copy">
@@ -63,26 +78,28 @@ function Tusnya(){
     </div>
     <div className="tusnya-hero-art"><img src={brandArt} alt="ТУСНЯ в оранжево-бордовых тонах" width={640} height={640} fetchPriority="high"/></div>
    </section>
-   <div className="tusnya-section-heading"><h2>Выбирай игру</h2><span>09 ИГР</span></div>
+   <div className="tusnya-section-heading"><h2>Выбирай игру</h2><span>12 ИГР</span></div>
    <article className="tusnya-feature">
     <div className="tusnya-feature-art" aria-hidden="true"><img src={gameImage("svoyak")} alt="" width={320} height={320}/></div>
     <div className="tusnya-feature-meta"><strong><Gamepad2 size={16}/> ГЛАВНАЯ ИГРА</strong><span>2–4 человека</span></div>
-    <h3>Свояк</h3><p>Мемы, треки, видео, три раунда и ставки только на игровые очки.</p>
-    <button type="button" className="tusnya-play" onClick={()=>setSection("svoyak")}>Начать игру<ArrowRight size={22}/></button>
+    <h3>Свояк</h3><p>Мемы, треки, видео. Онлайн — 3 раунда и финал. На одном телефоне — табло из 30 вопросов.</p>
+    <button type="button" className="tusnya-play" aria-label="Открыть Свояк" onClick={()=>setSection("svoyak")}>Играть в Свояк<ArrowRight size={22}/></button>
     <div className="tusnya-tags"><span><Users size={15}/> Онлайн</span><span>На одном телефоне</span></div>
    </article>
    <div className="tusnya-party-grid">
-    {(Object.keys(gameArt) as Array<keyof typeof gameArt>).map(game=>{
+    {(Object.keys(gameArt) as Array<LocalSection>).map(game=>{
      const x=gameArt[game];
-     return <button type="button" className="tusnya-game-tile" data-game={game} key={game} onClick={()=>setSection(game)}>
+     return <button type="button" className="tusnya-game-tile" aria-label={"Играть в "+x.name} data-game={game} key={game} onClick={()=>chooseGame(game)}>
       <div className="tusnya-tile-cover"><img src={gameImage(game)} loading="lazy" decoding="async" width={320} height={320} alt=""/><span className="tusnya-tile-arrow" aria-hidden="true"><ArrowRight size={19}/></span></div>
       <div className="tusnya-tile-content"><small>{x.tag}</small><h3>{x.name}</h3><p>{x.desc}</p><span className="tusnya-local"><Users size={13}/> Один телефон</span></div>
      </button>
     })}
 
    </div>
-  </div>:<div className="tusnya-game-screen" key={section}><GameGuard onBack={()=>setSection("home")}>{section==="svoyak"?<Games/>:<PartyGames game={section} onBack={()=>setSection("home")}/>}</GameGuard></div>}
-  <footer className="tusnya-footer"><span>ТУСНЯ.</span> Играй ради веселья</footer>
+  </div>:<div className="tusnya-game-screen" key={section}><GameGuard onBack={()=>setSection("home")}>{section==="svoyak"?<Games/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={()=>setSection("home")}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={()=>setSection("home")}><ArrowLeft size={17}/> Все игры</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={()=>setSection("home")}/>}</GameGuard></div>}
+  {section==="home"&&<footer className="tusnya-footer"><span>ТУСНЯ.</span> Играй ради веселья</footer>}
+  </div>
+  {askExit&&<div className="tusnya-exit-shade"><section className="tusnya-exit-dialog" role="dialog" aria-modal="true" aria-label="Все игры"><h2>Вернуться к играм?</h2><p>Свояк закроется на этом экране. Можно будет вернуться позже.</p><button type="button" ref={keepPlaying} className="tusnya-play" onClick={cancelExit}>Остаться в игре</button><button type="button" className="tusnya-exit-secondary" onClick={()=>setSection("home")}>В каталог игр</button></section></div>}
  </main>;
 }
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><Tusnya/></React.StrictMode>);

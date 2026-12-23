@@ -9,6 +9,7 @@ import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, fi
 import "./games.css";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia } from "./ClueMedia";
+import MoodCards,{type Mood} from "./MoodCards";
 
 const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
 const store = (k:string,v:string)=>{try {localStorage.setItem(gameKey(k),v);} catch { /* Still playable without storage. */ }};
@@ -28,6 +29,7 @@ export default function Games(){
  const [game,setGame]=useState<Game|null>(initial);
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">("lobby");
  const [mode,setMode]=useState<Mode>("solo");
+ const [mood,setMood]=useState<Mood>("party");
  const [size,setSize]=useState(2);
  const [teamNames,setTeamNames]=useState(namesDefault);
  const [timer,setTimer]=useState(true);
@@ -80,12 +82,13 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v3":"party-inline-2026"));
+  const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v4":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya())setMood("party");setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
  const title=(s:string)=> <h2 tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -98,7 +101,7 @@ export default function Games(){
   <article className="game-card studio-cover">
    <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>03<span> / СЕЗОН</span></strong></div>
    {title("Свояк")}
-   <p>Три раунда, Шлакоблокунь и кнопка, которую друзья нажмут раньше тебя. Или нет.</p>
+   <p>{isTusnya()?"Мемы, неожиданные вопросы, видео и музыка. Играйте по коду или передавайте телефон по кругу.":"Три раунда, Шлакоблокунь и кнопка, которую друзья нажмут раньше тебя. Или нет."}</p>
    <div className="studio-cover-controls"><button type="button" className="game-primary" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/> Онлайн с друзьями <ChevronRight size={17} aria-hidden="true"/></button><small>2–4 человека · каждый со своего телефона</small></div>
   </article>
   <article className="game-card studio-offline">
@@ -124,10 +127,11 @@ export default function Games(){
     <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>setSize(n)}>{n}</button>)}</div></fieldset>
     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>setTeamNames(ns=>ns.map((s,j)=>j===i?e.target.value:s))} maxLength={22} placeholder={namesDefault[i]}/></label>)}
    </div>}
+   {isTusnya()&&<MoodCards value={mood} onChange={setMood} choices={["party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
    <VoiceControls voice={voice}/>
    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
-   {confirmReset&&<p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>}
+   {confirmReset&&<><p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>{isTusnya()&&<button type="button" className="game-ghost" onClick={()=>{setConfirmReset(false);setNow(Date.now());setView("game");}}>Нет, продолжить старую</button>}</>}
    <button className="game-primary" type="submit">{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
   </section>
   {rules}

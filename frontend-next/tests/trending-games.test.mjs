@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {trendingDeck,imposterGroups,phoneGroups,wrongGroups,dealImposter,imposterResult,normalizeTrendingPlayers,nextWrongScore} from '../src/games/trending-data.ts';
+const moods=["party","memes","smart","spicy"];
+test("each of the new games has 40 original, non-empty entries and mix excludes 18+",()=>{
+ for(const bank of [imposterGroups,phoneGroups,wrongGroups]){
+  const all=moods.flatMap(m=>bank[m]);
+  assert.equal(all.length,40);assert.equal(new Set(all.map(JSON.stringify)).size,40);
+  for(const m of moods){assert.equal(trendingDeck(bank,m).length,10);assert.ok(trendingDeck(bank,m).every(x=>bank[m].includes(x)));}
+  const mix=trendingDeck(bank,"mix");assert.equal(mix.length,30);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
+ }
+ for(const pair of Object.values(imposterGroups).flat()){assert.equal(pair.length,2);assert.notEqual(pair[0],pair[1]);}
+ for(const card of Object.values(wrongGroups).flat()){assert.equal(card.length,2);assert.ok(card[0].endsWith("?"));assert.ok(card[1].length>0);}
+});
+test("deal gives exactly one similar but different word, no undefined seats",()=>{
+ for(let n=3;n<=10;n++)for(const r of [0,.001,.12,.43,.89,.999999]){
+  const deal=dealImposter(["Шаурма","Буррито"],n,()=>r);
+  assert.equal(deal.cards.length,n);assert.equal(deal.cards.filter(x=>x===deal.other).length,1);assert.equal(deal.cards[deal.spy],deal.other);assert.equal(deal.cards.filter(x=>x===deal.word).length,n-1);
+ }
+});
+test("unique leader only catches the imposter; votes for self are ignored and ties are not decisive",()=>{
+ assert.equal(imposterResult([2,2,1,2],2,4).caught,true);
+ assert.equal(imposterResult([1,0,1,0],1,4).caught,false);
+ assert.equal(imposterResult([0,1,2,3],0,4).caught,false);
+ assert.equal(imposterResult([-1,-1,-1],1,3).caught,false);
+});
+test("names must be distinct and nonblank; points only to current seat on deliberate wrong answer",()=>{
+ assert.equal(normalizeTrendingPlayers(["Аня","аня","Дима"]),null);
+ assert.equal(normalizeTrendingPlayers([" ","Миша","Дима"]),null);
+ assert.deepEqual(normalizeTrendingPlayers([" Аня ","Миша","Дима"]),["Аня","Миша","Дима"]);
+ assert.deepEqual(nextWrongScore([0,2,0],1,true),[0,3,0]);
+ assert.deepEqual(nextWrongScore([0,2,0],1,false),[0,2,0]);
+});

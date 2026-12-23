@@ -9,3 +9,14 @@
 .sv-media-error{display:flex;align-items:center;gap:8px;font-size:.85rem;line-height:1.4;padding:8px 0}
 .sv-media-error svg{flex:none}
 @media(prefers-reduced-motion:reduce){.sv-audio-art i{transition:none}}
+
+/* Player controls are rendered once, compactly in TUSNYA questions. */
+.tusnya-shell .sv-media-panel[data-compact=true]{padding:10px;display:grid;gap:7px;margin:6px 0}
+.tusnya-shell .sv-media-panel[data-compact=true] video{width:100%;height:auto;max-height:min(190px,32vh);object-fit:contain;background:#160c13;border-radius:12px}
+.tusnya-shell .sv-media-panel[data-compact=true] audio{display:none}
+.tusnya-shell .sv-media-panel[data-compact=true] .sv-audio-art{height:44px}
+.tusnya-shell .sv-media-panel[data-compact=true] .sv-audio-art i{max-height:34px}
+.tusnya-shell .sv-media-progress{display:flex;align-items:center;gap:9px;color:#edc8ba;font-size:11px;font-variant-numeric:tabular-nums}
+.tusnya-shell .sv-media-progress input[type=range]{width:100%;min-width:0;margin:0;height:24px;accent-color:#ffb47c;touch-action:pan-x}
+.tusnya-shell .sv-media-progress span{white-space:nowrap;flex:none}
+.tusnya-shell .sv-media-panel[data-compact=true] .sv-clue-player-actions button{min-height:44px;padding:8px 11px;margin:0}
