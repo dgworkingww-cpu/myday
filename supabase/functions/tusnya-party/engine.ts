@@ -1,7 +1,8 @@
 import {bank as legacyBank} from "./bank.ts";
 import {bankV9} from "./bank-v9.ts";
 import {bankV11} from "./bank-v11.ts";
-export const currentPartyBankRevision=11;
+import {bankV12} from "./bank-v12.ts";
+export const currentPartyBankRevision=12;
 export const games=["flag","sync","who","imposter","spy"] as const;
 export type Game=typeof games[number];
 export const moods=["party","memes","smart","spicy","mix"] as const;
@@ -25,7 +26,7 @@ export function secureRandom(){return crypto.getRandomValues(new Uint32Array(1))
 function pick(n:number,random:()=>number){return Math.min(n-1,Math.max(0,Math.floor(random()*n)));}
 function shuffle<T>(list:readonly T[],random:()=>number){const a=[...list];for(let i=a.length-1;i>0;i--){const j=pick(i+1,random);[a[i],a[j]]=[a[j],a[i]];}return a;}
 // Existing rooms store their selected deck indices. Never reinterpret them against a refreshed bank.
-const bankFor=(revision?:number)=>revision===undefined?legacyBank:revision===9?bankV9:revision===11?bankV11:fail("BANK_VERSION","Версия карточек недоступна.",409);
+const bankFor=(revision?:number)=>revision===undefined?legacyBank:revision===9?bankV9:revision===11?bankV11:revision===12?bankV12:fail("BANK_VERSION","Версия карточек недоступна.",409);
 function integer(value:unknown,lo:number,hi:number,fallback:number){return value===undefined?fallback:typeof value==="number"&&Number.isInteger(value)&&value>=lo&&value<=hi?value:fail("BAD_INPUT","Неверные параметры комнаты.",400);}
 export function readCreate(data:Record<string,unknown>):Create{
  if(!games.includes(data.game as Game))return fail("BAD_INPUT","Неизвестная игра.",400);
@@ -36,12 +37,12 @@ export function readCreate(data:Record<string,unknown>):Create{
  const name=clean(data.name)||"Ведущий";
  const max=integer(data.max,minPlayers(game),10,Math.max(4,minPlayers(game)));
  const total=integer(data.total,3,10,5);
- if(bankV11[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
+ if(bankV12[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
  return {game,mood,max,total,name};
 }
 export function createParty(actor:string,options:Create,random=secureRandom):PartyRoom{
  const {game,mood,max,total,name}=options;
- const pool=bankV11[game][mood];
+ const pool=bankV12[game][mood];
  return {game,mood,max,total,round:0,bankRevision:currentPartyBankRevision,phase:"lobby",players:[{actor,name,points:0,ready:true}],deck:shuffle(Array.from({length:pool.length},(_,i)=>i),random).slice(0,total),votes:[],deadline:null};
 }
 export function seatOf(room:PartyRoom,actor:string){return room.players.findIndex(p=>p.actor===actor);}

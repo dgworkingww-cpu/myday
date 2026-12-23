@@ -85,10 +85,11 @@ test("v6 adds fresh prompts to all mood banks and keeps mixed age gate",async()=
   assert.equal(moodPrompts(kind,"party").length,count);
   assert.equal(moodPrompts(kind,"smart").length,13);
   assert.equal(moodPrompts(kind,"spicy").length,13);
-  assert.equal(moodPrompts(kind,"mix").length,count+13);
+  assert.equal(moodPrompts(kind,"mix").length,count+moodPrompts(kind,"memes").length+13);
  }
  assert.equal(moodSpyPlaces("party").length,28);
  assert.equal(moodSpyPlaces("smart").length,12);
  assert.equal(moodSpyPlaces("spicy").length,12);
  assert.equal(moodSpyPlaces("memes").length,14);
+ assert.equal(moodSpyPlaces("mix").length,28+14+12);
 });

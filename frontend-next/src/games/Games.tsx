@@ -97,7 +97,7 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v9":"party-inline-2026",isTusnya()?localMood:undefined));
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v10":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");

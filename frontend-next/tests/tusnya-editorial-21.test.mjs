@@ -29,12 +29,12 @@ test('v9 local adult isolation, save restore, consent guard before mutation',()=
   const g=newGame("solo",["Игрок"],true,seed*127,30,"party-inline-v9",mood);assert.deepEqual(restore(g),g);const d=localDeck(g);assert.deepEqual(localDeck(restore(g)),d);
   for(const group of d.groups){if(Object.hasOwn(extension21,group.title)){assert.equal(mood,"hot");newThemes.add(group.title);}for(const q of group.clues)assert.ok(q.choices[q.answer]);}
  }assert.equal(newThemes.size,7);
- const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:21/);assert.match(index,/roomCatalog===21&&data\.editorialRevision!==21/);assert.match(index,/action==="join"&&tusnya&&roomCatalog===21&&current\.state\.rules\?\.pack==="dark"&&authSeat\(current\.state,actor\)<0&&data\.acceptedSpicy!==true/);assert.ok(index.indexOf('code:"SPICY_CONSENT"')<index.indexOf('const change=apply('));
+ const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:22/);assert.match(index,/roomCatalog===21&&data\.editorialRevision!==21/);assert.match(index,/action==="join"&&tusnya&&\(roomCatalog===21\|\|roomCatalog===22\)&&current\.state\.rules\?\.pack==="dark"&&authSeat\(current\.state,actor\)<0&&data\.acceptedSpicy!==true/);assert.ok(index.indexOf('code:"SPICY_CONSENT"')<index.indexOf('const change=apply('));
 });
 
-test('new public game entry points actually select catalog 21 and local v9, without changing MyDay',()=>{
+test('new public game entry points actually select catalog 22 and local v10, without changing MyDay',()=>{
  const local=fs.readFileSync(new URL('../src/games/Games.tsx',import.meta.url),'utf8');
  const online=fs.readFileSync(new URL('../src/games/Online.tsx',import.meta.url),'utf8');
- assert.match(local,/isTusnya\(\)\?"party-inline-v9":"party-inline-2026"/);
- assert.match(online,/editorialRevision:isTusnya\(\)\?21:undefined/);
+ assert.match(local,/isTusnya\(\)\?"party-inline-v10":"party-inline-2026"/);
+ assert.match(online,/editorialRevision:isTusnya\(\)\?22:undefined/);
 });
