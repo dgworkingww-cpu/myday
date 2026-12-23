@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {freshDeck,flagGroups,syncGroups,identityGroups,flagVotes,syncRound,identityScore,validFreshNames} from '../src/games/fresh-data.ts';
 const moods=["party","memes","smart","spicy"];
-test("three original decks have 40 different cards, ten per explicit mood and no spicy in mix",()=>{
+test("three original decks have enough distinct cards per mood and no spicy in mix",()=>{
  for(const bank of [flagGroups,syncGroups,identityGroups]){
   const all=moods.flatMap(m=>bank[m]);
-  assert.equal(all.length,40);assert.equal(new Set(all.map(JSON.stringify)).size,40);
-  for(const mood of moods){const deck=freshDeck(bank,mood);assert.equal(deck.length,10);assert.ok(deck.every(x=>bank[mood].includes(x)));}
-  const mix=freshDeck(bank,"mix");assert.equal(mix.length,30);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
+  const expected=bank===identityGroups?10:15;assert.equal(all.length,expected*4);assert.equal(new Set(all.map(JSON.stringify)).size,expected*4);
+  for(const mood of moods){const deck=freshDeck(bank,mood);assert.equal(deck.length,expected);assert.ok(deck.every(x=>bank[mood].includes(x)));}
+  const mix=freshDeck(bank,"mix");assert.equal(mix.length,expected*3);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
  }
  for(const card of Object.values(syncGroups).flat()){assert.equal(card.choices.length,3);assert.equal(new Set(card.choices).size,3)}
  const identity=Object.values(identityGroups).flat();assert.equal(new Set(identity.map(x=>x[0])).size,identity.length);

@@ -1,4 +1,6 @@
-import {bank} from "./bank.ts";
+import {bank as legacyBank} from "./bank.ts";
+import {bankV9} from "./bank-v9.ts";
+export const currentPartyBankRevision=9;
 export const games=["flag","sync","who","imposter","spy"] as const;
 export type Game=typeof games[number];
 export const moods=["party","memes","smart","spicy","mix"] as const;
@@ -7,7 +9,7 @@ export type Phase="lobby"|"discuss"|"vote"|"reveal"|"closed";
 type Player={actor:string;name:string;points:number;ready:boolean};
 type Result={counts:number[];winner:number|null;correct?:number|null;secret?:string;otherSecret?:string;roleSeat?:number|null;delta?:number[];caught?:boolean};
 type Card={prompt:string;choices:string[];roleSeat?:number;secret?:string;otherSecret?:string;details?:string[]};
-export type PartyRoom={game:Game;mood:Mood;phase:Phase;max:number;total:number;round:number;players:Player[];deck:number[];card?:Card;votes:(number|null)[];result?:Result;deadline:number|null};
+export type PartyRoom={game:Game;mood:Mood;phase:Phase;max:number;total:number;round:number;players:Player[];deck:number[];bankRevision?:number;card?:Card;votes:(number|null)[];result?:Result;deadline:number|null};
 export type Mutation={action:"join"|"ready"|"start"|"vote"|"reveal"|"next"|"close"|"kick"|"leave";target?:unknown;name?:unknown;choice?:unknown;ready?:unknown;round?:unknown;acceptedSpicy?:unknown};
 export type Create={game:Game;mood:Mood;name:string;max:number;total:number};
 export class PartyError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
@@ -21,6 +23,8 @@ export function generateCode(){return Array.from(crypto.getRandomValues(new Uint
 export function secureRandom(){return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;}
 function pick(n:number,random:()=>number){return Math.min(n-1,Math.max(0,Math.floor(random()*n)));}
 function shuffle<T>(list:readonly T[],random:()=>number){const a=[...list];for(let i=a.length-1;i>0;i--){const j=pick(i+1,random);[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Existing rooms store their selected deck indices. Never reinterpret them against a refreshed bank.
+const bankFor=(revision?:number)=>revision===undefined?legacyBank:revision===9?bankV9:fail("BANK_VERSION","Версия карточек недоступна.",409);
 function integer(value:unknown,lo:number,hi:number,fallback:number){return value===undefined?fallback:typeof value==="number"&&Number.isInteger(value)&&value>=lo&&value<=hi?value:fail("BAD_INPUT","Неверные параметры комнаты.",400);}
 export function readCreate(data:Record<string,unknown>):Create{
  if(!games.includes(data.game as Game))return fail("BAD_INPUT","Неизвестная игра.",400);
@@ -31,18 +35,19 @@ export function readCreate(data:Record<string,unknown>):Create{
  const name=clean(data.name)||"Ведущий";
  const max=integer(data.max,minPlayers(game),10,Math.max(4,minPlayers(game)));
  const total=integer(data.total,3,10,5);
- if(bank[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
+ if(bankV9[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
  return {game,mood,max,total,name};
 }
 export function createParty(actor:string,options:Create,random=secureRandom):PartyRoom{
  const {game,mood,max,total,name}=options;
- const pool=bank[game][mood];
- return {game,mood,max,total,round:0,phase:"lobby",players:[{actor,name,points:0,ready:true}],deck:shuffle(Array.from({length:pool.length},(_,i)=>i),random).slice(0,total),votes:[],deadline:null};
+ const pool=bankV9[game][mood];
+ return {game,mood,max,total,round:0,bankRevision:currentPartyBankRevision,phase:"lobby",players:[{actor,name,points:0,ready:true}],deck:shuffle(Array.from({length:pool.length},(_,i)=>i),random).slice(0,total),votes:[],deadline:null};
 }
 export function seatOf(room:PartyRoom,actor:string){return room.players.findIndex(p=>p.actor===actor);}
 function begin(room:PartyRoom,now:number,random:()=>number){
  const n=room.players.length,index=room.deck[room.round],names=room.players.map(p=>p.name);
  const {game,mood}=room;
+ const bank=bankFor(room.bankRevision);
  let card:Card;
  switch(game){
   case "flag":card={prompt:bank.flag[mood][index],choices:["Красный флаг","Зелёный флаг","Без разницы"]};break;
