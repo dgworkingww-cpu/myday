@@ -1,0 +1,11 @@
+import {writeFileSync} from "node:fs";
+import {PARTY_TOPIC_PILOT} from "../src/games/topics-v15/party-topic-pilot.ts";
+import {PARTY_TOPIC_BATCH_02} from "../src/games/topics-v15/party-topic-batch-02.ts";
+import {PARTY_TOPIC_BATCH_03} from "../src/games/topics-v15/party-topic-batch-03.ts";
+import {validateCatalog} from "../src/games/topics-v15/party-topic-engine.ts";
+import {PARTY_TOPIC_BATCH_04} from "../src/games/topics-v15/party-topic-batch-04.ts";
+const all=[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04];
+validateCatalog(all);
+const deck=all.filter(card=>card.game==="never");
+writeFileSync(new URL("../src/games/never-topic-v15.ts",import.meta.url),`// Generated from neutral editorial source catalog; only never prompt cards are public.\nimport type {TopicCard} from "./topics-v15/party-topic-engine.ts";\nexport const NEVER_TOPIC_V15:readonly TopicCard[]=${JSON.stringify(deck,null,2)};\n`);
+console.log("Never pilot deck size",deck.length);

@@ -1,3 +1,4 @@
+import EveningHub from "./games/EveningHub";
 import CompanyPanel from "./games/CompanyPanel";
 import React,{useEffect,useRef,useState} from "react";
 import ReactDOM from "react-dom/client";
@@ -40,8 +41,8 @@ document.addEventListener("dragstart",event=>{if(event.target instanceof HTMLIma
 type PartySection="spy"|"charades"|"who"|"truth"|"five"|"alias"|"never"|"lie";
 type TrendingSection="imposter"|"phone"|"wrong";
 type LocalSection=PartySection|TrendingSection|FreshGame|NewPartySection;
-type Section="home"|"svoyak"|LocalSection;
-type GameId=Exclude<Section,"home">;
+type Section="home"|"svoyak"|"evening"|LocalSection;
+type GameId=Exclude<Section,"home"|"evening">;
 const isNewGame=(game:Section):game is NewPartySection=>Object.prototype.hasOwnProperty.call(newPartyMeta,game);
 type OnlineSection="flag"|"sync"|"who"|"spy"|"imposter";
 const onlineSections:readonly OnlineSection[]=["flag","sync","who","spy","imposter"];
@@ -160,6 +161,7 @@ function Tusnya(){
     <div className="tusnya-hero-art">{seasonal&&<span className="tusnya-season-star" aria-hidden="true"><Snowflake size={23}/></span>}<img src={seasonal?brandArt:import.meta.env.BASE_URL+"tusnya/brand.webp"} alt={seasonal?"ТУСНЯ — новогодний дроп":"ТУСНЯ"} width={seasonal?1279:320} height={seasonal?720:320} fetchPriority="high"/></div>
    </section>
    <CompanyPanel/>
+   <article className="tusnya-feature"><div className="tusnya-feature-copy"><h3>Весь вечер</h3><p>Несколько игр по времени и настроению, разгон и возможность сменить скучную.</p></div><button type="button" className="tusnya-play" onClick={()=>setSection("evening")}>Собрать вечер<ArrowRight size={22}/></button></article>
    <details className="tusnya-catalog-preferences"><summary>Вид и порядок игр <span>{seasonal?"Новый год":"Обычный"} · {prefs.autoSort!==false?"Авто":"По списку"}</span></summary>
     <label><span><strong>Новогоднее оформление</strong><small>Снег, праздничные обложки и тема по умолчанию</small></span><input type="checkbox" checked={seasonal} onChange={e=>updatePrefs({...prefs,seasonal:e.target.checked})}/></label>
     <label><span><strong>Автосортировка</strong><small>После избранного — недавно сыгранные</small></span><input type="checkbox" checked={prefs.autoSort!==false} onChange={e=>updatePrefs({...prefs,autoSort:e.target.checked})}/></label>
@@ -181,7 +183,7 @@ function Tusnya(){
      </button><button type="button" className="tusnya-tile-favorite" aria-label={(liked?"Убрать из избранного: ":"В избранное: ")+x.name} aria-pressed={liked} onClick={()=>favorite(game)}><Heart size={19} fill={liked?"currentColor":"none"} aria-hidden="true"/></button></article>
     })}
    </div></section>}
-  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
+  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
   {section==="home"&&<footer className="tusnya-footer"><span>ТУСНЯ.</span> {seasonal?"С наступающим 2027!":"Хорошей игры!"}</footer>}
   </div>
   {askExit&&<div className="tusnya-exit-shade"><section className="tusnya-exit-dialog" role="dialog" aria-modal="true" aria-label="Все игры"><h2>Вернуться к играм?</h2><p>Свояк закроется на этом экране. Можно будет вернуться позже.</p><button type="button" ref={keepPlaying} className="tusnya-play" onClick={cancelExit}>Остаться в игре</button><button type="button" className="tusnya-exit-secondary" onClick={goHome}>В каталог игр</button></section></div>}
