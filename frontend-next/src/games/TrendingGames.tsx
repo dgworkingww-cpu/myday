@@ -1,3 +1,4 @@
+import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
 import {dealImposter,imposterGroups,imposterResult,normalizeTrendingPlayers,phoneGroups,trendingDeck,trendingMoodLabels,wrongGroups,nextWrongScore,type ImposterPair,type TrendingGame,type TrendingMood,type WrongCard} from "./trending-data";
@@ -29,10 +30,10 @@ function Handoff({name,index,total,onNext,detail="Остальные, отвер
  return <Stage scene="handoff" sceneKey={String(index)} label={`ИГРОК ${index+1} ИЗ ${total}`} title={`Телефон к ${name}`} detail={detail}><PlayerToken name={name} index={index} status="Твой ход" active/><div className="tg-private tg-card-back" aria-hidden="true"><div className="tg-card-glyph"><EyeOff size={36}/><small>СЕКРЕТНО</small></div></div><Btn onClick={onNext}><Eye size={18}/> Мне можно смотреть</Btn></Stage>;
 }
 function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
- const valid=normalizeTrendingPlayers(names);
+ const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  return <section className="tg-panel"><div className="tg-label"><Users size={17}/> Игроки <span>{names.length}/10</span></div>
   {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} onChange={e=>setNames(names.map((x,j)=>j===i?e.target.value:x))}/>{names.length>3&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
-  {names.length<10&&<Btn secondary onClick={()=>{let i=names.length+1;while(names.includes(`Игрок ${i}`))i++;setNames([...names,`Игрок ${i}`])}}>＋ Добавить игрока</Btn>}
+  {names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
   {!valid&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
  </section>;
 }
@@ -97,8 +98,8 @@ function Wrong({names,mood,start,end,returnSetup}:GameProps){
  return <Stage scene="recap" label="БЛИЦ ЗАКОНЧЕН" title="Кто мастер неправильных ответов?"><SummaryHero icon="🏆" title="Финальное табло" detail="Баллы за заведомо неверные ответы"/><ScoreList names={names} scores={scores}/><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
 export default function TrendingGames({game,onBack,mood="party"}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood}){
- const [names,setNames]=useState(["Игрок 1","Игрок 2","Игрок 3","Игрок 4"]),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
- const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"party";const valid=normalizeTrendingPlayers(names);
+ const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
+ const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"party";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  const backButton=useRef<HTMLButtonElement>(null),keepButton=useRef<HTMLButtonElement>(null);
  const start=()=>setRunning(true),end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);};
  const cancelExit=()=>{setExit(false);requestAnimationFrame(()=>backButton.current?.focus());};
@@ -107,7 +108,7 @@ export default function TrendingGames({game,onBack,mood="party"}:{game:TrendingG
  const props=gameNames?{names:gameNames,mood:fixedMood,start,end,returnSetup}:null;
  return <section className="tg-root" data-game={game} aria-label={title.title}><div className="tg-content" inert={exit}><header className="tg-header"><button type="button" ref={backButton} onClick={()=>running?setExit(true):onBack()} aria-label="Все игры"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[fixedMood]}</span></header>
   <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 3–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={import.meta.env.BASE_URL+`tusnya/games/${game}.webp`} width={76} height={76} alt="" onError={e=>{e.currentTarget.style.display="none"}}/></div><p>{title.sub}</p></div>
-  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/><Btn onClick={()=>{if(!valid)return;setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
+  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/><Btn onClick={()=>{if(!valid)return;saveCompany(valid);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
  </div>{exit&&<div className="tg-shade"><div className="tg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><button type="button" ref={keepButton} className="tg-primary" onClick={cancelExit}>Продолжить игру</button><Btn secondary onClick={onBack}>Выйти из партии</Btn></div></div>}
  </section>;
 }

@@ -1,0 +1,17 @@
+.company-panel{border-radius:20px;border:1px solid #884756;background:linear-gradient(145deg,#512537,#301623);color:#fff3e9;padding:12px;min-width:0;margin:10px 0}
+.company-heading,.company-panel summary{display:flex;align-items:center;text-align:left;width:100%;gap:10px;color:#ffe0cb;border:0;background:transparent;padding:3px;cursor:pointer;font:inherit;list-style:none}
+.company-heading>span,.company-panel summary>span{display:grid;gap:4px;flex:1;min-width:0}
+.company-heading strong,.company-panel summary strong{font-size:16px;color:#fff4ea}
+.company-heading small,.company-panel summary small{color:#e4b7a9;font-size:12px;overflow-wrap:anywhere;line-height:1.35}
+.company-body,.company-editor{display:grid;gap:9px;margin-top:12px;min-width:0}
+.company-body p,.company-team-list p,.company-teams p{font-size:12px;color:#f1c7b5;line-height:1.4;margin:0}
+.company-count{display:flex;justify-content:space-between;font-size:13px;color:#ffe0cb}
+.company-name{display:flex;align-items:center;gap:7px;min-width:0}
+.company-name>span{width:26px;flex:0 0 26px;color:#f8bf99;text-align:center}
+.company-name input{flex:1;min-width:0;width:100%;padding:10px;min-height:44px;background:#281421;color:#fff2e8;border:1px solid #9a505b;border-radius:12px;font:inherit;font-size:16px}
+.company-name button,.company-action,.company-save{touch-action:manipulation;cursor:pointer;font:inherit;min-height:43px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:12px;border:1px solid #9f5560;background:#552536;color:#ffe3d4;padding:8px 10px}
+.company-name button{flex:0 0 42px}
+.company-save{background:#ff985e;color:#32101b;font-weight:800;border-color:#ffc18a}
+.company-save:disabled{opacity:.5;cursor:default}
+.company-team-list{display:grid;gap:5px;margin:9px 0 0}
+.company-panel summary::-webkit-details-marker{display:none}

@@ -5,15 +5,14 @@ import {flagGroups,syncGroups,identityGroups,freshDeck,flagVotes,syncRound,ident
 import {trendingMoodLabels} from "./trending-data";
 import "./trending-games.css";
 import "./fresh-games.css";
+import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
 
 const meta:Record<FreshGame,{title:string;sub:string;rules:string}>={
  flag:{title:"Красный флаг",sub:"Красный, зелёный или вообще без разницы?",rules:"Прочитайте ситуацию. Каждый тайно голосует. Потом увидите общие итоги — правильного ответа нет. Кто хочет, объясняет свою позицию. Любой вопрос можно пропустить."},
  sync:{title:"На одной волне",sub:"Сможете выбрать одно и то же без подсказок?",rules:"Каждый тайно выбирает ответ на один вопрос. После голосования все ответы открываются. За каждого с таким же ответом — один балл. Можно пропустить любой вопрос."},
  identity:{title:"Кто я?",sub:"Вся компания знает, кто ты. Кроме тебя.",rules:"Угадывающий смотрит в сторону, пока остальные читают карточку. Затем задаёт вопросы, на которые отвечают «да» или «нет». Успел назвать себя — балл. Пропуск без штрафа."},
 };
-const rosterKey="tusnya:fresh-roster:v1";
-const defaults=["Игрок 1","Игрок 2","Игрок 3","Игрок 4"];
-function namesFromStorage(){try{const x=JSON.parse(localStorage.getItem(rosterKey)??"null");return Array.isArray(x)&&x.every(s=>typeof s==="string")&&validFreshNames(x)?x:defaults;}catch{return defaults;}}
+const namesFromStorage=()=>rosterForGame(2,3);
 
 function Btn({children,onClick,disabled=false,secondary=false}:{children:ReactNode;onClick:()=>void;disabled?:boolean;secondary?:boolean}){
  return <button type="button" className={secondary?"tg-secondary":"tg-primary"} disabled={disabled} onClick={onClick}>{children}</button>;
@@ -48,8 +47,8 @@ function Handoff({name,index,total,onNext,detail="Остальные, отвер
 function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
  return <section className="tg-panel"><div className="tg-label"><Users size={17}/> Игроки <span>{names.length}/10</span></div>
   {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} onChange={e=>setNames(names.map((x,j)=>j===i?e.target.value:x))}/>{names.length>2&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
-  {names.length<10&&<Btn secondary onClick={()=>{let i=names.length+1;while(names.includes(`Игрок ${i}`))i++;setNames([...names,`Игрок ${i}`])}}>＋ Добавить игрока</Btn>}
-  {!validFreshNames(names)&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
+  {names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
+  {!(validFreshNames(names)?normalizeCompany(names):null)&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
  </section>;
 }
 function ScoreList({names,scores}:{names:string[];scores:number[]}){
@@ -109,10 +108,10 @@ function Identity({names,mood,rounds,duration,start,stop,returnSetup}:SharedProp
 }
 export default function FreshGames({game,onBack}:{game:FreshGame;onBack:()=>void}){
  const [names,setNames]=useState<string[]>(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>("party"),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
- const title=meta[game];const valid=validFreshNames(names);const maxRounds=Math.max(1,Math.min(3,Math.floor((mood==="mix"?30:10)/names.length)));
+ const title=meta[game];const valid=(validFreshNames(names)?normalizeCompany(names):null);const maxRounds=Math.max(1,Math.min(3,Math.floor((mood==="mix"?30:10)/names.length)));
  const dialog=useRef<HTMLDialogElement>(null);
  const start=()=>setRunning(true),stop=()=>setRunning(false),returnSetup=()=>{setRunning(false);setRoster(null);};
- const begin=()=>{if(!valid)return;try{localStorage.setItem(rosterKey,JSON.stringify(valid))}catch{}setRounds(r=>Math.min(r,maxRounds));setRoster(valid);start()};
+ const begin=()=>{if(!valid)return;saveCompany(valid);setRounds(r=>Math.min(r,maxRounds));setRoster(valid);start()};
  const props=roster?{names:roster,mood,rounds:game==="identity"?Math.min(rounds,maxRounds):count,duration,start,stop,returnSetup}:null;
  return <section className="tg-root fg-root" data-game={game} aria-label={title.title}><header className="tg-header"><button type="button" onClick={()=>running?dialog.current?.showModal():onBack()} aria-label="Назад"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[mood]}</span></header>
   <dialog ref={dialog} className="fg-exit" onCancel={e=>{e.preventDefault();dialog.current?.close();}} aria-label="Выйти из партии"><div className="tg-dialog"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><Btn onClick={()=>dialog.current?.close()}>Продолжить игру</Btn><Btn secondary onClick={onBack}>Выйти в каталог</Btn></div></dialog>

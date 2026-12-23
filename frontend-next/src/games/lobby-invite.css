@@ -1,0 +1,12 @@
+.lobby-invite{margin:12px 0;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.045);overflow:hidden}
+.lobby-invite summary{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;list-style:none;font-weight:700;min-height:44px}
+.lobby-invite summary::-webkit-details-marker{display:none}
+.lobby-invite summary::after{content:"+";margin-left:auto;font-size:20px;color:#ffad77}.lobby-invite[open] summary::after{content:"−"}
+.lobby-invite summary small{display:block;color:#bfa5ad;font-size:12px;font-weight:500;margin-top:3px}
+.lobby-invite-body{text-align:center;padding:0 12px 14px;display:grid;gap:10px;justify-items:center}
+.lobby-invite-qr{display:block;width:min(220px,100%);height:auto;aspect-ratio:1;border-radius:10px;background:white}
+.lobby-invite-code{font-variant-numeric:tabular-nums;letter-spacing:.18em;font-size:22px}
+.lobby-invite-body p{margin:0;font-size:13px;line-height:1.45;color:#d4bdc7}
+.lobby-invite-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+.lobby-invite-actions button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(255,255,255,.18);background:#46222e;color:#fff4ed;border-radius:12px;font:inherit;font-size:12px;font-weight:700;padding:5px}
+.lobby-invite-body a{font-size:13px;color:#ffbd94;text-decoration:underline;padding:8px}

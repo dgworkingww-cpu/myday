@@ -5,6 +5,8 @@ import PlayerBoard from "./PlayerBoard";
 import { SceneFormat } from "./SvoyakScene";
 import PrivateMedia from "./PrivateMedia";
 import {gameKey,isTusnya} from "./game-brand";
+import {companyTeamNames,nextPlayerName,normalizeCompany,readCompany,rosterForGame,saveCompany} from "./sessionRoster";
+import {TeamCompany} from "./CompanyPanel";
 import "./tusnya-svoyak-show.css";
 import { ClueArt } from "./ClueArt";
 import { localDeck } from "./local-youth";
@@ -30,13 +32,15 @@ const specialMeta={
  mystery:{tag:"КОТ В МЕШКЕ",title:"Вопрос с подвохом",detail:"Тема откроется только после выбора отвечающего."},
 };
 
-export default function Games(){
+export default function Games({inviteCode}:{inviteCode?:string}={}){
+ const [incomingCode,setIncomingCode]=useState(inviteCode);
  const [game,setGame]=useState<Game|null>(initial);
- const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">("lobby");
- const [mode,setMode]=useState<Mode>("solo");
+ const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">(()=>isTusnya()&&incomingCode?"online":"lobby");
+ const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
  const [mood,setMood]=useState<Mood>("party");
- const [size,setSize]=useState(2);
- const [teamNames,setTeamNames]=useState(namesDefault);
+ const [company,setCompany]=useState(()=>rosterForGame(2,2));
+ const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
+ const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
  const [timer,setTimer]=useState(true);
  const [answerSeconds,setAnswerSeconds]=useState(30);
  const [now,setNow]=useState(Date.now);
@@ -85,15 +89,20 @@ export default function Games(){
   if(phase==="special"&&game)setChosen((game.active+1)%game.teams.length);
  },[phase,game?.active,turn?.id,game?.finalIndex]);
 
+ const validCompany=!isTusnya()||mode!=="party"||!!normalizeCompany(company)&&teamNames.slice(0,size).every(n=>n.trim())&&new Set(teamNames.slice(0,size).map(n=>n.trim().slice(0,22).toLocaleLowerCase("ru"))).size===size;
+ function updateCompany(names:string[],teamCount=size){const next=[...names];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
+ function changeSize(n:number){setSize(n);if(isTusnya())updateCompany(company,n);}
  function start(){
+  if(!validCompany)return;
+  if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v7":"party-inline-2026",isTusnya()?localMood:undefined));
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v9":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);if(isTusnya())setMood("party");setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood("party");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -101,7 +110,7 @@ export default function Games(){
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
  </details>;
  if(view==="private")return <PrivateMedia onBack={()=>setView("lobby")}/>;
- if(view==="online")return <Online onBack={()=>setView("lobby")}/>;
+ if(view==="online")return <Online inviteCode={incomingCode} onBack={()=>{setIncomingCode(undefined);setView("lobby");}}/>;
  if(view==="lobby")return <div className="games-zone sv-studio">
   <article className="game-card studio-cover">
    <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>03<span> / СЕЗОН</span></strong></div>
@@ -129,15 +138,16 @@ export default function Games(){
     <button type="button" aria-pressed={mode==="party"} onClick={()=>setMode("party")}><Users size={20} aria-hidden="true"/><strong>Компания</strong><small>На одном телефоне</small></button>
    </div>
    {mode==="party"&&<div className="game-teams">
-    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>setSize(n)}>{n}</button>)}</div></fieldset>
-    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>setTeamNames(ns=>ns.map((s,j)=>j===i?e.target.value:s))} maxLength={22} placeholder={namesDefault[i]}/></label>)}
+    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>changeSize(n)}>{n}</button>)}</div></fieldset>
+    {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
+    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
    </div>}
    {isTusnya()&&<MoodCards value={mood} onChange={setMood} choices={["party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
    <VoiceControls voice={voice}/>
    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
    {confirmReset&&<><p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>{isTusnya()&&<button type="button" className="game-ghost" onClick={()=>{setConfirmReset(false);setNow(Date.now());setView("game");}}>Нет, продолжить старую</button>}</>}
-   <button className="game-primary" type="submit">{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
+   <button className="game-primary" type="submit" disabled={!validCompany}>{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
   </section>
   {rules}
  </form>;

@@ -12,6 +12,7 @@ import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./F
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia, type ClueMediaSource } from "./ClueMedia";
 import PlayerBoard from "./PlayerBoard";
+import LobbyInvite from "./LobbyInvite";
 import CluePhoto from "./CluePhoto";
 import {legacyVisualPhoto,legacyPromptPhoto,tusnyaCluePrompt} from "./legacy-visual";
 import { RoundRecap, SceneFormat } from "./SvoyakScene";
@@ -23,7 +24,7 @@ type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answ
  question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
 type Reply={room?:State;error?:string;code?:string};
-type Params=Record<string,string|number|ArenaRules>;
+type Params=Record<string,string|number|boolean|ArenaRules>;
 const prices=[100,200,300,400];
 const re=/^[A-HJ-NP-Z2-9]{6}$/;
 function storage(){return isTusnya()?tusnyaOnlineKey(getTelegramWebApp()?.initDataUnsafe?.user?.id):getLocalProfileKey()+":svoyak-online";}
@@ -34,7 +35,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?19:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?21:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -43,9 +44,9 @@ async function post(action:string,data:Params,signal:AbortSignal){
 }
 const fmt=(n:number)=>n<0?"−"+Math.abs(n):String(n);
 const photoUrl=(file:string)=>new URL(import.meta.env.BASE_URL+"svoyak/"+file,window.location.origin).href;
-export default function Online({onBack}:{onBack:()=>void}){
+export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:string}){
  const [room,setRoom]=useState<State|null>(null);
- const [code,setCode]=useState(()=>read());
+ const [code,setCode]=useState(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?inviteCode:read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
  const ruleKey=storage()+(isTusnya()?":party-rules-v4":":party-rules");
@@ -66,7 +67,8 @@ export default function Online({onBack}:{onBack:()=>void}){
  const [modifierTarget,setModifierTarget]=useState<number|undefined>(undefined);
  const [bid,setBid]=useState("");
  const [leaveConfirm,setLeaveConfirm]=useState(false);
- const [preview,setPreview]=useState<"create"|"join">("create");
+ const [preview,setPreview]=useState<"create"|"join">(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?"join":"create");
+ const [acceptedSpicy,setAcceptedSpicy]=useState(false);
  const [photoError,setPhotoError]=useState(false);
  const active=useRef<string|null>(null),offset=useRef(0),lastClock=useRef(-1),seq=useRef(0),busy=useRef(false);
  const request=useRef<AbortController|null>(null);
@@ -157,10 +159,10 @@ export default function Online({onBack}:{onBack:()=>void}){
   <a className="online-link" href={"https://t.me/"+gameBot()} target="_blank" rel="noreferrer">Открыть @{gameBot()} <ChevronRight size={17}/></a>
  </div></section>;
  if(!room)return <section className="games-zone sv-studio">{back}
-  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code}));}}>
+  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code,...(isTusnya()?{acceptedSpicy}:{})}));}}>
    <div className="studio-banner"><span><Radio size={14}/> СВОЯК · ОНЛАЙН</span><strong>01<span> / СТУДИЯ</span></strong></div>{title("Каждый со своего телефона")}
    <p>Один создаёт комнату. Остальные заходят по коду.</p>
-   {isTusnya()&&re.test(code)&&preview!=="join"&&<button type="button" className="game-ghost tusnya-resume" disabled={pending} onClick={()=>void act("join",{code,name})}><DoorOpen size={18}/> Вернуться в свою комнату · {code}</button>}
+   {isTusnya()&&re.test(code)&&preview!=="join"&&<button type="button" className="game-ghost tusnya-resume" disabled={pending} onClick={()=>void act("join",{code,name,...(isTusnya()?{acceptedSpicy}:{})})}><DoorOpen size={18}/> Вернуться в свою комнату · {code}</button>}
    {!isTusnya()&&<VoiceControls voice={voice}/>}
    <div className="game-modes" role="group" aria-label="Подключение">
     <button type="button" aria-pressed={preview==="create"} onClick={()=>setPreview("create")}><Gamepad2 size={20}/><strong>Создать</strong><small>Новая комната</small></button>
@@ -169,10 +171,11 @@ export default function Online({onBack}:{onBack:()=>void}){
    <label className="game-stake">Имя в игре<input autoComplete="nickname" maxLength={22} placeholder="Как тебя звать?" value={name} onChange={e=>setName(e.target.value)}/></label>
    {preview==="create"?<RoomRules rules={rules} setRules={setRules} max={max} setMax={setMax}/>:
     <label className="game-stake">Код комнаты<input className="online-code-input" autoCapitalize="characters" spellCheck={false} autoCorrect="off" value={code} placeholder="K7PT5M" onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6))}/></label>}
+   {isTusnya()&&preview==="join"&&<label className="game-stake" style={{display:"flex",alignItems:"center",gap:10}}><input type="checkbox" checked={acceptedSpicy} onChange={e=>setAcceptedSpicy(e.target.checked)} style={{width:22,height:22,flexShrink:0}}/> Мне 18+, согласен на жёсткие темы, если выбраны</label>}
    {isTusnya()&&preview==="create"&&<details className="studio-details tusnya-voice-settings"><summary>Голос ведущего <ChevronRight size={16}/></summary><VoiceControls voice={voice}/></details>}
    {err}
    <button type="submit" className={"game-primary"+(isTusnya()?" tusnya-room-submit":"")} disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
-   {!isTusnya()&&preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name})}>Вернуться в {code}</button>}
+   {!isTusnya()&&preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name,...(isTusnya()?{acceptedSpicy}:{})})}>Вернуться в {code}</button>}
   </form><HowTo/></section>;
 
  const me=room.players[room.me];
@@ -232,6 +235,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    <div className="game-kicker"><Users size={15}/> ОЖИДАНИЕ ИГРОКОВ · {room.players.length}/{room.max}</div>
    {title("Собираем компанию")}<p>Отправь код друзьям. Им нужно открыть «Онлайн с друзьями» и нажать «Войти».</p>
    <div className="online-code" aria-label="Код комнаты">{room.code}</div>
+   {isTusnya()&&<LobbyInvite game="svoyak" code={room.code}/>}
    <button type="button" className="game-ghost" onClick={()=>void copy()}><Copy size={17}/> {isTusnya()?"Пригласить друзей · копировать код":"Скопировать приглашение"}</button>
    <RuleHints rules={room.rules} people={room.max}/>{roster}
    {room.players.length<room.max&&<div className="sv-waitline"><Users size={15} aria-hidden="true"/>Свободно мест: {room.max-room.players.length}</div>}

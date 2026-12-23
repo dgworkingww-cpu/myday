@@ -6,7 +6,7 @@ const moods:ReadonlyArray<{id:Mood;name:string;description:string}>=[
  {id:"party",name:"Тусовка",description:"Угар, друзья, ситуации"},
  {id:"memes",name:"Мемы",description:"Лента, стримы, интернет"},
  {id:"smart",name:"Умное",description:"Логика и неожиданные факты"},
- {id:"spicy",name:"Горячее · 18+",description:"Флирт, свидания, отношения"},
+ {id:"spicy",name:"Горячее · 18+",description:"Мат, дерзость и неудобные вопросы"},
  {id:"mix",name:"Случайный микс",description:"Перемешать без 18+"},
 ];
 export default function MoodCards({value,onChange,label="Настроение компании",choices}:{value:Mood;onChange:(mood:Mood)=>void;label?:string;choices?:readonly Mood[]}){
@@ -20,6 +20,6 @@ export default function MoodCards({value,onChange,label="Настроение к
      {value===m.id&&<span className="tusnya-mood-check" aria-hidden="true"><Check size={14} strokeWidth={3}/></span>}
     </button>)}
   </div>
-  {value==="spicy"&&<p className="tusnya-mood-note" role="status">Для совершеннолетней компании. Любое задание можно пропустить.</p>}
+  {value==="spicy"&&<p className="tusnya-mood-note" role="status">Только для совершеннолетней компании: чёрный юмор, мат и пошлые шутки. Любое задание можно пропустить.</p>}
  </fieldset>;
 }
