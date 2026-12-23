@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import ReactDOM from "react-dom/client";
-import {ArrowLeft,ArrowRight,Gamepad2,Radio,Users,Zap} from "lucide-react";
+import {ArrowLeft,ArrowRight,Gamepad2,MessageCircle,Puzzle,Radio,Sparkles,Timer,Users,Zap} from "lucide-react";
 import Games from "./games/Games";
 import PartyGames from "./games/PartyGames";
 import TrendingGames from "./games/TrendingGames";
@@ -53,11 +53,11 @@ const gameArt:Record<LocalSection,GameInfo>={
  wrong:{people:"3–10",name:"Ответь неправильно",desc:"Знакомый вопрос. Нельзя дать правильный ответ!",tag:"Блиц"},
 };
 type GameCategory="all"|"new"|"talk"|"speed"|"guess";
-const categories:ReadonlyArray<{id:Exclude<GameCategory,"all">;label:string;games:readonly LocalSection[]}>= [
- {id:"new",label:"Новинки",games:["flag","sync","identity"]},
- {id:"talk",label:"Общение и блеф",games:["truth","never","who","lie","spy","imposter"]},
- {id:"speed",label:"Быстрые раунды",games:["five","wrong"]},
- {id:"guess",label:"Слова и пантомима",games:["alias","charades","phone"]},
+const categories:ReadonlyArray<{id:Exclude<GameCategory,"all">;label:string;hint:string;icon:typeof Sparkles;games:readonly LocalSection[]}>= [
+ {id:"new",label:"Новинки",hint:"Свежие поводы для споров",icon:Sparkles,games:["flag","sync","identity"]},
+ {id:"talk",label:"Общение и блеф",hint:"Открой друзей с другой стороны",icon:MessageCircle,games:["truth","never","who","lie","spy","imposter"]},
+ {id:"speed",label:"Быстрые раунды",hint:"Думать некогда — отвечай",icon:Timer,games:["five","wrong"]},
+ {id:"guess",label:"Слова и пантомима",hint:"Объясняй, показывай, угадывай",icon:Puzzle,games:["alias","charades","phone"]},
 ];
 const gameImage=(game:LocalSection|"svoyak")=>import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
 
@@ -70,43 +70,54 @@ class GameGuard extends React.Component<{children:React.ReactNode;onBack:()=>voi
 }
 function Tusnya(){
  const [section,setSection]=useState<Section>("home"),[askExit,setAskExit]=useState(false),[trendMood,setTrendMood]=useState<Mood>("party"),[trendReady,setTrendReady]=useState(false),[catalogFilter,setCatalogFilter]=useState<GameCategory>("all");
- const keepPlaying=useRef<HTMLButtonElement>(null),allGames=useRef<HTMLButtonElement>(null);
+ const keepPlaying=useRef<HTMLButtonElement>(null),allGames=useRef<HTMLButtonElement>(null),catalog=useRef<HTMLDivElement>(null);
+ const visibleCategories=categories.filter(c=>catalogFilter==="all"||catalogFilter===c.id);
+ const visibleGames=visibleCategories.reduce((count,c)=>count+c.games.length,0);
  const localGame=section!=="home"&&section!=="svoyak";
  const chooseGame=(game:LocalSection)=>{setTrendReady(false);setTrendMood("party");setSection(game);};
  const requestHome=()=>{if(section==="svoyak")setAskExit(true);};
  const cancelExit=()=>{setAskExit(false);requestAnimationFrame(()=>allGames.current?.focus());};
  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});setAskExit(false);},[section,trendReady]);
+ // Only cards that enter the viewport receive a short, one-shot reveal.
+ // They stay visible without JS/IntersectionObserver and under reduced motion.
+ useEffect(()=>{
+  if(section!=="home"||!catalog.current||typeof IntersectionObserver!=="function"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.setAttribute("data-revealed","true");observer.unobserve(entry.target);}}},{threshold:0.14});
+  catalog.current.querySelectorAll(".tusnya-game-tile:not([data-revealed])").forEach(tile=>observer.observe(tile));
+  return ()=>observer.disconnect();
+ },[section,catalogFilter]);
  useEffect(()=>{if(!askExit)return;keepPlaying.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();cancelExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
  return <main className="tusnya-shell app-shell" data-prism-motion="on" data-section={section}>
   <div inert={askExit}>
   {!localGame&&<header className="tusnya-top">
    <button type="button" className="tusnya-brand" onClick={requestHome} aria-label="ТУСНЯ — все игры"><span className="tusnya-mark"><Zap size={23} strokeWidth={2.9} fill="currentColor"/></span><strong>ТУСНЯ<span>.</span></strong></button>
-   {section==="home"?<span className="tusnya-version"><i/> PARTY MODE</span>:<button type="button" ref={allGames} className="tusnya-return" onClick={requestHome}><ArrowLeft size={17}/> Все игры</button>}
+   {section==="home"?<span className="tusnya-version"><i/> ВРЕМЯ ИГРАТЬ</span>:<button type="button" ref={allGames} className="tusnya-return" onClick={requestHome}><ArrowLeft size={17}/> Все игры</button>}
   </header>}
-  {section==="home"?<div className="tusnya-home" key="home">
+  {section==="home"?<div className="tusnya-home" key="home" ref={catalog}>
    <section className="tusnya-hero">
     <div className="tusnya-hero-copy">
      <div className="tusnya-overline"><Radio size={14}/> ТВОЯ КОМПАНИЯ. ТВОИ ПРАВИЛА.</div>
      <h1>Вечер<br/>будет<br/>громким<span>.</span></h1>
-     <p>Зови своих. Выбирай игру и начинай.</p>
+     <p>15 игр для компании. Выбирай, зови друзей и начинай.</p>
     </div>
     <div className="tusnya-hero-art"><img src={brandArt} alt="ТУСНЯ в оранжево-бордовых тонах" width={640} height={640} fetchPriority="high"/></div>
    </section>
-   <div className="tusnya-section-heading"><h2>Выбирай игру</h2><span>15 ИГР</span></div>
+   <div className="tusnya-section-heading tusnya-catalog-title"><h2>Выбирай игру</h2><span>15 ИГР</span></div>
    <article className="tusnya-feature">
-    <div className="tusnya-feature-art" aria-hidden="true"><img src={gameImage("svoyak")} alt="" width={320} height={320}/></div>
+    <div className="tusnya-feature-art" aria-hidden="true"><span className="tusnya-ticket-edge"/><img src={gameImage("svoyak")} alt="" width={320} height={320}/></div>
     <div className="tusnya-feature-meta"><strong><Gamepad2 size={16}/> ГЛАВНАЯ ИГРА</strong><span>2–4 человека</span></div>
-    <h3>Свояк</h3><p>Мемы, треки, видео. Онлайн — 3 раунда и финал. На одном телефоне — табло из 30 вопросов.</p>
+    <div className="tusnya-feature-copy"><h3>Свояк</h3><p>Мемы, треки, видео. Онлайн — 3 раунда и финал. На одном телефоне — табло из 30 вопросов.</p></div>
     <button type="button" className="tusnya-play" aria-label="Открыть Свояк" onClick={()=>setSection("svoyak")}>Играть в Свояк<ArrowRight size={22}/></button>
     <div className="tusnya-tags"><span><Users size={15}/> Онлайн</span><span>На одном телефоне</span></div>
    </article>
-   <fieldset className="tusnya-filters"><legend>Что хочется сейчас?</legend><div className="tusnya-filter-list">{([{id:"all",label:"Все игры"},...categories] as const).map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>setCatalogFilter(c.id)}>{c.label}</button>)}</div></fieldset>
-   {categories.filter(c=>catalogFilter==="all"||catalogFilter===c.id).map(category=><section key={category.id} className="tusnya-catalog-group" aria-label={category.label}><div className="tusnya-section-heading"><h3>{category.label}</h3><span>{category.games.length} {category.games.length>=5?"ИГР":"ИГРЫ"}</span></div><div className="tusnya-party-grid">
+   <fieldset className="tusnya-filters"><legend>Что хочется сейчас?</legend><div className="tusnya-filter-list">{([{id:"all",label:"Все игры",icon:Gamepad2},...categories] as const).map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>setCatalogFilter(c.id)}><c.icon size={14} aria-hidden="true"/>{c.label}</button>)}</div></fieldset>
+   <p className="tusnya-catalog-status" role="status">{catalogFilter==="all"?"В подборках":"В подборке"} <b>{visibleGames}</b> {visibleGames===2||visibleGames===3?"игры":"игр"}</p>
+   {visibleCategories.map(category=><section key={category.id} data-category={category.id} className="tusnya-catalog-group" aria-label={category.label}><div className="tusnya-section-heading"><span className="tusnya-category-icon" aria-hidden="true"><category.icon size={19}/></span><div className="tusnya-group-heading-copy"><h3>{category.label}</h3><p>{category.hint}</p></div><span className="tusnya-group-count">{category.games.length} {category.games.length>=5?"ИГР":"ИГРЫ"}</span></div><div className="tusnya-party-grid">
     {category.games.map(game=>{
      const x=gameArt[game];
      return <button type="button" className="tusnya-game-tile" aria-label={"Играть в "+x.name} data-game={game} key={game} onClick={()=>chooseGame(game)}>
-      <div className="tusnya-tile-cover"><img src={gameImage(game)} loading="lazy" decoding="async" width={320} height={320} alt=""/><span className="tusnya-tile-arrow" aria-hidden="true"><ArrowRight size={19}/></span></div>
-      <div className="tusnya-tile-content"><small>{x.tag}</small><h3>{x.name}</h3><p>{x.desc}</p><span className="tusnya-local"><Users size={13}/> {x.people??"3–10"} · Один телефон</span></div>
+      <div className="tusnya-tile-cover"><img src={gameImage(game)} loading="lazy" decoding="async" width={320} height={320} alt=""/>{category.id==="new"&&<span className="tusnya-tile-new">НОВОЕ</span>}<span className="tusnya-tile-arrow" aria-hidden="true"><ArrowRight size={19}/></span></div>
+      <div className="tusnya-tile-content"><small>{x.tag.replace(/^Новое · /,"")}</small><h4>{x.name}</h4><p>{x.desc}</p><span className="tusnya-local"><Users size={13}/> {x.people??"3–10"} · Один телефон</span></div>
      </button>
     })}
    </div></section>)}
