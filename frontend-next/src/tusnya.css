@@ -151,3 +151,32 @@
 .tusnya-shell .sv-final-score>span[data-swing=down]{color:#ffb5a2}
 .tusnya-shell .online-photo a,.tusnya-shell .arena-hybrid figcaption,.tusnya-shell .online-link{color:#ffcb98}
 .tusnya-shell .arena-hybrid-modal::backdrop{background:#220c16e0}
+/* Illustrated nine-game collection. Artwork is original and shares the avatar palette. */
+.tusnya-feature{background:radial-gradient(ellipse at 98% 0%,#e6783e55,transparent 58%),linear-gradient(145deg,#77313a,#3f1926 78%)}
+.tusnya-feature-art{z-index:-1;right:5px;top:31px;width:43%;height:auto;transform:none;filter:none}
+.tusnya-feature-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;border:1px solid #ffc89b4a;box-shadow:0 10px 24px #27091280;transform:rotate(8deg);mask-image:linear-gradient(135deg,#000 76%,transparent)}
+.tusnya-feature h3{text-shadow:0 4px 20px #2c091b7c}
+.tusnya-feature p{max-width:min(23ch,60%)}
+.tusnya-party-grid{gap:12px}
+.tusnya-game-tile,.tusnya-game-tile:last-child{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;grid-column:auto;gap:0;padding:0;min-height:0;border:1px solid #fcb88e2b;border-radius:25px;background:linear-gradient(145deg,#432332,#2e1824);box-shadow:0 9px 22px #10050b42}
+.tusnya-game-tile .tusnya-tile-cover{position:relative;overflow:hidden;aspect-ratio:1.04;background:#5d1d29;border-bottom:1px solid #ffbc8f1c}
+.tusnya-tile-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.02);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tusnya-tile-cover::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#3816238a);pointer-events:none}
+.tusnya-game-tile .tusnya-tile-arrow,.tusnya-game-tile:last-child .tusnya-tile-arrow{display:grid;position:absolute;z-index:1;right:9px;bottom:9px;width:36px;height:36px;place-items:center;background:linear-gradient(140deg,#ffe2b7,#ffad72);color:#61291e;border:1px solid #fff0cda0;border-radius:14px;box-shadow:0 4px 14px #2a071a88,inset 0 1px 2px #fff8}
+.tusnya-game-tile .tusnya-tile-content{padding:13px 12px 15px;flex:1;gap:6px;min-width:0}
+.tusnya-tile-content small{color:#ffb48c}
+.tusnya-tile-content h3{line-height:1.06;font-size:clamp(20px,5.3vw,27px);min-height:0;word-break:normal;overflow-wrap:normal}
+.tusnya-tile-content p{margin:0;color:#dec3b8;font-size:12px;line-height:1.4}
+.tusnya-game-tile .tusnya-local{margin-top:auto;padding-top:7px;line-height:1.3}
+.tusnya-game-tile:not(:disabled):active .tusnya-tile-cover img{transform:scale(1.045)}
+@media(hover:hover){.tusnya-game-tile:hover .tusnya-tile-cover img{transform:scale(1.055)}}
+@media(min-width:640px){.tusnya-feature-art{right:25px;top:25px;max-width:260px;transform:none}.tusnya-game-tile .tusnya-tile-content{padding:18px 17px 19px}.tusnya-party-grid{gap:16px}}
+@media(max-width:350px){.tusnya-party-grid{gap:9px}.tusnya-game-tile .tusnya-tile-content{padding:11px 9px 12px}.tusnya-tile-content h3{font-size:19px}.tusnya-tile-content small{font-size:8px}.tusnya-game-tile .tusnya-tile-arrow{width:32px;height:32px;right:7px;bottom:7px}.tusnya-feature-art{right:1px;top:42px;width:43%;transform:none}}
+@media(prefers-reduced-motion:no-preference){.tusnya-game-tile:nth-child(4){animation-delay:.19s}.tusnya-game-tile:nth-child(5){animation-delay:.22s}.tusnya-game-tile:nth-child(6){animation-delay:.25s}.tusnya-game-tile:nth-child(7){animation-delay:.28s}.tusnya-game-tile:nth-child(8){animation-delay:.31s}}
+@media(prefers-reduced-motion:reduce){.tusnya-tile-cover img{transition:none}.tusnya-game-tile:not(:disabled):active .tusnya-tile-cover img{transform:none}}
+
+/* Mini App touch guard: no accidental zoom/sideways page panning, normal vertical scrolling. */
+:root[data-tusnya=true],[data-tusnya=true] body,[data-tusnya=true] #root{max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+[data-tusnya=true] .tusnya-shell{width:100%;overscroll-behavior-x:none;touch-action:pan-y}
+[data-tusnya=true] :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:max(16px,1em)}
+[data-tusnya=true] img{-webkit-user-drag:none}

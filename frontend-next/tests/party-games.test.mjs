@@ -38,3 +38,23 @@ test("tally supports skip, ties, majority and empty ballots",()=>{
  assert.deepEqual(voteLeaders([-1,-1],3),{scores:[0,0,0],winners:[]});
  assert.deepEqual(voteLeaders([6,0.5,-1],3),{scores:[0,0,0],winners:[]});
 });
+
+test("five additional party games have unique bounded decks and taboo sets",async()=>{
+ const {truthPrompts,darePrompts,fivePrompts,aliasPrompts,neverPrompts}=await import("../src/games/party-data.ts");
+ for(const deck of [truthPrompts,darePrompts,fivePrompts,neverPrompts]){
+  assert.ok(deck.length>=30);assert.equal(new Set(deck).size,deck.length);assert.ok(deck.every(x=>x.length<=100&&x.trim()===x));
+ }
+ assert.ok(aliasPrompts.length>=30);
+ assert.equal(new Set(aliasPrompts.map(x=>x.word)).size,aliasPrompts.length);
+ for(const x of aliasPrompts){assert.equal(x.forbidden.length,3);assert.equal(new Set(x.forbidden).size,3);assert.ok(x.forbidden.every(y=>y.toLowerCase()!==x.word.toLowerCase()));}
+});
+test("two truths keeps input valid and scores only committed guesses",async()=>{
+ const {validStatements,scoreLie}=await import("../src/games/party-data.ts");
+ assert.equal(validStatements(["A","B","C"],1),true);
+ assert.equal(validStatements(["A","a ","C"],1),false);
+ assert.equal(validStatements(["","B","C"],1),false);
+ assert.equal(validStatements(["A","B","C"],-1),false);
+ assert.deepEqual(scoreLie([0,-1,1,2,-1],1,1),[0,2,1,0,0]);
+ assert.deepEqual(scoreLie([2,0,-1],2,2),[1,0,1]);
+ assert.deepEqual(scoreLie([-1,-1,-1],0,0),[0,0,0]);
+});

@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AudioLines, Volume2, VolumeX } from "lucide-react";
 import "./question-voice.css";
-import {gameKey} from "./game-brand";
+import {gameKey,isTusnya} from "./game-brand";
 
 const intro="Ведущий включён. Следующий вопрос прочитаю вслух.";
 type Status="idle"|"starting"|"speaking"|"unavailable";
 const studioBase=import.meta.env.BASE_URL+"svoyak/studio-voice/";
 const modeKey="myday-svoyak-narrator";
-let manifest:Promise<Record<string,string>|null>|undefined;
-function loadManifest(){
- if(!manifest)manifest=fetch(studioBase+"manifest.json",{signal:AbortSignal.timeout(1800)})
-  .then(r=>r.ok?r.json() as Promise<Record<string,string>>:null)
-  .catch(()=>{manifest=undefined;return null;});
- return manifest;
+type Mode="warm"|"studio"|"native";
+const manifests:Partial<Record<"warm"|"studio",Promise<Record<string,string>|null>>>={};
+function baseFor(mode:"warm"|"studio"){return studioBase+(mode==="warm"?"warm/":"");}
+function loadManifest(mode:"warm"|"studio"="studio"){
+ return manifests[mode]??=(fetch(baseFor(mode)+"manifest.json",{signal:AbortSignal.timeout(1800)})
+  .then(r=>{if(!r.ok)throw Error("voice manifest unavailable");return r.json() as Promise<Record<string,string>>;})
+  .catch(()=>{delete manifests[mode];return null;}));
 }
 
 export function useQuestionVoice(id:string|null,text:string|null){
@@ -29,7 +30,13 @@ export function useQuestionVoice(id:string|null,text:string|null){
  const studioNode=useRef<AudioBufferSourceNode|null>(null);
  const serial=useRef(0);
  const [studioUsed,setStudioUsed]=useState(false);
- const [mode,setMode]=useState<"studio"|"native">(()=>{try{return localStorage.getItem(gameKey(modeKey))==="native"?"native":"studio";}catch{return "studio";}});
+ const [mode,setMode]=useState<Mode>(()=>{
+  try{
+   const saved=localStorage.getItem(gameKey(modeKey+(isTusnya()?"-v3":"")));
+   if(saved==="native"||saved==="studio"||saved==="warm")return saved;
+  }catch{/* preference is optional */}
+  return isTusnya()?"warm":"studio";
+ });
  const preferred=useRef(mode);
  const ready=()=>{
   if(!studioSupported)return;
@@ -37,6 +44,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
    context.current??=new AudioContext();
    if(context.current.state!=="running")void context.current.resume().catch(()=>{});
    void loadManifest();
+   if(isTusnya())void loadManifest("warm");
   } catch{/* Native fallback remains available. */}
  };
 
@@ -101,12 +109,22 @@ export function useQuestionVoice(id:string|null,text:string|null){
   watchdog.current=window.setTimeout(()=>{if(stopWaiting())fallback();},3000);
   void (async()=>{
    try{
-    const list=await loadManifest();
-    const filename=list?.[line.trim().replace(/\s+/gu," ")];
-    if(!filename||!/^q-[a-f0-9]{16}\.mp3$/.test(filename)||!pending)throw Error("voice asset unavailable");
-    const result=await fetch(studioBase+filename,{signal:AbortSignal.timeout(2000)});
-    if(!result.ok)throw Error("voice asset failed");
-    const audio=await ctx.decodeAudioData(await result.arrayBuffer());
+    const key=line.trim().replace(/\s+/gu," ");
+    const candidates:("warm"|"studio")[]=preferred.current==="warm"?["warm","studio"]:["studio"];
+    let audio:AudioBuffer|undefined;
+    for(const voiceMode of candidates){
+     if(!pending)break;
+     try{
+      const list=await loadManifest(voiceMode);
+      const filename=list?.[key];
+      if(!filename||!/^q-[a-f0-9]{16}\.mp3$/.test(filename)||!pending)continue;
+      const result=await fetch(baseFor(voiceMode)+filename,{signal:AbortSignal.timeout(2000)});
+      if(!result.ok)continue;
+      audio=await ctx.decodeAudioData(await result.arrayBuffer());
+      break;
+     }catch{/* Try the previous studio voice before the device fallback. */}
+    }
+    if(!audio||!pending)throw Error("voice asset unavailable");
     if(ctx.state!=="running")await ctx.resume();
     if(!stopWaiting())return;
     if(ctx.state!=="running")throw Error("audio locked");
@@ -154,10 +172,10 @@ export function useQuestionVoice(id:string|null,text:string|null){
   if(!id||!text)return;
   ready();last.current=id;setEnabled(true);speak(text,id);
  };
- const chooseMode=(value:"studio"|"native")=>{
+ const chooseMode=(value:Mode)=>{
   preferred.current=value;setMode(value);
-  try{localStorage.setItem(gameKey(modeKey),value);}catch{/* preference is optional */}
-  if(value==="studio")ready();
+  try{localStorage.setItem(gameKey(modeKey+(isTusnya()?"-v3":"")),value);}catch{/* preference is optional */}
+  if(value!=="native")ready();
   if(enabled&&text&&id)speak(text,id);
  };
  return {enabled,status,completed,studioUsed,supported,toggle,replay,mode,chooseMode,hush:()=>{cancel();setStatus("idle");}};
@@ -173,8 +191,8 @@ export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof us
   </button>
   {question&&voice.enabled&&<button type="button" className="question-voice-btn" onClick={voice.replay}>Повторить вопрос</button>}
   {voice.enabled&&<label className="question-voice-style" aria-label="Голос ведущего">
-   <select aria-label="Голос ведущего" value={voice.mode} onChange={e=>voice.chooseMode(e.target.value==="native"?"native":"studio")}>
-    <option value="studio">Живее</option><option value="native">Как раньше</option>
+   <select aria-label="Голос ведущего" value={voice.mode} onChange={e=>voice.chooseMode(e.target.value==="native"?"native":e.target.value==="warm"?"warm":"studio")}>
+    {isTusnya()&&<option value="warm">Тёплый · Денис</option>}<option value="studio">Живее</option><option value="native">Как раньше</option>
    </select>
   </label>}
   {voice.studioUsed&&voice.enabled&&<small className="question-voice-help">Студийный голос</small>}

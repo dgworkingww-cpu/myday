@@ -18,6 +18,7 @@ export interface TelegramWebApp {
   ready(): void;
   openTelegramLink?(url: string): void;
   expand(): void;
+  disableVerticalSwipes?(): void;
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
   setBottomBarColor?(color: string): void;
