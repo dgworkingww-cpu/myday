@@ -31,3 +31,19 @@ test("names must be distinct and nonblank; points only to current seat on delibe
  assert.deepEqual(nextWrongScore([0,2,0],1,true),[0,3,0]);
  assert.deepEqual(nextWrongScore([0,2,0],1,false),[0,2,0]);
 });
+
+test("edited drawing cards describe short visible scenes, wrong-answer anchors are present, meme pairs distinguish concepts",()=>{
+ for(const bank of [phoneGroups])for(const cards of Object.values(bank)){
+  assert.ok(cards.every(s=>s.length>=20&&s.length<=100&&s.trim()===s));
+ }
+ for(const cards of Object.values(wrongGroups))for(const [q,a] of cards){
+  assert.ok(q.length<=100&&a.length<=70);
+ }
+ for(const cards of Object.values(imposterGroups))for(const [a,b] of cards){
+  assert.ok(a.length<=30&&b.length<=30);
+  assert.notEqual(a.toLowerCase(),b.toLowerCase());
+ }
+ assert.ok(imposterGroups.memes.some(p=>p.includes("Черемша")));
+ assert.ok(phoneGroups.memes.some(p=>p.includes("Пухосос")));
+ assert.ok(wrongGroups.memes.some(([p])=>p.includes("6–7")));
+});

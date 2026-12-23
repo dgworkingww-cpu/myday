@@ -29,6 +29,7 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import {partyEditorial17,partyEditorial17Topics} from "./bank/party-editorial-17.ts";
 import { partyEditorial16,partyEditorial16Topics } from "./bank/party-editorial-16.ts";
 import { inlineTrends15 } from "./bank/inline-trends-15.ts";
 import { lateTrends15 } from "./bank/late-trends-15.ts";
@@ -158,6 +159,10 @@ const editorialTusnya16=new Map([...Array.from(currentTusnyaBank).filter(([name,
 const editorialTusnyaCards=Array.from(editorialTusnya16.values()).flat().map(x=>x.q);
 export const tusnyaEditorial16Count=editorialTusnyaCards.length;
 export const tusnyaEditorial16Counts={tracks:editorialTusnyaCards.filter(q=>q.media?.kind==="audio").length,video:editorialTusnyaCards.filter(q=>q.media?.kind==="video").length,photo:editorialTusnyaCards.filter(q=>q.photo).length,text:editorialTusnyaCards.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
+const editorialTusnya17=new Map<string,Item[]>(Object.entries(partyEditorial17).map(([name,rows])=>[name,rows.map(({tier,q})=>({key:normalize(q.prompt),tier,q}))]));
+const editorialTusnyaCards17=Array.from(editorialTusnya17.values()).flat().map(x=>x.q);
+export const tusnyaEditorial17Count=editorialTusnyaCards17.length;
+export const tusnyaEditorial17Counts={tracks:editorialTusnyaCards17.filter(q=>q.media?.kind==="audio").length,video:editorialTusnyaCards17.filter(q=>q.media?.kind==="video").length,photo:editorialTusnyaCards17.filter(q=>q.photo).length,text:editorialTusnyaCards17.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 const inStudio=Array.from(richerStudioBank.values()).flat().map(row=>row.q);
 export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
@@ -222,8 +227,30 @@ export const editorialFinals16:Record<ArenaRules["pack"],Question[]>={
  {prompt:"Пять человек пожали руку друг другу ровно по одному разу. Сколько рукопожатий?",choices:["10","20","5","15"],correct:0,explanation:"Каждая пара пожимает руку один раз: 5×4/2=10."},
  ],
 };
+export const editorialFinals17:Record<ArenaRules["pack"],Question[]>={
+ mix:[
+ {prompt:"Какой мем возглавил годовой рейтинг Медиалогии по русскоязычным сообщениям в 2026?",choices:["6–7","Черемша","Бурмалда","Бекрумс"],correct:0,explanation:"6–7 — первое место годового исследования.",reference:"https://www.mlg.ru/ratings/research/15270/"},
+ {prompt:"Барс + суши: склей два названия по общему символу.",choices:["Барсуши","Барсосуши","Сушибарс","Барсус"],correct:0,explanation:"БАРС + СУШИ = БАРСУШИ."},
+ {prompt:"Бобёр + ёрш: склей по совпадению букв.",choices:["Бобёрш","Бобёрёрш","Ёршобёр","Бобёрж"],correct:0,explanation:"БОБЁР + ЁРШ = БОБЁРШ."},
+ {prompt:"В какой трек из декабрьского топа вошли MACAN и YASMI?",choices:["tipa","ЗНАК","Не виновен","Земляк"],correct:0,explanation:"tipa — MACAN и YASMI.",reference:"https://top200chart.ru/"}],
+ stream:[
+ {prompt:"Как называется мемная вселенная с гигантскими пустыми комнатами?",choices:["Бекрумс","Династия","Сырный офис","Омут"],correct:0,explanation:"Бекрумс — лиминальные пространства.",reference:"https://www.mlg.ru/ratings/research/15270/"},
+ {prompt:"Как называется вымышленная конторка с батраканами, отделом квадров и зарплатой кукишами?",choices:["Конторка","Закулисье","Династия","Сырный офис"],correct:0,explanation:"Конторка — абсурдная офисная вселенная.",reference:"https://brandanalytics.ru/blog/top-memes-q3-2026"},
+ {prompt:"Что в 2026 стало поводом для тренда «Узкий Чили»?",choices:["Вытянутая форма страны","Новый стадион","Вирусный рецепт","Мемный танец"],correct:0,explanation:"Форма Чили на карте вдохновила узкие пародийные предметы.",reference:"https://brandanalytics.ru/blog/top-memes-q3-2026"},
+ {prompt:"Что в официальном TikTok-рейтинге 2026 стало мировой песней №1?",choices:["hate that i made you love me","Raindance","REDRED","Gut Genug"],correct:0,explanation:"Ариана Гранде — первое место глобального итога.",reference:"https://newsroom.tiktok.com/the-year-on-tiktok-2026-the-moments-we-already-miss?lang=en"}],
+ dark:[
+ {prompt:"Что зовут фанатским романтическим дуэтом двух героев?",choices:["Шип","Фит","Мьют","Матч"],correct:0,explanation:"Шип — фанатское воображаемое сочетание персонажей."},
+ {prompt:"У кого в трилогии Сэма Рэйми любовный интерес Мэри Джейн?",choices:["Питера Паркера","Тони Старка","Доктора Стрэнджа","Локи"],correct:0,explanation:"Питер Паркер."},
+ {prompt:"Роза + заяц: склеиваем по общей части.",choices:["Розаяц","Розазаяц","Заяцроза","Розаец"],correct:0,explanation:"РОЗА + ЗАЯЦ = РОЗАЯЦ."},
+ {prompt:"Какой киношный персонаж в начале «Титаника» играет в карты за билет?",choices:["Джек","Роуз","Каледон","Капитан"],correct:0,explanation:"Джек выигрывает билет в покер."}],
+ classic:[
+ {prompt:"На столе 8 карт. Каждый берёт 1 или 2. Забрал последнюю — выиграл. Какой стартовый ход гарантирует победу?",choices:["Взять две","Взять одну","Пропустить","Любой"],correct:0,explanation:"После двух остаётся 6; дополняй каждый ход соперника до трёх."},
+ {prompt:"Скидка 50%, потом цена поднялась на 50% от новой. Насколько итог ниже первоначального?",choices:["На 25%","На 50%","Не ниже","На 10%"],correct:0,explanation:"0,5 × 1,5 = 0,75 от начальной цены."},
+ {prompt:"Четыре человека пожали руку каждому другому ровно один раз. Сколько рукопожатий?",choices:["6","8","12","4"],correct:0,explanation:"Четыре человека образуют шесть пар."},
+ {prompt:"На трёх ящиках неверные этикетки «А», «Б», «В». На ящике А наклейка Б. Где наклейка В?",choices:["На ящике Б","На ящике В","На ящике А","Не определить"],correct:0,explanation:"На ящике А уже наклейка Б; наклейка В должна быть на Б."}],
+};
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values(),...currentTusnyaBank.values(),...editorialTusnya16.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals,...Object.values(editorialFinals16).flat()].map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values(),...currentTusnyaBank.values(),...editorialTusnya16.values(),...editorialTusnya17.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals,...Object.values(editorialFinals16).flat(),...Object.values(editorialFinals17).flat()].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -290,6 +317,15 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
+ if(rules.catalog===17){
+  return Array.from(editorialTusnya17).filter(([name,rows])=>{
+   const topics=partyEditorial17Topics[name]??[];
+   const hot=topics.includes("dark"),smart=topics.includes("logic")&&!hot;
+   const stream=!hot&&!smart&&topics.some(t=>t==="trend"||t==="tiktok"||t==="video"||t==="hits"||t==="audio");
+   const ok=rules.pack==="dark"?hot:rules.pack==="classic"?smart:rules.pack==="stream"?stream:!hot&&!smart;
+   return ok&&rows.length>=5&&(!custom.length||topics.some(t=>custom.includes(t)));
+  });
+ }
  if(rules.catalog===16){
   return Array.from(editorialTusnya16).filter(([name,rows])=>{
    const topics=topicsFor(name);
@@ -302,6 +338,7 @@ function eligible(rules:ArenaRules){
  }
  return Array.from((rules.catalog===15||rules.catalog===16)?currentTusnyaBank:rules.catalog===14?richerStudioBank:rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
+export function editorial17Available(rules:ArenaRules){return eligible({...rules,catalog:17}).map(([name,rows])=>({name,count:rows.length}));}
 export function editorial16Available(rules:ArenaRules){return eligible({...rules,catalog:16}).map(([name,rows])=>({name,count:rows.length}));}
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -315,35 +352,45 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
  let saved=cache.get(key);
  if(!saved){
   const random=rng(seed);
-  const items=eligible(rules);
+  let items=eligible(rules);
+  if(rules.catalog===17&&(rules.pack==="mix"||rules.pack==="stream")){
+   const audio=items.filter(([,rows])=>rows.every(({q})=>q.media?.kind==="audio"));
+   const video=items.filter(([,rows])=>rows.every(({q})=>q.media?.kind==="video"));
+   const keptAudio=audio.length?audio[Math.floor(random()*audio.length)][0]:undefined;
+   const candidate=items.filter(([n])=>!audio.some(([a])=>a===n)||n===keptAudio);
+   if(candidate.length>=rules.size*3)items=candidate;
+   const withoutVideo=items.filter(([n])=>!video.some(([v])=>v===n));
+   if((seed&3)===0&&withoutVideo.length>=rules.size*3)items=withoutVideo;
+  }
   const all=mix(items.map(([name])=>name),random);
   const lookup=new Map(items);
   const available=new Map(items.map(([name,qs])=>[name,Math.min(3,Math.floor(qs.length/5))]));
-  const isMedia=(n:string)=>topicsFor(n).some(t=>t==="video"||t==="trend");
-  const isClassic=(n:string)=>topicsFor(n).includes("retro");
+  const catalogTopics=(n:string)=>rules.catalog===17?(partyEditorial17Topics[n]??[]):topicsFor(n);
+  const isMedia=(n:string)=>catalogTopics(n).some(t=>t==="video"||t==="trend");
+  const isClassic=(n:string)=>catalogTopics(n).includes("retro");
   const newPhoto=rules.variety?all.find(n=>Object.hasOwn(partyPhotos,n)):undefined;
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n)||Object.hasOwn(inlineTrends15,n)||(rules.catalog===16&&n===soundName16))&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(rules.catalog===17||Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n)||Object.hasOwn(inlineTrends15,n)||(rules.catalog===16&&n===soundName16))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
-  const openingMedia=(rules.catalog===15||rules.catalog===16)?(audiovisual.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio"))??audiovisual[0]??visual[0]):audiovisual[0]??visual[0];
+  const openingMedia=(rules.catalog===15||rules.catalog===16||rules.catalog===17)?(audiovisual.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio"))??audiovisual[0]??visual[0]):audiovisual[0]??visual[0];
   const rich=(rules.catalog??0)>=14;
-  const audioAnchors=rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
-  const videoAnchors=(rules.catalog===15||rules.catalog===16)?[undefined,all.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="video"))]:rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
+  const audioAnchors=rules.catalog===17?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,1):rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
+  const videoAnchors=(rules.catalog===15||rules.catalog===16||rules.catalog===17)?[undefined,all.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="video"))]:rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
 
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=(rules.catalog===15||rules.catalog===16)?all.find(n=>Object.hasOwn(lateTrends15,n)&&/Плейлист|Топ VK/.test(n)):(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=rules.catalog===17?all.find(n=>n==="Плейлист на тусовке"||n==="Кто на фите сегодня"):(rules.catalog===15||rules.catalog===16)?all.find(n=>Object.hasOwn(lateTrends15,n)&&/Плейлист|Топ VK/.test(n)):(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
- const anchors=(rules.catalog===15||rules.catalog===16)?[openingMedia,nextPictures[0],nextPictures[1]]:rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
+ const anchors=rules.catalog===17?[openingMedia,nextPictures[0],nextPictures[1]]:(rules.catalog===15||rules.catalog===16)?[openingMedia,nextPictures[0],nextPictures[1]]:rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=rules.catalog===16?editorialFinals16[rules.pack]:(rules.catalog??0)>=12?partyFinals:(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=rules.catalog===17?editorialFinals17[rules.pack]:rules.catalog===16?editorialFinals16[rules.pack]:(rules.catalog??0)>=12?partyFinals:(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
   const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
