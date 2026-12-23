@@ -9,6 +9,8 @@ on:
       - 'supabase/**'
       - '!supabase/functions/myday-svoyak/**'
       - '!supabase/migrations/20261222193330_myday_svoyak_rooms.sql'
+      - '!supabase/functions/tusnya-party/**'
+      - '!supabase/migrations/20261223175333_tusnya_party_rooms.sql'
 permissions:
   contents: read
 
