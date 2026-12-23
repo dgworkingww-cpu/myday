@@ -1,9 +1,9 @@
+import {Themes24,moodContext24,contextMood24} from "./Themes24";
 import { ChevronDown, CircleHelp, Clock3, Gauge, Layers3, Users, Zap, SlidersHorizontal, Shuffle } from "lucide-react";
 import {isTusnya} from "./game-brand";
 import MoodCards,{type Mood} from "./MoodCards";
 import { answerOptions, buzzOptions, finalOptions, type Rules, type ArenaRules, topicNames, partyTopics } from "../../../supabase/functions/myday-svoyak/rules";
 export const packNames:Record<Rules["pack"],string>={mix:"Туса без душноты",stream:"Лента и стримеры",dark:"Чёрный юмор",classic:"Без жести"};
-const moodByPack:Record<Rules["pack"],Mood>={mix:"party",stream:"memes",dark:"spicy",classic:"smart"};
 const packByMood:Record<Mood,Rules["pack"]>={party:"mix",mix:"mix",memes:"stream",spicy:"dark",smart:"classic",holiday:"mix"};
 const tusnyaPackNames:Record<Rules["pack"],string>={mix:"Тусовка",stream:"Мемы",dark:"Горячее · 18+",classic:"Умное"};
 export function RuleHints({rules,people}:{rules?:Rules;people:number}){
@@ -23,11 +23,12 @@ export function RoomRules({rules,setRules,max,setMax}:{rules:ArenaRules;setRules
   <button type="button" className="sv-quick-preset" aria-pressed={(isTusnya()||rules.pack==="mix")&&rules.size===3&&!rules.topics.length&&!rules.penalty} onClick={()=>setRules({...rules,pack:isTusnya()?rules.pack:"mix",size:3,topics:[],penalty:false})}>
    <Zap size={18} aria-hidden="true"/><span><strong>Быстрая партия</strong><small>{isTusnya()?"3 темы в раунде, без штрафа":"3 темы в раунде, случайный микс, без штрафа"}</small></span>
   </button>
-  {isTusnya()?<MoodCards value={rules.pack==="mix"&&rules.topics.includes("holiday")?"holiday":moodByPack[rules.pack]??"party"} onChange={m=>{setRules({...rules,pack:packByMood[m],topics:m==="holiday"?["holiday"]:[]});}} choices={["holiday","party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>:<label className="studio-select">Готовая подборка
+  {isTusnya()?<MoodCards confirmAdult={false} value={contextMood24(rules.context24??(rules.pack==="dark"?"adult":rules.pack==="stream"?"memes":rules.pack==="classic"?"smart":"holiday"))} onChange={m=>{setRules({...rules,pack:packByMood[m],topics:[],context24:moodContext24(m),themes24:[]});}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>:<label className="studio-select">Готовая подборка
    <select value={rules.pack} onChange={e=>set("pack",e.target.value as Rules["pack"])}>{Object.entries(packNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
    <small>{rules.pack==="dark"?"Вымышленные похороны и чёрный юмор.":rules.pack==="mix"?"Короткие мемы, фото, ролики и хиты из чартов.":rules.pack==="stream"?"ТикТок-мемы, стримеры и раунд по фотографиям.":"Лёгкие вопросы для компании без чёрного юмора."}</small>
   </label>}
-  {showCustom&&<details className="studio-details arena-topics"><summary><SlidersHorizontal size={17}/> {isTusnya()?"Свои темы: ":"Темы: "}{rules.topics.length?rules.topics.length+" выбрано":"случайные"} <ChevronDown size={16}/></summary><div>
+  {isTusnya()&&<Themes24 context={rules.context24??"holiday"} selected={rules.themes24??[]} set={v=>setRules({...rules,themes24:v})} required={rules.size*3}/>}
+  {!isTusnya()&&showCustom&&<details className="studio-details arena-topics"><summary><SlidersHorizontal size={17}/> {isTusnya()?"Свои темы: ":"Темы: "}{rules.topics.length?rules.topics.length+" выбрано":"случайные"} <ChevronDown size={16}/></summary><div>
    <div className="arena-topic-list" role="group" aria-label="Какие темы включить">
     {customTopics.map(v=><button type="button" key={v} aria-pressed={rules.topics.includes(v)} onClick={()=>set("topics",rules.topics.includes(v)?rules.topics.filter(x=>x!==v):[...rules.topics,v])}>{topicNames[v]}</button>)}
    </div>

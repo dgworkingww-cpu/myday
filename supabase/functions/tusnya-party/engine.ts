@@ -3,7 +3,8 @@ import {bankV9} from "./bank-v9.ts";
 import {bankV11} from "./bank-v11.ts";
 import {bankV12} from "./bank-v12.ts";
 import {bankV13} from "./bank-v13.ts";
-export const currentPartyBankRevision=13;
+import {bankV14} from "./bank-v14.ts";
+export const currentPartyBankRevision=14;
 export const games=["flag","sync","who","imposter","spy"] as const;
 export type Game=typeof games[number];
 export const moods=["party","memes","smart","spicy","mix","holiday"] as const;
@@ -29,6 +30,7 @@ function shuffle<T>(list:readonly T[],random:()=>number){const a=[...list];for(l
 // Existing rooms store their selected deck indices. Never reinterpret them against a refreshed bank.
 type Bank={flag:Record<Mood,readonly string[]>;who:Record<Mood,readonly string[]>;sync:Record<Mood,readonly {prompt:string;choices:readonly string[]}[]>;spy:Record<Mood,readonly (readonly string[])[]>;imposter:Record<Mood,readonly (readonly string[])[]>};
 function bankFor(revision:number|undefined,mood:Mood):Bank{
+ if(revision===14)return bankV14;
  if(revision===13)return bankV13;
  if(mood==="holiday")return fail("BANK_VERSION","Версия карточек недоступна.",409);
  const bank=revision===undefined?legacyBank:revision===9?bankV9:revision===11?bankV11:revision===12?bankV12:fail("BANK_VERSION","Версия карточек недоступна.",409);
@@ -46,12 +48,12 @@ export function readCreate(data:Record<string,unknown>):Create{
  const name=clean(data.name)||"Ведущий";
  const max=integer(data.max,minPlayers(game),10,Math.max(4,minPlayers(game)));
  const total=integer(data.total,3,10,5);
- if(bankV13[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
+ if(bankV14[game][mood].length<total)return fail("BANK_EXHAUSTED","Для этого настроения пока недостаточно карточек.",422);
  return {game,mood,max,total,name};
 }
 export function createParty(actor:string,options:Create,random=secureRandom):PartyRoom{
  const {game,mood,max,total,name}=options;
- const pool=bankV13[game][mood];
+ const pool=bankV14[game][mood];
  return {game,mood,max,total,round:0,bankRevision:currentPartyBankRevision,phase:"lobby",players:[{actor,name,points:0,ready:true}],deck:shuffle(Array.from({length:pool.length},(_,i)=>i),random).slice(0,total),votes:[],deadline:null};
 }
 export function seatOf(room:PartyRoom,actor:string){return room.players.findIndex(p=>p.actor===actor);}

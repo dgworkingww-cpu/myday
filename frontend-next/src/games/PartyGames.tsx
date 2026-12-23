@@ -1,3 +1,4 @@
+import {markGameLaunched,defaultTusnyaMood,tusnyaGameArt} from "./catalog-preferences";
 import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany,companyTeamNames} from "./sessionRoster";
 import {TeamCompany} from "./CompanyPanel";
 import {createContext,useContext,useLayoutEffect,useEffect,useRef,useState} from "react";
@@ -235,15 +236,16 @@ function TwoTruths(){
  return <div className="pg-stage"><div className="pg-big-icon">🃏</div><h2>Ложь раскрыта!</h2><Dossier statements={statements} lie={lie}/><SceneStandings names={players.map((p,i)=>i===author?p+" · автор":p)} scores={score} delta={delta}/><Primary onClick={next}>Следующий раунд <ArrowRight size={20}/></Primary></div>;
 }
 export default function PartyGames({game,onBack}:{game:PartyGame;onBack:()=>void}){
- const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>("holiday");
+ const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>(defaultTusnyaMood);
  const [askExit,setAskExit]=useState(false),cancelExit=useRef<HTMLButtonElement>(null),backRef=useRef<HTMLButtonElement>(null);
  const active=stage.phase!=="setup"&&stage.phase!=="done",setup=stage.phase==="setup";
+ const launchRecorded=useRef(false);useEffect(()=>{if(setup)launchRecorded.current=false;else if(active&&!launchRecorded.current){launchRecorded.current=true;markGameLaunched(game,mood);}},[active,setup,game,mood]);
  const requestExit=()=>{if(active)setAskExit(true);else onBack();};
  const closeExit=()=>{setAskExit(false);requestAnimationFrame(()=>backRef.current?.focus());};
  useEffect(()=>{setShowRules(false);if(stage.phase!=="setup")window.scrollTo({top:0,left:0,behavior:"instant"});},[stage.phase]);
  useEffect(()=>{if(!askExit)return;cancelExit.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();closeExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
  const body=game==="spy"?<Spy key="spy"/>:game==="charades"?<Charades key="charades"/>:game==="who"?<Who key="who"/>:game==="truth"?<TruthDare key="truth"/>:game==="five"?<FiveSeconds key="five"/>:game==="alias"?<Alias key="alias"/>:game==="never"?<Never key="never"/>:<TwoTruths key="lie"/>;
- const art=import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
+ const art=tusnyaGameArt(game);
  const progress=stage.total&&stage.step?Math.min(1,stage.step/stage.total):0;
  return <section className="pg-root" data-game={game} data-phase={stage.phase} aria-label={m.title}>
   <div inert={askExit}>

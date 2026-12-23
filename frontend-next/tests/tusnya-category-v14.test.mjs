@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spicy14} from '../src/games/spicy-v14.ts';
+import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
+import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
+import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
+const moods=['party','memes','smart','spicy','holiday'];
+const groups={};
+for(const k of ['truth','dare','never','lie','who','five','charades','alias'])groups[k]=m=>moodPrompts(k,m);
+groups.spy=moodSpyPlaces;
+for(const [k,v] of Object.entries({flag:flagGroups,sync:syncGroups,identity:identityGroups}))groups[k]=m=>freshDeck(v,m,()=>.999);
+for(const [k,v] of Object.entries({imposter:imposterGroups,phone:phoneGroups,wrong:wrongGroups}))groups[k]=m=>trendingDeck(v,m,()=>.999);
+test('all adult decks use new explicitly selected cards with previous capacity; clean mix excludes adult cards',()=>{
+ assert.equal(Object.keys(groups).length,15);
+ assert.equal(Object.values(spicy14).reduce((a,b)=>a+b.length,0),195);
+ for(const [k,fn] of Object.entries(groups)){
+   assert.equal(fn('spicy').length,spicy14[k].length,k);
+   assert.deepEqual(fn('spicy'),spicy14[k],k);
+   const mix=new Set(fn('mix').map(JSON.stringify));
+   for(const c of spicy14[k])assert.ok(!mix.has(JSON.stringify(c)),k);
+ }
+});
+test('all games have exact disjoint mode decks, short charades, and valid card structures',()=>{
+ for(const [k,fn] of Object.entries(groups)){
+  const seen=new Set();
+  for(const m of moods){
+   assert.ok(fn(m).length>=10,k+' '+m);
+   for(const c of fn(m)){
+    const key=JSON.stringify(c);assert.ok(!seen.has(key),k+' '+m+' '+key);seen.add(key);
+    if(k==='charades')assert.ok(c.split(/\s+/).length<=3,c);
+    if(k==='spy')assert.equal(c.length,7);
+    if(k==='sync'){assert.equal(c.choices.length,3);assert.equal(new Set(c.choices).size,3)}
+    if(k==='alias')assert.equal(new Set(c.forbidden).size,3);
+   }
+  }
+ }
+});

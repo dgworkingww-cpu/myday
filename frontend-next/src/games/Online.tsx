@@ -1,10 +1,13 @@
+import {markGameLaunched,defaultTusnyaMood} from "./catalog-preferences";
+import {contextMood24} from "./Themes24";
+import {validThemes24} from "./Themes24";
 /// <reference types="vite/client" />
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Check, ListChecks, UserRound } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
 import {gameBrand,gameBot,isTusnya,inviteText,tusnyaOnlineKey} from "./game-brand";
-import { parseArenaRules, partyTopics, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
+import { parseArenaRules, partyTopics, type ArenaRules } from "../../../supabase/functions/myday-svoyak/rules";
 import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
 import "./tusnya-svoyak-show.css";
@@ -19,7 +22,7 @@ import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
- rules?:Rules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
+ rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
  clue:null|{partyMod?:{title:string;description:string;targeted:boolean;spent:boolean};partyEffects?:{seat:number;delta:number}[];cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
  question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
@@ -35,7 +38,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?23:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?24:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -49,14 +52,14 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  const [code,setCode]=useState(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?inviteCode:read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
- const ruleKey=storage()+(isTusnya()?":party-rules-v5":":party-rules");
+ const ruleKey=storage()+(isTusnya()?":party-rules-v6":":party-rules");
  const [rules,setRules]=useState<ArenaRules>(()=>{try{
   const tuned=localStorage.getItem(ruleKey);
   const old=localStorage.getItem(storage()+":party-rules")??localStorage.getItem(storage()+":rules");
   const saved=parseArenaRules(JSON.parse(tuned??old??"null"));
   // The new spicy theme must never be enabled by an older “dark humour” preference.
-  return {...saved,pack:isTusnya()&&!tuned?"mix":saved.pack,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):isTusnya()?["holiday"]:[]};
- }catch{return {...parseArenaRules(null),topics:isTusnya()?["holiday"]:[]};}});
+  return isTusnya()?{...saved,pack:tuned?saved.pack:"mix",topics:[],context24:tuned?saved.context24??defaultTusnyaMood():defaultTusnyaMood(),themes24:tuned?saved.themes24??[]:[]}:{...saved,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):[]};
+ }catch{return {...parseArenaRules(null),topics:[],...(isTusnya()?{context24:defaultTusnyaMood(),themes24:[]}: {})};}});
  useEffect(()=>{try{localStorage.setItem(ruleKey,JSON.stringify(rules));}catch{/* optional */}},[rules,ruleKey]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");
@@ -108,6 +111,8 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  };
  useEffect(()=>()=>{seq.current++;request.current?.abort();},[]);
  const activeCode=room?.code, phase=room?.phase, question=room?.question?.photo;
+ const markedLaunch=useRef<string|null>(null);
+ useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
  const voice=useQuestionVoice(voiceId,audible&&room?.question?(isTusnya()?tusnyaCluePrompt(room.question.prompt):room.question.prompt):null);
@@ -159,7 +164,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
   <a className="online-link" href={"https://t.me/"+gameBot()} target="_blank" rel="noreferrer">Открыть @{gameBot()} <ChevronRight size={17}/></a>
  </div></section>;
  if(!room)return <section className="games-zone sv-studio">{back}
-  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code,...(isTusnya()?{acceptedSpicy}:{})}));}}>
+  <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules,...(isTusnya()?{acceptedSpicy}:{})}):act("join",{name,code,...(isTusnya()?{acceptedSpicy}:{})}));}}>
    <div className="studio-banner"><span><Radio size={14}/> СВОЯК · ОНЛАЙН</span><strong>01<span> / СТУДИЯ</span></strong></div>{title("Каждый со своего телефона")}
    <p>Один создаёт комнату. Остальные заходят по коду.</p>
    {isTusnya()&&re.test(code)&&preview!=="join"&&<button type="button" className="game-ghost tusnya-resume" disabled={pending} onClick={()=>void act("join",{code,name,...(isTusnya()?{acceptedSpicy}:{})})}><DoorOpen size={18}/> Вернуться в свою комнату · {code}</button>}
@@ -171,10 +176,10 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
    <label className="game-stake">Имя в игре<input autoComplete="nickname" maxLength={22} placeholder="Как тебя звать?" value={name} onChange={e=>setName(e.target.value)}/></label>
    {preview==="create"?<RoomRules rules={rules} setRules={setRules} max={max} setMax={setMax}/>:
     <label className="game-stake">Код комнаты<input className="online-code-input" autoCapitalize="characters" spellCheck={false} autoCorrect="off" value={code} placeholder="K7PT5M" onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6))}/></label>}
-   {isTusnya()&&preview==="join"&&<label className="game-stake" style={{display:"flex",alignItems:"center",gap:10}}><input type="checkbox" checked={acceptedSpicy} onChange={e=>setAcceptedSpicy(e.target.checked)} style={{width:22,height:22,flexShrink:0}}/> Мне 18+, согласен на жёсткие темы, если выбраны</label>}
+   {isTusnya()&&(preview==="join"||rules.pack==="dark")&&<label className="game-stake" style={{display:"flex",alignItems:"center",gap:10}}><input type="checkbox" checked={acceptedSpicy} onChange={e=>setAcceptedSpicy(e.target.checked)} style={{width:22,height:22,flexShrink:0}}/> Мне 18+, согласен на жёсткие темы, если выбраны</label>}
    {isTusnya()&&preview==="create"&&<details className="studio-details tusnya-voice-settings"><summary>Голос ведущего <ChevronRight size={16}/></summary><VoiceControls voice={voice}/></details>}
    {err}
-   <button type="submit" className={"game-primary"+(isTusnya()?" tusnya-room-submit":"")} disabled={pending||(preview==="join"&&!re.test(code))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
+   <button type="submit" className={"game-primary"+(isTusnya()?" tusnya-room-submit":"")} disabled={pending||(preview==="join"&&!re.test(code))||(isTusnya()&&preview==="create"&&(!validThemes24(rules.context24??"holiday",rules.themes24??[],rules.size*3)||rules.pack==="dark"&&!acceptedSpicy))}>{pending?"Подключаем…":preview==="create"?"Создать комнату":"Войти в игру"}<ChevronRight size={17}/></button>
    {!isTusnya()&&preview!=="join"&&re.test(code)&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("join",{code,name,...(isTusnya()?{acceptedSpicy}:{})})}>Вернуться в {code}</button>}
   </form><HowTo/></section>;
 

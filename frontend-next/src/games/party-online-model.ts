@@ -1,3 +1,7 @@
+import {holidayDecks} from "./holiday-data.ts";
+import {flagGroups,syncGroups} from "./fresh-data.ts";
+import {imposterGroups} from "./trending-data.ts";
+import {moodPrompts,moodSpyPlaces} from "./party-data.ts";
 export type PartyOnlineGame="flag"|"sync"|"who"|"spy"|"imposter";
 export type OnlineMood="party"|"memes"|"smart"|"spicy"|"mix"|"holiday";
 export type PartyPhase="lobby"|"discuss"|"vote"|"reveal"|"closed";
@@ -23,4 +27,11 @@ export function ownChoiceVisible(room:PartyRoom){return room.phase==="vote"&&roo
 export function canReveal(room:PartyRoom,now:number){
  if(room.me!==room.host)return false;
  return room.phase==="discuss"||room.phase==="vote"&&((room.voted??0)>=room.players.length||timeLeft(room,now)===0);
+}
+
+// The current online revision is generated from exactly these local decks.
+export function partyMoodCount(game:PartyOnlineGame,mood:OnlineMood){
+ const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups};
+ const cards=mood==="holiday"?holidayDecks[game]:game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>groups[game][m as "party"|"memes"|"smart"] as readonly unknown[]):groups[game][mood];
+ return new Set((cards as readonly unknown[]).map(x=>JSON.stringify(x))).size;
 }
