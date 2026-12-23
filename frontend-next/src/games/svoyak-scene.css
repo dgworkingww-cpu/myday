@@ -1,0 +1,48 @@
+/* TUSNYA-only incremental show scenes; no geometry-changing motion. */
+:root[data-tusnya=true] .tusnya-players[data-sv-compact]{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player{
+ grid-template-columns:23px minmax(0,1fr);grid-template-areas:"avatar name" "score score";
+ padding:6px 7px;gap:3px 6px;min-block-size:64px;
+}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-avatar{width:23px;height:23px;border-radius:7px;align-self:start}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-cues{min-height:13px;flex-wrap:nowrap}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-tally{min-block-size:22px;flex-wrap:nowrap}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-tally>strong{font-size:17px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-delta{font-size:10px;padding:2px 3px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player[data-own=true] .tusnya-player-avatar{outline:1px solid #ffdfb8;outline-offset:1px}
+.sv-score-space{display:inline-block;width:4px;height:16px}
+:root[data-tusnya=true] .arena-rounds li{min-block-size:44px;padding:5px;gap:1px;position:relative}
+:root[data-tusnya=true] .arena-rounds li[data-now=true]{box-shadow:inset 0 1px #fff1bd9c,inset 0 -3px #99513865}
+:root[data-tusnya=true] .arena-rounds li[data-done=true]{opacity:.85}
+:root[data-tusnya=true] .arena-rounds li[data-done=true]::after{content:"";position:absolute;inset:auto 10px 3px;height:2px;border-radius:3px;background:#d98f69}
+.sv-scene-format{display:inline-flex;justify-self:start;align-items:center;gap:4px;color:#ffe0cc;border:1px solid #e08b6254;background:#5b2b35;border-radius:7px;padding:3px 6px;font-size:11px;font-weight:650;line-height:1.15}
+.sv-clock-space{display:block;width:60px;height:30px;flex:none}
+:root[data-tusnya=true] .sv-answer-cue{min-height:31px;display:grid;align-content:center;color:#e5c4ba;font-size:12px;font-weight:630;line-height:1.2;padding:3px 0}
+:root[data-tusnya=true] .sv-scene-recap{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.sv-scene-recap>li{display:grid;gap:6px;background:#351924;border:1px solid #be775548;border-radius:13px;padding:10px}
+.sv-scene-recap>li>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.sv-scene-recap strong{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.sv-scene-recap b{display:flex;align-items:center;color:#ffca91;gap:4px;font-variant-numeric:tabular-nums}
+.sv-scene-recap [data-negative=true] b{color:#ffb5ce}
+.sv-scene-recap-track{height:5px;background:#1f0f17;border-radius:9px;overflow:hidden}
+.sv-scene-recap-track>i{background:linear-gradient(90deg,#c6745f,#ffbe7c);display:block;height:100%;border-radius:inherit;transform-origin:left center}
+.sv-scene-recap [data-negative=true] .sv-scene-recap-track>i{background:#d78ca7}
+@media (min-width:600px){:root[data-tusnya=true] .tusnya-players[data-sv-compact]{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}}
+@media (prefers-reduced-motion:no-preference){#root:not(:has([data-prism-motion="off"])) .sv-scene-recap-track>i{animation:sv-recap-rise .28s ease-out both}@keyframes sv-recap-rise{from{transform:scaleX(.25)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){
+ :root[data-tusnya=true] .game-values button:active,:root[data-tusnya=true] .game-choices button:active,:root[data-tusnya=true] .game-primary:active{transform:none}
+}
+:root[data-tusnya=true] .tusnya-player[data-own=true] .sv-player-name-line{display:flex;align-items:baseline;gap:3px}
+:root[data-tusnya=true] .sv-player-name-line .tusnya-player-name{min-width:0}
+.sv-player-own{flex:none;color:#ffd2ae;font-size:10px;font-weight:650}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-cues{min-height:26px;flex-wrap:wrap;align-content:start}
+:root[data-tusnya=true] .sv-answer-cue{min-height:38px}
+/* Reserve media height before metadata arrives so taps below it do not move. */
+:root[data-tusnya=true] .sv-media-panel[data-compact=true] .sv-audio-art{color:#ffb18a;background:linear-gradient(180deg,#643548,#44222e);box-shadow:inset 0 1px #ffcd9d35}
+:root[data-tusnya=true] .sv-media-panel[data-compact=true] video,
+:root[data-tusnya=true] .online-photo>img{width:100%;height:clamp(124px,43vw,190px);object-fit:contain;max-height:none;background:#22101a}
+/* The actual buzzer is 67px tall. Keep exactly that footprint in both phases. */
+:root[data-tusnya=true] .online-game .game-buzz-slot{min-height:67px}

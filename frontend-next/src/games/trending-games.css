@@ -126,3 +126,57 @@
 .tg-root[data-game="wrong"] [data-scene="blitz"] .tg-stage-copy>h2{min-height:3.5em;margin-bottom:6px}
 .tg-root[data-game="wrong"] [data-scene="blitz"] .tg-blitz-status{min-height:50px}
 @media(min-width:380px){.tg-root[data-game="wrong"] [data-scene="blitz"] .tg-stage-copy>h2{min-height:2.4em}}
+
+/* V8 — one identity system, no carryover of outgoing secret scenes. */
+.tg-root[data-game]{--tg-deep:#271521;--tg-highlight:#fff0dd;--tg-rim:#ffc1973a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.tg-root[data-game] .tg-stage[data-scene]{border-radius:28px;box-shadow:0 16px 36px #10050c62,inset 0 1px 0 #ffffff17;background:radial-gradient(ellipse at 115% -15%,var(--tg-show-soft),transparent 60%),linear-gradient(150deg,#523039,#311b28 65%);gap:14px}
+.tg-root[data-game] .tg-primary,.tg-root[data-game] .tg-secondary{min-height:54px;border-radius:17px;font-size:15px;touch-action:manipulation}
+.tg-root[data-game] .tg-primary{background:linear-gradient(155deg,#ffdaa3 0%,#ffab70 45%,#f78160 100%);box-shadow:inset 0 1px 1px #fff9,0 6px 16px #ee754334}
+.tg-root[data-game] .tg-secondary{background:linear-gradient(135deg,#fff1df10,#ffe5cb08);border-color:#ffc19742}
+.tg-root[data-game] .tg-name .tg-roster-avatar{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:13px;font-size:15px;font-weight:850;color:#261825;background:var(--tg-player,#ffbe81);box-shadow:inset 0 1px 1px #fff8,0 4px 10px #0005}
+.tg-root[data-game] .tg-player-token{display:flex;align-items:center;min-width:0;gap:10px}
+.tg-root[data-game] .tg-player-token>span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#fff7 0%,transparent 55%),var(--tg-player,#ffb77d);color:#28151e;box-shadow:inset 0 1px 0 #fff7,0 4px 10px #0005;font-size:16px;font-weight:900}
+.tg-person-copy{display:grid;min-width:0;gap:3px;flex:1}
+.tg-person-copy strong{color:#fff4e7;font-size:15px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.tg-person-copy small{color:#ddc5bc;font-size:11px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
+.tg-root[data-game] .tg-player-token[data-active=true]{padding:10px 12px;border:1px solid color-mix(in srgb,var(--tg-player) 65%,transparent);border-radius:17px;background:linear-gradient(130deg,color-mix(in srgb,var(--tg-player) 19%,transparent),#1a0d1875);box-shadow:inset 0 1px 0 #fff1;position:relative}
+.tg-player-token[data-active=true]::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--tg-player);outline:4px solid color-mix(in srgb,var(--tg-player) 18%,transparent);margin:0 2px 0 6px}
+.tg-seat-rail{display:flex;gap:6px;flex-wrap:wrap;min-width:0;align-items:center}
+.tg-seat-rail>span{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--tg-player);border-radius:11px;color:var(--tg-player);background:#160f1c65;font-size:12px;font-weight:850}
+.tg-seat-rail>span[data-state="now"]{background:var(--tg-player);color:#21121c;outline:2px solid #fff4;outline-offset:2px}
+.tg-seat-rail>span[data-state="done"]{background:color-mix(in srgb,var(--tg-player) 24%,#20121e)}
+.tg-seat-rail>span[data-state="wait"]{opacity:.6}
+.tg-root[data-game] .tg-vote-person{display:flex;justify-content:space-between;text-align:left;gap:10px;padding:10px 12px}
+.tg-vote-person>.tg-player-token{flex:1}.tg-vote-person>svg{flex:none;color:#ffcc9a}
+.tg-root[data-game] .tg-score-list.tg-rank-list{gap:7px}
+.tg-root[data-game] .tg-rank-list>div{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(42px,auto);align-items:center;gap:8px;border-radius:17px;padding:9px 10px;background:#1f131d68}
+.tg-root[data-game] .tg-rank-list>div[data-leading=true]{background:linear-gradient(120deg,#ffb77d26,#261521);border-color:#ffb77d80}
+.tg-rank{color:#d5b6b0;font-size:13px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums}
+.tg-rank-list>div[data-leading=true]>.tg-rank{color:#ffda8b;font-size:16px}
+.tg-root[data-game] .tg-rank-list .tg-score-amount{display:grid;gap:2px;text-align:right;font-size:23px;line-height:1;font-weight:850;max-width:none;color:#ffdbab;font-variant-numeric:tabular-nums}
+.tg-score-amount small{font-size:10px;color:#dfc4b8;font-weight:650}
+.tg-summary-hero{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--tg-show-soft);background:radial-gradient(ellipse at 18% 0%,var(--tg-show-soft),transparent 75%),#1c102078;border-radius:20px;box-shadow:inset 0 1px 0 #fff2}
+.tg-summary-hero>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#ffddaa,var(--tg-show));color:#2c1521;box-shadow:0 6px 18px var(--tg-show-soft),inset 0 1px 0 #fff8;font-size:26px;font-weight:900}
+.tg-summary-hero>div{display:grid;gap:4px;min-width:0}
+.tg-summary-hero strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere;color:#fff4e7}
+.tg-summary-hero small{font-size:12px;line-height:1.3;color:#e3c2b4;overflow-wrap:anywhere}
+.tg-root[data-game="imposter"] [data-scene="imposter-caught"] .tg-summary-hero{--tg-show:#89deb0;--tg-show-soft:#89deb036}
+.tg-root[data-game="imposter"] [data-scene="imposter-escape"] .tg-summary-hero{--tg-show:#ffb381;--tg-show-soft:#ffb38144}
+.tg-chain-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tg-chain-compare>div{padding:12px;border:1px solid var(--tg-show-soft);border-radius:18px;background:#1a1021a0;min-width:0}
+.tg-chain-compare>div:last-child{border-color:#ffcc94;background:linear-gradient(150deg,#b069514a,#20121e)}
+.tg-chain-compare small{color:#ffcc9a;font-size:10px;font-weight:850;letter-spacing:.08em}
+.tg-chain-compare p{margin:8px 0 0;color:#fff3e4;font-size:14px;line-height:1.35}
+.tg-chain-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.tg-chain-head>span{color:#e4b7a3;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.tg-chain-head .tg-player-token>span{width:28px;height:28px;border-radius:9px;font-size:13px}
+.tg-root[data-game="phone"] .tg-chain li p{padding:7px 0 0;margin-top:3px}
+.tg-root[data-game="wrong"] .tg-judge-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tg-root[data-game="wrong"] .tg-judge-pair>button{padding:10px 7px;font-size:13px;line-height:1.2;min-height:54px}
+.tg-root[data-game="wrong"] .tg-judge>.tg-primary{min-height:60px;font-size:17px;background:linear-gradient(140deg,#a4e9b5,#6fcca0);color:#153a30;box-shadow:0 6px 16px #77cba541,inset 0 1px 0 #fff9}
+.tg-root[data-game="wrong"] [data-scene="blitz"] .tg-stage-copy>h2{min-height:4.7em;font-size:clamp(23px,6.1vw,30px)}
+.tg-root[data-game="wrong"] .tg-judge details summary{display:flex;align-items:center;min-height:33px;cursor:pointer}
+.tg-root[data-game="wrong"] .tg-blitz-clock{grid-template-columns:minmax(0,1fr);padding:11px 15px;border-radius:17px}
+@media(min-width:380px){.tg-root[data-game="wrong"] [data-scene="blitz"] .tg-stage-copy>h2{min-height:3.5em}}
+@media(max-width:350px){.tg-root[data-game] .tg-stage[data-scene]{border-radius:23px;gap:12px}.tg-root[data-game] .tg-player-token>span{width:34px;height:34px;border-radius:11px;font-size:14px}.tg-person-copy strong{font-size:13px}.tg-person-copy small{font-size:10px}.tg-root[data-game] .tg-rank-list>div{grid-template-columns:17px minmax(0,1fr) minmax(34px,auto);padding:8px 7px;gap:6px}.tg-root[data-game] .tg-rank-list .tg-score-amount{font-size:19px}.tg-root[data-game] .tg-name .tg-roster-avatar{width:33px;height:33px}.tg-root[data-game] .tg-chain-head .tg-player-token>span{width:27px;height:27px}.tg-summary-hero{padding:10px;gap:8px}.tg-summary-hero>span{width:40px;height:40px;border-radius:13px;font-size:23px}.tg-chain-compare{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.tg-root[data-game] .tg-summary-hero{animation:tg-hero-arrive .36s cubic-bezier(.16,.88,.22,1) both}.tg-root[data-game] .tg-summary-hero>span{animation:tg-icon-reveal .38s cubic-bezier(.2,.8,.2,1.1) both}.tg-root[data-game] .tg-chain-compare>div{animation:tg-card-in .28s ease both}.tg-root[data-game] .tg-chain-compare>div:last-child{animation-delay:80ms}@keyframes tg-hero-arrive{from{opacity:.8;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes tg-icon-reveal{from{transform:scale(.88) rotate(-5deg)}to{transform:none}}}

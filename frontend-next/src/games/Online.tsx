@@ -12,6 +12,7 @@ import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./F
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia, type ClueMediaSource } from "./ClueMedia";
 import PlayerBoard from "./PlayerBoard";
+import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
@@ -208,19 +209,20 @@ export default function Online({onBack}:{onBack:()=>void}){
   catch{setNotice("Код можно выделить и скопировать: "+room.code);}
  };
  const nameAt=(i:number|null|undefined)=>typeof i==="number"?room.players[i]?.name:"";
- const roster=isTusnya()?<PlayerBoard key={room.code} context={`${room.arena?.round??""}:${turn?.cell??phase}`} ended={ended} lobby={phase==="lobby"} observe
+ const roster=isTusnya()?<PlayerBoard key={room.code} context={`${room.arena?.round??""}:${turn?.cell??phase}`} ended={ended} lobby={phase==="lobby"} compact={phase!=="lobby"&&phase!=="end"} observe
   players={room.players.map((p,i)=>({name:p.name,score:p.points,own:p.own,host:phase==="lobby"&&i===0,ready:phase==="lobby"&&p.ready,
    status:phase==="answer"&&turn?.winner===i?"Отвечает":phase==="board"&&room.picker===i?"Ход":phase==="reveal"&&turn?.outcome==="right"&&turn.winner===i?"Верно":undefined,
   }))}/>:<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
  const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
- const timer=!room.reading&&room.deadline>0&&<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>;
+ const timer=!room.reading&&room.deadline>0?<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>
+  :isTusnya()&&["buzz","answer","race","final"].includes(phase??"")?<span className="sv-clock-space" aria-hidden="true"/>:null;
  const closed=phase==="closed";
  return <section className="games-zone online-game sv-studio" data-phase={phase} data-tusnya-show={isTusnya()?"svoyak":undefined}>
   <div className="online-top">{back}<span className="online-chip" role="status" data-retry={connection==="retry"}><Radio size={13} aria-hidden="true"/>{connection==="retry"?"Переподключение…":"КОМНАТА "+room.code}</span></div>
   {!audible&&phase!=="closed"&&phase!=="end"&&phase!=="reveal"&&<VoiceControls voice={voice}/>}
-  {room.arena&&phase!=="lobby"&&<ol className="arena-rounds" aria-label="Раунды матча">{[1,2,3].map(n=><li key={n} data-now={room.arena?.round===n&&!["wager","final","end"].includes(phase??"")} data-done={(room.arena?.round??0)>n}><span>0{n}</span><strong>{n===1?"Разминка":n===2?"Разгон":"Высокие ставки"}</strong></li>)}<li data-now={["wager","final","end"].includes(phase??"")}><span><Flag size={14}/></span><strong>Финал</strong></li></ol>}
+  {room.arena&&phase!=="lobby"&&<ol className="arena-rounds" aria-label="Раунды матча">{[1,2,3].map(n=><li key={n} data-now={room.arena?.round===n&&!["wager","final","end"].includes(phase??"")} data-done={(room.arena?.round??0)>n}><span>0{n}</span><strong>{isTusnya()?n===1?"×1":n===2?"×2":"×3":n===1?"Разминка":n===2?"Разгон":"Высокие ставки"}</strong></li>)}<li data-now={["wager","final","end"].includes(phase??"")}><span><Flag size={14}/></span><strong>Финал</strong></li></ol>}
   {phase!=="lobby"&&roster}
   {phase==="lobby"&&<article className="game-card online-room">
    <div className="game-kicker"><Users size={15}/> ОЖИДАНИЕ ИГРОКОВ · {room.players.length}/{room.max}</div>
@@ -235,7 +237,7 @@ export default function Online({onBack}:{onBack:()=>void}){
   {phase==="break"&&<article className="game-card game-finale arena-break">
    <div className="studio-eyebrow"><Flag size={16}/> РАУНД {room.arena?.round} ЗАКОНЧЕН</div>{title(room.arena?.round===1?"Дальше ставки ×2":"Финальный разгон: ставки ×3")}
    <p>Очки за этот раунд. Следующее табло открывается с новыми темами.</p>
-   <div className="arena-recap">{[...room.players].sort((a,b)=>(b.roundPoints??0)-(a.roundPoints??0)).map((p,i)=><div key={i}><span>{p.name}</span><b>{(p.roundPoints??0)>0?"+":""}{fmt(p.roundPoints??0)}</b></div>)}</div>
+   {isTusnya()?<RoundRecap players={room.players}/>:<div className="arena-recap">{[...room.players].sort((a,b)=>(b.roundPoints??0)-(a.roundPoints??0)).map((p,i)=><div key={i}><span>{p.name}</span><b>{(p.roundPoints??0)>0?"+":""}{fmt(p.roundPoints??0)}</b></div>)}</div>}
    {canAdvance?<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("round")}>Открыть следующий раунд <MoveRight size={18}/></button>:<p>Ждём ведущего или того, кто выбирает вопрос.</p>}
   </article>}
   {phase==="board"&&<article className="game-card game-board" data-tusnya-stage={isTusnya()?"board":undefined}>
@@ -271,7 +273,7 @@ export default function Online({onBack}:{onBack:()=>void}){
     <button type="button" className="game-ghost" disabled={pending||!seconds} onClick={()=>void act("bid",{amount:0})}>Пас</button></>:<p>{turn.ownBid===0?"Ты пасуешь.":`Ставка принята: ${turn.ownBid}.`} Ответили {turn.offered}/{room.players.length}.</p>}
   </form>}
   {q&&turn&&["buzz","answer","race","reveal"].includes(phase||"")&&<article className="game-card game-question" data-tusnya-stage={isTusnya()?"question":undefined}>
-   <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[Math.floor(turn.cell/rowSize)]}</div><b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.cell}>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
+   <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[Math.floor(turn.cell/rowSize)]}</div>{isTusnya()&&<SceneFormat kind={q.media?.kind??(q.dj?"audio":q.photo?"photo":q.visual?"visual":turn.typed?"typed":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.cell}>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
    {turn.partyMod&&<div className="party-reveal party-surprise" data-tusnya-seal={isTusnya()?"open":undefined} key={"mod:"+turn.cell}><span aria-hidden="true"><Sparkles size={21}/></span><div><small>СЕКРЕТНАЯ КЛЕТКА</small><strong>{turn.partyMod.title}</strong><p>{turn.partyMod.description}</p></div></div>}
    {turn.partyEffects&&turn.partyEffects.length>0&&<div className="arena-mod-chip" role="status">{turn.partyEffects.map(x=>nameAt(x.seat)+" "+(x.delta>0?"+":"")+x.delta).join(" · ")}</div>}
    {turn.twist==="free"&&<div className="arena-mod-chip party-surprise"><ShieldCheck size={16}/> Страховка: за ошибку очки не снимут</div>}
@@ -317,8 +319,11 @@ export default function Online({onBack}:{onBack:()=>void}){
     <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
     }
    </div>}
-   {phase==="buzz"&&turn.window>1&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}
-   {phase==="answer"&&!answerable&&<p className="online-turn">{room.arena?(turn.typed?"Игрок печатает ответ без вариантов.":"Варианты видны всем. Отправить ответ может только игрок с правом хода."):"Варианты видит только игрок, который нажал первым."}</p>}
+   {isTusnya()&&phase!=="reveal"&&!turn.typed&&!turn.partyMod?.targeted&&<div className="sv-answer-cue" aria-live="polite">
+    {room.reading?"Слушай ведущего":phase==="buzz"?(turn.tried.includes(room.me)?"Остальные ещё могут ответить":turn.window>1?"Окно снова открыто":"Сначала нажми «Ответить»"):raced?(waiting?"Гонка скоро начнётся":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Выбери вариант сейчас"):answerable?"Твой ответ — выбери вариант":"Отвечает "+(nameAt(turn.winner)||"другой игрок")}
+   </div>}
+   {phase==="buzz"&&turn.window>1&&(!isTusnya()||turn.typed||turn.partyMod?.targeted)&&<p className="game-note">Предыдущая попытка не засчитана. У остальных снова открыт шанс.</p>}
+   {phase==="answer"&&!answerable&&(!isTusnya()||turn.typed||turn.partyMod?.targeted)&&<p className="online-turn">{room.arena?(turn.typed?"Игрок печатает ответ без вариантов.":"Варианты видны всем. Отправить ответ может только игрок с правом хода."):"Варианты видит только игрок, который нажал первым."}</p>}
    {turn.typed&&phase==="buzz"&&<p className="game-note">Письменный вопрос. Вариантов не будет.</p>}
    {turn.typed&&answerable&&<form className="arena-written" onSubmit={e=>{e.preventDefault();if(written.trim())void act("answer",{cell:turn.cell,window:turn.window,text:written,...(modifierTarget===undefined?{}:{target:modifierTarget})});}}>
     <label className="game-stake">Напиши ответ<input maxLength={120} value={written} onChange={e=>setWritten(e.target.value)} autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="Ответ без подсказок"/></label>
@@ -349,7 +354,8 @@ export default function Online({onBack}:{onBack:()=>void}){
    {ended&&room.arena&&<FinalStandings players={room.players} baseline={finalBefore.current?.code===room.code?finalBefore.current.scores:undefined}/>}
    {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
    {ended&&<button type="button" className="game-ghost sv-share-results" onClick={()=>void shareResults()}><Copy size={17} aria-hidden="true"/> Скопировать итоги</button>}
-   <button type="button" className="game-primary" onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
+   {ended&&isTusnya()&&<button type="button" className="game-primary sv-rematch" onClick={()=>{finish();setPreview("create");}}>Новая комната <MoveRight size={17} aria-hidden="true"/></button>}
+   <button type="button" className={ended&&isTusnya()?"game-ghost":"game-primary"} onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
   </article>}
   {err}
   {phase==="lobby"&&room.host&&<button className="game-back" type="button" disabled={pending} onClick={()=>leaveConfirm?void act("close"):setLeaveConfirm(true)}>{leaveConfirm?"Да, закрыть комнату для всех":"Закрыть комнату"}</button>}
