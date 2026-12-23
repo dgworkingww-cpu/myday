@@ -58,3 +58,17 @@
 - Голос ведущего синтезируется локально при сборке в Piper; модель [Dmitri medium](https://huggingface.co/rhasspy/piper-voices/tree/0ca208a/ru/ru_RU/dmitri/medium), набор данных CC0. Не имитация конкретного ведущего.
 - `media/kx*.mp4`: оригинальные короткие анимации для игры, с символами [Noto Emoji](https://github.com/googlefonts/noto-emoji); не выгрузки из чужих соцсетей.
 - `late/pxv-*.webp`: адаптированные фотографии Wikimedia Commons; автор, ссылка на оригинал и лицензия выводятся после ответа к каждому фото.
+
+## Inline clips added in catalog 13
+The following are licensed excerpts, not commercial chart-song recordings. Audio cut, fade and re-encode, with edits indicated. Source and credits are also displayed after each answer.
+- ia391.mp3: [Monkeys Spinning Monkeys](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011), Kevin MacLeod, CC BY 4.0, original excerpt.
+- ia572.mp3: [Sneaky Snitch](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772), Kevin MacLeod, CC BY 4.0, reverse.
+- ia843.mp3: [Fluffing a Duck](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100768), Kevin MacLeod, CC BY 4.0, 8-bit bitcrush effect.
+- ia216.mp3: [Carefree](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037), Kevin MacLeod, CC BY 4.0, slowed.
+- ia619.mp3: [Scheming Weasel (faster version)](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100085), Kevin MacLeod, CC BY 4.0, sped up.
+[CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+- iv314.mp4: [Big Buck Bunny](https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_extract.ogv), Blender Foundation / Sacha Goedegebure, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), excerpt from source 6–13 seconds; silent, re-encoded.
+- iv926.mp4: [Sintel](https://commons.wikimedia.org/wiki/File:Sintel_webm_extract.webm), Blender Foundation / Colin Levy, CC BY 3.0, excerpt 30–37 seconds; silent, re-encoded.
+- iv637.mp4: [Elephants Dream](https://commons.wikimedia.org/wiki/File:Elaphants_Dream.ogv), Blender Foundation / Netherlands Media Art Institute, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), excerpt 22–29 seconds; silent, re-encoded.
+- iv852.mp4: [Caminandes: Gran Dillama](https://commons.wikimedia.org/wiki/File:Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm), Blender Foundation / Pablo Vazquez, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), excerpt 34–41 seconds; silent, re-encoded and released under the same license.
+- iv479.mp4: [Spring](https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm), Blender Foundation / Andy Goralczyk, CC BY 4.0, excerpt 145–152 seconds; silent, re-encoded.
