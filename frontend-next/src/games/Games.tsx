@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
 import PrivateMedia from "./PrivateMedia";
-import {gameKey} from "./game-brand";
+import {gameKey,isTusnya} from "./game-brand";
 import { ClueArt } from "./ClueArt";
 import { localDeck } from "./local-youth";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
@@ -80,7 +80,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,"party-inline-2026"));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v2":"party-inline-2026"));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -108,7 +108,7 @@ export default function Games(){
     {game&&game.phase!=="end"?<><button type="button" className="game-ghost" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-ghost" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
    </div>
   </article>
-  <article className="game-card studio-offline"><div className="studio-eyebrow"><Radio size={16}/> Свои треки и видео</div><p>Локальный медиараунд: 8-битный эффект, реверс, оригиналы. Файлы остаются у тебя.</p><button type="button" className="game-ghost" onClick={()=>setView("private")}>Свой медиараунд <ArrowRight size={17}/></button></article>
+  {!isTusnya()&&<article className="game-card studio-offline"><div className="studio-eyebrow"><Radio size={16}/> Свои треки и видео</div><p>Локальный медиараунд: 8-битный эффект, реверс, оригиналы. Файлы остаются у тебя.</p><button type="button" className="game-ghost" onClick={()=>setView("private")}>Свой медиараунд <ArrowRight size={17}/></button></article>}
   {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
   {rules}
  </div>;

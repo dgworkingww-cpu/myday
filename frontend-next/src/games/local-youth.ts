@@ -1,4 +1,5 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
+import { localMedia14,localText14 } from "./local-inline-14.ts";
 import { localInlineMedia,localInlineText,localInlineFinals } from "./local-inline.ts";
 import { BANK, FINAL } from "./bank.ts";
 import { localPartyGroups,localPartyFinal } from "./local-party.ts";
@@ -64,6 +65,14 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed">|null){
+ if(game?.edition==="party-inline-v2"){
+  let seed=game.seed>>>0;
+  const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
+  const media=[...localInlineMedia,...localMedia14];
+  const audio=shuffle(media.filter(g=>g.clues.every(q=>q.media?.kind==="audio")))[0];
+  const video=shuffle(media.filter(g=>g.clues.every(q=>q.media?.kind==="video")))[0];
+  return {groups:shuffle([audio,video,...shuffle([...localInlineText,...localText14]).slice(0,4)]),final:localInlineFinals[(game.seed>>>5)%localInlineFinals.length]};
+ }
  if(game?.edition==="party-inline-2026"){
   let seed=game.seed>>>0;
   const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};

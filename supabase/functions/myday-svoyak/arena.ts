@@ -29,6 +29,8 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { inlineClips14 } from "./bank/inline-clips-14.ts";
+import { partyEditorial14,partyEditorial14Topics } from "./bank/party-editorial-14.ts";
 import { inlineClips } from "./bank/inline-clips.ts";
 import { partyLoop02,partyFinals } from "./bank/party-loop-02.ts";
 import { partyEditorial13,partyEditorial13Topics,retiredPartyThemes } from "./bank/party-editorial-13.ts";
@@ -134,7 +136,10 @@ for(const [name,rows] of Object.entries(inlineClips))for(const {tier,q} of rows)
 // Catalog 13 alone retires obvious/subjective and external-player cards. Earlier
 // maps remain intact so already-open rooms reconstruct their original board.
 const editorialStudioBank = new Map([...Array.from(finalStudioBank).filter(([name,rows])=>!retiredPartyThemes.has(name)&&!rows.some(({q})=>q.djUrl)),...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyEditorial13,name)||Object.hasOwn(inlineClips,name))]);
-const inStudio=Array.from(editorialStudioBank.values()).flat().map(row=>row.q);
+for(const [name,rows] of Object.entries(partyEditorial14))for(const row of rows)tuple(name,row);
+for(const [name,rows] of Object.entries(inlineClips14))for(const {tier,q} of rows)add(name,tier,q);
+const richerStudioBank = new Map([...editorialStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyEditorial14,name)||Object.hasOwn(inlineClips14,name))]);
+const inStudio=Array.from(richerStudioBank.values()).flat().map(row=>row.q);
 export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
 export const studioCounts={tracks:inStudio.filter(q=>q.djUrl||q.media?.kind==="audio").length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
@@ -180,7 +185,7 @@ const easyFinals:Question[]=[
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -190,6 +195,8 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(inlineClips14,name))return inlineClips14[name].every(x=>x.q.media?.kind==="audio")?["audio","hits"]:["film","video"];
+ if(Object.hasOwn(partyEditorial14Topics,name))return [...partyEditorial14Topics[name]];
  if(Object.hasOwn(inlineClips,name))return name==="Мемный саунд: на слух"?["audio","hits"]:["film","video"];
  if(Object.hasOwn(partyEditorial13Topics,name))return [...partyEditorial13Topics[name]];
  if(Object.hasOwn(partyLoop02,name))return name==="Улетело в рекомендации"?["culture","trend"]:name==="На трене не туда"?["sports","culture"]:["culture"];
@@ -241,7 +248,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===14?richerStudioBank:rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -265,10 +272,14 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n))&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
   const openingMedia=audiovisual[0]??visual[0];
+  const rich=(rules.catalog??0)>=14;
+  const audioAnchors=rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
+  const videoAnchors=rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
+
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
@@ -300,7 +311,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
    return true;
   };
   for(let ri=0;ri<3;ri++)while(plan[ri].length<rules.size){
-   const later=new Set(eligibleAnchors.slice(ri+1));
+   const later=new Set([...eligibleAnchors.slice(ri+1),...audioAnchors.slice(ri+1),...videoAnchors.slice(ri+1)]);
    const candidates=all.filter(n=>!plan[ri].includes(n)&&(available.get(n)??0)>0);
    candidates.sort((a,b)=>{
     const pickedNew=plan[ri].filter(n=>lateNames.has(n)).length;
@@ -312,7 +323,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
     const hasChaos=plan[ri].some(n=>Object.hasOwn(chaos,n));
     const chaosWeight=(n:string)=>rules.catalog===2&&Object.hasOwn(chaos,n)?(hasChaos?-22:40):0;
     if(rotating){
-     const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(ri===0&&n===firstPicture?700:0)+(ri===0&&n===hitLead?630:0)-(later.has(n)?25:0)+(touched.has(n)?-18:18)+(primary.includes(n)?5:0);
+     const score=(n:string)=>(n===eligibleAnchors[ri]?1000:0)+(ri===0&&n===firstPicture?700:0)+(ri===0&&n===hitLead?630:0)+(n===audioAnchors[ri]?6500:0)+(n===videoAnchors[ri]?6000:0)-(later.has(n)?(rich?3000:25):0)+(touched.has(n)?-18:18)+(primary.includes(n)?5:0);
      return score(b)-score(a);
     }
     const score=(n:string)=>chaosWeight(n)+libraryWeight(n)+(n===eligibleAnchors[ri]?1000:0)+(later.has(n)?(rules.variety?-30:-20):0)+(touched.has(n)?0:20)

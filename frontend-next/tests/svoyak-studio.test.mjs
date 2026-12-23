@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,410);
- assert.deepEqual(studioCounts,{tracks:5,video:55,photo:50,text:300});
+ assert.equal(studioBankCount,455);
+ assert.deepEqual(studioCounts,{tracks:15,video:60,photo:50,text:330});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -259,4 +259,41 @@ test("offline party edition rotates its curated board and always includes inline
   board.groups.forEach(x=>all.add(x.title));
  }
  assert.ok(all.size>=15);
+});
+
+test("every default catalog-14 round includes an inline audio and video theme",async()=>{
+ const {inlineClips14}=await import("../../supabase/functions/myday-svoyak/bank/inline-clips-14.ts");
+ const {partyEditorial14}=await import("../../supabase/functions/myday-svoyak/bank/party-editorial-14.ts");
+ const corpus=new Set(partyNarrationPrompts()),fresh=Object.values(inlineClips14).flat().map(x=>x.q);
+ assert.equal(fresh.length,15);
+ assert.equal(Object.values(partyEditorial14).flat().length,30);
+ for(const q of fresh){assert.ok(corpus.has(q.prompt)&&q.credit&&q.source&&q.license);assert.ok(readFileSync(new URL("../public/svoyak/"+q.media.file,import.meta.url)).length>4000);}
+ for(const rows of Object.values(partyEditorial14))for(const [prompt,choices,correct,answer] of rows){
+  assert.ok(corpus.has(prompt),prompt);assert.ok(prompt.length<=81,prompt);assert.equal(new Set(choices).size,4);assert.ok(choices[correct]&&answer);
+ }
+ const base={...parseArenaRules(null),catalog:14,variety:true,artwork:true};
+ const observed=new Set();
+ for(let seed=0;seed<100;seed++)for(let r=0;r<3;r++){
+  const groups=arenaDeck(seed*127,r,base).rounds;
+  assert.ok(groups.some(g=>g.cells.every(q=>q.media?.kind==="audio")));
+  assert.ok(groups.some(g=>g.cells.every(q=>q.media?.kind==="video")));
+  groups.flatMap(x=>x.cells).forEach(q=>observed.add(q.prompt));
+ }
+ for(const q of fresh)assert.ok(observed.has(q.prompt),q.prompt);
+});
+
+test("local v2 rotates built-in music categories while preserving old saved editions",async()=>{
+ const {localDeck}=await import("../src/games/local-youth.ts");
+ const {newGame,restore}=await import("../src/games/svoyak.ts");
+ const audioGroups=new Set();
+ for(let seed=0;seed<80;seed++){
+  const g=newGame("solo",["Игрок"],true,seed,30,"party-inline-v2");
+  assert.deepEqual(restore(g),g);
+  const groups=localDeck(g).groups;
+  assert.equal(groups.length,6);
+  assert.deepEqual(groups,localDeck(g).groups);
+  const a=groups.find(g=>g.clues.every(q=>q.media?.kind==="audio"));assert.ok(a);audioGroups.add(a.title);
+  assert.ok(groups.some(g=>g.clues.every(q=>q.media?.kind==="video")));
+ }
+ assert.equal(audioGroups.size,3);
 });
