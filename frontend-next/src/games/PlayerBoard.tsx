@@ -22,7 +22,7 @@ function initials(name:string,seat:number){
  return (Array.from(first)[0]??"")+(Array.from(second)[0]??"");
 }
 
-function PlayerCard({player,seat,leader,result,context,showScore,observe}:{player:Player;seat:number;leader:boolean;result:"winner"|"tie"|null;context:string;showScore:boolean;observe:boolean}){
+function PlayerCard({player,seat,leader,result,context,showScore,observe,compact}:{player:Player;seat:number;leader:boolean;result:"winner"|"tie"|null;context:string;showScore:boolean;observe:boolean;compact:boolean}){
  const {name,score,status,own,host,ready}=player;
  const [last,setLast]=useState({score,context,delta:0,version:0});
  // Compare committed point totals rather than guessing penalties, bonuses or
@@ -33,10 +33,10 @@ function PlayerCard({player,seat,leader,result,context,showScore,observe}:{playe
  }
  const delta=player.delta??(observe&&last.context===context?last.delta:0);
  const edge=result?"result":status==="Верно"?"right":status==="Отвечает"?"answer":status==="Ход"?"turn":undefined;
- return <li className="tusnya-player" data-seat={seat%6} data-edge={edge}>
+ return <li className="tusnya-player" data-seat={seat%6} data-edge={edge} data-own={own||undefined}>
   <span className="tusnya-player-avatar" aria-hidden="true">{initials(name,seat)}</span>
   <div className="tusnya-player-body">
-   <strong className="tusnya-player-name">{name}</strong>
+   <div className="sv-player-name-line"><strong className="tusnya-player-name" title={compact?name:undefined}>{name}</strong>{own&&compact&&<span className="sv-player-own">Ты</span>}</div>
    <div className="tusnya-player-cues">
     {status&&<span className="tusnya-player-cue is-status">
      {status==="Верно"?<Check aria-hidden="true"/>:status==="Отвечает"?<Mic aria-hidden="true"/>:<ChevronRight aria-hidden="true"/>}{status}
@@ -44,13 +44,13 @@ function PlayerCard({player,seat,leader,result,context,showScore,observe}:{playe
     {result==="winner"?<span className="tusnya-player-cue is-rank"><Trophy aria-hidden="true"/>Победа</span>
       :result==="tie"?<span className="tusnya-player-cue is-rank"><Trophy aria-hidden="true"/>Ничья</span>
       :leader?<span className="tusnya-player-cue is-rank"><Crown aria-hidden="true"/>Лидер</span>:null}
-    {own&&<span className="tusnya-player-cue">Ты</span>}
+    {own&&!compact&&<span className="tusnya-player-cue">Ты</span>}
     {host&&<span className="tusnya-player-cue">Ведущий</span>}
     {ready&&<span className="tusnya-player-cue"><Check aria-hidden="true"/>Готов</span>}
    </div>
   </div>
   {showScore&&<div className="tusnya-player-tally"><strong aria-label={"Очки: "+scoreText(score)}>{scoreText(score)}</strong>
-   {!!delta&&<span key={"d"+last.version+":"+context+":"+delta} className="tusnya-player-delta" data-up={delta>0}
+   {compact&&!delta&&<span className="sv-score-space" aria-hidden="true"/>}{!!delta&&<span key={"d"+last.version+":"+context+":"+delta} className="tusnya-player-delta" data-up={delta>0}
      aria-label={delta>0?"Прибавлено очков: "+delta:"Снято очков: "+Math.abs(delta)}>
      {delta>0?<ArrowUpRight aria-hidden="true"/>:<ArrowDownRight aria-hidden="true"/>}{deltaText(delta)}
     </span>}
@@ -58,15 +58,15 @@ function PlayerCard({player,seat,leader,result,context,showScore,observe}:{playe
  </li>;
 }
 
-export default function PlayerBoard({players,context="",ended=false,lobby=false,observe=false,label="Табло игроков"}:{
- players:Player[];context?:string;ended?:boolean;lobby?:boolean;observe?:boolean;label?:string;
+export default function PlayerBoard({players,context="",ended=false,lobby=false,observe=false,label="Табло игроков",compact=false}:{
+ players:Player[];context?:string;ended?:boolean;lobby?:boolean;observe?:boolean;label?:string;compact?:boolean;
 }){
  const highest=Math.max(...players.map(p=>p.score));
  const shared=players.filter(p=>p.score===highest).length;
- return <ul className="tusnya-players" role="list" aria-label={label}>{players.map((player,seat)=>{
+ return <ul className="tusnya-players" role="list" aria-label={label} data-sv-compact={compact||undefined}>{players.map((player,seat)=>{
   const atTop=player.score===highest;
   return <PlayerCard key={seat+":"+player.name} player={player} seat={seat}
    leader={!lobby&&!ended&&atTop&&shared<players.length} result={ended&&players.length>1&&atTop?(shared>1?"tie":"winner"):null}
-   context={context} showScore={!lobby} observe={observe}/>;
+   context={context} showScore={!lobby} observe={observe} compact={compact}/>;
  })}</ul>;
 }

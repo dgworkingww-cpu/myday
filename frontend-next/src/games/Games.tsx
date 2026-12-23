@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
 import PlayerBoard from "./PlayerBoard";
+import { SceneFormat } from "./SvoyakScene";
 import PrivateMedia from "./PrivateMedia";
 import {gameKey,isTusnya} from "./game-brand";
 import "./tusnya-svoyak-show.css";
@@ -149,7 +150,7 @@ export default function Games(){
   dispatch({type:"answer",selection:i,correct:clue.answer,now:Date.now(),id:turn.id,player:turn.player,skip});
  };
  const max=phase==="finalStake"?finalMax(game):turn?auctionMax(game,turn.id):100;
- const scoreStrip=isTusnya()?<PlayerBoard label="Счёт команд" ended={phase==="end"} context={String(turn?.id??phase)}
+ const scoreStrip=isTusnya()?<PlayerBoard label="Счёт команд" compact={phase!=="end"} ended={phase==="end"} context={String(turn?.id??phase)}
   players={game.teams.map((team,i)=>({...team,
    status:team!==player?undefined:phase==="clue"||phase==="finalClue"?"Отвечает":phase==="board"||phase==="special"||phase==="finalStake"?"Ход":turn?.outcome==="correct"?"Верно":undefined,
    delta:phase==="end"?game.finalLog[i]?.delta:team!==player?undefined:turn?.outcome==="correct"?turn.stake:turn?.outcome==="wrong"?-turn.stake:undefined,
@@ -192,8 +193,8 @@ export default function Games(){
   const type=final?"ФИНАЛ":board[Math.floor(turn.id/5)].title;
   return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final} data-tusnya-stage={isTusnya()?"question":undefined}>
    <div className="game-question-top">
-    <div><div className="game-kicker">{type}</div><b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.id}>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
-    {activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
+    <div><div className="game-kicker">{type}</div>{isTusnya()&&<SceneFormat kind={clue.media?.kind??(clue.djUrl?"audio":clue.photo?"photo":clue.visual?"visual":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.id}>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
+    {isTusnya()&&!activeClock&&phase!=="result"&&<span className="sv-clock-space" aria-hidden="true"/>}{activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.photo&&<CluePhoto key={clue.photo} file={clue.photo} alt={clue.alt}/>}

@@ -1,0 +1,8 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {acceptRoom,canReveal,partyCode,partyMin,timeLeft,validPartyCode,ownChoiceVisible} from "../src/games/party-online-model.ts";
+const room={code:"ABC234",game:"sync",phase:"vote",rev:5,me:0,host:0,players:[{seat:0},{seat:1}],round:1,total:5,max:4,mood:"party",voted:1,deadline:5000};
+test("party invite codes strip ambiguous characters",()=>{assert.equal(partyCode("a-bc 23401oi"),"ABC234");assert.equal(validPartyCode("ABC234"),true);assert.equal(validPartyCode("OBC234"),false);assert.equal(partyMin("spy"),3);assert.equal(partyMin("sync"),2)});
+test("stale polls and wrong game/code cannot replace room",()=>{assert.equal(acceptRoom(room,{...room,rev:4},"sync"),room);assert.equal(acceptRoom(null,{...room,game:"flag"},"sync"),null);assert.equal(acceptRoom(room,{...room,code:"ZZZ234"},"sync","ABC234"),room);const fresh={...room,rev:6};assert.equal(acceptRoom(room,fresh,"sync"),fresh)});
+test("reveal is host only and server deadline/number of votes gate it",()=>{assert.equal(canReveal(room,1000),false);assert.equal(canReveal({...room,voted:2},1000),true);assert.equal(canReveal(room,5000),true);assert.equal(canReveal({...room,me:1,voted:2},5001),false);assert.equal(timeLeft(room,4200),1);assert.equal(timeLeft(room,7000),0)});
+test("skip counts as submitted; no repeated vote controls after submission",()=>{assert.equal(ownChoiceVisible(room),true);assert.equal(ownChoiceVisible({...room,ownVote:0}),false);assert.equal(ownChoiceVisible({...room,ownVote:-1}),false);assert.equal(ownChoiceVisible({...room,phase:"reveal"}),false)});
