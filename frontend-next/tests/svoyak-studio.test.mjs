@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,285);
- assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:110});
+ assert.equal(studioBankCount,335);
+ assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:160});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -61,4 +61,31 @@ test("chart import deduplicates titles and requires direct official playable tra
   for(const q of cards)if(addedUrls.has(q.djUrl))observed.add(q.djUrl);
  }
  assert.equal(observed.size,25);
+});
+
+test("fifty fresh party clues fully rotate in new rooms without changing old rooms",async()=>{
+ const {partyFresh}=await import("../../supabase/functions/myday-svoyak/bank/party-fresh.ts");
+ assert.equal(Object.keys(partyFresh).length,10);
+ const prompts=new Set(Object.values(partyFresh).flat().map(c=>c[0]));
+ assert.equal(prompts.size,50);
+ const voices=new Set(partyNarrationPrompts());
+ for(const rows of Object.values(partyFresh)){
+  assert.deepEqual(rows.map(row=>row[4]),[1,2,3,4,5]);
+  for(const [prompt,choices,correct,answer] of rows){
+   assert.ok(prompt.length<=81);
+   assert.ok(voices.has(prompt));
+   assert.equal(new Set(choices).size,4);
+   assert.ok(choices[correct]&&answer);
+  }
+ }
+ const observed=new Set();
+ const base={...parseArenaRules(null),variety:true,artwork:true};
+ for(let seed=0;seed<160;seed++){
+  const get=(catalog)=>arenaDeck(seed*127,0,{...base,catalog}).rounds.flatMap(r=>r.cells);
+  assert.ok(get(8).every(q=>!prompts.has(q.prompt)));
+  const cards=get(9);
+  assert.equal(new Set(cards.map(q=>q.djUrl??q.prompt)).size,cards.length);
+  for(const q of cards)if(prompts.has(q.prompt))observed.add(q.prompt);
+ }
+ assert.equal(observed.size,50);
 });
