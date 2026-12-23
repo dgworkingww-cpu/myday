@@ -29,6 +29,7 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { partyLoop02,partyFinals } from "./bank/party-loop-02.ts";
 import { partyLoop } from "./bank/party-loop-01.ts";
 import { partyExtra,partyExtraTopics } from "./bank/party-extra-themes.ts";
 import { partyFresh,partyFreshTopics } from "./bank/party-fresh.ts";
@@ -122,7 +123,12 @@ for(const [name,rows] of Object.entries(partyExtra))for(const row of rows)tuple(
 const wideStudioBank=new Map([...freshStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyExtra,name))]);
 for(const [name,rows] of Object.entries(partyLoop))for(const row of rows)tuple(name,row);
 const loopStudioBank=new Map([...wideStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyLoop,name))]);
-const inStudio=Array.from(loopStudioBank.values()).flat().map(row=>row.q);
+for(const [name,rows] of Object.entries(partyLoop02))for(const row of rows)tuple(name,row);
+const finalStudioBank=new Map([...loopStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyLoop02,name))]);
+const phoneRows=finalStudioBank.get("Когда сел телефон")!;
+finalStudioBank.set("Когда сел телефон",phoneRows.map(row=>row.q.prompt.startsWith("Телефон вибрирует")?{...row,key:normalize("Телефон вибрирует, а экран постоянно чёрный. Что стоит проверить?"),q:{...row.q,prompt:"Телефон вибрирует, а экран постоянно чёрный. Что стоит проверить?",choices:["Дисплей и его подключение","Качество камеры","Скорость Bluetooth","Громкость уведомлений"],correct:0,explanation:"Причину без проверки не установить. Дисплей и соединение — возможные источники проблемы."}}:row));
+const inStudio=Array.from(finalStudioBank.values()).flat().map(row=>row.q);
+export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
 export const studioCounts={tracks:inStudio.filter(q=>q.djUrl).length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 export const arenaBankCount=unique.size;
@@ -167,7 +173,7 @@ const easyFinals:Question[]=[
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat(easyFinals.map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -177,6 +183,7 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(partyLoop02,name))return name==="Улетело в рекомендации"?["culture","trend"]:name==="На трене не туда"?["sports","culture"]:["culture"];
  if(Object.hasOwn(partyLoop,name))return name==="Пропавший реквизит"?["culture","film"]:["culture"];
  if(Object.hasOwn(partyExtraTopics,name))return [...partyExtraTopics[name]];
  if(Object.hasOwn(partyFreshTopics,name))return [...partyFreshTopics[name]];
@@ -225,7 +232,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -263,7 +270,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();
   const touched=new Set<string>();
-  const seasonFinals=(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
+  const seasonFinals=(rules.catalog??0)>=12?partyFinals:(rules.catalog??0)>=6?easyFinals:rules.catalog===5?newFinals:rules.catalog===4?youthFinals:rules.variety?[...finals,...lateFinals]:finals;
   const finalQ=seasonFinals[Math.floor(random()*seasonFinals.length)];
   const final=shuffleAnswers(rotating?short(finalQ):finalQ,random);
   // Keep film credits behind the regular mix, with a late-round spotlight.
@@ -350,7 +357,7 @@ export function chooseRemixSeed(candidates:readonly number[],rules:ArenaRules,re
  if(!candidates.length)throw Error("no candidates for remix");
  if(!recent.length)return candidates[0];
  const previous=recent.slice(0,2).map(signature);
- let best=candidates[0],lowest=Infinity;
+ let best=candidates[0],lowest=Infinity,bestRepeats=Infinity;
  for(const seed of candidates.slice(0,18)){
   const signatureNow=signature({seed,rules});
   const penalty=previous.reduce((sum,last,i)=>sum+(i===0?2:1)*(
@@ -361,8 +368,9 @@ export function chooseRemixSeed(candidates:readonly number[],rules:ArenaRules,re
     +shared(signatureNow.all,last.all)
     +(signatureNow.final===last.final?7:0)
   ),0);
-  if(penalty<lowest){lowest=penalty;best=seed;}
-  if(lowest===0)break;
+  const repeats=(rules.catalog??0)>=12?previous.filter(last=>signatureNow.final===last.final).length:0;
+  if(repeats<bestRepeats||(repeats===bestRepeats&&penalty<lowest)){bestRepeats=repeats;lowest=penalty;best=seed;}
+  if(bestRepeats===0&&lowest===0)break;
  }
  return best;
 }

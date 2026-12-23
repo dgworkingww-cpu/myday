@@ -1,15 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { arenaDeck,partyNarrationPrompts,studioBankCount,studioCounts } from "../../supabase/functions/myday-svoyak/arena.ts";
+import { arenaDeck,partyNarrationPrompts,studioBankCount,studioCounts,studioFinalCount,chooseRemixSeed } from "../../supabase/functions/myday-svoyak/arena.ts";
 import { studioMemes,secondHits,moreHits } from "../../supabase/functions/myday-svoyak/bank/late-december.ts";
 import { chartExtras } from "../../supabase/functions/myday-svoyak/bank/current-chart-extra.ts";
 import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-photos.ts";
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,470);
- assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:295});
+ assert.equal(studioBankCount,500);
+ assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:325});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -144,4 +144,51 @@ test("repeatable party batch adds 60 short, complete cards to new rooms only",as
   for(const c of deck)if(prompts.has(c.prompt))seen.add(c.prompt);
  }
  assert.equal(seen.size,60);
+});
+
+test("catalog twelve adds distinct finals, rotating new cards, and prioritizes non-repeating finals",async()=>{
+ const {partyLoop02,partyFinals}=await import("../../supabase/functions/myday-svoyak/bank/party-loop-02.ts");
+ const base={...parseArenaRules(null),catalog:12,variety:true,artwork:true};
+ const prompts=new Set(Object.values(partyLoop02).flat().map(x=>x[0]));
+ assert.equal(prompts.size,30);
+ assert.equal(studioFinalCount,16);
+ const allFinals=new Set(partyFinals.map(x=>x.prompt));
+ assert.equal(allFinals.size,16);
+ const corpus=new Set(partyNarrationPrompts());
+ for(const q of partyFinals){assert.ok(q.prompt.length<=81,q.prompt);assert.ok(corpus.has(q.prompt));assert.equal(new Set(q.choices).size,4);assert.ok(q.choices[q.correct]&&q.explanation);}
+ const seen=new Set(),ends=new Set(),seedsByFinal=new Map();
+ for(let i=0;i<200;i++){
+  const seed=i*127,deck=arenaDeck(seed,0,base);
+  ends.add(deck.final.prompt);seedsByFinal.set(deck.final.prompt,seed);
+  for(const q of deck.rounds.flatMap(x=>x.cells))if(prompts.has(q.prompt)){seen.add(q.prompt);assert.ok(q.prompt.length<=81,q.prompt);assert.ok(corpus.has(q.prompt));}
+ }
+ assert.equal(seen.size,30);assert.equal(ends.size,16);
+ const [a,b,c]=[...seedsByFinal.values()];
+ assert.equal(chooseRemixSeed([a,b,c],base,[{seed:a,rules:base},{seed:b,rules:base}]),c);
+ assert.ok([a,b].includes(chooseRemixSeed([a,b],base,[{seed:a,rules:base},{seed:b,rules:base}])));
+ for(let seed=0;seed<20;seed++)assert.ok(!allFinals.has(arenaDeck(seed,0,{...base,catalog:11}).final.prompt));
+});
+
+test("new final gives two clients identical prompt and choices, hides key until both answer",async()=>{
+ const {create,apply,view}=await import("../../supabase/functions/myday-svoyak/engine.ts");
+ const rules={...parseArenaRules(null),catalog:12,variety:true,artwork:true};
+ const d=arenaDeck(128,2,rules), host="h",guest="g";
+ let s=create(host,"Ведущий",2,-1,rules,128);
+ s=apply(s,guest,{type:"join",name:"Игрок"},d,1000).room;
+ s.phase="wager";s.arena.round=2;s.players.forEach(p=>p.points=1000);
+ const act=(id,type,extra={},now=1000)=>{const x=apply(s,id,{type,round:2,...extra},d,now);s=x.room;return x;};
+ const dto=id=>view(s,d,id,"ABC234",1,1000);
+ act(host,"wager",{amount:100});act(guest,"wager",{amount:200});
+ assert.equal(s.phase,"final");assert.equal(dto(host).deadline,0);assert.equal(dto(guest).deadline,0);
+ assert.deepEqual(dto(host).question,dto(guest).question);
+ assert.equal(dto(guest).question.correct,undefined);
+ assert.ok(act(guest,"final",{choice:d.final.correct}).error);
+ assert.equal(act(host,"read-done",{},2000).error,undefined);
+ assert.equal(dto(host).deadline,2000+rules.final*1000);
+ act(host,"final",{choice:d.final.correct},2100);
+ assert.equal(dto(guest).question.correct,undefined);
+ act(guest,"final",{choice:(d.final.correct+1)%4},2200);
+ assert.equal(s.phase,"end");assert.deepEqual(dto(host).question,dto(guest).question);
+ assert.equal(dto(guest).question.correct,d.final.correct);
+ assert.deepEqual(s.players.map(p=>p.points),[1100,800]);
 });
