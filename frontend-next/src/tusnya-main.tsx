@@ -20,13 +20,18 @@ type Section="home"|"svoyak"|"spy"|"charades"|"who";
 const gameArt={
  spy:{name:"Шпион",desc:"Одна локация. Один лишний. Найдите его до того, как он вас раскусит.",icon:Eye,tag:"Блеф и дедукция"},
  charades:{name:"Крокодил",desc:"Показывай без слов. Чем нелепее, тем веселее.",icon:Drama,tag:"Пантомима"},
- who:{name:"Кто я?",desc:"Угадай своего персонажа, задавая вопросы с ответом «да» или «нет».",icon:ScanFace,tag:"Угадай персонажа"},
+ who:{name:"Кто из нас?",desc:"Смешные ситуации, тайные голоса и неожиданные результаты.",icon:ScanFace,tag:"Голосование"},
 } as const;
 const brandArt=import.meta.env.BASE_URL+"tusnya/brand.webp";
 
+class GameGuard extends React.Component<{children:React.ReactNode;onBack:()=>void},{failed:boolean}>{
+ state={failed:false};
+ static getDerivedStateFromError(){return {failed:true};}
+ render(){return this.state.failed?<article className="game-card"><h2>Не удалось открыть игру</h2><p>Попробуй ещё раз.</p><button className="tusnya-play" onClick={this.props.onBack}>Все игры</button></article>:this.props.children;}
+}
 function Tusnya(){
  const [section,setSection]=useState<Section>("home");
- useEffect(()=>window.scrollTo({top:0,left:0,behavior:"instant"}),[section]);
+ useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});},[section]);
  return <main className="tusnya-shell app-shell" data-prism-motion="on" data-section={section}>
   <header className="tusnya-top">
    <button type="button" className="tusnya-brand" onClick={()=>setSection("home")} aria-label="ТУСНЯ — все игры"><span className="tusnya-mark"><Zap size={23} strokeWidth={2.9} fill="currentColor"/></span><strong>ТУСНЯ<span>.</span></strong></button>
@@ -59,7 +64,7 @@ function Tusnya(){
     })}
 
    </div>
-  </div>:<div className="tusnya-game-screen" key={section}>{section==="svoyak"?<Games/>:<PartyGames game={section} onBack={()=>setSection("home")}/>}</div>}
+  </div>:<div className="tusnya-game-screen" key={section}><GameGuard onBack={()=>setSection("home")}>{section==="svoyak"?<Games/>:<PartyGames game={section} onBack={()=>setSection("home")}/>}</GameGuard></div>}
   <footer className="tusnya-footer"><span>ТУСНЯ.</span> Играй ради веселья</footer>
  </main>;
 }
