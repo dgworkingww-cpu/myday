@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AudioLines, Volume2, VolumeX } from "lucide-react";
 import "./question-voice.css";
+import {gameKey} from "./game-brand";
 
 const intro="Ведущий включён. Следующий вопрос прочитаю вслух.";
 type Status="idle"|"starting"|"speaking"|"unavailable";
@@ -28,7 +29,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
  const studioNode=useRef<AudioBufferSourceNode|null>(null);
  const serial=useRef(0);
  const [studioUsed,setStudioUsed]=useState(false);
- const [mode,setMode]=useState<"studio"|"native">(()=>{try{return localStorage.getItem(modeKey)==="native"?"native":"studio";}catch{return "studio";}});
+ const [mode,setMode]=useState<"studio"|"native">(()=>{try{return localStorage.getItem(gameKey(modeKey))==="native"?"native":"studio";}catch{return "studio";}});
  const preferred=useRef(mode);
  const ready=()=>{
   if(!studioSupported)return;
@@ -155,7 +156,7 @@ export function useQuestionVoice(id:string|null,text:string|null){
  };
  const chooseMode=(value:"studio"|"native")=>{
   preferred.current=value;setMode(value);
-  try{localStorage.setItem(modeKey,value);}catch{/* preference is optional */}
+  try{localStorage.setItem(gameKey(modeKey),value);}catch{/* preference is optional */}
   if(value==="studio")ready();
   if(enabled&&text&&id)speak(text,id);
  };

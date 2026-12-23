@@ -8,7 +8,7 @@ type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"close
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};
 export type Twist="gift"|"auction"|"free"|"race"|"wild"|"comeback";
 type ClueState={cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection:number|null;value:number;rawPrice?:number;doubled?:boolean;typed?:boolean;twist?:Twist;bids?:(number|null)[];written?:string|null;outcome?:"right"|"missed"|"timeout";dj?:true;partyMod?:string;partySettled?:true;partyEffects?:{seat:number;delta:number}[]};
-export type Room={phase:Phase;players:Player[];picker:number;seen:number[];clue:ClueState|null;deadline:number;openAt:number;bonus:number;max:number;rules?:Rules;reading?:true;arena?:{seed:number;round:number;roundBaseline:number[]}};
+export type Room={app?:"tusnya";phase:Phase;players:Player[];picker:number;seen:number[];clue:ClueState|null;deadline:number;openAt:number;bonus:number;max:number;rules?:Rules;reading?:true;arena?:{seed:number;round:number;roundBaseline:number[]}};
 export type Action={type:string;name?:string;cell?:number;window?:number;choice?:number;amount?:number;round?:number;target?:number;text?:string};
 export const prices=[100,200,300,400];
 export const authSeat=(s:Room,id:string)=>s.players.findIndex(p=>p.id===id);

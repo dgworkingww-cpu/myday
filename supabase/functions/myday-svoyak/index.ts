@@ -1,3 +1,4 @@
+import { validateTusnyaInitData,validateTusnyaWebhook,tusnyaBotReply } from "./tusnya.ts";
 import { validateTelegramInitData } from "./telegram-auth.ts";
 import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
@@ -37,6 +38,11 @@ function credentials(){
 }
 type Row={state:Room;rev:number;expires_at:string};
 Deno.serve(async(req)=>{
+ if(new URL(req.url).searchParams.get("bot")==="tusnya"){
+  if(req.method!=="POST")return json({error:"Method not allowed"},405);
+  if(!await validateTusnyaWebhook(req.headers.get("X-Telegram-Bot-Api-Secret-Token")||""))return json({error:"Unauthorized"},401);
+  try{return json(tusnyaBotReply(await body(req)));}catch{return json({});}
+ }
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  if(req.method==="GET"){
   const {base,key}=credentials();
@@ -51,12 +57,13 @@ Deno.serve(async(req)=>{
  try {data=await body(req);} catch(e){return json({error:e instanceof Error&&e.message==="TOO_LARGE"?"Запрос слишком большой.":"Некорректный запрос."},400);}
  if(!data||typeof data!=="object"||Array.isArray(data)||typeof data.action!=="string"||!allowed.has(data.action))return json({error:"Некорректное действие."},400);
  const action=data.action;
+ const tusnya=data.app==="tusnya";
  const telegram=Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
  const {base,key}=credentials();
- if(!telegram||!base||!key)return json({error:"Онлайн пока недоступен."},503);
+ if((!tusnya&&!telegram)||!base||!key)return json({error:"Онлайн пока недоступен."},503);
  let actor:string;
- try{actor=await validateTelegramInitData(typeof data.initData==="string"?data.initData:"",telegram);}
- catch{return json({error:"Закрой и заново открой MyDay через Telegram.",code:"AUTH_REQUIRED"},401);}
+ try{const init=typeof data.initData==="string"?data.initData:"";actor=tusnya?"tusnya:"+await validateTusnyaInitData(init):await validateTelegramInitData(init,telegram!);}
+ catch{return json({error:tusnya?"Закрой и заново открой ТУСНЮ через @TYSNYABOT в обновлённом Telegram.":"Закрой и заново открой MyDay через Telegram.",code:"AUTH_REQUIRED"},401);}
  const headers={apikey:key,"Content-Type":"application/json",Prefer:"return=representation"};
  const db="/rest/v1/myday_svoyak_rooms";
  const dbCall=(path:string,method="GET",value?:unknown)=>fetch(base+path,{method,headers,body:value===undefined?undefined:JSON.stringify(value),signal:AbortSignal.timeout(6000)});
@@ -96,6 +103,7 @@ Deno.serve(async(req)=>{
     const seed=arena?(remix?chooseRemixSeed([...crypto.getRandomValues(new Uint32Array(18))],rules as ArenaRules,recent):crypto.getRandomValues(new Uint32Array(1))[0]):undefined;
     const deck=seed!==undefined?arenaDeck(seed,0,rules as ArenaRules):rules?deckFor(rules):DECK;
     const c=code(),state=create(actor,name,max,rules?.bonus===false?-1:crypto.getRandomValues(new Uint8Array(1))[0]%(deck.rounds.length*4),rules,seed);
+    if(tusnya)state.app="tusnya";
     const r=await dbCall(db,"POST",{code:c,state});
     if(r.status===409)continue;
     if(!r.ok)throw Error("create:"+r.status);
@@ -113,10 +121,10 @@ Deno.serve(async(req)=>{
    const r=await dbCall(path+"&select=state,rev,expires_at");
    if(!r.ok)throw Error("load:"+r.status);
    const rows:Row[]=await r.json();const current=rows[0];
-   if(!current||current.state.phase==="closed")return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
-   if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
-   if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=3&&data.mediaEdition!==true)return json({error:"Эта комната с музыкой и видео. Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
-   if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=6&&data.partyRoom!==true)return json({error:"Это комната «Туса без душноты». Закрой и заново открой MyDay.",code:"UPDATE_REQUIRED"},409);
+   if(!current||current.state.phase==="closed"||(current.state.app==="tusnya")!==tusnya)return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
+   if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
+   if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=3&&data.mediaEdition!==true)return json({error:"Эта комната с музыкой и видео. Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
+   if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=6&&data.partyRoom!==true)return json({error:"Это комната «Туса без душноты». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.

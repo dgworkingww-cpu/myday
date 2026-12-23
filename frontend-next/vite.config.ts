@@ -8,6 +8,9 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: true,
+    rollupOptions: {
+      input: {main: new URL("./index.html", import.meta.url).pathname, tusnya: new URL("./tusnya.html", import.meta.url).pathname},
+    },
   },
   server: {
     port: 5173,

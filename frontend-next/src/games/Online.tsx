@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Check, ListChecks, UserRound } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
+import {gameBrand,gameBot,isTusnya,inviteText,tusnyaOnlineKey} from "./game-brand";
 import { parseArenaRules, partyTopics, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
 import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
@@ -20,7 +21,7 @@ type Reply={room?:State;error?:string;code?:string};
 type Params=Record<string,string|number|ArenaRules>;
 const prices=[100,200,300,400];
 const re=/^[A-HJ-NP-Z2-9]{6}$/;
-function storage(){return getLocalProfileKey()+":svoyak-online";}
+function storage(){return isTusnya()?tusnyaOnlineKey(getTelegramWebApp()?.initDataUnsafe?.user?.id):getLocalProfileKey()+":svoyak-online";}
 function read(){try{return localStorage.getItem(storage())||"";}catch{return "";}}
 function save(code:string){try{if(code)localStorage.setItem(storage(),code);else localStorage.removeItem(storage());}catch{/* optional */}}
 async function post(action:string,data:Params,signal:AbortSignal){
@@ -28,9 +29,10 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
+ if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
  if(!res.ok&&!result.error)result.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
  return result;
 }
@@ -117,7 +119,7 @@ export default function Online({onBack}:{onBack:()=>void}){
     const r=await post("state",{code:activeCode},current.signal);
     if(!closed&&controller===current){
      if(!r.room&&r.code!=="ROOM_CLOSED"&&r.code!=="NOT_JOINED"){
-      setConnection("retry");if(r.code==="AUTH_REQUIRED"){setNotice(r.error||"Открой MyDay заново.");closed=true;}
+      setConnection("retry");if(r.code==="AUTH_REQUIRED"){setNotice(isTusnya()?"Открой ТУСНЮ заново через Telegram.":r.error||"Открой MyDay заново.");closed=true;}
      } else report(r,started,token);
     }
    }catch{if(!closed&&!current.signal.aborted&&controller===current)setConnection("retry");}
@@ -139,8 +141,8 @@ export default function Online({onBack}:{onBack:()=>void}){
 
  if(!getTelegramInitData())return <section className="games-zone sv-studio">{back}<div className="game-card online-room">
   <div className="game-kicker"><Radio size={16}/> ОНЛАЙН-ИГРА</div>{title("Каждый со своего телефона")}
-  <p>Открой MyDay через Telegram. Для онлайн-партии нужен вход через бота; офлайн-режим работает и без него.</p>
-  <a className="online-link" href="https://t.me/MYDAY20_BOT" target="_blank" rel="noreferrer">Открыть @MYDAY20_BOT <ChevronRight size={17}/></a>
+  <p>Открой {gameBrand()} через Telegram. Для онлайн-партии нужен вход через бота; офлайн-режим работает и без него.</p>
+  <a className="online-link" href={"https://t.me/"+gameBot()} target="_blank" rel="noreferrer">Открыть @{gameBot()} <ChevronRight size={17}/></a>
  </div></section>;
  if(!room)return <section className="games-zone sv-studio">{back}
   <form className="game-card online-room" onSubmit={e=>{e.preventDefault();void (preview==="create"?act("create",{name,max,rules}):act("join",{name,code}));}}>
@@ -186,11 +188,11 @@ export default function Online({onBack}:{onBack:()=>void}){
  const finish=()=>{active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
  const shareResults=async()=>{
   const results=[...room.players].sort((a,b)=>b.points-a.points).map(p=>p.name+": "+fmt(p.points)).join("\n");
-  try{await navigator.clipboard.writeText("Свояк в MyDay\n"+winner(room.players)+"\n"+results);setNotice("Итоги скопированы.");}
+  try{await navigator.clipboard.writeText("Свояк · "+gameBrand()+"\n"+winner(room.players)+"\n"+results);setNotice("Итоги скопированы.");}
   catch{setNotice("Не получилось скопировать итоги.");}
  };
  const copy=async()=>{
-  const text=`Свояк в MyDay: https://t.me/MYDAY20_BOT\nОткрой MyDay → Игры → Свояк → Онлайн. Код комнаты: ${room.code}`;
+  const text=inviteText(room.code);
   try{await navigator.clipboard.writeText(text);setNotice("Приглашение скопировано.");}
   catch{setNotice("Код можно выделить и скопировать: "+room.code);}
  };
