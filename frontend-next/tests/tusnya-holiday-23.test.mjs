@@ -33,7 +33,7 @@ test('holiday board has 75 distinct cards and no dark content, audio/video/photo
  }
 });
 test('revision 23 joins historical rooms; historical clients cannot join newer rooms; nonholiday rooms remain unchanged',()=>{
- for(let catalog=17;catalog<=23;catalog++)for(let revision=16;revision<=24;revision++) assert.equal(editorialCanJoin(catalog,revision),revision>=catalog&&revision<=23);
+ for(let catalog=17;catalog<=23;catalog++)for(let revision=16;revision<=24;revision++) assert.equal(editorialCanJoin(catalog,revision),revision>=catalog&&revision<=24);
  for(const pack of ['mix','stream','dark','classic']){
   const r={...parseArenaRules({pack}),catalog:22,variety:true,artwork:true};
   for(let seed=0;seed<5;seed++)assert.deepEqual(arenaDeck(seed,0,r),arenaDeck(seed,0,{...r,catalog:23}));

@@ -56,3 +56,6 @@
 .po-root[data-holiday="true"] .po-stage{border-color:#f4cba177;background:radial-gradient(ellipse at 92% 0%,#bd764c28,transparent 58%),linear-gradient(145deg,#512439,#2e1328)}
 .po-root[data-holiday="true"] .po-room-bar span:last-child{background:#543c2e;border-color:#e4b26e;color:#ffe8b1;font-weight:800}
 .po-root[data-holiday="true"] .po-secret{background:repeating-linear-gradient(45deg,#63273e70 0 12px,#8d463970 12px 24px),#3b172c;border-color:#f9ce8d}
+
+.po-selection{display:grid;gap:4px;padding:12px;border-radius:14px;background:#391b2e;border:1px solid #a35458;color:#ffe0cb;font-size:12px;line-height:1.4}
+.po-selection strong{display:flex;gap:6px;align-items:center;font-size:14px;color:#fff4e6;overflow-wrap:anywhere}

@@ -163,12 +163,12 @@ test("migration privileges isolate private rooms and RPC",()=>{
  assert.match(sql,/language plpgsql security invoker/);
  assert.match(sql,/revoke all on function public\.tusnya_party_admit\(text,text\) from public, anon, authenticated/);
 });
-test("holiday rooms: five games across three phone identities, all rounds, no adult consent required",async()=>{
- for(const game of ["flag","sync","who","spy","imposter"]){
-  const m=mock(),{code,rev}=await lobby(m,game,"holiday");
+test("all six selected moods in five games across three phone identities: every round, strict consent, private votes and roles",async()=>{
+ for(const game of ["flag","sync","who","spy","imposter"])for(const mood of ["party","memes","smart","spicy","mix","holiday"]){
+  const m=mock(),{code,rev}=await lobby(m,game,mood);
   let reply=await m.send(actors[0],"start",{code,rev});
-  assert.equal(reply.status,200);assert.equal(reply.room.mood,"holiday");
-  assert.equal(m.rows.get(code).state.bankRevision,13);
+  assert.equal(reply.status,200);assert.equal(reply.room.mood,mood);
+  assert.equal(m.rows.get(code).state.bankRevision,14);
   for(let i=1;i<=3;i++){
    assertPrivate(reply.room);
    if(reply.room.phase==="discuss"){
@@ -186,8 +186,8 @@ test("holiday rooms: five games across three phone identities, all rounds, no ad
   }
  }
 });
-test("health exposes the holiday bank revision",async()=>{
+test("health exposes current strict bank revision",async()=>{
  const m=mock();
  const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
- assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:13});
+ assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:14});
 });

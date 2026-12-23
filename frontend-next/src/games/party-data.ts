@@ -1,3 +1,5 @@
+import {refineCategory} from "./category-refine-v14.ts";
+import {spicy14} from "./spicy-v14.ts";
 import {refineOrdinary} from "./ordinary-refine-v13.ts";
 // Original TOZ-inspired TUSNYA v12 decks. No copied cards or historical bank mutation.
 import {holidayDecks,quickCharades} from "./holiday-data.ts";
@@ -9,10 +11,10 @@ export type Mood='party'|'memes'|'smart'|'spicy'|'mix'|'holiday';
 type TextKind='charades'|'who'|'truth'|'dare'|'five'|'never'|'lie';
 type Group<T>=Record<Exclude<Mood,'mix'|'holiday'>,readonly T[]>;
 type AliasCard={word:string;forbidden:string[]};
-const refineGroup=<T>(g:Group<T>):Group<T>=>({party:refineOrdinary(g.party),memes:refineOrdinary(g.memes),smart:refineOrdinary(g.smart),spicy:refineOrdinary(g.spicy)});
-const text:Record<TextKind,Group<string>>={charades:quickCharades,who:refineGroup(rewriteC.who),truth:refineGroup(rewriteA.truth),dare:refineGroup(rewriteA.dare),five:refineGroup(rewriteB.five),never:refineGroup(rewriteA.never),lie:refineGroup(rewriteA.lie)};
-const aliases:Group<AliasCard>=refineGroup(rewriteB.alias);
-const places:Group<readonly string[]>=refineGroup(rewriteC.spy);
+const refineGroup=<T>(g:Group<T>):Group<T>=>({party:refineCategory(refineOrdinary(g.party)),memes:refineCategory(refineOrdinary(g.memes)),smart:refineCategory(refineOrdinary(g.smart)),spicy:refineOrdinary(g.spicy)});
+const text:Record<TextKind,Group<string>>={charades:{...quickCharades,spicy:spicy14.charades},who:{...refineGroup(rewriteC.who),spicy:spicy14.who},truth:{...refineGroup(rewriteA.truth),spicy:spicy14.truth},dare:{...refineGroup(rewriteA.dare),spicy:spicy14.dare},five:{...refineGroup(rewriteB.five),spicy:spicy14.five},never:{...refineGroup(rewriteA.never),spicy:spicy14.never},lie:{...refineGroup(rewriteA.lie),spicy:spicy14.lie}};
+const aliases:Group<AliasCard>={...refineGroup(rewriteB.alias),spicy:spicy14.alias};
+const places:Group<readonly string[]>={...refineGroup(rewriteC.spy),spicy:spicy14.spy};
 export const spyPlaces=places.party;
 export const charadePrompts=text.charades.party;
 export const whoPrompts=text.who.party;

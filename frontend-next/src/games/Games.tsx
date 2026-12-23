@@ -1,3 +1,5 @@
+import {markGameLaunched,defaultTusnyaMood} from "./catalog-preferences";
+import {Themes24,moodContext24,validThemes24} from "./Themes24";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
@@ -37,7 +39,8 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
  const [game,setGame]=useState<Game|null>(initial);
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">(()=>isTusnya()&&incomingCode?"online":"lobby");
  const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
- const [mood,setMood]=useState<Mood>(isTusnya()?"holiday":"party");
+ const [mood,setMood]=useState<Mood>(isTusnya()?defaultTusnyaMood():"party");
+ const [themes24,setThemes24]=useState<string[]>([]); const [consent24,setConsent24]=useState(false);
  const [company,setCompany]=useState(()=>rosterForGame(2,2));
  const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
  const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
@@ -93,16 +96,17 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
  function updateCompany(names:string[],teamCount=size){const next=[...names];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
  function changeSize(n:number){setSize(n);if(isTusnya())updateCompany(company,n);}
  function start(){
-  if(!validCompany)return;
+  if(!validCompany||(isTusnya()&&(!validThemes24(moodContext24(mood),themes24,6)||mood==="spicy"&&!consent24)))return;
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
-  const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v11":"party-inline-2026",isTusnya()?localMood:undefined));
+  const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":mood==="mix"?"mix":"party";
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v12":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined));
+  if(isTusnya())markGameLaunched("svoyak",mood);
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);if(isTusnya()){setMood("holiday");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(defaultTusnyaMood());setThemes24([]);setConsent24(false);const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -142,12 +146,14 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
     {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
    </div>}
-   {isTusnya()&&<MoodCards value={mood} onChange={setMood} choices={["holiday","party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>}
+   {isTusnya()&&<MoodCards confirmAdult={false} value={mood} onChange={m=>{setMood(m);setThemes24([]);setConsent24(false);}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>}
+   {isTusnya()&&<Themes24 context={moodContext24(mood)} selected={themes24} set={setThemes24} required={6}/>}
+   {isTusnya()&&mood==="spicy"&&<label className="game-stake"><input type="checkbox" checked={consent24} onChange={e=>setConsent24(e.target.checked)}/> Все игроки 18+ и согласны. Можно пропускать.</label>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
    <VoiceControls voice={voice}/>
    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
    {confirmReset&&<><p role="alert" className="game-caution">Новая партия заменит текущую. Уверен?</p>{isTusnya()&&<button type="button" className="game-ghost" onClick={()=>{setConfirmReset(false);setNow(Date.now());setView("game");}}>Нет, продолжить старую</button>}</>}
-   <button className="game-primary" type="submit" disabled={!validCompany}>{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
+   <button className="game-primary" type="submit" disabled={!validCompany||(isTusnya()&&(!validThemes24(moodContext24(mood),themes24,6)||mood==="spicy"&&!consent24))}>{confirmReset?"Да, начать заново":"Открыть табло"}<ChevronRight size={19} aria-hidden="true"/></button>
   </section>
   {rules}
  </form>;

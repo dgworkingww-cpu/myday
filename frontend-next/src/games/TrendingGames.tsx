@@ -1,3 +1,4 @@
+import {markGameLaunched,tusnyaGameArt} from "./catalog-preferences";
 import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
@@ -101,13 +102,13 @@ export default function TrendingGames({game,onBack,mood="holiday"}:{game:Trendin
  const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
  const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"holiday";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  const backButton=useRef<HTMLButtonElement>(null),keepButton=useRef<HTMLButtonElement>(null);
- const start=()=>setRunning(true),end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);};
+ const start=()=>{markGameLaunched(game,mood);setRunning(true)},end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);};
  const cancelExit=()=>{setExit(false);requestAnimationFrame(()=>backButton.current?.focus());};
  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});},[gameNames]);
  useEffect(()=>{if(!exit)return;keepButton.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();cancelExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[exit]);
  const props=gameNames?{names:gameNames,mood:fixedMood,start,end,returnSetup}:null;
  return <section className="tg-root" data-game={game} aria-label={title.title}><div className="tg-content" inert={exit}><header className="tg-header"><button type="button" ref={backButton} onClick={()=>running?setExit(true):onBack()} aria-label="Все игры"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[fixedMood]}</span></header>
-  <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 3–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={import.meta.env.BASE_URL+`tusnya/games/${game}.webp`} width={76} height={76} alt="" onError={e=>{e.currentTarget.style.display="none"}}/></div><p>{title.sub}</p></div>
+  <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 3–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={tusnyaGameArt(game)} width={76} height={76} alt="" onError={e=>{e.currentTarget.style.display="none"}}/></div><p>{title.sub}</p></div>
   {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/><Btn onClick={()=>{if(!valid)return;saveCompany(valid);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
  </div>{exit&&<div className="tg-shade"><div className="tg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><button type="button" ref={keepButton} className="tg-primary" onClick={cancelExit}>Продолжить игру</button><Btn secondary onClick={onBack}>Выйти из партии</Btn></div></div>}
  </section>;

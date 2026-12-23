@@ -19,13 +19,15 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24;context24?:"party"|"memes"|"smart"|"adult"|"holiday"|"mix";themes24?:string[]};
 export function parseArenaRules(raw:unknown):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
  const size=r.size;
  const topics=Array.isArray(r.topics)?(Object.keys(topicNames) as Topic[]).filter(n=>(r.topics as unknown[]).includes(n)):[];
- return {...parsed,size:size===3||size===4?size:5,topics,twists:r.twists!==false,typed:r.typed!==false};
+ const context24=typeof r.context24==="string"&&["party","memes","smart","adult","holiday","mix"].includes(r.context24)?r.context24 as NonNullable<ArenaRules["context24"]>:undefined;
+ const themes24=Array.isArray(r.themes24)?[...new Set(r.themes24.filter((x):x is string=>typeof x==="string"&&x.length<=150))].slice(0,100):undefined;
+ return {...parsed,size:size===3||size===4?size:5,topics,...(context24?{context24,themes24:themes24??[]}:{}),twists:r.twists!==false,typed:r.typed!==false};
 }
 
 export const topicNames={
@@ -40,4 +42,4 @@ export const youthTopics:readonly Topic[]=["trend","tiktok","video","audio","hit
 
 export const partyTopics:readonly Topic[]=["holiday","trend","tiktok","video","audio","hits","gaming","dark","photo","culture"];
 
-export const editorialCanJoin=(catalog:number,revision:unknown):boolean=>catalog<17||catalog>23||(typeof revision==="number"&&Number.isInteger(revision)&&revision>=catalog&&revision<=23);
+export const editorialCanJoin=(catalog:number,revision:unknown):boolean=>catalog<17||catalog>24||(typeof revision==="number"&&Number.isInteger(revision)&&revision>=catalog&&revision<=24);
