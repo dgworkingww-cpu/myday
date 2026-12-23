@@ -1,4 +1,5 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
+import {localEditorial18,localFinals18} from "./local-editorial-18.ts";
 import { localEditorial17,localFinals17 } from "./local-editorial-17.ts";
 import { localEditorial16,localFinals16 } from "./local-editorial-16.ts";
 import { localMedia15,localText15 } from "./local-inline-15.ts";
@@ -68,11 +69,11 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood">|null){
- if(game?.edition==="party-inline-v5"){
+ if(game?.edition==="party-inline-v5"||game?.edition==="party-inline-v6"){
   const mood=game.mood??"party";
   let seed=game.seed>>>0;
   const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
-  const pool=localEditorial17.filter(g=>{
+  const pool=(game.edition==="party-inline-v6"?localEditorial18:localEditorial17).filter(g=>{
    const hot=g.topics.includes("dark"),smart=g.topics.includes("logic")&&!hot;
    return mood==="hot"?hot:mood==="smart"?smart:mood==="stream"?(!hot&&!smart&&g.topics.some(x=>["trend","tiktok","video","hits","audio"].includes(x))):!hot&&!smart;
   });
@@ -87,7 +88,13 @@ export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood">|null){
    selected=[...visual.filter((g):g is NonNullable<typeof g>=>!!g),...text].slice(0,6);
   }else selected=selected.slice(0,6);
   const groups=shuffle(selected).map(({title,clues})=>({title,clues:[1,2,3,4,5].map(t=>shuffle(clues.filter(q=>q.tier===t))[0])}));
-  return {groups,final:localFinals17[pack][(game.seed>>>5)%localFinals17[pack].length]};
+  const finals=game.edition==="party-inline-v6"?localFinals18:localFinals17;
+  const final=finals[pack][(game.seed>>>5)%finals[pack].length];
+  if(game.edition==="party-inline-v6"){
+   const randomize=(q:Clue)=>{const correct=q.choices[q.answer],choices=shuffle(q.choices);return {...q,choices,answer:choices.indexOf(correct)};};
+   return {groups:groups.map(g=>({...g,clues:g.clues.map(randomize)})),final:randomize(final)};
+  }
+  return {groups,final};
  }
  if(game?.edition==="party-inline-v4"){
   const mood=game.mood??"party";

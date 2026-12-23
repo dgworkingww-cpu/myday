@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {trendingDeck,imposterGroups,phoneGroups,wrongGroups,dealImposter,imposterResult,normalizeTrendingPlayers,nextWrongScore} from '../src/games/trending-data.ts';
 const moods=["party","memes","smart","spicy"];
-test("each of the new games has 40 original, non-empty entries and mix excludes 18+",()=>{
+test("each of the new games has 52 original, non-empty entries and mix excludes 18+",()=>{
  for(const bank of [imposterGroups,phoneGroups,wrongGroups]){
   const all=moods.flatMap(m=>bank[m]);
-  assert.equal(all.length,40);assert.equal(new Set(all.map(JSON.stringify)).size,40);
-  for(const m of moods){assert.equal(trendingDeck(bank,m).length,10);assert.ok(trendingDeck(bank,m).every(x=>bank[m].includes(x)));}
-  const mix=trendingDeck(bank,"mix");assert.equal(mix.length,30);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
+  assert.equal(all.length,52);assert.equal(new Set(all.map(JSON.stringify)).size,52);
+  for(const m of moods){assert.equal(trendingDeck(bank,m).length,13);assert.ok(trendingDeck(bank,m).every(x=>bank[m].includes(x)));}
+  const mix=trendingDeck(bank,"mix");assert.equal(mix.length,39);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
  }
  for(const pair of Object.values(imposterGroups).flat()){assert.equal(pair.length,2);assert.notEqual(pair[0],pair[1]);}
  for(const card of Object.values(wrongGroups).flat()){assert.equal(card.length,2);assert.ok(card[0].endsWith("?"));assert.ok(card[1].length>0);}

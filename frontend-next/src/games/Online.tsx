@@ -10,6 +10,7 @@ import "./online.css";
 import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./FinalStakes";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia, type ClueMediaSource } from "./ClueMedia";
+import PlayerBoard from "./PlayerBoard";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
@@ -29,7 +30,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?17:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?18:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -206,7 +207,10 @@ export default function Online({onBack}:{onBack:()=>void}){
   catch{setNotice("Код можно выделить и скопировать: "+room.code);}
  };
  const nameAt=(i:number|null|undefined)=>typeof i==="number"?room.players[i]?.name:"";
- const roster=<div className="online-roster" role="list" aria-label="Табло игроков">
+ const roster=isTusnya()?<PlayerBoard key={room.code} context={`${room.arena?.round??""}:${turn?.cell??phase}`} ended={ended} lobby={phase==="lobby"} observe
+  players={room.players.map((p,i)=>({name:p.name,score:p.points,own:p.own,host:phase==="lobby"&&i===0,ready:phase==="lobby"&&p.ready,
+   status:phase==="answer"&&turn?.winner===i?"Отвечает":phase==="board"&&room.picker===i?"Ход":phase==="reveal"&&turn?.outcome==="right"&&turn.winner===i?"Верно":undefined,
+  }))}/>:<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
  const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
@@ -322,8 +326,8 @@ export default function Online({onBack}:{onBack:()=>void}){
    {answerable&&turn.partyMod?.targeted&&!turn.partyMod.spent&&<label className="game-stake">На кого действует<select value={modifierTarget??""} onChange={e=>setModifierTarget(e.target.value?Number(e.target.value):undefined)}><option value="">Ближайший по счёту</option>{room.players.map((p,i)=>i===room.me?null:<option key={i} value={i}>{p.name}</option>)}</select></label>}
    {q.choices&&<div className={"game-choices"+(room.arena?" arena-public-options":"")}>{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
     data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i,...(modifierTarget===undefined?{}:{target:modifierTarget})})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
-   {phase==="reveal"&&<><div className="game-explanation sv-reveal-card" data-outcome={turn.outcome}>
-     <span className="sv-reveal-kicker">{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</span>
+   {phase==="reveal"&&<><div className={"game-explanation sv-reveal-card"+(isTusnya()?" tusnya-feedback":"")} data-outcome={turn.outcome} data-tusnya-result={isTusnya()?turn.outcome==="right"?"right":turn.outcome==="missed"?"miss":undefined:undefined}>
+     <span className={"sv-reveal-kicker"+(isTusnya()?" tusnya-feedback-label":"")}>{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<>{isTusnya()&&turn.outcome==="missed"?<><X size={15} aria-hidden="true"/>Ответ не засчитан</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</>}</span>
      <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
@@ -340,7 +344,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={room.reading||pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}
   </article>}
-  {(ended||closed)&&<article className="game-card game-finale" data-sv-end={ended}><div className="game-kicker">{ended?<><Flag size={15} aria-hidden="true"/> ФИНАЛЬНОЕ ТАБЛО</>:"ОНЛАЙН"}</div>{title(closed?"Комната закрыта":winner(room.players))}
+  {(ended||closed)&&<article className="game-card game-finale" data-sv-end={ended}><div className="game-kicker">{ended?<><Flag size={15} className={isTusnya()?"tusnya-winner-mark":undefined} aria-hidden="true"/> ФИНАЛЬНОЕ ТАБЛО</>:"ОНЛАЙН"}</div>{title(closed?"Комната закрыта":winner(room.players))}
    {ended&&room.arena&&<FinalStandings players={room.players} baseline={finalBefore.current?.code===room.code?finalBefore.current.scores:undefined}/>}
    {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
    {ended&&<button type="button" className="game-ghost sv-share-results" onClick={()=>void shareResults()}><Copy size={17} aria-hidden="true"/> Скопировать итоги</button>}
