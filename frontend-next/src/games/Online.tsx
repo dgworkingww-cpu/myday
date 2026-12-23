@@ -1,11 +1,12 @@
 /// <reference types="vite/client" />
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Trophy, Check, ListChecks, UserRound } from "lucide-react";
+import { ArrowLeft, ChevronRight, Copy, DoorOpen, Gamepad2, Radio, Timer, Users, Zap, Gift, ShieldCheck, Gavel, Maximize2, Sparkles, Gauge, TrendingUp, X, Flag, MoveRight, Check, ListChecks, UserRound } from "lucide-react";
 import { getTelegramInitData, getTelegramWebApp } from "../platform/telegram";
 import { getLocalProfileKey } from "../platform/cloud";
 import { parseArenaRules, partyTopics, type ArenaRules, type Rules } from "../../../supabase/functions/myday-svoyak/rules";
 import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
+import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./FinalStakes";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
@@ -56,6 +57,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const request=useRef<AbortController|null>(null);
  const header=useRef<HTMLHeadingElement>(null);
  const artworkDialog=useRef<HTMLDialogElement>(null);
+ const finalBefore=useRef<FinalSnapshot|null>(null);
  const cluePlayer=useRef<HTMLMediaElement|null>(null);
  const pauseClue=()=>cluePlayer.current?.pause();
  const report=useCallback((result:Reply,t0:number,token:number)=>{
@@ -63,7 +65,10 @@ export default function Online({onBack}:{onBack:()=>void}){
   if(result.room){
    const next=result.room;
    if(active.current&&active.current!==next.code)return;
-   if(!active.current){active.current=next.code;save(next.code);lastClock.current=-1;}
+   if(!active.current){active.current=next.code;save(next.code);lastClock.current=-1;finalBefore.current=null;}
+   if((next.phase==="wager"||next.phase==="final")&&(!finalBefore.current||finalBefore.current.code!==next.code||next.rev>finalBefore.current.rev)){
+    finalBefore.current={code:next.code,rev:next.rev,scores:next.players.map(p=>p.points)};
+   }
    if(next.now>=lastClock.current){lastClock.current=next.now;offset.current=next.now-(t0+Date.now())/2;setNow(Date.now()+offset.current);}
    setRoom(prev=>!prev||prev.code!==next.code||next.rev>=prev.rev?next:prev);
    setConnection("ok");
@@ -315,11 +320,11 @@ export default function Online({onBack}:{onBack:()=>void}){
      <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
-  {phase==="wager"&&<form className="game-card game-finale" onSubmit={e=>{e.preventDefault();void act("wager",{amount:Number(wager)});}}>
-   <div className="game-question-top"><div className="game-kicker">ФИНАЛ · СТАВКИ</div>{timer}</div>{title(room.finalTheme)}
-   <p>Только игровые очки. Поставь от 0 до {Math.max(me.points,0)}. Ставки остальных скрыты.</p>
-   {room.ownWager===null?<><label className="game-stake">Твоя ставка<input type="number" step={1} min={0} max={Math.max(me.points,0)} inputMode="numeric" value={wager} onChange={e=>setWager(e.target.value)}/></label>
-    <button type="submit" className="game-primary" disabled={pending}>Подтвердить ставку</button></>:<p>Ставка принята: {room.ownWager}. Ждём остальных.</p>}
+  {phase==="wager"&&<form className="game-card game-finale sv-final-wager" onSubmit={e=>{e.preventDefault();const amount=parseStake(wager,Math.max(me.points,0));if(amount!==null&&room.ownWager===null)void act("wager",{amount});}}>
+   <div className="game-question-top"><div className="game-kicker"><Flag size={15} aria-hidden="true"/> ФИНАЛ · СТАВКИ</div>{timer}</div>{title(room.finalTheme)}
+   <p>Только игровые очки. Верный ответ прибавляет ставку, ошибка вычитает её. Ставки остальных скрыты.</p>
+   {room.ownWager===null?<><FinalStakes points={me.points} value={wager} onChange={setWager}/>
+    <button type="submit" className="game-primary" disabled={pending||parseStake(wager,Math.max(me.points,0))===null}>Подтвердить ставку</button></>:<p className="sv-final-confirm" role="status"><Check size={17} aria-hidden="true"/> Ставка принята: {room.ownWager}. Ждём остальных.</p>}
   </form>}
   {phase==="final"&&q&&<article className="game-card game-question" data-final><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
    {title(q.prompt)}
@@ -327,8 +332,8 @@ export default function Online({onBack}:{onBack:()=>void}){
    {audible&&<VoiceControls voice={voice} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={room.reading||pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}
   </article>}
-  {(ended||closed)&&<article className="game-card game-finale"><div className="game-kicker">ОНЛАЙН</div>{title(closed?"Комната закрыта":winner(room.players))}
-   {ended&&room.arena&&<div className="arena-recap" aria-label="Итоги матча">{[...room.players].sort((a,b)=>b.points-a.points).map((p,i)=><div key={i}><span>{i===0&&<Trophy size={16}/>} {p.name}<small>{p.correct??0} верно · серия {p.best??0}</small></span><b>{fmt(p.points)}</b></div>)}</div>}
+  {(ended||closed)&&<article className="game-card game-finale" data-sv-end={ended}><div className="game-kicker">{ended?<><Flag size={15} aria-hidden="true"/> ФИНАЛЬНОЕ ТАБЛО</>:"ОНЛАЙН"}</div>{title(closed?"Комната закрыта":winner(room.players))}
+   {ended&&room.arena&&<FinalStandings players={room.players} baseline={finalBefore.current?.code===room.code?finalBefore.current.scores:undefined}/>}
    {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
    {ended&&<button type="button" className="game-ghost sv-share-results" onClick={()=>void shareResults()}><Copy size={17} aria-hidden="true"/> Скопировать итоги</button>}
    <button type="button" className="game-primary" onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
