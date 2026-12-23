@@ -35,7 +35,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?21:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?22:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -183,8 +183,8 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  const turn=room.clue;
  const legacyPhoto=isTusnya()&&q&&!q.photo?(legacyVisualPhoto(q.visual)??legacyPromptPhoto(q.prompt)):undefined;
  const photoAlt=isTusnya()&&q&&(q.visual||legacyPromptPhoto(q.prompt))&&phase!=="reveal"?undefined:q?.alt;
- const hybrid=q?.photo?.startsWith("hybrid/")===true;
- const photoZoom=hybrid||q?.photo?.startsWith("late/")===true;
+ const hybrid=q?.photo?.startsWith("hybrid/")===true&&!q.photo.startsWith("hybrid/reel22-");
+ const photoZoom=hybrid||q?.photo?.startsWith("hybrid/reel22-")===true||q?.photo?.startsWith("late/")===true;
  const surprise=turn?.big&&!turn.twist?{title:"Двойная цена",text:"Этот вопрос стоит вдвое больше.",icon:<Sparkles size={21}/>}:
   turn?.twist==="race"?{title:"Все в кадре",text:"Пиши или нажимай вариант без кнопки. Первый верный ответ забирает очки.",icon:<Gauge size={21}/>}:
   turn?.twist==="wild"?{title:"Ценник в конверте",text:`Сегодня ${turn.rawPrice} → ${turn.value} очков.`,icon:<Sparkles size={21}/>}:
