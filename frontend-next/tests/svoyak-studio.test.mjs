@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,335);
- assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:160});
+ assert.equal(studioBankCount,410);
+ assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:235});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -88,4 +88,33 @@ test("fifty fresh party clues fully rotate in new rooms without changing old roo
   for(const q of cards)if(prompts.has(q.prompt))observed.add(q.prompt);
  }
  assert.equal(observed.size,50);
+});
+
+test("fifteen new themes have full sets, unique short cards and real rotation",async()=>{
+ const {partyExtra}=await import("../../supabase/functions/myday-svoyak/bank/party-extra-themes.ts");
+ const {partyFresh}=await import("../../supabase/functions/myday-svoyak/bank/party-fresh.ts");
+ assert.equal(Object.keys(partyExtra).length,15);
+ assert.ok(Object.keys(partyExtra).every(k=>!Object.hasOwn(partyFresh,k)));
+ const prompts=new Set(Object.values(partyExtra).flat().map(c=>c[0]));
+ assert.equal(prompts.size,75);
+ const voices=new Set(partyNarrationPrompts());
+ for(const cards of Object.values(partyExtra)){
+  assert.deepEqual(cards.map(c=>c[4]),[1,2,3,4,5]);
+  for(const [prompt,choices,correct,answer] of cards){
+   assert.ok(prompt.length<=81,prompt);
+   assert.ok(voices.has(prompt));
+   assert.equal(new Set(choices).size,4);
+   assert.ok(choices[correct]&&answer);
+  }
+ }
+ const observed=new Set();
+ const base={...parseArenaRules(null),variety:true,artwork:true};
+ for(let seed=0;seed<220;seed++){
+  const get=(catalog)=>arenaDeck(seed*127,0,{...base,catalog}).rounds.flatMap(r=>r.cells);
+  assert.ok(get(9).every(q=>!prompts.has(q.prompt)));
+  const cards=get(10);
+  assert.equal(new Set(cards.map(q=>q.djUrl??q.prompt)).size,cards.length);
+  for(const q of cards)if(prompts.has(q.prompt))observed.add(q.prompt);
+ }
+ assert.equal(observed.size,75);
 });
