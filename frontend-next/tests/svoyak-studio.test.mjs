@@ -241,3 +241,22 @@ test("new rooms serve local licensed audio and film snippets, not external DJ li
  assert.equal(observed.size,10);
  assert.deepEqual(new Set(rows.filter(r=>r.q.media.kind==="audio").map(r=>r.q.media.variant)),new Set(["original","8bit","reverse","slow","fast"]));
 });
+
+test("offline party edition rotates its curated board and always includes inline music and film",async()=>{
+ const {localDeck}=await import("../src/games/local-youth.ts");
+ const {newGame,restore}=await import("../src/games/svoyak.ts");
+ const all=new Set();
+ for(let seed=0;seed<80;seed++){
+  const g=newGame("solo",["Игрок"],true,seed,30,"party-inline-2026");
+  assert.deepEqual(restore(g),g); const board=localDeck(g);
+  assert.equal(board.groups.length,6);
+  assert.equal(board.groups.flatMap(x=>x.clues).length,30);
+  const qs=board.groups.flatMap(x=>x.clues);
+  assert.ok(qs.every(q=>!q.djUrl));
+  assert.equal(qs.filter(q=>q.media?.kind==="audio").length,5);
+  assert.equal(qs.filter(q=>q.media?.kind==="video").length,5);
+  assert.deepEqual(board,localDeck(g));
+  board.groups.forEach(x=>all.add(x.title));
+ }
+ assert.ok(all.size>=15);
+});
