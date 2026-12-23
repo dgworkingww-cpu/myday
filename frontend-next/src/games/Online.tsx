@@ -12,6 +12,8 @@ import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./F
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia, type ClueMediaSource } from "./ClueMedia";
 import PlayerBoard from "./PlayerBoard";
+import CluePhoto from "./CluePhoto";
+import {legacyVisualPhoto,legacyPromptPhoto,tusnyaCluePrompt} from "./legacy-visual";
 import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
@@ -106,7 +108,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const activeCode=room?.code, phase=room?.phase, question=room?.question?.photo;
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- const voice=useQuestionVoice(voiceId,audible?room?.question?.prompt??null:null);
+ const voice=useQuestionVoice(voiceId,audible&&room?.question?(isTusnya()?tusnyaCluePrompt(room.question.prompt):room.question.prompt):null);
  const readSent=useRef<string|null>(null);
  useEffect(()=>{
   if(!room?.host||!room.reading||room.question?.media||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
@@ -176,6 +178,8 @@ export default function Online({onBack}:{onBack:()=>void}){
  const me=room.players[room.me];
  const q=room.question;
  const turn=room.clue;
+ const legacyPhoto=isTusnya()&&q&&!q.photo?(legacyVisualPhoto(q.visual)??legacyPromptPhoto(q.prompt)):undefined;
+ const photoAlt=isTusnya()&&q&&(q.visual||legacyPromptPhoto(q.prompt))&&phase!=="reveal"?undefined:q?.alt;
  const hybrid=q?.photo?.startsWith("hybrid/")===true;
  const photoZoom=hybrid||q?.photo?.startsWith("late/")===true;
  const surprise=turn?.big&&!turn.twist?{title:"Двойная цена",text:"Этот вопрос стоит вдвое больше.",icon:<Sparkles size={21}/>}:
@@ -273,7 +277,7 @@ export default function Online({onBack}:{onBack:()=>void}){
     <button type="button" className="game-ghost" disabled={pending||!seconds} onClick={()=>void act("bid",{amount:0})}>Пас</button></>:<p>{turn.ownBid===0?"Ты пасуешь.":`Ставка принята: ${turn.ownBid}.`} Ответили {turn.offered}/{room.players.length}.</p>}
   </form>}
   {q&&turn&&["buzz","answer","race","reveal"].includes(phase||"")&&<article className="game-card game-question" data-tusnya-stage={isTusnya()?"question":undefined}>
-   <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[Math.floor(turn.cell/rowSize)]}</div>{isTusnya()&&<SceneFormat kind={q.media?.kind??(q.dj?"audio":q.photo?"photo":q.visual?"visual":turn.typed?"typed":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.cell}>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
+   <div className="game-question-top"><div><div className="studio-eyebrow">{room.themes[Math.floor(turn.cell/rowSize)]}</div>{isTusnya()&&<SceneFormat kind={q.media?.kind??(q.dj?"audio":(q.photo||legacyPhoto)?"photo":q.visual?"visual":turn.typed?"typed":"choice")}/>}<b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.cell}>{turn.value} очков{turn.big?" · ×2":""}</b></div>{timer}</div>
    {turn.partyMod&&<div className="party-reveal party-surprise" data-tusnya-seal={isTusnya()?"open":undefined} key={"mod:"+turn.cell}><span aria-hidden="true"><Sparkles size={21}/></span><div><small>СЕКРЕТНАЯ КЛЕТКА</small><strong>{turn.partyMod.title}</strong><p>{turn.partyMod.description}</p></div></div>}
    {turn.partyEffects&&turn.partyEffects.length>0&&<div className="arena-mod-chip" role="status">{turn.partyEffects.map(x=>nameAt(x.seat)+" "+(x.delta>0?"+":"")+x.delta).join(" · ")}</div>}
    {turn.twist==="free"&&<div className="arena-mod-chip party-surprise"><ShieldCheck size={16}/> Страховка: за ошибку очки не снимут</div>}
@@ -287,7 +291,7 @@ export default function Online({onBack}:{onBack:()=>void}){
    {q.photo&&!photoError&&(photoZoom?
     <figure className="arena-hybrid">
      <button type="button" className="arena-hybrid-zoom" aria-label="Рассмотреть иллюстрацию" onClick={()=>artworkDialog.current?.showModal()}>
-      <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
+      <img src={photoUrl(q.photo)} alt={photoAlt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
      <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":q.photo.startsWith("late/mz26-")?"Иллюстрация мема":"Снято в реальном мире"}
@@ -295,15 +299,16 @@ export default function Online({onBack}:{onBack:()=>void}){
      </figcaption>
      <dialog ref={artworkDialog} className="arena-hybrid-modal" aria-label="Иллюстрация крупным планом" onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}}>
       <div><button type="button" aria-label="Закрыть иллюстрацию" onClick={()=>artworkDialog.current?.close()}><X size={21}/></button>
-       <img src={photoUrl(q.photo)} alt={q.alt||"Иллюстрация к загадке"}/>
+       <img src={photoUrl(q.photo)} alt={photoAlt||"Иллюстрация к загадке"}/>
       </div>
      </dialog>
     </figure>:
-    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={q.alt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
+    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={photoAlt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
 
-   {isTusnya()&&q.photo&&photoError&&phase!=="reveal"?<p className="online-alt" role="status">Картинка не загрузилась. Ответ не раскрывается.</p>:(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
-   {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
-   {title(q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
+   {isTusnya()&&q.photo&&photoError&&phase!=="reveal"?<p className="online-alt" role="status">Картинка не загрузилась. Ответ не раскрывается.</p>:(photoError||!q.photo)&&photoAlt&&<p className="online-alt">{photoAlt}</p>}
+   {isTusnya()&&!q.photo&&(q.visual||legacyPhoto)&&(legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="online-alt" role="status">Картинка недоступна. Ответ не раскрывается.</p>)}
+   {!isTusnya()&&q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
+   {title(isTusnya()?tusnyaCluePrompt(q.prompt):q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
    {q.dj&&phase!=="reveal"&&<div className="game-clue-media">
     {room.host?<><p className="game-note">Ты диджей, не игрок в этом вопросе. Сначала включи трек, затем открой ответы.</p>
      {q.djUrl&&<a href={q.djUrl} target="_blank" rel="noreferrer" className="game-ghost" onClick={()=>voice.hush()}>Включить оригинал</a>}
@@ -344,7 +349,7 @@ export default function Online({onBack}:{onBack:()=>void}){
     <button type="submit" className="game-primary" disabled={pending||parseStake(wager,Math.max(me.points,0))===null}>Подтвердить ставку</button></>:<p className="sv-final-confirm" role="status"><Check size={17} aria-hidden="true"/> Ставка принята: {room.ownWager}. Ждём остальных.</p>}
   </form>}
   {phase==="final"&&q&&<article className="game-card game-question" data-final data-tusnya-stage={isTusnya()?"question":undefined}><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
-   {title(q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
+   {title(isTusnya()?tusnyaCluePrompt(q.prompt):q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
    {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()}/>}
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
