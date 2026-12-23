@@ -29,6 +29,7 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { partyLoop } from "./bank/party-loop-01.ts";
 import { partyExtra,partyExtraTopics } from "./bank/party-extra-themes.ts";
 import { partyFresh,partyFreshTopics } from "./bank/party-fresh.ts";
 import { dec23Chart } from "./bank/dec23-chart.ts";
@@ -119,7 +120,9 @@ for(const [name,rows] of Object.entries(partyFresh))for(const row of rows)tuple(
 const freshStudioBank=new Map([...currentStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyFresh,name))]);
 for(const [name,rows] of Object.entries(partyExtra))for(const row of rows)tuple(name,row);
 const wideStudioBank=new Map([...freshStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyExtra,name))]);
-const inStudio=Array.from(wideStudioBank.values()).flat().map(row=>row.q);
+for(const [name,rows] of Object.entries(partyLoop))for(const row of rows)tuple(name,row);
+const loopStudioBank=new Map([...wideStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyLoop,name))]);
+const inStudio=Array.from(loopStudioBank.values()).flat().map(row=>row.q);
 export const studioBankCount=inStudio.length;
 export const studioCounts={tracks:inStudio.filter(q=>q.djUrl).length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 export const arenaBankCount=unique.size;
@@ -164,7 +167,7 @@ const easyFinals:Question[]=[
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...wideStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat(easyFinals.map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat(easyFinals.map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -174,6 +177,7 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(partyLoop,name))return name==="Пропавший реквизит"?["culture","film"]:["culture"];
  if(Object.hasOwn(partyExtraTopics,name))return [...partyExtraTopics[name]];
  if(Object.hasOwn(partyFreshTopics,name))return [...partyFreshTopics[name]];
  if(name===secondHitTheme||Object.hasOwn(moreHits,name)||Object.hasOwn(chartExtras,name)||Object.hasOwn(dec23Chart,name))return ["audio","hits"];
@@ -221,7 +225,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);

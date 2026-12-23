@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,410);
- assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:235});
+ assert.equal(studioBankCount,470);
+ assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:295});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -117,4 +117,31 @@ test("fifteen new themes have full sets, unique short cards and real rotation",a
   for(const q of cards)if(prompts.has(q.prompt))observed.add(q.prompt);
  }
  assert.equal(observed.size,75);
+});
+
+test("repeatable party batch adds 60 short, complete cards to new rooms only",async()=>{
+ const {partyLoop}=await import("../../supabase/functions/myday-svoyak/bank/party-loop-01.ts");
+ assert.equal(Object.keys(partyLoop).length,12);
+ const prompts=new Set();
+ const corpus=new Set(partyNarrationPrompts());
+ for(const cards of Object.values(partyLoop)){
+  assert.deepEqual(cards.map(c=>c[4]),[1,2,3,4,5]);
+  for(const [prompt,choices,correct,answer] of cards){
+   assert.ok(prompt.length<=81,prompt);
+   assert.ok(corpus.has(prompt));
+   assert.ok(!prompts.has(prompt));prompts.add(prompt);
+   assert.equal(new Set(choices).size,4);
+   assert.ok(choices[correct]&&answer);
+  }
+ }
+ assert.equal(prompts.size,60);
+ const seen=new Set(),base={...parseArenaRules(null),variety:true,artwork:true};
+ for(let i=0;i<240;i++){
+  const get=(catalog)=>arenaDeck(i*127,0,{...base,catalog}).rounds.flatMap(r=>r.cells);
+  assert.ok(get(10).every(c=>!prompts.has(c.prompt)));
+  const deck=get(11);
+  assert.equal(new Set(deck.map(c=>c.djUrl??c.prompt)).size,deck.length);
+  for(const c of deck)if(prompts.has(c.prompt))seen.add(c.prompt);
+ }
+ assert.equal(seen.size,60);
 });
