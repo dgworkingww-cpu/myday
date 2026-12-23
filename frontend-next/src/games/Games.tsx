@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
+import PrivateMedia from "./PrivateMedia";
+import {gameKey} from "./game-brand";
 import { ClueArt } from "./ClueArt";
 import { localDeck } from "./local-youth";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
@@ -9,8 +11,8 @@ import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
 import { ClueMedia } from "./ClueMedia";
 
 const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
-const store = (k:string,v:string)=>{try {localStorage.setItem(k,v);} catch { /* Still playable without storage. */ }};
-const read = (k:string)=>{try{return localStorage.getItem(k);}catch{return null;}};
+const store = (k:string,v:string)=>{try {localStorage.setItem(gameKey(k),v);} catch { /* Still playable without storage. */ }};
+const read = (k:string)=>{try{return localStorage.getItem(gameKey(k));}catch{return null;}};
 const initial = ()=>{try {return restore(JSON.parse(read(STORAGE_KEY)??"null"));} catch {return null;}};
 const record = ()=>Math.max(0,Number(read(BEST_KEY))||0);
 const namesDefault=["Команда 1","Команда 2","Команда 3","Команда 4"];
@@ -24,7 +26,7 @@ const specialMeta={
 
 export default function Games(){
  const [game,setGame]=useState<Game|null>(initial);
- const [view,setView]=useState<"lobby"|"setup"|"game"|"online">("lobby");
+ const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">("lobby");
  const [mode,setMode]=useState<Mode>("solo");
  const [size,setSize]=useState(2);
  const [teamNames,setTeamNames]=useState(namesDefault);
@@ -90,6 +92,7 @@ export default function Games(){
   <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
  </details>;
+ if(view==="private")return <PrivateMedia onBack={()=>setView("lobby")}/>;
  if(view==="online")return <Online onBack={()=>setView("lobby")}/>;
  if(view==="lobby")return <div className="games-zone sv-studio">
   <article className="game-card studio-cover">
@@ -105,6 +108,7 @@ export default function Games(){
     {game&&game.phase!=="end"?<><button type="button" className="game-ghost" onClick={()=>{setNow(Date.now());setView("game");}}>Продолжить <ArrowRight size={17} aria-hidden="true"/></button><button type="button" className="game-ghost" onClick={openSetup}>Новая партия</button></>:<button type="button" className="game-ghost" onClick={openSetup}>Играть <ArrowRight size={17} aria-hidden="true"/></button>}
    </div>
   </article>
+  <article className="game-card studio-offline"><div className="studio-eyebrow"><Radio size={16}/> Свои треки и видео</div><p>Локальный медиараунд: 8-битный эффект, реверс, оригиналы. Файлы остаются у тебя.</p><button type="button" className="game-ghost" onClick={()=>setView("private")}>Свой медиараунд <ArrowRight size={17}/></button></article>
   {best>0&&<div className="game-record"><Trophy size={18} aria-hidden="true"/> Твой рекорд соло <strong>{best}</strong></div>}
   {rules}
  </div>;
