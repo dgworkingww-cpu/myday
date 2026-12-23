@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl} from "./invite.ts";
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=evening15";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content24";
 export const TUSNYA_NEWS = {
- version: "Весь вечер · 15",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/3781b9a46048a93d52d2f1f70824862d94de576d/frontend-next/public/tusnya/news/evening-v15.jpg",
- caption: "🎄 ТУСНЯ — ВЕСЬ ВЕЧЕР!\n\n• Новый локальный режим: выбери компанию, время, настроение, и ТУСНЯ составит маршрут из игр.\n• Разгон темпа, добровольные миссии и смена скучного раунда.\n• Конструктор тем в «Я никогда не»: 79 новых карточек, 5 уровней, точный выбор, пресеты и история.\n• Все 20 игр и новогодние обложки остались.\n\nЗови друзей и устроим вечер!"
+ version: "Новогодний дроп · 20 игр",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/279df36c61fc91d5ade6d0525d3bfd373dfed4c9/frontend-next/public/tusnya/news/ny2027-20.jpg",
+ caption: "🎄 ТУСНЯ — НОВОГОДНИЙ ДРОП: 20 ИГР!\n\n• Пять новых игр: Аукцион, Суд компании, Мем-баттл, Угадай рейтинг и Что было дальше?\n• Все 20 обложек перерисованы в праздничном стиле.\n• Строгие контексты вопросов: мемы, умное, Новый год, тусовка и отдельно 18+.\n• Удобный поиск, избранное и недавние игры.\n\nЗови друзей и жми кнопку!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
