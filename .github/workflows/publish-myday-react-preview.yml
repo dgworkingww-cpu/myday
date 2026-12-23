@@ -120,6 +120,10 @@ jobs:
           curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-dmitri-medium.onnx?download=true" -o "$model"
           curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-dmitri-medium.onnx.json" -o "$model.json"
           printf '%s  %s\n' 9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a "$model" c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09 "$model.json" | sha256sum --check
+          mkdir -p frontend-next/dist/svoyak/studio-voice
+          if [[ -d next/svoyak/studio-voice ]]; then
+            cp -an next/svoyak/studio-voice/. frontend-next/dist/svoyak/studio-voice/
+          fi
           node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
             python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice
 

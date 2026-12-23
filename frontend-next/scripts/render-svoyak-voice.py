@@ -61,12 +61,25 @@ def main():
     output=pathlib.Path(sys.argv[2])
     output.mkdir(parents=True,exist_ok=True)
     lines=json.load(sys.stdin)
-    assert isinstance(lines,list) and 1 <= len(lines) <= 600
+    assert isinstance(lines,list) and 1 <= len(lines) <= 12000
     assert all(isinstance(line,str) and 1<=len(line)<=240 for line in lines)
-    count=max(1,min(4,os.cpu_count() or 1,len(lines)))
-    with concurrent.futures.ProcessPoolExecutor(max_workers=count,initializer=init,initargs=(source,output)) as pool:
-        manifest={line:name for line,name in pool.map(render,lines,chunksize=3) if name}
-    assert len(manifest)>=max(1,len(lines)*.97)
+    # Reuse content-addressed, already-published clips instead of rendering the
+    # historical bank again every time a question batch changes.
+    manifest={}
+    for line in lines:
+        name="q-"+hashlib.sha256(line.encode()).hexdigest()[:16]+".mp3"
+        path=output/name
+        if path.is_file() and path.stat().st_size>1000:
+            manifest[line]=name
+    missing=[line for line in lines if line not in manifest]
+    pending=missing[:300]
+    if pending:
+        count=max(1,min(4,os.cpu_count() or 1,len(pending)))
+        with concurrent.futures.ProcessPoolExecutor(max_workers=count,initializer=init,initargs=(source,output)) as pool:
+            result={line:name for line,name in pool.map(render,pending,chunksize=3) if name}
+        assert len(result)>=max(1,len(pending)*.97)
+        manifest.update(result)
+    print(f"Reused {len(manifest)-len(pending)} or more existing clips; remaining {len(lines)-len(manifest)} will use fallback.")
     (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     (output/"CREDITS.txt").write_text("Русский голос синтезирован Libre Piper. Дмитрий (medium), модель Rhasspy / OHF-Voice, набор данных CC0. https://huggingface.co/rhasspy/piper-voices/tree/0ca208a/ru/ru_RU/dmitri/medium\n")
     print(f"Rendered {len(manifest)} of {len(lines)} question lines.")
