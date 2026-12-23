@@ -1,0 +1,61 @@
+diff --git a/frontend-next/vite.config.ts b/frontend-next/vite.config.ts
+index 5452c8a..962c21b 100644
+--- a/frontend-next/vite.config.ts
++++ b/frontend-next/vite.config.ts
+@@ -9,7 +9,7 @@ export default defineConfig({
+     emptyOutDir: true,
+     sourcemap: true,
+     rollupOptions: {
+-      input: {main: new URL("./index.html", import.meta.url).pathname, tusnya: new URL("./tusnya.html", import.meta.url).pathname},
++      input: {main: new URL("./index.html", import.meta.url).pathname, tusnya: new URL("./tusnya.html", import.meta.url).pathname, hub: new URL("./hub.html", import.meta.url).pathname},
+     },
+   },
+   server: {
+diff --git a/supabase/functions/myday-svoyak/invite.ts b/supabase/functions/myday-svoyak/invite.ts
+index 3ee9181..1c7158e 100644
+--- a/supabase/functions/myday-svoyak/invite.ts
++++ b/supabase/functions/myday-svoyak/invite.ts
+@@ -19,3 +19,9 @@ export function inviteAppUrl(base:string,payload:string):string{
+  if(parseLobbyInvite(payload))url.searchParams.set("invite",payload);
+  return url.href;
+ }
++
++// Unified lobby invitation is deliberately distinct from a single-game invite.
++export function parseHubStart(value:unknown):{role:"player"|"observer";code:string}|undefined{
++ if(typeof value!=="string")return;const m=/^hub_(player|observer)_([A-HJ-NP-Z2-9]{6})$/.exec(value);return m?{role:m[1] as "player"|"observer",code:m[2]}:undefined;
++}
++export function hubStartUrl(base:string,payload?:string){const url=new URL("hub.html",base);url.searchParams.set("v","hub1");if(payload&&parseHubStart(payload))url.searchParams.set("hub",payload);return url.href;}
+diff --git a/supabase/functions/myday-svoyak/tusnya.ts b/supabase/functions/myday-svoyak/tusnya.ts
+index fca7ac8..d33abf0 100644
+--- a/supabase/functions/myday-svoyak/tusnya.ts
++++ b/supabase/functions/myday-svoyak/tusnya.ts
+@@ -1,4 +1,4 @@
+-import {parseLobbyInvite,inviteAppUrl} from "./invite.ts";
++import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.ts";
+ // Telegram's public production key verifies Mini App data without storing a bot token.
+ // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
+ const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
+@@ -39,9 +39,11 @@ export function tusnyaBotReply(update:unknown):Record<string,unknown>{
+  if(!update||typeof update!=="object")return {};
+  const m=(update as {message?:{chat?:{id?:number;type?:string};text?:string}}).message;
+  if(!m||m.chat?.type!=="private"||!Number.isSafeInteger(m.chat.id)||typeof m.text!=="string")return {};
+- if(!/^\/(?:start|games|help|news|updates)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
++ if(!/^\/(?:start|games|help|news|updates|hub)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
+  const match=m.text.trim().match(/^\/start(?:@TYSNYABOT)?\s+(\S+)$/i);
+  const payload=match?.[1],invite=parseLobbyInvite(payload);
++ const hub=parseHubStart(payload);
++ if(hub||/^\/hub(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {method:"sendMessage",chat_id:m.chat.id,text:hub?"Общая комната "+hub.code+" · "+(hub.role==="player"?"Игрок":"Зритель")+". Вход подтверждается в приложении.":"Общая комната: компания, голосование за игру и общий зачёт.",reply_markup:{inline_keyboard:[[{text:hub?"Войти в общую комнату":"Открыть общую комнату",web_app:{url:hubStartUrl(TUSNYA_URL,payload)}}]]}};
+  if(payload&&invite)return {method:"sendMessage",chat_id:m.chat.id,text:"Тебя зовут в игру! Открой комнату, проверь имя и нажми «Войти». Код: "+invite.code,reply_markup:{inline_keyboard:[[{text:"Войти в комнату · "+invite.code,web_app:{url:inviteAppUrl(TUSNYA_URL,payload)}}]]}};
+  // Telegram executes this Bot API method from an authenticated webhook response.
+  // No unsolicited broadcasts or stored subscriber identifiers. The latest visual release post
+diff --git a/frontend-next/src/tusnya-main.tsx b/frontend-next/src/tusnya-main.tsx
+--- a/frontend-next/src/tusnya-main.tsx
++++ b/frontend-next/src/tusnya-main.tsx
+@@ -160,6 +160,7 @@
+     <div className="tusnya-hero-art">{seasonal&&<span className="tusnya-season-star" aria-hidden="true"><Snowflake size={23}/></span>}<img src={seasonal?brandArt:import.meta.env.BASE_URL+"tusnya/brand.webp"} alt={seasonal?"ТУСНЯ — новогодний дроп":"ТУСНЯ"} width={seasonal?1279:320} height={seasonal?720:320} fetchPriority="high"/></div>
+    </section>
+    <CompanyPanel/>
++   <button type="button" className="tusnya-play" onClick={()=>location.assign(import.meta.env.BASE_URL+"hub.html")}><Wifi size={20}/> Общая комната · голосование и счёт <ArrowRight size={20}/></button>
+    <details className="tusnya-catalog-preferences"><summary>Вид и порядок игр <span>{seasonal?"Новый год":"Обычный"} · {prefs.autoSort!==false?"Авто":"По списку"}</span></summary>
+     <label><span><strong>Новогоднее оформление</strong><small>Снег, праздничные обложки и тема по умолчанию</small></span><input type="checkbox" checked={seasonal} onChange={e=>updatePrefs({...prefs,seasonal:e.target.checked})}/></label>
+     <label><span><strong>Автосортировка</strong><small>После избранного — недавно сыгранные</small></span><input type="checkbox" checked={prefs.autoSort!==false} onChange={e=>updatePrefs({...prefs,autoSort:e.target.checked})}/></label>

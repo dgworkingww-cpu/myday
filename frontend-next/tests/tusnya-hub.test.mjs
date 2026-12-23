@@ -81,12 +81,12 @@ test("HTTP handler integrates CAS and auth; no score submission, no private acto
  q=await m.send(host,"state");assert.ok(q.room.players.every(p=>p.ready));
  assert.equal((await m.send(a,"poll",{games:["flag"],rev:q.room.rev})).status,403);
  assert.equal((await m.send(host,"poll",{games:["flag"],rev:0})).code,"STALE");
- q=await m.send(host,"poll",{games:["flag","spy"],rev:q.room.rev});assert.equal(q.status,200);
+ q=await m.send(host,"poll",{games:["flag","sync"],rev:q.room.rev});assert.equal(q.status,200);
  await Promise.all([host,a,b].map(actor=>m.send(actor,"vote",{poll:q.room.poll.id,vote:"flag"})));
  q=await m.send(host,"state");assert.equal(q.room.poll.voted,3);q=await m.send(host,"resolve",{poll:q.room.poll.id,rev:q.room.rev});assert.equal(q.room.selected.game,"flag");
  assert.equal((await m.send(host,"completeTrustedMatch",{awards:{p1:99999}})).status,400);
  noPrivate((await m.send(observer,"state")).room);m.step(10001);assert.equal((await m.send(host,"state")).status,404);
- const health=await m.handler(new Request("https://example.test"));assert.deepEqual(await health.json(),{ok:true,hubVersion:1,gameAdapters:false});
+ const health=await m.handler(new Request("https://example.test"));assert.deepEqual(await health.json(),{ok:true,hubVersion:1,gameAdapters:["flag","sync","who","spy","imposter"]});
 });
 test("player, observer invite payloads roundtrip; invalid codes never create launch links",()=>{
  for(const role of ["player","observer"]){const url=new URL(hubTelegramLink({role,code:"ABC234"})),payload=url.searchParams.get("start");assert.equal(url.hostname,"t.me");assert.deepEqual(parseHubInvite(payload),{role,code:"ABC234"});const web=new URL(hubWebAppUrl("https://example.test/next/tusnya.html",payload));assert.equal(web.searchParams.get("hub"),payload);}
@@ -97,4 +97,50 @@ test("hub tables and admission RPC restricted to service role",()=>{
  const sql=readFileSync(new URL("../../supabase/migrations/20261224100000_tusnya_hub_rooms.sql",import.meta.url),"utf8");
  for(const table of ["tusnya_hub_rooms","tusnya_hub_limits"]){assert.match(sql,new RegExp("alter table public."+table+" enable row level security"));assert.match(sql,new RegExp("revoke all on public."+table+" from public, anon, authenticated"));}
  assert.match(sql,/language plpgsql security invoker/);assert.match(sql,/revoke all on function public\.tusnya_hub_admit/);
+});
+
+test("real Flag/Sync adapter uses same engine and authenticated seats, TV read-only, authoritative score exactly once",async()=>{
+ const m=mock();let q=await m.send(host,"create",{name:"Хост"});
+ for(const [actor,name] of [[a,"A"],[b,"B"]])assert.equal((await m.send(actor,"join",{name})).status,200);
+ await m.send(observer,"join",{role:"observer"});
+ for(const game of ["flag","sync"]){
+  for(const actor of [host,a,b])assert.equal((await m.send(actor,"ready",{ready:true})).status,200);
+  q=await m.send(host,"state");assert.equal((await m.send(host,"poll",{games:["svoyak"],rev:q.room.rev})).code,"ADAPTER_PENDING");
+  q=await m.send(host,"poll",{games:[game],rev:q.room.rev});assert.equal(q.status,200);
+  for(const actor of [host,a,b])assert.equal((await m.send(actor,"vote",{poll:q.room.poll.id,vote:game})).status,200);
+  q=await m.send(host,"state");q=await m.send(host,"resolve",{poll:q.room.poll.id,rev:q.room.rev});assert.equal(q.room.selected.game,game);
+  assert.equal((await m.send(host,"launch",{mood:"spicy",total:3,rev:q.room.rev})).code,"SPICY_CONSENT");
+  q=await m.send(host,"launch",{mood:"holiday",total:3,rev:q.room.rev});assert.equal(q.status,200);assert.equal(q.room.match.game,game);
+  assert.equal(m.rows.get("ABC234").state.active.party.players.length,3);
+  assert.equal((await m.send(observer,"gameVote",{gameRound:1,choice:0})).code,"OBSERVER_ONLY");
+  for(let round=1;round<=3;round++){
+   for(const actor of [host,a,b]){let vote=await m.send(actor,"gameVote",{gameRound:round,choice:0});assert.equal(vote.status,200);assert.equal(vote.room.match.ownVote,0);}
+   const tv=await m.send(observer,"state");assert.equal(tv.room.match.ownVote,undefined);assert.equal(tv.room.match.result,undefined);noPrivate(tv.room);
+   q=await m.send(host,"state");q=await m.send(host,"gameReveal",{rev:q.room.rev,gameRound:round});assert.equal(q.status,200);assert.equal(q.room.match.result.counts[0],3);
+   assert.equal((await m.send(observer,"state")).room.match.result.counts[0],3);
+   if(round<3){q=await m.send(host,"gameNext",{rev:q.room.rev,gameRound:round});assert.equal(q.status,200);}
+  }
+  q=await m.send(host,"gameFinish",{rev:q.room.rev,gameRound:3,awards:{p1:99999}});assert.equal(q.status,200);assert.equal(q.room.phase,"lobby");
+  assert.deepEqual(q.room.players.map(p=>p.score),game==="flag"?[0,0,0]:[6,6,6]);
+  assert.equal((await m.send(host,"gameFinish",{rev:q.room.rev,gameRound:3})).code,"BAD_PHASE");
+ }
+ assert.equal(q.room.history.length,2);
+});
+
+test("Telegram bot deep link routes hub player and observer to isolated hub page; existing game invite and news preserved",async()=>{
+ const {tusnyaBotReply}=await import("../../supabase/functions/myday-svoyak/tusnya.ts");
+ for(const role of ["player","observer"]){const payload="hub_"+role+"_ABC234";const reply=tusnyaBotReply({message:{chat:{id:123,type:"private"},text:"/start "+payload}});assert.equal(reply.method,"sendMessage");const url=new URL(reply.reply_markup.inline_keyboard[0][0].web_app.url);assert.ok(url.pathname.endsWith("/hub.html"));assert.deepEqual(parseHubInvite(url.searchParams.get("hub")),{role,code:"ABC234"});}
+ const standard=tusnyaBotReply({message:{chat:{id:123,type:"private"},text:"/start join_spy_ABC234"}});assert.equal(new URL(standard.reply_markup.inline_keyboard[0][0].web_app.url).searchParams.get("invite"),"join_spy_ABC234");
+ assert.equal(tusnyaBotReply({message:{chat:{id:123,type:"private"},text:"/news"}}).method,"sendPhoto");
+ assert.deepEqual(tusnyaBotReply({message:{chat:{id:123,type:"group"},text:"/start hub_player_ABC234"}}),{});
+});
+
+test("Who/Spy/Imposter child adapters use exact retained membership; TV never receives secret or own vote during play",async()=>{
+ for(const game of ["who","spy","imposter"]){const m=mock();let q=await m.send(host,"create",{name:"Хост"});for(const [actor,name] of [[a,"A"],[b,"B"]])await m.send(actor,"join",{name});await m.send(observer,"join",{role:"observer"});
+ for(const actor of [host,a,b])await m.send(actor,"ready",{ready:true});q=await m.send(host,"state");q=await m.send(host,"poll",{games:[game],rev:q.room.rev});for(const actor of [host,a,b])await m.send(actor,"vote",{poll:q.room.poll.id,vote:game});q=await m.send(host,"state");q=await m.send(host,"resolve",{poll:q.room.poll.id,rev:q.room.rev});q=await m.send(host,"launch",{mood:"memes",total:3,rev:q.room.rev});
+ for(let round=1;round<=3;round++){const state=m.rows.get("ABC234").state.active.party;const tv=await m.send(observer,"state");assert.equal(tv.room.match.role,undefined);assert.equal(tv.room.match.result,undefined);assert.equal(tv.room.match.ownVote,undefined);noPrivate(tv.room);if(game!=="who"){assert.equal(tv.room.match.choices,undefined);assert.equal(q.room.match.phase,"discuss");for(const [i,actor] of [host,a,b].entries()){const v=await m.send(actor,"state");assert.equal(v.room.match.role.kind,game==="imposter"?"word":i===state.card.roleSeat?"spy":"civilian");assert.equal(v.room.match.role.word,game==="imposter"?(i===state.card.roleSeat?state.card.otherSecret:state.card.secret):i===state.card.roleSeat?undefined:state.card.secret);}
+ q=await m.send(host,"gameReveal",{rev:q.room.rev,gameRound:round});assert.equal(q.room.match.phase,"vote");}
+ for(const actor of [host,a,b])await m.send(actor,"gameVote",{gameRound:round,choice:-1});q=await m.send(host,"state");q=await m.send(host,"gameReveal",{rev:q.room.rev,gameRound:round});assert.equal(q.room.match.phase,"reveal");const after=await m.send(observer,"state");assert.equal(after.room.match.role,undefined);assert.ok(after.room.match.result);if(round<3)q=await m.send(host,"gameNext",{rev:q.room.rev,gameRound:round});}
+ q=await m.send(host,"gameFinish",{rev:q.room.rev,gameRound:3});assert.equal(q.room.phase,"lobby");assert.deepEqual(q.room.players.map(p=>p.score),[0,0,0]);
+ }
 });

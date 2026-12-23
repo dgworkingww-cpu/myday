@@ -1,3 +1,4 @@
+import type {PartyRoom} from "../tusnya-party/engine.ts";
 export const hubGames=["svoyak","flag","sync","who","spy","imposter"] as const;
 export type HubGame=typeof hubGames[number];
 export type HubPhase="lobby"|"vote"|"selected"|"playing"|"closed";
@@ -5,7 +6,7 @@ type Player={actor:string;seat:string;name:string;ready:boolean;score:number};
 type Observer={actor:string};
 type Poll={id:number;options:HubGame[];votes:Record<string,HubGame>;deadline:number};
 type Choice={game:HubGame;counts:Partial<Record<HubGame,number>>};
-type Active={game:HubGame;ref:string;seats:string[]};
+type Active={game:HubGame;ref:string;seats:string[];party?:PartyRoom};
 type Result={game:HubGame;ref:string;awards:Record<string,number>};
 export type HubRoom={version:1;phase:HubPhase;host:string;max:number;nextSeat:number;players:Player[];observers:Observer[];pollNumber:number;poll?:Poll;selected?:Choice;active?:Active;history:Result[];blocked:string[]};
 export type HubMutation={action:"join"|"ready"|"rename"|"transfer"|"kick"|"leave"|"poll"|"vote"|"resolve"|"reset"|"close";name?:unknown;role?:unknown;ready?:unknown;target?:unknown;games?:unknown;poll?:unknown;vote?:unknown};

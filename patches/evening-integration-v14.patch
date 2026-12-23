@@ -1,0 +1,170 @@
+--- a/frontend-next/src/tusnya-main.tsx
++++ b/frontend-next/src/tusnya-main.tsx
+@@ -1,3 +1,4 @@
++import EveningHub from "./games/EveningHub";
+ import CompanyPanel from "./games/CompanyPanel";
+ import React,{useEffect,useRef,useState} from "react";
+ import ReactDOM from "react-dom/client";
+@@ -40,8 +41,8 @@
+ type PartySection="spy"|"charades"|"who"|"truth"|"five"|"alias"|"never"|"lie";
+ type TrendingSection="imposter"|"phone"|"wrong";
+ type LocalSection=PartySection|TrendingSection|FreshGame|NewPartySection;
+-type Section="home"|"svoyak"|LocalSection;
+-type GameId=Exclude<Section,"home">;
++type Section="home"|"svoyak"|"evening"|LocalSection;
++type GameId=Exclude<Section,"home"|"evening">;
+ const isNewGame=(game:Section):game is NewPartySection=>Object.prototype.hasOwnProperty.call(newPartyMeta,game);
+ type OnlineSection="flag"|"sync"|"who"|"spy"|"imposter";
+ const onlineSections:readonly OnlineSection[]=["flag","sync","who","spy","imposter"];
+@@ -160,6 +161,7 @@
+     <div className="tusnya-hero-art">{seasonal&&<span className="tusnya-season-star" aria-hidden="true"><Snowflake size={23}/></span>}<img src={seasonal?brandArt:import.meta.env.BASE_URL+"tusnya/brand.webp"} alt={seasonal?"ТУСНЯ — новогодний дроп":"ТУСНЯ"} width={seasonal?1279:320} height={seasonal?720:320} fetchPriority="high"/></div>
+    </section>
+    <CompanyPanel/>
++   <article className="tusnya-feature"><div className="tusnya-feature-copy"><h3>Весь вечер</h3><p>Несколько игр по времени и настроению, разгон и возможность сменить скучную.</p></div><button type="button" className="tusnya-play" onClick={()=>setSection("evening")}>Собрать вечер<ArrowRight size={22}/></button></article>
+    <details className="tusnya-catalog-preferences"><summary>Вид и порядок игр <span>{seasonal?"Новый год":"Обычный"} · {prefs.autoSort!==false?"Авто":"По списку"}</span></summary>
+     <label><span><strong>Новогоднее оформление</strong><small>Снег, праздничные обложки и тема по умолчанию</small></span><input type="checkbox" checked={seasonal} onChange={e=>updatePrefs({...prefs,seasonal:e.target.checked})}/></label>
+     <label><span><strong>Автосортировка</strong><small>После избранного — недавно сыгранные</small></span><input type="checkbox" checked={prefs.autoSort!==false} onChange={e=>updatePrefs({...prefs,autoSort:e.target.checked})}/></label>
+@@ -181,7 +183,7 @@
+      </button><button type="button" className="tusnya-tile-favorite" aria-label={(liked?"Убрать из избранного: ":"В избранное: ")+x.name} aria-pressed={liked} onClick={()=>favorite(game)}><Heart size={19} fill={liked?"currentColor":"none"} aria-hidden="true"/></button></article>
+     })}
+    </div></section>}
+-  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
++  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
+   {section==="home"&&<footer className="tusnya-footer"><span>ТУСНЯ.</span> {seasonal?"С наступающим 2027!":"Хорошей игры!"}</footer>}
+   </div>
+   {askExit&&<div className="tusnya-exit-shade"><section className="tusnya-exit-dialog" role="dialog" aria-modal="true" aria-label="Все игры"><h2>Вернуться к играм?</h2><p>Свояк закроется на этом экране. Можно будет вернуться позже.</p><button type="button" ref={keepPlaying} className="tusnya-play" onClick={cancelExit}>Остаться в игре</button><button type="button" className="tusnya-exit-secondary" onClick={goHome}>В каталог игр</button></section></div>}
+--- a/frontend-next/src/games/Games.tsx
++++ b/frontend-next/src/games/Games.tsx
+@@ -34,13 +34,13 @@
+  mystery:{tag:"КОТ В МЕШКЕ",title:"Вопрос с подвохом",detail:"Тема откроется только после выбора отвечающего."},
+ };
+ 
+-export default function Games({inviteCode}:{inviteCode?:string}={}){
++export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMood?:Mood}={}){
+  const [incomingCode,setIncomingCode]=useState(inviteCode);
+- const [game,setGame]=useState<Game|null>(initial);
++ const [game,setGame]=useState<Game|null>(()=>nightMood?null:initial());
+  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">(()=>isTusnya()&&incomingCode?"online":"lobby");
+  const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
+- const [mood,setMood]=useState<Mood>(isTusnya()?defaultTusnyaMood():"party");
+- const [themes24,setThemes24]=useState<string[]>([]); const [consent24,setConsent24]=useState(false);
++ const [mood,setMood]=useState<Mood>(nightMood??(isTusnya()?defaultTusnyaMood():"party"));
++ const [themes24,setThemes24]=useState<string[]>([]); const [consent24,setConsent24]=useState(nightMood==="spicy");
+  const [company,setCompany]=useState(()=>rosterForGame(2,2));
+  const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
+  const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
+@@ -69,8 +69,8 @@
+  const remaining=activeClock&&turn?Math.max(0,Math.ceil((turn.deadline-now)/1000)):0;
+  const newBest=game?.phase==="end"&&game.mode==="solo"?Math.max(0,game.teams[0].score):0;
+ 
+- useEffect(()=>{if(game)store(STORAGE_KEY,JSON.stringify(game));},[game]);
+- useEffect(()=>{if(newBest>best){store(BEST_KEY,String(newBest));setBest(newBest);}},[newBest,best]);
++ useEffect(()=>{if(game&&!nightMood)store(STORAGE_KEY,JSON.stringify(game));},[game]);
++ useEffect(()=>{if(newBest>best&&!nightMood){store(BEST_KEY,String(newBest));setBest(newBest);}},[newBest,best]);
+  useEffect(()=>{
+   if(!activeClock||!turn)return;
+   const tick=()=>{
+@@ -106,7 +106,7 @@
+   setConfirmReset(false);
+   setView("game");
+  }
+- function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(defaultTusnyaMood());setThemes24([]);setConsent24(false);const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
++ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
+  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
+  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
+  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
+@@ -120,7 +120,7 @@
+    <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>03<span> / СЕЗОН</span></strong></div>
+    {title("Свояк")}
+    <p>{isTusnya()?"Мемы, неожиданные вопросы, видео и музыка. Играйте по коду или передавайте телефон по кругу.":"Три раунда, Шлакоблокунь и кнопка, которую друзья нажмут раньше тебя. Или нет."}</p>
+-   <div className="studio-cover-controls"><button type="button" className="game-primary" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/> Онлайн с друзьями <ChevronRight size={17} aria-hidden="true"/></button><small>2–4 человека · каждый со своего телефона</small></div>
++   {!nightMood&&<div className="studio-cover-controls"><button type="button" className="game-primary" onClick={()=>setView("online")}><Users size={18} aria-hidden="true"/> Онлайн с друзьями <ChevronRight size={17} aria-hidden="true"/></button><small>2–4 человека · каждый со своего телефона</small></div>}
+   </article>
+   <article className="game-card studio-offline">
+    <div className="studio-eyebrow"><Gamepad2 size={16}/> На одном телефоне</div>
+@@ -138,7 +138,7 @@
+   <section className="game-card">
+    <div className="game-kicker">НАСТРОЙКА ПАРТИИ</div>{title("Как играем?")}
+    <div className="game-modes" role="group" aria-label="Режим">
+-    <button type="button" aria-pressed={mode==="solo"} onClick={()=>setMode("solo")}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
++    <button type="button" disabled={!!nightMood} aria-pressed={mode==="solo"} onClick={()=>setMode("solo")}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
+     <button type="button" aria-pressed={mode==="party"} onClick={()=>setMode("party")}><Users size={20} aria-hidden="true"/><strong>Компания</strong><small>На одном телефоне</small></button>
+    </div>
+    {mode==="party"&&<div className="game-teams">
+@@ -146,9 +146,9 @@
+     {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
+     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
+    </div>}
+-   {isTusnya()&&<MoodCards confirmAdult={false} value={mood} onChange={m=>{setMood(m);setThemes24([]);setConsent24(false);}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>}
++   {isTusnya()&&!nightMood&&<MoodCards confirmAdult={false} value={mood} onChange={m=>{setMood(m);setThemes24([]);setConsent24(false);}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>}
+    {isTusnya()&&<Themes24 context={moodContext24(mood)} selected={themes24} set={setThemes24} required={6}/>}
+-   {isTusnya()&&mood==="spicy"&&<label className="game-stake"><input type="checkbox" checked={consent24} onChange={e=>setConsent24(e.target.checked)}/> Все игроки 18+ и согласны. Можно пропускать.</label>}
++   {isTusnya()&&!nightMood&&mood==="spicy"&&<label className="game-stake"><input type="checkbox" checked={consent24} onChange={e=>setConsent24(e.target.checked)}/> Все игроки 18+ и согласны. Можно пропускать.</label>}
+    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
+    <VoiceControls voice={voice}/>
+    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}
+--- a/frontend-next/src/games/FreshGames.tsx
++++ b/frontend-next/src/games/FreshGames.tsx
+@@ -108,8 +108,8 @@
+  if(phase==="result")return <Stage scene={lastWin?"identity-hit":"identity-reveal"} sceneKey={String(turn)} label={lastWin?"УГАДАНО · +1":"ОТВЕТ"} title={word[0]} detail={lastWin?`${names[seat]} получает балл!`:"Ничего страшного, следующий ход."}><SummaryHero icon={lastWin?"✦":"↪"} title={lastWin?"+1 балл":"Следующий шанс"} detail={names[seat]}/><ScoreList names={names} scores={scores}/><Btn onClick={()=>{if(turn+1>=total){setPhase("recap");stop();}else{commitRef.current=false;setTurn(t=>t+1);setPhase("handoff");}}}>{turn+1>=total?"Финальные итоги":"Следующий игрок"} <ArrowRight size={19}/></Btn></Stage>;
+  return <Stage scene="recap" label="ПАРТИЯ ЗАКОНЧЕНА" title="Кто лучший детектив?" detail={`Угадано ${history.filter(x=>x.win).length} из ${history.length} карточек.`}><SummaryHero icon="🏆" title="Финальное табло" detail="Итоговые очки за угаданные карточки"/><ScoreList names={names} scores={scores}/><details className="tg-panel tg-rules"><summary>Вспомнить карточки</summary>{history.map((h,i)=><div key={i} className="fg-story"><b>{names[h.seat]}</b><p>{h.word} · {h.win?"Угадал":"Не угадал"}</p></div>)}</details><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков и режим</Btn></Stage>;
+ }
+-export default function FreshGames({game,onBack}:{game:FreshGame;onBack:()=>void}){
+- const [names,setNames]=useState<string[]>(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>(defaultTusnyaMood),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
++export default function FreshGames({game,onBack,nightMood}:{game:FreshGame;onBack:()=>void;nightMood?:Mood}){
++ const [names,setNames]=useState<string[]>(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
+  const title=meta[game];const valid=(validFreshNames(names)?normalizeCompany(names):null);const identityCount=mood==="holiday"?holidayDecks.identity.length:mood==="mix"?identityGroups.party.length+identityGroups.memes.length+identityGroups.smart.length:identityGroups[mood].length;const maxRounds=Math.max(1,Math.min(3,Math.floor(identityCount/names.length)));
+  const dialog=useRef<HTMLDialogElement>(null);
+  const start=()=>setRunning(true),stop=()=>setRunning(false),returnSetup=()=>{setRunning(false);setRoster(null);};
+@@ -118,6 +118,6 @@
+  return <section className="tg-root fg-root" data-game={game} aria-label={title.title}><header className="tg-header"><button type="button" onClick={()=>running?dialog.current?.showModal():onBack()} aria-label="Назад"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[mood]}</span></header>
+   <dialog ref={dialog} className="fg-exit" onCancel={e=>{e.preventDefault();dialog.current?.close();}} aria-label="Выйти из партии"><div className="tg-dialog"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><Btn onClick={()=>dialog.current?.close()}>Продолжить игру</Btn><Btn secondary onClick={onBack}>Выйти в каталог</Btn></div></dialog>
+   <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 2–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={tusnyaGameArt(game)} alt="" width={76} height={76}/></div><p>{title.sub}</p></div>
+-  {!props?<><section className="tg-panel fg-rules"><p>{title.rules}</p></section><Players names={names} setNames={setNames}/><MoodCards value={mood} onChange={setMood}/><details className="tg-panel tg-rules"><summary>Настройки игры</summary>{game==="identity"?<><div className="tg-label">Время на игрока</div><div className="tg-options">{[30,45,60].map(n=><button type="button" key={n} aria-pressed={duration===n} onClick={()=>setDuration(n)}>{n} с</button>)}</div><div className="tg-label">Кругов по компании</div><div className="tg-options">{[1,2,3].filter(n=>n<=maxRounds).map(n=><button type="button" key={n} aria-pressed={Math.min(rounds,maxRounds)===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></>:<><div className="tg-label">Вопросов за игру</div><div className="tg-options">{[3,5,10].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n}</button>)}</div></>}</details><div className="fg-start"><Btn onClick={begin} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></div></>:game==="identity"?<Identity {...props}/>:<PollGame kind={game} {...props}/>}
++  {!props?<><section className="tg-panel fg-rules"><p>{title.rules}</p></section><Players names={names} setNames={setNames}/>{!nightMood&&<MoodCards value={mood} onChange={setMood}/>}<details className="tg-panel tg-rules"><summary>Настройки игры</summary>{game==="identity"?<><div className="tg-label">Время на игрока</div><div className="tg-options">{[30,45,60].map(n=><button type="button" key={n} aria-pressed={duration===n} onClick={()=>setDuration(n)}>{n} с</button>)}</div><div className="tg-label">Кругов по компании</div><div className="tg-options">{[1,2,3].filter(n=>n<=maxRounds).map(n=><button type="button" key={n} aria-pressed={Math.min(rounds,maxRounds)===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></>:<><div className="tg-label">Вопросов за игру</div><div className="tg-options">{[3,5,10].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n}</button>)}</div></>}</details><div className="fg-start"><Btn onClick={begin} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></div></>:game==="identity"?<Identity {...props}/>:<PollGame kind={game} {...props}/>}
+  </section>;
+ }
+--- a/frontend-next/src/games/PartyGames.tsx
++++ b/frontend-next/src/games/PartyGames.tsx
+@@ -235,8 +235,8 @@
+  if(phase==="vote")return <div className="pg-stage"><div className="pg-step">{players[seat]} · ТВОЙ ГОЛОС</div><h2>Где блеф?</h2><div className="pg-votes">{statements.map((s,i)=><button onClick={()=>vote(i)} key={i}>{i+1}. {s}</button>)}</div><button className="pg-ghost" onClick={()=>vote(-1)}>Воздержаться</button></div>;
+  return <div className="pg-stage"><div className="pg-big-icon">🃏</div><h2>Ложь раскрыта!</h2><Dossier statements={statements} lie={lie}/><SceneStandings names={players.map((p,i)=>i===author?p+" · автор":p)} scores={score} delta={delta}/><Primary onClick={next}>Следующий раунд <ArrowRight size={20}/></Primary></div>;
+ }
+-export default function PartyGames({game,onBack}:{game:PartyGame;onBack:()=>void}){
+- const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>(defaultTusnyaMood);
++export default function PartyGames({game,onBack,nightMood}:{game:PartyGame;onBack:()=>void;nightMood?:Mood}){
++ const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood());
+  const [askExit,setAskExit]=useState(false),cancelExit=useRef<HTMLButtonElement>(null),backRef=useRef<HTMLButtonElement>(null);
+  const active=stage.phase!=="setup"&&stage.phase!=="done",setup=stage.phase==="setup";
+  const launchRecorded=useRef(false);useEffect(()=>{if(setup)launchRecorded.current=false;else if(active&&!launchRecorded.current){launchRecorded.current=true;markGameLaunched(game,mood);}},[active,setup,game,mood]);
+@@ -253,7 +253,7 @@
+    {setup?<div className="pg-intro"><span className="pg-kicker"><Flame size={14}/>{m.tag}</span><div className="pg-headline"><h1>{m.title}</h1><span className="pg-cover"><img src={art} alt="" width={76} height={76}/></span></div><p>{m.sub}</p><details className="pg-quick-rules"><summary>Как играть <ArrowRight size={17}/></summary><p>{m.rules}</p></details></div>:
+     <div className="pg-status" aria-live="polite"><div className="pg-status-icon"><img src={art} alt="" width={44} height={44}/></div><div className="pg-status-main"><strong>{stageLabel(stage.phase)}</strong>{stage.step!==undefined&&<small>{stage.label??"Этап"} {stage.step}{stage.total?"/"+stage.total:""}</small>}{progress>0&&<div className="pg-progress" aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>}</div><span className="pg-status-local"><Flame size={15}/> {moodLabel[mood]}</span></div>}
+    {showRules&&<div className="pg-panel pg-rules"><strong>Как играть</strong><p>{m.rules}</p><button type="button" className="pg-ghost" onClick={()=>setShowRules(false)}>Понятно</button></div>}
+-   <div className="pg-body">{setup&&<MoodCards value={mood} onChange={setMood}/>}<MoodContext.Provider value={mood}><StageContext.Provider value={setStage}>{body}</StageContext.Provider></MoodContext.Provider></div>
++   <div className="pg-body">{setup&&!nightMood&&<MoodCards value={mood} onChange={setMood}/>}<MoodContext.Provider value={mood}><StageContext.Provider value={setStage}>{body}</StageContext.Provider></MoodContext.Provider></div>
+   </div>
+   {askExit&&<div className="pg-dialog-shade"><div className="pg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из игры?</h2><p>Текущая партия не сохранится.</p><button type="button" ref={cancelExit} className="pg-primary" onClick={closeExit}>Продолжить игру</button><button type="button" className="pg-secondary" onClick={onBack}>Выйти из партии</button></div></div>}
+  </section>;
+--- a/frontend-next/src/games/NewPartyGames.tsx
++++ b/frontend-next/src/games/NewPartyGames.tsx
+@@ -13,8 +13,8 @@
+  ranking:"Один игрок тайно ставит ситуации оценку от 1 до 10. Остальные угадывают. Точное совпадение даёт 2 балла, промах в 1 — один.",
+  story:"Каждый дописывает одну фразу к общей истории. После раскрытия проголосуйте за лучший чужой поворот. Победители получают балл."
+ };
+-export default function NewPartyGames({game,onBack}:{game:NewPartySection;onBack:()=>void}){
+- const meta=newPartyMeta[game], [names,setNames]=useState(()=>rosterForGame(3,3)),[mood,setMood]=useState<Mood>(defaultTusnyaMood),[rounds,setRounds]=useState(3),[phase,setPhase]=useState<Phase>("setup"),[deck,setDeck]=useState<string[]>([]),[turn,setTurn]=useState(0),[seat,setSeat]=useState(0),[scores,setScores]=useState<number[]>([]),[entries,setEntries]=useState<Entry[]>([]),[ordered,setOrdered]=useState<Entry[]>([]),[votes,setVotes]=useState<number[]>([]),[input,setInput]=useState(""),[rating,setRating]=useState(5),[guesses,setGuesses]=useState<number[]>([]),[bid,setBid]=useState(0),[leader,setLeader]=useState(-1),[passed,setPassed]=useState<number[]>([]),[deadline,setDeadline]=useState(0),[left,setLeft]=useState(30),[note,setNote]=useState("");
++export default function NewPartyGames({game,onBack,nightMood}:{game:NewPartySection;onBack:()=>void;nightMood?:Mood}){
++ const meta=newPartyMeta[game], [names,setNames]=useState(()=>rosterForGame(3,3)),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[rounds,setRounds]=useState(3),[phase,setPhase]=useState<Phase>("setup"),[deck,setDeck]=useState<string[]>([]),[turn,setTurn]=useState(0),[seat,setSeat]=useState(0),[scores,setScores]=useState<number[]>([]),[entries,setEntries]=useState<Entry[]>([]),[ordered,setOrdered]=useState<Entry[]>([]),[votes,setVotes]=useState<number[]>([]),[input,setInput]=useState(""),[rating,setRating]=useState(5),[guesses,setGuesses]=useState<number[]>([]),[bid,setBid]=useState(0),[leader,setLeader]=useState(-1),[passed,setPassed]=useState<number[]>([]),[deadline,setDeadline]=useState(0),[left,setLeft]=useState(30),[note,setNote]=useState("");
+  const dialog=useRef<HTMLDialogElement>(null), [roster,setRoster]=useState<string[]>([]);
+  const n=roster.length, host=n?turn%n:0, card=deck[turn]||"",valid=normalizeCompany(names);
+  useEffect(()=>{if(!deadline)return;const tick=()=>setLeft(Math.max(0,Math.ceil((deadline-Date.now())/1000)));tick();const id=setInterval(tick,200);return()=>clearInterval(id)},[deadline]);
+@@ -53,7 +53,7 @@
+  const stage=(title:string,body:React.ReactNode,subtitle?:string)=><section className="np-card"><small>{game==="auction"?"АУКЦИОН":meta.name.toLocaleUpperCase("ru")}</small><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}{body}</section>;
+  const passPhone=(voting=false)=>stage("Передай телефон",<>{button("Телефон у меня",()=>{setInput("");setPhase(voting?"vote":"secret")})}</>,roster[seat]+", теперь твой ход. Остальные отвернитесь.");
+  let content:React.ReactNode;
+- if(phase==="setup")content=<><section className="np-card"><h2>Как играть</h2><p>{instructions[game]}</p></section><section className="np-card"><h2>Компания</h2>{names.map((p,i)=><div className="np-name" key={i}><input aria-label={"Игрок "+(i+1)} value={p} maxLength={24} onChange={e=>setNames(a=>a.map((v,j)=>j===i?e.target.value:v))}/>{button("−",()=>setNames(a=>a.filter((_,j)=>j!==i)),names.length<=3,true)}</div>)}{button("+ Игрок",()=>setNames(a=>[...a,nextPlayerName(a)]),names.length>=10,true)}<p>От 3 до 10 разных имён</p></section><MoodCards value={mood} onChange={setMood}/><section className="np-card"><h2>Раундов: {rounds}</h2><div className="np-grid">{[3,5,10].map(v=><button key={v} aria-pressed={rounds===v} onClick={()=>setRounds(v)}>{v}</button>)}</div></section>{button("Играть",()=>{if(valid&&valid.length>=3)begin(valid,true)},!valid||valid.length<3)}</>;
++ if(phase==="setup")content=<><section className="np-card"><h2>Как играть</h2><p>{instructions[game]}</p></section><section className="np-card"><h2>Компания</h2>{names.map((p,i)=><div className="np-name" key={i}><input aria-label={"Игрок "+(i+1)} value={p} maxLength={24} onChange={e=>setNames(a=>a.map((v,j)=>j===i?e.target.value:v))}/>{button("−",()=>setNames(a=>a.filter((_,j)=>j!==i)),names.length<=3,true)}</div>)}{button("+ Игрок",()=>setNames(a=>[...a,nextPlayerName(a)]),names.length>=10,true)}<p>От 3 до 10 разных имён</p></section>{!nightMood&&<MoodCards value={mood} onChange={setMood}/>}<section className="np-card"><h2>Раундов: {rounds}</h2><div className="np-grid">{[3,5,10].map(v=><button key={v} aria-pressed={rounds===v} onClick={()=>setRounds(v)}>{v}</button>)}</div></section>{button("Играть",()=>{if(valid&&valid.length>=3)begin(valid,true)},!valid||valid.length<3)}</>;
+  else if(phase==="bid")content=stage(card,<><p className="np-tally">{bid||"—"}</p><p>{leader<0?"Начни торги":roster[leader]+" обещает назвать "+bid}</p><p>Ход: <strong>{roster[seat]}</strong></p>{button("Назову "+(bid+1),()=>bidAction(true))}{button("Пас",()=>bidAction(false),false,true)}<p>Пасующие: {passed.map(i=>roster[i]).join(", ")||"никого"}</p></>,"Назовите разные подходящие варианты.");
+  else if(phase==="answer")content=stage(card,<><p className="np-tally">{left} с</p><p>{roster[leader]}, назови {bid} разных вариантов. Введи их через запятую (можно диктовать).</p><textarea value={input} onChange={e=>setInput(e.target.value)} aria-label="Ответы через запятую"/><p>{normalizeAuctionWords(input).length} из {bid}</p>{button("Готово",()=>{setDeadline(0);setPhase("judge")})}</>);
+  else if(phase==="judge")content=stage("Проверяем ставку",<><p>{card}</p><p>{normalizeAuctionWords(input).join(" · ")||"Нет ответов"}</p>{button("Все подходят, ставка выполнена",()=>scoreAuction(true),normalizeAuctionWords(input).length<bid)}{button("Не выполнена",()=>scoreAuction(false),false,true)}</>);

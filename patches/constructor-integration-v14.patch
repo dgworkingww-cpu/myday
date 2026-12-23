@@ -1,0 +1,67 @@
+diff --git a/frontend-next/src/games/PartyGames.tsx b/frontend-next/src/games/PartyGames.tsx
+--- a/frontend-next/src/games/PartyGames.tsx
++++ b/frontend-next/src/games/PartyGames.tsx
+@@ -1,3 +1,8 @@
++import TopicConstructor from "./TopicConstructor";
++import {recordTopicSeen} from "./topic-constructor-model";
++import {NEVER_TOPIC_V15} from "./never-topic-v15";
++import type {TopicCard} from "../../../supabase/functions/_shared/party-topic-engine.ts";
++import {isTusnya} from "./game-brand";
+ import {markGameLaunched,defaultTusnyaMood,tusnyaGameArt} from "./catalog-preferences";
+ import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany,companyTeamNames} from "./sessionRoster";
+ import {TeamCompany} from "./CompanyPanel";
+@@ -193,19 +198,21 @@
+  if(phase==="summary")return <>{scoreboard}<div className="pg-stage"><h2>+{earned} за ход</h2><p>{pos>=deck.length?"Все карточки сыграны.":teams[team]+" закончили объяснять."}</p><Primary onClick={()=>{if(turn+1>=rounds*2||pos>=deck.length)setPhase("done");else{setTurn(n=>n+1);setPhase("ready")}}}>Продолжить <ArrowRight size={20}/></Primary></div></>;
+  return <>{scoreboard}<div className="pg-stage"><div className="pg-big-icon">🏆</div><h2>{score[0]===score[1]?"Ничья!":teams[score[0]>score[1]?0:1]+" побеждает!"}</h2><Primary onClick={reset}><RotateCcw size={20}/> Реванш</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Настройки</button></div></>;
+ }
+-function Never(){
++function Never({constructorMode=false}:{constructorMode?:boolean}){
+  const mood=useContext(MoodContext);
+  const [players,setPlayers]=useState(()=>rosterForGame(3,3));
+  const [phase,setPhase]=useState<"setup"|"question"|"handoff"|"vote"|"result"|"done">("setup");
+  const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("never",mood))),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
++ const [topicIds,setTopicIds]=useState<string[]>([]);
+  const [votes,setVotes]=useState<number[]>([]),[played,setPlayed]=useState(0),[positive,setPositive]=useState(0);
+  const names=(normalizePlayers(players)?normalizeCompany(players):null);
+- const reset=()=>{if(!names)return;saveCompany(names);setPlayers(names);setDeck(shuffleParty(moodPrompts("never",mood)));setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
++ const reset=(selected?:readonly TopicCard[])=>{if(!names)return;if(constructorMode&&!selected){setPhase("setup");return;}saveCompany(names);setPlayers(names);setDeck(selected?selected.map(c=>c.prompt):shuffleParty(moodPrompts("never",mood)));setTopicIds(selected?selected.map(c=>c.id):[]);setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
++ useEffect(()=>{if(phase==="question"&&topicIds[pos])recordTopicSeen("never",topicIds[pos]);},[phase,pos,topicIds]);
+  const next=()=>{if(pos+1>=deck.length)setPhase("done");else{setPos(n=>n+1);setVotes([]);setSeat(0);setPhase("question")}};
+  usePartyStage(phase,["handoff","vote"].includes(phase)?seat+1:pos+1,["handoff","vote"].includes(phase)?players.length:undefined,["handoff","vote"].includes(phase)?"Голос":"Карточка");
+  const vote=(v:number)=>{const a=[...votes,v];setVotes(a);if(seat+1===players.length){setPlayed(n=>n+1);setPositive(n=>n+a.filter(x=>x===1).length);setPhase("result")}else{setSeat(n=>n+1);setPhase("handoff")}};
+- if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/><Primary disabled={!names} onClick={reset}>Начать</Primary></>;
+- if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🙈</div><h2>Вот это история!</h2><p>Обсудили {played} карточек. Всего ответов «Было»: {positive}. Все голоса остались анонимными.</p><Primary onClick={reset}><RotateCcw size={20}/> Ещё партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
++ if(phase==="setup")return <><NameSetup players={players} setPlayers={setPlayers}/>{constructorMode?<TopicConstructor game="never" catalog={NEVER_TOPIC_V15} disabled={!names} onStart={cards=>reset(cards)}/>:<Primary disabled={!names} onClick={()=>reset()}>Начать</Primary>}</>;
++ if(phase==="done")return <div className="pg-stage"><div className="pg-big-icon">🙈</div><h2>Вот это история!</h2><p>Обсудили {played} карточек. Всего ответов «Было»: {positive}. Все голоса остались анонимными.</p><Primary onClick={()=>reset()}><RotateCcw size={20}/> Ещё партия</Primary><button className="pg-ghost" onClick={()=>setPhase("setup")}>Изменить игроков</button></div>;
+  if(phase==="question")return <div className="pg-stage"><div className="pg-step">КАРТОЧКА {pos+1} / {deck.length}</div><h2>Я никогда не…<br/>{deck[pos]}</h2><Primary onClick={()=>{setVotes([]);setSeat(0);setPhase("handoff")}}>Тайное голосование</Primary><button className="pg-ghost" onClick={next}>Пропустить вопрос</button><button className="pg-ghost" onClick={()=>setPhase("done")}>Итоги партии</button></div>;
+  if(phase==="handoff")return <div className="pg-stage"><div className="pg-step">ГОЛОС {seat+1}/{players.length}</div><div className="pg-big-icon"><EyeOff/></div><h2>Телефон к {players[seat]}</h2><p>Только игрок видит свой выбор. Имена в результатах не показываются.</p><Primary onClick={()=>setPhase("vote")}>Мне можно смотреть</Primary></div>;
+  if(phase==="vote")return <div className="pg-stage"><h2>Бывало такое?</h2><p>{deck[pos]}</p><Primary onClick={()=>vote(1)}>Да, бывало</Primary><button className="pg-secondary" onClick={()=>vote(0)}>Нет, никогда</button><button className="pg-ghost" onClick={()=>vote(-1)}>Не хочу отвечать</button></div>;
+@@ -237,23 +244,24 @@
+ }
+ export default function PartyGames({game,onBack}:{game:PartyGame;onBack:()=>void}){
+  const m=meta[game];const [showRules,setShowRules]=useState(false),[stage,setStage]=useState<StageInfo>({phase:"setup"}),[mood,setMood]=useState<Mood>(defaultTusnyaMood);
++ const [constructorMode,setConstructorMode]=useState(false);
+  const [askExit,setAskExit]=useState(false),cancelExit=useRef<HTMLButtonElement>(null),backRef=useRef<HTMLButtonElement>(null);
+  const active=stage.phase!=="setup"&&stage.phase!=="done",setup=stage.phase==="setup";
+- const launchRecorded=useRef(false);useEffect(()=>{if(setup)launchRecorded.current=false;else if(active&&!launchRecorded.current){launchRecorded.current=true;markGameLaunched(game,mood);}},[active,setup,game,mood]);
++ const launchRecorded=useRef(false);useEffect(()=>{if(setup)launchRecorded.current=false;else if(active&&!launchRecorded.current){launchRecorded.current=true;markGameLaunched(game,game==="never"&&constructorMode?"constructor":mood);}},[active,setup,game,mood,constructorMode]);
+  const requestExit=()=>{if(active)setAskExit(true);else onBack();};
+  const closeExit=()=>{setAskExit(false);requestAnimationFrame(()=>backRef.current?.focus());};
+  useEffect(()=>{setShowRules(false);if(stage.phase!=="setup")window.scrollTo({top:0,left:0,behavior:"instant"});},[stage.phase]);
+  useEffect(()=>{if(!askExit)return;cancelExit.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();closeExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
+- const body=game==="spy"?<Spy key="spy"/>:game==="charades"?<Charades key="charades"/>:game==="who"?<Who key="who"/>:game==="truth"?<TruthDare key="truth"/>:game==="five"?<FiveSeconds key="five"/>:game==="alias"?<Alias key="alias"/>:game==="never"?<Never key="never"/>:<TwoTruths key="lie"/>;
++ const body=game==="spy"?<Spy key="spy"/>:game==="charades"?<Charades key="charades"/>:game==="who"?<Who key="who"/>:game==="truth"?<TruthDare key="truth"/>:game==="five"?<FiveSeconds key="five"/>:game==="alias"?<Alias key="alias"/>:game==="never"?<Never key="never" constructorMode={constructorMode}/>:<TwoTruths key="lie"/>;
+  const art=tusnyaGameArt(game);
+  const progress=stage.total&&stage.step?Math.min(1,stage.step/stage.total):0;
+  return <section className="pg-root" data-game={game} data-phase={stage.phase} aria-label={m.title}>
+   <div inert={askExit}>
+    <header className="pg-header"><button type="button" ref={backRef} className="pg-round-icon" onClick={requestExit} aria-label="Все игры"><ArrowLeft size={22}/></button><span>{setup?"ТУСНЯ / НОВАЯ ПАРТИЯ":m.title}</span><button type="button" className="pg-round-icon" onClick={()=>setShowRules(s=>!s)} aria-label="Правила" aria-expanded={showRules}>?</button></header>
+    {setup?<div className="pg-intro"><span className="pg-kicker"><Flame size={14}/>{m.tag}</span><div className="pg-headline"><h1>{m.title}</h1><span className="pg-cover"><img src={art} alt="" width={76} height={76}/></span></div><p>{m.sub}</p><details className="pg-quick-rules"><summary>Как играть <ArrowRight size={17}/></summary><p>{m.rules}</p></details></div>:
+-    <div className="pg-status" aria-live="polite"><div className="pg-status-icon"><img src={art} alt="" width={44} height={44}/></div><div className="pg-status-main"><strong>{stageLabel(stage.phase)}</strong>{stage.step!==undefined&&<small>{stage.label??"Этап"} {stage.step}{stage.total?"/"+stage.total:""}</small>}{progress>0&&<div className="pg-progress" aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>}</div><span className="pg-status-local"><Flame size={15}/> {moodLabel[mood]}</span></div>}
++    <div className="pg-status" aria-live="polite"><div className="pg-status-icon"><img src={art} alt="" width={44} height={44}/></div><div className="pg-status-main"><strong>{stageLabel(stage.phase)}</strong>{stage.step!==undefined&&<small>{stage.label??"Этап"} {stage.step}{stage.total?"/"+stage.total:""}</small>}{progress>0&&<div className="pg-progress" aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>}</div><span className="pg-status-local"><Flame size={15}/> {game==="never"&&constructorMode?"Свои темы":moodLabel[mood]}</span></div>}
+    {showRules&&<div className="pg-panel pg-rules"><strong>Как играть</strong><p>{m.rules}</p><button type="button" className="pg-ghost" onClick={()=>setShowRules(false)}>Понятно</button></div>}
+-   <div className="pg-body">{setup&&<MoodCards value={mood} onChange={setMood}/>}<MoodContext.Provider value={mood}><StageContext.Provider value={setStage}>{body}</StageContext.Provider></MoodContext.Provider></div>
++   <div className="pg-body">{setup&&game==="never"&&isTusnya()&&<button type="button" className="pg-ghost" aria-pressed={constructorMode} onClick={()=>setConstructorMode(v=>!v)}>{constructorMode?"Вернуться к обычной колоде":"Конструктор тем · пилот"}</button>}{setup&&!constructorMode&&<MoodCards value={mood} onChange={setMood}/>}<MoodContext.Provider value={mood}><StageContext.Provider value={setStage}>{body}</StageContext.Provider></MoodContext.Provider></div>
+   </div>
+   {askExit&&<div className="pg-dialog-shade"><div className="pg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из игры?</h2><p>Текущая партия не сохранится.</p><button type="button" ref={cancelExit} className="pg-primary" onClick={closeExit}>Продолжить игру</button><button type="button" className="pg-secondary" onClick={onBack}>Выйти из партии</button></div></div>}
+  </section>;

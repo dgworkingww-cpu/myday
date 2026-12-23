@@ -1,0 +1,61 @@
+import {applyParty,createParty,readCreate,type PartyError,type PartyRoom} from "../tusnya-party/engine.ts";
+import {attachTrustedMatch,completeTrustedMatch,hostActor,HubError,type HubRoom} from "./engine.ts";
+export const implementedGameAdapters=["flag","sync","who","spy","imposter"] as const;
+export type ImplementedGame=typeof implementedGameAdapters[number];
+export const gameActions=new Set(["launch","gameVote","gameReveal","gameNext","gameFinish"]);
+export const gameHostActions=new Set(["launch","gameReveal","gameNext","gameFinish"]);
+const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
+const allowed=(game:unknown):game is ImplementedGame=>implementedGameAdapters.includes(game as ImplementedGame);
+function safeParty<T>(operation:()=>T):T{try{return operation();}catch(e){if(e instanceof Error&&"code" in e&&"status" in e){const p=e as PartyError;throw new HubError(p.code,p.message,p.status);}throw e;}}
+export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<string,unknown>,now:number,random=Math.random):HubRoom{
+ if(!old.players.some(p=>p.actor===actor))return fail("OBSERVER_ONLY","Зритель не управляет игрой.",403);
+ if(gameHostActions.has(action)&&!hostActor(old,actor))return fail("HOST_ONLY","Это может сделать только ведущий.",403);
+ if(action==="launch"){
+  if(old.phase!=="selected"||!old.selected)return fail("BAD_PHASE","Сначала выберите игру голосованием.");
+  const game=old.selected.game;if(!allowed(game))return fail("ADAPTER_PENDING","Эта игра ещё не подключена к общему лобби.",422);
+  if(d.mood==="spicy")return fail("SPICY_CONSENT","Горячий режим пока не подключён к общему лобби.",403);
+  const options=safeParty(()=>readCreate({game,mood:d.mood,total:d.total,max:old.players.length,name:old.players[0].name}));
+  let child=safeParty(()=>createParty(old.players[0].actor,options,random));
+  for(const p of old.players.slice(1)){child=safeParty(()=>applyParty(child,p.actor,{action:"join",name:p.name},now,random));child=safeParty(()=>applyParty(child,p.actor,{action:"ready",ready:true},now,random));}
+  child=safeParty(()=>applyParty(child,child.players[0].actor,{action:"start"},now,random));
+  // Stable hub seat order, authenticated actors, no second join. The child
+  // lives atomically inside the same CAS row; selecting twice cannot create
+  // orphan child rooms or double-award any score.
+  const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);
+  next.active!.party=child;return next;
+ }
+ const current=old.active?.party;if(old.phase!=="playing"||!current)return fail("BAD_PHASE","Нет активной игры.");
+ if(typeof d.gameRound!=="number"||d.gameRound!==current.round)return fail("STALE","Раунд игры уже изменился.");
+ if(action==="gameFinish"){
+  if(current.phase!=="reveal"||current.round!==current.total)return fail("BAD_PHASE","Матч ещё не завершён.");
+  // Flag is a social poll, not score competition. Sync's authoritative
+  // points measure exact answer matches. No body awards are trusted.
+  const awards=Object.fromEntries(old.players.map(p=>[p.seat,current.players.find(x=>x.actor===p.actor)!.points]));
+  return completeTrustedMatch(old,old.active!.ref,awards);
+ }
+ let child:PartyRoom;
+ if(action==="gameVote")child=safeParty(()=>applyParty(current,actor,{action:"vote",round:d.gameRound,choice:d.choice},now,random));
+ else if(action==="gameReveal"||action==="gameNext"){
+  // Party uses fixed host seat 0; hub host transfer changes authority without
+  // reordering stable child seats. Adapter validates the current hub host.
+  child=safeParty(()=>applyParty(current,current.players[0].actor,{action:action==="gameReveal"?"reveal":"next"},now,random));
+ }else return fail("BAD_INPUT","Неизвестное действие игры.",400);
+ if(child===current)return old;
+ const next=structuredClone(old);next.active!.party=child;return next;
+}
+export function adapterView(room:HubRoom,actor:string){
+ const child=room.active?.party;if(room.phase!=="playing"||!child||!allowed(child.game))return;
+ const player=child.players.findIndex(p=>p.actor===actor),result=child.phase==="reveal"?child.result:undefined;
+ const secretGame=child.game==="spy"||child.game==="imposter",card=child.card;
+ const active=child.phase==="vote"||child.phase==="discuss";
+ let role:{kind:"spy"|"word"|"civilian";word?:string;detail?:string}|undefined;
+ if(active&&secretGame&&player>=0&&card){
+  if(child.game==="spy")role=player===card.roleSeat?{kind:"spy"}:{kind:"civilian",word:card.secret,detail:card.details?.[player]};
+  else role={kind:"word",word:player===card.roleSeat?card.otherSecret:card.secret};
+ }
+ // Public TV and observer: no role, private answers, actor IDs, or per-player
+ // vote. Even player projection is explicit allowlist, not the child state.
+ return{game:child.game,mood:child.mood,phase:child.phase,round:child.round,total:child.total,deadline:child.deadline,prompt:child.card?.prompt,choices:child.phase!=="discuss"&&card?.choices?[...card.choices]:undefined,role,voted:child.votes.filter(v=>v!==null).length,ownVote:player>=0?child.votes[player]:undefined,finished:child.phase==="reveal"&&child.round===child.total,
+ result:result?{counts:[...result.counts],winner:result.winner,secret:result.secret,otherSecret:result.otherSecret,caught:result.caught,roleSeat:result.roleSeat==null?undefined:room.players[result.roleSeat]?.seat}:undefined,
+ scores:room.players.map(p=>({seat:p.seat,points:child.players.find(x=>x.actor===p.actor)?.points??0}))};
+}

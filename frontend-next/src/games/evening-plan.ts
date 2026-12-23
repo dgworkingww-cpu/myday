@@ -78,3 +78,10 @@ export function lowerCeiling(s:NightState,ceiling:Intensity):NightState{
  const previous=s.steps[s.cursor-1]?.game,past=s.steps.slice(0,s.cursor),used=new Set([...past.map(x=>x.game),...s.excluded]);
  return {...s,options,steps:[...past,...makePlan(options,s.consumedMinutes,used,previous)]};
 }
+
+export function adjustEvening(s:NightState,change:{duration?:number;seed?:number;exclude?:readonly GameId[]}):NightState{
+ const options=normalizeNightOptions({...s.options,minutes:change.duration??s.options.minutes,seed:change.seed??s.options.seed,exclude:[...new Set([...(s.options.exclude??[]),...(change.exclude??[])])]});
+ if(options.minutes<s.consumedMinutes)throw new RangeError("Cannot shorten below elapsed time");
+ const past=s.steps.slice(0,s.cursor),previous=past.at(-1)?.game,used=new Set([...past.map(x=>x.game),...s.excluded]);
+ return {...s,options,steps:[...past,...makePlan(options,s.consumedMinutes,used,previous)]};
+}
