@@ -19,7 +19,7 @@ test("Telegram third-party signature binds authenticated user and bot, rejects t
 });
 test("bot only answers commands in a private chat with its own mini app",()=>{
  const valid=tusnyaBotReply({message:{chat:{id:123,type:"private"},text:"/start"}});
- assert.equal(valid.method,"sendMessage");
+ assert.equal(valid.method,"sendPhoto");
  assert.equal(valid.reply_markup.inline_keyboard[0][0].web_app.url,TUSNYA_URL);
  assert.deepEqual(tusnyaBotReply({message:{chat:{id:123,type:"group"},text:"/start"}}),{});
  assert.deepEqual(tusnyaBotReply({message:{chat:{id:123,type:"private"},text:"random"}}),{});

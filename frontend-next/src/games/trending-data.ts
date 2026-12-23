@@ -1,11 +1,13 @@
+import {refineOrdinary} from "./ordinary-refine-v13.ts";
 // Редакция 23.12.2026. Мемные мотивы сверены по https://www.mlg.ru/ratings/research/15270/ и https://brandanalytics.ru/blog/top-memes-q3-2026; формат короткой компанейской игры — https://toz-app.com/ru/games. Все сочетания и рисовальные ситуации оригинальные.
+import {holidayDecks} from "./holiday-data.ts";
 export type TrendingGame="imposter"|"phone"|"wrong";
-export type TrendingMood="party"|"memes"|"smart"|"spicy"|"mix";
-type MoodGroup=Exclude<TrendingMood,"mix">;
-export const trendingMoodLabels:Record<TrendingMood,string>={party:"🎉 Тусовка",memes:"😂 Мемы",smart:"🧠 Умное",spicy:"🔥 Горячее 18+",mix:"🎲 Всё вперемешку"};
+export type TrendingMood="party"|"memes"|"smart"|"spicy"|"mix"|"holiday";
+type MoodGroup=Exclude<TrendingMood,"mix"|"holiday">;
+export const trendingMoodLabels:Record<TrendingMood,string>={party:"🎉 Тусовка",memes:"😂 Мемы",smart:"🧠 Умное",spicy:"🔥 Горячее 18+",mix:"🎲 Всё вперемешку",holiday:"Новый год"};
 export type ImposterPair=readonly [string,string];
 export type WrongCard=readonly [question:string,correct:string];
-const groups=<T>(party:readonly T[],memes:readonly T[],smart:readonly T[],spicy:readonly T[]):Record<MoodGroup,readonly T[]>=>({party,memes,smart,spicy});
+const groups=<T>(party:readonly T[],memes:readonly T[],smart:readonly T[],spicy:readonly T[]):Record<MoodGroup,readonly T[]>=>({party:refineOrdinary(party),memes:refineOrdinary(memes),smart:refineOrdinary(smart),spicy:refineOrdinary(spicy)});
 export const imposterGroups=groups<ImposterPair>(
  [["Пиджак на голое тело","Футболка наизнанку"],["Спать у друга","Спать в такси"],["Забытый пауэрбанк","Забытый кошелёк"],["Диван на вписке","Кровать в хостеле"],["Картошка фри","Картошка по-деревенски"],["Чужая доставка","Перепутанный заказ"],["Проводы в подъезде","Проводы у такси"],["Селфи в лифте","Селфи в туалете"],["Ночной ларёк","Круглосуточный магазин"],["Батл в караоке","Батл на танцполе"],["Фотка с выпускного","Фотка с корпоратива"],["Залипнуть в телефоне","Уснуть с телефоном"],["Счёт на всех","Перевод другу"]],
  [["Плаксик","Грустный кот"],["Черемша","Бурмалда"],["6–7","Коч братан"],["Шортс","Рилс"],["Мемный комментарий","Спам в чате"],["Кринж","Стыд за друга"],["Пранк","Постановка"],["Бекрумс","Пустой ТЦ"],["Данил Колбасенко","Котость"],["Холанд","Мбаппе"],["Луксмаксинг","Глоу-ап"],["Косплей","Эдит"],["Тигр из мема","Черемша"]],
@@ -28,6 +30,10 @@ export function shuffled<T>(items:readonly T[],random=Math.random):T[]{
  const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(Math.max(0,random())*(i+1)));[a[i],a[j]]=[a[j],a[i]];}return a;
 }
 export function trendingDeck<T>(bank:Record<MoodGroup,readonly T[]>,mood:TrendingMood,random=Math.random):T[]{
+ if(mood==="holiday"){
+ const seasonal=bank===imposterGroups?holidayDecks.imposter:bank===phoneGroups?holidayDecks.phone:bank===wrongGroups?holidayDecks.wrong:bank.party;
+ return shuffled(seasonal as readonly T[],random);
+ }
  // Mix intentionally does not opt users into adult content.
  return shuffled(mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood],random);
 }

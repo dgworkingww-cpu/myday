@@ -6,19 +6,15 @@ import {bank as legacy} from "../../supabase/functions/tusnya-party/bank.ts";
 import {bankV9} from "../../supabase/functions/tusnya-party/bank-v9.ts";
 import {bankV11} from "../../supabase/functions/tusnya-party/bank-v11.ts";
 import {bankV12} from "../../supabase/functions/tusnya-party/bank-v12.ts";
-import {applyParty,createParty,currentPartyBankRevision,games,moods,partyView,readCreate} from "../../supabase/functions/tusnya-party/engine.ts";
+import {bankV13} from "../../supabase/functions/tusnya-party/bank-v13.ts";
+import {holidayDecks} from "../src/games/holiday-data.ts";
 import {flagGroups,syncGroups} from "../src/games/fresh-data.ts";
 import {imposterGroups} from "../src/games/trending-data.ts";
 import {moodPrompts,moodSpyPlaces} from "../src/games/party-data.ts";
-const moodsNoAdult=["party","memes","smart"];
+import {applyParty,createParty,currentPartyBankRevision,games,moods,partyView,readCreate} from "../../supabase/functions/tusnya-party/engine.ts";
+const oldMoods=moods.filter(mood=>mood!=="holiday");
 const norm=(a)=>new Set(a.map(x=>JSON.stringify(x)));
 const uniq=(v)=>[...new Map(v.map(x=>[JSON.stringify(x),x])).values()];
-const local=(game,mood)=>{
- if(game==="who")return moodPrompts("who",mood);
- if(game==="spy")return moodSpyPlaces(mood);
- const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups}[game];
- return mood==="mix"?moodsNoAdult.flatMap(k=>groups[k]):groups[mood];
-};
 test("old immutable snapshots retain their exact git SHA",()=>{
  const bytes=readFileSync(new URL("../../supabase/functions/tusnya-party/bank.ts",import.meta.url));
  const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
@@ -27,10 +23,12 @@ test("old immutable snapshots retain their exact git SHA",()=>{
  assert.equal(createHash("sha1").update("blob "+b9.length+"\0").update(b9).digest("hex"),"ee347d4512e036f9edbf7c0159c38c92c53a40d0");
  const b11=readFileSync(new URL("../../supabase/functions/tusnya-party/bank-v11.ts",import.meta.url));
  assert.equal(createHash("sha1").update("blob "+b11.length+"\0").update(b11).digest("hex"),"9ebce275be5307b7d946a45ac935488a91134e36");
+ const b12=readFileSync(new URL("../../supabase/functions/tusnya-party/bank-v12.ts",import.meta.url));
+ assert.equal(createHash("sha1").update("blob "+b12.length+"\0").update(b12).digest("hex"),"45cb2afc7e4e448dee8cafab45753cee3e6c6e98");
 });
-test("revision 12 mirrors the rewritten local decks without duplicate cards or adult content in mix",()=>{
- for(const game of games)for(const mood of moods){
-  assert.deepEqual(bankV12[game][mood],uniq(local(game,mood)),game+" "+mood);
+test("revision 12 remains unique and free of adult cards in mix",()=>{
+ for(const game of games)for(const mood of oldMoods){
+
   assert.ok(bankV12[game][mood].length>=10);
   assert.equal(norm(bankV12[game][mood]).size,bankV12[game][mood].length);
   if(mood!=="mix")assert.ok(bankV12[game][mood].every(x=>!norm(bankV11[game][mood]).has(JSON.stringify(x))),game+" "+mood+" previous card overlap");
@@ -66,7 +64,7 @@ function nextRound(room){
  return applyParty(room,"host",{action:"next"},4,()=>.23);
 }
 test("every legacy lobby and in-progress room uses its old indices and preserves current card",()=>{
- for(const game of games)for(const mood of moods){
+ for(const game of games)for(const mood of oldMoods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
   delete room.bankRevision;room.deck=[0,5,9];
   room=applyParty(room,"host",{action:"start"},0,()=>.23);
@@ -78,7 +76,7 @@ test("every legacy lobby and in-progress room uses its old indices and preserves
  }
 });
 test("revision 9 lobbies and persisted active rooms retain their old adult and clean card indices",()=>{
- for(const game of games)for(const mood of moods){
+ for(const game of games)for(const mood of oldMoods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
   room.bankRevision=9;room.deck=[0,5,9];
   room=applyParty(room,"host",{action:"start"},0,()=>.23);
@@ -88,7 +86,7 @@ test("revision 9 lobbies and persisted active rooms retain their old adult and c
  }
 });
 test("revision 11 lobbies and active rooms retain their old card indices",()=>{
- for(const game of games)for(const mood of moods){
+ for(const game of games)for(const mood of oldMoods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
   room.bankRevision=11;room.deck=[0,5,9];
   room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV11,0);checkPrivate(room);
@@ -96,13 +94,45 @@ test("revision 11 lobbies and active rooms retain their old card indices",()=>{
  }
 });
 
-test("new rooms pin editorial revision and all five modes select new unique deck indices",()=>{
+test("new rooms pin editorial revision and all six moods select new unique deck indices",()=>{
  for(const game of games)for(const mood of moods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
   assert.equal(room.bankRevision,currentPartyBankRevision);assert.equal(new Set(room.deck).size,room.total);
-  room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV12,room.deck[0]);checkPrivate(room);
-  const next=nextRound(room);assert.equal(next.bankRevision,12);expectCard(next,bankV12,next.deck[1]);checkPrivate(next);
+  room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV13,room.deck[0]);checkPrivate(room);
+  const next=nextRound(room);assert.equal(next.bankRevision,13);expectCard(next,bankV13,next.deck[1]);checkPrivate(next);
  }
+});
+test("revision 12 stored lobbies and active rooms still use revision-12 indices",()=>{
+ for(const game of games)for(const mood of oldMoods){
+  let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
+  room.bankRevision=12;room.deck=[0,5,9];
+  room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV12,0);checkPrivate(room);
+  const next=nextRound(JSON.parse(JSON.stringify(room)));assert.equal(next.bankRevision,12);expectCard(next,bankV12,5);checkPrivate(next);
+ }
+});
+test("revision 13 mirrors the latest local ordinary decks, clean mix and unique cards",()=>{
+ for(const game of games)for(const mood of oldMoods){
+  const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups}[game];
+  const want=game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>groups[m]):groups[mood];
+  const cards=bankV13[game][mood];
+  assert.deepEqual(cards,uniq(want),game+" "+mood);
+  assert.equal(norm(cards).size,cards.length);
+  if(mood==="mix"){const adult=norm(bankV13[game].spicy);assert.ok(cards.every(x=>!adult.has(JSON.stringify(x))),game);}
+ }
+});
+test("holiday snapshot mirrors the local party decks and does not add adult cards to mix",()=>{
+ for(const game of games){
+  const cards=bankV13[game].holiday;
+  assert.deepEqual(cards,uniq(holidayDecks[game]),game);
+  assert.ok(cards.length>=10,game);
+  assert.equal(norm(cards).size,cards.length);
+  assert.deepEqual(bankV13[game].mix,uniq(["party","memes","smart"].flatMap(mood=>bankV13[game][mood])));
+  const ad=norm(bankV13[game].spicy);assert.ok(cards.every(x=>!ad.has(JSON.stringify(x))),game);
+ }
+});
+test("invalid legacy holiday rooms fail closed instead of reinterpreting indices",()=>{
+ const room=ready(createParty("host",readCreate({game:"flag",mood:"holiday",total:3}),()=>.23));
+ for(const rev of [undefined,9,11,12]){const bad={...room,bankRevision:rev};assert.throws(()=>applyParty(bad,"host",{action:"start"},0),e=>e.code==="BANK_VERSION");}
 });
 test("unknown future version cannot be silently reinterpreted",()=>{
  let room=ready(createParty("host",readCreate({game:"flag",total:3,name:"Host"}),()=>.2));

@@ -35,7 +35,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?22:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?23:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -49,14 +49,14 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  const [code,setCode]=useState(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?inviteCode:read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
- const ruleKey=storage()+(isTusnya()?":party-rules-v4":":party-rules");
+ const ruleKey=storage()+(isTusnya()?":party-rules-v5":":party-rules");
  const [rules,setRules]=useState<ArenaRules>(()=>{try{
   const tuned=localStorage.getItem(ruleKey);
   const old=localStorage.getItem(storage()+":party-rules")??localStorage.getItem(storage()+":rules");
   const saved=parseArenaRules(JSON.parse(tuned??old??"null"));
   // The new spicy theme must never be enabled by an older “dark humour” preference.
-  return {...saved,pack:isTusnya()&&!tuned&&saved.pack==="dark"?"mix":saved.pack,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):[]};
- }catch{return parseArenaRules(null);}});
+  return {...saved,pack:isTusnya()&&!tuned?"mix":saved.pack,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):isTusnya()?["holiday"]:[]};
+ }catch{return {...parseArenaRules(null),topics:isTusnya()?["holiday"]:[]};}});
  useEffect(()=>{try{localStorage.setItem(ruleKey,JSON.stringify(rules));}catch{/* optional */}},[rules,ruleKey]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");

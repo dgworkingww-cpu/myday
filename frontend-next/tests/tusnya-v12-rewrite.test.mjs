@@ -20,7 +20,7 @@ test('all 14 local games use 1235 independently authored cards, not repeated moo
 });
 test('Mix includes all three clean contexts and not the spicy context',()=>{
  for(const k of ['truth','dare','never','lie','charades','five','alias','who']){
-  const want=['party','memes','smart'].flatMap(m=>banks[k][m]);assert.deepEqual(moodPrompts(k,'mix'),want,k);
+  const want=['party','memes','smart'].flatMap(m=>moodPrompts(k,m));assert.deepEqual(moodPrompts(k,'mix'),want,k);
  }
- assert.deepEqual(moodSpyPlaces('mix'),['party','memes','smart'].flatMap(m=>banks.spy[m]));
+ assert.deepEqual(moodSpyPlaces('mix'),['party','memes','smart'].flatMap(m=>moodSpyPlaces(m)));
 });

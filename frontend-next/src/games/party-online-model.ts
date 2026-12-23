@@ -1,5 +1,5 @@
 export type PartyOnlineGame="flag"|"sync"|"who"|"spy"|"imposter";
-export type OnlineMood="party"|"memes"|"smart"|"spicy";
+export type OnlineMood="party"|"memes"|"smart"|"spicy"|"mix"|"holiday";
 export type PartyPhase="lobby"|"discuss"|"vote"|"reveal"|"closed";
 export type PartyRoom={
  code:string;game:PartyOnlineGame;phase:PartyPhase;rev:number;me:number;host:number;

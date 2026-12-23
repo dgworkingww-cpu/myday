@@ -40,7 +40,7 @@ function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
 function ScoreList({names,scores,mode="points"}:{names:string[];scores:number[];mode?:"points"|"votes"}){
  const max=Math.max(0,...scores);return <div className="tg-score-list tg-rank-list" aria-label={mode==="votes"?"Подозрения: голоса":"Табло очков"}>{names.map((name,i)=>({name,points:scores[i]??0,index:i})).sort((a,b)=>b.points-a.points).map((p,_i,list)=><div key={p.name} data-leading={mode==="points"&&max>0&&p.points===max}><span className="tg-rank">{list.findIndex(x=>x.points===p.points)+1}</span><PlayerToken name={p.name} index={p.index} status={mode==="points"&&max>0&&p.points===max?"Лидер":undefined}/><strong className="tg-score-amount">{p.points}<small>{mode==="votes"?countWord(p.points,"голос","голоса","голосов"):countWord(p.points,"балл","балла","баллов")}</small></strong></div>)}</div>;
 }
-function useQueue<T>(bank:Record<Exclude<TrendingMood,"mix">,readonly T[]>,mood:TrendingMood){
+function useQueue<T>(bank:Record<Exclude<TrendingMood,"mix"|"holiday">,readonly T[]>,mood:TrendingMood){
  const queue=useRef<T[]>([]),last=useRef<T|undefined>(undefined),previousMood=useRef(mood);
  return ()=>{
   if(previousMood.current!==mood){queue.current=[];last.current=undefined;previousMood.current=mood;}
@@ -97,9 +97,9 @@ function Wrong({names,mood,start,end,returnSetup}:GameProps){
  if(phase==="round-result")return <Stage scene="blitz-recap" sceneKey={String(turn)} label="ВРЕМЯ ВЫШЛО" title={`+${turnScore} за ход`} detail={names[seat]}><SummaryHero icon="⚡" title={`+${turnScore} ${countWord(turnScore,"балл","балла","баллов")}`} detail="За этот ход"/><ScoreList names={names} scores={scores}/><Btn onClick={()=>{if(turn+1>=total){setPhase("result");end();}else{setTurn(n=>n+1);setPhase("handoff");}}}>{turn+1>=total?"Финальные результаты":"Передать ход"} <ArrowRight size={19}/></Btn></Stage>;
  return <Stage scene="recap" label="БЛИЦ ЗАКОНЧЕН" title="Кто мастер неправильных ответов?"><SummaryHero icon="🏆" title="Финальное табло" detail="Баллы за заведомо неверные ответы"/><ScoreList names={names} scores={scores}/><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
-export default function TrendingGames({game,onBack,mood="party"}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood}){
+export default function TrendingGames({game,onBack,mood="holiday"}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood}){
  const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
- const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"party";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
+ const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"holiday";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  const backButton=useRef<HTMLButtonElement>(null),keepButton=useRef<HTMLButtonElement>(null);
  const start=()=>setRunning(true),end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);};
  const cancelExit=()=>{setExit(false);requestAnimationFrame(()=>backButton.current?.focus());};

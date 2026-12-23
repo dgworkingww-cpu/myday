@@ -1,3 +1,4 @@
+import {holiday23,holidayFinal23} from "./local-holiday-23.ts";
 import type { Category, Clue, Game } from "./svoyak.ts";
 import {localEditorial22,localFinals22} from "./local-editorial-22.ts";
 import {localEditorial21,localFinals21} from "./local-editorial-21.ts";
@@ -73,6 +74,16 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood">|null){
+ if(game?.edition==="party-inline-v11"){
+  if(game.mood!=="holiday")return localDeck({...game,edition:"party-inline-v10"});
+  let seed=game.seed>>>0;
+  const sh=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
+  const adapt=(q:typeof holidayFinal23[number]):Clue=>{const answer=q.choices[q.correct],choices=sh(q.choices);return {...q,choices,answer:choices.indexOf(answer)};};
+  const shuffled=sh(Object.entries(holiday23));
+  const groups=sh([...shuffled.filter(([,rows])=>rows.every(({q})=>q.photo||q.media)),...shuffled.filter(([,rows])=>rows.every(({q})=>!q.photo&&!q.media)).slice(0,3)]).map(([title,rows])=>({title,clues:rows.map(({q})=>adapt(q))}));
+  return {groups,final:adapt(holidayFinal23[(game.seed>>>5)%holidayFinal23.length])};
+ }
+
  if(game?.edition==="party-inline-v5"||game?.edition==="party-inline-v6"||game?.edition==="party-inline-v7"||game?.edition==="party-inline-v8"||game?.edition==="party-inline-v9"||game?.edition==="party-inline-v10"){
   const mood=game.mood??"party";
   let seed=game.seed>>>0;

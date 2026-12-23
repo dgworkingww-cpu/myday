@@ -6,14 +6,15 @@ import PlayerBoard from "./PlayerBoard";
 import LobbyInvite from "./LobbyInvite";
 import {acceptRoom,canReveal,ownChoiceVisible,partyCode,partyGameNames,partyMin,timeLeft,validPartyCode,type PartyOnlineGame,type PartyRoom,type PartyReply,type OnlineMood} from "./party-online-model";
 import "./party-online.css";
+import {isTusnya} from "./game-brand";
 const modes:Record<PartyOnlineGame,string>={
- flag:"Голосуйте тайно, а затем сравните, что друзья считают красным флагом.",
- sync:"Выберите ответ, который, по вашему мнению, выберут и друзья. Совпадения приносят очки.",
- who:"Голосуйте за того, кому больше подходит ситуация. Итоги откроются одновременно.",
- spy:"Все знают место, кроме шпиона. Обсудите подсказки, потом проголосуйте.",
- imposter:"У одного игрока другое слово. Скажите ассоциации и попробуйте найти самозванца."
+ flag:"Тайное голосование: флаг или норм?",
+ sync:"Выбирай, как выберут друзья. За совпадения — очки.",
+ who:"Выбирай, кому подходит ситуация. Результат увидят все.",
+ spy:"Шпион не знает место. Обсудите, вычислите его, проголосуйте.",
+ imposter:"У одного другое слово. Назовите ассоциации и вычислите его."
 };
-const roomMood:Record<OnlineMood,string>={party:"Тусовка",memes:"Мемы",smart:"Умное",spicy:"Горячее · 18+"};
+const roomMood:Record<OnlineMood,string>={party:"Тусовка",memes:"Мемы",smart:"Умное",spicy:"Горячее · 18+",mix:"Микс",holiday:"Новый год"};
 const cacheKey=(game:PartyOnlineGame)=>"tusnya:party-online:"+game+":"+(getTelegramWebApp()?.initDataUnsafe?.user?.id??"preview");
 const cached=(key:string)=>{try{return partyCode(localStorage.getItem(key)??"");}catch{return "";}};
 function store(key:string,value:string){try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch{}}
@@ -30,7 +31,7 @@ async function request(action:string,data:Record<string,unknown>,signal:AbortSig
 export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnlineGame;onBack:()=>void;mood?:Mood;inviteCode?:string}){
  const key=cacheKey(game), title=partyGameNames[game],min=partyMin(game);
  const [room,setRoom]=useState<PartyRoom|null>(null),[code,setCode]=useState(()=>inviteCode&&validPartyCode(inviteCode)?inviteCode:cached(key)),[name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)??"");
- const [tab,setTab]=useState<"create"|"join">(()=>inviteCode&&validPartyCode(inviteCode)||cached(key)?"join":"create"),[max,setMax]=useState(Math.max(4,min)),[total,setTotal]=useState(5),[theme,setTheme]=useState<OnlineMood>(mood==="memes"||mood==="smart"?mood:"party");
+ const [tab,setTab]=useState<"create"|"join">(()=>inviteCode&&validPartyCode(inviteCode)||cached(key)?"join":"create"),[max,setMax]=useState(Math.max(4,min)),[total,setTotal]=useState(5),[theme,setTheme]=useState<OnlineMood>(mood&&mood!=="spicy"&& (mood!=="holiday"||isTusnya())?mood:isTusnya()?"holiday":"party");
  const [adult,setAdult]=useState(false),[notice,setNotice]=useState(""),[pending,setPending]=useState(false),[retry,setRetry]=useState(false),[confirm,setConfirm]=useState(false),[now,setNow]=useState(Date.now),[roleShown,setRoleShown]=useState("");
  const current=useRef<PartyRoom|null>(null),active=useRef(""),busy=useRef(false),seq=useRef(0),offset=useRef(0),mounted=useRef(true);
  const mutation=useRef<AbortController|null>(null),poll=useRef<AbortController|null>(null);
@@ -86,7 +87,7 @@ export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnl
  const names=room?.players.map(p=>p.name)??[];
  const choices=room?.choices??(game==="who"||game==="spy"||game==="imposter"?names:[]);
  const revealedLabels=game==="who"||game==="spy"||game==="imposter"?names:choices;
- return <section className="po-root" aria-label={title+" онлайн"}>
+ return <section className="po-root" data-holiday={(room?.mood??theme)==="holiday"?"true":undefined} aria-label={title+" онлайн"}>
   <header className="po-head"><button type="button" className="po-back" aria-label="Назад" onClick={()=>room&&!closed?setConfirm(true):onBack()}><ArrowLeft size={22}/></button><div><small><Radio size={13}/> ОНЛАЙН • КАЖДЫЙ СО СВОЕГО</small><h1>{title}</h1></div></header>
   {notice&&<p className="po-notice" role="status">{notice}</p>}
   {retry&&<p className="po-notice" role="status"><WifiOff size={17}/> {room?"Восстанавливаем связь…":"Проверь интернет и повтори."}</p>}
@@ -99,14 +100,14 @@ export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnl
     {validPartyCode(code)&&code===cached(key)&&<button className="po-secondary" disabled={pending} onClick={()=>act("state")}>Вернуться в прошлую комнату</button>}</>:
     <><div className="po-fields"><label>Игроков до<select value={max} onChange={e=>setMax(Number(e.target.value))}>{Array.from({length:11-min},(_,i)=>min+i).map(n=><option key={n}>{n}</option>)}</select></label>
     <label>Раундов<select value={total} onChange={e=>setTotal(Number(e.target.value))}>{Array.from({length:8},(_,i)=>i+3).map(n=><option key={n}>{n}</option>)}</select></label></div>
-    <MoodCards value={theme} choices={["party","memes","smart","spicy"]} onChange={v=>{if(v!=="mix")setTheme(v);setAdult(false);}}/>
+    <MoodCards value={theme} choices={["holiday","party","memes","smart","spicy","mix"]} onChange={v=>{setTheme(v);setAdult(false);}}/>
     {theme==="spicy"&&<label className="po-check"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/> Только совершеннолетние, все согласны. Можно выйти в любой момент.</label>}
     <button className="po-primary" disabled={pending||!name.trim()||theme==="spicy"&&!adult} onClick={create}>{pending?"Создаём…":"Создать комнату"}</button></>}
   </div>:closed?<div className="po-stage"><h2>Комната закрыта</h2><button className="po-primary" onClick={()=>reset()}>В меню комнаты</button></div>:<>
    <div className="po-room-bar"><span><Users size={15}/> {room.players.length}/{room.max}</span><button type="button" onClick={share} aria-label="Поделиться кодом комнаты"><Copy size={15}/><strong>{room.code}</strong></button><span>{roomMood[room.mood]}</span></div>
    <div className="po-stage" key={room.phase+":"+room.round}>
     {room.phase==="lobby"?<>
-     <h2>Собираем компанию</h2><p>Друзья открывают «{title}» → Онлайн → По коду. Начинаем, когда все готовы.</p>
+     <h2>{room.mood==="holiday"?"Собираем новогоднюю тусу":"Собираем компанию"}</h2><p>Друзья открывают «{title}» → Онлайн → По коду. Начинаем, когда все готовы.</p>
      <LobbyInvite game={game} code={room.code}/>
      <button className="po-secondary" onClick={share}><Share2 size={18}/> Пригласить друзей</button>
      <PlayerBoard players={room.players.map(p=>({name:p.name,score:p.points,own:p.own,host:p.seat===room.host,ready:p.ready}))} lobby/>

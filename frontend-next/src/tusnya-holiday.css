@@ -1,0 +1,39 @@
+/* Seasonal treatment is isolated to the standalone party app. It does not
+   modify covers or change game-state logic. */
+.tusnya-shell[data-holiday=true]{position:relative;isolation:isolate;overflow-x:clip;--winter-gold:#ffcf98;--winter-frost:#fff3dc}
+.tusnya-shell[data-holiday=true]>.tusnya-snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden;opacity:.55}
+.tusnya-snow i{display:block;position:absolute;top:-8px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#fff7e6;box-shadow:0 0 6px #fff3d990;animation:tusnya-snowfall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
+@keyframes tusnya-snowfall{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(var(--snow-drift),calc(100dvh + 14px),0)}}
+.tusnya-shell[data-holiday=true]:not([data-section=home])>.tusnya-snow{opacity:.16}
+.tusnya-shell[data-holiday=true] .tusnya-version{gap:5px;font-size:9px;letter-spacing:.045em;background:linear-gradient(155deg,#773641,#492332);color:#ffe8b6;border-color:#ffc18a85;padding:8px 9px}
+.tusnya-shell[data-holiday=true] .tusnya-version svg{flex:none;color:#fff4dc;filter:drop-shadow(0 0 4px #ffe0aa85)}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero{padding-top:13px}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero h1{font-size:clamp(34px,9vw,66px);line-height:1.04;letter-spacing:-.055em}
+.tusnya-season-star{position:absolute;top:-11px;right:-5px;display:grid;place-items:center;z-index:3;width:46px;height:46px;border-radius:17px;border:1px solid #fff3cdaf;background:linear-gradient(145deg,#ffe9b6,#ffae73,#e06b38);color:#73312b;box-shadow:0 8px 16px #250c1b65,inset 0 1px 3px #fff9;transform:rotate(-16deg)}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-feature{border-color:#ffcb986f;box-shadow:0 14px 30px #13070d61,inset 0 1px 2px #ffc18c3b,inset 0 -2px 2px #2b132375}
+.tusnya-shell[data-holiday=true] .tusnya-game-tile .tusnya-tile-cover::before{content:"";position:absolute;inset:0 0 auto;height:9px;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 11% 1%,#fff5dcab,transparent 58%),radial-gradient(ellipse at 72% 0%,#fff4d29c,transparent 58%),linear-gradient(90deg,transparent 7%,#fff7e17a,transparent 90%);mask-image:linear-gradient(#000,#0000)}
+.tusnya-shell[data-holiday=true] .tusnya-game-tile .tusnya-holiday-stamp{display:flex;align-items:center;gap:3px;padding:5px 6px;max-width:calc(100% - 12px);font-size:8px;letter-spacing:.025em;background:linear-gradient(145deg,#fff1ce,#ffd09a);color:#6e3328;border-color:#fff7dcbb}
+.tusnya-shell[data-holiday=true] .tusnya-holiday-stamp svg{flex:none;stroke-width:2.7}
+.tusnya-shell[data-holiday=true] .tusnya-mood-card[data-mood=holiday]{grid-column:1/-1;background:radial-gradient(ellipse at 85% 0%,#e37f4255,transparent 65%),linear-gradient(135deg,#682d3b,#462330);border-color:#e9a76e90;box-shadow:inset 0 1px 1px #fff2bb20}
+.tusnya-shell[data-holiday=true] .tusnya-mood-card[data-mood=holiday][aria-pressed=true]{border-color:#ffd198;box-shadow:0 0 0 1px #ffc27c60,inset 0 1px 1px #fff2bb50}
+.tusnya-shell[data-holiday=true] :is(.pg-stage,.tg-stage){border-color:#ffc18a70;background:radial-gradient(ellipse at 90% 0%,#c06a4970,transparent 65%),linear-gradient(145deg,#59323e,#351e2c 80%);box-shadow:0 12px 26px #15061144,inset 0 1px 1px #ffd5b130;min-width:0}
+.tusnya-shell[data-holiday=true] .pg-charade-prompt{width:100%;margin:7px 0 12px;min-height:145px;display:grid;gap:9px;place-content:center;padding:22px 10px;border:1px solid #ffe2b278;border-radius:20px;background:radial-gradient(ellipse at 40% -20%,#fff3cc33,transparent 85%),linear-gradient(145deg,#85434a,#592b3a);box-shadow:inset 0 1px 1px #fff7cd35,0 6px 12px #16071140}
+.tusnya-shell[data-holiday=true] .pg-charade-prompt small{font-size:10px;font-weight:800;letter-spacing:.075em;color:#ffddad}
+.tusnya-shell[data-holiday=true] .pg-charade-prompt h2{margin:0;font-size:clamp(28px,8.5vw,47px);line-height:1.07;font-weight:860;overflow-wrap:break-word;hyphens:auto}
+.tusnya-shell[data-holiday=true] .pg-root[data-game=alias] .pg-alias-card h2{font-size:clamp(28px,8vw,48px);line-height:1.12;overflow-wrap:break-word}
+.tusnya-shell[data-holiday=true] :is(.pg-root[data-game=who],.pg-root[data-game=truth],.pg-root[data-game=never],.tg-root[data-game=flag],.tg-root[data-game=sync]) :is(.pg-stage,.tg-stage) h2{font-size:clamp(20px,5.9vw,29px);line-height:1.28;text-wrap:pretty;overflow-wrap:break-word}
+.tusnya-shell[data-holiday=true] .tg-root[data-game=wrong] .tg-stage h2{font-size:clamp(24px,6.6vw,33px);line-height:1.1}
+.tusnya-shell[data-holiday=true] .tg-root[data-game=phone] .tg-stage h2{font-size:clamp(20px,6.3vw,32px);line-height:1.25;overflow-wrap:break-word}
+@media(max-width:350px){.tusnya-shell[data-holiday=true] .tusnya-version{font-size:8px;padding:7px 6px}.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero h1{font-size:32px}.tusnya-season-star{width:35px;height:35px;border-radius:12px;top:-5px;right:-2px}.tusnya-season-star svg{width:17px}.tusnya-shell[data-holiday=true] .pg-charade-prompt{min-height:123px;padding:17px 9px}}
+@media(prefers-reduced-motion:reduce){.tusnya-shell[data-holiday=true]>.tusnya-snow{display:none!important}.tusnya-snow i{animation:none!important}}
+/* A widescreen seasonal artwork preserves all the details of the new brand. */
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero{display:flex;flex-direction:column-reverse;align-items:stretch;gap:15px;padding:3px 0 23px}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-art{margin:0;transform:none;width:100%;filter:none;animation:none}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-art::before{display:none}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-art img{width:100%;height:auto;aspect-ratio:1279/720;object-fit:cover;display:block;border-radius:22px;border:1px solid #ffd1a360;box-shadow:0 12px 24px #12040b66}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero h1{font-size:clamp(29px,7vw,46px);margin:7px 0 6px;max-width:none;line-height:1.04}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-copy{padding:0 1px}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-copy p{font-size:13px;line-height:1.4}
+.tusnya-shell[data-holiday=true] .tusnya-home .tusnya-hero-copy p{width:auto;max-width:none}
+.tusnya-shell[data-holiday=true] .pg-charade-prompt .pg-charade-motion{background:none;border:0;box-shadow:none;padding:0;min-height:auto;display:block}
+.tusnya-shell[data-holiday=true] .pg-charade-prompt .pg-charade-motion::before{display:none}

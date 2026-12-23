@@ -92,3 +92,12 @@ All music below by Kevin MacLeod (Incompetech), [CC BY 4.0](https://creativecomm
 - media/mv1450.mp4: Cat Plays.webm — Riverarvi; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Cat_Plays.webm) [license](https://creativecommons.org/licenses/by-sa/4.0/).
 - media/mv1507.mp4: Capybaras at Kaliningrad Zoo.webm — Alexander Grebenkov; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Capybaras_at_Kaliningrad_Zoo.webm) [license](https://creativecommons.org/licenses/by/3.0/).
 - media/mv1545.mp4: Goldendoodle and Black Lab puppies playing in slow motion.webm — Tim Sweet; 1–8 с, исходная замедленная съёмка, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Goldendoodle_and_Black_Lab_puppies_playing_in_slow_motion.webm) [license](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Новогодний раунд (catalog 23)
+Оригинальные записи, 12-секундные фрагменты (обрезка, mono MP3), не сгенерированные треки.
+- ny23-01.mp3: Kevin MacLeod — Jingle Bells, [Commons](https://commons.wikimedia.org/wiki/File:Jingle_Bells_(ISRC_USUAN1100187).mp3), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- ny23-02.mp3: Kevin MacLeod — We Wish You a Merry Christmas, [Commons](https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(Kevin_MacLeod_)_(ISRC_USUAN1100369).oga), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- ny23-03.mp3: John Bartmann — Deck The Halls, [Commons](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_Deck_The_Halls.ogg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- ny23-04.mp3: United States Army Chorus — Silent Night, [Commons](https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg), public domain.
+- ny23-05.mp3: United States Army Band — Auld Lang Syne, [Commons](https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_U.S._Army_Band.ogg), public domain.
+Видео из предыдущего каталога с сохранением прежних лицензий.
