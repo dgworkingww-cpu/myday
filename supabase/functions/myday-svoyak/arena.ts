@@ -29,7 +29,9 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { inlineClips } from "./bank/inline-clips.ts";
 import { partyLoop02,partyFinals } from "./bank/party-loop-02.ts";
+import { partyEditorial13,partyEditorial13Topics,retiredPartyThemes } from "./bank/party-editorial-13.ts";
 import { partyLoop } from "./bank/party-loop-01.ts";
 import { partyExtra,partyExtraTopics } from "./bank/party-extra-themes.ts";
 import { partyFresh,partyFreshTopics } from "./bank/party-fresh.ts";
@@ -127,10 +129,15 @@ for(const [name,rows] of Object.entries(partyLoop02))for(const row of rows)tuple
 const finalStudioBank=new Map([...loopStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyLoop02,name))]);
 const phoneRows=finalStudioBank.get("Когда сел телефон")!;
 finalStudioBank.set("Когда сел телефон",phoneRows.map(row=>row.q.prompt.startsWith("Телефон вибрирует")?{...row,key:normalize("Телефон вибрирует, а экран постоянно чёрный. Что стоит проверить?"),q:{...row.q,prompt:"Телефон вибрирует, а экран постоянно чёрный. Что стоит проверить?",choices:["Дисплей и его подключение","Качество камеры","Скорость Bluetooth","Громкость уведомлений"],correct:0,explanation:"Причину без проверки не установить. Дисплей и соединение — возможные источники проблемы."}}:row));
-const inStudio=Array.from(finalStudioBank.values()).flat().map(row=>row.q);
+for(const [name,rows] of Object.entries(partyEditorial13))for(const row of rows)tuple(name,row);
+for(const [name,rows] of Object.entries(inlineClips))for(const {tier,q} of rows)add(name,tier,q);
+// Catalog 13 alone retires obvious/subjective and external-player cards. Earlier
+// maps remain intact so already-open rooms reconstruct their original board.
+const editorialStudioBank = new Map([...Array.from(finalStudioBank).filter(([name,rows])=>!retiredPartyThemes.has(name)&&!rows.some(({q})=>q.djUrl)),...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyEditorial13,name)||Object.hasOwn(inlineClips,name))]);
+const inStudio=Array.from(editorialStudioBank.values()).flat().map(row=>row.q);
 export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
-export const studioCounts={tracks:inStudio.filter(q=>q.djUrl).length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
+export const studioCounts={tracks:inStudio.filter(q=>q.djUrl||q.media?.kind==="audio").length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 export const arenaBankCount=unique.size;
 const mediaTopics=(name:string):Topic[]=>{
  const items=media[name];
@@ -173,7 +180,7 @@ const easyFinals:Question[]=[
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -183,6 +190,8 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(inlineClips,name))return name==="Мемный саунд: на слух"?["audio","hits"]:["film","video"];
+ if(Object.hasOwn(partyEditorial13Topics,name))return [...partyEditorial13Topics[name]];
  if(Object.hasOwn(partyLoop02,name))return name==="Улетело в рекомендации"?["culture","trend"]:name==="На трене не туда"?["sports","culture"]:["culture"];
  if(Object.hasOwn(partyLoop,name))return name==="Пропавший реквизит"?["culture","film"]:["culture"];
  if(Object.hasOwn(partyExtraTopics,name))return [...partyExtraTopics[name]];
@@ -232,7 +241,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -256,14 +265,14 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n))&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
   const openingMedia=audiovisual[0]??visual[0];
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
  const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];

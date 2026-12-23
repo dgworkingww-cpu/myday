@@ -8,12 +8,13 @@ import { HowTo, RoomRules, RuleHints } from "./Rules";
 import "./online.css";
 import { FinalStakes, FinalStandings, parseStake, type FinalSnapshot } from "./FinalStakes";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
+import { ClueMedia, type ClueMediaSource } from "./ClueMedia";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
  rules?:Rules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
  clue:null|{partyMod?:{title:string;description:string;targeted:boolean;spent:boolean};partyEffects?:{seat:number;delta:number}[];cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
- question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:{kind:"audio"|"video";file:string};alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
+ question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
 type Reply={room?:State;error?:string;code?:string};
 type Params=Record<string,string|number|ArenaRules>;
@@ -96,7 +97,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const voice=useQuestionVoice(voiceId,audible?room?.question?.prompt??null:null);
  const readSent=useRef<string|null>(null);
  useEffect(()=>{
-  if(!room?.host||!room.reading||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
+  if(!room?.host||!room.reading||room.question?.media||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
   readSent.current=voiceId;
   void act("read-done",room.clue?{cell:room.clue.cell}:{});
  },[room?.host,room?.reading,voiceId,voice.completed]);
@@ -197,7 +198,7 @@ export default function Online({onBack}:{onBack:()=>void}){
  const roster=<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
- const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">Сначала ведущий читает вопрос.</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>Начать отсчёт</button>}</div>;
+ const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
  const timer=!room.reading&&room.deadline>0&&<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>;
  const closed=phase==="closed";
  return <section className="games-zone online-game sv-studio" data-phase={phase}>
@@ -284,7 +285,6 @@ export default function Online({onBack}:{onBack:()=>void}){
    {(photoError||!q.photo)&&q.alt&&<p className="online-alt">{q.alt}</p>}
    {q.visual&&<div className="arena-rebus" aria-hidden="true">{q.visual.trim().split(/\s+/u).map((mark,i)=><span key={i}>{mark}</span>)}{q.visual.trim().split(/\s+/u).length===2&&<b>+</b>}</div>}
    {title(q.prompt)}
-   {readStage}
    {q.dj&&phase!=="reveal"&&<div className="game-clue-media">
     {room.host?<><p className="game-note">Ты диджей, не игрок в этом вопросе. Сначала включи трек, затем открой ответы.</p>
      {q.djUrl&&<a href={q.djUrl} target="_blank" rel="noreferrer" className="game-ghost" onClick={()=>voice.hush()}>Включить оригинал</a>}
@@ -292,13 +292,8 @@ export default function Online({onBack}:{onBack:()=>void}){
      {phase==="buzz"&&<button type="button" className="game-plain" disabled={pending} onClick={()=>void act("dj-skip",{cell:turn.cell})}>Пропустить трек</button>}
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
-   {q.media&&<figure className="game-clue-media" key={q.media.file}>
-    <figcaption>{q.media.kind==="audio"?(q.media.file.startsWith("media/beat-")?"Вопрос на слух":"Трек задом наперёд"):"Короткий фрагмент"}</figcaption>
-    {q.media.kind==="audio"
-     ?<audio ref={node=>{cluePlayer.current=node;}} controls preload="metadata" aria-label="Послушать фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>
-     :<video ref={node=>{cluePlayer.current=node;}} controls playsInline preload="metadata" aria-label="Посмотреть фрагмент" src={photoUrl(q.media.file)} onPlay={()=>voice.hush()}/>}
-    {q.credit&&<small>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</small>}
-   </figure>}
+   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={q.credit} sourceUrl={q.source} license={q.license}/>}
+   {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">
    {phase==="buzz"&&!room.reading&&!djWaiting&&!(q.dj&&room.host)&&<button type="button" className="game-primary online-buzzer" disabled={waiting||pending||!seconds||turn.tried.includes(room.me)} onClick={()=>void act("buzz",{cell:turn.cell,window:turn.window})}>
@@ -328,8 +323,9 @@ export default function Online({onBack}:{onBack:()=>void}){
   </form>}
   {phase==="final"&&q&&<article className="game-card game-question" data-final><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
    {title(q.prompt)}
+   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()}/>}
    {readStage}
-   {audible&&<VoiceControls voice={voice} question/>}
+   {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={room.reading||pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}
   </article>}
   {(ended||closed)&&<article className="game-card game-finale" data-sv-end={ended}><div className="game-kicker">{ended?<><Flag size={15} aria-hidden="true"/> ФИНАЛЬНОЕ ТАБЛО</>:"ОНЛАЙН"}</div>{title(closed?"Комната закрыта":winner(room.players))}

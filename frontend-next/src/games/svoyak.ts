@@ -1,4 +1,4 @@
-export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string};djUrl?:string};
+export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;label?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string};
 export type Category = {title:string;clues:Clue[]};
 export type Mode = "solo" | "party";
 export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "finalClue" | "end";

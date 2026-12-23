@@ -6,6 +6,7 @@ import { localDeck } from "./local-youth";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
 import "./games.css";
 import { useQuestionVoice, VoiceControls } from "./QuestionVoice";
+import { ClueMedia } from "./ClueMedia";
 
 const signed = (n:number)=>n>0?"+"+n:n<0?"−"+Math.abs(n):"0";
 const store = (k:string,v:string)=>{try {localStorage.setItem(k,v);} catch { /* Still playable without storage. */ }};
@@ -45,7 +46,7 @@ export default function Games(){
  const voiceId=audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null;
  const voice=useQuestionVoice(voiceId,audible&&turn?clueAt(turn.id).prompt:null);
  useEffect(()=>{
-  if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl)return;
+  if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl||clueAt(turn.id).media)return;
   dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});
  },[turn?.reading,voiceId,voice.completed]);
  const activeClock = !!turn?.deadline && view==="game" && (phase==="clue" || phase==="finalClue");
@@ -183,11 +184,8 @@ export default function Games(){
    {clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(clue.prompt)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
-   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl?"Запусти отсчёт, когда все услышат трек.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
-   {clue.media&&audible&&<figure className="game-clue-media" key={clue.media.file}>
-    <figcaption>{clue.media.kind==="audio"?"Вопрос на слух":"Короткий ролик"}</figcaption>
-    {clue.media.kind==="audio"?<audio aria-label="Послушать фрагмент" controls preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>:<video aria-label="Посмотреть ролик" controls playsInline preload="metadata" ref={n=>{mediaRef.current=n;}} onPlay={voice.hush} src={import.meta.env.BASE_URL+"svoyak/"+clue.media.file}/>}
-   </figure>}
+   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
+   {clue.media&&audible&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
     {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading}
