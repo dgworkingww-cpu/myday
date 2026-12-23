@@ -72,3 +72,23 @@ The following are licensed excerpts, not commercial chart-song recordings. Audio
 - iv637.mp4: [Elephants Dream](https://commons.wikimedia.org/wiki/File:Elaphants_Dream.ogv), Blender Foundation / Netherlands Media Art Institute, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), excerpt 22–29 seconds; silent, re-encoded.
 - iv852.mp4: [Caminandes: Gran Dillama](https://commons.wikimedia.org/wiki/File:Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm), Blender Foundation / Pablo Vazquez, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), excerpt 34–41 seconds; silent, re-encoded and released under the same license.
 - iv479.mp4: [Spring](https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm), Blender Foundation / Andy Goralczyk, CC BY 4.0, excerpt 145–152 seconds; silent, re-encoded.
+
+## Catalog 14 audio
+All music below by Kevin MacLeod (Incompetech), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); edited to short clips, credits also shown after answers.
+- ma1400.mp3: [Local Forecast — Elevator](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012), обычный фрагмент.
+- ma1419.mp3: [Investigations](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646), обычный фрагмент.
+- ma1438.mp3: [Bumbly March](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100425), реверс.
+- ma1457.mp3: [Merry Go](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100731), замедление.
+- ma1476.mp3: [Amazing Plan](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100737), ускорение.
+- ma1495.mp3: [8bit Dungeon Boss](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200067), оригинальная чиптюн-композиция.
+- ma1514.mp3: [8bit Dungeon Level](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200066), оригинальная чиптюн-композиция.
+- ma1533.mp3: [Itty Bitty 8 Bit](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100764), оригинальная чиптюн-композиция.
+- ma1571.mp3: [Bit Shift](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600045), оригинальная чиптюн-композиция.
+- ma1628.mp3: [Hyperfun](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400038), ускорение.
+
+## Catalog 14 videos
+- media/mv1431.mp4: Lurcher-frozen-lick.webm — HoppityHello; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Lurcher-frozen-lick.webm) [license](https://creativecommons.org/licenses/by-sa/4.0/).
+- media/mv1583.mp4: Малая панда Red panda.webm — Zelio007; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BD%D0%B4%D0%B0_Red_panda.webm) [license](https://creativecommons.org/licenses/by-sa/4.0/).
+- media/mv1450.mp4: Cat Plays.webm — Riverarvi; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Cat_Plays.webm) [license](https://creativecommons.org/licenses/by-sa/4.0/).
+- media/mv1507.mp4: Capybaras at Kaliningrad Zoo.webm — Alexander Grebenkov; 1–8 с, оригинал, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Capybaras_at_Kaliningrad_Zoo.webm) [license](https://creativecommons.org/licenses/by/3.0/).
+- media/mv1545.mp4: Goldendoodle and Black Lab puppies playing in slow motion.webm — Tim Sweet; 1–8 с, исходная замедленная съёмка, без звука, перекодировано; фрагмент на условиях исходной лицензии. [source](https://commons.wikimedia.org/wiki/File:Goldendoodle_and_Black_Lab_puppies_playing_in_slow_motion.webm) [license](https://creativecommons.org/licenses/by-sa/3.0/).
