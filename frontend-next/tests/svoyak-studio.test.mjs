@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,500);
- assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:325});
+ assert.equal(studioBankCount,410);
+ assert.deepEqual(studioCounts,{tracks:5,video:55,photo:50,text:300});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -191,4 +191,53 @@ test("new final gives two clients identical prompt and choices, hides key until 
  assert.equal(s.phase,"end");assert.deepEqual(dto(host).question,dto(guest).question);
  assert.equal(dto(guest).question.correct,d.final.correct);
  assert.deepEqual(s.players.map(p=>p.points),[1100,800]);
+});
+
+test("catalog thirteen replaces weak themes with curated cards; older rooms still see original themes",async()=>{
+ const {partyEditorial13,retiredPartyThemes}=await import("../../supabase/functions/myday-svoyak/bank/party-editorial-13.ts");
+ const prompts=new Set(Object.values(partyEditorial13).flat().map(x=>x[0]));
+ assert.equal(prompts.size,75);
+ const corpus=new Set(partyNarrationPrompts());
+ for(const cards of Object.values(partyEditorial13)){
+  assert.deepEqual(cards.map(x=>x[4]),[1,2,3,4,5]);
+  for(const [prompt,choices,correct,answer] of cards){
+   assert.ok(prompt.length<=81,prompt);assert.ok(corpus.has(prompt));assert.equal(new Set(choices).size,4);assert.ok(choices[correct]&&answer);
+  }
+ }
+ const seen=new Set(),prior=new Set();const base={...parseArenaRules(null),variety:true,artwork:true};
+ for(let i=0;i<60;i++)for(let r=0;r<3;r++){
+  const old=arenaDeck(i*127,r,{...base,catalog:12});
+  for(const group of old.rounds){prior.add(group.name);assert.ok(!group.cells.some(q=>prompts.has(q.prompt)));}
+  const deck=arenaDeck(i*127,r,{...base,catalog:13});
+  for(const group of deck.rounds){
+   assert.ok(!retiredPartyThemes.has(group.name));
+   assert.ok(!group.cells.some(q=>q.djUrl),"external DJ question must not enter new rooms");
+   group.cells.forEach(q=>{if(prompts.has(q.prompt))seen.add(q.prompt);});
+  }
+ }
+ assert.ok([...retiredPartyThemes].every(name=>prior.has(name)));
+ assert.equal(seen.size,75);
+});
+
+test("new rooms serve local licensed audio and film snippets, not external DJ links",async()=>{
+ const {inlineClips}=await import("../../supabase/functions/myday-svoyak/bank/inline-clips.ts");
+ const base={...parseArenaRules(null),catalog:13,variety:true,artwork:true};
+ const rows=Object.values(inlineClips).flat();
+ assert.equal(rows.length,10);
+ const files=new Set(rows.map(({q})=>q.media.file));
+ assert.equal(files.size,10);
+ for(const {q} of rows){
+   assert.ok(q.source.startsWith("https://")&&q.license.startsWith("https://creativecommons.org/")&&q.credit);
+   assert.ok(!q.djUrl);
+   const asset=readFileSync(new URL("../public/svoyak/"+q.media.file,import.meta.url));
+   assert.ok(asset.length>4000);
+ }
+ const observed=new Set();
+ for(let seed=0;seed<160;seed++)for(let n=0;n<3;n++){
+   const cards=arenaDeck(seed*127,n,base).rounds.flatMap(x=>x.cells);
+   assert.ok(cards.every(q=>!q.djUrl));
+   for(const q of cards)if(files.has(q.media?.file))observed.add(q.media.file);
+ }
+ assert.equal(observed.size,10);
+ assert.deepEqual(new Set(rows.filter(r=>r.q.media.kind==="audio").map(r=>r.q.media.variant)),new Set(["original","8bit","reverse","slow","fast"]));
 });

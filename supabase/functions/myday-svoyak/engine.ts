@@ -2,7 +2,7 @@ import type { ArenaRules,Rules } from "./rules.ts";
 import { partyModifierAt,partyModifiers,settlePartyModifier } from "./party-modifiers.ts";
 const partyById=new Map(partyModifiers.map(m=>[m.id,m]));
 const targeted=new Set(["pick-pocket","gift-pick","gift-from-me","dividend","debt-relief","swap-close"]);
-export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;media?:{kind:"audio"|"video";file:string};djUrl?:string;alt?:string;credit?:string;source?:string;license?:string};
+export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string;alt?:string;credit?:string;source?:string;license?:string};
 export type Deck={rounds:{name:string;cells:Question[]}[];final:Question;finalTheme?:string};
 type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};

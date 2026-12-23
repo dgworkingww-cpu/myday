@@ -19,7 +19,7 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12|13};
 export function parseArenaRules(raw:unknown):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
