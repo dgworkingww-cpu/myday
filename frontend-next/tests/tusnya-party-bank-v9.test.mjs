@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {bank as legacy} from "../../supabase/functions/tusnya-party/bank.ts";
 import {bankV9} from "../../supabase/functions/tusnya-party/bank-v9.ts";
+import {bankV11} from "../../supabase/functions/tusnya-party/bank-v11.ts";
 import {applyParty,createParty,currentPartyBankRevision,games,moods,partyView,readCreate} from "../../supabase/functions/tusnya-party/engine.ts";
 import {flagGroups,syncGroups} from "../src/games/fresh-data.ts";
 import {imposterGroups} from "../src/games/trending-data.ts";
@@ -17,18 +18,21 @@ const local=(game,mood)=>{
  const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups}[game];
  return mood==="mix"?moodsNoAdult.flatMap(k=>groups[k]):groups[mood];
 };
-test("old immutable snapshot retains its exact git SHA",()=>{
+test("old immutable snapshots retain their exact git SHA",()=>{
  const bytes=readFileSync(new URL("../../supabase/functions/tusnya-party/bank.ts",import.meta.url));
  const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
  assert.equal(sha,"40545e94090b30a6572d916557212173ed87ac21");
+ const b9=readFileSync(new URL("../../supabase/functions/tusnya-party/bank-v9.ts",import.meta.url));
+ assert.equal(createHash("sha1").update("blob "+b9.length+"\0").update(b9).digest("hex"),"ee347d4512e036f9edbf7c0159c38c92c53a40d0");
 });
-test("revision 9 mirrors current local decks without duplicate cards or adult content in mix",()=>{
+test("revision 11 mirrors current local decks without duplicate cards or adult content in mix",()=>{
  for(const game of games)for(const mood of moods){
-  assert.deepEqual(bankV9[game][mood],uniq(local(game,mood)),game+" "+mood);
-  assert.ok(bankV9[game][mood].length>=10);
-  assert.equal(norm(bankV9[game][mood]).size,bankV9[game][mood].length);
+  assert.deepEqual(bankV11[game][mood],uniq(local(game,mood)),game+" "+mood);
+  assert.ok(bankV11[game][mood].length>=10);
+  assert.equal(norm(bankV11[game][mood]).size,bankV11[game][mood].length);
+  if(mood!=="spicy")assert.deepEqual(bankV11[game][mood],bankV9[game][mood]);
   if(mood==="mix"){
-   const adult=norm(bankV9[game].spicy),mix=norm(bankV9[game].mix);
+   const adult=norm(bankV11[game].spicy),mix=norm(bankV11[game].mix);
    assert.ok([...mix].every(x=>!adult.has(x)),game+" mix must omit spicy");
   }
  }
@@ -70,12 +74,22 @@ test("every legacy lobby and in-progress room uses its old indices and preserves
   assert.equal(next.bankRevision,undefined);
  }
 });
+test("revision 9 lobbies and persisted active rooms retain their old adult and clean card indices",()=>{
+ for(const game of games)for(const mood of moods){
+  let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
+  room.bankRevision=9;room.deck=[0,5,9];
+  room=applyParty(room,"host",{action:"start"},0,()=>.23);
+  expectCard(room,bankV9,0);checkPrivate(room);
+  const next=nextRound(JSON.parse(JSON.stringify(room)));
+  assert.equal(next.bankRevision,9);expectCard(next,bankV9,5);checkPrivate(next);
+ }
+});
 test("new rooms pin editorial revision and all five modes select new unique deck indices",()=>{
  for(const game of games)for(const mood of moods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
   assert.equal(room.bankRevision,currentPartyBankRevision);assert.equal(new Set(room.deck).size,room.total);
-  room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV9,room.deck[0]);checkPrivate(room);
-  const next=nextRound(room);assert.equal(next.bankRevision,9);expectCard(next,bankV9,next.deck[1]);checkPrivate(next);
+  room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV11,room.deck[0]);checkPrivate(room);
+  const next=nextRound(room);assert.equal(next.bankRevision,11);expectCard(next,bankV11,next.deck[1]);checkPrivate(next);
  }
 });
 test("unknown future version cannot be silently reinterpreted",()=>{

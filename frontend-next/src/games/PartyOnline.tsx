@@ -3,6 +3,7 @@ import {ArrowLeft,Check,Copy,Eye,EyeOff,Radio,Share2,ShieldCheck,Users,WifiOff,C
 import {getTelegramInitData,getTelegramWebApp} from "../platform/telegram";
 import MoodCards,{type Mood} from "./MoodCards";
 import PlayerBoard from "./PlayerBoard";
+import LobbyInvite from "./LobbyInvite";
 import {acceptRoom,canReveal,ownChoiceVisible,partyCode,partyGameNames,partyMin,timeLeft,validPartyCode,type PartyOnlineGame,type PartyRoom,type PartyReply,type OnlineMood} from "./party-online-model";
 import "./party-online.css";
 const modes:Record<PartyOnlineGame,string>={
@@ -26,10 +27,10 @@ async function request(action:string,data:Record<string,unknown>,signal:AbortSig
  if(!reply.room&&!reply.error)throw Error("Комната не ответила.");
  return reply;
 }
-export default function PartyOnline({game,onBack,mood}:{game:PartyOnlineGame;onBack:()=>void;mood?:Mood}){
+export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnlineGame;onBack:()=>void;mood?:Mood;inviteCode?:string}){
  const key=cacheKey(game), title=partyGameNames[game],min=partyMin(game);
- const [room,setRoom]=useState<PartyRoom|null>(null),[code,setCode]=useState(()=>cached(key)),[name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)??"");
- const [tab,setTab]=useState<"create"|"join">(()=>cached(key)?"join":"create"),[max,setMax]=useState(Math.max(4,min)),[total,setTotal]=useState(5),[theme,setTheme]=useState<OnlineMood>(mood==="memes"||mood==="smart"?mood:"party");
+ const [room,setRoom]=useState<PartyRoom|null>(null),[code,setCode]=useState(()=>inviteCode&&validPartyCode(inviteCode)?inviteCode:cached(key)),[name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)??"");
+ const [tab,setTab]=useState<"create"|"join">(()=>inviteCode&&validPartyCode(inviteCode)||cached(key)?"join":"create"),[max,setMax]=useState(Math.max(4,min)),[total,setTotal]=useState(5),[theme,setTheme]=useState<OnlineMood>(mood==="memes"||mood==="smart"?mood:"party");
  const [adult,setAdult]=useState(false),[notice,setNotice]=useState(""),[pending,setPending]=useState(false),[retry,setRetry]=useState(false),[confirm,setConfirm]=useState(false),[now,setNow]=useState(Date.now),[roleShown,setRoleShown]=useState("");
  const current=useRef<PartyRoom|null>(null),active=useRef(""),busy=useRef(false),seq=useRef(0),offset=useRef(0),mounted=useRef(true);
  const mutation=useRef<AbortController|null>(null),poll=useRef<AbortController|null>(null);
@@ -106,6 +107,7 @@ export default function PartyOnline({game,onBack,mood}:{game:PartyOnlineGame;onB
    <div className="po-stage" key={room.phase+":"+room.round}>
     {room.phase==="lobby"?<>
      <h2>Собираем компанию</h2><p>Друзья открывают «{title}» → Онлайн → По коду. Начинаем, когда все готовы.</p>
+     <LobbyInvite game={game} code={room.code}/>
      <button className="po-secondary" onClick={share}><Share2 size={18}/> Пригласить друзей</button>
      <PlayerBoard players={room.players.map(p=>({name:p.name,score:p.points,own:p.own,host:p.seat===room.host,ready:p.ready}))} lobby/>
      <button className="po-primary" disabled={pending} onClick={()=>act("ready",{ready:!room.players.find(p=>p.seat===room.me)?.ready})}>{room.players.find(p=>p.seat===room.me)?.ready?"Снять готовность":"Я готов"}</button>

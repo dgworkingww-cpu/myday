@@ -1,3 +1,5 @@
+import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany,companyTeamNames} from "./sessionRoster";
+import {TeamCompany} from "./CompanyPanel";
 import {createContext,useContext,useLayoutEffect,useEffect,useRef,useState} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,SkipForward,Timer,Users} from "lucide-react";
 import {normalizePlayers,shuffleParty,spyDeal,voteLeaders,moodPrompts,validStatements,scoreLie,type PartyGame} from "./party-data";
@@ -50,7 +52,7 @@ function NameSetup({players,setPlayers}:{players:string[];setPlayers:(p:string[]
  return <div className="pg-panel"><div className="pg-label"><Users size={17}/> ИГРОКИ <small>{players.length}/10</small></div>
  <p className="pg-field-hint">Оставьте имена по умолчанию или введите свои. Можно играть от 3 до 10 человек.</p>
  <div className="pg-names">{players.map((n,i)=><div className="pg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={"Имя игрока "+(i+1)} autoComplete="off" enterKeyHint="next" value={n} placeholder={"Игрок "+(i+1)} maxLength={24} onChange={e=>setPlayers(players.map((v,j)=>j===i?e.target.value:v))}/>{players.length>3&&<button aria-label={"Удалить "+(n||"игрока")} onClick={()=>setPlayers(players.filter((_,j)=>i!==j))}>×</button>}</div>)}</div>
- {players.length<10&&<button className="pg-ghost" onClick={()=>setPlayers([...players,"Игрок "+(players.length+1)])}>＋ Добавить игрока</button>}
+ {players.length<10&&<button className="pg-ghost" onClick={()=>setPlayers([...players,nextPlayerName(players)])}>＋ Добавить игрока</button>}
  </div>
 }
 function Durations({values,current,onChange}:{values:number[];current:number;onChange:(n:number)=>void}){
@@ -60,14 +62,14 @@ function Spy(){
  const mood=useContext(MoodContext);
  type Phase="setup"|"handoff"|"role"|"discussion"|"vote-handoff"|"vote"|"result";
  const [phase,setPhase]=useState<Phase>("setup");
- const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3","Игрок 4"]);
+ const [players,setPlayers]=useState(()=>rosterForGame(3,4));
  const [discussion,setDiscussion]=useState(180);
  const [deal,setDeal]=useState<ReturnType<typeof spyDeal>|null>(null);
  const [seat,setSeat]=useState(0),[votes,setVotes]=useState<number[]>([]);
  const [deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setSeat(0);setVotes([]);setPhase("vote-handoff")});
- const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setDeal(spyDeal(names,deal?.place,Math.random,mood));setSeat(0);setVotes([]);setDeadline(null);setPhase("handoff")};
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
+ const start=()=>{if(!names)return;saveCompany(names);setPlayers(names);setDeal(spyDeal(names,deal?.place,Math.random,mood));setSeat(0);setVotes([]);setDeadline(null);setPhase("handoff")};
  const voteStart=()=>{setDeadline(null);setSeat(0);setVotes([]);setPhase("vote-handoff")};
  usePartyStage(phase,["handoff","role","vote-handoff","vote"].includes(phase)?seat+1:undefined,players.length,phase.startsWith("vote")?"Голос":undefined);
  const voted=(index:number)=>{const updated=[...votes,index];setVotes(updated);if(seat===players.length-1)setPhase("result");else{setSeat(seat+1);setPhase("vote-handoff")}};
@@ -84,14 +86,14 @@ function Spy(){
 function Charades(){
  const mood=useContext(MoodContext);
  type Phase="setup"|"ready"|"play"|"summary"|"done";
- const [phase,setPhase]=useState<Phase>("setup"),[teams,setTeams]=useState(["Команда 1","Команда 2"]);
+ const [phase,setPhase]=useState<Phase>("setup"),[company,setCompany]=useState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24));
  const [duration,setDuration]=useState(60),[rounds,setRounds]=useState(3),[team,setTeam]=useState(0),[turn,setTurn]=useState(0);
  const [score,setScore]=useState([0,0]),[turnScore,setTurnScore]=useState(0);
  const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("charades",mood))),[pos,setPos]=useState(0);
  const [deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setPhase("summary")});
- const valid=teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
- const reset=()=>{setScore([0,0]);setTurnScore(0);setDeck(shuffleParty(moodPrompts("charades",mood)));setPos(0);setTeam(0);setTurn(0);setDeadline(null);setPhase("ready")};
+ const valid=!!normalizeCompany(company)&&teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
+ const reset=()=>{if(!valid)return;saveCompany(company);setTeams(teams.map(n=>n.trim()));setScore([0,0]);setTurnScore(0);setDeck(shuffleParty(moodPrompts("charades",mood)));setPos(0);setTeam(0);setTurn(0);setDeadline(null);setPhase("ready")};
  const advance=(right:boolean)=>{if(phase!=="play"||deadline===null||Date.now()>=deadline||pos>=deck.length)return;
   if(right){setScore(s=>s.map((n,i)=>i===team?n+1:n));setTurnScore(n=>n+1)}
   if(pos+1>=deck.length){setPos(pos+1);setDeadline(null);setPhase("summary")}else setPos(p=>p+1);
@@ -99,7 +101,7 @@ function Charades(){
  const continueGame=()=>{if(turn+1>=rounds*2||pos>=deck.length){setPhase("done");return}setTurn(t=>t+1);setTeam(t=>1-t);setPhase("ready");setTurnScore(0)};
  usePartyStage(phase,turn+1,rounds*2,"Ход");
  const scoreboard=<SceneStandings compact names={teams} scores={score} active={phase==="done"?undefined:team} final={phase==="done"}/>;
- if(phase==="setup")return <><div className="pg-panel"><div className="pg-label">Команды</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">На один ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,5].map(n=><button key={n} className={rounds===n?"pg-selected":""} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary onClick={reset} disabled={!valid}>Играть <ArrowRight size={20}/></Primary></>;
+ if(phase==="setup")return <><TeamCompany names={company} count={2} onChange={n=>{setCompany(n);setTeams(companyTeamNames(n,2,24));}}/><div className="pg-panel"><div className="pg-label">Названия команд</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">На один ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,5].map(n=><button key={n} className={rounds===n?"pg-selected":""} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary onClick={reset} disabled={!valid}>Играть <ArrowRight size={20}/></Primary></>;
  if(phase==="ready")return <>{scoreboard}<div className="pg-stage"><div className="pg-step">ХОД {turn+1} / {rounds*2}</div><div className="pg-big-icon">🤫</div><h2>{teams[team]}</h2><p>Телефон только у того, кто будет показывать. Остальные смотрят на актёра, а не на экран.</p><Primary onClick={()=>{setTurnScore(0);setDeadline(Date.now()+duration*1000);setPhase("play")}}>Начать показ <Timer size={20}/></Primary></div></>;
  if(phase==="play")return <>{scoreboard}<div className="pg-stage pg-charade"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{turnScore}</div><h2 key={pos} className="pg-charade-motion">{deck[pos]}</h2><p>Покажи жестами. Не произноси слова.</p><div className="pg-actions pg-play-actions"><button onClick={()=>advance(false)} className="pg-secondary"><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={22}/> Угадали</Primary></div><ConfirmEnd confirmLabel="Закончить ход" onConfirm={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</ConfirmEnd></div></>;
  if(phase==="summary")return <>{scoreboard}<div className="pg-stage"><div className="pg-big-icon">⏱️</div><h2>+{turnScore} за ход!</h2><p>{teams[team]} закончили показ.{pos>=deck.length?" Все карточки сыграны.":""}</p><Primary onClick={continueGame}>Продолжить <ArrowRight size={20}/></Primary></div></>;
@@ -108,14 +110,14 @@ function Charades(){
 function Who(){
  const mood=useContext(MoodContext);
  type Phase="setup"|"question"|"handoff"|"vote"|"result"|"done";
- const [phase,setPhase]=useState<Phase>("setup"),[players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
+ const [phase,setPhase]=useState<Phase>("setup"),[players,setPlayers]=useState(()=>rosterForGame(3,3));
  const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("who",mood))),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [votes,setVotes]=useState<number[]>([]),[won,setWon]=useState<number[]>([]);
  const [voting,setVoting]=useState<"secret"|"fast">("secret"),[voteCooling,setVoteCooling]=useState(false);
  const voteLock=useRef(false);
  useEffect(()=>{if(!voteCooling)return;const id=window.setTimeout(()=>{voteLock.current=false;setVoteCooling(false);},380);return ()=>window.clearTimeout(id);},[voteCooling]);
- const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(moodPrompts("who",mood)));setPos(0);setSeat(0);setVotes([]);setWon(names.map(()=>0));voteLock.current=false;setVoteCooling(false);setPhase("question")};
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
+ const start=()=>{if(!names)return;saveCompany(names);setPlayers(names);setDeck(shuffleParty(moodPrompts("who",mood)));setPos(0);setSeat(0);setVotes([]);setWon(names.map(()=>0));voteLock.current=false;setVoteCooling(false);setPhase("question")};
  const next=()=>{if(pos+1>=deck.length){setPhase("done");return};setPos(p=>p+1);setSeat(0);setVotes([]);setPhase("question")};
  usePartyStage(phase,["handoff","vote"].includes(phase)?seat+1:pos+1,["handoff","vote"].includes(phase)?players.length:undefined,["handoff","vote"].includes(phase)?"Голос":"Вопрос");
  const vote=(choice:number)=>{if(voteLock.current||phase!=="vote")return;if(voting==="fast"){voteLock.current=true;setVoteCooling(true);}const v=[...votes,choice];setVotes(v);if(seat+1>=players.length){
@@ -134,12 +136,12 @@ function ScoreList({players,points}:{players:string[],points:number[]}){
 }
 function TruthDare(){
  const mood=useContext(MoodContext);
- const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
+ const [players,setPlayers]=useState(()=>rosterForGame(3,3));
  const [phase,setPhase]=useState<"setup"|"choose"|"card"|"done">("setup"),[seat,setSeat]=useState(0);
  const [truths,setTruths]=useState(()=>shuffleParty(moodPrompts("truth",mood))),[dares,setDares]=useState(()=>shuffleParty(moodPrompts("dare",mood)));
  const [ti,setTi]=useState(0),[di,setDi]=useState(0),[kind,setKind]=useState<"truth"|"dare">("truth");
  const [card,setCard]=useState(""),[count,setCount]=useState(0),[done,setDone]=useState(0);
- const names=normalizePlayers(players);
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
  const transitionLock=useRef(false);
  const activeTurn=useRef({phase,count});
  const cardHeading=useRef<HTMLHeadingElement>(null);
@@ -148,7 +150,7 @@ function TruthDare(){
   transitionLock.current=false;
   if(phase==="card")cardHeading.current?.focus({preventScroll:true});
  },[phase,count]);
- const start=()=>{if(!names)return;setPlayers(names);setSeat(0);setTruths(shuffleParty(moodPrompts("truth",mood)));setDares(shuffleParty(moodPrompts("dare",mood)));setTi(0);setDi(0);setCount(0);setDone(0);setPhase("choose")};
+ const start=()=>{if(!names)return;saveCompany(names);setPlayers(names);setSeat(0);setTruths(shuffleParty(moodPrompts("truth",mood)));setDares(shuffleParty(moodPrompts("dare",mood)));setTi(0);setDi(0);setCount(0);setDone(0);setPhase("choose")};
  const draw=(which:"truth"|"dare")=>{if(phase!=="choose"||activeTurn.current.phase!==phase||activeTurn.current.count!==count||transitionLock.current)return;const bank=which==="truth"?truths:dares,pos=which==="truth"?ti:di;if(pos>=bank.length)return;transitionLock.current=true;setCard(bank[pos]);setKind(which);which==="truth"?setTi(p=>p+1):setDi(p=>p+1);setPhase("card")};
  usePartyStage(phase,count+1,undefined,"Ход");
  const next=(completed:boolean)=>{if(transitionLock.current||activeTurn.current.phase!==phase||activeTurn.current.count!==count||phase!=="choose"&&phase!=="card")return;transitionLock.current=true;if(completed)setDone(n=>n+1);setCount(n=>n+1);setSeat(s=>(s+1)%players.length);setPhase(ti>=truths.length&&di>=dares.length?"done":"choose")};
@@ -159,12 +161,12 @@ function TruthDare(){
 }
 function FiveSeconds(){
  const mood=useContext(MoodContext);
- const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]),[duration,setDuration]=useState(5),[rounds,setRounds]=useState(3);
+ const [players,setPlayers]=useState(()=>rosterForGame(3,3)),[duration,setDuration]=useState(5),[rounds,setRounds]=useState(3);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"judge"|"done">("setup"),[turn,setTurn]=useState(0),[score,setScore]=useState<number[]>([]);
  const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("five",mood))),[deadline,setDeadline]=useState<number|null>(null);
  const left=useCountdown(deadline,()=>{setDeadline(null);setPhase("judge")});
- const names=normalizePlayers(players);
- const start=()=>{if(!names)return;setPlayers(names);setScore(names.map(()=>0));setTurn(0);setDeck(shuffleParty(moodPrompts("five",mood)));setDeadline(null);setPhase("ready")};
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
+ const start=()=>{if(!names)return;saveCompany(names);setPlayers(names);setScore(names.map(()=>0));setTurn(0);setDeck(shuffleParty(moodPrompts("five",mood)));setDeadline(null);setPhase("ready")};
  const seat=turn%players.length,total=Math.min(Math.floor(deck.length/players.length),rounds)*players.length;
  usePartyStage(phase,turn+1,total,"Ход");
  const next=(right:boolean)=>{if(right)setScore(s=>s.map((n,i)=>i===seat?n+1:n));setDeadline(null);if(turn+1>=total)setPhase("done");else{setTurn(n=>n+1);setPhase("ready")}};
@@ -175,16 +177,16 @@ function FiveSeconds(){
 }
 function Alias(){
  const mood=useContext(MoodContext);
- const [teams,setTeams]=useState(["Команда 1","Команда 2"]),[duration,setDuration]=useState(60),[rounds,setRounds]=useState(2);
+ const [company,setCompany]=useState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24)),[duration,setDuration]=useState(60),[rounds,setRounds]=useState(2);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"summary"|"done">("setup");
  const [score,setScore]=useState([0,0]),[turn,setTurn]=useState(0),[earned,setEarned]=useState(0),[pos,setPos]=useState(0),[deck,setDeck]=useState(()=>shuffleParty(moodPrompts("alias",mood)));
  const [deadline,setDeadline]=useState<number|null>(null),left=useCountdown(deadline,()=>{setDeadline(null);setPhase("summary")});
  usePartyStage(phase,turn+1,rounds*2,"Ход");
- const team=turn%2,valid=teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
- const reset=()=>{setTeams(teams.map(n=>n.trim()));setScore([0,0]);setTurn(0);setEarned(0);setPos(0);setDeck(shuffleParty(moodPrompts("alias",mood)));setDeadline(null);setPhase("ready")};
+ const team=turn%2,valid=!!normalizeCompany(company)&&teams.every(n=>n.trim())&&teams[0].trim().toLowerCase()!==teams[1].trim().toLowerCase();
+ const reset=()=>{if(!valid)return;saveCompany(company);setTeams(teams.map(n=>n.trim()));setScore([0,0]);setTurn(0);setEarned(0);setPos(0);setDeck(shuffleParty(moodPrompts("alias",mood)));setDeadline(null);setPhase("ready")};
  const advance=(right:boolean)=>{if(phase!=="play"||deadline===null||Date.now()>=deadline||pos>=deck.length)return;if(right){setScore(s=>s.map((n,i)=>i===team?n+1:n));setEarned(n=>n+1)};setPos(p=>p+1);if(pos+1>=deck.length){setDeadline(null);setPhase("summary")}};
  const scoreboard=<SceneStandings compact names={teams} scores={score} active={phase==="done"?undefined:team} final={phase==="done"}/>;
- if(phase==="setup")return <><div className="pg-panel"><div className="pg-label">Команды</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">Время на ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,4].map(n=><button key={n} className={n===rounds?"pg-selected":""} aria-pressed={n===rounds} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary disabled={!valid} onClick={reset}>Играть</Primary></>;
+ if(phase==="setup")return <><TeamCompany names={company} count={2} onChange={n=>{setCompany(n);setTeams(companyTeamNames(n,2,24));}}/><div className="pg-panel"><div className="pg-label">Названия команд</div>{teams.map((n,i)=><div className="pg-name" key={i}><span>{i+1}</span><input aria-label={"Название команды "+(i+1)} maxLength={24} value={n} onChange={e=>setTeams(teams.map((x,j)=>i===j?e.target.value:x))}/></div>)}</div><div className="pg-panel"><div className="pg-label">Время на ход</div><Durations values={[30,60,90]} current={duration} onChange={setDuration}/><div className="pg-label pg-space">Ходов на команду</div><div className="pg-options">{[2,3,4].map(n=><button key={n} className={n===rounds?"pg-selected":""} aria-pressed={n===rounds} onClick={()=>setRounds(n)}>{n}</button>)}</div></div><Primary disabled={!valid} onClick={reset}>Играть</Primary></>;
  if(phase==="ready")return <>{scoreboard}<div className="pg-stage"><div className="pg-step">ХОД {turn+1} / {rounds*2}</div><h2>{teams[team]}</h2><p>Передайте телефон объясняющему. Он видит слово и три запретных подсказки, остальные слушают.</p><Primary onClick={()=>{setEarned(0);setDeadline(Date.now()+duration*1000);setPhase("play")}}>Начать <Timer size={20}/></Primary></div></>;
  if(phase==="play"&&deck[pos])return <>{scoreboard}<div className="pg-stage"><TimerBadge seconds={left}/><div className="pg-step">{teams[team]} · +{earned}</div><div className="pg-alias-card" key={pos}><small>КАРТОЧКА {pos+1}</small><h2>{deck[pos].word}</h2><div className="pg-label" style={{justifyContent:"center"}}>ЗАПРЕЩЁННЫЕ СЛОВА</div><div className="pg-list">{deck[pos].forbidden.map(x=><span key={x} style={{textDecoration:"line-through",color:"#ffb6ac"}}>{x}</span>)}</div></div><div className="pg-actions pg-play-actions"><button className="pg-secondary" onClick={()=>advance(false)}><SkipForward size={20}/> Пропустить</button><Primary onClick={()=>advance(true)}><Check size={20}/> Угадали</Primary></div><ConfirmEnd confirmLabel="Закончить ход" onConfirm={()=>{setDeadline(null);setPhase("summary")}}>Закончить ход</ConfirmEnd></div></>;
  if(phase==="summary")return <>{scoreboard}<div className="pg-stage"><h2>+{earned} за ход</h2><p>{pos>=deck.length?"Все карточки сыграны.":teams[team]+" закончили объяснять."}</p><Primary onClick={()=>{if(turn+1>=rounds*2||pos>=deck.length)setPhase("done");else{setTurn(n=>n+1);setPhase("ready")}}}>Продолжить <ArrowRight size={20}/></Primary></div></>;
@@ -192,12 +194,12 @@ function Alias(){
 }
 function Never(){
  const mood=useContext(MoodContext);
- const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]);
+ const [players,setPlayers]=useState(()=>rosterForGame(3,3));
  const [phase,setPhase]=useState<"setup"|"question"|"handoff"|"vote"|"result"|"done">("setup");
  const [deck,setDeck]=useState(()=>shuffleParty(moodPrompts("never",mood))),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [votes,setVotes]=useState<number[]>([]),[played,setPlayed]=useState(0),[positive,setPositive]=useState(0);
- const names=normalizePlayers(players);
- const reset=()=>{if(!names)return;setPlayers(names);setDeck(shuffleParty(moodPrompts("never",mood)));setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
+ const reset=()=>{if(!names)return;saveCompany(names);setPlayers(names);setDeck(shuffleParty(moodPrompts("never",mood)));setPos(0);setSeat(0);setVotes([]);setPlayed(0);setPositive(0);setPhase("question")};
  const next=()=>{if(pos+1>=deck.length)setPhase("done");else{setPos(n=>n+1);setVotes([]);setSeat(0);setPhase("question")}};
  usePartyStage(phase,["handoff","vote"].includes(phase)?seat+1:pos+1,["handoff","vote"].includes(phase)?players.length:undefined,["handoff","vote"].includes(phase)?"Голос":"Карточка");
  const vote=(v:number)=>{const a=[...votes,v];setVotes(a);if(seat+1===players.length){setPlayed(n=>n+1);setPositive(n=>n+a.filter(x=>x===1).length);setPhase("result")}else{setSeat(n=>n+1);setPhase("handoff")}};
@@ -212,14 +214,14 @@ function Never(){
 function TwoTruths(){
  const mood=useContext(MoodContext);
  type Phase="setup"|"author-handoff"|"write"|"question"|"vote-handoff"|"vote"|"result"|"done";
- const [players,setPlayers]=useState(["Игрок 1","Игрок 2","Игрок 3"]),[phase,setPhase]=useState<Phase>("setup");
+ const [players,setPlayers]=useState(()=>rosterForGame(3,3)),[phase,setPhase]=useState<Phase>("setup");
  const [author,setAuthor]=useState(0),[seat,setSeat]=useState(0),[statements,setStatements]=useState(["","",""]),[lie,setLie]=useState(-1);
  const [votes,setVotes]=useState<number[]>([]),[score,setScore]=useState<number[]>([]),[delta,setDelta]=useState<number[]>([]);
  const [idea,setIdea]=useState(-1),liePrompts=moodPrompts("lie",mood);
  usePartyStage(phase,author+1,players.length,"Раунд");
  useEffect(()=>{setIdea(-1);},[author,phase]);
- const names=normalizePlayers(players);
- const reset=()=>{if(!names)return;setPlayers(names);setAuthor(0);setSeat(0);setStatements(["","",""]);setLie(-1);setVotes([]);setScore(names.map(()=>0));setDelta([]);setPhase("author-handoff")};
+ const names=(normalizePlayers(players)?normalizeCompany(players):null);
+ const reset=()=>{if(!names)return;saveCompany(names);setPlayers(names);setAuthor(0);setSeat(0);setStatements(["","",""]);setLie(-1);setVotes([]);setScore(names.map(()=>0));setDelta([]);setPhase("author-handoff")};
  const beginVotes=()=>{if(!validStatements(statements,lie))return;const order=shuffleParty([0,1,2]);setStatements(order.map(i=>statements[i].trim()));setLie(order.indexOf(lie));setVotes(players.map(()=>-1));setSeat(author===0?1:0);setPhase("question")};
  const vote=(choice:number)=>{const a=votes.map((v,i)=>i===seat?choice:v);setVotes(a);let next=seat+1;if(next===author)next++;if(next>=players.length){const d=scoreLie(a,lie,author);setDelta(d);setScore(s=>s.map((n,i)=>n+d[i]));setPhase("result")}else{setSeat(next);setPhase("vote-handoff")}};
  const next=()=>{if(author+1>=players.length){setStatements(["","",""]);setLie(-1);setPhase("done");return}setStatements(["","",""]);setLie(-1);setVotes([]);setAuthor(i=>i+1);setPhase("author-handoff")};

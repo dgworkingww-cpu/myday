@@ -1,8 +1,9 @@
+import {parseLobbyInvite,inviteAppUrl} from "./invite.ts";
 // Telegram's public production key verifies Mini App data without storing a bot token.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content20";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content21";
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
 const parseHex=(s:string)=>Uint8Array.from(s.match(/../g)??[],x=>parseInt(x,16));
@@ -34,6 +35,9 @@ export function tusnyaBotReply(update:unknown):Record<string,unknown>{
  const m=(update as {message?:{chat?:{id?:number;type?:string};text?:string}}).message;
  if(!m||m.chat?.type!=="private"||!Number.isSafeInteger(m.chat.id)||typeof m.text!=="string")return {};
  if(!/^\/(?:start|games|help)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
+ const match=m.text.trim().match(/^\/start(?:@TYSNYABOT)?\s+(\S+)$/i);
+ const payload=match?.[1],invite=parseLobbyInvite(payload);
+ if(payload&&invite)return {method:"sendMessage",chat_id:m.chat.id,text:"Тебя зовут в игру! Открой комнату, проверь имя и нажми «Войти». Код: "+invite.code,reply_markup:{inline_keyboard:[[{text:"Войти в комнату · "+invite.code,web_app:{url:inviteAppUrl(TUSNYA_URL,payload)}}]]}};
  // Telegram executes this Bot API method from an authenticated webhook response.
  return {method:"sendMessage",chat_id:m.chat.id,text:"🔥 ТУСНЯ — когда просто сидеть уже скучно.\n\n15 игр для друзей, 6 онлайн по коду: «Свояк», «Красный флаг», «На одной волне», «Кто из нас?», «Шпион» и «Самозванец».\n\nВыбирай настроение, собирай компанию и жми кнопку. Весь движ прямо здесь, в Telegram!",reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}};
 }

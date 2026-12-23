@@ -1,4 +1,4 @@
-import {applyParty,createParty,generateCode,games,PartyError,partyView,readCreate,seatOf,validCode,type Mutation,type PartyRoom} from "./engine.ts";
+import {applyParty,createParty,currentPartyBankRevision,generateCode,games,PartyError,partyView,readCreate,seatOf,validCode,type Mutation,type PartyRoom} from "./engine.ts";
 export type Row={state:PartyRoom;rev:number;expires_at:string};
 export type PartyStore={
  admit(actor:string,action:"create"|"join"|"state"|"mutation"):Promise<boolean>;
@@ -35,7 +35,7 @@ export function createPartyHandler(deps:PartyDeps){
  const {store,authenticate}=deps,clock=deps.now??Date.now;
  return async(req:Request)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
-  if(req.method==="GET"){try{const ok=await store.health();return json({ok},ok?200:503);}catch{return json({ok:false},503);}}
+  if(req.method==="GET"){try{const ok=await store.health();return json({ok,bankRevision:currentPartyBankRevision},ok?200:503);}catch{return json({ok:false},503);}}
   if(req.method!=="POST")return json({error:"Доступен только POST."},405);
   let data:Record<string,unknown>;
   try{data=await body(req);}catch{return json({error:"Некорректный запрос.",code:"BAD_INPUT"},400);}
