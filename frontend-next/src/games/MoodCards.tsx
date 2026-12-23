@@ -1,0 +1,25 @@
+import {Check} from "lucide-react";
+import "./mood-cards.css";
+
+export type Mood="party"|"memes"|"smart"|"spicy"|"mix";
+const moods:ReadonlyArray<{id:Mood;name:string;description:string}>=[
+ {id:"party",name:"Тусовка",description:"Угар, друзья, ситуации"},
+ {id:"memes",name:"Мемы",description:"Лента, стримы, интернет"},
+ {id:"smart",name:"Умное",description:"Логика и неожиданные факты"},
+ {id:"spicy",name:"Горячее · 18+",description:"Флирт, свидания, отношения"},
+ {id:"mix",name:"Случайный микс",description:"Перемешать без 18+"},
+];
+export default function MoodCards({value,onChange,label="Настроение компании",choices}:{value:Mood;onChange:(mood:Mood)=>void;label?:string;choices?:readonly Mood[]}){
+ return <fieldset className="tusnya-moods">
+  <legend>{label}</legend>
+  <div className="tusnya-mood-grid">
+   {moods.filter(m=>!choices||choices.includes(m.id)).map(m=>
+    <button className="tusnya-mood-card" data-mood={m.id} type="button" aria-pressed={value===m.id} key={m.id} onClick={()=>onChange(m.id)}>
+     <img src={import.meta.env.BASE_URL+"tusnya/moods/"+m.id+".webp"} alt="" width={100} height={100} decoding="async" loading="lazy"/>
+     <span className="tusnya-mood-copy"><strong>{m.name}</strong><small>{m.description}</small></span>
+     {value===m.id&&<span className="tusnya-mood-check" aria-hidden="true"><Check size={14} strokeWidth={3}/></span>}
+    </button>)}
+  </div>
+  {value==="spicy"&&<p className="tusnya-mood-note" role="status">Для совершеннолетней компании. Любое задание можно пропустить.</p>}
+ </fieldset>;
+}

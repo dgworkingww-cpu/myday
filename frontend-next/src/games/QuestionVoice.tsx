@@ -190,12 +190,14 @@ export function VoiceControls({voice,question=false}:{voice:ReturnType<typeof us
    <span>Ведущий</span>
   </button>
   {question&&voice.enabled&&<button type="button" className="question-voice-btn" onClick={voice.replay}>Повторить вопрос</button>}
-  {voice.enabled&&<label className="question-voice-style" aria-label="Голос ведущего">
+  {voice.enabled&&(isTusnya()&&question?<details className="question-voice-options"><summary>Голос</summary><label className="question-voice-style" aria-label="Голос ведущего">
+   <select aria-label="Голос ведущего" value={voice.mode} onChange={e=>voice.chooseMode(e.target.value==="native"?"native":e.target.value==="warm"?"warm":"studio")}>
+    <option value="warm">Тёплый · Денис</option><option value="studio">Живее</option><option value="native">Как раньше</option>
+   </select></label></details>:<label className="question-voice-style" aria-label="Голос ведущего">
    <select aria-label="Голос ведущего" value={voice.mode} onChange={e=>voice.chooseMode(e.target.value==="native"?"native":e.target.value==="warm"?"warm":"studio")}>
     {isTusnya()&&<option value="warm">Тёплый · Денис</option>}<option value="studio">Живее</option><option value="native">Как раньше</option>
-   </select>
-  </label>}
-  {voice.studioUsed&&voice.enabled&&<small className="question-voice-help">Студийный голос</small>}
+   </select></label>)}
+  {voice.studioUsed&&voice.enabled&&!(isTusnya()&&question)&&<small className="question-voice-help">Студийный голос</small>}
   {voice.status==="unavailable"&&<small className="question-voice-help" role="status">{question?"Звук не запустился. Нажми «Повторить вопрос».":"Звук не запустился. Его можно включить ещё раз на вопросе."}</small>}
  </div>;
 }

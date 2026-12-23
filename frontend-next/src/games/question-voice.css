@@ -4,3 +4,5 @@
 .question-voice-help{flex-basis:100%;font-size:.77rem;line-height:1.35;opacity:.8}
 .question-voice-style{display:inline-flex;min-width:0}
 .question-voice-style select{font:inherit;font-size:.81rem;min-height:44px;max-width:100%;padding:0 10px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:999px;color:inherit;background:transparent}
+
+.tusnya-shell .question-voice-options{position:relative;font-size:12px;min-width:0}.tusnya-shell .question-voice-options summary{display:flex;align-items:center;border:1px solid #ffc69242;border-radius:999px;min-height:40px;padding:6px 10px;cursor:pointer;list-style:none;color:#ffd9bc}.tusnya-shell .question-voice-options[open]{flex-basis:100%}.tusnya-shell .question-voice-options[open] label{margin-top:5px}.tusnya-shell .game-question .question-voice{gap:4px;margin:2px 0}.tusnya-shell .game-question .question-voice-btn{min-height:40px;padding:5px 9px;font-size:12px}

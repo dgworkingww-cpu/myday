@@ -58,3 +58,22 @@ test("two truths keeps input valid and scores only committed guesses",async()=>{
  assert.deepEqual(scoreLie([2,0,-1],2,2),[1,0,1]);
  assert.deepEqual(scoreLie([-1,-1,-1],0,0),[0,0,0]);
 });
+
+test("all modes have at least ten unique cards per game, and adult is only explicit",async()=>{
+ const {moodPrompts,moodSpyPlaces}=await import("../src/games/party-data.ts");
+ const textKinds=["charades","who","truth","dare","five","never","lie"];
+ for(const kind of textKinds){
+  for(const mood of ["party","memes","smart","spicy","mix"]){
+   const deck=moodPrompts(kind,mood);assert.ok(deck.length>=10,`${kind} ${mood}`);assert.equal(new Set(deck).size,deck.length);assert.ok(deck.every(x=>typeof x==="string"&&x.trim()===x&&x.length<=100),`${kind} ${mood}`);
+  }
+  assert.equal(moodPrompts(kind).some(x=>moodPrompts(kind,"spicy").includes(x)),false);
+  assert.equal(moodPrompts(kind,"mix").some(x=>moodPrompts(kind,"spicy").includes(x)),false);
+ }
+ for(const mood of ["party","memes","smart","spicy","mix"]){
+  const alias=moodPrompts("alias",mood);assert.ok(alias.length>=10);assert.equal(new Set(alias.map(a=>a.word)).size,alias.length);assert.ok(alias.every(a=>a.forbidden.length===3&&new Set(a.forbidden).size===3));
+  const places=moodSpyPlaces(mood);assert.ok(places.length>=10);assert.equal(new Set(places.map(p=>p[0])).size,places.length);
+  const a=spyDeal(["A","B","C"],undefined,()=>0,mood);assert.equal(a.place,places[0][0]);assert.equal(a.roles.filter(x=>x==="Шпион").length,1);
+ }
+ const adult=new Set(moodSpyPlaces("spicy").map(p=>p[0]));
+ assert.ok(moodSpyPlaces("mix").every(p=>!adult.has(p[0])));
+});

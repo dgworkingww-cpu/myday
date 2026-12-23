@@ -1,4 +1,5 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
+import { localEditorial16,localFinals16 } from "./local-editorial-16.ts";
 import { localMedia15,localText15 } from "./local-inline-15.ts";
 import { localMedia14,localText14 } from "./local-inline-14.ts";
 import { localInlineMedia,localInlineText,localInlineFinals } from "./local-inline.ts";
@@ -65,7 +66,20 @@ const finals:Clue[]=[
  q(["Ты смонтировал ответ до вопроса и выложил оба кадра. Зачем проиграть их с начала перед отправкой?",["Проверить смысл в нужном порядке","Увеличить громкость","Сменить сеть","Сохранить батарею"],0,"Просмотр с самого начала помогает поймать перепутанный порядок до публикации."]),
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
-export function localDeck(game?:Pick<Game,"edition"|"seed">|null){
+export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood">|null){
+ if(game?.edition==="party-inline-v4"){
+  const mood=game.mood??"party";
+  let seed=game.seed>>>0;
+  const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
+  const text=localEditorial16.filter(g=>{
+   const hot=g.topics.includes("dark"),smart=g.topics.includes("logic")&&!hot;
+   return mood==="hot"?hot:mood==="smart"?smart:mood==="stream"?(!hot&&!smart&&g.topics.some(x=>["trend","tiktok","video","hits","audio"].includes(x))):!hot&&!smart;
+  });
+  const pack=mood==="hot"?"dark":mood==="smart"?"classic":mood==="stream"?"stream":"mix";
+  const media=localMedia15.map(g=>g.title==="Фонк 2026: угадай эффект"?{...g,title:"На слух: что изменилось?"}:g);
+  const groups=mood==="hot"||mood==="smart"?shuffle(text).slice(0,6):[...media,...shuffle([...localText15,...text]).slice(0,4)];
+  return {groups:shuffle(groups),final:localFinals16[pack][(game.seed>>>5)%localFinals16[pack].length]};
+ }
  if(game?.edition==="party-inline-v3"){
   let seed=game.seed>>>0;
   const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};

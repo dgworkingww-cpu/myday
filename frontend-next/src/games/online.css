@@ -259,3 +259,15 @@
  .app-shell:not([data-prism-motion="off"]) [data-sv-end=true] .sv-final-standings>li:nth-child(3){animation-delay:.09s}
  @keyframes sv-final-deal{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+/* One-handed TUSNYA flow; legacy MyDay layout is unchanged. */
+.tusnya-shell .tusnya-resume{width:100%;margin-bottom:3px;min-height:44px;background:#ffb88c15;border-color:#ffc39455}
+.tusnya-shell .tusnya-room-submit{min-height:54px;margin-top:8px;box-shadow:0 6px 18px #30101c66}
+.tusnya-shell .tusnya-voice-settings>summary{display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:42px}
+.tusnya-shell .tusnya-answer-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0;margin:0 0 4px;list-style:none;color:#f5cab8;font-size:11px;font-weight:650;line-height:1.2}
+.tusnya-shell .tusnya-answer-steps li{border-radius:8px;min-height:30px;display:grid;place-items:center;text-align:center;padding:4px;border:1px solid #ffc4941c;background:#301624}
+.tusnya-shell .tusnya-answer-steps li[data-active=true]{border-color:#ffb175;background:#673b31;color:#fff4e5;box-shadow:inset 0 1px 0 #ffc48f30}
+.tusnya-shell .online-buzzer{min-height:58px;font-size:21px;border-radius:20px;font-weight:850}
+.tusnya-shell .game-buzz-slot{min-height:60px}
+.tusnya-shell .arena-public-options button{min-height:50px;overflow-wrap:anywhere;line-height:1.25}
+.tusnya-shell .online-code{font-variant-numeric:tabular-nums;letter-spacing:.13em}
+@media(max-width:390px){.tusnya-shell .online-game .online-roster{gap:5px}.tusnya-shell .online-game .arena-rounds{gap:4px}.tusnya-shell .online-game .arena-rounds li strong{font-size:10px;overflow-wrap:anywhere}}
