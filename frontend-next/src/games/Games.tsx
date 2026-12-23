@@ -4,6 +4,7 @@ import Online from "./Online";
 import PlayerBoard from "./PlayerBoard";
 import PrivateMedia from "./PrivateMedia";
 import {gameKey,isTusnya} from "./game-brand";
+import "./tusnya-svoyak-show.css";
 import { ClueArt } from "./ClueArt";
 import { localDeck } from "./local-youth";
 import { auctionMax, BEST_KEY, cellValue, CLUE_COUNT, eventAt, FINAL_SECONDS, finalMax, newGame, optionsOrder, play, restore, STORAGE_KEY, TIMER_SECONDS, type Action, type Clue, type Game, type Mode } from "./svoyak";
@@ -92,7 +93,7 @@ export default function Games(){
  }
  function openSetup(){setConfirmReset(false);if(isTusnya())setMood("party");setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
- const title=(s:string)=> <h2 tabIndex={-1} ref={heading}>{s}</h2>;
+ const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
   <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
   <p>В компании играете по очереди на одном устройстве. После всех 30 клеток каждый делает ставку на финал. Ошибка или тайм-аут в финале отнимают ставку. Ставить можно и 0.</p>
@@ -158,7 +159,7 @@ export default function Games(){
  if(phase==="end"){
   const highest=Math.max(...game.teams.map(t=>t.score));
   const winners=game.teams.filter(t=>t.score===highest);
-  return <div className="games-zone">{back}<section className="game-card game-end">
+  return <div className="games-zone">{back}<section className="game-card game-end" data-tusnya-stage={isTusnya()?"end":undefined}>
    <div className={"game-medal"+(isTusnya()?" tusnya-winner-mark":"")}><Trophy size={26} aria-hidden="true"/></div><div className="game-kicker">ПАРТИЯ ОКОНЧЕНА</div>
    {title(game.mode==="solo"?"Твой результат":winners.length>1?"Ничья":winners[0].name+" побеждает")}
    {scoreStrip}
@@ -175,7 +176,7 @@ export default function Games(){
    if(phase==="finalStake")dispatch({type:"final",stake:val,now:Date.now()});
    else dispatch({type:"startClue",stake:val,player:chosen,now:Date.now()});
   }}>
-   <div className="game-kicker"><Sparkles size={16} aria-hidden="true"/> {phase==="finalStake"?"ФИНАЛ":eventText?.tag}</div>
+   <div className="game-kicker" data-tusnya-seal={isTusnya()&&phase==="special"?"open":undefined}><Sparkles size={16} aria-hidden="true"/> {phase==="finalStake"?"ФИНАЛ":eventText?.tag}</div>
    {title(phase==="finalStake"?(game.mode==="party"?"Передай телефон":"Твоя финальная ставка"):eventText!.title)}
    <p>{phase==="finalStake"?`Отвечает ${player.name}. Открой вопрос после ставки.`:eventText?.detail}</p>
    {(event==="auction"||phase==="finalStake")&&<label className="game-stake">Ставка: от {phase==="finalStake"?0:100} до {max}
@@ -189,15 +190,15 @@ export default function Games(){
  if(clue&&turn&&phase!=="board"){
   const final=phase==="finalClue";
   const type=final?"ФИНАЛ":board[Math.floor(turn.id/5)].title;
-  return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final}>
+  return <div className="games-zone">{back}{scoreStrip}<section className="game-card game-question" data-final={final} data-tusnya-stage={isTusnya()?"question":undefined}>
    <div className="game-question-top">
-    <div><div className="game-kicker">{type}</div><b>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
+    <div><div className="game-kicker">{type}</div><b className={isTusnya()?"tusnya-price-stamp":undefined} key={turn.id}>{turn.stake} очков{game.mode==="party"?` · ${player.name}`:""}</b></div>
     {activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
    {clue.photo&&<CluePhoto key={clue.photo} file={clue.photo} alt={clue.alt}/>}
    {!clue.photo&&clue.visual&&(turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
-   {title(clue.prompt)}
+   {title(clue.prompt,isTusnya()?String(turn.id):undefined)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
    {clue.media&&audible&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
    {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
@@ -217,7 +218,7 @@ export default function Games(){
   </section></div>;
  }
  return <div className="games-zone">{back}{scoreStrip}
-  <section className="game-card game-board"><VoiceControls voice={voice}/>
+  <section className="game-card game-board" data-tusnya-stage={isTusnya()?"board":undefined}><VoiceControls voice={voice}/>
    <div className="game-board-top"><div>{title("Табло")}<span>{game.mode==="party"?`Ходит: ${player.name}`:"Выбирай любую клетку"}</span></div><b>{game.seen.length}<span> / {CLUE_COUNT}</span></b></div>
    <div className="game-board-progress" aria-hidden="true"><i style={{width:`${(game.seen.length/CLUE_COUNT)*100}%`}}/></div>
    {board.map((category,c)=><div className="game-category" data-color={c%3} key={category.title}>

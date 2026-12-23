@@ -219,3 +219,119 @@
 .tusnya-catalog-group .tusnya-game-tile:last-child{grid-column:auto}
 .tusnya-catalog-group .tusnya-game-tile:last-child .tusnya-tile-arrow{display:grid}
 @media(max-width:350px){.tusnya-filter-list{gap:5px}.tusnya-filter-list>button{padding:8px 10px;font-size:11px}}
+
+/* Home motion polish: spatial hierarchy, tactile entry, no looping decoration. */
+.tusnya-home{--home-ease:cubic-bezier(.2,.8,.2,1);--home-card:#38202b;--home-cream:#ffebdb}
+.tusnya-top .tusnya-version i{animation:none}
+.tusnya-home .tusnya-hero{gap:16px;padding:13px 0 29px}
+.tusnya-home .tusnya-hero h1{font-size:clamp(35px,8.5vw,65px);font-weight:870;letter-spacing:-.064em;line-height:.96;margin:11px 0 14px}
+.tusnya-home .tusnya-hero p{max-width:22ch;color:#f1d4c7;font-size:clamp(12px,3.2vw,15px);line-height:1.55}
+.tusnya-home .tusnya-overline{font-size:9px;letter-spacing:.065em;line-height:1.35;color:#ffcaab}
+.tusnya-home .tusnya-hero-art{filter:none;isolation:isolate;transform:rotate(4deg);margin:7px 4px 5px 0}
+.tusnya-home .tusnya-hero-art::before{inset:2px 6px -6px -6px;background:linear-gradient(140deg,#a74837,#532331);border:1px solid #ffc79745;border-radius:26px;transform:rotate(-9deg);box-shadow:0 12px 25px #0e050d64}
+.tusnya-home .tusnya-hero-art img{border-radius:24px;border-color:#ffcfae76;box-shadow:0 13px 27px #14060b99,inset 0 1px 3px #ffd9bf45}
+.tusnya-home .tusnya-catalog-title{margin:0 0 12px;align-items:end}
+.tusnya-home .tusnya-catalog-title h2{font-size:clamp(23px,6.3vw,30px);letter-spacing:-.045em;line-height:1.1}
+.tusnya-home .tusnya-catalog-title span{font-size:11px;font-weight:800;letter-spacing:.07em;padding:6px 9px;border-radius:9px;color:#ffceae;background:#ffb48112;border:1px solid #ffbe952b}
+.tusnya-home .tusnya-feature{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'meta meta' 'copy art' 'play play' 'tags tags';gap:13px 10px;padding:18px;border-radius:29px;background:radial-gradient(ellipse at 87% 14%,#b05237a0,transparent 58%),linear-gradient(145deg,#74303e,#48212f 68%,#371b29);border-color:#ffbf8f63;box-shadow:0 14px 30px #13070d61,inset 0 1px 2px #ffc18c3b,inset 0 -2px 2px #2b132375}
+.tusnya-home .tusnya-feature-meta{grid-area:meta;z-index:1;align-items:center;font-size:11px;gap:8px;line-height:1.2}
+.tusnya-home .tusnya-feature-meta strong{font-size:10px;letter-spacing:.05em;color:#ffcc9e}
+.tusnya-home .tusnya-feature-meta>span{border:1px solid #ffc39c42;background:#2e17227a;border-radius:12px;padding:6px 8px;white-space:nowrap;color:#ffe4ce}
+.tusnya-home .tusnya-feature-copy{grid-area:copy;z-index:1;min-width:0;align-self:center}
+.tusnya-home .tusnya-feature h3{margin:0 0 8px;font-size:clamp(35px,9vw,67px);line-height:.96;letter-spacing:-.065em;font-weight:900;color:#fff4e6;text-shadow:0 3px 20px #37132375}
+.tusnya-home .tusnya-feature p{max-width:100%;font-size:clamp(12px,3.1vw,15px);line-height:1.48;color:#f9ddcf}
+.tusnya-home .tusnya-feature-art{grid-area:art;position:relative;inset:auto;z-index:0;justify-self:end;align-self:center;width:100%;max-width:250px;height:auto;aspect-ratio:1;filter:none;transform:none;padding:3px;isolation:isolate}
+.tusnya-home .tusnya-feature-art img{border-radius:22px;border:1px solid #ffd1a490;mask-image:none;transform:rotate(5deg);box-shadow:0 10px 24px #270912aa;position:relative;z-index:1;transition:transform .28s var(--home-ease)}
+.tusnya-home .tusnya-feature-art .tusnya-ticket-edge{position:absolute;inset:7px 7px 0 0;width:auto;height:auto;display:block;border:1px solid #fcbe8c49;border-radius:24px;background:linear-gradient(145deg,#ffb27465,#9d423c50);box-shadow:0 5px 17px #2b142780;transform:rotate(-8deg);z-index:0}
+.tusnya-home .tusnya-feature .tusnya-play{grid-area:play;margin:1px 0 0;min-height:54px;padding-inline:14px;box-shadow:0 7px 18px #3b14235c,inset 0 1px 2px #fff8}
+.tusnya-home .tusnya-feature .tusnya-play svg{flex:none;transition:transform .2s var(--home-ease)}
+.tusnya-home .tusnya-feature .tusnya-tags{grid-area:tags;margin:0;gap:8px;color:#f7d8c6;font-size:11px}
+.tusnya-home .tusnya-feature .tusnya-tags>span{padding:4px 8px;border:1px solid #ffca9b24;border-radius:10px;background:#29172245}
+.tusnya-home .tusnya-filters{margin:25px 0 7px}
+.tusnya-home .tusnya-filters legend{color:#ffe7d7;font-size:17px;font-weight:780;letter-spacing:-.025em;margin-bottom:10px}
+.tusnya-home .tusnya-filter-list{gap:6px;align-items:stretch}
+.tusnya-home .tusnya-filter-list>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 11px;font-weight:700;font-size:12px;line-height:1.2;white-space:normal;text-align:center;border-radius:14px;box-shadow:inset 0 1px 1px #ffbd9515;background:linear-gradient(145deg,#48262f,#32202a);transition:background .16s ease,color .16s ease,transform .15s var(--home-ease)}
+.tusnya-home .tusnya-filter-list>button svg{flex:none;stroke-width:2.1}
+.tusnya-home .tusnya-filter-list>button[aria-pressed=true]{color:#471d1a;background:linear-gradient(140deg,#ffe1b4,#ffa266);border-color:#ffc797;box-shadow:inset 0 1px 1px #fff9,0 4px 11px #16070c50}
+.tusnya-home .tusnya-catalog-status{font-size:11px;color:#dcbfb5;margin:0 0 15px;line-height:1.4}
+.tusnya-home .tusnya-catalog-status b{color:#ffcca7;font-variant-numeric:tabular-nums}
+.tusnya-home .tusnya-catalog-group{--section-accent:#ffbb85;--section-tint:#a64b34;--section-base:#46242e;margin:20px 0 27px}
+.tusnya-home .tusnya-catalog-group[data-category=talk]{--section-accent:#ffc2ac;--section-tint:#ad4f53;--section-base:#44242f}
+.tusnya-home .tusnya-catalog-group[data-category=speed]{--section-accent:#ffd29b;--section-tint:#b76a31;--section-base:#4a2a27}
+.tusnya-home .tusnya-catalog-group[data-category=guess]{--section-accent:#ffd6b9;--section-tint:#a75c42;--section-base:#432b2e}
+.tusnya-home .tusnya-catalog-group .tusnya-section-heading{gap:10px;justify-content:flex-start;align-items:center;margin-bottom:12px}
+.tusnya-home .tusnya-category-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;color:var(--section-accent);background:radial-gradient(ellipse at 22% 0%,var(--section-tint),transparent 82%),var(--section-base);border:1px solid #ffc29b45;box-shadow:inset 0 1px 2px #ffd5ae2e,0 3px 8px #17080e46}
+.tusnya-home .tusnya-group-heading-copy{flex:1;min-width:0}
+.tusnya-home .tusnya-group-heading-copy h3{margin:0 0 3px;font-size:clamp(18px,4.8vw,22px);font-weight:800;line-height:1.15;letter-spacing:-.032em;overflow-wrap:normal}
+.tusnya-home .tusnya-group-heading-copy p{margin:0;color:#d3b6ad;font-size:11px;line-height:1.3}
+.tusnya-home .tusnya-group-count{align-self:flex-start;border-radius:9px;padding:5px 7px;color:var(--section-accent);background:#ffd3b112;border:1px solid #fabb9527;font-size:10px;white-space:nowrap;letter-spacing:.045em;font-weight:750}
+.tusnya-home .tusnya-catalog-group .tusnya-party-grid{gap:11px;align-items:stretch}
+.tusnya-home .tusnya-game-tile,.tusnya-home .tusnya-game-tile:last-child{--from-x:-7px;--card-angle:-1.3deg;position:relative;display:flex;flex-direction:column;justify-content:start;align-items:stretch;min-width:0;min-height:0;padding:0;gap:0;isolation:isolate;overflow:hidden;border:1px solid #ffbd9538;border-radius:23px;background:radial-gradient(ellipse at 35% 0%,var(--section-base),transparent 77%),linear-gradient(155deg,#46242f,#2d1b25);box-shadow:inset 0 1px 1px #ffd4b62c,inset 0 -2px 1px #190b16a3,0 7px 17px #14060f5e;color:#fff1e3;transition:transform .18s var(--home-ease),border-color .18s ease,box-shadow .18s ease;animation:none}
+.tusnya-home .tusnya-game-tile:nth-child(even){--from-x:7px;--card-angle:1.3deg}
+.tusnya-home .tusnya-game-tile .tusnya-tile-cover{flex:none;position:relative;width:100%;aspect-ratio:1.06;background:#5d1d29;border-bottom:1px solid #ffbd951d;overflow:hidden}
+.tusnya-home .tusnya-tile-cover img{border-radius:0;transform:scale(1.015);transition:transform .26s var(--home-ease);filter:none;object-fit:cover}
+.tusnya-home .tusnya-tile-cover::after{height:auto;inset:0;background:linear-gradient(0deg,#260b1c6b,transparent 33%,transparent 84%,#ffc49213);box-shadow:inset 0 1px 1px #ffd2ad32}
+.tusnya-home .tusnya-tile-new{position:absolute;z-index:2;top:8px;left:8px;font-size:9px;letter-spacing:.05em;font-weight:850;padding:5px 7px;border-radius:8px;background:linear-gradient(140deg,#ffd99e,#ffb475);color:#4b251f;box-shadow:0 3px 9px #2b102353,inset 0 1px 1px #fff8;border:1px solid #ffe6bcab;line-height:1;white-space:nowrap}
+.tusnya-home .tusnya-game-tile .tusnya-tile-arrow,.tusnya-home .tusnya-game-tile:last-child .tusnya-tile-arrow{display:grid;position:absolute;z-index:2;right:9px;bottom:9px;width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#ffe4bb,#ffaf77);color:#63291d;border-color:#ffe6bfbe;transition:transform .22s var(--home-ease);box-shadow:0 4px 10px #230e1d88,inset 0 1px 2px #fff9}
+.tusnya-home .tusnya-game-tile .tusnya-tile-content{padding:13px 12px 14px;gap:6px;min-width:0;flex:1}
+.tusnya-home .tusnya-tile-content small{color:var(--section-accent);font-size:10px;letter-spacing:.04em;font-weight:780;line-height:1.2;white-space:normal;text-transform:none}
+.tusnya-home .tusnya-tile-content h4{margin:0;font-size:clamp(18px,4.95vw,26px);font-weight:820;letter-spacing:-.035em;line-height:1.1;overflow-wrap:break-word}
+.tusnya-home .tusnya-tile-content p{color:#ebcfc4;font-size:12px;line-height:1.45;margin:0;overflow-wrap:break-word}
+.tusnya-home .tusnya-game-tile .tusnya-local{gap:5px;min-height:25px;margin-top:auto;padding-top:7px;color:#d7ad9c;font-size:10px;line-height:1.35;align-items:flex-start}
+.tusnya-home .tusnya-local svg{width:13px;height:13px;margin-top:1px;flex:none}
+/* An editorial wide-card composition for the featured novelty and the final guessing game. */
+@media(max-width:579px){
+ .tusnya-home [data-category=new] .tusnya-game-tile:first-child,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child{grid-column:1/-1;display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch;gap:0}
+ .tusnya-home [data-category=new] .tusnya-game-tile:first-child .tusnya-tile-cover,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child .tusnya-tile-cover{height:100%;min-height:140px;aspect-ratio:1;align-self:stretch;border-bottom:0;border-right:1px solid #ffbd951d}
+ .tusnya-home [data-category=new] .tusnya-game-tile:first-child .tusnya-tile-content,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child .tusnya-tile-content{justify-content:center;padding:13px 14px}
+}
+@media(min-width:580px){
+ .tusnya-home .tusnya-hero{gap:28px;padding-inline:6px}
+ .tusnya-home .tusnya-feature{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 24px;padding:23px}
+ .tusnya-home .tusnya-catalog-group .tusnya-party-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+ .tusnya-home [data-category=speed] .tusnya-party-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tusnya-home [data-category=speed] .tusnya-game-tile{display:grid;grid-template-columns:43% minmax(0,1fr);gap:0}
+ .tusnya-home [data-category=speed] .tusnya-game-tile .tusnya-tile-cover{min-height:138px;height:100%;border-bottom:0;border-right:1px solid #ffbd951d}
+ .tusnya-home .tusnya-game-tile .tusnya-tile-content{padding:15px 14px 16px}
+}
+@media(max-width:350px){
+ .tusnya-home .tusnya-hero{gap:8px;padding-bottom:24px}
+ .tusnya-home .tusnya-hero h1{font-size:clamp(30px,10.6vw,36px)}
+ .tusnya-home .tusnya-feature{padding:13px;gap:10px 8px;border-radius:24px}
+ .tusnya-home .tusnya-feature h3{font-size:35px}
+ .tusnya-home .tusnya-feature p{font-size:12px}
+ .tusnya-home .tusnya-feature-art img,.tusnya-home .tusnya-feature-art .tusnya-ticket-edge{border-radius:17px}
+ .tusnya-home .tusnya-filter-list>button{font-size:11px;padding:8px 9px}
+ .tusnya-home .tusnya-catalog-group .tusnya-party-grid{gap:8px}
+ .tusnya-home .tusnya-game-tile,.tusnya-home .tusnya-game-tile:last-child{border-radius:20px}
+ .tusnya-home .tusnya-game-tile .tusnya-tile-content{padding:11px 9px 12px;gap:5px}
+ .tusnya-home .tusnya-tile-content h4{font-size:18px}
+ .tusnya-home .tusnya-game-tile .tusnya-tile-arrow,.tusnya-home .tusnya-game-tile:last-child .tusnya-tile-arrow{width:31px;height:31px;right:7px;bottom:7px}
+ .tusnya-home .tusnya-group-heading-copy h3{font-size:18px}
+ .tusnya-home .tusnya-category-icon{width:34px;height:34px;border-radius:11px}
+ .tusnya-home .tusnya-group-count{font-size:9px;padding:4px 6px}
+}
+/* Touch nudges the cover inward; hovering merely lifts. No animations on scroll after reveal. */
+.tusnya-home .tusnya-filter-list>button:active{transform:scale(.97)}
+.tusnya-home .tusnya-game-tile:not(:disabled):active{transform:translateY(1px) scale(.978);box-shadow:inset 0 1px 1px #ffd4b61b,0 3px 8px #14060f79}
+.tusnya-home .tusnya-game-tile:not(:disabled):active .tusnya-tile-cover img{transform:scale(.99) rotate(var(--card-angle))}
+.tusnya-home .tusnya-game-tile:not(:disabled):active .tusnya-tile-arrow{transform:translateX(3px)}
+.tusnya-home .tusnya-play:active svg{transform:translateX(3px)}
+@media(hover:hover) and (pointer:fine){
+ .tusnya-home .tusnya-game-tile:not(:disabled):hover{transform:translateY(-3px);border-color:#ffbe926e;box-shadow:inset 0 1px 1px #ffd4b644,0 12px 23px #14060f7e;filter:none}
+ .tusnya-home .tusnya-game-tile:not(:disabled):hover .tusnya-tile-cover img{transform:scale(1.055)}
+ .tusnya-home .tusnya-game-tile:not(:disabled):hover .tusnya-tile-arrow{transform:translateX(2px)}
+ .tusnya-home .tusnya-feature .tusnya-play:hover svg{transform:translateX(3px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tusnya-home .tusnya-game-tile[data-revealed=true]{animation:tusnya-card-in .28s var(--home-ease) backwards}
+ .tusnya-home .tusnya-game-tile:nth-child(even)[data-revealed=true]{animation-delay:.025s}
+ @keyframes tusnya-card-in{from{opacity:.78;transform:translate(var(--from-x),8px) scale(.987)}to{opacity:1;transform:none}}
+ .tusnya-home .tusnya-hero-art{animation:tusnya-home-logo-in .36s var(--home-ease) both}
+ @keyframes tusnya-home-logo-in{from{opacity:.8;transform:translateY(5px) rotate(1deg)}to{opacity:1;transform:rotate(4deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .tusnya-home :is(.tusnya-hero,.tusnya-feature,.tusnya-game-tile,.tusnya-hero-art,.tusnya-tile-cover img,.tusnya-tile-arrow,.tusnya-play,.tusnya-play svg,.tusnya-filter-list>button){animation:none!important;transition:none!important}
+ .tusnya-home .tusnya-game-tile:is(:hover,:active),.tusnya-home .tusnya-filter-list>button:active,.tusnya-home .tusnya-play:is(:hover,:active),.tusnya-home .tusnya-play:is(:hover,:active) svg,.tusnya-home .tusnya-game-tile:is(:hover,:active) .tusnya-tile-arrow{transform:none!important}
+ .tusnya-home .tusnya-game-tile:is(:hover,:active) .tusnya-tile-cover img{transform:scale(1.015)!important}
+}

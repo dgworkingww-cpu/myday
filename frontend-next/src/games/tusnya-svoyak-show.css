@@ -1,0 +1,54 @@
+/* Only the TUSNYA studio gets the copper / burgundy on-air treatment. */
+:root[data-tusnya=true] .games-zone [data-tusnya-stage]{
+ --tusnya-show-ink:#fff1dc;--tusnya-show-copper:#ffbc83;--tusnya-show-line:#a862526b;
+ --tusnya-show-bed:#241119;--tusnya-show-top:#42202a;
+ background:radial-gradient(ellipse at 94% 0%,#71322d91 0,transparent 58%),linear-gradient(170deg,var(--tusnya-show-top),var(--tusnya-show-bed) 73%);
+ border-color:var(--tusnya-show-line);color:var(--tusnya-show-ink);
+ box-shadow:inset 0 1px #ffd0a52e,0 13px 27px #1a090d38;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=board]{border-block-start:2px solid #d88c66}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage] .game-kicker,.games-zone [data-tusnya-stage] .studio-eyebrow{color:var(--tusnya-show-copper)}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=board] .game-values button:not(:disabled){
+ border-color:#b3735b8c;background:linear-gradient(170deg,#673335,#492333);
+ color:#fff1dc;box-shadow:inset 0 1px #ffc59948,inset 0 -3px #24111b6e;
+ font-variant-numeric:tabular-nums;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=board] .game-values button:not(:disabled):active{
+ background:#6b3640;box-shadow:inset 0 2px 6px #24111b7c;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage] .tusnya-price-stamp{
+ display:inline-block;color:var(--tusnya-show-ink);font-variant-numeric:tabular-nums;
+ text-shadow:0 2px 9px #ed844b42;transform-origin:left center;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-seal=open],.games-zone [data-tusnya-stage=envelope].party-surprise{animation:none}
+:root[data-tusnya=true] .games-zone .party-reveal[data-tusnya-seal=open]{
+ border-color:#cb846b;background:linear-gradient(150deg,#6e343c,#371b28 73%);
+ box-shadow:inset 0 1px #ffc28f48,inset 0 -3px #200f1c47;
+}
+:root[data-tusnya=true] .games-zone .party-reveal[data-tusnya-seal=open]>span{background:#ffbc83;color:#3b201b;box-shadow:inset 0 1px #ffe4c2,0 3px 7px #18091367}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=question] .game-choices [data-answer=right]{
+ border-color:#fac495;color:#fff4df;background:linear-gradient(135deg,#673627,#452821);box-shadow:inset 3px 0 #f6bd90;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=question] .game-choices [data-answer=wrong]{
+ border-color:#dc9aaf;color:#fff0ee;background:#4f2337;box-shadow:inset 3px 0 #df99af;
+}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=question] .tusnya-feedback.sv-reveal-card{animation:none}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=question] .tusnya-feedback[data-tusnya-result=right]{background:linear-gradient(145deg,#583425,#3d2422)}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=question] .tusnya-feedback[data-tusnya-result=miss]{background:#4b2333}
+:root[data-tusnya=true] .games-zone [data-tusnya-stage=end] .tusnya-winner-mark{color:#ffbe87}
+:root[data-tusnya=true] .games-zone[data-tusnya-show=svoyak] .studio-stage[data-active=true]{border-color:#eaa879;background:#653839;color:#fff2e4}
+
+@media (prefers-reduced-motion:no-preference){
+ #root:not(:has([data-prism-motion="off"])) .games-zone .tusnya-price-stamp{animation:tusnya-show-stamp 240ms cubic-bezier(.22,.71,.29,1) both}
+ #root:not(:has([data-prism-motion="off"])) .games-zone .party-reveal[data-tusnya-seal=open]>span,
+ #root:not(:has([data-prism-motion="off"])) .games-zone .game-kicker[data-tusnya-seal=open]>svg,
+ #root:not(:has([data-prism-motion="off"])) .games-zone [data-tusnya-stage=envelope] .studio-eyebrow>svg{animation:tusnya-show-envelope 350ms cubic-bezier(.23,.66,.29,1) both}
+ #root:not(:has([data-prism-motion="off"])) .games-zone [data-tusnya-stage=question] .tusnya-feedback .tusnya-feedback-label>svg{animation:tusnya-show-stamp 220ms ease-out both}
+ @keyframes tusnya-show-stamp{from{transform:translateY(3px) scale(.93);opacity:.85}to{transform:none;opacity:1}}
+ @keyframes tusnya-show-envelope{from{transform:perspective(220px) rotateX(-62deg) translateY(3px);opacity:.85}to{transform:none;opacity:1}}
+}
+@media (prefers-reduced-motion:no-preference){
+ #root:not(:has([data-prism-motion="off"])) .games-zone [data-tusnya-stage=question]>h2{animation:tusnya-show-caption 280ms cubic-bezier(.22,.71,.29,1) both}
+ #root:not(:has([data-prism-motion="off"])) .games-zone [data-tusnya-stage=board] .game-board-top{animation:tusnya-show-caption 210ms ease-out both}
+ @keyframes tusnya-show-caption{from{transform:translateY(4px);opacity:.84}to{transform:none;opacity:1}}
+}

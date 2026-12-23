@@ -31,3 +31,49 @@
 .fg-root .tusnya-moods{margin:10px 0}
 @media(max-width:350px){.fg-player>span{width:27px;height:27px;border-radius:9px}.fg-player>strong{font-size:13px}.fg-root .tg-score-list>div>strong{font-size:12px}.fg-start{bottom:max(6px,env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:no-preference){.fg-tally-row i{animation:fg-tally .3s ease-out both}@keyframes fg-tally{from{transform:scaleX(0);transform-origin:left center}to{transform:scaleX(1);transform-origin:left center}}}
+
+/* Individual shows: flag tally, sync wave, and identity reveal/timer. */
+.fg-root[data-game] .fg-vote-progress{margin-top:-2px}
+.fg-root[data-game] .fg-tally-row{padding:10px 12px;border:1px solid #ffc19722;background:#25131e70;border-radius:16px}
+.fg-root[data-game="flag"] .fg-tally-row[data-flag="0"] i{background:linear-gradient(90deg,#f57081,#ffad9a)}
+.fg-root[data-game="flag"] .fg-tally-row[data-flag="1"] i{background:linear-gradient(90deg,#4ebd8a,#a2e8b6)}
+.fg-root[data-game="flag"] .fg-tally-row[data-flag="2"] i{background:linear-gradient(90deg,#ba9b89,#ecd7bd)}
+.fg-root[data-game="flag"] .fg-tally-row[data-flag="0"]>strong{color:#ffb1ad}
+.fg-root[data-game="flag"] .fg-tally-row[data-flag="1"]>strong{color:#a1e4b7}
+.fg-root[data-game="sync"] .fg-tally-row i{background:linear-gradient(90deg,#a772ed,#e1bcff)}
+.fg-root[data-game="sync"] .fg-tally-row>strong{color:#e1bcff}
+.fg-root[data-game] .fg-tally-row>div{height:12px;background:#180f1c}
+.fg-root[data-game] .fg-tally-row>span{font-weight:760}
+.fg-wave-mark{display:flex;justify-content:center;align-items:center;gap:12px;padding:16px;border-radius:19px;background:radial-gradient(ellipse at center,#b374db52,#b374db0a 70%);border:1px solid #d9b5ff48;color:#e3c9ff;min-width:0}
+.fg-wave-mark>span{font-size:33px;font-weight:850;line-height:1}
+.fg-wave-mark>strong{display:grid;place-items:center;width:47px;height:47px;border:1px solid #edd3ff82;border-radius:18px;background:linear-gradient(150deg,#d2b1ff,#915ac9);color:#29143d;font-size:26px;font-variant-numeric:tabular-nums;box-shadow:0 4px 20px #b374db5a}
+.fg-points{display:inline-block;padding:3px 5px;margin-left:3px;border-radius:8px;color:#dbc1b9;background:#ffffff0b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg-points[data-awarded=true]{color:#a8efbf;background:#2e8b5755;font-weight:850}
+.fg-time-dial{position:relative;display:grid;place-items:center;width:124px;height:124px;justify-self:center;color:#ffdcad;isolation:isolate}
+.fg-time-dial svg:first-child{width:124px;height:124px;position:absolute;inset:0;transform:rotate(-90deg);overflow:visible}
+.fg-time-dial circle{fill:none;stroke-width:6;stroke-linecap:round}
+.fg-time-track{stroke:#25131f65}
+.fg-time-fill{stroke:#ffb479;transition:stroke-dasharray .26s linear;filter:drop-shadow(0 0 4px #ffb47980)}
+.fg-time-dial[data-hot=true]{color:#ff9e92}.fg-time-dial[data-hot=true] .fg-time-fill{stroke:#ff9b83;filter:none}
+.fg-time-dial>div{display:grid;justify-items:center;gap:2px;line-height:1;z-index:1}
+.fg-time-dial>div svg{position:static;width:17px;height:17px;transform:none}
+.fg-time-dial strong{font-variant-numeric:tabular-nums;font-size:36px}
+.fg-time-dial small{font-size:10px;font-weight:820;letter-spacing:.14em}
+.fg-root[data-game="identity"] [data-scene="identity-hit"] .tg-stage-copy{border-left:3px solid #88e4a8;padding-left:11px}
+.fg-root[data-game] [data-scene="identity-reveal"] .tg-stage-copy,.fg-root[data-game] [data-scene="identity-hit"] .tg-stage-copy{padding:14px;border:1px solid #ffc19744;border-radius:16px;background:#22142080}
+@media(max-width:350px){.fg-wave-mark{padding:12px;gap:9px}.fg-wave-mark>span{font-size:28px}.fg-tally-row{gap:4px 7px}.fg-root[data-game] .fg-tally-row{padding:9px}.fg-time-dial{width:112px;height:112px}.fg-time-dial svg:first-child{width:112px;height:112px}}
+@media(prefers-reduced-motion:no-preference){
+ .fg-root[data-game] [data-scene="flag-reveal"] .fg-tally-row,.fg-root[data-game] [data-scene="wave-reveal"] .fg-tally-row{animation:fg-result-slot .25s ease-out var(--fg-delay,0ms) both}
+ .fg-root[data-game] [data-scene="flag-reveal"] .fg-tally-row i,.fg-root[data-game] [data-scene="wave-reveal"] .fg-tally-row i{animation:fg-tally .5s cubic-bezier(.15,.78,.2,1) var(--fg-delay,0ms) both}
+ .fg-root[data-game="sync"] .fg-wave-mark{animation:fg-wave-in .35s cubic-bezier(.2,.8,.3,1.1) both}
+ .fg-root[data-game="sync"] .fg-wave-mark>span:first-child{animation:fg-wave-left .38s cubic-bezier(.2,.7,.2,1) both}
+ .fg-root[data-game="sync"] .fg-wave-mark>span:last-child{animation:fg-wave-right .38s cubic-bezier(.2,.7,.2,1) both}
+ .fg-points[data-awarded=true]{animation:fg-points-pop .35s cubic-bezier(.2,.8,.2,1.15) both}
+ .fg-root[data-game="identity"] [data-scene="identity-hit"] .tg-stage-copy,.fg-root[data-game="identity"] [data-scene="identity-reveal"] .tg-stage-copy{animation:tg-card-flip .34s cubic-bezier(.18,.8,.2,1) both}
+ .fg-root[data-game="identity"] .fg-time-dial{animation:fg-wave-in .27s ease-out both}
+ @keyframes fg-result-slot{from{opacity:.76;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes fg-wave-in{from{opacity:.72;transform:scale(.94)}to{opacity:1;transform:none}}
+ @keyframes fg-wave-left{from{opacity:.65;transform:translateX(9px)}to{opacity:1;transform:none}}
+ @keyframes fg-wave-right{from{opacity:.65;transform:translateX(-9px)}to{opacity:1;transform:none}}
+ @keyframes fg-points-pop{from{opacity:.65;transform:scale(.83)}to{opacity:1;transform:none}}
+}
