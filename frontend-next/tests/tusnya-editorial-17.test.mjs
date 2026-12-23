@@ -46,5 +46,5 @@ test('local v5 mood, images and saved older editions remain stable',()=>{
 test('revision-specific room creation and stale-client guard retain catalog16,15 and MyDay14',()=>{
  const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');
  assert.match(index,/data\.editorialRevision===17\?17 as const:data\.editorialEdition===true\?16 as const:15 as const\):14 as const/);
- assert.match(index,/roomCatalog===17&&data\.editorialRevision!==17&&data\.editorialRevision!==18/);
+ assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);
 });

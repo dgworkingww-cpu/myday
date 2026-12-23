@@ -52,3 +52,7 @@
 @media(prefers-reduced-motion:reduce){.po-root *, .po-root *::before,.po-root *::after{animation:none!important;transition:none!important;transform:none!important}}
 .po-roster summary{color:#f5c7b5;font-size:13px;font-weight:700;cursor:pointer;padding:9px}
 .po-roster button{width:100%;margin-top:7px}
+/* Holiday room accent: keeps action contrast, independent of global snow overlay. */
+.po-root[data-holiday="true"] .po-stage{border-color:#f4cba177;background:radial-gradient(ellipse at 92% 0%,#bd764c28,transparent 58%),linear-gradient(145deg,#512439,#2e1328)}
+.po-root[data-holiday="true"] .po-room-bar span:last-child{background:#543c2e;border-color:#e4b26e;color:#ffe8b1;font-weight:800}
+.po-root[data-holiday="true"] .po-secret{background:repeating-linear-gradient(45deg,#63273e70 0 12px,#8d463970 12px 24px),#3b172c;border-color:#f9ce8d}

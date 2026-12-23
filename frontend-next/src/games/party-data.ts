@@ -1,15 +1,18 @@
+import {refineOrdinary} from "./ordinary-refine-v13.ts";
 // Original TOZ-inspired TUSNYA v12 decks. No copied cards or historical bank mutation.
+import {holidayDecks,quickCharades} from "./holiday-data.ts";
 import {rewriteA} from "./party-rewrite-v12-a.ts";
 import {rewriteB} from "./party-rewrite-v12-b.ts";
 import {rewriteC} from "./party-rewrite-v12-c.ts";
 export type PartyGame='spy'|'charades'|'who'|'truth'|'five'|'alias'|'never'|'lie';
-export type Mood='party'|'memes'|'smart'|'spicy'|'mix';
+export type Mood='party'|'memes'|'smart'|'spicy'|'mix'|'holiday';
 type TextKind='charades'|'who'|'truth'|'dare'|'five'|'never'|'lie';
-type Group<T>=Record<Exclude<Mood,'mix'>,readonly T[]>;
+type Group<T>=Record<Exclude<Mood,'mix'|'holiday'>,readonly T[]>;
 type AliasCard={word:string;forbidden:string[]};
-const text:Record<TextKind,Group<string>>={charades:rewriteB.charades,who:rewriteC.who,truth:rewriteA.truth,dare:rewriteA.dare,five:rewriteB.five,never:rewriteA.never,lie:rewriteA.lie};
-const aliases:Group<AliasCard>=rewriteB.alias;
-const places:Group<readonly string[]>=rewriteC.spy;
+const refineGroup=<T>(g:Group<T>):Group<T>=>({party:refineOrdinary(g.party),memes:refineOrdinary(g.memes),smart:refineOrdinary(g.smart),spicy:refineOrdinary(g.spicy)});
+const text:Record<TextKind,Group<string>>={charades:quickCharades,who:refineGroup(rewriteC.who),truth:refineGroup(rewriteA.truth),dare:refineGroup(rewriteA.dare),five:refineGroup(rewriteB.five),never:refineGroup(rewriteA.never),lie:refineGroup(rewriteA.lie)};
+const aliases:Group<AliasCard>=refineGroup(rewriteB.alias);
+const places:Group<readonly string[]>=refineGroup(rewriteC.spy);
 export const spyPlaces=places.party;
 export const charadePrompts=text.charades.party;
 export const whoPrompts=text.who.party;
@@ -51,9 +54,11 @@ export function scoreLie(votes:readonly number[],lie:number,author:number){
 export function moodPrompts(kind:TextKind,mood?:Mood):readonly string[];
 export function moodPrompts(kind:'alias',mood?:Mood):readonly AliasCard[];
 export function moodPrompts(kind:TextKind|'alias',mood:Mood='party'):readonly string[]|readonly AliasCard[]{
+ if(mood==='holiday')return holidayDecks[kind];
  if(kind==='alias')return mood==='mix'?[...aliases.party,...aliases.memes,...aliases.smart]:aliases[mood];
  const group=text[kind];return mood==='mix'?[...group.party,...group.memes,...group.smart]:group[mood];
 }
 export function moodSpyPlaces(mood:Mood='party'):readonly (readonly string[])[]{
+ if(mood==='holiday')return holidayDecks.spy;
  return mood==='mix'?[...places.party,...places.memes,...places.smart]:places[mood];
 }

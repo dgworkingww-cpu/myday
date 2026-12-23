@@ -37,7 +37,7 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
  const [game,setGame]=useState<Game|null>(initial);
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">(()=>isTusnya()&&incomingCode?"online":"lobby");
  const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
- const [mood,setMood]=useState<Mood>("party");
+ const [mood,setMood]=useState<Mood>(isTusnya()?"holiday":"party");
  const [company,setCompany]=useState(()=>rosterForGame(2,2));
  const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
  const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
@@ -96,13 +96,13 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
   if(!validCompany)return;
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
-  const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v10":"party-inline-2026",isTusnya()?localMood:undefined));
+  const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v11":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);if(isTusnya()){setMood("party");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood("holiday");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -142,7 +142,7 @@ export default function Games({inviteCode}:{inviteCode?:string}={}){
     {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
     {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
    </div>}
-   {isTusnya()&&<MoodCards value={mood} onChange={setMood} choices={["party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>}
+   {isTusnya()&&<MoodCards value={mood} onChange={setMood} choices={["holiday","party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>}
    <label className="game-toggle"><span><Clock3 size={18} aria-hidden="true"/> Вопросы на время</span><input type="checkbox" checked={timer} onChange={e=>setTimer(e.target.checked)}/></label>
    <VoiceControls voice={voice}/>
    {timer&&<label className="game-stake">Секунд на ответ<select className="local-answer-time" value={answerSeconds} onChange={e=>setAnswerSeconds(Number(e.target.value))}>{[10,15,20,25,30,45,60].map(n=><option key={n} value={n}>{n} с</option>)}</select></label>}

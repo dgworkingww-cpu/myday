@@ -163,3 +163,31 @@ test("migration privileges isolate private rooms and RPC",()=>{
  assert.match(sql,/language plpgsql security invoker/);
  assert.match(sql,/revoke all on function public\.tusnya_party_admit\(text,text\) from public, anon, authenticated/);
 });
+test("holiday rooms: five games across three phone identities, all rounds, no adult consent required",async()=>{
+ for(const game of ["flag","sync","who","spy","imposter"]){
+  const m=mock(),{code,rev}=await lobby(m,game,"holiday");
+  let reply=await m.send(actors[0],"start",{code,rev});
+  assert.equal(reply.status,200);assert.equal(reply.room.mood,"holiday");
+  assert.equal(m.rows.get(code).state.bankRevision,13);
+  for(let i=1;i<=3;i++){
+   assertPrivate(reply.room);
+   if(reply.room.phase==="discuss"){
+    reply=await m.send(actors[0],"reveal",{code,rev:reply.room.rev});
+    assert.equal(reply.status,200);assert.equal(reply.room.phase,"vote");
+   }
+   for(const actor of actors.slice(0,3)){
+    const v=await m.send(actor,"vote",{code,round:i,choice:-1});
+    assert.equal(v.status,200);assert.equal(v.room.result,undefined);assertPrivate(v.room);
+   }
+   const latest=await m.send(actors[0],"state",{code});
+   reply=await m.send(actors[0],"reveal",{code,rev:latest.room.rev});
+   assert.equal(reply.status,200);assert.equal(reply.room.finished,i===3);
+   if(i<3){reply=await m.send(actors[0],"next",{code,rev:reply.room.rev});assert.equal(reply.status,200);}
+  }
+ }
+});
+test("health exposes the holiday bank revision",async()=>{
+ const m=mock();
+ const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
+ assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:13});
+});

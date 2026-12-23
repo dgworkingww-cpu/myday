@@ -4,7 +4,7 @@ import MoodCards,{type Mood} from "./MoodCards";
 import { answerOptions, buzzOptions, finalOptions, type Rules, type ArenaRules, topicNames, partyTopics } from "../../../supabase/functions/myday-svoyak/rules";
 export const packNames:Record<Rules["pack"],string>={mix:"Туса без душноты",stream:"Лента и стримеры",dark:"Чёрный юмор",classic:"Без жести"};
 const moodByPack:Record<Rules["pack"],Mood>={mix:"party",stream:"memes",dark:"spicy",classic:"smart"};
-const packByMood:Record<Mood,Rules["pack"]>={party:"mix",mix:"mix",memes:"stream",spicy:"dark",smart:"classic"};
+const packByMood:Record<Mood,Rules["pack"]>={party:"mix",mix:"mix",memes:"stream",spicy:"dark",smart:"classic",holiday:"mix"};
 const tusnyaPackNames:Record<Rules["pack"],string>={mix:"Тусовка",stream:"Мемы",dark:"Горячее · 18+",classic:"Умное"};
 export function RuleHints({rules,people}:{rules?:Rules;people:number}){
  return <ul className="studio-meta" aria-label="Правила матча">
@@ -17,13 +17,13 @@ function Segment<T extends number>({label,values,value,change,suffix=""}:{label:
 }
 export function RoomRules({rules,setRules,max,setMax}:{rules:ArenaRules;setRules:(r:ArenaRules)=>void;max:number;setMax:(n:number)=>void}){
  const set=<K extends keyof ArenaRules,>(key:K,value:ArenaRules[K])=>setRules({...rules,[key]:value});
- const customTopics=!isTusnya()?partyTopics:rules.pack==="stream"?partyTopics.filter(t=>["trend","tiktok","video","hits","audio","photo","film"].includes(t)):partyTopics.filter(t=>t!=="dark"&&t!=="logic");
+ const customTopics=!isTusnya()?partyTopics.filter(t=>t!=="holiday"):rules.pack==="stream"?partyTopics.filter(t=>["trend","tiktok","video","hits","audio","photo","film"].includes(t)):partyTopics.filter(t=>t!=="dark"&&t!=="logic");
  const showCustom=!isTusnya()||rules.pack==="mix"||rules.pack==="stream";
  return <div className="studio-settings">
   <button type="button" className="sv-quick-preset" aria-pressed={(isTusnya()||rules.pack==="mix")&&rules.size===3&&!rules.topics.length&&!rules.penalty} onClick={()=>setRules({...rules,pack:isTusnya()?rules.pack:"mix",size:3,topics:[],penalty:false})}>
    <Zap size={18} aria-hidden="true"/><span><strong>Быстрая партия</strong><small>{isTusnya()?"3 темы в раунде, без штрафа":"3 темы в раунде, случайный микс, без штрафа"}</small></span>
   </button>
-  {isTusnya()?<MoodCards value={moodByPack[rules.pack]??"party"} onChange={m=>{setRules({...rules,pack:packByMood[m],topics:[]});}} choices={["party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>:<label className="studio-select">Готовая подборка
+  {isTusnya()?<MoodCards value={rules.pack==="mix"&&rules.topics.includes("holiday")?"holiday":moodByPack[rules.pack]??"party"} onChange={m=>{setRules({...rules,pack:packByMood[m],topics:m==="holiday"?["holiday"]:[]});}} choices={["holiday","party","memes","smart","spicy"]} label="Какие вопросы хочется?"/>:<label className="studio-select">Готовая подборка
    <select value={rules.pack} onChange={e=>set("pack",e.target.value as Rules["pack"])}>{Object.entries(packNames).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
    <small>{rules.pack==="dark"?"Вымышленные похороны и чёрный юмор.":rules.pack==="mix"?"Короткие мемы, фото, ролики и хиты из чартов.":rules.pack==="stream"?"ТикТок-мемы, стримеры и раунд по фотографиям.":"Лёгкие вопросы для компании без чёрного юмора."}</small>
   </label>}
