@@ -29,6 +29,8 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { inlineTrends15 } from "./bank/inline-trends-15.ts";
+import { lateTrends15 } from "./bank/late-trends-15.ts";
 import { inlineClips14 } from "./bank/inline-clips-14.ts";
 import { partyEditorial14,partyEditorial14Topics } from "./bank/party-editorial-14.ts";
 import { inlineClips } from "./bank/inline-clips.ts";
@@ -139,6 +141,14 @@ const editorialStudioBank = new Map([...Array.from(finalStudioBank).filter(([nam
 for(const [name,rows] of Object.entries(partyEditorial14))for(const row of rows)tuple(name,row);
 for(const [name,rows] of Object.entries(inlineClips14))for(const {tier,q} of rows)add(name,tier,q);
 const richerStudioBank = new Map([...editorialStudioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(partyEditorial14,name)||Object.hasOwn(inlineClips14,name))]);
+// New TUSNYA rooms retire every old sound/video/DJ group. Keep pinned
+// historical maps (and MyDay's catalog 14) completely unchanged.
+for(const bank of [inlineTrends15,lateTrends15])for(const [name,rows] of Object.entries(bank))for(const {tier,q} of rows)add(name,tier,q);
+const currentTusnyaBank=new Map([...Array.from(richerStudioBank).filter(([name,rows])=>!rows.some(({q})=>q.media||q.djUrl)&&!/старые мемы|ретро|мемы 20[01]/i.test(name)),...Array.from(categoryBank).filter(([name])=>Object.hasOwn(inlineTrends15,name)||Object.hasOwn(lateTrends15,name))]);
+export const tusnyaRetiredMediaThemes=Array.from(richerStudioBank).filter(([,rows])=>rows.some(({q})=>q.media||q.djUrl)).map(([name])=>name);
+const currentTusnyaQuestions=Array.from(currentTusnyaBank.values()).flat().map(row=>row.q);
+export const tusnyaStudioBankCount=currentTusnyaQuestions.length;
+export const tusnyaStudioCounts={tracks:currentTusnyaQuestions.filter(q=>q.media?.kind==="audio").length,video:currentTusnyaQuestions.filter(q=>q.media?.kind==="video").length,photo:currentTusnyaQuestions.filter(q=>q.photo).length,text:currentTusnyaQuestions.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 const inStudio=Array.from(richerStudioBank.values()).flat().map(row=>row.q);
 export const studioFinalCount=partyFinals.length;
 export const studioBankCount=inStudio.length;
@@ -185,7 +195,7 @@ const easyFinals:Question[]=[
  {prompt:"Друг смотрит мем без звука и ждёт озвучку. Что включить?",choices:["Звук","Будильник","Фонарик","Режим полёта"],correct:0,explanation:"Пальцы в боевой готовности, а одна кнопка всё решает."},
 ];
 export function partyNarrationPrompts(){
- return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
+ return Array.from(new Set([...easyBank.values(),...loopStudioBank.values(),...finalStudioBank.values(),...editorialStudioBank.values(),...richerStudioBank.values(),...currentTusnyaBank.values()].flatMap(rows=>rows.map(x=>x.q.prompt)).concat([...easyFinals,...partyFinals].map(q=>q.prompt))));
 }
 function rng(seed:number){let n=seed>>>0;return ()=>{n=(n+0x9e3779b9)>>>0;let x=n;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;};}
 function mix<T>(a:readonly T[],random:()=>number){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
@@ -195,6 +205,8 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
+ if(Object.hasOwn(inlineTrends15,name))return name==="Фонк 2026: угадай эффект"?["audio","hits"]:["video","trend","tiktok"];
+ if(Object.hasOwn(lateTrends15,name))return /Плейлист|Топ VK/.test(name)?["hits","culture","trend"]:["trend","tiktok","culture"];
  if(Object.hasOwn(inlineClips14,name))return inlineClips14[name].every(x=>x.q.media?.kind==="audio")?["audio","hits"]:["film","video"];
  if(Object.hasOwn(partyEditorial14Topics,name))return [...partyEditorial14Topics[name]];
  if(Object.hasOwn(inlineClips,name))return name==="Мемный саунд: на слух"?["audio","hits"]:["film","video"];
@@ -248,7 +260,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===14?richerStudioBank:rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===15?currentTusnyaBank:rules.catalog===14?richerStudioBank:rules.catalog===13?editorialStudioBank:rules.catalog===12?finalStudioBank:rules.catalog===11?loopStudioBank:rules.catalog===10?wideStudioBank:rules.catalog===9?freshStudioBank:rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -272,20 +284,20 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const photoAnchor=newPhoto??names.photos;
   const priorAnchors=[names.fish,photoAnchor,all.filter(n=>n!==names.fish&&n!==photoAnchor).find(rules.pack==="dark"?isDark:rules.pack==="classic"?isClassic:isMedia)];
   const visual=all.filter(n=>!!lookup.get(n)?.some(({q})=>q.photo));
-  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.some(({q})=>q.media));
+  const audiovisual=all.filter(n=>(Object.hasOwn(media,n)||Object.hasOwn(youthMedia,n)||Object.hasOwn(studioShorts,n)||Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n)||Object.hasOwn(inlineTrends15,n))&&lookup.get(n)?.some(({q})=>q.media));
   // One visual category per round when enough are eligible; rotate the type and
   // position, prioritizing an audio/clip category on the opening board.
-  const openingMedia=audiovisual[0]??visual[0];
+  const openingMedia=rules.catalog===15?(audiovisual.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio"))??audiovisual[0]??visual[0]):audiovisual[0]??visual[0];
   const rich=(rules.catalog??0)>=14;
   const audioAnchors=rich?all.filter(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="audio")).slice(0,3):[];
-  const videoAnchors=rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
+  const videoAnchors=rules.catalog===15?[undefined,all.find(n=>lookup.get(n)?.every(({q})=>q.media?.kind==="video"))]:rich?[...all.filter(n=>(Object.hasOwn(inlineClips,n)||Object.hasOwn(inlineClips14,n))&&lookup.get(n)?.every(({q})=>q.media?.kind==="video")),...all.filter(n=>!Object.hasOwn(inlineClips,n)&&!Object.hasOwn(inlineClips14,n)&&lookup.get(n)?.every(({q})=>q.media?.kind==="video"))].slice(0,3):[];
 
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=rules.catalog===15?all.find(n=>Object.hasOwn(lateTrends15,n)&&/Плейлист|Топ VK/.test(n)):(rules.catalog??0)>=13?all.find(n=>n==="Мемный саунд: на слух"):(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
- const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
+ const anchors=rules.catalog===15?[openingMedia,nextPictures[0],nextPictures[1]]:rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
   const eligibleAnchors=anchors.map(n=>n&&available.has(n)?n:undefined);
   const used=new Set<string>();

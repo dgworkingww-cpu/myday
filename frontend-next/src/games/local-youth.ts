@@ -1,4 +1,5 @@
 import type { Category, Clue, Game } from "./svoyak.ts";
+import { localMedia15,localText15 } from "./local-inline-15.ts";
 import { localMedia14,localText14 } from "./local-inline-14.ts";
 import { localInlineMedia,localInlineText,localInlineFinals } from "./local-inline.ts";
 import { BANK, FINAL } from "./bank.ts";
@@ -65,6 +66,14 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed">|null){
+ if(game?.edition==="party-inline-v3"){
+  let seed=game.seed>>>0;
+  const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
+  const freshChart=shuffle(localText15.slice(0,2))[0];
+  const freshMeme=shuffle(localText15.slice(2))[0];
+  const text=shuffle([...localText15,...localText14].filter(g=>g!==freshChart&&g!==freshMeme));
+  return {groups:shuffle([...localMedia15,freshChart,freshMeme,...text.slice(0,2)]),final:localInlineFinals[(game.seed>>>5)%localInlineFinals.length]};
+ }
  if(game?.edition==="party-inline-v2"){
   let seed=game.seed>>>0;
   const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};

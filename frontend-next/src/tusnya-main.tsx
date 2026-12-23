@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from "react";
 import ReactDOM from "react-dom/client";
-import {ArrowLeft,ArrowRight,Gamepad2,Radio,Users,Zap,Eye,Drama,ScanFace} from "lucide-react";
+import {ArrowLeft,ArrowRight,Gamepad2,Radio,Users,Zap} from "lucide-react";
 import Games from "./games/Games";
 import PartyGames from "./games/PartyGames";
 import {initializeTelegramWebApp} from "./platform/telegram";
@@ -14,14 +14,31 @@ try{
  telegram?.setHeaderColor?.("#1d0d15");
  telegram?.setBackgroundColor?.("#1d0d15");
  telegram?.setBottomBarColor?.("#1d0d15");
+ telegram?.disableVerticalSwipes?.();
 }catch{/* older Telegram clients may ignore custom colors */}
 
-type Section="home"|"svoyak"|"spy"|"charades"|"who";
-const gameArt={
- spy:{name:"Шпион",desc:"Одна локация. Один лишний. Найдите его до того, как он вас раскусит.",icon:Eye,tag:"Блеф и дедукция"},
- charades:{name:"Крокодил",desc:"Показывай без слов. Чем нелепее, тем веселее.",icon:Drama,tag:"Пантомима"},
- who:{name:"Кто из нас?",desc:"Смешные ситуации, тайные голоса и неожиданные результаты.",icon:ScanFace,tag:"Голосование"},
-} as const;
+// WebKit can ignore viewport maximum-scale, so suppress only multi-touch page
+// gestures. Single-finger vertical scrolling and explicit image previews remain.
+const suppressGesture=(event:Event)=>{if(event.cancelable)event.preventDefault();};
+document.addEventListener("gesturestart",suppressGesture,{passive:false});
+document.addEventListener("gesturechange",suppressGesture,{passive:false});
+document.addEventListener("touchmove",event=>{if(event.touches.length>1)suppressGesture(event);},{passive:false});
+document.addEventListener("dragstart",event=>{if(event.target instanceof HTMLImageElement)suppressGesture(event);});
+
+type PartySection="spy"|"charades"|"who"|"truth"|"five"|"alias"|"never"|"lie";
+type Section="home"|"svoyak"|PartySection;
+const gameArt:Record<PartySection,{name:string;desc:string;tag:string}>={
+ spy:{name:"Шпион",desc:"Одна локация. Один лишний. Найдите его.",tag:"Блеф и дедукция"},
+ charades:{name:"Крокодил",desc:"Показывай без слов. Чем нелепее, тем веселее.",tag:"Пантомима"},
+ who:{name:"Кто из нас?",desc:"Смешные ситуации, тайные голоса, неожиданные итоги.",tag:"Голосование"},
+ truth:{name:"Правда или действие",desc:"Честный ответ или дерзкое задание. Выбор за тобой.",tag:"Дилеммы"},
+ five:{name:"Пять секунд",desc:"Назови три вещи, пока не закончился отсчёт.",tag:"На скорость"},
+ alias:{name:"Скажи иначе",desc:"Объясни слово, не называя его. Команда угадывает.",tag:"Командная"},
+ never:{name:"Я никогда не",desc:"Узнайте, что ваши друзья скрывают за улыбкой.",tag:"Секреты компании"},
+ lie:{name:"Две правды, одна ложь",desc:"Три истории. Две настоящие. Раскусите обман.",tag:"Блеф"},
+};
+const gameImage=(game:PartySection|"svoyak")=>import.meta.env.BASE_URL+"tusnya/games/"+game+".webp";
+
 const brandArt=import.meta.env.BASE_URL+"tusnya/brand.webp";
 
 class GameGuard extends React.Component<{children:React.ReactNode;onBack:()=>void},{failed:boolean}>{
@@ -46,9 +63,9 @@ function Tusnya(){
     </div>
     <div className="tusnya-hero-art"><img src={brandArt} alt="ТУСНЯ в оранжево-бордовых тонах" width={640} height={640} fetchPriority="high"/></div>
    </section>
-   <div className="tusnya-section-heading"><h2>Выбирай игру</h2><span>04 ИГРЫ</span></div>
+   <div className="tusnya-section-heading"><h2>Выбирай игру</h2><span>09 ИГР</span></div>
    <article className="tusnya-feature">
-    <div className="tusnya-feature-art" aria-hidden="true"><div className="tusnya-orbit"/><span>100</span><span>500</span><span><Zap fill="currentColor" size={38}/></span><span>1500</span><i/></div>
+    <div className="tusnya-feature-art" aria-hidden="true"><img src={gameImage("svoyak")} alt="" width={320} height={320}/></div>
     <div className="tusnya-feature-meta"><strong><Gamepad2 size={16}/> ГЛАВНАЯ ИГРА</strong><span>2–4 человека</span></div>
     <h3>Свояк</h3><p>Мемы, треки, видео, три раунда и ставки только на игровые очки.</p>
     <button type="button" className="tusnya-play" onClick={()=>setSection("svoyak")}>Начать игру<ArrowRight size={22}/></button>
@@ -56,9 +73,9 @@ function Tusnya(){
    </article>
    <div className="tusnya-party-grid">
     {(Object.keys(gameArt) as Array<keyof typeof gameArt>).map(game=>{
-     const x=gameArt[game],Icon=x.icon;
+     const x=gameArt[game];
      return <button type="button" className="tusnya-game-tile" data-game={game} key={game} onClick={()=>setSection(game)}>
-      <div className="tusnya-tile-top"><span className="tusnya-tile-art" aria-hidden="true"><Icon size={34} strokeWidth={2.2}/></span><span className="tusnya-tile-arrow"><ArrowRight size={20}/></span></div>
+      <div className="tusnya-tile-cover"><img src={gameImage(game)} loading="lazy" decoding="async" width={320} height={320} alt=""/><span className="tusnya-tile-arrow" aria-hidden="true"><ArrowRight size={19}/></span></div>
       <div className="tusnya-tile-content"><small>{x.tag}</small><h3>{x.name}</h3><p>{x.desc}</p><span className="tusnya-local"><Users size={13}/> Один телефон</span></div>
      </button>
     })}

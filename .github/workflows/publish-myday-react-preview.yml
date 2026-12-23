@@ -127,6 +127,22 @@ jobs:
           node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
             python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice
 
+      - name: Render additional warm Russian host for TUSNYA
+        if: steps.studio-voice.outputs.cache-hit != 'true'
+        env:
+          TUSNYA_WARM_VOICE: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          model="$RUNNER_TEMP/svoyak-voice/Denis.onnx"
+          host=https://huggingface.co/rhasspy/piper-voices/resolve/0ca208a/ru/ru_RU/denis/medium
+          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-denis-medium.onnx?download=true" -o "$model"
+          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-denis-medium.onnx.json" -o "$model.json"
+          printf '%s  %s\n' 879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841 "$model" 5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb "$model.json" | sha256sum --check
+          node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
+            python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice/warm
+
       - name: Publish optional studio voice without delaying app updates
         run: |
           set -euo pipefail

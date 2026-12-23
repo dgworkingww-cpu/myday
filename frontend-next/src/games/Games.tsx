@@ -80,7 +80,7 @@ export default function Games(){
 
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v2":"party-inline-2026"));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v3":"party-inline-2026"));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
