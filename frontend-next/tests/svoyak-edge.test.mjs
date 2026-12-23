@@ -16,7 +16,7 @@ test("Edge API: two authenticated clients share scores, only one wins a simultan
   assert.equal(u.host,"quiz-db.test");
   if(u.pathname.endsWith("/myday_svoyak_admit"))return Response.json(true);
   assert.ok(u.pathname.endsWith("/myday_svoyak_rooms"));
-  if(init.method==="POST"){row={...JSON.parse(init.body),rev:0,expires_at:"2026-12-23T00:00:00Z"};return Response.json([row]);}
+  if(init.method==="POST"){row={...JSON.parse(init.body),rev:0,expires_at:new Date(Math.max(Date.now(),+new Date())+3*3600_000).toISOString()};return Response.json([row]);}
   if(u.searchParams.get("limit")==="0")return Response.json([]);
   if(u.searchParams.has("state->players->0->>id")){
    historyReads++;

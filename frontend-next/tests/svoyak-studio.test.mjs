@@ -8,8 +8,8 @@ import { studioPhotos } from "../../supabase/functions/myday-svoyak/bank/studio-
 import { parseArenaRules } from "../../supabase/functions/myday-svoyak/rules.ts";
 
 test("the party studio adds evidenced short clues without resorting to an old bank",()=>{
- assert.equal(studioBankCount,260);
- assert.deepEqual(studioCounts,{tracks:50,video:50,photo:50,text:110});
+ assert.equal(studioBankCount,285);
+ assert.deepEqual(studioCounts,{tracks:75,video:50,photo:50,text:110});
  const options={...parseArenaRules(null),catalog:7,variety:true,artwork:true};
  const leads=new Set();
  const corpus=new Set(partyNarrationPrompts());
@@ -31,4 +31,34 @@ test("the party studio adds evidenced short clues without resorting to an old ba
   assert.equal(data.subarray(8,12).toString(),"WEBP");
   assert.match(q.credit,/иллюстрация/i);
  }
+});
+
+test("chart import deduplicates titles and requires direct official playable track URLs",async()=>{
+ const {importChart}=await import("../../supabase/functions/myday-svoyak/bank/import-chart.ts");
+ const {dec23Chart}=await import("../../supabase/functions/myday-svoyak/bank/dec23-chart.ts");
+ const added=Object.values(dec23Chart).flat().map(x=>x.q);
+ assert.equal(added.length,25);
+ const addedUrls=new Set(added.map(q=>q.djUrl));
+ const normalizeName=s=>s.normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const addedNames=new Set(added.map(q=>normalizeName(q.choices[q.correct])));
+ assert.equal(addedUrls.size,25);
+ for(const q of added){
+  assert.match(q.djUrl,/^https:\/\/zvuk\.com\/track\/\d+$/);
+  assert.equal(q.reference,q.djUrl);
+  assert.match(q.explanation,/23\.12\.2026/);
+ }
+ const rows=added.slice(0,5).map(q=>[q.choices[0],"Artist",q.djUrl]);
+ assert.throws(()=>importChart([["Invalid",rows.slice(0,4)]],"23.12.2026"));
+ assert.throws(()=>importChart([["Invalid",[rows[0],...rows.slice(0,4)]]],"23.12.2026"));
+ assert.throws(()=>importChart([["Invalid",rows.map((entry,i)=>i===0?["a","Artist","https://zvuk.com/top100"]:entry)]],"23.12.2026"));
+ const observed=new Set();
+ const base={...parseArenaRules(null),variety:true,artwork:true};
+ for(let seed=0;seed<240;seed++){
+  const get=(catalog)=>arenaDeck(seed*127,0,{...base,catalog}).rounds.flatMap(r=>r.cells);
+  assert.ok(get(7).every(q=>!addedUrls.has(q.djUrl)&&(!q.djUrl||!addedNames.has(normalizeName(q.choices[q.correct])))));
+  const cards=get(8);
+  assert.equal(new Set(cards.map(q=>q.djUrl??q.prompt)).size,cards.length);
+  for(const q of cards)if(addedUrls.has(q.djUrl))observed.add(q.djUrl);
+ }
+ assert.equal(observed.size,25);
 });

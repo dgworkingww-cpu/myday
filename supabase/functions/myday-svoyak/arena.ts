@@ -29,6 +29,7 @@ import { studioPhotos } from "./bank/studio-photos.ts";
 import { studioShorts } from "./bank/studio-shorts.ts";
 import { visualVolume } from "./bank/visual-volume.ts";
 import { additionalPhotos } from "./bank/additional-photos.ts";
+import { dec23Chart } from "./bank/dec23-chart.ts";
 import { chartExtras } from "./bank/current-chart-extra.ts";
 import { shortPrompts } from "./bank/short.ts";
 
@@ -110,7 +111,9 @@ for(const [name,rows] of Object.entries({...moreHits,...chartExtras}))for(const 
 for(const [name,rows] of Object.entries({...studioPhotos,...studioShorts,...visualVolume,...additionalPhotos}))for(const {tier,q} of rows)add(name,tier,q);
 const studioNames=new Set([...easyNames,secondHitTheme,...Object.keys(moreHits),...Object.keys(chartExtras),...Object.keys(studioMemes),...Object.keys(studioPhotos),...Object.keys(studioShorts),...Object.keys(visualVolume),...Object.keys(additionalPhotos)]);
 const studioBank=new Map(Array.from(categoryBank).filter(([name])=>studioNames.has(name)));
-const inStudio=Array.from(studioBank.values()).flat().map(row=>row.q);
+for(const [name,rows] of Object.entries(dec23Chart))for(const {tier,q} of rows)add(name,tier,q);
+const currentStudioBank=new Map([...studioBank,...Array.from(categoryBank).filter(([name])=>Object.hasOwn(dec23Chart,name))]);
+const inStudio=Array.from(currentStudioBank.values()).flat().map(row=>row.q);
 export const studioBankCount=inStudio.length;
 export const studioCounts={tracks:inStudio.filter(q=>q.djUrl).length,video:inStudio.filter(q=>q.media?.kind==="video").length,photo:inStudio.filter(q=>q.photo).length,text:inStudio.filter(q=>!q.djUrl&&!q.media&&!q.photo).length};
 export const arenaBankCount=unique.size;
@@ -165,7 +168,7 @@ function shuffleAnswers(q:Question,random:()=>number):Question{
 const fusionArtwork:Item[]=fusionQuestions.map(({tier,q})=>({key:normalize(q.prompt),tier,q}));
 const isDark=(n:string)=>/похорон|могил|некролог|чёрн|этаж|ада|покойни|^Мёртвые души|^Нечисть на удалёнке/i.test(n);
 function topicsFor(name:string):Topic[]{
- if(name===secondHitTheme||Object.hasOwn(moreHits,name)||Object.hasOwn(chartExtras,name))return ["audio","hits"];
+ if(name===secondHitTheme||Object.hasOwn(moreHits,name)||Object.hasOwn(chartExtras,name)||Object.hasOwn(dec23Chart,name))return ["audio","hits"];
  if(Object.hasOwn(studioShorts,name))return ["video","trend","tiktok"];
  if(Object.hasOwn(visualVolume,name)||Object.hasOwn(additionalPhotos,name))return ["photo","culture"];
  if(Object.hasOwn(studioPhotos,name))return ["photo","trend","tiktok"];
@@ -210,7 +213,7 @@ function topicsFor(name:string):Topic[]{
 }
 function eligible(rules:ArenaRules){
  const custom=rules.topics??[];
- return Array.from(rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
+ return Array.from(rules.catalog===8?currentStudioBank:rules.catalog===7?studioBank:rules.catalog===6?easyBank:rules.catalog===5?renewedBank:rules.catalog===4?youthBank:rules.catalog===3?remixCatalog:rules.catalog===2?secondCatalog:rules.catalog===1?firstCatalog:rules.variety?partyBank:legacyBank,([n,rows]):[string,Item[]]=>[n,n===names.fish&&rules.artwork?fusionArtwork:rows]).filter(([n,rows])=>rows.length>=5&&(custom.length?topicsFor(n).some(t=>custom.includes(t)):(rules.pack!=="stream"&&rules.pack!=="classic")||!isDark(n)));
 }
 export function arenaSetupError(rules:ArenaRules):string|undefined{
  const available=eligible(rules);
@@ -241,7 +244,7 @@ export function arenaDeck(seed:number,round:number,rules:ArenaRules):Deck{
   const pictures=visual.filter(n=>n!==openingMedia);
   const rotating=(rules.catalog??0)>=3;
  const firstPicture=rotating&&audiovisual.length?pictures[0]:undefined;
- const hitLead=rules.catalog===7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
+ const hitLead=(rules.catalog??0)>=7?all.find(n=>n===hitTheme||n===secondHitTheme||Object.hasOwn(moreHits,n)||Object.hasOwn(chartExtras,n)||Object.hasOwn(dec23Chart,n)):rules.catalog===6?(all.includes(hitTheme)?hitTheme:undefined):(rules.catalog??0)>=4?all.find(n=>Object.hasOwn(chart2026,n)):undefined;
  const nextPictures=firstPicture?pictures.slice(1):pictures;
  const anchors=rotating?[openingMedia,nextPictures[0]??audiovisual[1],nextPictures[1]??audiovisual.find(n=>n!==openingMedia)]:priorAnchors;
   const primary=rules.pack==="dark"?all.filter(isDark):rules.pack==="stream"?all.filter(isMedia):rules.pack==="classic"?all.filter(isClassic):[];
