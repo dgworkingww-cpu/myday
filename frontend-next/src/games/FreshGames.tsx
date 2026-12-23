@@ -1,0 +1,101 @@
+import {useEffect,useRef,useState,type ReactNode} from "react";
+import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
+import MoodCards,{type Mood} from "./MoodCards";
+import {flagGroups,syncGroups,identityGroups,freshDeck,flagVotes,syncRound,identityScore,validFreshNames,type FreshGame,type SyncCard,type IdentityCard} from "./fresh-data";
+import {trendingMoodLabels} from "./trending-data";
+import "./trending-games.css";
+import "./fresh-games.css";
+
+const meta:Record<FreshGame,{title:string;sub:string;rules:string}>={
+ flag:{title:"Красный флаг",sub:"Красный, зелёный или вообще без разницы?",rules:"Прочитайте ситуацию. Каждый тайно голосует. Потом увидите общие итоги — правильного ответа нет. Кто хочет, объясняет свою позицию. Любой вопрос можно пропустить."},
+ sync:{title:"На одной волне",sub:"Сможете выбрать одно и то же без подсказок?",rules:"Каждый тайно выбирает ответ на один вопрос. После голосования все ответы открываются. За каждого с таким же ответом — один балл. Можно пропустить любой вопрос."},
+ identity:{title:"Кто я?",sub:"Вся компания знает, кто ты. Кроме тебя.",rules:"Угадывающий смотрит в сторону, пока остальные читают карточку. Затем задаёт вопросы, на которые отвечают «да» или «нет». Успел назвать себя — балл. Пропуск без штрафа."},
+};
+const rosterKey="tusnya:fresh-roster:v1";
+const defaults=["Игрок 1","Игрок 2","Игрок 3","Игрок 4"];
+function namesFromStorage(){try{const x=JSON.parse(localStorage.getItem(rosterKey)??"null");return Array.isArray(x)&&x.every(s=>typeof s==="string")&&validFreshNames(x)?x:defaults;}catch{return defaults;}}
+
+function Btn({children,onClick,disabled=false,secondary=false}:{children:ReactNode;onClick:()=>void;disabled?:boolean;secondary?:boolean}){
+ return <button type="button" className={secondary?"tg-secondary":"tg-primary"} disabled={disabled} onClick={onClick}>{children}</button>;
+}
+function Stage({label,title,detail,children}:{label?:string;title:string;detail?:string;children:ReactNode}){
+ return <section className="tg-stage"><div>{label&&<div className="tg-kicker">{label}</div>}<h2>{title}</h2>{detail&&<p>{detail}</p>}</div>{children}</section>;
+}
+const playerColor=(n:number)=>["#ffbe81","#f28d9d","#7fd8c7","#a9b5ff","#efd486","#d4a9ea","#7dc7f8","#ffa990","#bedd8b","#f9b9d1"][n%10];
+function PlayerBadge({name,index}:{name:string;index:number}){return <div className="fg-player" style={{"--fg-player":playerColor(index)} as React.CSSProperties}><span aria-hidden="true">{Array.from(name)[0]?.toLocaleUpperCase("ru")}</span><strong>{name}</strong></div>}
+function Handoff({name,index,total,onNext,detail="Остальные, отвернитесь! Только этот игрок видит карточку."}:{name:string;index:number;total:number;onNext:()=>void;detail?:string}){
+ return <Stage label={`ИГРОК ${index+1} ИЗ ${total}`} title="Передай телефон" detail={detail}><PlayerBadge name={name} index={index}/><div className="tg-private"><EyeOff size={42} aria-hidden="true"/></div><Btn onClick={onNext}><Eye size={18}/> Мне можно смотреть</Btn></Stage>;
+}
+function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
+ return <section className="tg-panel"><div className="tg-label"><Users size={17}/> Игроки <span>{names.length}/10</span></div>
+  {names.map((n,i)=><div className="tg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} onChange={e=>setNames(names.map((x,j)=>j===i?e.target.value:x))}/>{names.length>2&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
+  {names.length<10&&<Btn secondary onClick={()=>{let i=names.length+1;while(names.includes(`Игрок ${i}`))i++;setNames([...names,`Игрок ${i}`])}}>＋ Добавить игрока</Btn>}
+  {!validFreshNames(names)&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
+ </section>;
+}
+function ScoreList({names,scores,label="баллы"}:{names:string[];scores:number[];label?:string}){
+ const max=Math.max(0,...scores);return <div className="tg-score-list">{names.map((name,i)=>({name,points:scores[i]??0,index:i})).sort((a,b)=>b.points-a.points).map(p=><div key={p.name}><PlayerBadge name={p.name} index={p.index}/><strong>{p.points} <small>{label}</small>{max>0&&p.points===max?" 🏆":""}</strong></div>)}</div>;
+}
+type SharedProps={names:string[];mood:Mood;rounds:number;duration:number;start:()=>void;stop:()=>void;returnSetup:()=>void};
+type PollProps=SharedProps&{kind:"flag"|"sync"};
+type PollPhase="question"|"handoff"|"vote"|"result"|"recap";
+function PollGame({kind,names,mood,rounds,start,stop,returnSetup}:PollProps){
+ const make=()=>kind==="flag"?freshDeck(flagGroups,mood).map(prompt=>({prompt,choices:["🚩 Красный","💚 Зелёный","⬜ Без разницы"] as const})):freshDeck(syncGroups,mood);
+ const [deck,setDeck]=useState<SyncCard[]>(make),[card,setCard]=useState(0),[seat,setSeat]=useState(0),[votes,setVotes]=useState<number[]>([]),[phase,setPhase]=useState<PollPhase>("question");
+ const [scores,setScores]=useState(()=>names.map(()=>0)),[recap,setRecap]=useState({red:0,green:0,beige:0,skip:0,unanimous:0,total:0});
+ const [stories,setStories]=useState<{prompt:string;text:string}[]>([]);
+ const current=deck[card],size=Math.min(deck.length,rounds);
+ const replay=()=>{const next=make();if(next.length>1&&next[0].prompt===deck[0].prompt)[next[0],next[1]]=[next[1],next[0]];setDeck(next);setCard(0);setSeat(0);setVotes([]);setScores(names.map(()=>0));setRecap({red:0,green:0,beige:0,skip:0,unanimous:0,total:0});setStories([]);setPhase("question");start();};
+ const nextCard=()=>{if(card+1>=size){setPhase("recap");stop();}else{setCard(c=>c+1);setSeat(0);setVotes([]);setPhase("question");}};
+ const finishVotes=(v:number[])=>{
+  const result=flagVotes(v),sync=syncRound(v);
+  if(kind==="flag"){setRecap(r=>({...r,red:r.red+result.red,green:r.green+result.green,beige:r.beige+result.beige,skip:r.skip+result.skip,total:r.total+1,unanimous:r.unanimous+Number(Math.max(result.red,result.green,result.beige)===names.length)}));setStories(s=>[...s,{prompt:current.prompt,text:`🚩 ${result.red} · 💚 ${result.green} · ⬜ ${result.beige}`}]);}
+  else {setScores(s=>s.map((n,i)=>n+sync.points[i]));setRecap(r=>({...r,total:r.total+1,unanimous:r.unanimous+Number(sync.max===names.length)}));setStories(s=>[...s,{prompt:current.prompt,text:sync.total?current.choices.map((choice,i)=>`${choice}: ${sync.counts[i]}`).join(" · "):"Все пропустили"}]);}
+  setPhase("result");
+ };
+ const vote=(index:number)=>{const v=[...votes,index];setVotes(v);if(seat+1===names.length)finishVotes(v);else{setSeat(s=>s+1);setPhase("handoff");}};
+ if(phase==="question")return <Stage label={`ВОПРОС ${card+1}/${size}`} title={current.prompt} detail={kind==="flag"?"Сначала прочитайте вслух. Голосуем тайно.":"Не обсуждайте варианты, пока не открылись все ответы."}><Btn onClick={()=>{setSeat(0);setVotes([]);setPhase("handoff");}}>Голосовать <EyeOff size={19}/></Btn><Btn secondary onClick={nextCard}>Пропустить вопрос</Btn></Stage>;
+ if(phase==="handoff")return <Handoff name={names[seat]} index={seat} total={names.length} onNext={()=>setPhase("vote")}/>;
+ if(phase==="vote")return <Stage label={`ГОЛОС ${seat+1}/${names.length}`} title={current.prompt}><PlayerBadge name={names[seat]} index={seat}/><div className="tg-vote">{current.choices.map((choice,i)=><button type="button" className="tg-secondary fg-choice" data-flag={kind==="flag"?i:undefined} key={i} onClick={()=>vote(i)}>{choice}</button>)}</div><Btn secondary onClick={()=>vote(-1)}>Пропустить голос</Btn></Stage>;
+ if(phase==="result"){
+  const tally=flagVotes(votes),sync=syncRound(votes);
+  const title=kind==="flag"?(Math.max(tally.red,tally.green,tally.beige)===names.length?"Единогласно!":"Мнения разделились!"):(sync.max===names.length?"Все на одной волне!":sync.max>1?`Совпало у ${sync.max} игроков!`:"Без совпадений, но это нормально.");
+  return <Stage label={`РАЗБОР · ${card+1}/${size}`} title={title} detail={current.prompt}>
+   <div className="fg-tally">{current.choices.map((choice,i)=>{const n=kind==="flag"?[tally.red,tally.green,tally.beige][i]:sync.counts[i];return <div className="fg-tally-row" key={i}><span>{choice}</span><strong>{n}</strong><div><i style={{width:`${(n/names.length)*100}%`}}/></div></div>})}</div>
+   {kind==="flag"?<p>{`Пропусков: ${tally.skip}. `}Кто хочет — может объяснить свой выбор. Имена голосовавших не раскрываются.</p>:<div className="tg-score-list">{names.map((name,i)=><div key={name}><PlayerBadge name={name} index={i}/><strong>{votes[i]<0?"Пропуск":current.choices[votes[i]]} · +{sync.points[i]}</strong></div>)}</div>}
+   <Btn onClick={nextCard}>{card+1===size?"Итоги партии":"Следующий вопрос"} <ArrowRight size={19}/></Btn>
+  </Stage>;
+ }
+ return <Stage label="ПАРТИЯ ЗАКОНЧЕНА" title={kind==="flag"?"Вот что думает компания":"Волна поймана!"} detail={`Сыграно вопросов: ${recap.total}. Единогласных ответов: ${recap.unanimous}.`}>
+  {kind==="flag"?<div className="fg-poll-totals"><span>🚩 <b>{recap.red}</b></span><span>💚 <b>{recap.green}</b></span><span>⬜ <b>{recap.beige}</b></span></div>:<ScoreList names={names} scores={scores}/>}
+  {stories.length>0&&<details className="tg-panel tg-rules"><summary>Вспомнить ответы</summary>{stories.map((s,i)=><div key={i} className="fg-story"><b>{s.prompt}</b><p>{s.text}</p></div>)}</details>}
+  <Btn onClick={replay}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков и режим</Btn>
+ </Stage>;
+}
+function Identity({names,mood,rounds,duration,start,stop,returnSetup}:SharedProps){
+ type Phase="handoff"|"secret"|"play"|"judge"|"result"|"recap";
+ const [deck,setDeck]=useState<IdentityCard[]>(()=>freshDeck(identityGroups,mood)),[turn,setTurn]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[scores,setScores]=useState(()=>names.map(()=>0)),[deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[lastWin,setLastWin]=useState(false),[history,setHistory]=useState<{seat:number;word:string;win:boolean}[]>([]);
+ const seat=turn%names.length,total=Math.min(deck.length,names.length*rounds),word=deck[turn];const commitRef=useRef(false);
+ useEffect(()=>{if(deadline===null)return;const tick=()=>{const remaining=deadline-Date.now();setLeft(Math.max(0,Math.ceil(remaining/1000)));if(remaining<=0){setDeadline(null);setPhase("judge");}};tick();const id=window.setInterval(tick,100);document.addEventListener("visibilitychange",tick);return()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);}},[deadline]);
+ const reset=()=>{let next=freshDeck(identityGroups,mood);if(next.length>1&&next[0][0]===deck[0][0])[next[0],next[1]]=[next[1],next[0]];setDeck(next);setTurn(0);setScores(names.map(()=>0));setHistory([]);setDeadline(null);commitRef.current=false;setPhase("handoff");start();};
+ const score=(guessed:boolean)=>{if(commitRef.current)return;commitRef.current=true;const win=guessed&&deadline!==null&&Date.now()<deadline;setDeadline(null);setLastWin(win);setScores(s=>identityScore(s,seat,win));setHistory(h=>[...h,{seat,word:word[0],win}]);setPhase("result");};
+ if(phase==="handoff")return <Stage label={`ХОД ${turn+1}/${total}`} title="Угадывающий, отвернись!" detail="Телефон берёт любой другой игрок. Не подсказывайте ответ."><PlayerBadge name={names[seat]} index={seat}/><Btn onClick={()=>setPhase("secret")}><Eye size={19}/> Остальные готовы посмотреть</Btn><Btn secondary onClick={()=>{setDeadline(null);score(false);}}>Пропустить ход</Btn></Stage>;
+ if(phase==="secret")return <Stage label="КАРТОЧКА · НЕ ПОКАЗЫВАЙ УГАДЫВАЮЩЕМУ" title={word[0]} detail={`Категория: ${word[1]}. Остальные запомните ответ.`}><Btn onClick={()=>{setLeft(duration);setDeadline(Date.now()+duration*1000);setPhase("play");}}><EyeOff size={19}/> Скрыть слово и начать</Btn></Stage>;
+ if(phase==="play")return <Stage label={`ХОД ${turn+1}/${total}`} title="Задавай вопросы «да» или «нет»" detail="Угадай свою карточку, пока не вышло время."><PlayerBadge name={names[seat]} index={seat}/><div className="tg-timer" data-hot={left<=5} aria-label="Осталось времени"><Timer size={20}/>{left} с</div><Btn onClick={()=>score(true)}><Check size={19}/> Угадал!</Btn><Btn secondary onClick={()=>score(false)}>Сдаюсь / пропустить</Btn></Stage>;
+ if(phase==="judge")return <Stage label="ВРЕМЯ ВЫШЛО" title="Открываем ответ"><Btn onClick={()=>score(false)}>Показать карточку</Btn></Stage>;
+ if(phase==="result")return <Stage label={lastWin?"УГАДАНО · +1":"ОТВЕТ"} title={word[0]} detail={lastWin?`${names[seat]} получает балл!`:"Ничего страшного, следующий ход."}><ScoreList names={names} scores={scores}/><Btn onClick={()=>{if(turn+1>=total){setPhase("recap");stop();}else{commitRef.current=false;setTurn(t=>t+1);setPhase("handoff");}}}>{turn+1>=total?"Финальные итоги":"Следующий игрок"} <ArrowRight size={19}/></Btn></Stage>;
+ return <Stage label="ПАРТИЯ ЗАКОНЧЕНА" title="Кто лучший детектив?" detail={`Угадано ${history.filter(x=>x.win).length} из ${history.length} карточек.`}><ScoreList names={names} scores={scores}/><details className="tg-panel tg-rules"><summary>Вспомнить карточки</summary>{history.map((h,i)=><div key={i} className="fg-story"><b>{names[h.seat]}</b><p>{h.word} · {h.win?"Угадал":"Не угадал"}</p></div>)}</details><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков и режим</Btn></Stage>;
+}
+export default function FreshGames({game,onBack}:{game:FreshGame;onBack:()=>void}){
+ const [names,setNames]=useState<string[]>(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>("party"),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
+ const title=meta[game];const valid=validFreshNames(names);const maxRounds=Math.max(1,Math.min(3,Math.floor((mood==="mix"?30:10)/names.length)));
+ const dialog=useRef<HTMLDialogElement>(null);
+ const start=()=>setRunning(true),stop=()=>setRunning(false),returnSetup=()=>{setRunning(false);setRoster(null);};
+ const begin=()=>{if(!valid)return;try{localStorage.setItem(rosterKey,JSON.stringify(valid))}catch{}setRounds(r=>Math.min(r,maxRounds));setRoster(valid);start()};
+ const props=roster?{names:roster,mood,rounds:game==="identity"?Math.min(rounds,maxRounds):count,duration,start,stop,returnSetup}:null;
+ return <section className="tg-root fg-root" aria-label={title.title}><header className="tg-header"><button type="button" onClick={()=>running?dialog.current?.showModal():onBack()} aria-label="Назад"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[mood]}</span></header>
+  <dialog ref={dialog} className="fg-exit" onCancel={e=>{e.preventDefault();dialog.current?.close();}} aria-label="Выйти из партии"><div className="tg-dialog"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><Btn onClick={()=>dialog.current?.close()}>Продолжить игру</Btn><Btn secondary onClick={onBack}>Выйти в каталог</Btn></div></dialog>
+  <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 2–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={import.meta.env.BASE_URL+`tusnya/games/${game}.webp`} alt="" width={76} height={76}/></div><p>{title.sub}</p></div>
+  {!props?<><section className="tg-panel fg-rules"><p>{title.rules}</p></section><Players names={names} setNames={setNames}/><details className="tg-panel tg-rules"><summary>Настроение и настройки · {trendingMoodLabels[mood]}</summary><MoodCards value={mood} onChange={setMood}/>{game==="identity"?<><div className="tg-label">Время на игрока</div><div className="tg-options">{[30,45,60].map(n=><button type="button" key={n} aria-pressed={duration===n} onClick={()=>setDuration(n)}>{n} с</button>)}</div><div className="tg-label">Кругов по компании</div><div className="tg-options">{[1,2,3].filter(n=>n<=maxRounds).map(n=><button type="button" key={n} aria-pressed={Math.min(rounds,maxRounds)===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></>:<><div className="tg-label">Вопросов за игру</div><div className="tg-options">{[3,5,10].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n}</button>)}</div></>}</details><div className="fg-start"><Btn onClick={begin} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></div></>:game==="identity"?<Identity {...props}/>:<PollGame kind={game} {...props}/>}
+ </section>;
+}

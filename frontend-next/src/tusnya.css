@@ -205,3 +205,17 @@
 .tusnya-pregame-title h1{font-size:clamp(23px,6.6vw,32px);line-height:1.04;margin:0 0 6px;letter-spacing:-.04em}
 .tusnya-pregame-title p{font-size:13px;color:var(--muted);line-height:1.4;margin:0}
 .tusnya-pregame .tusnya-play{margin-top:0;position:sticky;bottom:max(9px,env(safe-area-inset-bottom),var(--prism-tg-bottom,0px));z-index:3}
+
+/* Browse by game format; keep the twelve old and three new titles findable. */
+.tusnya-filters{margin:18px 0 16px;padding:0;border:0;min-width:0}
+.tusnya-filters legend{margin:0 0 8px;color:#ffcbab;font-size:13px;font-weight:750}
+.tusnya-filter-list{display:flex;flex-wrap:wrap;gap:7px}
+.tusnya-filter-list>button{padding:9px 13px;min-height:43px;background:#ffe4d00a;border:1px solid #ffc19730;color:#f5dbce;border-radius:20px;font-size:12px;font-weight:720;cursor:pointer}
+.tusnya-filter-list>button[aria-pressed=true]{border-color:#ffb479;color:#381a1e;background:linear-gradient(130deg,#ffca89,#fa8757)}
+.tusnya-catalog-group{margin:19px 0 25px}
+.tusnya-catalog-group .tusnya-section-heading{margin-bottom:9px}
+.tusnya-catalog-group .tusnya-section-heading h3{margin:0;font-size:19px;letter-spacing:-.03em}
+.tusnya-catalog-group .tusnya-party-grid{margin-top:0;gap:10px}
+.tusnya-catalog-group .tusnya-game-tile:last-child{grid-column:auto}
+.tusnya-catalog-group .tusnya-game-tile:last-child .tusnya-tile-arrow{display:grid}
+@media(max-width:350px){.tusnya-filter-list{gap:5px}.tusnya-filter-list>button{padding:8px 10px;font-size:11px}}

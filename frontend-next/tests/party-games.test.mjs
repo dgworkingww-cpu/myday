@@ -77,3 +77,18 @@ test("all modes have at least ten unique cards per game, and adult is only expli
  const adult=new Set(moodSpyPlaces("spicy").map(p=>p[0]));
  assert.ok(moodSpyPlaces("mix").every(p=>!adult.has(p[0])));
 });
+
+test("v6 adds fresh prompts to all mood banks and keeps mixed age gate",async()=>{
+ const {moodPrompts,moodSpyPlaces}=await import("../src/games/party-data.ts");
+ const expected={charades:86,who:66,truth:46,dare:46,five:46,alias:56,never:46,lie:46};
+ for(const [kind,count] of Object.entries(expected)){
+  assert.equal(moodPrompts(kind,"party").length,count);
+  assert.equal(moodPrompts(kind,"smart").length,13);
+  assert.equal(moodPrompts(kind,"spicy").length,13);
+  assert.equal(moodPrompts(kind,"mix").length,count+13);
+ }
+ assert.equal(moodSpyPlaces("party").length,28);
+ assert.equal(moodSpyPlaces("smart").length,12);
+ assert.equal(moodSpyPlaces("spicy").length,12);
+ assert.equal(moodSpyPlaces("memes").length,14);
+});

@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {freshDeck,flagGroups,syncGroups,identityGroups,flagVotes,syncRound,identityScore,validFreshNames} from '../src/games/fresh-data.ts';
+const moods=["party","memes","smart","spicy"];
+test("three original decks have 40 different cards, ten per explicit mood and no spicy in mix",()=>{
+ for(const bank of [flagGroups,syncGroups,identityGroups]){
+  const all=moods.flatMap(m=>bank[m]);
+  assert.equal(all.length,40);assert.equal(new Set(all.map(JSON.stringify)).size,40);
+  for(const mood of moods){const deck=freshDeck(bank,mood);assert.equal(deck.length,10);assert.ok(deck.every(x=>bank[mood].includes(x)));}
+  const mix=freshDeck(bank,"mix");assert.equal(mix.length,30);assert.ok(!mix.some(x=>bank.spicy.includes(x)));
+ }
+ for(const card of Object.values(syncGroups).flat()){assert.equal(card.choices.length,3);assert.equal(new Set(card.choices).size,3)}
+ const identity=Object.values(identityGroups).flat();assert.equal(new Set(identity.map(x=>x[0])).size,identity.length);
+});
+test("flag results aggregate all votes including skip, no player names",()=>{
+ assert.deepEqual(flagVotes([0,2,1,-1,0,1]),{red:2,green:2,beige:1,skip:1});
+});
+test("synchronization scores one point per OTHER matching player, never penalizes skip or creates a compatibility metric",()=>{
+ assert.deepEqual(syncRound([0,0,2,-1]),{counts:[2,0,1],points:[1,1,0,0],total:3,max:2});
+ assert.deepEqual(syncRound([1,1,1]),{counts:[0,3,0],points:[2,2,2],total:3,max:3});
+ assert.deepEqual(syncRound([-1,-1]),{counts:[0,0,0],points:[0,0],total:0,max:0});
+});
+test("identity points only to correct guesser, never deduct and no duplicate names",()=>{
+ assert.deepEqual(identityScore([0,1,0],2,true),[0,1,1]);assert.deepEqual(identityScore([0,1,0],2,false),[0,1,0]);
+ assert.equal(validFreshNames(["Дима","дима"]),null);assert.equal(validFreshNames(["  ","Вася"]),null);
+ assert.deepEqual(validFreshNames([" Дима ","Вася"]),["Дима","Вася"]);
+});

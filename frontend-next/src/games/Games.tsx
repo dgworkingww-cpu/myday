@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Clock3, Flag, Gamepad2, RotateCcw, Sparkles, Trophy, Users, X, Radio } from "lucide-react";
 import Online from "./Online";
+import PlayerBoard from "./PlayerBoard";
 import PrivateMedia from "./PrivateMedia";
 import {gameKey,isTusnya} from "./game-brand";
 import { ClueArt } from "./ClueArt";
@@ -84,7 +85,7 @@ export default function Games(){
  function start(){
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":"party";
-  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v5":"party-inline-2026",isTusnya()?localMood:undefined));
+  setGame(newGame(mode,teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v6":"party-inline-2026",isTusnya()?localMood:undefined));
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
@@ -147,14 +148,18 @@ export default function Games(){
   dispatch({type:"answer",selection:i,correct:clue.answer,now:Date.now(),id:turn.id,player:turn.player,skip});
  };
  const max=phase==="finalStake"?finalMax(game):turn?auctionMax(game,turn.id):100;
- const scoreStrip=<div className="game-score-strip" aria-label="Счёт команд">{game.teams.map((team,i)=><div className="game-score" data-current={player===team&&phase!=="end"} key={i}>
+ const scoreStrip=isTusnya()?<PlayerBoard label="Счёт команд" ended={phase==="end"} context={String(turn?.id??phase)}
+  players={game.teams.map((team,i)=>({...team,
+   status:team!==player?undefined:phase==="clue"||phase==="finalClue"?"Отвечает":phase==="board"||phase==="special"||phase==="finalStake"?"Ход":turn?.outcome==="correct"?"Верно":undefined,
+   delta:phase==="end"?game.finalLog[i]?.delta:team!==player?undefined:turn?.outcome==="correct"?turn.stake:turn?.outcome==="wrong"?-turn.stake:undefined,
+  }))}/>:<div className="game-score-strip" aria-label="Счёт команд">{game.teams.map((team,i)=><div className="game-score" data-current={player===team&&phase!=="end"} key={i}>
   <span>{team.name}</span><strong>{team.score<0?"−"+Math.abs(team.score):team.score}</strong></div>)}</div>;
  const answered=phase==="result";
  if(phase==="end"){
   const highest=Math.max(...game.teams.map(t=>t.score));
   const winners=game.teams.filter(t=>t.score===highest);
   return <div className="games-zone">{back}<section className="game-card game-end">
-   <div className="game-medal"><Trophy size={26} aria-hidden="true"/></div><div className="game-kicker">ПАРТИЯ ОКОНЧЕНА</div>
+   <div className={"game-medal"+(isTusnya()?" tusnya-winner-mark":"")}><Trophy size={26} aria-hidden="true"/></div><div className="game-kicker">ПАРТИЯ ОКОНЧЕНА</div>
    {title(game.mode==="solo"?"Твой результат":winners.length>1?"Ничья":winners[0].name+" побеждает")}
    {scoreStrip}
    {game.mode==="solo"&&<p>Верных ответов: {game.found} из {CLUE_COUNT} до финала.</p>}
@@ -204,7 +209,8 @@ export default function Games(){
       onClick={()=>answer(i)}><span className="game-letter" aria-hidden="true">{keyHint[index]}</span><strong>{clue.choices[i]}</strong>
       {answered&&i===clue.answer?<Check size={18} aria-hidden="true"/>:answered&&i===turn.selection?<X size={18} aria-hidden="true"/>:null}</button>)}
    </div>
-   {answered?<><div className="game-explanation" role="status"><strong>{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}</div>
+   {answered?<><div className={"game-explanation"+(isTusnya()?" tusnya-feedback":"")} role="status" data-tusnya-result={isTusnya()?turn.outcome==="correct"?"right":turn.outcome==="wrong"?"miss":undefined:undefined}>
+    <strong className={isTusnya()?"tusnya-feedback-label":undefined}>{isTusnya()&&(turn.outcome==="correct"?<Check size={17} aria-hidden="true"/>:turn.outcome==="wrong"?<X size={17} aria-hidden="true"/>:turn.outcome==="timeout"?<Clock3 size={17} aria-hidden="true"/>:null)}{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}</div>
     <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button></>:
     final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
     <button type="button" className="game-plain" disabled={turn.reading} onClick={()=>answer(null,true)}>Пропустить</button>}
