@@ -97,7 +97,7 @@ Deno.serve(async(req)=>{
     const options=parseArenaRules(data.rules);
     // Old clients never create rooms with mechanics they cannot render.
     const {twists,typed,...compatible}=options;
-    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:studio?(tusnya?16 as const:14 as const):party?6 as const:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:studio?(tusnya?(data.editorialEdition===true?16 as const:15 as const):14 as const):party?6 as const:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?(remix?chooseRemixSeed([...crypto.getRandomValues(new Uint32Array(18))],rules as ArenaRules,recent):crypto.getRandomValues(new Uint32Array(1))[0]):undefined;
@@ -123,6 +123,7 @@ Deno.serve(async(req)=>{
    const rows:Row[]=await r.json();const current=rows[0];
    if(!current||current.state.phase==="closed"||(current.state.app==="tusnya")!==tusnya)return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
    if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
+   if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=16&&data.editorialEdition!==true)return json({error:"Эта комната с новыми настройками вопросов. Закрой и заново открой ТУСНЮ.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=3&&data.mediaEdition!==true)return json({error:"Эта комната с музыкой и видео. Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=6&&data.partyRoom!==true)return json({error:"Это комната «Туса без душноты». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);

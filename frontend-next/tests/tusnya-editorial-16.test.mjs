@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {arenaDeck,arenaSetupError,editorial16Available,tusnyaEditorial16Count,tusnyaEditorial16Counts} from '../../supabase/functions/myday-svoyak/arena.ts';
 import {parseArenaRules} from '../../supabase/functions/myday-svoyak/rules.ts';
@@ -56,4 +57,12 @@ test('local v4 mood pins deck and old local editions remain unchanged',()=>{
   assert.deepEqual(restore(old),old);assert.equal(localDeck(old).groups.length,6);
  }
  assert.ok(Object.values(partyEditorial16).flat().length>=150);
+});
+
+test('current client opts into editorial catalog; stale clients retain v15',()=>{
+ const front=readFileSync(new URL('../src/games/Online.tsx',import.meta.url),'utf8');
+ const server=readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');
+ assert.match(front,/editorialEdition:isTusnya\(\)/);
+ assert.match(server,/data\.editorialEdition===true\?16 as const:15 as const/);
+ assert.match(server,/>=16&&data\.editorialEdition!==true/);
 });
