@@ -3,8 +3,9 @@ import {getTelegramInitData} from "../platform/telegram";
 export const gameNames={svoyak:"Свояк",flag:"Красный флаг",sync:"На одной волне",who:"Кто из нас?",spy:"Шпион",imposter:"Самозванец"} as const;
 export type HubGame=keyof typeof gameNames;
 export type HubRole="player"|"observer";
-export type HubMood="party"|"memes"|"smart"|"holiday"|"mix";
+export type HubMood="party"|"memes"|"smart"|"holiday"|"mix"|"spicy";
 export type HubView={code:string;rev:number;phase:"lobby"|"vote"|"selected"|"playing"|"closed";role:HubRole;me?:string;host?:string;max:number;players:{seat:string;name:string;score:number;ready:boolean;host:boolean}[];observerCount:number;now:number;available:HubGame[];implemented:HubGame[];
+ adultHidden?:boolean;adult?:{own:boolean;consented:number;total:number;allowed:boolean;active:boolean;stopped:boolean};
  poll?:{id:number;options:HubGame[];deadline:number;voted:number;ownVote?:HubGame;counts?:Partial<Record<HubGame,number>>};
  selected?:{game:HubGame;counts:Partial<Record<HubGame,number>>};
  svoyak?:(Omit<OnlineState,"ownWager"|"ownFinal"> & {ownWager?:number|null;ownFinal?:boolean;match:number});
@@ -20,7 +21,7 @@ export function writeHubCache(key:string,code:string){try{if(code)localStorage.s
 export function acceptHubRoom(previous:HubView|null,next:HubView,expected?:string){if(expected&&next.code!==expected||previous&&previous.code===next.code&&previous.rev>next.rev)return previous;return next;}
 export const requestHub:HubTransport=async(action,data,signal)=>{
  const config=window.MYDAY_CONFIG;if(!config?.supabaseUrl||!config.supabaseAnonKey)throw Error("Сервер лобби пока недоступен.");
- const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData()}),signal,cache:"no-store"});
+ const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),adultProtocol:1}),signal,cache:"no-store"});
  const reply=await res.json().catch(()=>({})) as HubReply;
  if(!res.ok&&!reply.error)reply.error="Не удалось связаться с лобби.";
  if(!reply.room&&!reply.left&&!reply.error)throw Error("Сервер не ответил.");return reply;

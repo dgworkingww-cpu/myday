@@ -1,6 +1,6 @@
 import {launchSvoyak,mutateSvoyak} from "./svoyak-adapter.ts";
 import {applyParty,createParty,readCreate,type PartyError,type PartyRoom} from "../tusnya-party/engine.ts";
-import {attachTrustedMatch,completeTrustedMatch,hostActor,HubError,type HubRoom} from "./engine.ts";
+import {attachTrustedMatch,completeTrustedMatch,hostActor,adultAllowed,activeAdult,canReadAdult,HubError,type HubRoom} from "./engine.ts";
 export const implementedGameAdapters=["flag","sync","who","spy","imposter","svoyak"] as const;
 export type ImplementedGame=typeof implementedGameAdapters[number];
 export const gameActions=new Set(["launch","gameVote","gameReveal","gameNext","gameFinish","svoyakAction"]);
@@ -14,10 +14,10 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
  if(action==="launch"){
   if(old.phase!=="selected"||!old.selected)return fail("BAD_PHASE","Сначала выберите игру голосованием.");
   const game=old.selected.game;if(game==="svoyak")return launchSvoyak(old,d,now,random);if(!allowed(game))return fail("ADAPTER_PENDING","Эта игра ещё не подключена к общему лобби.",422);
-  if(d.mood==="spicy")return fail("SPICY_CONSENT","Горячий режим пока не подключён к общему лобби.",403);
-  const options=safeParty(()=>readCreate({game,mood:d.mood,total:d.total,max:old.players.length,name:old.players[0].name}));
+  if(d.mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);
+  const options=safeParty(()=>readCreate({game,mood:d.mood,total:d.total,max:old.players.length,name:old.players[0].name,acceptedSpicy:d.mood==="spicy"&&adultAllowed(old)}));
   let child=safeParty(()=>createParty(old.players[0].actor,options,random));
-  for(const p of old.players.slice(1)){child=safeParty(()=>applyParty(child,p.actor,{action:"join",name:p.name},now,random));child=safeParty(()=>applyParty(child,p.actor,{action:"ready",ready:true},now,random));}
+  for(const p of old.players.slice(1)){child=safeParty(()=>applyParty(child,p.actor,{action:"join",name:p.name,acceptedSpicy:d.mood==="spicy"&&adultAllowed(old)},now,random));child=safeParty(()=>applyParty(child,p.actor,{action:"ready",ready:true},now,random));}
   child=safeParty(()=>applyParty(child,child.players[0].actor,{action:"start"},now,random));
   // Stable hub seat order, authenticated actors, no second join. The child
   // lives atomically inside the same CAS row; selecting twice cannot create
@@ -25,6 +25,7 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
   const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);
   next.active!.party=child;if(d.matchProtocol===2)next.active!.matchProtocol=2;return next;
  }
+ if(activeAdult(old)&&(d.adultProtocol!==1||!canReadAdult(old,actor)))return fail("SPICY_CONSENT","Согласие 18+ необходимо для продолжения.",403);
  if(old.active?.svoyak)return mutateSvoyak(old,actor,action,d,now);
  const current=old.active?.party;if(old.phase!=="playing"||!current)return fail("BAD_PHASE","Нет активной игры.");
  // V2 rooms explicitly opt in at launch. Old active rooms and old clients
@@ -51,7 +52,7 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
  const next=structuredClone(old);next.active!.party=child;return next;
 }
 export function adapterView(room:HubRoom,actor:string){
- const child=room.active?.party;if(room.phase!=="playing"||!child||!allowed(child.game))return;
+ const child=room.active?.party;if(room.phase!=="playing"||!child||!allowed(child.game)||activeAdult(room)&&!canReadAdult(room,actor))return;
  const player=child.players.findIndex(p=>p.actor===actor),result=child.phase==="reveal"?child.result:undefined;
  const secretGame=child.game==="spy"||child.game==="imposter",card=child.card;
  const active=child.phase==="vote"||child.phase==="discuss";

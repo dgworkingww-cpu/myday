@@ -5,7 +5,7 @@ import { apply,authSeat,create,view, type Action,type Room } from "./engine.ts";
 import { DECK } from "./deck.ts";
 import { deckFor } from "./packs.ts";
 import { parseRules,parseArenaRules,type ArenaRules } from "./rules.ts";
-import { arenaDeck,arenaSetupError,arenaBankCount,chooseRemixSeed,studioBankCount,studioCounts,studioFinalCount,tusnyaStudioBankCount,tusnyaStudioCounts,tusnyaEditorial16Count,tusnyaEditorial16Counts,tusnyaEditorial17Count,tusnyaEditorial17Counts,tusnyaEditorial18Count,tusnyaEditorial18Counts,tusnyaEditorial19Count,tusnyaEditorial19Counts,tusnyaEditorial20Count,tusnyaEditorial20Counts,tusnyaEditorial21Count,tusnyaEditorial21Counts,tusnyaEditorial22Count,tusnyaEditorial22Counts,tusnyaEditorial23Count,tusnyaEditorial23Counts,tusnyaEditorial24Count,tusnyaEditorial24Counts,tusnyaEditorial25Count,tusnyaEditorial25Counts,tusnyaEditorial26Count,tusnyaEditorial26Counts } from "./arena.ts";
+import { arenaDeck,arenaSetupError,arenaBankCount,chooseRemixSeed,studioBankCount,studioCounts,studioFinalCount,tusnyaStudioBankCount,tusnyaStudioCounts,tusnyaEditorial16Count,tusnyaEditorial16Counts,tusnyaEditorial17Count,tusnyaEditorial17Counts,tusnyaEditorial18Count,tusnyaEditorial18Counts,tusnyaEditorial19Count,tusnyaEditorial19Counts,tusnyaEditorial20Count,tusnyaEditorial20Counts,tusnyaEditorial21Count,tusnyaEditorial21Counts,tusnyaEditorial22Count,tusnyaEditorial22Counts,tusnyaEditorial23Count,tusnyaEditorial23Counts,tusnyaEditorial24Count,tusnyaEditorial24Counts,tusnyaEditorial25Count,tusnyaEditorial25Counts,tusnyaEditorial26Count,tusnyaEditorial26Counts,tusnyaEditorial27Count,tusnyaEditorial27Counts } from "./arena.ts";
 
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store"};
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
@@ -50,7 +50,7 @@ Deno.serve(async(req)=>{
   if(!base||!key||!Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim())return json({ok:false},503);
   try{
    const r=await fetch(base+"/rest/v1/myday_svoyak_rooms?select=rev&limit=0",{headers:{apikey:key},signal:AbortSignal.timeout(5000)});
-   return json({ok:r.ok,version:5,catalog:26,mydayCatalog:14,finals:studioFinalCount,questions:arenaBankCount,currentPool:tusnyaEditorial26Count,formats:tusnyaEditorial26Counts,mydayCurrentPool:studioBankCount,mydayFormats:studioCounts},r.ok?200:503);
+   return json({ok:r.ok,version:5,catalog:27,mydayCatalog:14,finals:studioFinalCount,questions:arenaBankCount,currentPool:tusnyaEditorial27Count,formats:tusnyaEditorial27Counts,mydayCurrentPool:studioBankCount,mydayFormats:studioCounts},r.ok?200:503);
   }catch{return json({ok:false},503);}
  }
  if(req.method!=="POST")return json({error:"Доступен только POST."},405);
@@ -95,13 +95,13 @@ Deno.serve(async(req)=>{
    const max=typeof data.max==="number"&&[2,3,4].includes(data.max)?data.max:4;
    for(let i=0;i<5;i++){
     const arena=data.format==="arena";
-    if(tusnya&&typeof data.editorialRevision==="number"&&data.editorialRevision>26)return json({error:"Эта версия банка ещё не поддерживается.",code:"UPDATE_REQUIRED"},409);
+    if(tusnya&&typeof data.editorialRevision==="number"&&data.editorialRevision>27)return json({error:"Эта версия банка ещё не поддерживается.",code:"UPDATE_REQUIRED"},409);
     const options=parseArenaRules(data.rules);
     // Old clients never create rooms with mechanics they cannot render.
     const {twists,typed,...compatible}=options;
-    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:studio?(tusnya?(data.editorialRevision===26?26 as const:data.editorialRevision===25?25 as const:data.editorialRevision===24?24 as const:data.editorialRevision===23?23 as const:data.editorialRevision===22?22 as const:data.editorialRevision===21?21 as const:data.editorialRevision===20?20 as const:data.editorialRevision===19?19 as const:data.editorialRevision===18?18 as const:data.editorialRevision===17?17 as const:data.editorialEdition===true?16 as const:15 as const):14 as const):party?6 as const:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
-    if(tusnya&&(data.editorialRevision===24||data.editorialRevision===25||data.editorialRevision===26)&&options.context24&&options.pack!==({adult:"dark",memes:"stream",smart:"classic",party:"mix",mix:"mix",holiday:"mix"} as const)[options.context24])return json({error:"Выбери согласованный режим вопросов.",code:"NOT_ENOUGH_THEMES"},422);
-    if(tusnya&&(data.editorialRevision===24||data.editorialRevision===25||data.editorialRevision===26)&&options.pack==="dark"&&data.acceptedSpicy!==true)return json({error:"Подтверди режим 18+.",code:"SPICY_CONSENT"},403);
+    const rules=arena?{...compatible,...(data.hybridArt===true?{artwork:true as const,twists,typed}:{}),...(data.partyEdition===true?{variety:true as const,catalog:studio?(tusnya?(data.editorialRevision===27?27 as const:data.editorialRevision===26?26 as const:data.editorialRevision===25?25 as const:data.editorialRevision===24?24 as const:data.editorialRevision===23?23 as const:data.editorialRevision===22?22 as const:data.editorialRevision===21?21 as const:data.editorialRevision===20?20 as const:data.editorialRevision===19?19 as const:data.editorialRevision===18?18 as const:data.editorialRevision===17?17 as const:data.editorialEdition===true?16 as const:15 as const):14 as const):party?6 as const:renew?5 as const:youth?4 as const:remix?3 as const:2 as const}:{})}:data.rules===undefined?undefined:parseRules(data.rules);
+    if(tusnya&&(data.editorialRevision===24||data.editorialRevision===25||data.editorialRevision===26||data.editorialRevision===27)&&options.context24&&options.pack!==({adult:"dark",memes:"stream",smart:"classic",party:"mix",mix:"mix",holiday:"mix"} as const)[options.context24])return json({error:"Выбери согласованный режим вопросов.",code:"NOT_ENOUGH_THEMES"},422);
+    if(tusnya&&(data.editorialRevision===24||data.editorialRevision===25||data.editorialRevision===26||data.editorialRevision===27)&&options.pack==="dark"&&data.acceptedSpicy!==true)return json({error:"Подтверди режим 18+.",code:"SPICY_CONSENT"},403);
     const issue=arena?arenaSetupError(rules as ArenaRules):undefined;
     if(issue)return json({error:issue,code:"NOT_ENOUGH_THEMES"},422);
     const seed=arena?(remix?chooseRemixSeed([...crypto.getRandomValues(new Uint32Array(18))],rules as ArenaRules,recent):crypto.getRandomValues(new Uint32Array(1))[0]):undefined;
@@ -132,7 +132,7 @@ Deno.serve(async(req)=>{
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=16&&data.editorialEdition!==true)return json({error:"Эта комната с новыми настройками вопросов. Закрой и заново открой ТУСНЮ.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=3&&data.mediaEdition!==true)return json({error:"Эта комната с музыкой и видео. Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=6&&data.partyRoom!==true)return json({error:"Это комната «Туса без душноты». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
-   if(action==="join"&&tusnya&&(roomCatalog===21||roomCatalog===22||roomCatalog===23||roomCatalog===24||roomCatalog===25||roomCatalog===26)&&current.state.rules?.pack==="dark"&&authSeat(current.state,actor)<0&&data.acceptedSpicy!==true)return json({error:"Эта комната 18+. Подтверди, что согласен на взрослые вопросы.",code:"SPICY_CONSENT"},403);
+   if(action==="join"&&tusnya&&(roomCatalog===21||roomCatalog===22||roomCatalog===23||roomCatalog===24||roomCatalog===25||roomCatalog===26||roomCatalog===27)&&current.state.rules?.pack==="dark"&&authSeat(current.state,actor)<0&&data.acceptedSpicy!==true)return json({error:"Эта комната 18+. Подтверди, что согласен на взрослые вопросы.",code:"SPICY_CONSENT"},403);
    if(action!=="join"&&authSeat(current.state,actor)<0)return json({error:"Сначала войди по коду.",code:"NOT_JOINED"},403);
    // Derive scores and answer rights from the server state. Only the matching
    // revision can commit; competing clients re-read the winner before proceeding.

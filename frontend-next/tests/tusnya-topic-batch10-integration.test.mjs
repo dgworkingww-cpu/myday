@@ -11,7 +11,7 @@ import {TOPICS,validateCatalog,eligibleCards,selectTopicDeck} from '../src/games
 import {passesEditorialThreshold} from '../src/games/topics-v15/party-topic-editorial.ts';
 import {topicSelection,initialTopicDraft} from '../src/games/topic-constructor-model.ts';
 import {saveFeedbackChoice,clearGameFeedback} from '../src/games/card-feedback-storage.ts';
-const all=[...LOCAL_TOPIC_V16,...NEVER_TOPIC_V15], approved=[...b7,...b8,...b9,...b10], added=all.filter(c=>/^b(?:0[789]|10)-/.test(c.id));
+const all=[...LOCAL_TOPIC_V16,...NEVER_TOPIC_V15].filter(c=>!/^b1[12]-/.test(c.id)), approved=[...b7,...b8,...b9,...b10], added=all.filter(c=>/^b(?:0[789]|10)-/.test(c.id));
 const old=all.filter(c=>!/^b(?:0[789]|10)-/.test(c.id));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 test('canonical four candidate batches add exactly 666 eligible local payloads, no quiz or held-out rows',()=>{

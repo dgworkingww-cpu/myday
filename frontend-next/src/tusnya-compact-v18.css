@@ -1,0 +1,66 @@
+/* V18: keep the current decision/action in the first mobile viewport.
+   Scoped to TUSNYA; no changes to MyDay or score / timer state. */
+:root[data-tusnya=true] .tusnya-shell:not([data-section=home]) {padding-inline:max(12px,env(safe-area-inset-left),var(--prism-tg-left,0px)) max(12px,env(safe-area-inset-right),var(--prism-tg-right,0px))}
+:root[data-tusnya=true] .games-zone .game-back{min-height:44px;padding-inline:8px;display:inline-flex;align-items:center}
+:root[data-tusnya=true] .tusnya-shell .games-zone{gap:7px}
+:root[data-tusnya=true] .tusnya-shell .game-question{padding:12px;gap:8px;border-radius:22px}
+:root[data-tusnya=true] .tusnya-shell .game-question h2{font-size:clamp(20px,5.6vw,27px);line-height:1.18}
+:root[data-tusnya=true] .game-question-top>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+:root[data-tusnya=true] .game-question-top>div:first-child>.game-kicker,:root[data-tusnya=true] .game-question-top>div:first-child>.studio-eyebrow{flex-basis:100%}
+:root[data-tusnya=true] .tusnya-shell .game-question .game-choices{gap:6px}
+:root[data-tusnya=true] .tusnya-shell .game-question .game-choices[data-compact-options=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-tusnya=true] .tusnya-shell .game-question .game-choices button{min-height:48px;border-radius:12px;padding:8px;gap:6px}
+:root[data-tusnya=true] .game-question .game-choices button>strong{font-size:14px;min-width:0;overflow-wrap:anywhere}
+:root[data-tusnya=true] .game-question .game-letter{width:24px;min-width:24px;height:24px;flex-shrink:0}
+:root[data-tusnya=true] .tusnya-shell .game-question .question-voice-btn,:root[data-tusnya=true] .tusnya-shell .game-question .question-voice-options summary{min-height:44px}
+:root[data-tusnya=true] .tusnya-shell .game-question .game-clue-media{display:grid;gap:5px;margin:0}
+:root[data-tusnya=true] .game-question .game-clue-media .game-note{font-size:12px;line-height:1.32}
+:root[data-tusnya=true] .tusnya-shell .game-question .game-clue-media .game-ghost{min-height:44px}
+:root[data-tusnya=true] .game-question .mm16-clue{padding:8px;gap:6px;border-radius:16px}
+:root[data-tusnya=true] .game-question .mm17-head{grid-template-columns:34px minmax(0,1fr) auto;gap:7px}
+:root[data-tusnya=true] .game-question .mm17-icon{width:34px;height:34px;border-radius:10px}
+:root[data-tusnya=true] .game-question .mm17-icon svg{width:19px;height:19px}
+:root[data-tusnya=true] .game-question .mm16-photo,:root[data-tusnya=true] .game-question .mm16-clue video{aspect-ratio:16/9;max-height:clamp(140px,40vw,185px)}
+:root[data-tusnya=true] .game-question .mm16-wave{height:56px}
+:root[data-tusnya=true] .game-question .mm16-clue button{min-height:44px;padding:7px}
+:root[data-tusnya=true] .game-question .mm17-time{margin-top:-2px}
+:root[data-tusnya=true] .game-question .mm16-skip{border-top:0;justify-self:end;padding-inline:10px}
+:root[data-tusnya=true] .game-question .mm17-caption{min-height:0}
+:root[data-tusnya=true] .online-game .arena-rounds li{display:flex;justify-content:center;align-items:center;gap:4px;min-height:30px;padding:4px}
+:root[data-tusnya=true] .online-game .arena-rounds li span{height:auto}
+:root[data-tusnya=true] .online-game .arena-rounds li[data-done=true]::after{display:none}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"avatar name score";min-block-size:44px;padding:6px;gap:4px;align-items:center}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-avatar{align-self:center;width:22px;height:22px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-cues{min-height:0;gap:2px 4px;flex-wrap:wrap}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-tally{min-block-size:0;display:grid;justify-items:end;gap:3px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-tally>strong{font-size:15px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .sv-score-space{display:none}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-name{font-size:12px}
+:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-cue{font-size:10px}
+:root[data-tusnya=true] .online-game .studio-stage{padding:5px 8px;min-height:30px}
+:root[data-tusnya=true] .online-game .tusnya-answer-steps{margin:0}
+:root[data-tusnya=true] .online-game .tusnya-answer-steps li{min-height:24px;padding:3px}
+:root[data-tusnya=true] .online-game .sv-answer-cue{min-height:28px;padding:2px 0}
+:root[data-tusnya=true] .online-game .game-buzz-slot{min-height:67px;margin:0}
+:root[data-tusnya=true] .online-game .game-buzz-slot>.online-buzzer{min-height:67px}
+/* Reserve the buzzer footprint across phases to avoid a fast repeat tap hitting an answer. */
+:root[data-tusnya=true] .game-question .arena-written input{font-size:16px;scroll-margin:20px}
+:root[data-tusnya=true] .tusnya-shell :is(.pg-header,.tg-header,.np-root>header,.ev-root>header,.po-head){min-height:44px}
+:root[data-tusnya=true] .tusnya-shell :is(.pg-header,.tg-header,.np-root>header,.ev-root>header,.po-head)>button{min-width:44px;min-height:44px}
+:root[data-tusnya=true] .tusnya-shell .np-root{padding-top:0;gap:9px}
+:root[data-tusnya=true] .tusnya-shell .tg-content{display:grid;gap:8px}
+:root[data-tusnya=true] .tusnya-shell .tg-root{gap:8px}
+:root[data-tusnya=true] .tusnya-shell .pg-root:not([data-phase=setup]) .pg-status{margin-block:4px 8px}
+@media(min-width:600px){:root[data-tusnya=true] .game-question .mm16-photo,:root[data-tusnya=true] .game-question .mm16-clue video{max-height:270px}}
+@media(max-width:350px){:root[data-tusnya=true] .tusnya-shell .game-question{padding:9px}:root[data-tusnya=true] .game-question .game-choices button>strong{font-size:13px}:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player{grid-template-columns:18px minmax(0,1fr) auto;padding:5px;gap:3px}:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-avatar{width:18px;height:18px;font-size:9px}:root[data-tusnya=true] .tusnya-players[data-sv-compact] .tusnya-player-tally>strong{font-size:13px}}
+.v18-private-exit{width:min(calc(100vw - 32px),360px);padding:20px;border:1px solid #ffc39c70;border-radius:22px;background:#412331;color:#fff4e8}
+.v18-private-exit::backdrop{background:#180b15d9}
+.v18-private-exit h2{margin:0 0 8px;font-size:23px}
+.v18-private-exit p{margin:0 0 14px;line-height:1.4}
+.v18-private-exit button{width:100%;margin-top:7px}
+/* The online question already has an announced stage. Remove only redundant
+   visual guidance after media opens; preserve replay/skip/voice and all gates. */
+:root[data-tusnya=true] .online-game .mm16-clue[data-kind=image][data-gate=true] .mm16-actions{display:none}
+:root[data-tusnya=true] .online-game .mm16-clue[data-kind=image][data-gate=true] .mm17-caption,
+:root[data-tusnya=true] .online-game .sv-answer-cue{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-tusnya=true] .online-game .v18-buzz-locked{min-height:67px;display:flex;justify-content:center;align-items:center;gap:7px;color:#edbda5;border:1px dashed #ffc69240;border-radius:14px;font-size:13px;font-weight:650;pointer-events:none;box-sizing:border-box}

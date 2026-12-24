@@ -21,7 +21,7 @@ export default function PrivateMedia({onBack}:{onBack:()=>void}){
  const [tracks,setTracks]=useState<Track[]>([]),[rejected,setRejected]=useState(0),[mode,setMode]=useState<Mode>("random"),[authorized,setAuthorized]=useState(false);
  const [rounds,setRounds]=useState<Round[]>([]),[index,setIndex]=useState(0),[picked,setPicked]=useState<number|null>(null),[score,setScore]=useState(0);
  const [media,setMedia]=useState<PublicMedia|null>(null),[ready,setReady]=useState(false),[error,setError]=useState(""),[attempt,setAttempt]=useState(0);
- const fileInput=useRef<HTMLInputElement>(null),answerLock=useRef(false),skipLock=useRef(false);
+ const fileInput=useRef<HTMLInputElement>(null),answerLock=useRef(false),skipLock=useRef(false),exitDialog=useRef<HTMLDialogElement>(null);
  const round=rounds[index],ended=rounds.length>0&&index>=rounds.length;
  function reset(){setRounds([]);setIndex(0);setPicked(null);setScore(0);setAuthorized(false);}
  function start(){if(!authorized||tracks.length<2)return;setRounds(makePrivateRound(tracks,mode));setIndex(0);setPicked(null);setScore(0);setAttempt(0);}
@@ -51,7 +51,7 @@ export default function PrivateMedia({onBack}:{onBack:()=>void}){
  },[round,attempt,authorized]);
  function answer(id:number){if(answerLock.current||picked!==null||!round||!ready)return;answerLock.current=true;setPicked(id);if(id===round.track.id)setScore(s=>s+100);}
  function next(){if(skipLock.current)return;skipLock.current=true;setIndex(i=>i+1);setPicked(null);setAttempt(0);}
- const back=<button type="button" className="game-back" onClick={onBack}><ArrowLeft size={17}/>К играм</button>;
+ const back=<><button type="button" className="game-back" onClick={()=>tracks.length&&!ended?exitDialog.current?.showModal():onBack()}><ArrowLeft size={17}/>К «Свояку»</button><dialog ref={exitDialog} className="v18-private-exit" aria-label="Выйти из медиараунда?"><h2>Выйти из медиараунда?</h2><p>Выбранные файлы и текущий счёт не сохранятся.</p><button type="button" autoFocus className="game-primary" onClick={()=>exitDialog.current?.close()}>Продолжить</button><button type="button" className="game-ghost" onClick={onBack}>Выйти</button></dialog></>;
  if(!rounds.length)return <section className="games-zone private-media-zone">{back}<article className="game-card">
   <div className="game-kicker"><LockKeyhole size={15}/> ТОЛЬКО НА ТВОЁМ УСТРОЙСТВЕ</div><h2>Свой медиараунд</h2>
   <p>Выбери свои треки и видео. Сыграем на одном телефоне: файлы не отправляются в сеть и не сохраняются после выхода.</p>
