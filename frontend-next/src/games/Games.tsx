@@ -1,3 +1,4 @@
+import {useRosterState,useEveningRoster} from "./EveningRosterContext";
 import SvoyakLocalPreferences from "./SvoyakLocalPreferences";
 import QuickCardFeedback from "./QuickCardFeedback";
 import {readQuickFeedback, readQuickHistory, recordQuickSeen} from "./quick-deck-history";
@@ -45,15 +46,16 @@ const specialMeta={
 };
 
 export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:string;nightMood?:Mood;onCatalog?:()=>void}={}){
+ const locked=useEveningRoster();
  const [incomingCode,setIncomingCode]=useState(inviteCode);
  const [game,setGame]=useState<Game|null>(()=>nightMood?null:initial());
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private"|"visual">(()=>isTusnya()&&incomingCode?"online":"lobby");
  const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
  const [mood,setMood]=useState<Mood>(nightMood??(isTusnya()?defaultTusnyaMood():"party"));
  const [themes24,setThemes24]=useState<string[]>([]); const [consent24,setConsent24]=useState(nightMood==="spicy");
- const [company,setCompany]=useState(()=>rosterForGame(2,2));
- const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
- const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
+ const [company,setCompany]=useRosterState(()=>rosterForGame(2,2));
+ const [size,setSize]=useState(()=>isTusnya()?Math.min(4,locked?.length??readCompany()?.length??2):2);
+ const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(locked??rosterForGame(2,2),Math.min(4,locked?.length??readCompany()?.length??2)):namesDefault);
  const [timer,setTimer]=useState(true);
  const [answerSeconds,setAnswerSeconds]=useState(30);
  const [now,setNow]=useState(Date.now);
@@ -114,8 +116,8 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
  },[phase,game?.active,turn?.id,game?.finalIndex]);
 
  const validCompany=!isTusnya()||mode!=="party"||!!normalizeCompany(company)&&teamNames.slice(0,size).every(n=>n.trim())&&new Set(teamNames.slice(0,size).map(n=>n.trim().slice(0,22).toLocaleLowerCase("ru"))).size===size;
- function updateCompany(names:string[],teamCount=size){const next=[...names];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
- function changeSize(n:number){setSize(n);if(isTusnya())updateCompany(company,n);}
+ function updateCompany(names:readonly string[],teamCount=size){if(locked&&teamCount>locked.length)return;const next=[...(locked??names)];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
+ function changeSize(n:number){if(locked&&n>locked.length)return;setSize(n);if(isTusnya())updateCompany(company,n);}
  function start(){
   if(!validCompany||(isTusnya()&&(!validThemes24(moodContext24(mood),themes24,6)||mood==="spicy"&&!consent24)))return;
   if(isTusnya()&&mode==="party")saveCompany(company);
@@ -128,7 +130,7 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=locked??readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>{isTusnya()?"К «Свояку»":"К играм"}</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -162,13 +164,13 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
   <section className="game-card">
    <div className="game-kicker">НАСТРОЙКА ПАРТИИ</div>{title("Как играем?")}
    <div className="game-modes" role="group" aria-label="Режим">
-    <button type="button" disabled={!!nightMood} aria-pressed={mode==="solo"} onClick={()=>setMode("solo")}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
+    <button type="button" disabled={!!nightMood} aria-pressed={mode==="solo"} onClick={()=>{if(!locked)setMode("solo");}}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
     <button type="button" aria-pressed={mode==="party"} onClick={()=>setMode("party")}><Users size={20} aria-hidden="true"/><strong>Компания</strong><small>На одном телефоне</small></button>
    </div>
    {mode==="party"&&<div className="game-teams">
-    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>changeSize(n)}>{n}</button>)}</div></fieldset>
+    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} disabled={!!locked&&n>locked.length} onClick={()=>changeSize(n)}>{n}</button>)}</div></fieldset>
     {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
-    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
+    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} readOnly={!!locked&&company.length===size} onChange={e=>{if(locked&&company.length===size)return;const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(!locked&&isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
    </div>}
    {isTusnya()&&!nightMood&&<MoodCards confirmAdult={false} value={mood} onChange={m=>{setMood(m);setThemes24([]);setConsent24(false);}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>}
    {isTusnya()&&<Themes24 context={moodContext24(mood)} selected={themes24} set={setThemes24} required={6}/>}

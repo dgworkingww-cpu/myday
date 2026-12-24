@@ -1,3 +1,4 @@
+import {useRosterState,useEveningRoster} from "./EveningRosterContext";
 import {markGameLaunched,defaultTusnyaMood,tusnyaGameArt} from "./catalog-preferences";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
@@ -52,9 +53,10 @@ function Handoff({name,index,total,onNext,detail="Остальные, отвер
  return <Stage scene="handoff" sceneKey={String(index)} label={`ИГРОК ${index+1} ИЗ ${total}`} title="Передай телефон" detail={detail}><PlayerBadge name={name} index={index} status="Твой ход" active/><div className="tg-private tg-card-back" aria-hidden="true"><div className="tg-card-glyph"><EyeOff size={36}/><small>СЕКРЕТНО</small></div></div><Btn onClick={onNext}><Eye size={18}/> Мне можно смотреть</Btn></Stage>;
 }
 function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
+ const locked=useEveningRoster();
  return <section className="tg-panel"><div className="tg-label"><Users size={17}/> Игроки <span>{names.length}/10</span></div>
-  {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} onChange={e=>setNames(names.map((x,j)=>j===i?e.target.value:x))}/>{names.length>2&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
-  {names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
+  {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} readOnly={!!locked} onChange={e=>{if(!locked)setNames(names.map((x,j)=>j===i?e.target.value:x));}}/>{!locked&&names.length>2&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
+  {!locked&&names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
   {!(validFreshNames(names)?normalizeCompany(names):null)&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
  </section>;
 }
@@ -119,7 +121,7 @@ function Identity({names,mood,rounds,duration,start,stop,returnSetup,topics}:Sha
  return <Stage scene="recap" label="ПАРТИЯ ЗАКОНЧЕНА" title="Кто лучший детектив?" detail={`Угадано ${history.filter(x=>x.win).length} из ${history.length} карточек.`}><SummaryHero icon="🏆" title="Финальное табло" detail="Итоговые очки за угаданные карточки"/><ScoreList names={names} scores={scores}/><details className="tg-panel tg-rules"><summary>Вспомнить карточки</summary>{history.map((h,i)=><div key={i} className="fg-story"><b>{names[h.seat]}</b><p>{h.word} · {h.win?"Угадал":"Не угадал"}</p></div>)}</details><Btn onClick={reset}><RotateCcw size={19}/> {topics?"Новая подборка":"Реванш"}</Btn><Btn secondary onClick={returnSetup}>Изменить игроков и режим</Btn></Stage>;
 }
 export default function FreshGames({game,onBack,nightMood}:{game:FreshGame;onBack:()=>void;nightMood?:Mood}){
- const [names,setNames]=useState<string[]>(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
+ const [names,setNames]=useRosterState(namesFromStorage),[roster,setRoster]=useState<string[]|null>(null),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[count,setCount]=useState(5),[rounds,setRounds]=useState(1),[duration,setDuration]=useState(45),[running,setRunning]=useState(false);
  const [constructorMode,setConstructorMode]=useState(false);const [topics,setTopics]=useState<readonly TopicCard[]|undefined>();const strict=constructorMode&&!nightMood;
  useQuickFeedbackRevision();const title=meta[game];const valid=(validFreshNames(names)?normalizeCompany(names):null);const prompts=game==="flag"?freshDeck(flagGroups,mood,()=>.5):game==="sync"?freshDeck(syncGroups,mood,()=>.5).map(c=>c.prompt):freshDeck(identityGroups,mood,()=>.5).map(c=>c[0]);const available=quickDeckStats(game,prompts).available,minimum=game==="identity"?names.length:1,maxRounds=Math.min(3,Math.floor(available/names.length));
  const dialog=useRef<HTMLDialogElement>(null);

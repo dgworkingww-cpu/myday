@@ -1,3 +1,4 @@
+import {useRosterState,useEveningRoster} from "./EveningRosterContext";
 import {quickDeck,recordQuickSeen,quickDeckStats} from "./quick-deck-history";
 import {QuickDeckNotice,QuickTurnReview,useQuickFeedbackRevision} from "./QuickCardFeedback";
 import {quickPairKey} from "./quick-pair-key";
@@ -38,10 +39,11 @@ function Handoff({name,index,total,onNext,detail="Остальные, отвер
  return <Stage scene="handoff" sceneKey={String(index)} label={`ИГРОК ${index+1} ИЗ ${total}`} title={`Телефон к ${name}`} detail={detail}><PlayerToken name={name} index={index} status="Твой ход" active/><div className="tg-private tg-card-back" aria-hidden="true"><div className="tg-card-glyph"><EyeOff size={36}/><small>СЕКРЕТНО</small></div></div><Btn onClick={onNext}><Eye size={18}/> Мне можно смотреть</Btn></Stage>;
 }
 function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
+ const locked=useEveningRoster();
  const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  return <section className="tg-panel"><div className="tg-label"><Users size={17}/> Игроки <span>{names.length}/10</span></div>
-  {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} onChange={e=>setNames(names.map((x,j)=>j===i?e.target.value:x))}/>{names.length>3&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
-  {names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
+  {names.map((n,i)=><div className="tg-name" key={i}><span className="tg-roster-avatar" style={{"--tg-player":playerColor(i)} as React.CSSProperties} aria-hidden="true">{Array.from(n.trim())[0]?.toLocaleUpperCase("ru")||String(i+1)}</span><input aria-label={`Имя игрока ${i+1}`} maxLength={24} value={n} readOnly={!!locked} onChange={e=>{if(!locked)setNames(names.map((x,j)=>j===i?e.target.value:x));}}/>{!locked&&names.length>3&&<button type="button" aria-label={`Удалить игрока ${i+1}`} onClick={()=>setNames(names.filter((_,j)=>j!==i))}><X size={18}/></button>}</div>)}
+  {!locked&&names.length<10&&<Btn secondary onClick={()=>{setNames([...names,nextPlayerName(names)])}}>＋ Добавить игрока</Btn>}
   {!valid&&<p className="tg-error">Укажи уникальные непустые имена.</p>}
  </section>;
 }
@@ -115,7 +117,7 @@ function Wrong({names,mood,start,end,returnSetup,topics}:GameProps){
  return <Stage scene="recap" label="БЛИЦ ЗАКОНЧЕН" title="Кто мастер неправильных ответов?"><SummaryHero icon="🏆" title="Финальное табло" detail="Баллы за заведомо неверные ответы"/><ScoreList names={names} scores={scores}/><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
 export default function TrendingGames({game,onBack,mood="holiday",allowConstructor=true}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood;allowConstructor?:boolean}){
- const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
+ const [names,setNames]=useRosterState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
  const [constructorMode,setConstructorMode]=useState(false),[selected,setSelected]=useState<readonly TopicCard[]|undefined>();
  const custom=allowConstructor&&constructorMode;useQuickFeedbackRevision();
  const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"holiday";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
