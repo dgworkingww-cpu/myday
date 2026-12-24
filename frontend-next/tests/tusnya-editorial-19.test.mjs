@@ -36,5 +36,5 @@ test('local v7 restore and shuffled correct indices; API protocol remains versio
   const g=newGame("solo",["Игрок"],true,seed,30,"party-inline-v7",mood);assert.deepEqual(restore(g),g);const d=localDeck(g);assert.equal(d.groups.length,6);assert.deepEqual(localDeck(restore(g)),d);
   for(const group of d.groups){assert.equal(group.clues.length,5);for(const q of group.clues){assert.ok(q.choices[q.answer]);answers.add(q.answer);}}
  }assert.equal(answers.size,4);}
- const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:39/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);
+ const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:40/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);
 });

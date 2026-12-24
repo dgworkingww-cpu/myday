@@ -1,0 +1,454 @@
+{
+  "inventorySha256": "83c50410ac5b6880c0c13b6a235ab22660bf84637c269dbea23871652807eda6",
+  "inventoryAuditRows": 6018,
+  "rows": [
+    {
+      "id": "ordinary:charades:holiday:a7a4f08a9ea644d1b197",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "holiday",
+      "prompt": "Запутаться в мишуре",
+      "payload": "Запутаться в мишуре",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "970c3909236ebbbf81a4636322585b2bc3a7f804263f5586e6ce7d9d2dbf90b4",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:auction:memes:203eda7a7840a503cfa4",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "prompt": "Бытовые приборы, которым пора сочинить гимн после аэрогриля",
+      "payload": "Бытовые приборы, которым пора сочинить гимн после аэрогриля",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "f9e3e62fc241a5ff8ad5984670ed94ab78cb99b47ff1003002a586ec35f9f5a5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b02-wr-006",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "prompt": "Какой фрукт чистит один человек за новогодним столом, а пахнет весь подъезд?",
+      "payload": {
+        "id": "b02-wr-006",
+        "game": "wrong",
+        "prompt": "Какой фрукт чистит один человек за новогодним столом, а пахнет весь подъезд?",
+        "topics": [
+          "newYear",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Мандарин"
+      },
+      "topics": [
+        "newYear",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "04395d199fae339be118839f3b04b1fd2b545c06cfac8b431f5e2e05f39c38a3",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b11-sp-009",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "prompt": "Съёмка рекламного рилса про туалетный ёршик",
+      "payload": {
+        "id": "b11-sp-009",
+        "game": "spy",
+        "prompt": "Съёмка рекламного рилса про туалетный ёршик",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Ведущий",
+          "Оператор",
+          "Клиент",
+          "Стилист",
+          "Реквизитор",
+          "Монтажёр"
+        ]
+      },
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "3ac613455d2826af8e20b6fd0f4767c5997bed26b61b0c660d208e5f5c2c8df3",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b02-id-005",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "prompt": "Тамада на похоронах",
+      "payload": {
+        "id": "b02-id-005",
+        "game": "identity",
+        "prompt": "Тамада на похоронах",
+        "topics": [
+          "hardcore",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "hardcore",
+        "absurd"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "32aba67345a2146d5fdd3e9787b5630211d943fe7e195c16c8656ca0d190e0b3",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:identity:holiday:4e5acf182c07c7031f33",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "holiday",
+      "prompt": "Костюмер Деда Мороза",
+      "payload": [
+        "Костюмер Деда Мороза",
+        "Профессия"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "69da859a31ec08b4cf3d09ca0079900f3b17b7c814149bf84e91b078456454fd",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:smart:0b188a096da6861b64ef",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "prompt": "На рабочем созвоне робот-пылесос получил права администратора. Что он первым удалил?",
+      "payload": "На рабочем созвоне робот-пылесос получил права администратора. Что он первым удалил?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "e38682a813a792c6f3015e820b73444bbe7780220feb9ed16e994b2f01a014bc",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:holiday:0f2b95d100565d6ad3a4",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "holiday",
+      "prompt": "Дед Мороз оставил под ёлкой чек. Самая дорогая позиция не была подарком. Что там?",
+      "payload": "Дед Мороз оставил под ёлкой чек. Самая дорогая позиция не была подарком. Что там?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "e0c5978117359291d2be2b6695cd611d640f2b656ace75bdd670a90312a1cf04",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-co-012",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "prompt": "Подсудимый вызвал такси, ушёл танцевать и оставил друзьям оплачивать ожидание.",
+      "payload": {
+        "id": "b16-co-012",
+        "game": "court",
+        "prompt": "Подсудимый вызвал такси, ушёл танцевать и оставил друзьям оплачивать ожидание.",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "7a6d99bcd8cccf6d371916367664e628d4e9f890989d4c47de285162bb5977fe",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:never:holiday:2a02500c30cf79abd990",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "holiday",
+      "prompt": "Дарил на Новый год подарок, который изначально купил себе.",
+      "payload": "Дарил на Новый год подарок, который изначально купил себе.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "dc6bdd29a812f8e59dadb89622987982a9d6f2962d795963a72d81ebece0e05d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b06-ra-009",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "prompt": "Друг слил твой ответ в игре, чтобы спасти новичка от проигрыша. Насколько это предательство?",
+      "payload": {
+        "id": "b06-ra-009",
+        "game": "ranking",
+        "prompt": "Друг слил твой ответ в игре, чтобы спасти новичка от проигрыша. Насколько это предательство?",
+        "topics": [
+          "betrayal",
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "ceed1ae73169ae656ad5b30f2c28d9029de4639f7e4d1c83eccdeaf49f723295",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b15-da-024",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "prompt": "Озвучь, как герой оправдывается, когда секс-игрушка завибрировала в его рюкзаке в гостях.",
+      "payload": {
+        "id": "b15-da-024",
+        "game": "dare",
+        "prompt": "Озвучь, как герой оправдывается, когда секс-игрушка завибрировала в его рюкзаке в гостях.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "31096c9985457a5350cbf9b139b77cee89f7a925d69effec3b278286f4c97365",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:ranking:spicy:efcea053b10db93967f6",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "prompt": "Насколько неловко, если продавец секс-шопа — твой бывший, а ты пришёл с новым партнёром?",
+      "payload": "Насколько неловко, если продавец секс-шопа — твой бывший, а ты пришёл с новым партнёром?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d94b944f03650551cffb19f068f34405079ff963c7975ea94a8d24e8b713cf0d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:court:spicy:0596b6f8d793e59cd2df",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "prompt": "Подсудимый на свидании попросил поставить ему оценку за секс, потому что бывшая оставила три звезды.",
+      "payload": "Подсудимый на свидании попросил поставить ему оценку за секс, потому что бывшая оставила три звезды.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "b074c79593b44bccbe0842057baa545d1a98eddce5d1e2c5cc909ff4a5e00d81",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:truth:spicy:4f849337c273afdbab5e",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "spicy",
+      "prompt": "Какую фразу ты говорил перед сексом, а потом хотел удалить из памяти?",
+      "payload": "Какую фразу ты говорил перед сексом, а потом хотел удалить из памяти?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "12aa474c67418c1ac18fa349e6efac14b2a285b54cb32b97f30d2b566676abc9",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:five:smart:3065db8a9c97dc59c942",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "smart",
+      "prompt": "Назови три вещи, которыми можно измерить диван, если рулетка осталась дома.",
+      "payload": "Назови три вещи, которыми можно измерить диван, если рулетка осталась дома.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "859c896564f743f5b090ca78c4503e02c145bf98796d1a4396c1f17175696b13",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    }
+  ]
+}

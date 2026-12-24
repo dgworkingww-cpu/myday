@@ -1,0 +1,773 @@
+{
+  "cohorts": [
+    "Декабрьская лента: от котов до абсурда",
+    "Какие штуки придумали к Новому году"
+  ],
+  "proposalSha256": "6d3464fab26fc1d479e46ef7e42108dd961d4c1549d0a49a0c7196b4072a5bd4",
+  "gateSha256": "df3e1649672c479f0618ad1d9d191042d4a05a43eed30f7f907c70021c9f504f",
+  "rows": [
+    {
+      "id": "R1",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payload": {
+        "tier": 1,
+        "prompt": "В декабрьской ветке про кота зрители придумали «белость», «лысость» и перекраски. Как назывался базовый котомем?",
+        "format": "choice",
+        "answer": "Серость",
+        "correct": "Серость",
+        "choices": [
+          "Серость",
+          "Котость",
+          "Мэй-Мэй",
+          "Плаксик"
+        ],
+        "aliases": [
+          "Серость"
+        ],
+        "explanation": "Комментарии к декабрьскому TikTok с тегами greyness и grey cat обыгрывают название «Серость» и его варианты.",
+        "sourceDate": "2026-12-18",
+        "sources": [
+          {
+            "url": "https://www.tikwm.com/video/7720578067541822727.html",
+            "evidence": "Дата и ветка комментариев, зеркало метаданных TikTok"
+          },
+          {
+            "url": "https://telemoon.app/channel/memolodjiya/posts",
+            "evidence": "23 декабря, подборка о меме"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "1a605d4cbf07aa5a29fcf65c2386460089429800d3ea54a7be87226556657f52",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "18 Dec Tikwm KZ metadata plus 19 Dec белость and 18 Dec лысость actual comments, corroborated by curator 23 Dec #2699; no original clip or global ranking. Guessable choice for current meme audience.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R2",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payload": {
+        "tier": 2,
+        "prompt": "В декабре сеть роллов анонсировала шуточную лимитку из нежного филе с морковными нотками. Кого для неё якобы вылепили поставщики?",
+        "format": "choice",
+        "answer": "Снеговик",
+        "correct": "Снеговик",
+        "choices": [
+          "Снеговик",
+          "Олень",
+          "Пингвин",
+          "Щелкунчик"
+        ],
+        "aliases": [
+          "Снеговик"
+        ],
+        "explanation": "В своём посте 19 декабря сеть «Ёбидоёби» обыграла старый мем про мясо снеговика: это шутка, не настоящее меню.",
+        "sourceDate": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://telemoon.app/channel/yobiworld/posts",
+            "evidence": "19 декабря, первичный пост сети, зеркальная публикация; точные филе, морковь и лепка"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "54c6500048ac384e8a366cc90a65fec8a6124d25f7f68eee02778adb6c6ffd3e",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Dec19 brand's own archived #6879 text confirms fictional carrot-note snowman fillet and suppliers moulding it. Correctly calls old joke revival rather than new origin, no media. Distinct choice; tier2 fair.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R3",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payload": {
+        "tier": 3,
+        "prompt": "В декабрьском форсе комментарии превращали одно слово «okay» в триггер. Какое слово дописывали к нему?",
+        "format": "choice",
+        "answer": "Впитали",
+        "correct": "Впитали",
+        "choices": [
+          "Впитали",
+          "Поняли",
+          "Приняли",
+          "Осудили"
+        ],
+        "aliases": [
+          "Впитали"
+        ],
+        "explanation": "Декабрьские ветки TikTok содержат связку okay и «впитали». Не утверждаем, что установили первый ролик.",
+        "sourceDate": "2026-12-09",
+        "sources": [
+          {
+            "url": "https://www.tikwm.com/video/7717271358748527885.html",
+            "evidence": "Датированные комментарии с okay и впитали"
+          },
+          {
+            "url": "https://www.tikwm.com/video/7715528978282401032.html",
+            "evidence": "4 декабря, повтор того же формата/обсуждение"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "1aa9e0cc7b80f4098a220a33f44488861ff30e231e313f49f3e5b49ce8ff7bed",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 8,
+        "replay": 8
+      },
+      "weightedScore": 8.35,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Tikwm 9 Dec 7717271358748527885 comments explicitly pair okay and впитали; 4 Dec 7715528978282401032 repeats phrase and code joke. Textual comment metadata, not global trend.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R4",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payload": {
+        "tier": 4,
+        "prompt": "Джим Голд в декабрьском посте объяснял, почему ему удивительно быть мемом: он снимает контент о драмах. Как он сам иронично назвал этот формат?",
+        "format": "typed",
+        "answer": "Драмаслоп",
+        "correct": "Драмаслоп",
+        "choices": [
+          "Драмаслоп",
+          "Драмакринж",
+          "Драмалор",
+          "Драмашортс"
+        ],
+        "aliases": [
+          "драмаслоп",
+          "драма слоп",
+          "драма-слоп"
+        ],
+        "explanation": "19 декабря автор назвал свои ролики «драма слоп» в посте о том, что стал мемом в TikTok.",
+        "sourceDate": "2026-12-19",
+        "sources": [
+          {
+            "url": "https://telemoon.app/ru/channel/jimgold1/posts",
+            "evidence": "Собственный датированный пост автора с точной формулировкой"
+          },
+          {
+            "url": "https://telemoon.app/channel/memolodjiya/posts",
+            "evidence": "Независимый датированный обзор формата"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "1ee1ee9b7e9ccee43f248a9be6ad5263b11b51079fa868ef7b3e39ebb9369091",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "19 Dec Jim Gold archived own #4858 text exact and curator 20 Dec #2689 corroborates contextual format, not clip. Tier4 typed fair with alias spacing/hyphen. Choices should stay hidden in typed mode.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R5",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payload": {
+        "tier": 5,
+        "prompt": "Декабрьский мем «Я зол и разгневан» вернул рэп-баттл из спецэпизода «Санджея и Крейга» 2015 года. Какой реальный рэпер в нём озвучивал гостевую звезду?",
+        "format": "typed",
+        "answer": "Snoop Dogg",
+        "correct": "Snoop Dogg",
+        "choices": [
+          "Snoop Dogg",
+          "50 Cent",
+          "Eminem",
+          "Dr. Dre"
+        ],
+        "aliases": [
+          "snoop dogg",
+          "snoop",
+          "снуп дог",
+          "снуп догг",
+          "снупп дог"
+        ],
+        "explanation": "Декабрьские TikTok обсуждали мем. В серии Street Dogg участвовал Snoop Dogg, а исходный мультсериал и эпизод доступны в официальном каталоге. Вопрос о персонаже, без воспроизведения песни.",
+        "sourceDate": "2026-12-17",
+        "sources": [
+          {
+            "url": "https://tikwm.com/video/7720256138087795975.html",
+            "evidence": "17 декабря, реальные комментарии к мему (зеркало метаданных)"
+          },
+          {
+            "url": "https://telemoon.app/ru/channel/memolog111/posts",
+            "evidence": "Обзор устанавливает мультсериал Санджей и Крейг"
+          },
+          {
+            "url": "https://tv.apple.com/us/episode/street-dogg/umc.cmc.7ayh8bpdbi3hrn8cpd8wgrx6o?showId=umc.cmc.1k5qv8vz2a14evdrl50xu5mtb",
+            "evidence": "Официальная карточка серии: участие Snoop Dogg и рэп-баттл"
+          },
+          {
+            "url": "https://www.awn.com/news/snoop-dogg-gets-animated-sanjay-and-craig",
+            "evidence": "Индустриальный источник 2015: конкретная роль рэпера в эпизоде"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "96ea8b3e3779fe993192a57726e5791562817aadb3ebfa1a9f1d4d0fceb4a8f1",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Dec17 Tikwm BY dated text comments name cartoon; Dec18 curator #3075 names title/context; Apple official listing S2E17 2015 confirms rap battle and guest Snoop Dogg. AWN indexed report exact character; additional search-indexed YoHo episode description independently connects meme phrase to S2E17 without playing audio. Removed name giveaway; typed hard tier5, fair accepted aliases. No claim current original stream/lyrics.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H1",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payload": {
+        "tier": 1,
+        "prompt": "Бургер с этим салатом, бутерброд с этим салатом и даже салат с самим собой. Какой салат захватил декабрьское меню «Ёрша»?",
+        "format": "choice",
+        "answer": "Оливье",
+        "correct": "Оливье",
+        "choices": [
+          "Оливье",
+          "Винегрет",
+          "Крабовый",
+          "Шуба"
+        ],
+        "aliases": [
+          "Оливье"
+        ],
+        "explanation": "Ресторан представил специальное меню блюд с оливье, в том числе оливье с оливье.",
+        "sourceDate": "2026-12-20",
+        "sources": [
+          {
+            "url": "https://www.restoclub.ru/msk/place/jorsh-3/news/v-ershe-olive-vyshlo-iz-pod-kontrolja",
+            "evidence": "Пост ресторана о меню"
+          },
+          {
+            "url": "https://tvgram.ru/mediarussia/12668",
+            "evidence": "20 декабря, независимая публикация"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "55c9d65c89750a11f8ce4dd2bb0fa556001855839f65eab2b2d32049cc4553c0",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "TVGram 20 Dec text #12668 and restaurant search-indexed 21 Dec primary menu confirm all three dishes. Actual festive menu, not meme popularity. Choice tier1 accessible.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H2",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payload": {
+        "tier": 2,
+        "prompt": "К Новому году дизайнеры придумали банку с лифтом. Что он поднимает к горлышку вместо того, чтобы ловить вилкой?",
+        "format": "choice",
+        "answer": "Последний огурец",
+        "correct": "Последний огурец",
+        "choices": [
+          "Последний огурец",
+          "Мандарин",
+          "Вишню",
+          "Оливку"
+        ],
+        "aliases": [
+          "огурец",
+          "огурчик",
+          "последний огурец"
+        ],
+        "explanation": "«Перекрёсток» и Verlab придумали лифт для огурцов, чтобы удобно доставать последний огурец из банки.",
+        "sourceDate": "2026-12-18",
+        "sources": [
+          {
+            "url": "https://www.retail.ru/rbc/pressreleases/rassol-v-postel-verlab-i-perekryestok-pridumali-stolik-banku-i-lift-dlya-ogurtsov/",
+            "evidence": "18 декабря, пресс-релиз с точным действием и назначением"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "2f5318e48cb139ae1297a0f28994e46fafde5d3c478f96a5b1608f59aec8ee61",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 9,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.7,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Retail.ru opened Dec18 brand/design bureau press release explicitly describes lift for final pickle from jar. Funny real object, uniquely inferable, seasonal. No unsupported fire cabinet.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H3",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payload": {
+        "tier": 3,
+        "prompt": "В декабре придумали сервис «Шатай KPI»: он превращает офисную боль за весь год в рэп для корпоратива. Какой файл предлагают ему скормить?",
+        "format": "choice",
+        "answer": "Годовой Excel-отчёт",
+        "correct": "Годовой Excel-отчёт",
+        "choices": [
+          "Годовой Excel-отчёт",
+          "Список контактов",
+          "Презентацию в PowerPoint",
+          "Архив голосовых"
+        ],
+        "aliases": [
+          "excel",
+          "отчет excel",
+          "отчёт excel",
+          "таблицу excel",
+          "годовой Excel-отчёт"
+        ],
+        "explanation": "Сервис Mango Office предлагает загрузить годовую таблицу Excel или описать свои задачи текстом, чтобы сделать рэп.",
+        "sourceDate": "2026-12-17",
+        "sources": [
+          {
+            "url": "https://www.sostav.ru/publication/mango-office-zapustila-shataj-kpi-novogodnij-spetsproekt-kotoryj-prevrashchaet-itogi-goda-v-rep-89584.html",
+            "evidence": "17 декабря, интервью с представителем бренда и описание допустимых входных данных"
+          },
+          {
+            "url": "https://tvgram.ru/trendu/10790",
+            "evidence": "21 декабря, вторичная публикация"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "43332b2ca3cff397ea1a89fdd7f072f740f8b33e7fb8a8bdfcd7ea3b2b1fdd97",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Sostav Dec17 exact launch description and brand quote confirm Excel/report or typed duties; TVGram Dec21 supports. Question specifically file, choices distinct. No song/media claimed.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H4",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payload": {
+        "tier": 4,
+        "prompt": "«Вкусно — и точка» анонсировала набор для геймеров с мини-бургерами, которые можно поставить прямо на клавиатуру. Что коллекционировать?",
+        "format": "typed",
+        "answer": "Кейкапы",
+        "correct": "Кейкапы",
+        "choices": [
+          "Кейкапы",
+          "Клипсы",
+          "Свитчи",
+          "Амбушюры"
+        ],
+        "aliases": [
+          "кейкапы",
+          "кейкап",
+          "кей кап",
+          "кей капы",
+          "колпачок клавиши",
+          "колпачки клавиш",
+          "колпачки для клавиш",
+          "сменная клавиша",
+          "сменные клавиши",
+          "клавиша клавиатуры",
+          "клавиши клавиатуры"
+        ],
+        "explanation": "Сеть анонсировала 20 дизайнов сменных колпачков клавиш 8 декабря, а старт продаж назначила на 24 декабря.",
+        "sourceDate": "2026-12-23",
+        "sources": [
+          {
+            "url": "https://rb.ru/news/vkusno-i-tochka-vypustit-gejmerskij-super-boks-s-kejkapami-v-kollekcii-budet-predstavleno-20-dizajnov-klavish/",
+            "evidence": "Датированный репортаж об анонсе"
+          },
+          {
+            "url": "https://rozetked.me/news/49923-vo-vkusno-i-tochka-poyavitsya-geymerskiy-super-boks-s-kollekcionnymi-keykapami",
+            "evidence": "Второй источник, детали коллекции"
+          },
+          {
+            "url": "https://cybersport.metaratings.ru/news/vo-vkusno-i-tochka-24-dekabrya-poyavitsya-menyu-dlya-gejmerov-683524/",
+            "evidence": "23 декабря, подтверждение запуска на следующий день"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "442a951d0d3b425a4c80992f46ea39b859f65651485990d11a02af4a115558e3",
+      "scores": {
+        "reaction": 8,
+        "category": 8,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.25,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "RB Dec8 press-service report plus Rozetked confirms accessory designs and Dec24 launch; Dec23 Metaratings corroborates; Dec24 current curator post confirms release. Typed accepted synonyms now include keycaps/keyboard caps/replaceable keys. Seasonal category title not strictly memes, relevant holiday-period product.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H5",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payload": {
+        "tier": 5,
+        "prompt": "Под Новый год появился авторский ёлочный поросёнок в кепке по имени Madp1g. На псевдоним какого рэпера намекает название?",
+        "format": "typed",
+        "answer": "madk1d",
+        "correct": "madk1d",
+        "choices": [
+          "madk1d",
+          "BUSHIDO ZHO",
+          "Toxi$",
+          "Big Baby Tape"
+        ],
+        "aliases": [
+          "madk1d",
+          "madkid",
+          "мэдкид",
+          "медкид",
+          "мэд кид"
+        ],
+        "explanation": "Страница автора модели прямо связывает название Madp1g с madk1d и описывает крепление для ёлки. Это не лицензия на использование изображения.",
+        "sourceDate": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://bunnysplit.pro/a/bs4824090",
+            "evidence": "Первичная страница автора модели (личная лицензия печати, не распространения фото)"
+          },
+          {
+            "url": "https://tvgram.ru/trendu/10795",
+            "evidence": "21 декабря, публикация об ёлочных свинках-рэперах"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "dfe002b4395970e72a223081c7c19725a50d215412922c455e0897aa3004c78e",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "BunnySplit author page model title/tags associate Madp1g and artist, back ring for ornament; TVGram #10795 21 Dec corroborates design. No model or image distribution rights; text only.",
+      "releaseEligible": true
+    }
+  ],
+  "runtimeRows": {
+    "Декабрьская лента: от котов до абсурда": [
+      {
+        "tier": 1,
+        "q": {
+          "prompt": "В декабрьской ветке про кота зрители придумали «белость», «лысость» и перекраски. Как назывался базовый котомем?",
+          "explanation": "Комментарии к декабрьскому TikTok с тегами greyness и grey cat обыгрывают название «Серость» и его варианты.",
+          "aliases": [
+            "Серость"
+          ],
+          "choices": [
+            "Серость",
+            "Котость",
+            "Мэй-Мэй",
+            "Плаксик"
+          ],
+          "correct": 0,
+          "reference": "https://www.tikwm.com/video/7720578067541822727.html",
+          "source": "https://www.tikwm.com/video/7720578067541822727.html",
+          "typed": false
+        }
+      },
+      {
+        "tier": 2,
+        "q": {
+          "prompt": "В декабре сеть роллов анонсировала шуточную лимитку из нежного филе с морковными нотками. Кого для неё якобы вылепили поставщики?",
+          "explanation": "В своём посте 19 декабря сеть «Ёбидоёби» обыграла старый мем про мясо снеговика: это шутка, не настоящее меню.",
+          "aliases": [
+            "Снеговик"
+          ],
+          "choices": [
+            "Снеговик",
+            "Олень",
+            "Пингвин",
+            "Щелкунчик"
+          ],
+          "correct": 0,
+          "reference": "https://telemoon.app/channel/yobiworld/posts",
+          "source": "https://telemoon.app/channel/yobiworld/posts",
+          "typed": false
+        }
+      },
+      {
+        "tier": 3,
+        "q": {
+          "prompt": "В декабрьском форсе комментарии превращали одно слово «okay» в триггер. Какое слово дописывали к нему?",
+          "explanation": "Декабрьские ветки TikTok содержат связку okay и «впитали». Не утверждаем, что установили первый ролик.",
+          "aliases": [
+            "Впитали"
+          ],
+          "choices": [
+            "Впитали",
+            "Поняли",
+            "Приняли",
+            "Осудили"
+          ],
+          "correct": 0,
+          "reference": "https://www.tikwm.com/video/7717271358748527885.html",
+          "source": "https://www.tikwm.com/video/7717271358748527885.html",
+          "typed": false
+        }
+      },
+      {
+        "tier": 4,
+        "q": {
+          "prompt": "Джим Голд в декабрьском посте объяснял, почему ему удивительно быть мемом: он снимает контент о драмах. Как он сам иронично назвал этот формат?",
+          "explanation": "19 декабря автор назвал свои ролики «драма слоп» в посте о том, что стал мемом в TikTok.",
+          "aliases": [
+            "драмаслоп",
+            "драма слоп",
+            "драма-слоп"
+          ],
+          "choices": [
+            "Драмаслоп",
+            "Драмакринж",
+            "Драмалор",
+            "Драмашортс"
+          ],
+          "correct": 0,
+          "reference": "https://telemoon.app/ru/channel/jimgold1/posts",
+          "source": "https://telemoon.app/ru/channel/jimgold1/posts",
+          "typed": true
+        }
+      },
+      {
+        "tier": 5,
+        "q": {
+          "prompt": "Декабрьский мем «Я зол и разгневан» вернул рэп-баттл из спецэпизода «Санджея и Крейга» 2015 года. Какой реальный рэпер в нём озвучивал гостевую звезду?",
+          "explanation": "Декабрьские TikTok обсуждали мем. В серии Street Dogg участвовал Snoop Dogg, а исходный мультсериал и эпизод доступны в официальном каталоге. Вопрос о персонаже, без воспроизведения песни.",
+          "aliases": [
+            "snoop dogg",
+            "snoop",
+            "снуп дог",
+            "снуп догг",
+            "снупп дог"
+          ],
+          "choices": [
+            "Snoop Dogg",
+            "50 Cent",
+            "Eminem",
+            "Dr. Dre"
+          ],
+          "correct": 0,
+          "reference": "https://tikwm.com/video/7720256138087795975.html",
+          "source": "https://tikwm.com/video/7720256138087795975.html",
+          "typed": true
+        }
+      }
+    ],
+    "Какие штуки придумали к Новому году": [
+      {
+        "tier": 1,
+        "q": {
+          "prompt": "Бургер с этим салатом, бутерброд с этим салатом и даже салат с самим собой. Какой салат захватил декабрьское меню «Ёрша»?",
+          "explanation": "Ресторан представил специальное меню блюд с оливье, в том числе оливье с оливье.",
+          "aliases": [
+            "Оливье"
+          ],
+          "choices": [
+            "Оливье",
+            "Винегрет",
+            "Крабовый",
+            "Шуба"
+          ],
+          "correct": 0,
+          "reference": "https://www.restoclub.ru/msk/place/jorsh-3/news/v-ershe-olive-vyshlo-iz-pod-kontrolja",
+          "source": "https://www.restoclub.ru/msk/place/jorsh-3/news/v-ershe-olive-vyshlo-iz-pod-kontrolja",
+          "typed": false
+        }
+      },
+      {
+        "tier": 2,
+        "q": {
+          "prompt": "К Новому году дизайнеры придумали банку с лифтом. Что он поднимает к горлышку вместо того, чтобы ловить вилкой?",
+          "explanation": "«Перекрёсток» и Verlab придумали лифт для огурцов, чтобы удобно доставать последний огурец из банки.",
+          "aliases": [
+            "огурец",
+            "огурчик",
+            "последний огурец"
+          ],
+          "choices": [
+            "Последний огурец",
+            "Мандарин",
+            "Вишню",
+            "Оливку"
+          ],
+          "correct": 0,
+          "reference": "https://www.retail.ru/rbc/pressreleases/rassol-v-postel-verlab-i-perekryestok-pridumali-stolik-banku-i-lift-dlya-ogurtsov/",
+          "source": "https://www.retail.ru/rbc/pressreleases/rassol-v-postel-verlab-i-perekryestok-pridumali-stolik-banku-i-lift-dlya-ogurtsov/",
+          "typed": false
+        }
+      },
+      {
+        "tier": 3,
+        "q": {
+          "prompt": "В декабре придумали сервис «Шатай KPI»: он превращает офисную боль за весь год в рэп для корпоратива. Какой файл предлагают ему скормить?",
+          "explanation": "Сервис Mango Office предлагает загрузить годовую таблицу Excel или описать свои задачи текстом, чтобы сделать рэп.",
+          "aliases": [
+            "excel",
+            "отчет excel",
+            "отчёт excel",
+            "таблицу excel",
+            "годовой Excel-отчёт"
+          ],
+          "choices": [
+            "Годовой Excel-отчёт",
+            "Список контактов",
+            "Презентацию в PowerPoint",
+            "Архив голосовых"
+          ],
+          "correct": 0,
+          "reference": "https://www.sostav.ru/publication/mango-office-zapustila-shataj-kpi-novogodnij-spetsproekt-kotoryj-prevrashchaet-itogi-goda-v-rep-89584.html",
+          "source": "https://www.sostav.ru/publication/mango-office-zapustila-shataj-kpi-novogodnij-spetsproekt-kotoryj-prevrashchaet-itogi-goda-v-rep-89584.html",
+          "typed": false
+        }
+      },
+      {
+        "tier": 4,
+        "q": {
+          "prompt": "«Вкусно — и точка» анонсировала набор для геймеров с мини-бургерами, которые можно поставить прямо на клавиатуру. Что коллекционировать?",
+          "explanation": "Сеть анонсировала 20 дизайнов сменных колпачков клавиш 8 декабря, а старт продаж назначила на 24 декабря.",
+          "aliases": [
+            "кейкапы",
+            "кейкап",
+            "кей кап",
+            "кей капы",
+            "колпачок клавиши",
+            "колпачки клавиш",
+            "колпачки для клавиш",
+            "сменная клавиша",
+            "сменные клавиши",
+            "клавиша клавиатуры",
+            "клавиши клавиатуры"
+          ],
+          "choices": [
+            "Кейкапы",
+            "Клипсы",
+            "Свитчи",
+            "Амбушюры"
+          ],
+          "correct": 0,
+          "reference": "https://rb.ru/news/vkusno-i-tochka-vypustit-gejmerskij-super-boks-s-kejkapami-v-kollekcii-budet-predstavleno-20-dizajnov-klavish/",
+          "source": "https://rb.ru/news/vkusno-i-tochka-vypustit-gejmerskij-super-boks-s-kejkapami-v-kollekcii-budet-predstavleno-20-dizajnov-klavish/",
+          "typed": true
+        }
+      },
+      {
+        "tier": 5,
+        "q": {
+          "prompt": "Под Новый год появился авторский ёлочный поросёнок в кепке по имени Madp1g. На псевдоним какого рэпера намекает название?",
+          "explanation": "Страница автора модели прямо связывает название Madp1g с madk1d и описывает крепление для ёлки. Это не лицензия на использование изображения.",
+          "aliases": [
+            "madk1d",
+            "madkid",
+            "мэдкид",
+            "медкид",
+            "мэд кид"
+          ],
+          "choices": [
+            "madk1d",
+            "BUSHIDO ZHO",
+            "Toxi$",
+            "Big Baby Tape"
+          ],
+          "correct": 0,
+          "reference": "https://bunnysplit.pro/a/bs4824090",
+          "source": "https://bunnysplit.pro/a/bs4824090",
+          "typed": true
+        }
+      }
+    ]
+  },
+  "status": "candidate not deployed"
+}

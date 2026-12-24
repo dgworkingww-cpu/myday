@@ -19,7 +19,7 @@ export function parseRules(raw:unknown):Rules{
  };
 }
 
-export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39;context24?:"party"|"memes"|"smart"|"adult"|"holiday"|"mix";themes24?:string[]};
+export type ArenaRules=Rules & {size:3|4|5;topics:Topic[];artwork?:true;twists?:boolean;typed?:boolean;variety?:true;catalog?:1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40;context24?:"party"|"memes"|"smart"|"adult"|"holiday"|"mix";themes24?:string[]};
 export function parseArenaRules(raw:unknown,maxThemes=100):ArenaRules{
  const parsed=parseRules(raw);
  const r=(raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}) as Record<string,unknown>;
@@ -42,4 +42,4 @@ export const youthTopics:readonly Topic[]=["trend","tiktok","video","audio","hit
 
 export const partyTopics:readonly Topic[]=["holiday","trend","tiktok","video","audio","hits","gaming","dark","photo","culture"];
 
-export const editorialCanJoin=(catalog:number,revision:unknown):boolean=>catalog<17||(typeof revision==="number"&&Number.isInteger(revision)&&revision>=catalog&&revision<=39);
+export const editorialCanJoin=(catalog:number,revision:unknown):boolean=>catalog<17||(typeof revision==="number"&&Number.isInteger(revision)&&revision>=catalog&&revision<=40);
