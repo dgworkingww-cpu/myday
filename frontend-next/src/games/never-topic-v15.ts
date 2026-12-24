@@ -4,12 +4,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-001",
     "game": "never",
-    "intensity": 1,
+    "prompt": "Пытался разблокировать чужую машину, искренне считая её своей.",
     "topics": [
       "stupid",
       "humor"
     ],
-    "prompt": "Пытался разблокировать чужую машину, искренне считая её своей.",
+    "intensity": 1,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -22,12 +22,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-002",
     "game": "never",
-    "intensity": 2,
+    "prompt": "В серьёзном разговоре автоматически показал жест сикс-севен.",
     "topics": [
       "memes",
       "socialMedia"
     ],
-    "prompt": "В серьёзном разговоре автоматически показал жест сикс-севен.",
+    "intensity": 2,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -40,12 +40,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-003",
     "game": "never",
-    "intensity": 2,
+    "prompt": "Прятал вкусную часть праздничного стола до того, как пришли остальные.",
     "topics": [
       "newYear",
       "friendship"
     ],
-    "prompt": "Прятал вкусную часть праздничного стола до того, как пришли остальные.",
+    "intensity": 2,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -58,12 +58,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-004",
     "game": "never",
-    "intensity": 2,
+    "prompt": "Вошёл в рабочий созвон так, будто на нём ещё никого нет.",
     "topics": [
       "work",
       "cringe"
     ],
-    "prompt": "Вошёл в рабочий созвон так, будто на нём ещё никого нет.",
+    "intensity": 2,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -76,12 +76,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-005",
     "game": "never",
-    "intensity": 1,
+    "prompt": "Старательно оттягивал момент, когда надо было показать родителям дневник.",
     "topics": [
       "family",
       "childhood"
     ],
-    "prompt": "Старательно оттягивал момент, когда надо было показать родителям дневник.",
+    "intensity": 1,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -94,12 +94,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-006",
     "game": "never",
-    "intensity": 2,
+    "prompt": "Считал, что выгодно сэкономил на авто, пока не приехал в сервис.",
     "topics": [
       "cars",
       "money"
     ],
-    "prompt": "Считал, что выгодно сэкономил на авто, пока не приехал в сервис.",
+    "intensity": 2,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -112,12 +112,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-007",
     "game": "never",
-    "intensity": 3,
+    "prompt": "Начинал ревновать, а потом выяснялось, что вообще неправильно понял сообщение.",
     "topics": [
       "jealousy",
       "chats"
     ],
-    "prompt": "Начинал ревновать, а потом выяснялось, что вообще неправильно понял сообщение.",
+    "intensity": 3,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -130,12 +130,12 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-008",
     "game": "never",
-    "intensity": 3,
+    "prompt": "Понимал, что рассказал чужой секрет случайно, уже в середине предложения.",
     "topics": [
       "betrayal",
       "friendship"
     ],
-    "prompt": "Понимал, что рассказал чужой секрет случайно, уже в середине предложения.",
+    "intensity": 3,
     "adult": false,
     "quality": {
       "interest": 4,
@@ -148,13 +148,13 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-009",
     "game": "never",
-    "intensity": 4,
+    "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
     "topics": [
       "adult",
       "adultExes",
       "afterDark"
     ],
-    "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+    "intensity": 4,
     "adult": true,
     "quality": {
       "interest": 4,
@@ -167,13 +167,13 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-010",
     "game": "never",
-    "intensity": 4,
+    "prompt": "Пытался на кассе купить пошлый подарок с максимально серьёзным лицом.",
     "topics": [
       "adult",
       "bawdy",
       "awkwardConfession"
     ],
-    "prompt": "Пытался на кассе купить пошлый подарок с максимально серьёзным лицом.",
+    "intensity": 4,
     "adult": true,
     "quality": {
       "interest": 4,
@@ -186,13 +186,13 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-011",
     "game": "never",
-    "intensity": 5,
+    "prompt": "Слышал в самый романтичный момент звук, после которого весь настрой ушёл в жопу.",
     "topics": [
       "adult",
       "midnight",
       "dirtyHumor"
     ],
-    "prompt": "Слышал в самый романтичный момент звук, после которого весь настрой ушёл в жопу.",
+    "intensity": 5,
     "adult": true,
     "quality": {
       "interest": 4,
@@ -205,13 +205,13 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
   {
     "id": "t15-never-012",
     "game": "never",
-    "intensity": 4,
+    "prompt": "Ошибочно принимал неловкую ситуацию партнёра за намёк на измену.",
     "topics": [
       "adult",
       "adultJealousy",
       "adultCheating"
     ],
-    "prompt": "Ошибочно принимал неловкую ситуацию партнёра за намёк на измену.",
+    "intensity": 4,
     "adult": true,
     "quality": {
       "interest": 4,
@@ -1459,6 +1459,712 @@ export const NEVER_TOPIC_V15:readonly TopicCard[]=[
       "interest": 4,
       "originality": 5,
       "emotionalReaction": 5,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-002",
+    "game": "never",
+    "prompt": "Попадал в видеозвонок с фильтром, который не успевал отключить.",
+    "topics": [
+      "work",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-003",
+    "game": "never",
+    "prompt": "Забывал, какая дверь машины открывается изнутри.",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-004",
+    "game": "never",
+    "prompt": "Учил не тот билет и всё равно пытался повернуть разговор в его сторону.",
+    "topics": [
+      "students",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-005",
+    "game": "never",
+    "prompt": "Выбирал самый большой подарок под ёлкой не по имени, а на глаз.",
+    "topics": [
+      "newYear",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-006",
+    "game": "never",
+    "prompt": "Оплачивал подписку, чтобы потом ею не пользоваться из принципа.",
+    "topics": [
+      "money",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-007",
+    "game": "never",
+    "prompt": "Отправлял пустое голосовое и узнавал об этом только после ответа.",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-008",
+    "game": "never",
+    "prompt": "Подарил другу коробку от дорогого телефона с одной конфетой внутри.",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-009",
+    "game": "never",
+    "prompt": "Видел пустой коридор и сразу подумал, что это Бекрумс.",
+    "topics": [
+      "memes",
+      "socialMedia"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-010",
+    "game": "never",
+    "prompt": "Оправдывал перед родителями плохую причёску погодой.",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-011",
+    "game": "never",
+    "prompt": "Случайно становился героем истории, которую все пересказывали без моего участия.",
+    "topics": [
+      "secrets",
+      "reputation"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-013",
+    "game": "never",
+    "prompt": "Машинально здоровался с человеком, похожим на бывшего.",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-014",
+    "game": "never",
+    "prompt": "Не мог решить, считается ли чужой комплимент флиртом.",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-015",
+    "game": "never",
+    "prompt": "Сам додумывал обидную историю, а потом узнавал настоящий контекст.",
+    "topics": [
+      "jealousy",
+      "psychology"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-016",
+    "game": "never",
+    "prompt": "Пропускал знакомство из-за одной первой неудачной фразы.",
+    "topics": [
+      "redFlags",
+      "opinion"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-017",
+    "game": "never",
+    "prompt": "Соглашался на сделку в настолке и тут же жалел об этом.",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-018",
+    "game": "never",
+    "prompt": "Уезжал с тусовки вместе с человеком, которого до вечера не знал.",
+    "topics": [
+      "parties",
+      "friendship"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b05-ne-019",
+    "game": "never",
+    "prompt": "Пытался смотреть соблазнительно, а человек решил, что мне в глаз что-то попало.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-020",
+    "game": "never",
+    "prompt": "Придумывал идеальный ответ бывшему спустя три дня после разговора.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-021",
+    "game": "never",
+    "prompt": "Случайно вслух прочитал название интимного товара и понял, что кассир всё слышал.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-022",
+    "game": "never",
+    "prompt": "Удалял реакцию на слишком старое фото симпатии, чтобы не спалить архивный рейд.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-023",
+    "game": "never",
+    "prompt": "Ревновал к незнакомому человеку, а тот в итоге оказался родственником.",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-024",
+    "game": "never",
+    "prompt": "Пытался придумать приличное объяснение пошлой шутке, которую случайно услышали не те люди.",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-025",
+    "game": "never",
+    "prompt": "Подстраивал шаг под человека на свидании и при этом всё равно наступал ему на обувь.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-026",
+    "game": "never",
+    "prompt": "Заржал на серьёзном собрании, когда услышал «член комиссии» и вспомнил неприличную шутку.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-027",
+    "game": "never",
+    "prompt": "Слышал такую абсурдную отмазку про чужой роман, что не знал, смеяться или сочувствовать.",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-028",
+    "game": "never",
+    "prompt": "Печатал очень уверенный подкат и в последний момент заменял всё одним стикером.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-029",
+    "game": "never",
+    "prompt": "Ночью собирался выглядеть шикарно, а утром не мог обнаружить одну из своих вещей.",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-030",
+    "game": "never",
+    "prompt": "Узнавал симпатию по одному силуэту, а потом понимал, что это совсем другой человек.",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-031",
+    "game": "never",
+    "prompt": "Краснел, когда продавец начинал вслух перечислять свойства интимного товара.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-032",
+    "game": "never",
+    "prompt": "Заказывал любимое блюдо бывшего по привычке, будучи уже на другом свидании.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-033",
+    "game": "never",
+    "prompt": "Переставал употреблять обычное слово после непристойной ассоциации компании.",
+    "topics": [
+      "adult",
+      "uncensored",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-034",
+    "game": "never",
+    "prompt": "Узнавал в новом подкате дословно повторённый комплимент из чужого рассказа.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-035",
+    "game": "never",
+    "prompt": "Заставал друзей за обсуждением максимально неловкой темы в неподходящей очереди.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-036",
+    "game": "never",
+    "prompt": "Случайно открывал старую переписку и ловил себя на мысли, что тогда писал совсем другим языком.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultExes"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-037",
+    "game": "never",
+    "prompt": "Смеялся над предложением «проверить размер» там, где речь шла только про обычную мебель.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-038",
+    "game": "never",
+    "prompt": "На прощание с симпатией помахал, развернулся и пошёл ровно не в ту сторону.",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-039",
+    "game": "never",
+    "prompt": "Поздно вечером говорил такой странный комплимент, что утром сам не мог объяснить его смысл.",
+    "topics": [
+      "adult",
+      "midnight",
+      "adultFlirt"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b05-ne-040",
+    "game": "never",
+    "prompt": "Отдавал бывшему забытые вещи и находил там совершенно постороннюю мелочь.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
       "relevance": 5,
       "naturalness": 5
     }

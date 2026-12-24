@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {LOCAL_TOPIC_V16} from "../src/games/local-topic-v16.ts";
+import {NEVER_TOPIC_V15} from "../src/games/never-topic-v15.ts";
+import {PARTY_TOPIC_PILOT} from "../src/games/topics-v15/party-topic-pilot.ts";
+import {PARTY_TOPIC_BATCH_02} from "../src/games/topics-v15/party-topic-batch-02.ts";
+import {PARTY_TOPIC_BATCH_03} from "../src/games/topics-v15/party-topic-batch-03.ts";
+import {PARTY_TOPIC_BATCH_04} from "../src/games/topics-v15/party-topic-batch-04.ts";
+import {eligibleCards,selectTopicDeck,validateCatalog} from "../src/games/topics-v15/party-topic-engine.ts";
+import {PARTY_TOPIC_BATCH_05_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-05.ts";
+import {PARTY_TOPIC_BATCH_06_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-06.ts";
+const all=[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04,...PARTY_TOPIC_BATCH_05_CANDIDATES,...PARTY_TOPIC_BATCH_06_CANDIDATES];
+const games=["truth","dare","who","charades","five","alias","lie","spy","flag","sync","identity","imposter","phone","wrong","auction","court","caption","ranking","story"];
+test("expanded local catalog exactly mirrors supported payloads, with only authorized local game-specific keys",()=>{
+ const expected=all.filter(card=>games.includes(card.game)).map(({id,game,prompt,topics,intensity,adult,quality,forbidden,choices,answer,pair,roles})=>({id,game,prompt,topics,intensity,adult,quality,...(game==="alias"?{forbidden}:{}),...(game==="sync"?{choices}:{}),...(game==="wrong"?{answer}:{}),...(game==="imposter"?{pair}:{}),...(game==="spy"?{roles}:{})}));
+ assert.deepEqual(LOCAL_TOPIC_V16,expected); assert.equal(LOCAL_TOPIC_V16.length,960);
+ assert.equal(LOCAL_TOPIC_V16.length+NEVER_TOPIC_V15.length,1077);validateCatalog([...LOCAL_TOPIC_V16,...NEVER_TOPIC_V15]);
+ assert.ok(LOCAL_TOPIC_V16.filter(c=>c.game==="charades").every(c=>c.prompt.split(/\s+/).length<=3));
+ assert.ok(LOCAL_TOPIC_V16.filter(c=>c.game==="alias").every(c=>c.forbidden?.length===3));
+ assert.ok(LOCAL_TOPIC_V16.every(c=>(!c.answer||c.game==="wrong")&&(!c.roles||c.game==="spy")&&(!c.choices||c.game==="sync")&&(!c.pair||c.game==="imposter")));
+ assert.equal(all.length,1085);
+});
+for(const game of games)test(game+" exact filtered deck, history exhaustion, no adult or other-game fallback",()=>{
+ const base={game,count:1,topics:[],mode:"random",seed:"test",intensity:3,audience:"safe",adultConsent:false};
+ const usable=eligibleCards(LOCAL_TOPIC_V16,base);assert.ok(usable.length>0);
+ const topic=usable[0].topics[0]; const f={...base,mode:"selected",topics:[topic]};
+ const matching=eligibleCards(LOCAL_TOPIC_V16,f);const result=selectTopicDeck(LOCAL_TOPIC_V16,f);
+ assert.equal(result.cards.length,1);assert.ok(matching.includes(result.cards[0]));
+ assert.ok(result.cards[0].game===game&&!result.cards[0].adult&&result.cards[0].topics.includes(topic));
+ assert.throws(()=>selectTopicDeck(LOCAL_TOPIC_V16,{...f,history:matching.map(c=>c.id)}),{code:"INSUFFICIENT_CARDS"});
+});

@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=hubtv15";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content16";
 export const TUSNYA_NEWS = {
- version: "Общая комната · 15",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/8a0e927ecf36bd13d2ba96456388925dc7bba8fd/frontend-next/public/tusnya/news/hub-v15.jpg",
- caption: "🎄 ТУСНЯ — ОБЩАЯ КОМНАТА!\n\n• Создай компанию один раз, приглашай по коду или QR.\n• Шесть онлайн-игр в одной комнате: Свояк, Флаг, На одной волне, Кто из нас, Шпион и Самозванец.\n• Готовность, выбор следующей игры, передача ведущего, общий зачёт и переподключение.\n• ТВ-режим: ведущий выдаёт временную ссылку для большого экрана, игроки отвечают со своих телефонов.\n\nОткрывай ТУСНЮ или напиши /hub."
+ version: "Новая партия · 16",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/78f75f48ceb4d5435e26fbf3ce6a019dea72fefb/frontend-next/public/tusnya/news/content-v16.jpg",
+ caption: "🎄 ТУСНЯ — НОВАЯ ПАРТИЯ!\n\n• Конструктор тем и сложности теперь в 19 локальных играх: 1077 отобранных карточек.\n• Свояк: 28 новых фото, видео и звуковых вопросов, без вылета из игры.\n• Испорченный телефон: теперь рисуем пальцем и раскрываем цепочку.\n• Оценки карточек и история для более интересных повторных партий.\n• Общая комната, QR и ТВ остаются.\n\nЗови друзей и открывай ТУСНЮ!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

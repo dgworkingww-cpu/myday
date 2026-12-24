@@ -1,3 +1,5 @@
+import {feedbackFilters} from "./card-feedback.ts";
+import {readCardFeedback} from "./card-feedback-storage.ts";
 import {TOPICS,adultTopic,type TopicId,type Selection,type Intensity,type TopicGame} from "./topics-v15/party-topic-engine.ts";
 import {getTelegramWebApp} from "../platform/telegram.ts";
 export interface TopicDraft { topics:TopicId[];exclude:TopicId[];weights:Partial<Record<TopicId,number>>;match:"any"|"all";mode:"selected"|"random";intensity:Intensity;exactIntensity:boolean;audience:Selection["audience"];count:number }
@@ -13,7 +15,7 @@ export function normalizeTopicDraft(value:unknown):TopicDraft{
  return {topics,exclude,weights,match:raw.match==="all"?"all":"any",mode:raw.mode==="selected"?"selected":"random",intensity:[1,2,3,4,5].includes(Number(raw.intensity))?Number(raw.intensity) as Intensity:3,exactIntensity:raw.exactIntensity===true,audience:raw.audience==="adult"||raw.audience==="mixed"?raw.audience:"safe",count:Number.isInteger(raw.count)?Math.max(1,Math.min(10,raw.count!)):3};
 }
 export function topicSelection(game:TopicGame,draft:TopicDraft,consent:boolean,history:readonly string[],seed="preview"):Selection{
- const d=normalizeTopicDraft(draft);return {game,...d,adultConsent:consent,history,seed};
+ const d=normalizeTopicDraft(draft);return {game,...d,adultConsent:consent,history,seed,...feedbackFilters(readCardFeedback(game))};
 }
 export function toggleTopic(draft:TopicDraft,id:TopicId,kind:"include"|"exclude"):TopicDraft{
  const key=kind==="include"?"topics":"exclude",other=kind==="include"?"exclude":"topics";

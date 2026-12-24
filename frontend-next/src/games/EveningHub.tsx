@@ -17,7 +17,7 @@ function ActualGame({step,onBack}:{step:NightStep;onBack:()=>void}){
  const {game,vibe}=step;
  if(game==="svoyak")return <Games nightMood={vibe}/>;
  if(game==="flag"||game==="sync"||game==="identity")return <FreshGames game={game} nightMood={vibe} onBack={onBack}/>;
- if(game==="imposter"||game==="phone"||game==="wrong")return <TrendingGames game={game} mood={vibe} onBack={onBack}/>;
+ if(game==="imposter"||game==="phone"||game==="wrong")return <TrendingGames game={game} mood={vibe} onBack={onBack} allowConstructor={false}/>;
  if(game==="auction"||game==="court"||game==="caption"||game==="ranking"||game==="story")return <NewPartyGames game={game} nightMood={vibe} onBack={onBack}/>;
  return <PartyGames game={game} nightMood={vibe} onBack={onBack}/>;
 }

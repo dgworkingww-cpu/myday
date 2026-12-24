@@ -1,9 +1,14 @@
 import {markGameLaunched,tusnyaGameArt} from "./catalog-preferences";
 import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
-import {useEffect,useRef,useState,type ReactNode} from "react";
+import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
 import {dealImposter,imposterGroups,imposterResult,normalizeTrendingPlayers,phoneGroups,trendingDeck,trendingMoodLabels,wrongGroups,nextWrongScore,type ImposterPair,type TrendingGame,type TrendingMood,type WrongCard} from "./trending-data";
 import "./trending-games.css";
+import DrawTelephone from "./DrawTelephone";
+import TopicConstructor from "./TopicConstructor";
+import {LOCAL_TOPIC_V16} from "./local-topic-v16";
+import {recordTopicSeen} from "./topic-constructor-model";
+import type {TopicCard} from "./topics-v15/party-topic-engine";
 
 const meta:Record<TrendingGame,{title:string;sub:string;rules:string}>={
  imposter:{title:"Самозванец",sub:"У одного совсем другое слово. Не спалитесь!",rules:"Каждый тайно смотрит слово. Один получает похожее, но другое. По кругу скажите по одной ассоциации, не называя слова. Затем тайно голосуйте; если поймали единственного лидера голосования — компания победила."},
@@ -49,13 +54,14 @@ function useQueue<T>(bank:Record<Exclude<TrendingMood,"mix"|"holiday">,readonly 
   return last.current=queue.current.shift()!;
  }
 }
-type GameProps={names:string[];mood:TrendingMood;start:()=>void;end:()=>void;returnSetup:()=>void};
-function Imposter({names,mood,start,end,returnSetup}:GameProps){
+type GameProps={names:string[];mood:TrendingMood;start:()=>void;end:()=>void;returnSetup:()=>void;topics?:readonly TopicCard[]};
+function Imposter({names,mood,start,end,returnSetup,topics}:GameProps){
  type Phase="handoff"|"secret"|"talk"|"vote-handoff"|"vote"|"result";
  const nextPair=useQueue<ImposterPair>(imposterGroups,mood);
- const [deal,setDeal]=useState(()=>dealImposter(nextPair(),names.length)),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[votes,setVotes]=useState<number[]>([]);
+ const [deal,setDeal]=useState(()=>dealImposter(topics?.[0]?.pair??nextPair(),names.length)),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[votes,setVotes]=useState<number[]>([]);
  const [speakers,setSpeakers]=useState(0);
- function replay(){setDeal(dealImposter(nextPair(),names.length));setSeat(0);setVotes([]);setSpeakers(0);setPhase("handoff");start();}
+ useEffect(()=>{if(phase==="secret"&&topics?.[0])recordTopicSeen("imposter",topics[0].id);},[phase,topics]);
+ function replay(){if(topics){returnSetup();return;}setDeal(dealImposter(nextPair(),names.length));setSeat(0);setVotes([]);setSpeakers(0);setPhase("handoff");start();}
  function record(v:number){const next=[...votes,v];setVotes(next);if(seat+1===names.length){setPhase("result");end();}else{setSeat(seat+1);setPhase("vote-handoff");}}
  const result=imposterResult(votes,deal.spy,names.length);
  if(phase==="handoff")return <Handoff name={names[seat]} index={seat} total={names.length} onNext={()=>setPhase("secret")}/>;
@@ -65,51 +71,61 @@ function Imposter({names,mood,start,end,returnSetup}:GameProps){
  if(phase==="vote")return <Stage scene="vote" sceneKey={String(seat)} label={`ГОЛОС ${seat+1}/${names.length}`} title="Кто самозванец?" detail="Выбери того, чья ассоциация не вписывается."><SeatRail names={names} seat={seat} label="Голосование"/><div className="tg-vote">{names.map((n,i)=>i!==seat&&<button type="button" className="tg-secondary tg-vote-person" key={i} onClick={()=>record(i)}><PlayerToken name={n} index={i}/><ArrowRight size={18}/></button>)}</div><Btn secondary onClick={()=>record(-1)}>Пропустить голос</Btn></Stage>;
  return <Stage scene={result.caught?"imposter-caught":"imposter-escape"} label="ИТОГ" title={result.caught?"Компания вычислила самозванца!":"Самозванец не спалился!"} detail={`Самозванец — ${names[deal.spy]}. ${result.leaders.length>1?"Ничья в голосовании.":""}`}><SummaryHero icon={result.caught?"✓":"◈"} title={result.caught?"Дело раскрыто":"Ушёл незамеченным"} detail={result.leaders.length>1?"Голоса разделились":"Результат тайного голосования"}/><div className="tg-caught-token"><PlayerToken name={names[deal.spy]} index={deal.spy}/><span>САМОЗВАНЕЦ</span></div><div className="tg-pair"><div><small>У большинства</small><strong>{deal.word}</strong></div><div><small>У самозванца</small><strong>{deal.other}</strong></div></div><div className="tg-label">Голоса подозрения</div><ScoreList names={names} scores={result.scores} mode="votes"/><Btn onClick={replay}><RotateCcw size={19}/> Ещё раунд</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
-function Phone({names,mood,start,end,returnSetup}:GameProps){
+function Phone({names,mood,start,end,returnSetup,topics}:GameProps){
+ const [mode,setMode]=useState<"choose"|"text"|"draw">(topics?"text":"choose");
  type Phase="handoff"|"read"|"write"|"result";
  const nextPhrase=useQueue(phoneGroups,mood);
- const [chain,setChain]=useState(()=>[nextPhrase()]),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[text,setText]=useState("");
- const replay=()=>{setChain([nextPhrase()]);setSeat(0);setText("");setPhase("handoff");start();};
+ const [chain,setChain]=useState(()=>[topics?.[0]?.prompt??nextPhrase()]),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[text,setText]=useState("");
+ useEffect(()=>{if(mode==="text"&&phase==="read"&&seat===0&&topics?.[0])recordTopicSeen("phone",topics[0].id);},[mode,phase,seat,topics]);
+ if(mode==="choose")return <Stage label="ФОРМАТ ЦЕПОЧКИ" title="Как будем передавать?" detail="Классика — фразы по памяти. Рисованная — каждый следующий видит только предыдущий шаг."><Btn onClick={()=>setMode("text")}>По памяти</Btn><Btn secondary onClick={()=>setMode("draw")}>Рисунок и догадка</Btn></Stage>;
+ if(mode==="draw")return <DrawTelephone names={names} nextPhrase={nextPhrase} onReplay={start} onFinish={end} onReturn={()=>{setMode("choose");start();}}/>;
+ const replay=()=>{if(topics){returnSetup();return;}setChain([nextPhrase()]);setSeat(0);setText("");setPhase("handoff");start();};
  const submit=()=>{const phrase=text.trim();if(!phrase)return;setChain(c=>[...c,phrase]);setText("");if(seat+1===names.length){setPhase("result");end();}else{setSeat(seat+1);setPhase("handoff");}};
  if(phase==="handoff")return <Handoff name={names[seat]} index={seat} total={names.length} onNext={()=>setPhase("read")} detail="Никому не показывай фразу. Прочитай, а затем напиши её по памяти."/>;
  if(phase==="read")return <Stage scene="secret" sceneKey={String(seat)} label={`ЗАПОМНИ · ${seat+1}/${names.length}`} title={chain[seat]} detail="Можно смотреть сколько угодно, но после скрытия — только по памяти."><Btn onClick={()=>{setText("");setPhase("write");}}>Запомнил — скрыть <EyeOff size={20}/></Btn></Stage>;
  if(phase==="write")return <section key={"write:"+seat} className="tg-stage" data-scene="write"><div><SeatRail names={names} seat={seat} label="Цепочка"/><div className="tg-kicker">ПАМЯТЬ · {seat+1}/{names.length}</div><h2>Напиши, как запомнил</h2><p>Даже если помнишь только кусочек — так веселее!</p></div><PlayerToken name={names[seat]} index={seat} status="Пишет по памяти" active/><form className="tg-form" onSubmit={e=>{e.preventDefault();submit();}}><label>Твоя версия<textarea aria-label="Твоя версия" autoComplete="off" autoCorrect="off" spellCheck={false} rows={4} maxLength={240} value={text} onChange={e=>setText(e.target.value)} placeholder="Ну там было что-то про…"/></label><button className="tg-primary" type="submit" disabled={!text.trim()}>Скрыть и передать <ArrowRight size={19}/></button></form></section>;
- return <Stage scene="chain-reveal" label="ВОТ ЭТО ПОВОРОТ" title="Что осталось от оригинала?" detail="Прочитайте всю цепочку вслух."><div className="tg-chain-compare"><div><small>ОРИГИНАЛ</small><p>{chain[0]}</p></div><div><small>ФИНАЛ</small><p>{chain[chain.length-1]}</p></div></div><div className="tg-label">Путь фразы · {names.length} {countWord(names.length,"игрок","игрока","игроков")}</div><ol className="tg-chain">{chain.map((phrase,i)=><li key={i} data-first={!i} data-last={i===chain.length-1} style={{"--tg-delay":Math.min(350,i*38)+"ms"} as React.CSSProperties}><div className="tg-chain-head">{i===0?<small>ОРИГИНАЛ</small>:<PlayerToken name={names[i-1]} index={i-1}/>}<span>{i===0?"00":String(i).padStart(2,"0")}</span></div><p>{phrase}</p></li>)}</ol><Btn onClick={replay}><RotateCcw size={19}/> Ещё фраза</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
+ return <Stage scene="chain-reveal" label="ВОТ ЭТО ПОВОРОТ" title="Что осталось от оригинала?" detail="Прочитайте всю цепочку вслух."><div className="tg-chain-compare"><div><small>ОРИГИНАЛ</small><p>{chain[0]}</p></div><div><small>ФИНАЛ</small><p>{chain[chain.length-1]}</p></div></div><div className="tg-label">Путь фразы · {names.length} {countWord(names.length,"игрок","игрока","игроков")}</div><ol className="tg-chain">{chain.map((phrase,i)=><li key={i} data-first={!i} data-last={i===chain.length-1} style={{"--tg-delay":Math.min(350,i*38)+"ms"} as React.CSSProperties}><div className="tg-chain-head">{i===0?<small>ОРИГИНАЛ</small>:<PlayerToken name={names[i-1]} index={i-1}/>}<span>{i===0?"00":String(i).padStart(2,"0")}</span></div><p>{phrase}</p></li>)}</ol><Btn onClick={replay}><RotateCcw size={19}/> Ещё фраза</Btn>{!topics&&<Btn secondary onClick={()=>{setMode("choose");replay();}}>Сменить режим</Btn>}<Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
-function Wrong({names,mood,start,end,returnSetup}:GameProps){
+function Wrong({names,mood,start,end,returnSetup,topics}:GameProps){
  type Phase="rules"|"handoff"|"play"|"round-result"|"result";
  const draw=useQueue<WrongCard>(wrongGroups,mood);
  const [duration,setDuration]=useState(20),[rounds,setRounds]=useState(1),[turn,setTurn]=useState(0),[phase,setPhase]=useState<Phase>("rules");
  const [card,setCard]=useState<WrongCard|null>(null),[scores,setScores]=useState(()=>names.map(()=>0)),[turnScore,setTurnScore]=useState(0);
  const [deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[feedback,setFeedback]=useState<{kind:"hit"|"miss"|"skip";number:number}|null>(null),[questionSerial,setQuestionSerial]=useState(0);
- const seat=turn%names.length, total=rounds*names.length;
+ const seat=turn%names.length, total=topics?names.length:rounds*names.length, perSeat=topics?topics.length/names.length:0;
+ const [topicIndex,setTopicIndex]=useState(0);
+ const asWrong=(c:TopicCard):WrongCard=>[c.prompt,c.answer!];
+ useEffect(()=>{if(phase==="play"&&topics?.[topicIndex])recordTopicSeen("wrong",topics[topicIndex].id);},[phase,topics,topicIndex]);
  const lastJudge=useRef(0);const roundRef=useRef(0);
  useEffect(()=>{if(deadline===null)return;const tick=()=>{const leftMs=deadline-Date.now();setLeft(Math.max(0,Math.ceil(leftMs/1000)));if(leftMs<=0){setDeadline(null);setPhase("round-result");}};tick();const id=window.setInterval(tick,100);document.addEventListener("visibilitychange",tick);return()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);};},[deadline]);
- const reset=()=>{setScores(names.map(()=>0));setTurn(0);setTurnScore(0);setDeadline(null);setCard(null);setFeedback(null);setQuestionSerial(0);setPhase("rules");start();};
- const openTurn=()=>{setTurnScore(0);roundRef.current=0;lastJudge.current=0;setFeedback(null);setQuestionSerial(s=>s+1);setCard(draw());setLeft(duration);setDeadline(Date.now()+duration*1000);setPhase("play");};
+ const reset=()=>{if(topics){returnSetup();return;}setScores(names.map(()=>0));setTurn(0);setTurnScore(0);setDeadline(null);setCard(null);setFeedback(null);setQuestionSerial(0);setPhase("rules");start();};
+ const openTurn=()=>{setTurnScore(0);roundRef.current=0;lastJudge.current=0;setFeedback(null);setQuestionSerial(s=>s+1);if(topics){const i=seat*perSeat;setTopicIndex(i);setCard(asWrong(topics[i]));}else setCard(draw());setLeft(duration);setDeadline(Date.now()+duration*1000);setPhase("play");};
  const judge=(wrong:boolean|undefined)=>{
   const t=Date.now();if(deadline===null||t>=deadline||t-lastJudge.current<300)return;lastJudge.current=t;
   if(wrong===true){roundRef.current++;setTurnScore(roundRef.current);setScores(s=>nextWrongScore(s,seat,true));}
-  setFeedback({kind:wrong===true?"hit":wrong===false?"miss":"skip",number:t});setQuestionSerial(s=>s+1);setCard(draw());
+  setFeedback({kind:wrong===true?"hit":wrong===false?"miss":"skip",number:t});setQuestionSerial(s=>s+1);if(topics){const next=topicIndex+1;if(next>=(seat+1)*perSeat){setDeadline(null);setPhase("round-result");}else{setTopicIndex(next);setCard(asWrong(topics[next]));}}else setCard(draw());
  };
- if(phase==="rules")return <Stage label="НАСТРОЙКА БЛИЦА" title="Сколько секунд на игрока?" detail="На каждый ход — целый поток коротких вопросов."><div className="tg-options">{[10,20,30].map(n=><button type="button" key={n} aria-pressed={duration===n} onClick={()=>setDuration(n)}>{n} с</button>)}</div><div className="tg-label">Кругов по компании</div><div className="tg-options">{[1,2,3].map(n=><button type="button" key={n} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div><Btn onClick={()=>setPhase("handoff")}>Начать блиц <ArrowRight size={19}/></Btn></Stage>;
+ if(phase==="rules")return <Stage label="НАСТРОЙКА БЛИЦА" title="Сколько секунд на игрока?" detail="На каждый ход — целый поток коротких вопросов."><div className="tg-options">{[10,20,30].map(n=><button type="button" key={n} aria-pressed={duration===n} onClick={()=>setDuration(n)}>{n} с</button>)}</div>{topics?<p>По {perSeat} выбранных карточек каждому, без повторов и подмешивания.</p>:<><div className="tg-label">Кругов по компании</div><div className="tg-options">{[1,2,3].map(n=><button type="button" key={n} aria-pressed={rounds===n} onClick={()=>setRounds(n)}>{n}</button>)}</div></>}<Btn onClick={()=>setPhase("handoff")}>Начать блиц <ArrowRight size={19}/></Btn></Stage>;
  if(phase==="handoff")return <Stage scene="ready" sceneKey={String(turn)} label={`ХОД ${turn+1}/${total}`} title={`Отвечает ${names[seat]}`} detail="Игрок отвечает вслух, остальные нажимают кнопки судьи. Отвечать правильно нельзя!"><PlayerToken name={names[seat]} index={seat} status="На очереди" active/><Btn onClick={openTurn}>Старт <Timer size={20}/></Btn></Stage>;
  if(phase==="play"&&card)return <Stage scene="blitz" sceneKey={String(turn)} promptKey={String(questionSerial)} label={`ХОД ${turn+1}/${total}`} title={card[0]} detail="Назови любой заведомо НЕверный ответ!"><PlayerToken name={names[seat]} index={seat} status="Отвечает" active/><TimerTrack left={left} duration={duration}/><div className="tg-blitz-status"><strong>+{turnScore}</strong><div role="status" key={feedback?.number??"ready"} className="tg-judge-flash" data-feedback={feedback?.kind}>{feedback?.kind==="hit"?"Отлично, не так! +1":feedback?.kind==="miss"?"Верный… не засчитан":feedback?.kind==="skip"?"Пропуск":"Очки за ход"}</div></div><div className="tg-judge"><Btn onClick={()=>judge(true)}><Check size={20}/> Неправильно! +1</Btn><div className="tg-judge-pair"><Btn secondary onClick={()=>judge(false)}><X size={18}/> Правильно — 0</Btn><Btn secondary onClick={()=>judge(undefined)}>Пропустить вопрос</Btn></div><details key={card[0]}><summary>Верный ответ для судьи</summary><p>{card[1]}</p></details></div></Stage>;
- if(phase==="round-result")return <Stage scene="blitz-recap" sceneKey={String(turn)} label="ВРЕМЯ ВЫШЛО" title={`+${turnScore} за ход`} detail={names[seat]}><SummaryHero icon="⚡" title={`+${turnScore} ${countWord(turnScore,"балл","балла","баллов")}`} detail="За этот ход"/><ScoreList names={names} scores={scores}/><Btn onClick={()=>{if(turn+1>=total){setPhase("result");end();}else{setTurn(n=>n+1);setPhase("handoff");}}}>{turn+1>=total?"Финальные результаты":"Передать ход"} <ArrowRight size={19}/></Btn></Stage>;
+ if(phase==="round-result")return <Stage scene="blitz-recap" sceneKey={String(turn)} label={topics?"ХОД ЗАВЕРШЁН":"ВРЕМЯ ВЫШЛО"} title={`+${turnScore} за ход`} detail={names[seat]}><SummaryHero icon="⚡" title={`+${turnScore} ${countWord(turnScore,"балл","балла","баллов")}`} detail="За этот ход"/><ScoreList names={names} scores={scores}/><Btn onClick={()=>{if(turn+1>=total){setPhase("result");end();}else{setTurn(n=>n+1);setPhase("handoff");}}}>{turn+1>=total?"Финальные результаты":"Передать ход"} <ArrowRight size={19}/></Btn></Stage>;
  return <Stage scene="recap" label="БЛИЦ ЗАКОНЧЕН" title="Кто мастер неправильных ответов?"><SummaryHero icon="🏆" title="Финальное табло" detail="Баллы за заведомо неверные ответы"/><ScoreList names={names} scores={scores}/><Btn onClick={reset}><RotateCcw size={19}/> Реванш</Btn><Btn secondary onClick={returnSetup}>Изменить игроков</Btn></Stage>;
 }
-export default function TrendingGames({game,onBack,mood="holiday"}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood}){
+export default function TrendingGames({game,onBack,mood="holiday",allowConstructor=true}:{game:TrendingGame;onBack:()=>void;mood?:TrendingMood;allowConstructor?:boolean}){
  const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
+ const [constructorMode,setConstructorMode]=useState(false),[selected,setSelected]=useState<readonly TopicCard[]|undefined>();
+ const custom=allowConstructor&&constructorMode;
+ const catalog=useMemo(()=>LOCAL_TOPIC_V16.filter(c=>c.game===game&&(game!=="imposter"||!!c.pair)&&(game!=="wrong"||!!c.answer)),[game]);
  const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"holiday";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  const backButton=useRef<HTMLButtonElement>(null),keepButton=useRef<HTMLButtonElement>(null);
- const start=()=>{markGameLaunched(game,mood);setRunning(true)},end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);};
+ const start=()=>{markGameLaunched(game,custom?"constructor":mood);setRunning(true)},end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);setSelected(undefined);};
  const cancelExit=()=>{setExit(false);requestAnimationFrame(()=>backButton.current?.focus());};
  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:"instant"});},[gameNames]);
  useEffect(()=>{if(!exit)return;keepButton.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();cancelExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[exit]);
- const props=gameNames?{names:gameNames,mood:fixedMood,start,end,returnSetup}:null;
- return <section className="tg-root" data-game={game} aria-label={title.title}><div className="tg-content" inert={exit}><header className="tg-header"><button type="button" ref={backButton} onClick={()=>running?setExit(true):onBack()} aria-label="Все игры"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{trendingMoodLabels[fixedMood]}</span></header>
+ const props=gameNames?{names:gameNames,mood:fixedMood,start,end,returnSetup,topics:selected}:null;
+ return <section className="tg-root" data-game={game} aria-label={title.title}><div className="tg-content" inert={exit}><header className="tg-header"><button type="button" ref={backButton} onClick={()=>running?setExit(true):onBack()} aria-label="Все игры"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{custom?"Свои темы":trendingMoodLabels[fixedMood]}</span></header>
   <div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 3–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={tusnyaGameArt(game)} width={76} height={76} alt="" onError={e=>{e.currentTarget.style.display="none"}}/></div><p>{title.sub}</p></div>
-  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/><Btn onClick={()=>{if(!valid)return;saveCompany(valid);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn></>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
+  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/>{allowConstructor&&<button type="button" className="tg-secondary" aria-pressed={custom} onClick={()=>setConstructorMode(v=>!v)}>{custom?"Вернуться к обычной колоде":"Конструктор тем · пилот"}</button>}{custom?<><p>{game==="phone"?"Одна цепочка с выбранной фразой, текстовый формат.":game==="imposter"?"Одна выбранная пара слов за раунд.":"Каждому игроку одинаковое количество вопросов."}</p><TopicConstructor key={game+":"+names.length} game={game} catalog={catalog} countOptions={game==="wrong"?Array.from({length:Math.floor(10/names.length)},(_,i)=>(i+1)*names.length):[1]} disabled={!valid} onStart={cards=>{if(!valid||!cards.length)return;saveCompany(valid);setSelected(cards);setGameNames(valid);start();}}/></>:<Btn onClick={()=>{if(!valid)return;saveCompany(valid);setSelected(undefined);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn>}</>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
  </div>{exit&&<div className="tg-shade"><div className="tg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><button type="button" ref={keepButton} className="tg-primary" onClick={cancelExit}>Продолжить игру</button><Btn secondary onClick={onBack}>Выйти из партии</Btn></div></div>}
  </section>;
 }
