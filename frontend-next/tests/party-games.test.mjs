@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {spyPlaces,charadePrompts,whoPrompts,normalizePlayers,shuffleParty,spyDeal,voteLeaders} from "../src/games/party-data.ts";
+import {spyPlaces,charadePrompts,whoPrompts,normalizePlayers,shuffleParty,spyDeal,voteLeaders,moodSpyPlaces} from "../src/games/party-data.ts";
 test("party decks contain distinct, compact original prompts and locations",()=>{
  for(const a of [charadePrompts,whoPrompts]){
   assert.ok(a.length>=50);assert.equal(new Set(a).size,a.length);
@@ -25,7 +25,7 @@ test("spy game has one secret role, no consecutive location and stable valid rol
    assert.equal(deal.roles.length,n);
    assert.equal(deal.roles.filter(x=>x==="Шпион").length,1);
    assert.equal(deal.roles[deal.spy],"Шпион");
-   const matching=spyPlaces.find(p=>p[0]===deal.place);
+   const matching=moodSpyPlaces('party').find(p=>p[0]===deal.place);assert.ok(matching,'dealt location is in effective party deck');
    assert.ok(deal.roles.every(r=>r==="Шпион"||matching.includes(r)));
    locations.add(deal.place);previous=deal.place;
   }

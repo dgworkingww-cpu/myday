@@ -16,8 +16,9 @@ const key=x=>JSON.stringify(x),keep=()=>.999999;
 const actual=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
 test('V15 exact effective V22 editorial 120 replacements in five games, no count inflation or frozen V14 mutation',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v14.ts',import.meta.url))).digest('hex'),'d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40');
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v15.ts',import.meta.url))).digest('hex'),'1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4');
  let edited=0,total=0;
- for(const g of games){const seen=new Set();for(const m of moods){const cards=bankV15[g][m];assert.deepEqual(cards,actual(g,m),g+' '+m);assert.equal(cards.length,bankV14[g][m].length);assert.equal(partyMoodCount(g,m),cards.length);if(m==='mix'){assert.deepEqual(cards,['party','memes','smart'].flatMap(x=>bankV15[g][x]));continue;}for(const [i,c] of cards.entries()){assert.ok(!seen.has(key(c)),g+' '+m);seen.add(key(c));if(key(c)!==key(bankV14[g][m][i]))edited++;total++;}}}
+ for(const g of games){const seen=new Set();for(const m of moods){const cards=bankV15[g][m];assert.equal(cards.length,bankV14[g][m].length);assert.equal(partyMoodCount(g,m),cards.length);if(m==='mix'){assert.deepEqual(cards,['party','memes','smart'].flatMap(x=>bankV15[g][x]));continue;}for(const [i,c] of cards.entries()){assert.ok(!seen.has(key(c)),g+' '+m);seen.add(key(c));if(key(c)!==key(bankV14[g][m][i]))edited++;total++;}}}
  assert.equal(edited,120);console.log('V15 editorial slots',edited,'of',total,'without mix duplication');
 });
 test('500 real production engine sessions V15, stable old V14 seed and actor-specific private role projection',()=>{

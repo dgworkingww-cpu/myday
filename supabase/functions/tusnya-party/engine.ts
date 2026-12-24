@@ -5,7 +5,9 @@ import {bankV12} from "./bank-v12.ts";
 import {bankV13} from "./bank-v13.ts";
 import {bankV14} from "./bank-v14.ts";
 import {bankV15} from "./bank-v15.ts";
-export const currentPartyBankRevision=15;
+import {bankV16} from "./bank-v16.ts";
+export const currentPartyBankRevision=16;
+export const strictPartyRevision=(revision:unknown):revision is 15|16=>revision===15||revision===16;
 export const legacyPartyBankRevision=14;
 export const games=["flag","sync","who","imposter","spy"] as const;
 export type Game=typeof games[number];
@@ -17,7 +19,7 @@ type Result={counts:number[];winner:number|null;correct?:number|null;secret?:str
 type Card={prompt:string;choices:string[];roleSeat?:number;secret?:string;otherSecret?:string;details?:string[]};
 export type PartyRoom={game:Game;mood:Mood;phase:Phase;max:number;total:number;round:number;players:Player[];deck:number[];bankRevision?:number;card?:Card;votes:(number|null)[];result?:Result;deadline:number|null};
 export type Mutation={action:"join"|"ready"|"start"|"vote"|"reveal"|"next"|"close"|"kick"|"leave"|"adultRevoke";target?:unknown;name?:unknown;choice?:unknown;ready?:unknown;round?:unknown;acceptedSpicy?:unknown;ageConfirmed?:unknown;partyBankRevision?:unknown};
-export type Create={game:Game;mood:Mood;name:string;max:number;total:number;bankRevision?:14|15};
+export type Create={game:Game;mood:Mood;name:string;max:number;total:number;bankRevision?:14|15|16};
 export class PartyError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
 const fail=(code:string,msg:string,status?:number):never=>{throw new PartyError(code,msg,status);};
 const secretGame=(game:Game)=>game==="spy"||game==="imposter";
@@ -32,6 +34,7 @@ function shuffle<T>(list:readonly T[],random:()=>number){const a=[...list];for(l
 // Existing rooms store their selected deck indices. Never reinterpret them against a refreshed bank.
 type Bank={flag:Record<Mood,readonly string[]>;who:Record<Mood,readonly string[]>;sync:Record<Mood,readonly {prompt:string;choices:readonly string[]}[]>;spy:Record<Mood,readonly (readonly string[])[]>;imposter:Record<Mood,readonly (readonly string[])[]>};
 function bankFor(revision:number|undefined,mood:Mood):Bank{
+ if(revision===16)return bankV16;
  if(revision===15)return bankV15;
  if(revision===14)return bankV14;
  if(revision===13)return bankV13;
@@ -45,10 +48,10 @@ function integer(value:unknown,lo:number,hi:number,fallback:number){return value
 export function readCreate(data:Record<string,unknown>):Create{
  if(!games.includes(data.game as Game))return fail("BAD_INPUT","Неизвестная игра.",400);
  const game=data.game as Game;
- const bankRevision=data.partyBankRevision===undefined||data.partyBankRevision===14?14:data.partyBankRevision===15?15:fail("UPDATE_REQUIRED","Обнови ТУСНЮ: версия колоды недоступна.",409);
+ const bankRevision=data.partyBankRevision===undefined||data.partyBankRevision===14?14:strictPartyRevision(data.partyBankRevision)?data.partyBankRevision:fail("UPDATE_REQUIRED","Обнови ТУСНЮ: версия колоды недоступна.",409);
  const mood=data.mood===undefined?"party":data.mood as Mood;
  if(!moods.includes(mood))return fail("BAD_INPUT","Неизвестное настроение.",400);
- if(mood==="spicy"&&(data.acceptedSpicy!==true||bankRevision===15&&data.ageConfirmed!==true))return fail("SPICY_CONSENT","Эта комната с горячими темами. Подтверди участие.",403);
+ if(mood==="spicy"&&(data.acceptedSpicy!==true||strictPartyRevision(bankRevision)&&data.ageConfirmed!==true))return fail("SPICY_CONSENT","Эта комната с горячими темами. Подтверди участие.",403);
  const name=clean(data.name)||"Ведущий";
  const max=integer(data.max,minPlayers(game),10,Math.max(4,minPlayers(game)));
  const total=integer(data.total,3,10,5);
@@ -105,7 +108,7 @@ export function applyParty(old:PartyRoom,actor:string,command:Mutation,now=Date.
  if(room.phase==="closed")return fail("ROOM_CLOSED","Комната закрыта.");
  if(command.action==="join"){
   if(seat>=0)return old; // Never rename or create duplicate seat on reconnect.
-  if(room.mood==="spicy"&&(command.acceptedSpicy!==true||room.bankRevision===15&&(command.ageConfirmed!==true||command.partyBankRevision!==15)))return fail("SPICY_CONSENT","Эта комната с горячими темами. Подтверди участие.",403);
+  if(room.mood==="spicy"&&(command.acceptedSpicy!==true||strictPartyRevision(room.bankRevision)&&(command.ageConfirmed!==true||!strictPartyRevision(command.partyBankRevision))))return fail("SPICY_CONSENT","Эта комната с горячими темами. Подтверди участие.",403);
   if(room.phase!=="lobby")return fail("ROOM_STARTED","Игра уже началась.");
   if(room.players.length>=room.max)return fail("ROOM_FULL","В комнате нет свободных мест.");
   const name=clean(command.name)||"Игрок "+(room.players.length+1);
@@ -116,7 +119,7 @@ export function applyParty(old:PartyRoom,actor:string,command:Mutation,now=Date.
  if(["start","reveal","next","close","kick"].includes(command.action)&&seat!==0)return fail("HOST_ONLY","Это может сделать только ведущий.",403);
  switch(command.action){
   case "adultRevoke":
-   if(room.bankRevision!==15||room.mood!=="spicy")return fail("BAD_PHASE","Нет активной взрослой комнаты.");
+   if(!strictPartyRevision(room.bankRevision)||room.mood!=="spicy")return fail("BAD_PHASE","Нет активной взрослой комнаты.");
    room.phase="closed";room.card=undefined;room.result=undefined;room.votes=[];room.deadline=null;return room;
   case "kick":
    if(room.phase!=="lobby")return fail("BAD_PHASE","Игроков можно убрать только до старта.");
@@ -163,7 +166,7 @@ export function partyView(room:PartyRoom,actor:string,code:string,rev:number,now
  const me=seatOf(room,actor);
  if(me<0)return fail("NOT_FOUND","Комната не найдена или недоступна.",404);
  const players=room.players.map(({name,points,ready},seat)=>({seat,name,points,ready,own:seat===me}));
- const common={code,game:room.game,mood:room.mood,phase:room.phase,bankRevision:room.bankRevision===15?15:undefined,rev,me,host:0,players,round:room.round,total:room.total,max:room.max,deadline:room.deadline,now,finished:room.phase==="reveal"&&room.round===room.total};
+ const common={code,game:room.game,mood:room.mood,phase:room.phase,bankRevision:strictPartyRevision(room.bankRevision)?room.bankRevision:undefined,rev,me,host:0,players,round:room.round,total:room.total,max:room.max,deadline:room.deadline,now,finished:room.phase==="reveal"&&room.round===room.total};
  if(room.phase==="lobby"||room.phase==="closed"||!room.card)return common;
  const {prompt,choices,roleSeat,secret,otherSecret,details}=room.card;
  const active=room.phase==="vote"||room.phase==="discuss";
