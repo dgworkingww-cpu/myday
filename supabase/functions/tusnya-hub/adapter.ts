@@ -1,11 +1,12 @@
+import {createPhone,movePhone,advancePhone,phoneView,PhoneError} from "./phone-engine.ts";
 import {createCaption,readCaption,moveCaption,advanceCaption,captionView,CaptionError} from "./caption-engine.ts";
 import {launchSvoyak,mutateSvoyak} from "./svoyak-adapter.ts";
 import {applyParty,createParty,readCreate,type PartyError,type PartyRoom} from "../tusnya-party/engine.ts";
-import {attachTrustedMatch,completeTrustedMatch,hostActor,captionReady,abortTrustedCaption,adultAllowed,activeAdult,canReadAdult,HubError,type HubRoom} from "./engine.ts";
-export const implementedGameAdapters=["flag","sync","who","spy","imposter","svoyak","caption"] as const;
+import {attachTrustedMatch,completeTrustedMatch,hostActor,captionReady,abortTrustedCaption,phoneReady,abortTrustedPhone,adultAllowed,activeAdult,canReadAdult,HubError,type HubRoom} from "./engine.ts";
+export const implementedGameAdapters=["flag","sync","who","spy","imposter","svoyak","caption","phone"] as const;
 export type ImplementedGame=typeof implementedGameAdapters[number];
-export const gameActions=new Set(["launch","gameVote","gameReveal","gameNext","gameFinish","svoyakAction","captionSubmit","captionVote","captionNext","captionFinish","captionAbort"]);
-export const gameHostActions=new Set(["launch","gameReveal","gameNext","gameFinish","captionNext","captionFinish","captionAbort"]);
+export const gameActions=new Set(["launch","gameVote","gameReveal","gameNext","gameFinish","svoyakAction","captionSubmit","captionVote","captionNext","captionFinish","captionAbort","phoneSubmit","phoneFinish","phoneAbort"]);
+export const gameHostActions=new Set(["launch","gameReveal","gameNext","gameFinish","captionNext","captionFinish","captionAbort","phoneFinish","phoneAbort"]);
 const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
 const allowed=(game:unknown):game is ImplementedGame=>implementedGameAdapters.includes(game as ImplementedGame);
 function safeParty<T>(operation:()=>T):T{try{return operation();}catch(e){if(e instanceof Error&&"code" in e&&"status" in e){const p=e as PartyError;throw new HubError(p.code,p.message,p.status);}throw e;}}
@@ -14,7 +15,7 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
  if(gameHostActions.has(action)&&!hostActor(old,actor))return fail("HOST_ONLY","Это может сделать только ведущий.",403);
  if(action==="launch"){
   if(old.phase!=="selected"||!old.selected)return fail("BAD_PHASE","Сначала выберите игру голосованием.");
-  const game=old.selected.game;if(game==="svoyak")return launchSvoyak(old,d,now,random);if(game==="caption"){if(d.captionProtocol!==1||!captionReady(old))return fail("UPDATE_REQUIRED","Обновите ТУСНЮ и подтвердите готовность всех игроков.");if(d.mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);try{const {mood,total}=readCaption(d.mood,d.total);const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);next.active!.caption=createCaption(old.players.map(p=>p.seat),mood,total,now,random);return next;}catch(e){if(e instanceof CaptionError)return fail(e.code,e.message,e.status);throw e;}}if(!allowed(game))return fail("ADAPTER_PENDING","Эта игра ещё не подключена к общему лобби.",422);
+  const game=old.selected.game;if(game==="phone"){if(d.phoneProtocol!==1||!phoneReady(old))return fail("UPDATE_REQUIRED","Обновите ТУСНЮ и подтвердите готовность всех игроков.");if(d.mood==="spicy")return fail("BAD_INPUT","Телефон не содержит взрослого режима.",400);try{const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);next.active!.phone=createPhone(old.players.map(p=>p.seat),now);return next;}catch(e){if(e instanceof PhoneError)return fail(e.code,e.message,e.status);throw e;}}if(game==="svoyak")return launchSvoyak(old,d,now,random);if(game==="caption"){if(d.captionProtocol!==1||!captionReady(old))return fail("UPDATE_REQUIRED","Обновите ТУСНЮ и подтвердите готовность всех игроков.");if(d.mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);try{const {mood,total}=readCaption(d.mood,d.total);const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);next.active!.caption=createCaption(old.players.map(p=>p.seat),mood,total,now,random);return next;}catch(e){if(e instanceof CaptionError)return fail(e.code,e.message,e.status);throw e;}}if(!allowed(game))return fail("ADAPTER_PENDING","Эта игра ещё не подключена к общему лобби.",422);
   if(d.mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);
   const options=safeParty(()=>readCreate({game,mood:d.mood,total:d.total,max:old.players.length,name:old.players[0].name,acceptedSpicy:d.mood==="spicy"&&adultAllowed(old)}));
   let child=safeParty(()=>createParty(old.players[0].actor,options,random));
@@ -28,6 +29,11 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
  }
  if(activeAdult(old)&&(d.adultProtocol!==1||!canReadAdult(old,actor)))return fail("SPICY_CONSENT","Согласие 18+ необходимо для продолжения.",403);
  if(old.active?.svoyak)return mutateSvoyak(old,actor,action,d,now);
+ if(old.active?.phone){
+  if(d.phoneProtocol!==1)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ для Испорченного телефона.");const child=old.active.phone;if(d.match!==old.pollNumber||d.gameRound!==child.step)return fail("STALE","Шаг или матч уже сменился.");
+  if(action==="phoneAbort")return abortTrustedPhone(old);if(action==="phoneFinish"){if(child.step!==3)return fail("BAD_PHASE","Цепочки ещё не завершены.");return completeTrustedMatch(old,old.active.ref,Object.fromEntries(child.seats.map(s=>[s,0])));}
+  if(action!=="phoneSubmit")return fail("BAD_INPUT","Неизвестное действие.",400);try{const seat=old.players.find(p=>p.actor===actor)!.seat,moved=movePhone(child,seat,d.entry,now);if(moved===child)return old;const next=structuredClone(old);next.active!.phone=moved;return next;}catch(e){if(e instanceof PhoneError)return fail(e.code,e.message,e.status);throw e;}
+ }
  if(old.active?.caption){
   if(d.captionProtocol!==1)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ для Мем-баттла.");
   const child=old.active.caption;if(d.match!==old.pollNumber||d.gameRound!==child.round)return fail("STALE","Раунд или матч уже сменился.");
@@ -78,3 +84,6 @@ export function adapterView(room:HubRoom,actor:string){
 
 export function advanceCaptionHub(old:HubRoom,now:number,random=Math.random):HubRoom{if(old.phase!=="playing"||!old.active?.caption)return old;const child=advanceCaption(old.active.caption,now,random);if(child===old.active.caption)return old;const r=structuredClone(old);r.active!.caption=child;return r;}
 export function projectCaption(old:HubRoom,actor:string){if(old.phase!=="playing"||!old.active?.caption||activeAdult(old)&&!canReadAdult(old,actor))return;const seat=old.players.find(p=>p.actor===actor)?.seat;return captionView(old.active.caption,seat,old.pollNumber);}
+
+export function advancePhoneHub(old:HubRoom,now:number):HubRoom{if(old.phase!=="playing"||!old.active?.phone)return old;const child=advancePhone(old.active.phone,now);if(child===old.active.phone)return old;const r=structuredClone(old);r.active!.phone=child;return r;}
+export function projectPhone(old:HubRoom,actor:string){if(old.phase!=="playing"||!old.active?.phone)return;const seat=old.players.find(p=>p.actor===actor)?.seat;return phoneView(old.active.phone,seat,old.pollNumber);}
