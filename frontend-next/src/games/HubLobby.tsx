@@ -10,6 +10,7 @@ import {getTelegramInitData,getTelegramWebApp} from "../platform/telegram";
 import {parseHubInvite,validHubCode} from "./hub-invite";
 import HubInvite from "./HubInvite";
 import {acceptHubRoom,gameNames,normalizeHubCode,readHubCache,requestHub,writeHubCache,type HubGame,type HubMood,type HubRole,type HubTransport,type HubView,type TvPair} from "./hub-client";
+import {tvPairRetryRoom,tvPairInvalidated} from "./hub-tv-conflict";
 import "./hub-lobby.css";
 const moods:{id:HubMood;name:string}[]=[{id:"holiday",name:"Новый год"},{id:"party",name:"Тусовка"},{id:"memes",name:"Мемы"},{id:"smart",name:"Умное"},{id:"mix",name:"Микс"},{id:"spicy",name:"18+ · согласие всех"}];
 function Clock({deadline,now}:{deadline?:number|null;now:number}){return deadline?<span className="hub-pill"><Clock3 size={15}/>{Math.max(0,Math.ceil((deadline-now)/1000))} с</span>:null;}
@@ -20,7 +21,7 @@ export default function HubLobby({transport=requestHub,onBack,cacheKey,authentic
  const [room,setRoom]=useState<HubView|null>(null),[code,setCode]=useState(()=>invite?.code??readHubCache(key)),[name,setName]=useState(()=>tg?.initDataUnsafe?.user?.first_name?.slice(0,22)??""),[mode,setMode]=useState<"create"|"join">(()=>invite||readHubCache(key)?"join":"create"),[role,setRole]=useState<HubRole>(invite?.role??"player"),[max,setMax]=useState(10),[options,setOptions]=useState<HubGame[]>(()=>new URLSearchParams(location.search).get("game")==="lie"?["lie"]:new URLSearchParams(location.search).get("game")==="phone"?["phone"]:new URLSearchParams(location.search).get("game")==="caption"?["caption"]:["flag","sync"]),[mood,setMood]=useState<HubMood>("holiday"),[rounds,setRounds]=useState(3),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[tv,setTv]=useState(false),[confirm,setConfirm]=useState<"leave"|"close"|null>(null),[now,setNow]=useState(Date.now),[roleShown,setRoleShown]=useState(""),[tvPair,setTvPair]=useState<TvPair|null>(null);
  const live=useRef<HubView|null>(null),serial=useRef(0),working=useRef(false),mounted=useRef(true),offset=useRef(0),pollAbort=useRef<AbortController|null>(null),actionAbort=useRef<AbortController|null>(null),markedMatch=useRef<string>("");
  function reset(keep=false){setTvPair(null);serial.current++;live.current=null;pollAbort.current?.abort();actionAbort.current?.abort();working.current=false;setBusy(false);setRoom(null);if(!keep)writeHubCache(key,"");}
- function accept(next:HubView,t0:number,expected?:string){const value=acceptHubRoom(live.current,next,expected);if(!value||value!==next)return;live.current=next;setRoom(next);
+ function accept(next:HubView,t0:number,expected?:string){const value=acceptHubRoom(live.current,next,expected);if(!value||value!==next)return;if(tvPairInvalidated(live.current,next))setTvPair(null);live.current=next;setRoom(next);
   // This is a separate document from the catalogue: update the same account
   // preference store directly only on a real match launch, never on clicking or joining.
   const game=next.svoyak?"svoyak":next.caption?"caption":next.phone?"phone":next.lie?"lie":next.match?.game,stamp=next.code+":"+next.history.length+":"+game;
@@ -28,9 +29,26 @@ export default function HubLobby({transport=requestHub,onBack,cacheKey,authentic
   setCode(next.code);setRole(next.role);writeHubCache(key,next.phase==="closed"?"":next.code);offset.current=next.now-(t0+Date.now())/2;setNow(Date.now()+offset.current);}
  const act=async(action:string,data:Record<string,unknown>={})=>{
   if(working.current)return;working.current=true;setBusy(true);setNotice("");pollAbort.current?.abort();
-  const id=serial.current,t0=Date.now(),c=new AbortController();actionAbort.current=c;const timer=window.setTimeout(()=>c.abort(),12000),current=live.current;
-  try{const response=await transport(action,{adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,phoneProtocol:1,lieProtocol:1,partyBankRevision:17,code:current?.code??code,...(current?{rev:current.rev,poll:current.poll?.id,gameRound:current.lie?.round??current.phone?.step??current.caption?.round??current.match?.round,match:current.lie?.match??current.phone?.match??current.caption?.match??current.match?.match}:{}),...data},c.signal);if(!mounted.current||id!==serial.current)return;if(response.tvPair)setTvPair(response.tvPair);if(action==="tvRevoke")setTvPair(null);if(response.room)accept(response.room,t0,action==="create"?undefined:current?.code??code);if(response.left){reset();return;}if(response.error)setNotice(response.error);if(!response.room&&["NOT_FOUND","ROOM_CLOSED"].includes(response.code??""))reset();}
-  catch(e){if(mounted.current&&id===serial.current)setNotice(e instanceof Error&&e.name!=="AbortError"?e.message:"Связь прервалась. Попробуй ещё раз.");}
+  const id=serial.current,c=new AbortController();let t0=Date.now();actionAbort.current=c;const timer=window.setTimeout(()=>c.abort(),12000),current=live.current;
+  const send=(snapshot:HubView|null)=>transport(action,{adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,phoneProtocol:1,lieProtocol:1,partyBankRevision:17,code:snapshot?.code??code,...(snapshot?{rev:snapshot.rev,poll:snapshot.poll?.id,gameRound:snapshot.lie?.round??snapshot.phone?.step??snapshot.caption?.round??snapshot.match?.round,match:snapshot.lie?.match??snapshot.phone?.match??snapshot.caption?.match??snapshot.match?.match}:{}),...data},c.signal);
+  try{
+   let response=await send(current);
+   if(!mounted.current||id!==serial.current)return;
+   // Single retry under the original 12s budget; only a proven non-committed TV pairing conflict.
+   const retry=action==="tvPair"?tvPairRetryRoom(current,response):undefined;
+   if(retry){accept(retry,t0,current?.code);if(live.current===retry&&!c.signal.aborted){t0=Date.now();response=await send(retry);if(!mounted.current||id!==serial.current)return;}}
+   if(response.room)accept(response.room,t0,action==="create"?undefined:current?.code??code);
+   if(action==="tvPair"&&response.tvPair&&response.room&&live.current===response.room&&response.tvPair.code===response.room.code&&response.room.role==="player"&&response.room.me===response.room.host)setTvPair(response.tvPair);
+   if(action==="tvRevoke"&&!response.error&&response.room&&live.current===response.room)setTvPair(null);
+   if(response.left){reset();return;}
+   if(response.error)setNotice(response.error);
+   if(!response.room&&["NOT_FOUND","ROOM_CLOSED"].includes(response.code??""))reset();
+  }
+  catch(e){if(mounted.current&&id===serial.current){
+   if(action==="tvPair"){setTvPair(null);setNotice("Не удалось подтвердить создание ссылки. Нажми ещё раз, чтобы получить новую.");}
+   else if(action==="tvRevoke")setNotice("Не удалось подтвердить отключение ТВ. Попробуй ещё раз.");
+   else setNotice(e instanceof Error&&e.name!=="AbortError"?e.message:"Связь прервалась. Попробуй ещё раз.");
+  }}
   finally{clearTimeout(timer);if(id===serial.current&&mounted.current){working.current=false;setBusy(false);}}
  };
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;serial.current++;pollAbort.current?.abort();actionAbort.current?.abort();};},[]);

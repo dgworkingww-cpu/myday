@@ -1,3 +1,4 @@
+import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,7 +62,7 @@ test('19 reviewed constructor IDs preserve metadata and validate entire catalog;
    assert.deepEqual({...fresh,...p.before},old);
   }
  }
- for(const game of games){const d=await topicCatalog.load(game);assert.deepEqual(d,reviewV28Topics(patch.filter(c=>c.game===game)));assert.ok(d.some(c=>by.has(c.id)));}
+ for(const game of games){const d=await topicCatalog.load(game);assert.deepEqual(d,reviewV29Topics(reviewV28Topics(patch.filter(c=>c.game===game))));assert.ok(d.some(c=>by.has(c.id)));}
 });
 
 import {captionScenes} from "../src/games/caption-visual-data.ts";

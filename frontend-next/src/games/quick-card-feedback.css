@@ -13,3 +13,6 @@
 /* Nested review fits inside the padded round recaps, even at 320px. */
 .qcf-review-body .qcf{padding:6px 0;background:none;border:0;margin:0}
 @media(max-width:350px){.qcf-review-body .qcf-choices button svg{display:none}.qcf-review-body{padding-inline:7px}}
+
+/* Standalone Svoyak result: keep the original board action above optional feedback. */
+.games-zone .qcf .qcf-choices{grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1.14fr)}.games-zone .qcf .qcf-choices button{font:650 12px/1.15 system-ui,-apple-system,sans-serif;min-height:44px;padding:5px 3px;gap:4px;white-space:nowrap;overflow-wrap:normal;word-break:normal}.games-zone .qcf .qcf-choices button svg{width:14px;height:14px;flex:none}@media(max-width:350px){.games-zone .qcf .qcf-choices button{font-size:11px;gap:3px}.games-zone .qcf .qcf-choices button svg{display:none}}

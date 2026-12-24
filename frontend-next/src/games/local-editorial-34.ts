@@ -1,0 +1,14 @@
+import {localMedia34V27} from "./local-media-34-v27.ts";
+import {catalog33,contexts33,archiveThemes33,recencyThemes33,registryCounts33,quota33For20} from "./local-editorial-33.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {reservedQualityThemes34,revisedQuality34,qualityContexts34} from "./local-quality-34.ts";
+export type {Context24};
+export const catalog34={...Object.fromEntries(Object.entries(catalog33).filter(([n])=>!reservedQualityThemes34.includes(n))),...revisedQuality34,...localMedia34V27};
+export const contexts34:Record<string,Context24>={...Object.fromEntries(Object.entries(contexts33).filter(([n])=>!reservedQualityThemes34.includes(n))),...qualityContexts34,"Животные не читали сценарий":"party","Вещи ведут себя странно":"party"};
+export const archiveThemes34=archiveThemes33.filter(n=>Object.hasOwn(catalog34,n));
+export const recencyThemes34=recencyThemes33;
+export const registryCounts34=registryCounts33;
+export const quota34For20=quota33For20;
+export const choices34=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts34).filter(n=>archiveThemes34.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts34[n]!=="adult"&&contexts34[n]!=="holiday":contexts34[n]===context);
+export const themeCounts34=Object.fromEntries(Object.entries(catalog34).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme34=(name:string)=>catalog34[name]?.some(({q})=>!!q.photo||!!q.media)??false;

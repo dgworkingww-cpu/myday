@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=visual26";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=drive27";
 export const TUSNYA_NEWS = {
- version: "Больше живых кадров · 26",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/0e05dbf81f7615094f6a935d9d64f8bcac6410fc/frontend-next/public/tusnya/news/visual-v26.jpg",
- caption: "🔥 ТУСНЯ — БОЛЬШЕ ЖИВЫХ КАДРОВ!\n\n• 150 существующих карточек конструктора переписаны: короткие задания, менее банальный юмор, точнее темы. 81 взрослая — только по выбору 18+.\n• В Свояке переработаны 57 мультимедийных вопросов, пять повторов убраны. Восемь сложных ребусов теперь требуют письменного ответа. Все 475 уникальных медиа сохранены.\n• Мем-баттл: 10 настоящих лицензированных фото 2026 года, 29 новых коротких заданий. Теперь 30 фотографий, локально и в онлайн-комнатах. Старые партии не изменились.\n• Подтверждение случайного пропуска, понятная настройка игроков, оценки после хода в «Аукционе» и «Суде компании».\n\nИграйте с друзьями, оценивайте карточки и замечайте детали!"
+ version: "Больше драйва · 27",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/db22c0cc528981622f8eb925ba902e4e4bb13c93/frontend-next/public/tusnya/news/drive-v27.jpg",
+ caption: "🔥 ТУСНЯ — БОЛЬШЕ ДРАЙВА!\n\n• 120 существующих карточек конструктора переписаны: короткие ситуации, точнее темы и 4 исправленных вторичных тега. 106 взрослых — только по выбору 18+.\n• В Свояке переработаны 50 текстовых вопросов; добавлены 10 новых лицензированных видеозаданий 2026 года в двух полных темах. Теперь 932 вопроса и 485 уникальных медиа.\n• В локальном Свояке оценивайте вопросы после ответа. Новая партия реже повторяет уже виденные и скучные карточки, сохраняя темы и сложность.\n• Подключение ТВ устойчивее к одновременному входу игроков. Старые партии, таймер и очки сохранены.\n\nЗовите друзей и пробуйте новые темы!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
