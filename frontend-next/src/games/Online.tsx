@@ -21,12 +21,14 @@ import {legacyVisualPhoto,legacyPromptPhoto,tusnyaCluePrompt} from "./legacy-vis
 import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
-type State={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
+export type OnlineState={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
  rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
  clue:null|{partyMod?:{title:string;description:string;targeted:boolean;spent:boolean};partyEffects?:{seat:number;delta:number}[];cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
  question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
-type Reply={room?:State;error?:string;code?:string};
+type State=OnlineState;
+export type OnlineReply={room?:State;error?:string;code?:string};
+type Reply=OnlineReply;
 type Params=Record<string,string|number|boolean|ArenaRules>;
 const prices=[100,200,300,400];
 const re=/^[A-HJ-NP-Z2-9]{6}$/;
@@ -47,8 +49,9 @@ async function post(action:string,data:Params,signal:AbortSignal){
 }
 const fmt=(n:number)=>n<0?"−"+Math.abs(n):String(n);
 const photoUrl=(file:string)=>new URL(import.meta.env.BASE_URL+"svoyak/"+file,window.location.origin).href;
-export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:string}){
- const [room,setRoom]=useState<State|null>(null);
+export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCode?:string;hub?:{initial:State;post:(action:string,data:Params,signal:AbortSignal)=>Promise<Reply>;onFinish:()=>void}}){
+ const requestMove=hub?.post??post;
+ const [room,setRoom]=useState<State|null>(hub?.initial??null);
  const [code,setCode]=useState(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?inviteCode:read());
  const [name,setName]=useState(()=>getTelegramWebApp()?.initDataUnsafe?.user?.first_name?.slice(0,22)||"");
  const [max,setMax]=useState(4);
@@ -60,7 +63,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
   // The new spicy theme must never be enabled by an older “dark humour” preference.
   return isTusnya()?{...saved,pack:tuned?saved.pack:"mix",topics:[],context24:tuned?saved.context24??defaultTusnyaMood():defaultTusnyaMood(),themes24:tuned?saved.themes24??[]:[]}:{...saved,topics:tuned?saved.topics.filter(t=>partyTopics.includes(t)):[]};
  }catch{return {...parseArenaRules(null),topics:[],...(isTusnya()?{context24:defaultTusnyaMood(),themes24:[]}: {})};}});
- useEffect(()=>{try{localStorage.setItem(ruleKey,JSON.stringify(rules));}catch{/* optional */}},[rules,ruleKey]);
+ useEffect(()=>{if(hub)return;try{localStorage.setItem(ruleKey,JSON.stringify(rules));}catch{/* optional */}},[rules,ruleKey]);
  const [pending,setPending]=useState(false);
  const [notice,setNotice]=useState("");
  const [connection,setConnection]=useState<"ok"|"retry">("ok");
@@ -73,7 +76,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  const [preview,setPreview]=useState<"create"|"join">(()=>isTusnya()&&inviteCode&&re.test(inviteCode)?"join":"create");
  const [acceptedSpicy,setAcceptedSpicy]=useState(false);
  const [photoError,setPhotoError]=useState(false);
- const active=useRef<string|null>(null),offset=useRef(0),lastClock=useRef(-1),seq=useRef(0),busy=useRef(false);
+ const active=useRef<string|null>(hub?.initial.code??null),offset=useRef(0),lastClock=useRef(-1),seq=useRef(0),busy=useRef(false);
  const request=useRef<AbortController|null>(null);
  const header=useRef<HTMLHeadingElement>(null);
  const artworkDialog=useRef<HTMLDialogElement>(null);
@@ -85,7 +88,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
   if(result.room){
    const next=result.room;
    if(active.current&&active.current!==next.code)return;
-   if(!active.current){active.current=next.code;save(next.code);lastClock.current=-1;finalBefore.current=null;}
+   if(!active.current){active.current=next.code;if(!hub)save(next.code);lastClock.current=-1;finalBefore.current=null;}
    if((next.phase==="wager"||next.phase==="final")&&(!finalBefore.current||finalBefore.current.code!==next.code||next.rev>finalBefore.current.rev)){
     finalBefore.current={code:next.code,rev:next.rev,scores:next.players.map(p=>p.points)};
    }
@@ -94,7 +97,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
    setConnection("ok");
   }
   if(result.code==="ROOM_CLOSED"||result.code==="NOT_JOINED"){
-   active.current=null;save("");setRoom(null);seq.current++;setPending(false);
+   active.current=null;if(!hub)save("");setRoom(null);seq.current++;setPending(false);
   }
   if(result.error)setNotice(result.error);
  },[]);
@@ -105,7 +108,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
   const controller=new AbortController();request.current=controller;
   const guard=window.setTimeout(()=>controller.abort(),9000);
   try{
-   report(await post(action,{code:active.current||code,...(room?.arena?{round:room.arena.round-1}:{}),...data},controller.signal),t0,token);
+   report(await requestMove(action,{code:active.current||code,...(room?.arena?{round:room.arena.round-1}:{}),...data},controller.signal),t0,token);
   }catch{if(token===seq.current)setNotice("Связь прервалась. Попробуй ещё раз.");}
   finally{clearTimeout(guard);busy.current=false;if(token===seq.current)setPending(false);}
  };
@@ -135,7 +138,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
    const guard=window.setTimeout(()=>current.abort(),6000);
    const started=Date.now();
    try{
-    const r=await post("state",{code:activeCode},current.signal);
+    const r=await requestMove("state",{code:activeCode},current.signal);
     if(!closed&&controller===current){
      if(!r.room&&r.code!=="ROOM_CLOSED"&&r.code!=="NOT_JOINED"){
       setConnection("retry");if(r.code==="AUTH_REQUIRED"){setNotice(isTusnya()?"Открой ТУСНЮ заново через Telegram.":r.error||"Открой MyDay заново.");closed=true;}
@@ -154,11 +157,11 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
   const id=window.setInterval(()=>setNow(Date.now()+offset.current),120);
   return ()=>clearInterval(id);
  },[room?.deadline,room?.openAt]);
- const back=<button type="button" className="game-back" onClick={onBack}><ArrowLeft size={17} aria-hidden="true"/>К «Свояку»</button>;
+ const back=<button type="button" className="game-back" onClick={onBack}><ArrowLeft size={17} aria-hidden="true"/>{hub?"В каталог · матч сохранится":"К «Свояку»"}</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={header}>{s}</h2>;
  const err=notice&&<p className="online-error" role="status">{notice}</p>;
 
- if(!getTelegramInitData())return <section className="games-zone sv-studio">{back}<div className="game-card online-room">
+ if(!hub&&!getTelegramInitData())return <section className="games-zone sv-studio">{back}<div className="game-card online-room">
   <div className="game-kicker"><Radio size={16}/> ОНЛАЙН-ИГРА</div>{title("Каждый со своего телефона")}
   <p>Открой {gameBrand()} через Telegram. Для онлайн-партии нужен вход через бота; офлайн-режим работает и без него.</p>
   <a className="online-link" href={"https://t.me/"+gameBot()} target="_blank" rel="noreferrer">Открыть @{gameBot()} <ChevronRight size={17}/></a>
@@ -209,7 +212,7 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
  const ended=phase==="end";
  const waiting=!room.reading&&(phase==="buzz"||raced)&&now<room.openAt;
  const seconds=Math.max(0,Math.ceil(((waiting?room.openAt:room.deadline)-now)/1000));
- const finish=()=>{active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
+ const finish=()=>{if(hub){hub.onFinish();return;}active.current=null;seq.current++;save("");setRoom(null);setCode("");setNotice("");};
  const shareResults=async()=>{
   const results=[...room.players].sort((a,b)=>b.points-a.points).map(p=>p.name+": "+fmt(p.points)).join("\n");
   try{await navigator.clipboard.writeText("Свояк · "+gameBrand()+"\n"+winner(room.players)+"\n"+results);setNotice("Итоги скопированы.");}
@@ -368,8 +371,8 @@ export default function Online({onBack,inviteCode}:{onBack:()=>void;inviteCode?:
    {ended&&room.arena&&<FinalStandings players={room.players} baseline={finalBefore.current?.code===room.code?finalBefore.current.scores:undefined}/>}
    {q&&ended&&<div className="game-explanation"><strong>Ответ в финале: {q.choices?.[q.correct??-1]}</strong><p>{q.explanation}</p></div>}
    {ended&&<button type="button" className="game-ghost sv-share-results" onClick={()=>void shareResults()}><Copy size={17} aria-hidden="true"/> Скопировать итоги</button>}
-   {ended&&isTusnya()&&<button type="button" className="game-primary sv-rematch" onClick={()=>{finish();setPreview("create");}}>Новая комната <MoveRight size={17} aria-hidden="true"/></button>}
-   <button type="button" className={ended&&isTusnya()?"game-ghost":"game-primary"} onClick={finish}>В меню онлайн <ChevronRight size={17}/></button>
+   {ended&&isTusnya()&&!hub&&<button type="button" className="game-primary sv-rematch" onClick={()=>{finish();setPreview("create");}}>Новая комната <MoveRight size={17} aria-hidden="true"/></button>}
+   {hub&&!room.host?<p>Ведущий вернёт всех в общую комнату.</p>:<button type="button" className={ended&&isTusnya()?"game-ghost":"game-primary"} onClick={finish}>{hub?"В лобби · сохранить очки":"В меню онлайн"} <ChevronRight size={17}/></button>}
   </article>}
   {err}
   {phase==="lobby"&&room.host&&<button className="game-back" type="button" disabled={pending} onClick={()=>leaveConfirm?void act("close"):setLeaveConfirm(true)}>{leaveConfirm?"Да, закрыть комнату для всех":"Закрыть комнату"}</button>}

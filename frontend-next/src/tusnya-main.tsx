@@ -161,6 +161,7 @@ function Tusnya(){
     <div className="tusnya-hero-art">{seasonal&&<span className="tusnya-season-star" aria-hidden="true"><Snowflake size={23}/></span>}<img src={seasonal?brandArt:import.meta.env.BASE_URL+"tusnya/brand.webp"} alt={seasonal?"ТУСНЯ — новогодний дроп":"ТУСНЯ"} width={seasonal?1279:320} height={seasonal?720:320} fetchPriority="high"/></div>
    </section>
    <CompanyPanel/>
+   <article className="tusnya-feature"><div className="tusnya-feature-copy"><h3>Общая комната</h3><p>Один код на весь вечер: шесть онлайн-игр, голосование, общий счёт и отдельный экран ТВ.</p></div><button type="button" className="tusnya-play" onClick={()=>location.assign(import.meta.env.BASE_URL+"hub.html")}><Wifi size={20}/> Собрать компанию <ArrowRight size={20}/></button></article>
    <article className="tusnya-feature"><div className="tusnya-feature-copy"><h3>Весь вечер</h3><p>Несколько игр по времени и настроению, разгон и возможность сменить скучную.</p></div><button type="button" className="tusnya-play" onClick={()=>setSection("evening")}>Собрать вечер<ArrowRight size={22}/></button></article>
    <details className="tusnya-catalog-preferences"><summary>Вид и порядок игр <span>{seasonal?"Новый год":"Обычный"} · {prefs.autoSort!==false?"Авто":"По списку"}</span></summary>
     <label><span><strong>Новогоднее оформление</strong><small>Снег, праздничные обложки и тема по умолчанию</small></span><input type="checkbox" checked={seasonal} onChange={e=>updatePrefs({...prefs,seasonal:e.target.checked})}/></label>

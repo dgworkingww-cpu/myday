@@ -1,13 +1,13 @@
-import {parseLobbyInvite,inviteAppUrl} from "./invite.ts";
+import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.ts";
 // Telegram's public production key verifies Mini App data without storing a bot token.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=content24";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=hubtv15";
 export const TUSNYA_NEWS = {
- version: "Новогодний дроп · 20 игр",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/279df36c61fc91d5ade6d0525d3bfd373dfed4c9/frontend-next/public/tusnya/news/ny2027-20.jpg",
- caption: "🎄 ТУСНЯ — НОВОГОДНИЙ ДРОП: 20 ИГР!\n\n• Пять новых игр: Аукцион, Суд компании, Мем-баттл, Угадай рейтинг и Что было дальше?\n• Все 20 обложек перерисованы в праздничном стиле.\n• Строгие контексты вопросов: мемы, умное, Новый год, тусовка и отдельно 18+.\n• Удобный поиск, избранное и недавние игры.\n\nЗови друзей и жми кнопку!"
+ version: "Общая комната · 15",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/8a0e927ecf36bd13d2ba96456388925dc7bba8fd/frontend-next/public/tusnya/news/hub-v15.jpg",
+ caption: "🎄 ТУСНЯ — ОБЩАЯ КОМНАТА!\n\n• Создай компанию один раз, приглашай по коду или QR.\n• Шесть онлайн-игр в одной комнате: Свояк, Флаг, На одной волне, Кто из нас, Шпион и Самозванец.\n• Готовность, выбор следующей игры, передача ведущего, общий зачёт и переподключение.\n• ТВ-режим: ведущий выдаёт временную ссылку для большого экрана, игроки отвечают со своих телефонов.\n\nОткрывай ТУСНЮ или напиши /hub."
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
@@ -39,9 +39,11 @@ export function tusnyaBotReply(update:unknown):Record<string,unknown>{
  if(!update||typeof update!=="object")return {};
  const m=(update as {message?:{chat?:{id?:number;type?:string};text?:string}}).message;
  if(!m||m.chat?.type!=="private"||!Number.isSafeInteger(m.chat.id)||typeof m.text!=="string")return {};
- if(!/^\/(?:start|games|help|news|updates)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
+ if(!/^\/(?:start|games|help|news|updates|hub)(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {};
  const match=m.text.trim().match(/^\/start(?:@TYSNYABOT)?\s+(\S+)$/i);
  const payload=match?.[1],invite=parseLobbyInvite(payload);
+ const hub=parseHubStart(payload);
+ if(hub||/^\/hub(?:@TYSNYABOT)?(?:\s|$)/i.test(m.text.trim()))return {method:"sendMessage",chat_id:m.chat.id,text:hub?"Общая комната "+hub.code+" · "+(hub.role==="player"?"Игрок":"Зритель")+". Вход подтверждается в приложении.":"Общая комната: компания, голосование за игру и общий зачёт.",reply_markup:{inline_keyboard:[[{text:hub?"Войти в общую комнату":"Открыть общую комнату",web_app:{url:hubStartUrl(TUSNYA_URL,payload)}}]]}};
  if(payload&&invite)return {method:"sendMessage",chat_id:m.chat.id,text:"Тебя зовут в игру! Открой комнату, проверь имя и нажми «Войти». Код: "+invite.code,reply_markup:{inline_keyboard:[[{text:"Войти в комнату · "+invite.code,web_app:{url:inviteAppUrl(TUSNYA_URL,payload)}}]]}};
  // Telegram executes this Bot API method from an authenticated webhook response.
  // No unsolicited broadcasts or stored subscriber identifiers. The latest visual release post

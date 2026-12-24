@@ -19,3 +19,9 @@ export function inviteAppUrl(base:string,payload:string):string{
  if(parseLobbyInvite(payload))url.searchParams.set("invite",payload);
  return url.href;
 }
+
+// Unified lobby invitation is deliberately distinct from a single-game invite.
+export function parseHubStart(value:unknown):{role:"player"|"observer";code:string}|undefined{
+ if(typeof value!=="string")return;const m=/^hub_(player|observer)_([A-HJ-NP-Z2-9]{6})$/.exec(value);return m?{role:m[1] as "player"|"observer",code:m[2]}:undefined;
+}
+export function hubStartUrl(base:string,payload?:string){const url=new URL("hub.html",base);url.searchParams.set("v","hub1");if(payload&&parseHubStart(payload))url.searchParams.set("hub",payload);return url.href;}
