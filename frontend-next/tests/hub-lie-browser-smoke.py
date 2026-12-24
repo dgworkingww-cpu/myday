@@ -30,7 +30,11 @@ with sync_playwright() as pw:
  for p in (a,g,t,anon):p.get_by_text('2. Я был на Марсе',exact=True).wait_for();assert not p.get_by_text('— ЛОЖЬ',exact=False).count()
  a.get_by_role('button',name='Выбрать 2',exact=True).click()
  assert raw(g,{'action':'state'})['room']['lie'].get('ownVote') is None
- h.get_by_label('Управление alice').click();h.get_by_role('button',name='Передать ведущего',exact=True).click();a.get_by_role('button',name='Отменить матч',exact=True).wait_for();anon.get_by_text('Ссылка истекла или ведущий отключил ТВ.').wait_for()
+ # Alice's vote increments the shared revision. A stale host mutation must
+ # be rejected safely; wait for the real host UI to observe the new ballot
+ # before requesting transfer. Never disable optimistic concurrency guards.
+ before=raw(h,{'action':'state'})['room'];stale=raw(h,{'action':'transfer','target':'p2','rev':before['rev']-1});assert stale['status']==409 and stale['code']=='STALE' and stale['room']['host']==before['host'];assert stale['room']['rev']==before['rev'];print('PASS stale host transfer rejected without mutation',flush=True)
+ h.get_by_text('Голосов: 1/2',exact=True).wait_for();h.get_by_label('Управление alice').click();h.get_by_role('button',name='Передать ведущего',exact=True).click();a.get_by_role('button',name='Отменить матч',exact=True).wait_for();anon.get_by_text('Ссылка истекла или ведущий отключил ТВ.').wait_for()
  a.get_by_text('ТВ для этого матча',exact=True).click();a.get_by_role('button',name='Создать ссылку для ТВ',exact=True).click();link=a.get_by_role('textbox',name='Секретная ссылка ТВ');link.wait_for();cx.close();cx,anon=anonymous(b,link.input_value());anon.get_by_text('2. Я был на Марсе',exact=True).wait_for()
  oldSeat=raw(g,{'action':'state'})['room']['me'];g.reload(wait_until='domcontentloaded');g.get_by_role('button',name='Вернуться в прошлую комнату',exact=True).click();g.get_by_role('button',name='Выбрать 1',exact=True).wait_for();assert raw(g,{'action':'state'})['room']['me']==oldSeat
  g.get_by_role('button',name='Выбрать 1',exact=True).click()
