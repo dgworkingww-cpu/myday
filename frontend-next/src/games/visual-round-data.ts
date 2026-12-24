@@ -175,11 +175,62 @@ export const VISUAL_ASSETS = {
     "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-046.jpg",
     "license": "https://creativecommons.org/licenses/by-sa/4.0"
   }
+,
+
+  "hedgehog": {
+    "file": "media/v16/m-2f58dcee9f5446.webp",
+    "alt": "Ёж с иголками, слитый с коричневым жёлудем и его шляпкой.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-2f58dcee9f5446.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  },
+  "penguin": {
+    "file": "media/v16/m-8127e1d0be24f2.webp",
+    "alt": "Пингвин с телом, покрытым гроздью фиолетовых виноградин.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-8127e1d0be24f2.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  },
+  "elephant": {
+    "file": "media/v16/m-ffee5e77b119cb.webp",
+    "alt": "Слон, тело которого раскрыто как ноутбук, с экраном и клавиатурой.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-ffee5e77b119cb.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  },
+  "coffeehair": {
+    "file": "media/v16/m-842238473f62a3.webp",
+    "alt": "Кружка кофе с интегрированным корпусом фена и соплом.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-842238473f62a3.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  },
+  "hammock": {
+    "file": "media/v16/m-05ddf3704943ad.webp",
+    "alt": "Гамак из переплетённых толстых спагетти на деревянной раме.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-05ddf3704943ad.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  },
+  "phonefountain": {
+    "file": "media/v16/m-06adfa3892832a.webp",
+    "alt": "Смартфон со струёй воды, встроенной вместо экрана, как фонтан.",
+    "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+    "source": "local:media/v16/m-06adfa3892832a.webp",
+    "license": "original AI illustration",
+    "provenance": "ai"
+  }
+
 } as const;
 export type VisualAssetId=keyof typeof VISUAL_ASSETS;
-export type VisualKind="pick"|"odd"|"multi"|"match"|"order"|"memory";
-export type VisualChallenge={id:string;tier:1|2|3|4|5;kind:VisualKind;prompt:string;images:readonly VisualAssetId[];correct:readonly VisualAssetId[];explanation:string;labels?:readonly {id:string;text:string;image:VisualAssetId}[];study?:readonly VisualAssetId[]};
-export const VISUAL_KIND_LABELS:Record<VisualKind,string>={pick:"Выбор фото",odd:"Найди лишнее",multi:"Найди все",match:"Соедини пары",order:"Расставь по порядку",memory:"Память на кадры"};
+export type VisualKind="pick"|"odd"|"multi"|"match"|"order"|"memory"|"difference"|"assemble"|"provenance";
+export type VisualChallenge={id:string;tier:1|2|3|4|5;kind:VisualKind;prompt:string;images:readonly VisualAssetId[];correct:readonly VisualAssetId[];explanation:string;labels?:readonly {id:string;text:string;image:VisualAssetId}[];study?:readonly VisualAssetId[];region?:0|1|2|3;words?:readonly string[];wordAnswer?:readonly string[];ai?:readonly VisualAssetId[]};
+export const VISUAL_KIND_LABELS:Record<VisualKind,string>={pick:"Выбор фото",odd:"Найди лишнее",multi:"Найди все",match:"Соедини пары",order:"Расставь по порядку",memory:"Память на кадры",difference:"Найди отличие",assemble:"Собери слово",provenance:"Фото или ИИ"};
 export const VISUAL_THEMES:readonly {id:string;title:string;description:string;rounds:readonly VisualChallenge[]}[]=[
  {id:"food-frame",title:"Мир в объективе",description:"Еда, масштабы и память на необычные кадры.",rounds:[
   {id:"vr-a1",tier:1,kind:"pick",prompt:"Где аттракцион, который крутится на рождественской ярмарке?",images:["geode","carousel","sphere"],correct:["carousel"],explanation:"Карусель на рождественской ярмарке Братиславы. Другие кадры — зеркальная Géode в Париже и белая сфера в Лейпциге."},
@@ -194,5 +245,20 @@ export const VISUAL_THEMES:readonly {id:string;title:string;description:string;r
   {id:"vr-b3",tier:3,kind:"odd",prompt:"Три фото связаны с Minecraft. Какой кадр снят в реальном мире?",images:["alex","herobrine","baboon","creeper"],correct:["baboon"],explanation:"Фото примата в природе — реальный кадр. Алекс, Крипер и Хиробрин изображены в блочной игре (Хиробрин — фанатская легенда)."},
   {id:"vr-b4",tier:4,kind:"match",prompt:"Раздай трём необычным объектам их подписи.",images:["geode","sanisette","space"],correct:["geode","sanisette","space"],labels:[{id:"l1",text:"Космическая уборная: музейный экспонат",image:"space"},{id:"l2",text:"Кинотеатр внутри зеркального шара",image:"geode"},{id:"l3",text:"Самоочищающаяся городская уборная",image:"sanisette"}],explanation:"Géode — кинотеатр в Париже, Sanisette — уличная уборная, а третий кадр — музейный экспонат космической уборной."},
   {id:"vr-b5",tier:5,kind:"order",prompt:"Расположи фотографии по времени съёмки от ранней к поздней. Подсказка: зимний десерт → летний футбольный матч → декабрьская ярмарка.",images:["messi","carousel","ube"],correct:["ube","messi","carousel"],explanation:"11 февраля 2026 — мороженое с убе; 19 июля 2026 — футбольный матч; 4 декабря 2026 — карусель на ярмарке. Это даты конкретных снимков."},
+ ]},
+
+ {id:"rebus-workshop",title:"Мемная лаборатория",description:"Узнай, что склеили на картинке, и отличи иллюстрацию от фото.",rounds:[
+  {id:"vr-c1",tier:1,kind:"assemble",prompt:"Кто это? Собери два слова слева направо.",images:["hedgehog"],correct:["hedgehog"],words:["ёж","жёлудь","пингвин","виноград"],wordAnswer:["ёж","жёлудь"],explanation:"Ёж + жёлудь → ёжёлудь (стык Ж один раз). Это оригинальный ИИ-ребус ТУСНИ."},
+  {id:"vr-c2",tier:2,kind:"provenance",prompt:"Разложи картинки: настоящие фотографии или созданные для ТУСНИ ИИ-ребусы?",images:["penguin","baboon","strawberry","elephant"],correct:["penguin","elephant"],ai:["penguin","elephant"],explanation:"Пингвиноград и слоноутбук — оригинальные ИИ-ребусы. Бабуин и клубника — фотографии из Commons."},
+  {id:"vr-c3",tier:3,kind:"difference",prompt:"Один из четырёх фрагментов справа перевёрнут по горизонтали. Найди его.",images:["sofa"],correct:["sofa"],region:2,explanation:"Нижний левый фрагмент был отражён. Остальные части совпадают. Это намеренная игровая обработка лицензированной фотографии."},
+  {id:"vr-c4",tier:4,kind:"assemble",prompt:"Собери два слова необычного гаджета в правильном порядке.",images:["phonefountain"],correct:["phonefountain"],words:["телефон","фонтан","фен","кофе","ноутбук"],wordAnswer:["телефон","фонтан"],explanation:"Телефон + фонтан → телефонтан. Стык «фон» используется один раз."},
+  {id:"vr-c5",tier:5,kind:"provenance",prompt:"У каждой картинки своя история. Отметь источник каждой, не пропуская ни одной.",images:["hammock","coffeehair","stone","fold","phonefountain","geode"],correct:["hammock","coffeehair","phonefountain"],ai:["hammock","coffeehair","phonefountain"],explanation:"Гамак из макарон, кофе-фен и телефонтан — оригинальные ИИ-ребусы. Камень, складной телефон и Géode — опубликованные фотографии."},
+ ]},
+ {id:"eye-test",title:"Глаз-алмаз",description:"Заметишь перевёрнутые фрагменты? А странные визуальные гибриды?",rounds:[
+  {id:"vr-d1",tier:1,kind:"difference",prompt:"Какой участок второй картинки отражён, словно в зеркале?",images:["carousel"],correct:["carousel"],region:0,explanation:"Верхний левый фрагмент карусели отражён. Это игровая редакция опубликованной фотографии."},
+  {id:"vr-d2",tier:2,kind:"assemble",prompt:"Собери два слова, которые превратились в этот странный десерт.",images:["penguin"],correct:["penguin"],words:["пингвин","виноград","помело","ёж"],wordAnswer:["пингвин","виноград"],explanation:"Пингвин + виноград → пингвиноград. Стык «вин» произносится один раз."},
+  {id:"vr-d3",tier:3,kind:"provenance",prompt:"Что действительно сфотографировали, а что придумали для визуального ребуса?",images:["elephant","sanisette","space","coffeehair","phone"],correct:["elephant","coffeehair"],ai:["elephant","coffeehair"],explanation:"Слоноутбук и кофе-фен — иллюстрации. Городская уборная, космическая уборная и смартфон — фотографии."},
+  {id:"vr-d4",tier:4,kind:"difference",prompt:"Сравни две картинки. Один сектор во второй отражён. Выбери его.",images:["messi"],correct:["messi"],region:1,explanation:"Верхний правый сектор был отражён по горизонтали. Источник — лицензированное фото футбольного матча."},
+  {id:"vr-d5",tier:5,kind:"assemble",prompt:"Итальянские спагетти на отдыхе. Собери исходные два слова по порядку.",images:["hammock"],correct:["hammock"],words:["макароны","диван","гамак","телефон","спагетти","ноутбук"],wordAnswer:["гамак","макароны"],explanation:"Гамак + макароны → гамакароны. Общий стык «мак» один раз."},
  ]},
 ];
