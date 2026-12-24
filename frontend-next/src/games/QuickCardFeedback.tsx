@@ -25,3 +25,11 @@ export function QuickDeckNotice({game,prompts,label,requested=1,minimum=1}:{game
  {stats.excluded>0&&<p>Скрыто по отметке «Уже было»: {stats.excluded}.</p>}{stats.boring>0&&<p>Скучные карточки в конце колоды: {stats.boring}.</p>}
  {stats.excluded>0&&<button type="button" onClick={()=>restoreQuickExcluded(game,prompts)}>Вернуть отмеченные{label?" · "+label:""}</button>}</div>;
 }
+
+/** Review only published prompts that were actually presented, outside a timed turn.
+ * Collapsed by default to keep the scoring/next-player controls prominent. */
+export function QuickTurnReview({game,prompts}:{game:TopicGame;prompts:readonly string[]}){
+ const [index,setIndex]=useState(0);const cards=[...new Set(prompts.filter(Boolean))];if(!cards.length)return null;
+ const current=Math.min(index,cards.length-1);
+ return <details className="qcf-review"><summary>Оценить карточки · {cards.length}</summary><div className="qcf-review-body"><p>Только уже показанные карточки. На очки не влияет.</p>{cards.length>1&&<label>Карточка<select aria-label="Карточка для оценки" value={current} onChange={e=>setIndex(Number(e.target.value))}>{cards.map((prompt,i)=><option key={i} value={i}>{i+1}. {prompt}</option>)}</select></label>}<p className="qcf-review-prompt">{cards[current]}</p><QuickCardFeedback key={current} game={game} prompt={cards[current]}/></div></details>;
+}

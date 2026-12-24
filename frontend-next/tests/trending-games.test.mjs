@@ -1,4 +1,4 @@
-import {reviewV26Stock} from "../src/games/editorial-stock-v26.ts";
+import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,10 +6,10 @@ import {trendingDeck,imposterGroups,phoneGroups,wrongGroups,dealImposter,imposte
 const moods=["party","memes","smart","spicy"];
 test("each of the new games has 52 original, non-empty entries and mix excludes 18+",()=>{
  for(const bank of [imposterGroups,phoneGroups,wrongGroups]){
-  const game=bank===imposterGroups?"imposter":bank===phoneGroups?"phone":"wrong",all=moods.flatMap(m=>reviewV26Stock(game,m,reviewRemainingStock(game,bank[m])));
+  const game=bank===imposterGroups?"imposter":bank===phoneGroups?"phone":"wrong",all=moods.flatMap(m=>reviewCurrentStock(game,m,reviewRemainingStock(game,bank[m])));
   assert.equal(all.length,52);assert.equal(new Set(all.map(JSON.stringify)).size,52);
-  for(const m of moods){assert.equal(trendingDeck(bank,m).length,13);assert.ok(trendingDeck(bank,m).every(x=>reviewV26Stock(game,m,reviewRemainingStock(game,bank[m])).some(y=>JSON.stringify(y)===JSON.stringify(x))));}
-  const mix=trendingDeck(bank,"mix");assert.equal(mix.length,39);assert.ok(!mix.some(x=>reviewV26Stock(game,'spicy',reviewRemainingStock(game,bank.spicy)).some(y=>JSON.stringify(y)===JSON.stringify(x))));
+  for(const m of moods){assert.equal(trendingDeck(bank,m).length,13);assert.ok(trendingDeck(bank,m).every(x=>reviewCurrentStock(game,m,reviewRemainingStock(game,bank[m])).some(y=>JSON.stringify(y)===JSON.stringify(x))));}
+  const mix=trendingDeck(bank,"mix");assert.equal(mix.length,39);assert.ok(!mix.some(x=>reviewCurrentStock(game,'spicy',reviewRemainingStock(game,bank.spicy)).some(y=>JSON.stringify(y)===JSON.stringify(x))));
  }
  for(const pair of Object.values(imposterGroups).flat()){assert.equal(pair.length,2);assert.notEqual(pair[0],pair[1]);}
  for(const card of Object.values(wrongGroups).flat()){assert.equal(card.length,2);assert.ok(card[0].endsWith("?"));assert.ok(card[1].length>0);}

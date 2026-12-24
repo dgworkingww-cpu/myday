@@ -1,3 +1,4 @@
+import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {refineOrdinary,ordinaryRevision13Count} from '../src/games/ordinary-refine-v13.ts';
@@ -16,7 +17,7 @@ test('ordinary editorial corrections affect active decks but not frozen sources'
  assert.match(syncGroups.memes[12].choices[0],/Пчёлок уважать/);
  assert.equal(identityGroups.memes[0][0],'Черемша');
  assert.equal(moodSpyPlaces('memes')[8][0],'Студия смешного YouTube-шоу');
- assert.deepEqual(moodPrompts('who','holiday'),holidayDecks.who);
+ assert.deepEqual(moodPrompts('who','holiday'),reviewCurrentStock('who','holiday',holidayDecks.who));
 });
 test('refinement preserves unique card order, group sizes and safe Mix pools',()=>{
  for(const bank of [flagGroups,syncGroups,identityGroups,imposterGroups,phoneGroups,wrongGroups]){

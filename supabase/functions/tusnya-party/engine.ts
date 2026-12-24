@@ -6,8 +6,9 @@ import {bankV13} from "./bank-v13.ts";
 import {bankV14} from "./bank-v14.ts";
 import {bankV15} from "./bank-v15.ts";
 import {bankV16} from "./bank-v16.ts";
-export const currentPartyBankRevision=16;
-export const strictPartyRevision=(revision:unknown):revision is 15|16=>revision===15||revision===16;
+import {bankV17} from "./bank-v17.ts";
+export const currentPartyBankRevision=17;
+export const strictPartyRevision=(revision:unknown):revision is 15|16|17=>revision===15||revision===16||revision===17;
 export const legacyPartyBankRevision=14;
 export const games=["flag","sync","who","imposter","spy"] as const;
 export type Game=typeof games[number];
@@ -19,7 +20,7 @@ type Result={counts:number[];winner:number|null;correct?:number|null;secret?:str
 type Card={prompt:string;choices:string[];roleSeat?:number;secret?:string;otherSecret?:string;details?:string[]};
 export type PartyRoom={game:Game;mood:Mood;phase:Phase;max:number;total:number;round:number;players:Player[];deck:number[];bankRevision?:number;card?:Card;votes:(number|null)[];result?:Result;deadline:number|null};
 export type Mutation={action:"join"|"ready"|"start"|"vote"|"reveal"|"next"|"close"|"kick"|"leave"|"adultRevoke";target?:unknown;name?:unknown;choice?:unknown;ready?:unknown;round?:unknown;acceptedSpicy?:unknown;ageConfirmed?:unknown;partyBankRevision?:unknown};
-export type Create={game:Game;mood:Mood;name:string;max:number;total:number;bankRevision?:14|15|16};
+export type Create={game:Game;mood:Mood;name:string;max:number;total:number;bankRevision?:14|15|16|17};
 export class PartyError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
 const fail=(code:string,msg:string,status?:number):never=>{throw new PartyError(code,msg,status);};
 const secretGame=(game:Game)=>game==="spy"||game==="imposter";
@@ -34,6 +35,7 @@ function shuffle<T>(list:readonly T[],random:()=>number){const a=[...list];for(l
 // Existing rooms store their selected deck indices. Never reinterpret them against a refreshed bank.
 type Bank={flag:Record<Mood,readonly string[]>;who:Record<Mood,readonly string[]>;sync:Record<Mood,readonly {prompt:string;choices:readonly string[]}[]>;spy:Record<Mood,readonly (readonly string[])[]>;imposter:Record<Mood,readonly (readonly string[])[]>};
 function bankFor(revision:number|undefined,mood:Mood):Bank{
+ if(revision===17)return bankV17;
  if(revision===16)return bankV16;
  if(revision===15)return bankV15;
  if(revision===14)return bankV14;
