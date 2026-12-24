@@ -293,6 +293,294 @@
       "checkedOn": "2026-12-24",
       "review": "lead_only",
       "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-likeable",
+      "name": "Likeable — заяц",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Датированный текст описывает качающуюся игрушку-зайца Kuchenland как образ усталости ноября.",
+      "entryUrl": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+      "allowedPages": [
+        "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24"
+      ],
+      "caveats": "Не проверял первичный ролик, цифры просмотров и репрезентативность.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-tvgram",
+      "name": "TVGram / Медиа Россия",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало поста @mediarussia: текст про зайца Kuchenland и ноябрьскую усталость.",
+      "entryUrl": "https://tvgram.ru/mediarussia/11743",
+      "allowedPages": [
+        "https://tvgram.ru/mediarussia/11743"
+      ],
+      "caveats": "Зеркало, авторский оригинал/видео не просмотрен; не самостоятельное подтверждение метрик.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-76-lead",
+      "name": "76.ru — ссылка на региональный материал",
+      "sourceType": "news_context",
+      "role": "unavailable_lead",
+      "coverage": "Запрошенный точный URL недоступен инструменту; дата только из исходного контекста.",
+      "entryUrl": "https://76.ru/text/gorod/2026/12/15/76831763/",
+      "allowedPages": [
+        "https://76.ru/text/gorod/2026/12/15/76831763"
+      ],
+      "caveats": "Не подтверждает факт; альтернативный проверенный текст Likeable и Ярославль1 ниже.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-official",
+      "name": "Владимир Вишневский — официальный календарь",
+      "sourceType": "news_context",
+      "role": "identity_metadata",
+      "coverage": "Календарь указывает имя и реальные концертные выступления пианиста.",
+      "entryUrl": "https://vladimirvishnevskii.ru/concerts",
+      "allowedPages": [
+        "https://vladimirvishnevskii.ru/concerts"
+      ],
+      "caveats": "Не содержит подтверждения мема/сравнения с эльфами; только идентичность.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-likeable",
+      "name": "Likeable — пианист",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст называет Владимира Вишневского из Рыбинска, зрительское сравнение с эльфами «Властелина колец», интервью о выборе удобных длинных накидок.",
+      "entryUrl": "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15",
+      "allowedPages": [
+        "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15"
+      ],
+      "caveats": "Пересказ интервью, не просмотр оригинального видео.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-tikwm",
+      "name": "Tikwm — метаданные публикации @durmazon",
+      "sourceType": "curator",
+      "role": "mirror_metadata_lead",
+      "coverage": "Зеркало отображает хештеги альтернативы/мемов, дату, текстовые комментарии.",
+      "entryUrl": "https://www.tikwm.com/video/7720239873373900084.html",
+      "allowedPages": [
+        "https://www.tikwm.com/video/7720239873373900084.html"
+      ],
+      "caveats": "Не доверять метрикам/региону зеркала как независимой оценке, никакого скачивания или просмотра ролика.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-techora",
+      "name": "Techora — альтернативный текст",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст описывает добавление другой шутки в подписи к тому же видео и вариации формата.",
+      "entryUrl": "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21",
+      "allowedPages": [
+        "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21"
+      ],
+      "caveats": "Не устанавливает первоавтора, охват или точный пример кошелька; пример игры оригинальный.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-tvgram",
+      "name": "TVGram / Тренды моей ленты",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало @trendu описывает две разные шутки к одному изображению, обычную и альтернативную подписи.",
+      "entryUrl": "https://tvgram.ru/trendu/10733",
+      "allowedPages": [
+        "https://tvgram.ru/trendu/10733"
+      ],
+      "caveats": "Зеркало, оригинал и медиа не просмотрены; не подтверждение самостоятельных метрик.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-moskvich",
+      "name": "Москвич Mag — футболки",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Датированный текст прямо называет Freelosophy, пародии Mr. Proper и Vanish; женская версия розовая.",
+      "entryUrl": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+      "allowedPages": [
+        "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv"
+      ],
+      "caveats": "Вопрос о логотипе, не утверждение о людях; права на фото/бренд не предоставлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-cleu",
+      "name": "Cleu — футболки",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст подтверждает оба логотипа и розовый Vanish.",
+      "entryUrl": "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16",
+      "allowedPages": [
+        "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16"
+      ],
+      "caveats": "Возможный редакционный пересказ, не независимый охват; без использования изображений.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-tvgram",
+      "name": "TVGram / @lider",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало поста @lider описывает марку Feelosophy и две расцветки с Mr. Proper.",
+      "entryUrl": "https://tvgram.ru/lider/23377",
+      "allowedPages": [
+        "https://tvgram.ru/lider/23377"
+      ],
+      "caveats": "Текст не называет Vanish, фото не проверены; не самостоятельное доказательство ответа.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-store",
+      "name": "Feelosophy — каталог футболок",
+      "sourceType": "news_context",
+      "role": "listing_lead",
+      "coverage": "Открылась витрина магазина; поиск по тексту «Грязнулька» не показал совпадения.",
+      "entryUrl": "https://feelosophy.ru/clothes/t-shirts",
+      "allowedPages": [
+        "https://feelosophy.ru/clothes/t-shirts"
+      ],
+      "caveats": "Не подтверждает наличие, ассортимент или розовый лот; ответ основан на датированных статьях.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-ttanon",
+      "name": "TTAnon — зеркало @tak.sebe.chel.official",
+      "sourceType": "curator",
+      "role": "mirror_transcript_lead",
+      "coverage": "Зеркало показывает дату, аккаунт, транскрипт рассказа о возвращении в Minecraft через 13 лет и происхождении песни.",
+      "entryUrl": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+      "allowedPages": [
+        "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309"
+      ],
+      "caveats": "Транскрипт зеркала не первичный доступ; не воспроизводили видео/музыку, не подтверждаем регион или просмотры.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-halva",
+      "name": "Халва Медиа — история песни",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст прямо называет псевдоним «так себе чел», ролик о возвращении через 13 лет, десятиминутную шахту и ускорение с сочинением песни.",
+      "entryUrl": "https://media.halvacard.ru/entertainment/ia-kopaiu-mem",
+      "allowedPages": [
+        "https://media.halvacard.ru/entertainment/ia-kopaiu-mem"
+      ],
+      "caveats": "Только фактический текст, не прослушивали песню, не использовали цитаты текста/медиа и не подтверждаем числа просмотров.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-court-trendys",
+      "name": "Trendys — кликбейт про шарик",
+      "sourceType": "trend_sample",
+      "role": "inspiration_only",
+      "coverage": "Текст AI-разбора описывает шутку о серьёзной подаче мелкой кражи бесплатного шарика.",
+      "entryUrl": "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283",
+      "allowedPages": [
+        "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283"
+      ],
+      "caveats": "Оригинальный TikTok не просматривали; это только источник вдохновения для вымышленного суда. Карточка не интегрирована в V32.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-cleu-extra",
+      "name": "Cleu — декабрьские игрушки",
+      "sourceType": "news_context",
+      "role": "supplemental_fact",
+      "coverage": "Текст подтверждает дополнительный факт объяснения: к зайцу присоединились пингвин и овечка.",
+      "entryUrl": "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08",
+      "allowedPages": [
+        "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08"
+      ],
+      "caveats": "Не просмотрены ролики; не заявляем охват.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-regional-extra",
+      "name": "Ярославль1 — региональный материал",
+      "sourceType": "news_context",
+      "role": "supplemental_fact",
+      "coverage": "Датированный региональный текст подтверждает Рыбинск, имя, сравнение с эльфами «Властелина колец» и интервью о нарядах.",
+      "entryUrl": "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974/",
+      "allowedPages": [
+        "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974"
+      ],
+      "caveats": "Альтернативный доступный источник к недоступной точной ссылке 76.ru; не первичное видео.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-zvuk-extra",
+      "name": "Звук — метаданные трека",
+      "sourceType": "news_context",
+      "role": "supplemental_metadata",
+      "coverage": "Страница каталога идентифицирует «Я копаю», исполнителя «так себе чел», альбом и правообладателя.",
+      "entryUrl": "https://zvuk.com/track/187510506",
+      "allowedPages": [
+        "https://zvuk.com/track/187510506"
+      ],
+      "caveats": "Только название/исполнитель, не аудио, текст песни или разрешение на их использование.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
     }
   ]
 }

@@ -32,7 +32,10 @@ class EditorialGateTests(unittest.TestCase):
 
     def test_real_sample_registry_and_briefs(self):
         self.assertEqual(editorial.validate_briefs(REGISTRY, BRIEFS), [])
-        self.assertEqual(len(REGISTRY["sources"]), 17)
+        self.assertEqual(len(REGISTRY["sources"]), 35)
+        historical = json.loads((ROOT / "docs/editorial-sources/registry-v32-frozen.json").read_text())
+        self.assertEqual(len(historical["sources"]), 17)
+        self.assertEqual(REGISTRY["sources"][:17], historical["sources"])
         self.assertEqual(len(BRIEFS["briefs"]), 13)
         self.assertEqual(sum(b["status"] == "verified" for b in BRIEFS["briefs"]), 9)
         self.assertEqual(sum(b["status"] == "lead" for b in BRIEFS["briefs"]), 2)
