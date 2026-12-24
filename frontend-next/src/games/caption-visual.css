@@ -6,3 +6,4 @@
 :root[data-tusnya=true] .caption-tags button{min-height:44px;font-size:14px}
 :root[data-tusnya=true] .caption-consent{min-height:44px;align-items:center;cursor:pointer}
 :root[data-tusnya=true] .caption-photo-info summary{min-height:44px;padding-block:12px;box-sizing:border-box;font-size:13px;line-height:20px}
+.caption-pair-line{display:grid;gap:4px;overflow-wrap:anywhere}.caption-pair-line+.caption-pair-line{margin-top:8px;padding-top:8px;border-top:1px solid #ffc78755}.caption-pair-line small{font-size:11px;color:#ffd2a5;letter-spacing:0}.caption-pair-result{padding:10px 0;border-bottom:1px solid #ffc78755;overflow-wrap:anywhere}.caption-pair-result p{margin:0 0 4px}.caption-pair-result strong{color:#ffd2a5}
