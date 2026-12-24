@@ -1,0 +1,2 @@
+function e(e){return e.id===`caption-photo-v26-pumpkin`&&e.author===`Freak-Line-Community`&&e.source===`https://commons.wikimedia.org/wiki/File:K%C3%BCrbisausstellung_Weiterstadt.jpg`&&e.license===`https://creativecommons.org/licenses/by-sa/4.0`?`© Freak-Line-Community / Wikimedia Commons / CC BY-SA 4.0 · `+e.credit:e.credit}export{e as t};
+//# sourceMappingURL=caption-visual-McKiKWHP.js.map

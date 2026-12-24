@@ -1,0 +1,2 @@
+import{c as e,u as t}from"./telegram-BqmoLmxm.js";var n=t(e(),1),r=`(prefers-reduced-motion: reduce)`,i=()=>typeof window.matchMedia==`function`&&window.matchMedia(r).matches;function a(e){if(typeof window.matchMedia!=`function`)return()=>{};let t=window.matchMedia(r);return t.addEventListener(`change`,e),()=>t.removeEventListener(`change`,e)}function o(){return(0,n.useSyncExternalStore)(a,i,()=>!1)}export{o as t};
+//# sourceMappingURL=useSystemReducedMotion-ti1bHAbq.js.map

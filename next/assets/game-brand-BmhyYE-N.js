@@ -1,0 +1,2 @@
+var e=()=>typeof window<`u`&&window.TUSNYA_APP===!0,t=()=>e()?`ТУСНЯ`:`MyDay`,n=()=>e()?`TYSNYABOT`:`MYDAY20_BOT`,r=t=>e()?`tusnya:`+t:t,i=t=>e()?`Свояк в ТУСНЕ: https://t.me/${n()}\nОткрой ТУСНЮ → Свояк → Онлайн. Код комнаты: ${t}`:`Свояк в MyDay: https://t.me/MYDAY20_BOT\nОткрой MyDay → Игры → Свояк → Онлайн. Код комнаты: ${t}`;function a(e){return`tusnya:svoyak-online:`+(e?`user:`+e:`preview`)}export{e as a,i,t as n,a as o,r,n as t};
+//# sourceMappingURL=game-brand-BmhyYE-N.js.map
