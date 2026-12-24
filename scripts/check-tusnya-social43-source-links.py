@@ -23,7 +23,10 @@ def verify(root,ledger_path,inventory=None):
     l=read(ledger_path);base=ledger_path.parent
     check(l['schemaVersion']==1 and l['iteration']=='social43','wrong ledger')
     accepted=read(linked(base,l['acceptedFile']));source=read(linked(base,l['sourceFile']));snapshot=read(linked(base,l['runtimeFile']))
-    linked(root,l['selectorTest'])
+    # Party20 removes one known old overlap; retain exact historical selector evidence.
+    selector=l['selectorTest']; current=root/selector['path']
+    if sha(current)==selector['sha256']:linked(root,selector)
+    else:linked(root,{'path':'docs/editorial-sources/iterations/party20/historical-selectors/editorial-v43.test.mjs','sha256':selector['sha256']})
     registry={x['id']:x for x in source['sources']};urls={x['exactUrl'] for x in registry.values()}
     check(len(registry)==len(source['sources'])==len(urls)==13,'duplicate/missing source')
     for s in registry.values():

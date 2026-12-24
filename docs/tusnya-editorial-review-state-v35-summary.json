@@ -1,0 +1,153 @@
+{
+  "summary": {
+    "total": 6031,
+    "pass": 1160,
+    "revise": 307,
+    "retire": 13,
+    "unreviewed": 4551,
+    "history": 325
+  },
+  "activeOnly": {
+    "unreviewed": 4538,
+    "pass": 1160,
+    "revise": 307,
+    "retire": 13
+  },
+  "byGame": {
+    "truth": {
+      "pass": 58,
+      "revise": 9,
+      "retire": 0,
+      "unreviewed": 284
+    },
+    "dare": {
+      "pass": 63,
+      "revise": 10,
+      "retire": 0,
+      "unreviewed": 270
+    },
+    "never": {
+      "pass": 53,
+      "revise": 15,
+      "retire": 0,
+      "unreviewed": 289
+    },
+    "lie": {
+      "pass": 51,
+      "revise": 10,
+      "retire": 1,
+      "unreviewed": 150
+    },
+    "who": {
+      "pass": 63,
+      "revise": 7,
+      "retire": 0,
+      "unreviewed": 381
+    },
+    "five": {
+      "pass": 56,
+      "revise": 9,
+      "retire": 1,
+      "unreviewed": 190
+    },
+    "charades": {
+      "pass": 49,
+      "revise": 19,
+      "retire": 1,
+      "unreviewed": 304
+    },
+    "alias": {
+      "pass": 52,
+      "revise": 11,
+      "retire": 1,
+      "unreviewed": 177
+    },
+    "spy": {
+      "pass": 39,
+      "revise": 23,
+      "retire": 0,
+      "unreviewed": 185
+    },
+    "flag": {
+      "pass": 57,
+      "revise": 6,
+      "retire": 2,
+      "unreviewed": 261
+    },
+    "sync": {
+      "pass": 51,
+      "revise": 16,
+      "retire": 0,
+      "unreviewed": 207
+    },
+    "identity": {
+      "pass": 42,
+      "revise": 21,
+      "retire": 2,
+      "unreviewed": 128
+    },
+    "imposter": {
+      "pass": 45,
+      "revise": 15,
+      "retire": 0,
+      "unreviewed": 109
+    },
+    "phone": {
+      "pass": 58,
+      "revise": 11,
+      "retire": 0,
+      "unreviewed": 198
+    },
+    "wrong": {
+      "pass": 50,
+      "revise": 19,
+      "retire": 2,
+      "unreviewed": 84
+    },
+    "auction": {
+      "pass": 55,
+      "revise": 12,
+      "retire": 1,
+      "unreviewed": 124
+    },
+    "court": {
+      "pass": 63,
+      "revise": 10,
+      "retire": 0,
+      "unreviewed": 124
+    },
+    "ranking": {
+      "pass": 59,
+      "revise": 15,
+      "retire": 1,
+      "unreviewed": 114
+    },
+    "story": {
+      "pass": 58,
+      "revise": 12,
+      "retire": 1,
+      "unreviewed": 120
+    },
+    "caption": {
+      "pass": 20,
+      "revise": 24,
+      "retire": 0,
+      "unreviewed": 32
+    },
+    "svoyak": {
+      "pass": 118,
+      "revise": 33,
+      "retire": 0,
+      "unreviewed": 820
+    }
+  },
+  "newExactApprovals": 87,
+  "method": "Strict 7-axis independent reviews on exact payload and game/mood/license/availability, unchanged context only; audit mechanics split Truth/Dare while catalog is 20 games. Unreviewed not approved.",
+  "newReviewedBaseline475": {
+    "pass": 237,
+    "revise": 233,
+    "retire": 5
+  },
+  "newReplacements77": 77,
+  "newQuizText10": 10
+}

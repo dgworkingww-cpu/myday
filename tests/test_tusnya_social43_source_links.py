@@ -9,6 +9,8 @@ class Social43Tests(unittest.TestCase):
         shutil.copytree(m.DEFAULT.parent,self.path.parent)
         self.l=json.loads(self.path.read_text())
         p=self.l['selectorTest']['path'];f=self.root/p;f.parent.mkdir(parents=True);shutil.copyfile(ROOT/p,f)
+        # The production verifier checks an immutable historical snapshot after current selector edits.
+        p=Path('docs/editorial-sources/iterations/party20/historical-selectors/editorial-v43.test.mjs');f=self.root/p;f.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,f)
     def tearDown(self):self.tmp.cleanup()
     def write(self):self.path.write_text(json.dumps(self.l,ensure_ascii=False))
     def verify(self):return m.verify(self.root,self.path)

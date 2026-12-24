@@ -1,6 +1,6 @@
 import {svoyakView,advanceSvoyak} from "./svoyak-adapter.ts";
 import {advanceLieHub,projectLie,advancePhoneHub,projectPhone,advanceCaptionHub,projectCaption,adapterView,gameActions,gameHostActions,implementedGameAdapters,mutateAdapter} from "./adapter.ts";
-import {createHub,generateCode,hostActions,hostActor,hubView,member,mutateHub,readCreate,validCode,captionVisualReady,activeAdult,canReadAdult,HubError,type HubMutation,type HubRoom} from "./engine.ts";
+import {createHub,generateCode,hostActions,hostActor,hubView,member,mutateHub,readCreate,validCode,captionVisualReady,svoyakCatalog42Ready,activeAdult,canReadAdult,HubError,type HubMutation,type HubRoom} from "./engine.ts";
 export type Row={state:HubRoom;rev:number;expires_at:string};
 type Limit="create"|"join"|"state"|"mutation";
 export type HubStore={health():Promise<boolean>;admit(actor:string,action:Limit):Promise<boolean>;create(code:string,state:HubRoom):Promise<Row|null>;read(code:string):Promise<Row|null>;cas(code:string,rev:number,state:HubRoom,now:number):Promise<Row|null>};
@@ -14,16 +14,17 @@ async function body(req:Request){const limit=16000;if(Number(req.headers.get("co
 const captionFlow=(r:HubRoom)=>r.active?.game==="caption"||r.selected?.game==="caption"||r.poll?.options.includes("caption");
 const phoneFlow=(r:HubRoom)=>r.active?.game==="phone"||r.selected?.game==="phone"||r.poll?.options.includes("phone");
 const lieFlow=(r:HubRoom)=>r.active?.game==="lie"||r.selected?.game==="lie"||r.poll?.options.includes("lie");
-export const project=(r:Row,actor:string,code:string,now:number,adultProtocol=false,captionProtocol=false,phoneProtocol=false,lieProtocol=false,captionVisualProtocol=false)=>{
+export const project=(r:Row,actor:string,code:string,now:number,adultProtocol=false,captionProtocol=false,phoneProtocol=false,lieProtocol=false,captionVisualProtocol=false,svoyak42=false)=>{
  const hidden=!!activeAdult(r.state)&&(!adultProtocol||!canReadAdult(r.state,actor));
- const view=hubView(r.state,actor,code,r.rev,now),captionHidden=(!captionProtocol&&captionFlow(r.state))||!!r.state.active?.caption?.visual&&!captionVisualProtocol,phoneHidden=!phoneProtocol&&phoneFlow(r.state),lieHidden=!lieProtocol&&lieFlow(r.state),hiddenFlow=captionHidden||phoneHidden||lieHidden;
+ const view=hubView(r.state,actor,code,r.rev,now),captionHidden=(!captionProtocol&&captionFlow(r.state))||!!r.state.active?.caption?.visual&&!captionVisualProtocol,phoneHidden=!phoneProtocol&&phoneFlow(r.state),lieHidden=!lieProtocol&&lieFlow(r.state),svoyakHidden=r.state.active?.svoyak?.rules?.catalog===42&&!svoyak42,hiddenFlow=captionHidden||phoneHidden||lieHidden||svoyakHidden;
  const supported=(g:string)=>(captionProtocol||g!=="caption")&&(phoneProtocol||g!=="phone")&&(lieProtocol||g!=="lie");
- return {...view,implemented:implementedGameAdapters.filter(supported),available:view.available.filter(supported),history:view.history.filter(g=>supported(g.game)),poll:hiddenFlow?undefined:view.poll,selected:hiddenFlow?undefined:view.selected,active:hiddenFlow?undefined:view.active,adultHidden:hidden||undefined,captionHidden:captionHidden||undefined,phoneHidden:phoneHidden||undefined,lieHidden:lieHidden||undefined,lie:lieProtocol?projectLie(r.state,actor):undefined,phone:phoneProtocol?projectPhone(r.state,actor):undefined,match:hidden?undefined:adapterView(r.state,actor),svoyak:hidden?undefined:svoyakView(r.state,actor,code,r.rev,now),captionVisualAvailable:captionVisualProtocol?captionVisualReady(r.state):undefined,captionBankRevision:captionVisualProtocol?3:undefined,caption:hidden||captionHidden||!captionProtocol?undefined:projectCaption(r.state,actor)};
+ return {...view,implemented:implementedGameAdapters.filter(supported),available:view.available.filter(supported),history:view.history.filter(g=>supported(g.game)),poll:hiddenFlow?undefined:view.poll,selected:hiddenFlow?undefined:view.selected,active:hiddenFlow?undefined:view.active,adultHidden:hidden||undefined,captionHidden:captionHidden||undefined,phoneHidden:phoneHidden||undefined,lieHidden:lieHidden||undefined,lie:lieProtocol?projectLie(r.state,actor):undefined,phone:phoneProtocol?projectPhone(r.state,actor):undefined,match:hidden?undefined:adapterView(r.state,actor),svoyakHidden:svoyakHidden||undefined,svoyakCatalog42Ready:svoyak42?svoyakCatalog42Ready(r.state):undefined,svoyak:hidden||svoyakHidden?undefined:svoyakView(r.state,actor,code,r.rev,now),captionVisualAvailable:captionVisualProtocol?captionVisualReady(r.state):undefined,captionBankRevision:captionVisualProtocol?4:undefined,caption:hidden||captionHidden||!captionProtocol?undefined:projectCaption(r.state,actor)};
 };
 // Older player client receives an explicit refresh message and safe projection
 // instead of viewing adult content without the revocation UI.
-const stateReply=(r:Row,actor:string,code:string,now:number,adultProtocol:boolean,captionProtocol:boolean,phoneProtocol:boolean,lieProtocol:boolean,captionVisualProtocol=false)=>{
- const room=project(r,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);
+const stateReply=(r:Row,actor:string,code:string,now:number,adultProtocol:boolean,captionProtocol:boolean,phoneProtocol:boolean,lieProtocol:boolean,captionVisualProtocol=false,svoyak42=false)=>{
+ const room=project(r,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);
+ if(room.svoyakHidden&&room.role==="player")return json({room,error:"Обнови ТУСНЮ для текущего Свояка.",code:"UPDATE_REQUIRED"},409);
  if(room.lieHidden&&room.role==="player")return json({room,error:"Обнови ТУСНЮ для Две правды, одна ложь.",code:"UPDATE_REQUIRED"},409);
  if(room.phoneHidden&&room.role==="player")return json({room,error:"Обнови ТУСНЮ для Испорченного телефона.",code:"UPDATE_REQUIRED"},409);
  if(room.captionHidden&&room.role==="player")return json({room,error:"Обнови ТУСНЮ для Мем-баттла.",code:"UPDATE_REQUIRED"},409);
@@ -35,8 +36,8 @@ const tvToken=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const tvHash=(code:string,token:string)=>sha("tusnya:tv:"+code+":"+token);
 const equalHash=(a:string,b:string)=>{if(a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0;};
 // Synthetic principal is only added to the temporary copy, never persisted.
-const projectTv=(r:Row,code:string,now:number,captionProtocol:boolean,phoneProtocol:boolean,lieProtocol:boolean,captionVisualProtocol=false)=>{const actor="tv-public-observer",safe={...r.state,observers:[...r.state.observers,{actor}]};const result=project({...r,state:safe},actor,code,now,false,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);return {...result,observerCount:r.state.observers.length};};
-const stale=(r:Row,actor:string,code:string,now:number,adultProtocol=false,captionProtocol=false,phoneProtocol=false,lieProtocol=false,captionVisualProtocol=false)=>json({error:"Комната уже обновилась. Повтори действие.",code:"STALE",room:project(r,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol)},409);
+const projectTv=(r:Row,code:string,now:number,captionProtocol:boolean,phoneProtocol:boolean,lieProtocol:boolean,captionVisualProtocol=false,svoyak42=false)=>{const actor="tv-public-observer",safe={...r.state,observers:[...r.state.observers,{actor}]};const result=project({...r,state:safe},actor,code,now,false,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);return {...result,observerCount:r.state.observers.length};};
+const stale=(r:Row,actor:string,code:string,now:number,adultProtocol=false,captionProtocol=false,phoneProtocol=false,lieProtocol=false,captionVisualProtocol=false,svoyak42=false)=>json({error:"Комната уже обновилась. Повтори действие.",code:"STALE",room:project(r,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42)},409);
 export function createHubHandler(deps:HubDeps){const {store,authenticate}=deps,clock=deps.now??Date.now;
  return async(req:Request)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
@@ -45,7 +46,7 @@ export function createHubHandler(deps:HubDeps){const {store,authenticate}=deps,c
   let d:Record<string,unknown>;
   try{d=await body(req);}catch{return json({error:"Некорректный запрос.",code:"BAD_INPUT"},400);}
   if(typeof d.action!=="string"||!actions.has(d.action))return json({error:"Некорректное действие.",code:"BAD_INPUT"},400);
-  const action=d.action,adultProtocol=d.adultProtocol===1,captionProtocol=d.captionProtocol===1,phoneProtocol=d.phoneProtocol===1,lieProtocol=d.lieProtocol===1,captionVisualProtocol=d.captionVisualProtocol===1;
+  const action=d.action,adultProtocol=d.adultProtocol===1,captionProtocol=d.captionProtocol===1,phoneProtocol=d.phoneProtocol===1,lieProtocol=d.lieProtocol===1,captionVisualProtocol=d.captionVisualProtocol===1,svoyak42=d.svoyakCatalog===42;
   const random=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
   if(action==="tvState"){
    const code=typeof d.code==="string"?d.code.trim().toUpperCase():"",token=typeof d.token==="string"?d.token:"";
@@ -56,41 +57,41 @@ export function createHubHandler(deps:HubDeps){const {store,authenticate}=deps,c
     const digest=await tvHash(code,token),now=clock(),row=await store.read(code);
     if(!row||row.state.phase==="closed"||Date.parse(row.expires_at)<=now||!row.state.tv||row.state.tv.expires<=now||!equalHash(row.state.tv.hash,digest))return missing();
     // Anonymous projector can't mutate even an expired timer; player state poll owns advancement.
-    return json({room:projectTv(row,code,now,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol)});
+    return json({room:projectTv(row,code,now,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42)});
    }catch{return json({error:"ТВ временно недоступно.",code:"UNAVAILABLE"},503);}
   }
   let actor:string;try{if(typeof d.initData!=="string"||!d.initData)throw Error("auth");actor=await authenticate(d.initData);if(!actor)throw Error("auth");}catch{return json({error:"Открой ТУСНЮ через Telegram.",code:"AUTH_REQUIRED"},401);}
   try{
    if(!await store.admit(actor,action==="create"?"create":action==="join"?"join":action==="state"?"state":"mutation"))return limited();
-   if(action==="create"){const options=readCreate(d);for(let i=0;i<6;i++){const code=(deps.code??generateCode)(),row=await store.create(code,createHub(actor,options));if(row)return json({room:project(row,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol)});}return json({error:"Не получилось создать комнату.",code:"CODE_EXHAUSTED"},503);}
+   if(action==="create"){const options=readCreate(d);for(let i=0;i<6;i++){const code=(deps.code??generateCode)(),row=await store.create(code,createHub(actor,options));if(row)return json({room:project(row,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42)});}return json({error:"Не получилось создать комнату.",code:"CODE_EXHAUSTED"},503);}
    const code=typeof d.code==="string"?d.code.trim().toUpperCase():"";
    if(!validCode.test(code))return missing();
    for(let i=0;i<6;i++){
     const now=clock(),row=await store.read(code);
     if(!row||Date.parse(row.expires_at)<=now||action!=="join"&&!member(row.state,actor)){if(action!=="join"&&!await store.admit(actor,"join"))return limited();return missing();}
-    if(action==="state"||action==="join"&&member(row.state,actor)){const advanced=advanceLieHub(advancePhoneHub(advanceCaptionHub(advanceSvoyak(row.state,now),now,random),now),now);if(advanced!==row.state){const saved=await store.cas(code,row.rev,advanced,now);if(!saved)continue;return stateReply(saved,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);}return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);}
-    if(lieFlow(row.state)&&!lieProtocol&&["vote","resolve","launch","lieSubmit","lieVote","lieNext","lieFinish","lieAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);
-    if(phoneFlow(row.state)&&!phoneProtocol&&["vote","resolve","launch","phoneSubmit","phoneFinish","phoneAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);
-    if(captionFlow(row.state)&&(!captionProtocol||!!row.state.active?.caption?.visual&&!captionVisualProtocol)&&["vote","resolve","launch","captionSubmit","captionVote","captionMediaReady","captionMediaSkip","captionNext","captionFinish","captionAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);
-    if(hostActions.has(action)||gameHostActions.has(action)||action==="tvPair"||action==="tvRevoke"){if(!hostActor(row.state,actor))return json({error:"Это может сделать только ведущий.",code:"HOST_ONLY"},403);if(d.rev!==row.rev)return stale(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);}
+    if(action==="state"||action==="join"&&member(row.state,actor)){const advanced=advanceLieHub(advancePhoneHub(advanceCaptionHub(advanceSvoyak(row.state,now),now,random),now),now);if(advanced!==row.state){const saved=await store.cas(code,row.rev,advanced,now);if(!saved)continue;return stateReply(saved,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);}return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);}
+    if(lieFlow(row.state)&&!lieProtocol&&["vote","resolve","launch","lieSubmit","lieVote","lieNext","lieFinish","lieAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);
+    if(phoneFlow(row.state)&&!phoneProtocol&&["vote","resolve","launch","phoneSubmit","phoneFinish","phoneAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);
+    if(captionFlow(row.state)&&(!captionProtocol||!!row.state.active?.caption?.visual&&!captionVisualProtocol)&&["vote","resolve","launch","captionSubmit","captionVote","captionMediaReady","captionMediaSkip","captionNext","captionFinish","captionAbort"].includes(action))return stateReply(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);
+    if(hostActions.has(action)||gameHostActions.has(action)||action==="tvPair"||action==="tvRevoke"){if(!hostActor(row.state,actor))return json({error:"Это может сделать только ведущий.",code:"HOST_ONLY"},403);if(d.rev!==row.rev)return stale(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);}
     if(action==="tvPair"||action==="tvRevoke"){
      if(row.state.phase==="closed")return missing();
      const next=structuredClone(row.state),token=action==="tvPair"?tvToken():undefined,expires=Math.min(now+3*60*60*1000,Date.parse(row.expires_at));
      if(token)next.tv={hash:await tvHash(code,token),expires};else delete next.tv;
      const saved=await store.cas(code,row.rev,next,now);if(!saved)continue;
      // Capability is delivered once, only in current authenticated host's reply.
-     return json({room:project(saved,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol),...(token?{tvPair:{code,token,expires}}:{})});
+     return json({room:project(saved,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42),...(token?{tvPair:{code,token,expires}}:{})});
     }
     // No trusted child match operations or score input in the public API.
     if(action==="poll"&&(!Array.isArray(d.games)||d.games.some(g=>!implementedGameAdapters.includes(g as typeof implementedGameAdapters[number])||g==="caption"&&!captionProtocol||g==="phone"&&!phoneProtocol||g==="lie"&&!lieProtocol)))throw new HubError("ADAPTER_PENDING","В общем лобби доступны только подключённые игры.",422);
-    const next=gameActions.has(action)?mutateAdapter(row.state,actor,action,d,now,random):mutateHub(row.state,actor,{action,name:d.name,role:d.role,target:d.target,ready:d.ready,games:d.games,poll:d.poll,vote:d.vote,accepted:d.accepted,ageConfirmed:d.ageConfirmed,adultProtocol:d.adultProtocol,captionProtocol:d.captionProtocol,captionVisualProtocol:d.captionVisualProtocol,phoneProtocol:d.phoneProtocol,lieProtocol:d.lieProtocol} as HubMutation,now);
+    const next=gameActions.has(action)?mutateAdapter(row.state,actor,action,d,now,random):mutateHub(row.state,actor,{action,name:d.name,role:d.role,target:d.target,ready:d.ready,games:d.games,poll:d.poll,vote:d.vote,accepted:d.accepted,ageConfirmed:d.ageConfirmed,adultProtocol:d.adultProtocol,captionProtocol:d.captionProtocol,captionVisualProtocol:d.captionVisualProtocol,phoneProtocol:d.phoneProtocol,lieProtocol:d.lieProtocol,svoyakCatalog:d.svoyakCatalog} as HubMutation,now);
     if(next!==row.state&&(next.host!==row.state.host||next.players.length<row.state.players.length||next.phase==="closed"))delete next.tv;
-    if(next===row.state)return json({room:project(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol)});
+    if(next===row.state)return json({room:project(row,actor,code,now,adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42)});
     const saved=await store.cas(code,row.rev,next,now);
-    if(saved)return action==="leave"?json({left:true}):json({room:project(saved,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol)});
+    if(saved)return action==="leave"?json({left:true}):json({room:project(saved,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42)});
    }
    const latest=await store.read(code);
-   if(latest&&Date.parse(latest.expires_at)>clock()&&member(latest.state,actor))return stale(latest,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol);
+   if(latest&&Date.parse(latest.expires_at)>clock()&&member(latest.state,actor))return stale(latest,actor,code,clock(),adultProtocol,captionProtocol,phoneProtocol,lieProtocol,captionVisualProtocol,svoyak42);
    return json({error:"Комната обновляется. Повтори попытку.",code:"STALE"},409);
   }catch(e){if(e instanceof HubError)return json({error:e.message,code:e.code},e.status);return json({error:"Онлайн временно недоступен.",code:"UNAVAILABLE"},503);}
  };

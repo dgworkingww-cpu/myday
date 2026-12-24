@@ -163,14 +163,14 @@ export const VISUAL_ASSETS = {
   },
   "baboon": {
     "file": "media/v16/m-8d60d04c92c344.webp",
-    "alt": "Настоящий примат на дереве.",
+    "alt": "Примат на дереве.",
     "credit": "A curious and wet Guinea baboon in the wild.jpg — Vincent Niochet | CC BY-SA 4.0 | resized/converted to WebP",
     "source": "https://commons.wikimedia.org/wiki/File:A_curious_and_wet_Guinea_baboon_in_the_wild.jpg",
     "license": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "messi": {
     "file": "media/v16/m-bd5f696bfb2a26.webp",
-    "alt": "Футболист на настоящем стадионе.",
+    "alt": "Футболист на стадионе.",
     "credit": "Lionel Messi Argentina v Spain 19 July 2026-046.jpg — Bryan Berlin | CC BY-SA 4.0 | resized/converted to WebP",
     "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-046.jpg",
     "license": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -230,21 +230,21 @@ export const VISUAL_ASSETS = {
 export type VisualAssetId=keyof typeof VISUAL_ASSETS;
 export type VisualKind="pick"|"odd"|"multi"|"match"|"order"|"memory"|"difference"|"assemble"|"provenance";
 export type VisualChallenge={id:string;tier:1|2|3|4|5;kind:VisualKind;prompt:string;images:readonly VisualAssetId[];correct:readonly VisualAssetId[];explanation:string;labels?:readonly {id:string;text:string;image:VisualAssetId}[];study?:readonly VisualAssetId[];region?:0|1|2|3;words?:readonly string[];wordAnswer?:readonly string[];ai?:readonly VisualAssetId[]};
-export const VISUAL_KIND_LABELS:Record<VisualKind,string>={pick:"Выбор фото",odd:"Найди лишнее",multi:"Найди все",match:"Соедини пары",order:"Расставь по порядку",memory:"Память на кадры",difference:"Найди отличие",assemble:"Собери слово",provenance:"Фото или ИИ"};
+export const VISUAL_KIND_LABELS:Record<VisualKind,string>={pick:"Выбор кадра",odd:"Найди лишнее",multi:"Найди все",match:"Соедини пары",order:"Расставь по порядку",memory:"Память на кадры",difference:"Найди отличие",assemble:"Собери слово",provenance:"Фото или ИИ"};
 export const VISUAL_THEMES:readonly {id:string;title:string;description:string;rounds:readonly VisualChallenge[]}[]=[
  {id:"food-frame",title:"Мир в объективе",description:"Еда, масштабы и память на необычные кадры.",rounds:[
   {id:"vr-a1",tier:1,kind:"pick",prompt:"Где аттракцион, который крутится на рождественской ярмарке?",images:["geode","carousel","sphere"],correct:["carousel"],explanation:"Карусель на рождественской ярмарке Братиславы. Другие кадры — зеркальная Géode в Париже и белая сфера в Лейпциге."},
   {id:"vr-a2",tier:2,kind:"odd",prompt:"Три снимка показывают плоды растений. Найди лишнее.",images:["strawberry","chair","tomato","pomelo"],correct:["chair"],explanation:"Белая клубника, помидор и помело — плоды растений; кресло Адирондак — предмет мебели."},
   {id:"vr-a3",tier:3,kind:"match",prompt:"Соедини каждое фото с его описанием.",images:["ube","affogato","roll"],correct:["ube","affogato","roll"],labels:[{id:"l1",text:"Кофе с мороженым",image:"affogato"},{id:"l2",text:"Мороженое с фиолетовым ямсом",image:"ube"},{id:"l3",text:"Длинный суши-ролл",image:"roll"}],explanation:"На снимках мороженое с убе, аффогато и длинный ролл в нори."},
-  {id:"vr-a4",tier:4,kind:"order",prompt:"Расставь предметы по возрастанию указанного в источниках размера: от малого к огромному.",images:["shoes","stone","fiddle"],correct:["stone","shoes","fiddle"],explanation:"Камешек шириной около 15 мм → обувь длиной 5,29 м → скрипка высотой около 18,3 м. Сравниваем именно указанные размеры, а не размер фотографий."},
+  {id:"vr-a4",tier:4,kind:"order",prompt:"Расставь предметы по наибольшему реальному размеру: от самого маленького к самому большому.",images:["shoes","stone","fiddle"],correct:["stone","shoes","fiddle"],explanation:"Камешек шириной около 15 мм → обувь длиной 5,29 м → скрипка высотой около 18,3 м. Сравниваем именно указанные размеры, а не размер фотографий."},
   {id:"vr-a5",tier:5,kind:"memory",prompt:"Запомни три кадра. Затем найди новый, которого здесь не было.",images:["geode","sphere","moon","carousel"],study:["sphere","moon","geode"],correct:["carousel"],explanation:"Ранее были зеркальная сфера, белая пристройка и инсталляция Луны. Новым кадром была карусель."},
  ]},
- {id:"internet-frame",title:"Интернет IRL",description:"Гаджеты, блочный мир и кадры с реальными датами.",rounds:[
+ {id:"internet-frame",title:"Интернет IRL",description:"Гаджеты, блочный мир и испытание памяти.",rounds:[
   {id:"vr-b1",tier:1,kind:"multi",prompt:"Выбери ровно две фотографии мобильных телефонов.",images:["fold","sofa","footballbot","phone"],correct:["fold","phone"],explanation:"Galaxy Z TriFold и Honor Robot Phone — смартфоны. Остальные кадры показывают необычный транспорт и роботов-футболистов."},
   {id:"vr-b2",tier:2,kind:"pick",prompt:"На каком фото транспорт с мягким сиденьем вместо привычного салона?",images:["sanisette","space","sofa"],correct:["sofa"],explanation:"Это настоящая фотография уличного транспорта с мягким диваном. Две другие фотографии — общественная и космическая уборные."},
-  {id:"vr-b3",tier:3,kind:"odd",prompt:"Три фото связаны с Minecraft. Какой кадр снят в реальном мире?",images:["alex","herobrine","baboon","creeper"],correct:["baboon"],explanation:"Фото примата в природе — реальный кадр. Алекс, Крипер и Хиробрин изображены в блочной игре (Хиробрин — фанатская легенда)."},
+  {id:"vr-b3",tier:3,kind:"odd",prompt:"Три кадра связаны с Minecraft. Где фотография животного в природе?",images:["alex","herobrine","baboon","creeper"],correct:["baboon"],explanation:"Фото примата в природе — реальный кадр. Алекс, Крипер и Хиробрин изображены в блочной игре (Хиробрин — фанатская легенда)."},
   {id:"vr-b4",tier:4,kind:"match",prompt:"Раздай трём необычным объектам их подписи.",images:["geode","sanisette","space"],correct:["geode","sanisette","space"],labels:[{id:"l1",text:"Космическая уборная: музейный экспонат",image:"space"},{id:"l2",text:"Кинотеатр внутри зеркального шара",image:"geode"},{id:"l3",text:"Самоочищающаяся городская уборная",image:"sanisette"}],explanation:"Géode — кинотеатр в Париже, Sanisette — уличная уборная, а третий кадр — музейный экспонат космической уборной."},
-  {id:"vr-b5",tier:5,kind:"order",prompt:"Расположи фотографии по времени съёмки от ранней к поздней. Подсказка: зимний десерт → летний футбольный матч → декабрьская ярмарка.",images:["messi","carousel","ube"],correct:["ube","messi","carousel"],explanation:"11 февраля 2026 — мороженое с убе; 19 июля 2026 — футбольный матч; 4 декабря 2026 — карусель на ярмарке. Это даты конкретных снимков."},
+  {id:"vr-b5",tier:5,kind:"memory",prompt:"Запомни четыре кадра из этой ленты. Затем найди один, которого не было в подборке.",images:["fold","phone","footballbot","sofa","sanisette"],study:["fold","phone","footballbot","sofa"],correct:["sanisette"],explanation:"В подборке были два смартфона, роботы на мини-поле и транспорт с диваном. Новым кадром была серая городская уборная."},
  ]},
 
  {id:"rebus-workshop",title:"Мемная лаборатория",description:"Узнай, что склеили на картинке, и отличи иллюстрацию от фото.",rounds:[
@@ -259,6 +259,6 @@ export const VISUAL_THEMES:readonly {id:string;title:string;description:string;r
   {id:"vr-d2",tier:2,kind:"assemble",prompt:"Собери два слова, которые превратились в этот странный десерт.",images:["penguin"],correct:["penguin"],words:["пингвин","виноград","помело","ёж"],wordAnswer:["пингвин","виноград"],explanation:"Пингвин + виноград → пингвиноград. Стык «вин» произносится один раз."},
   {id:"vr-d3",tier:3,kind:"provenance",prompt:"Что действительно сфотографировали, а что придумали для визуального ребуса?",images:["elephant","sanisette","space","coffeehair","phone"],correct:["elephant","coffeehair"],ai:["elephant","coffeehair"],explanation:"Слоноутбук и кофе-фен — иллюстрации. Городская уборная, космическая уборная и смартфон — фотографии."},
   {id:"vr-d4",tier:4,kind:"difference",prompt:"Сравни две картинки. Один сектор во второй отражён. Выбери его.",images:["messi"],correct:["messi"],region:1,explanation:"Верхний правый сектор был отражён по горизонтали. Источник — лицензированное фото футбольного матча."},
-  {id:"vr-d5",tier:5,kind:"assemble",prompt:"Итальянские спагетти на отдыхе. Собери исходные два слова по порядку.",images:["hammock"],correct:["hammock"],words:["макароны","диван","гамак","телефон","спагетти","ноутбук"],wordAnswer:["гамак","макароны"],explanation:"Гамак + макароны → гамакароны. Общий стык «мак» один раз."},
+  {id:"vr-d5",tier:5,kind:"assemble",prompt:"Курорт для тех, кто съел весь гарнир. Склей два исходных слова через общий стык.",images:["hammock"],correct:["hammock"],words:["макароны","диван","гамак","телефон","спагетти","ноутбук"],wordAnswer:["гамак","макароны"],explanation:"Гамак + макароны → гамакароны. Общий стык «мак» один раз."},
  ]},
 ];

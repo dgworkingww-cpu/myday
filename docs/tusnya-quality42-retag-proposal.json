@@ -1,0 +1,1057 @@
+{
+  "base": "V34 catalog41",
+  "checkedOn": "2026-12-24",
+  "status": "proposal awaiting independent audit",
+  "method": "Decoded actual existing assets; 26 exact SHA256/metadata; visited all 26 Commons pages (25 direct, 1 not accessible); compared licensed subject with stated meme context/explanation, 0 verified original meme frames. Metadata is about source asset, not assertion of meme-media license. No new media fetched.",
+  "counts": {
+    "authentic_same_viral_subject_not_original_frame_rights_hold": 1,
+    "generic_context_illustration_not_original_meme": 16,
+    "third_party_AI_reconstruction": 3,
+    "related_portrait_not_original_meme": 4,
+    "related_interview_not_original_meme": 1,
+    "related_live_performance_not_original_meme": 1
+  },
+  "summary": {
+    "activeBefore": {
+      "questions": 967,
+      "themes": 168,
+      "strictMemeQuestions": 193,
+      "strictMemeThemes": 29,
+      "strictMemePhotos": 26
+    },
+    "beforeNewQuestionsAfterRetag": {
+      "questions": 962,
+      "themes": 167,
+      "strictMemeQuestions": 163,
+      "strictMemeThemes": 23,
+      "strictMemePhotos": 0,
+      "strictMemeAudio": 0,
+      "strictMemeVideo": 0
+    },
+    "moves": 25,
+    "hold": 5,
+    "historicalAssetsDeleted": 0
+  },
+  "cohortChanges": [
+    {
+      "old": "Мемы без фотошопа",
+      "action": "hold_entire_cohort",
+      "new": null,
+      "context": null,
+      "reason": "Tier 1 source has active deletion nomination under COM:TOYS, actual plush copyright issue unresolved. New catalog excludes all five cards to preserve complete cohorts, no file deletion or change in pinned older editions."
+    },
+    {
+      "old": "Рунет 2026: звери и легенды",
+      "action": "retag_rename",
+      "new": "Фото-ассоциации: реконструкции и Рунет",
+      "context": "party",
+      "reason": "Three AI reconstructions and two related photos; disclose reconstruction or context on every reveal."
+    },
+    {
+      "old": "Лица, разлетевшиеся в 2026",
+      "action": "retag_rename",
+      "new": "Поп-культура: архивные лица и события",
+      "context": "party",
+      "reason": "Related real people/other performance, not actual viral original."
+    },
+    {
+      "old": "Где мем встречается с реальностью",
+      "action": "retag_rename",
+      "new": "Фото-ассоциации: места и животные",
+      "context": "party",
+      "reason": "Actual unrelated subject/context, no original meme image."
+    },
+    {
+      "old": "Мемы 2026: реальные подсказки",
+      "action": "retag_rename",
+      "new": "Фото-ассоциации: интернет и предметы",
+      "context": "party",
+      "reason": "Actual generic context pictures, not original visual meme."
+    },
+    {
+      "old": "Декабрь: мемы из игр и не только",
+      "action": "retag_rename",
+      "new": "Декабрьская поп-культура: игры и архивное фото",
+      "context": "party",
+      "reason": "Four text prompts and one 2018 portrait; full cohort moved out of strict memes; archive explicitly in title."
+    }
+  ],
+  "rows": [
+    {
+      "theme": "Мемы без фотошопа",
+      "tier": 1,
+      "q": {
+        "prompt": "Панч из японского зоопарка прославился с игрушкой. Какой?",
+        "choices": [
+          "Плюшевый орангутан",
+          "Плюшевый медведь",
+          "Плюшевый енот",
+          "Плюшевый шимпанзе"
+        ],
+        "correct": 0,
+        "explanation": "Панч стал вирусным благодаря плюшевому орангутану, который помогал ему адаптироваться. Это настоящий Панч.",
+        "alt": "Обезьянка с игрушкой в зоопарке.",
+        "credit": "Punch the Monkey Ichikawa City Zoo 2026 9.png — Daiei Onoguchi | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Punch_the_Monkey_Ichikawa_City_Zoo_2026_9.png",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://riamo.ru/articles/istorii/fa-vatafa-panch-i-mognu-glavnye-memy-2026-goda-kotorye-zapolonili-lentu/",
+        "photo": "media/v16/m-496f9e9cd5413a.webp"
+      },
+      "sha256": "c551f5f991cfad6d3d7f00c8b90c568420f3e8ab98c9c6a56949ee43f06613c9",
+      "bytes": 160998,
+      "id": 1,
+      "classification": "authentic_same_viral_subject_not_original_frame_rights_hold",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Punch the Monkey Ichikawa City Zoo 2026 9.png",
+      "sourceMetadataObserved": [],
+      "rightsStatus": "HOLD: Commons explicit pending deletion nomination since 24 April 2026; reason COM:TOYS. No new use, old catalog immutable; root notified to review retention rights independently.",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "hold_entire_cohort",
+      "newTheme": null,
+      "payloadSha256": "05b541735a8872dcd6b8ffbff759c8d9f278464da4209c7fd989652c5e19758f"
+    },
+    {
+      "theme": "Мемы без фотошопа",
+      "tier": 2,
+      "q": {
+        "prompt": "Это иллюстрация мема, не сам ролик. Кого в 2026 призывали уважать?",
+        "choices": [
+          "Пчёлок",
+          "Ос",
+          "Шмелей",
+          "Бабочек"
+        ],
+        "correct": 0,
+        "explanation": "«Кто пчёлок уважает» — мем осени 2026. Снимок пчёл только иллюстрирует фразу, а не взят из ролика.",
+        "alt": "Два насекомых на цветке.",
+        "credit": "Two bees absorbing pollen from an Iceland poppy in the flower garden of Gyeongju South Korea.jpg — Basile Morin | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Two_bees_absorbing_pollen_from_an_Iceland_poppy_in_the_flower_garden_of_Gyeongju_South_Korea.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "photo": "media/v16/m-d60221032aa0f8.webp"
+      },
+      "sha256": "d17b9e28f58f36c262ad5c8ad4dbcf78444b0718b5d6dc6e9c1aaca1c383e4bc",
+      "bytes": 27300,
+      "id": 2,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Two bees absorbing pollen from an Iceland poppy in the flower garden of Gyeongju South Korea.jpg",
+      "sourceMetadataObserved": [],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "hold_entire_cohort",
+      "newTheme": null,
+      "payloadSha256": "0c8953b6d4904b266cfcfb40e4d01fd013075d77d7fe706b4921de532e00b4c8"
+    },
+    {
+      "theme": "Мемы без фотошопа",
+      "tier": 3,
+      "q": {
+        "prompt": "Как называют интернет-хоррор про такие пустые коридоры?",
+        "choices": [
+          "Бэкрумс",
+          "Лост-медиа",
+          "Дримкор",
+          "ARG"
+        ],
+        "correct": 0,
+        "explanation": "Бэкрумс — вселенная пустых лиминальных помещений. Это реальный коридор гостиницы, а не кадр из фильма или исходный мем.",
+        "alt": "Пустой коридор гостиницы.",
+        "credit": "AC Hotel Santiago Costanera Center, liminal.jpg — Basilicofresco | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:AC_Hotel_Santiago_Costanera_Center,_liminal.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "photo": "media/v16/m-be278d495af675.webp"
+      },
+      "sha256": "b64376202953b9d6e8c7135338f38ac3043336626a204d066723a3cb6e6c1f23",
+      "bytes": 55708,
+      "id": 3,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:AC Hotel Santiago Costanera Center, liminal.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 16 May 2025 (according to 【44†Exif†en.wikipedia.org】 data)",
+        "Source  | Own work",
+        "Author  | 【45†Basilicofresco】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "hold_entire_cohort",
+      "newTheme": null,
+      "payloadSha256": "62b4b60dd6993244cf1ede90ec407a6fb63736b0369e7d556ba37b53d937750f"
+    },
+    {
+      "theme": "Мемы без фотошопа",
+      "tier": 4,
+      "q": {
+        "prompt": "На фото игроки Pokémon GO летом 2016-го. Против чего TikTok-пользователи выступали, когда в 2026 запустили Great Meme Reset?",
+        "choices": [
+          "Коротких вертикальных видео",
+          "Нейросетевого брейнрота",
+          "Игровых стримов",
+          "Школьных мемов"
+        ],
+        "correct": 1,
+        "explanation": "РБК 2026: Great Meme Reset ностальгировал по интернету до брейнрота; фотография 2016 года дана как историческая иллюстрация.",
+        "alt": "Люди смотрят в телефоны в парке.",
+        "credit": "Pokémon Go Players in Central Park (28355534986).jpg — oinonio from New York City, USA | CC BY-SA 2.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9mon_Go_Players_in_Central_Park_(28355534986).jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "reference": "https://www.rbc.ru/life/news/696e33569a7947d8410d4308",
+        "photo": "media/v16/m-de17b5a767a8c3.webp"
+      },
+      "sha256": "a04ad6e839e4da4c4ddc899f3d61787fc203ca61d7388238ada890200281378f",
+      "bytes": 104872,
+      "id": 4,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Pokémon Go Players in Central Park (28355534986).jpg",
+      "sourceMetadataObserved": [
+        "Date  | Taken on 17 July 2016, 20:06",
+        "Source  | 【41†Pokémon Go Players in Central Park†www.flickr.com】",
+        "Author  | 【42†oinonio†www.flickr.com】 from New York City, USA"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "hold_entire_cohort",
+      "newTheme": null,
+      "payloadSha256": "94981592905601c2a7dc361bee8a41ba879627371cae2ac85d1c3083c167b1bb"
+    },
+    {
+      "theme": "Мемы без фотошопа",
+      "tier": 5,
+      "q": {
+        "prompt": "Фото — не тот самый мем. Какую собачью фразу отметили Brand Analytics в III квартале 2026?",
+        "choices": [
+          "Вот такие дела, собачка",
+          "Собака улыбается",
+          "Кто хороший мальчик?",
+          "Собакен в шоке"
+        ],
+        "correct": 0,
+        "explanation": "«Вот такие дела, собачка» — мем из рейтинга Brand Analytics за III квартал 2026. Снимок от 20 августа 2026 иллюстрирует его, а не является оригиналом.",
+        "alt": "Две собаки выглядывают из багажника.",
+        "credit": "Funny dogs in a car's trunk (2026-08-20).jpg — Olgierd Rudak | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Funny_dogs_in_a_car%27s_trunk_(2026-08-20).jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "photo": "media/v16/m-35436c7ee2b6fe.webp"
+      },
+      "sha256": "2ad4f20e7883318c2aa3e8b35e60ad8b7d11edd2c500f79b9079ee6ccdde9b7a",
+      "bytes": 131036,
+      "id": 5,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Funny dogs in a car's trunk (2026-08-20).jpg",
+      "sourceMetadataObserved": [
+        "Date  | 20 August 2026, 13:51:05",
+        "Source  | Own work",
+        "Author  | 【41†Olgierd Rudak】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "hold_entire_cohort",
+      "newTheme": null,
+      "payloadSha256": "4964a55451d37923a3626b07a812545c0f83cee6a74fa02a6ea7766caf4eea6a"
+    },
+    {
+      "theme": "Рунет 2026: звери и легенды",
+      "tier": 1,
+      "q": {
+        "prompt": "Кто в 2026-м выполнял в СССР функции пылесоса, колонки и даже спутника?",
+        "choices": [
+          "Черемша",
+          "Бурмалда",
+          "Брдыщ",
+          "Сёмга"
+        ],
+        "correct": 0,
+        "explanation": "Черемша — гибрид льва и зайца, ставший главным персонажем абсурдных советских роликов. Здесь сторонняя CC0 иллюстрация по текстовому описанию, не исходный мем.",
+        "alt": "Иллюстрация гибридного зверя в комнате.",
+        "credit": "Черемша.png — Dulamas (prompted ChatGPT; third-party CC0 reconstruction) | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%B5%D0%BC%D1%88%D0%B0.png",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reference": "https://t-j.ru/cheremsha-meme/",
+        "photo": "media/v16/m-d26fb39965a6bd.webp"
+      },
+      "sha256": "77f3f98b8d59d52b6a5f16a919a4006813969dddd86c0064f494c99c1240d99d",
+      "bytes": 74474,
+      "id": 6,
+      "classification": "third_party_AI_reconstruction",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Черемша.png",
+      "sourceMetadataObserved": [
+        "Date  | 22 May 2026",
+        "Source  | Own work",
+        "Author  | Chat GPT"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: реконструкции и Рунет",
+      "payloadSha256": "c1d41deafc555f14b05272d256acbf7caacb6c5a30ddd76d4034ba938fd3c2b9"
+    },
+    {
+      "theme": "Рунет 2026: звери и легенды",
+      "tier": 2,
+      "q": {
+        "prompt": "Какого персонажа 2026-го напоминает эта морская свинка с невольной стрижкой?",
+        "choices": [
+          "Плаксик",
+          "Котость",
+          "Могну",
+          "Воздухан"
+        ],
+        "correct": 0,
+        "explanation": "Плаксик — морская свинка из фильма «Сказки на ночь», вернувшаяся в мемы 2026-го. Это реальная другая свинка; не киношный кадр.",
+        "alt": "Морская свинка в клетке.",
+        "credit": "Guinea pig with a tonsure.jpg — ArtemisiaGentileschiFan | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Guinea_pig_with_a_tonsure.jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "photo": "media/v16/m-d0aa51eeb2f117.webp"
+      },
+      "sha256": "9abe25db926bb0bc58f197050e3e7895afb045a61ee7b46dc2cfcb31576dfd36",
+      "bytes": 117618,
+      "id": 7,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Guinea pig with a tonsure.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 21 March 2026, 10:04:42",
+        "Source  | Own work",
+        "Author  | 【41†ArtemisiaGentileschiFan】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: реконструкции и Рунет",
+      "payloadSha256": "c5dfe2db8350abcc4144217ae48be51f1e9d928e3f3ae75896c4140ee422231b"
+    },
+    {
+      "theme": "Рунет 2026: звери и легенды",
+      "tier": 3,
+      "q": {
+        "prompt": "Какой фразой из вирусного интервью 2025-го обсуждали машины этой марки в 2026-м?",
+        "choices": [
+          "Можно. А зачем?",
+          "Не шлёпайся",
+          "Я тебя могну",
+          "Тихо, без суеты"
+        ],
+        "correct": 0,
+        "explanation": "Фраза «Можно. А зачем?» стала мемом после интервью топ-менеджера АвтоВАЗа Олега Груненкова Амирану Сардарову. На фото Lada Iskra; это не кадр интервью.",
+        "alt": "Белый автомобиль в салоне.",
+        "credit": "Lada Iskra Comfort white front.jpg — Throwawayacc222 | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Lada_Iskra_Comfort_white_front.jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "photo": "media/v16/m-ab5fa5d62a0cf5.webp"
+      },
+      "sha256": "6570f813c5f77a73b73c74aab336ecd1d0366de84e997e9787c083ea25b6976c",
+      "bytes": 54818,
+      "id": 8,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Lada Iskra Comfort white front.jpg",
+      "sourceMetadataObserved": [
+        "Date  | January 2026",
+        "Source  | Own work",
+        "Author  | 【41†Throwawayacc222】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: реконструкции и Рунет",
+      "payloadSha256": "2539bf12e63e859bbe549142d2d8cb68ce1c30c313e98f4855c8ccb0329bc992"
+    },
+    {
+      "theme": "Рунет 2026: звери и легенды",
+      "tier": 4,
+      "q": {
+        "prompt": "У Черемши был коллега из ванны. Как звали рыбу с собачьей головой?",
+        "choices": [
+          "Брдыщ",
+          "Сёмга",
+          "Сырок",
+          "Котость"
+        ],
+        "correct": 0,
+        "explanation": "Брдыщ — рыба с головой собаки, коллега Черемши в советском брейнроте. Здесь CC0 реконструкция от другого автора.",
+        "alt": "Иллюстрация странного зверя в ванне.",
+        "credit": "Брдыщ.png — Dulamas (prompted ChatGPT; third-party CC0 reconstruction) | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B4%D1%8B%D1%89.png",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "photo": "media/v16/m-0040b00d114518.webp"
+      },
+      "sha256": "8f10a3056b3aa9209db82c41ac53e0c8e54dfcdbbe23b31bdbf03c02043fe4cb",
+      "bytes": 61448,
+      "id": 9,
+      "classification": "third_party_AI_reconstruction",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Брдыщ.png",
+      "sourceMetadataObserved": [
+        "Date  | 22 May 2026",
+        "Source  | Own work",
+        "Author  | Chat GPT"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: реконструкции и Рунет",
+      "payloadSha256": "fe5a0ab6d78b10a260c9419ca47b754da6d5b2a148712c0e4f6abbe0351ba780"
+    },
+    {
+      "theme": "Рунет 2026: звери и легенды",
+      "tier": 5,
+      "q": {
+        "prompt": "Кто прятался в батареях в этой реконструкции советского брейнрота?",
+        "choices": [
+          "Сёмга",
+          "Брдыщ",
+          "Черемша",
+          "Капибара"
+        ],
+        "correct": 0,
+        "explanation": "Сёмгой назвали тигрокролика во вселенной Черемши. Иллюстрация от Dulamas по текстовому описанию, не исходный кадр.",
+        "alt": "Гибрид животного между ребрами радиатора.",
+        "credit": "Семга.png — Dulamas (prompted ChatGPT; third-party CC0 reconstruction) | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%BC%D0%B3%D0%B0.png",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "photo": "media/v16/m-c57137fa7bcf12.webp"
+      },
+      "sha256": "0887c473431793949b875ca4f098c0a2b9db26e85e789f0e8a62bb19a20324a9",
+      "bytes": 76850,
+      "id": 10,
+      "classification": "third_party_AI_reconstruction",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Семга.png",
+      "sourceMetadataObserved": [
+        "Date  | 21 May 2026",
+        "Source  | Own work",
+        "Author  | Chatgpt"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: реконструкции и Рунет",
+      "payloadSha256": "ee045ce414f5926ba939088c7c19d9e47fb7299eef160e05b2c71ac836348e2b"
+    },
+    {
+      "theme": "Лица, разлетевшиеся в 2026",
+      "tier": 1,
+      "q": {
+        "prompt": "Кого Рунет в 2026-м принял за новую версию Курта Кобейна?",
+        "choices": [
+          "Юру Борисова",
+          "Ивана Янковского",
+          "Александра Петрова",
+          "Данилу Козловского"
+        ],
+        "correct": 0,
+        "explanation": "Юре Борисову фанаты пририсовали волосы Кобейна, а актёр обыграл сравнение. Здесь настоящая фотография с фестиваля в Нью-Йорке, не мемный монтаж.",
+        "alt": "Портрет актёра на фестивале.",
+        "credit": "Yura Borisov at the 2026 New York Film Festival-37.jpg — Bryan Berlin | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Yura_Borisov_at_the_2026_New_York_Film_Festival-37.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://vkusvill.ru/media/journal/moti-chizkeyk-babuin-i-kola-chem-zapomnilsya-internet-v-2026-godu-chast-2.html",
+        "photo": "media/v16/m-f7d82435a2399b.webp"
+      },
+      "sha256": "3133c295ce34a8191920b239203cfc503c9bc9973df5aad80b2ea2e72425282c",
+      "bytes": 44556,
+      "id": 11,
+      "classification": "related_portrait_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Yura Borisov at the 2026 New York Film Festival-37.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 5 October 2026, 16:36:22",
+        "Source  | Own work",
+        "Author  | 【44†Bryan Berlin】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Поп-культура: архивные лица и события",
+      "payloadSha256": "32f334f49f9f5a1da9fd7329fea3f787ef997edcd044edd856b11c6324a88d6a"
+    },
+    {
+      "theme": "Лица, разлетевшиеся в 2026",
+      "tier": 2,
+      "q": {
+        "prompt": "Про этого актёра шутили, что работу у людей отберёт не ИИ, а он. Кто это?",
+        "choices": [
+          "Роберт Паттинсон",
+          "Том Хиддлстон",
+          "Генри Кавилл",
+          "Райан Гослинг"
+        ],
+        "correct": 0,
+        "explanation": "Именно Паттинсон стал поводом для шуток о его вездесущности после множества громких премьер. Реальное фото с Венецианского фестиваля в сентябре 2026.",
+        "alt": "Актёр на красной дорожке.",
+        "credit": "Robert Pattinson Venice Film Festival (3x4 cropped).jpg — Colleen Sturtevant | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_Venice_Film_Festival_(3x4_cropped).jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://www.kommersant.ru/doc/9168735",
+        "photo": "media/v16/m-7589e64e4a785f.webp"
+      },
+      "sha256": "b34775f15e9902e1bee6473c16a996d0352c89376f949c00d08f2dbcb5d04d7b",
+      "bytes": 36968,
+      "id": 12,
+      "classification": "related_portrait_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Robert Pattinson Venice Film Festival (3x4 cropped).jpg",
+      "sourceMetadataObserved": [
+        "Date  | 5 September 2026, 10:36:52",
+        "Source  | Own work",
+        "Author  | 【42†Colleen Sturtevant】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Поп-культура: архивные лица и события",
+      "payloadSha256": "4255b12bf6ab11d30a22804e021b5ec9ae41fd2fd1c3e265c04f9ff6f5aba95a"
+    },
+    {
+      "theme": "Лица, разлетевшиеся в 2026",
+      "tier": 3,
+      "q": {
+        "prompt": "Кого по версии «Медиалогии» вспоминали по мему с телефонным звонком?",
+        "choices": [
+          "Toxi$",
+          "MACAN",
+          "Big Baby Tape",
+          "OG Buda"
+        ],
+        "correct": 0,
+        "explanation": "Вирусная фраза связана с исполнением Nobody рэпером Toxi$. Здесь лицензированный кадр интервью Forbes, не исходное видео и без звука песни.",
+        "alt": "Молодой артист на интервью.",
+        "credit": "Toxis (2026-06-16) (cropped).jpg — Forbes | CC BY 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Toxis_(2026-06-16)_(cropped).jpg",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "photo": "media/v16/m-575b0b8e6d8a53.webp"
+      },
+      "sha256": "dcb0e6550ae4c0a6512c5e239c0570aaa8a54a428ac1483a6bb72e539546cfcc",
+      "bytes": 52588,
+      "id": 13,
+      "classification": "related_interview_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Toxis (2026-06-16) (cropped).jpg",
+      "sourceMetadataObserved": [
+        "Date  | 16 June 2026",
+        "Source  | 【42†https://www.youtube.com/watch?v=ngB9QWVGCC0†www.youtube.com】",
+        "Author  | Forbes"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Поп-культура: архивные лица и события",
+      "payloadSha256": "03496542ad75db0d821537b882d52e16a87df295baba6204e0775b2c8759c46a"
+    },
+    {
+      "theme": "Лица, разлетевшиеся в 2026",
+      "tier": 4,
+      "q": {
+        "prompt": "Чьё выступление в Далласе в 2026 снято на огромной сцене-шаре, пока в Рунете обсуждали возможный концерт в России?",
+        "choices": [
+          "Канье Уэста",
+          "Дрейка",
+          "Трэвиса Скотта",
+          "The Weeknd"
+        ],
+        "correct": 0,
+        "explanation": "Реальная фотография выступления Ye в Далласе 7 ноября 2026. Обсуждение его возможного концерта в России — отдельная новостная история; это не кадр из России.",
+        "alt": "Фигура артиста на круглой сцене.",
+        "credit": "Ye Live in Dallas - General 9.jpg — RTSthestardust | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Ye_Live_in_Dallas_-_General_9.jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://www.rbc.ru/society/14/12/2026/6b200ee46e3d5be97506b035",
+        "photo": "media/v16/m-90b79ee0db0565.webp"
+      },
+      "sha256": "83b0ec49d6de3a868b81206ce5350d2b00a85ec7a255a0601d0497178a68727c",
+      "bytes": 42388,
+      "id": 14,
+      "classification": "related_live_performance_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Ye Live in Dallas - General 9.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 7 November 2026, 22:38:42",
+        "Source  | Own work",
+        "Author  | 【41†RTSthestardust】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Поп-культура: архивные лица и события",
+      "payloadSha256": "ebfb0e55a627c281572d60692208276403a066396e50a2cc907a365a63c5fa4f"
+    },
+    {
+      "theme": "Лица, разлетевшиеся в 2026",
+      "tier": 5,
+      "q": {
+        "prompt": "Джаафар Джексон в апрельском ролике с попкорном повторил образ дяди из какого клипа?",
+        "choices": [
+          "Bad",
+          "Smooth Criminal",
+          "Thriller",
+          "Beat It"
+        ],
+        "correct": 2,
+        "explanation": "Апрельская публикация Lux описывает красно-чёрную кожанку из Thriller. Фото — другая фотография актёра.",
+        "alt": "Мужчина на публичном мероприятии.",
+        "credit": "Jaafar Jackson en 2026 (cropped).jpg — Nicoleon | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Jaafar_Jackson_en_2026_(cropped).jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://lux.fm/ru/kino/plemyannik-dzheksona-povtoril-legendarnyj-mem-s-popkornom-v-to-vremya-kak-bajopik-majkl-bet-rekordy_n222323",
+        "photo": "media/v16/m-ac2511900c7704.webp"
+      },
+      "sha256": "3b4f4bc216c19b58bbccfb54a2ed49a925c2cca46cba7890c22e77b1ce3152aa",
+      "bytes": 38290,
+      "id": 15,
+      "classification": "related_portrait_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Jaafar Jackson en 2026 (cropped).jpg",
+      "sourceMetadataObserved": [
+        "Date  | 12 May 2026, 16:57:57",
+        "Source  | Own work",
+        "Author  | 【40†Nicoleon】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Поп-культура: архивные лица и события",
+      "payloadSha256": "c0c5afdf404c0261e0debb8a47031bf32262016f72743254944338e29fa293c2"
+    },
+    {
+      "theme": "Где мем встречается с реальностью",
+      "tier": 1,
+      "q": {
+        "prompt": "Какой природный объект SHAMAN в феврале 2026 выбрал для странного гастрономического эксперимента?",
+        "choices": [
+          "Байкал",
+          "Ладожское озеро",
+          "Онежское озеро",
+          "Каспийское море"
+        ],
+        "correct": 0,
+        "explanation": "Мем возник после визита SHAMAN на Байкал, где он лизнул лёд. На фото другой снимок байкальского льда 2023 года, не тот эпизод.",
+        "alt": "Трещина во льду.",
+        "credit": "Трещина на льду Байкала.jpg — Ted.ns | CC BY 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B5%D1%89%D0%B8%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%B0.jpg",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "photo": "media/v16/m-756b374fdd1faa.webp"
+      },
+      "sha256": "f1a2ccd8830e0db7382dcb5cf19086c147b3aa0db5016f58197ef1427e1007c9",
+      "bytes": 135442,
+      "id": 16,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Трещина на льду Байкала.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 23 March 2023, 13:36:02",
+        "Source  | Own work",
+        "Author  | 【41†Ted.ns】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: места и животные",
+      "payloadSha256": "8931eee80cacf1730d9229d754e3440e3b30a79bd03e1c2bcd1a550ff3707380"
+    },
+    {
+      "theme": "Где мем встречается с реальностью",
+      "tier": 2,
+      "q": {
+        "prompt": "Под каким мемным вопросом 2026-го выкладывали совершенно разных котов?",
+        "choices": [
+          "Муся, это ты?",
+          "Пчёлок уважаете?",
+          "Можно. А зачем?",
+          "Я тебя могну"
+        ],
+        "correct": 0,
+        "explanation": "Мем начался с ролика Batek_official про кошку Мусю. Фото — другая удивлённая кошка по кличке Tokio, снятая в 2026 году.",
+        "alt": "Кот выглядывает из-за двери.",
+        "credit": "Domestic tabby shorthair kitten.jpg — NortheasternEditor | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "photo": "media/v16/m-25197ac63895d8.webp"
+      },
+      "sha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+      "bytes": 51494,
+      "id": 17,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Domestic tabby shorthair kitten.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 29 April 2026, 14:59:55",
+        "Source  | Own work",
+        "Author  | 【42†NortheasternEditor】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: места и животные",
+      "payloadSha256": "cb60e415d10e08416e7e2abad359bc8bf1bf0fe463735c4699110fafd2aa0871"
+    },
+    {
+      "theme": "Где мем встречается с реальностью",
+      "tier": 5,
+      "q": {
+        "prompt": "Какую вершину мем 2026 использовал в странной формулировке про гору «на фоне меня»?",
+        "choices": [
+          "Эверест",
+          "Эльбрус",
+          "Килиманджаро",
+          "Монблан"
+        ],
+        "correct": 0,
+        "explanation": "В Рунете разошлась абсурдная фраза про Эверест. На фото настоящие Эверест и Нупцзе после заката, а не автор вирусного ролика.",
+        "alt": "Горные вершины над облаками.",
+        "credit": "Mount Everest Peak Rising High Above Dusk Clouds.jpg — Megaurab09 | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Mount_Everest_Peak_Rising_High_Above_Dusk_Clouds.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://www.rbc.ru/politics/21/08/2026/6a8838109a7947be4ed0d354",
+        "photo": "media/v16/m-eb6c7161f1c15f.webp"
+      },
+      "sha256": "d67439ce0fc514168d93cf624c73c8a6191c3bc0780824407b42a1e4ebd72041",
+      "bytes": 35880,
+      "id": 18,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Mount Everest Peak Rising High Above Dusk Clouds.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 2 May 2026, 18:51:51",
+        "Source  | Own work",
+        "Author  | 【41†Megaurab09】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: места и животные",
+      "payloadSha256": "b9864df5db6bdc64e0e315e1e5c38472ac4942fce311699a19b70d1f4777833b"
+    },
+    {
+      "theme": "Где мем встречается с реальностью",
+      "tier": 4,
+      "q": {
+        "prompt": "Кто стал в 2026-м мемной реакцией на неловкие сообщения?",
+        "choices": [
+          "Бабуин",
+          "Пингвин",
+          "Енот",
+          "Медведь"
+        ],
+        "correct": 0,
+        "explanation": "Бабуином в подборках 2026-го отвечали на неудобные просьбы. Здесь другой настоящий гвинейский бабуин, снятый в Сенегале в 2025.",
+        "alt": "Примат в зоопарке.",
+        "credit": "A curious and wet Guinea baboon in the wild.jpg — Vincent Niochet | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:A_curious_and_wet_Guinea_baboon_in_the_wild.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://vkusvill.ru/media/journal/moti-chizkeyk-babuin-i-kola-chem-zapomnilsya-internet-v-2026-godu-chast-2.html",
+        "photo": "media/v16/m-8d60d04c92c344.webp"
+      },
+      "sha256": "5a1b5186aa7120f427667a8249794f8e1a91e24498cc592a9a4cba555b4786cc",
+      "bytes": 65232,
+      "id": 19,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:A curious and wet Guinea baboon in the wild.jpg",
+      "sourceMetadataObserved": [],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: места и животные",
+      "payloadSha256": "a427915d6db30cb6e6d34d804f25d25a798195649e9b13c14672e8b107317b1a"
+    },
+    {
+      "theme": "Где мем встречается с реальностью",
+      "tier": 3,
+      "q": {
+        "prompt": "Как называли выдуманный московский сервис, который якобы защищал от этого летнего явления?",
+        "choices": [
+          "Пухососы",
+          "Листососы",
+          "Москитошеринг",
+          "Снежарки"
+        ],
+        "correct": 0,
+        "explanation": "Тополиному пуху посвятили вирусную выдумку про особый транспорт. На снимке реальные комочки тополиного пуха в Харькове в 2025, не кадр выдуманного сервиса.",
+        "alt": "Белые пушистые шарики около бордюра.",
+        "credit": "Тополиний пух.jpg — Ірина Бучнєва | CC0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D0%BD%D0%B8%D0%B9_%D0%BF%D1%83%D1%85.jpg",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "reference": "https://vkusvill.ru/media/journal/pukhososy-rolly-v-tubuse-ube-i-dofaminovyy-interer-obzor-trendov-2026-chast-1.html",
+        "photo": "media/v16/m-f70dc8d201db2c.webp"
+      },
+      "sha256": "4f9134a749b9c6599c7ef69b1b9613e4f28a6fa14823fe06e95f8abc8b9218e8",
+      "bytes": 173282,
+      "id": 20,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Тополиний пух.jpg",
+      "sourceMetadataObserved": [],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: места и животные",
+      "payloadSha256": "4b1ebdda8cdedbd95da605c34efe873a0c40d2bab6fad3959ee9453834b9d7c5"
+    },
+    {
+      "theme": "Мемы 2026: реальные подсказки",
+      "tier": 1,
+      "q": {
+        "prompt": "С каким овощем клубника закрутила роман в одной из первых вирусных нейродрам 2026?",
+        "choices": [
+          "С баклажаном",
+          "С огурцом",
+          "С кабачком",
+          "С помидором"
+        ],
+        "correct": 0,
+        "explanation": "РБК Life со ссылкой на Know Your Meme описывает историю, где босс-баклажан стал причиной семейного скандала. На фото настоящая клубника, не исходный ролик.",
+        "alt": "Красная клубника необычной формы.",
+        "credit": "2026.05.18 Phyllody in Fragaria × Ananassa Fruit.jpg — Tess Mattew | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:2026.05.18_Phyllody_in_Fragaria_%C3%97_Ananassa_Fruit.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://www.rbc.ru/life/news/6a0302b29a79472b7b7a9e59",
+        "photo": "media/v16/m-aae5248b5bb245.webp"
+      },
+      "sha256": "81a0146769a1e377a01520ef3ef633b97fafa83b2ff458202345969c8c4f1cfd",
+      "bytes": 82000,
+      "id": 21,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:2026.05.18 Phyllody in Fragaria × Ananassa Fruit.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 18 May 2026, 17:50:46",
+        "Source  | Own work",
+        "Author  | 【42†Tess Mattew】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: интернет и предметы",
+      "payloadSha256": "7cf61d19ab6a6d7b0b7afaf7b54a7d809577dfec8ac63068df88834630e6d3b0"
+    },
+    {
+      "theme": "Мемы 2026: реальные подсказки",
+      "tier": 2,
+      "q": {
+        "prompt": "В какой вариант переименовали обычный «Магнит» осенью 2026 ради мема?",
+        "choices": [
+          "Магнито",
+          "Магнул",
+          "Могнит",
+          "Мемнит"
+        ],
+        "correct": 2,
+        "explanation": "Сеть действительно поменяла букву на нескольких московских вывесках в конце октября. На фото обычный магазин 2022, не та кампания.",
+        "alt": "Фасад обычного магазина с красным оформлением.",
+        "credit": "Moscow Energeticheskaya street 2022-07 Magnit shop.jpg — Svetlov Artem | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Moscow_Energeticheskaya_street_2022-07_Magnit_shop.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://t-j.ru/economic-memes-2026/",
+        "photo": "media/v16/m-f2e13d47f4b58e.webp"
+      },
+      "sha256": "6abae332c3ddfe40629f7957b49df906e341c1a2c498f85c4784beea5b78dcf5",
+      "bytes": 78230,
+      "id": 22,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct open failed; existing metadata retained only",
+      "sourcePageTitle": "Internal Error ()",
+      "sourceMetadataObserved": [],
+      "rightsStatus": "existing metadata only; direct source open unavailable; retag not new rights grant",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: интернет и предметы",
+      "payloadSha256": "0f15ef7c8ee9b7fe9208e1fd0ba7469bfb88f8ac9113c2c8808df87326c466e9"
+    },
+    {
+      "theme": "Мемы 2026: реальные подсказки",
+      "tier": 3,
+      "q": {
+        "prompt": "Из какого фильма пришёл мем 2026 про пингвина, который ушёл от стаи в горы?",
+        "choices": [
+          "Лови волну",
+          "Марш пингвинов",
+          "Мадагаскар",
+          "Встречи на краю света"
+        ],
+        "correct": 3,
+        "explanation": "Вирусным стал фрагмент документального фильма Вернера Херцога 2007. Здесь совершенно другой пингвин в Антарктиде, не кадр фильма.",
+        "alt": "Одинокий пингвин на природном фоне.",
+        "credit": "Penguin overlooking Port Foster Bay - Deception Island, Antarctica.jpg — GinjaLouro | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Penguin_overlooking_Port_Foster_Bay_-_Deception_Island,_Antarctica.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://t-j.ru/nihilist-penguin-meme/",
+        "photo": "media/v16/m-8cb734e8defba8.webp"
+      },
+      "sha256": "0846c450f021733f23979996c11fe0027b99745b9027c7d4a89a0f45188faf77",
+      "bytes": 80862,
+      "id": 23,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Penguin overlooking Port Foster Bay - Deception Island, Antarctica.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 05.03.2026",
+        "Source  | Own work",
+        "Author  | 【41†GinjaLouro】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: интернет и предметы",
+      "payloadSha256": "b9a8237260ab7251d69d8a0f2d76140e4449b1693474b78a9e0707936ee0cd3f"
+    },
+    {
+      "theme": "Мемы 2026: реальные подсказки",
+      "tier": 4,
+      "q": {
+        "prompt": "Что случилось с нейротреком, прозванным гимном аэрогриля, в конце октября 2026?",
+        "choices": [
+          "Удалили со стримингов",
+          "Заменили голос на детский хор",
+          "Переименовали в «Гимн тостера»",
+          "Показали в заставке новостей"
+        ],
+        "correct": 0,
+        "explanation": "«Афиша Daily» сообщает, что скандальный трек удалили со стримингов в конце октября. На фото обычный прибор, не вирусный кадр.",
+        "alt": "Кухонный прибор изнутри.",
+        "credit": "Air fryer interior.jpg — Samay9211 | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Air_fryer_interior.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reference": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+        "photo": "media/v16/m-5971e0734736cf.webp"
+      },
+      "sha256": "f77ccc80223b6459a0478794240c4cbfb8d683c17c99bcf9eabaddbe093ee53f",
+      "bytes": 51930,
+      "id": 24,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Air fryer interior.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 2 November 2017",
+        "Source  | Own work",
+        "Author  | 【41†Samay9211】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: интернет и предметы",
+      "payloadSha256": "ac019b21759a6689876a9975dec176c0a50310046fdda116002e38975e850c70"
+    },
+    {
+      "theme": "Мемы 2026: реальные подсказки",
+      "tier": 5,
+      "q": {
+        "prompt": "Из какой колоды взялась мемная сова на скакалке, которую Коляка объявил самым плохим предсказанием?",
+        "choices": [
+          "Из игральных карт для покера",
+          "Из детской игры в пантомиму",
+          "Из классического Таро",
+          "Из карт Uno"
+        ],
+        "correct": 1,
+        "explanation": "Стример использовал карточки детской игры Charades Party для шуточного гадания. На фото настоящая ушастая сова, не исходная картинка.",
+        "alt": "Сова в ветвях дерева.",
+        "credit": "Long-eared owl (Asio otus) in Malmö.jpg — Leo Rudberg (WMSE) | CC BY 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Long-eared_owl_(Asio_otus)_in_Malm%C3%B6.jpg",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "reference": "https://www.rbc.ru/life/news/6a6cab239a7947dfd1299ea4",
+        "photo": "media/v16/m-b249ac5250de80.webp"
+      },
+      "sha256": "063f7a57030f346ec12db52f7e1b357d10fd1b1e091d202477307fe85c28c8c6",
+      "bytes": 92270,
+      "id": 25,
+      "classification": "generic_context_illustration_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Long-eared owl (Asio otus) in Malmö.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 20 March 2026, 16:46:50",
+        "Source  | Own work",
+        "Author  | 【42†Leo Rudberg (WMSE)】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Фото-ассоциации: интернет и предметы",
+      "payloadSha256": "4e66d876a1b17a3e5411cb363eb317622603dcde9cd500ff55d1f60eaf2316e2"
+    },
+    {
+      "theme": "Декабрь: мемы из игр и не только",
+      "tier": 2,
+      "q": {
+        "prompt": "В начале декабря в рилсах вспоминали школьные годы и пародировали этого рэпера. Кто на архивном фото?",
+        "explanation": "Это Big Russian Boss на VK Fest 2018. Публикация 5 декабря 2026 описывает ностальгические пародии на его образ в Reels. Фото архивное, не кадр из вирусного ролика.",
+        "aliases": [
+          "big russian boss",
+          "биг рашн босс",
+          "биг рашен босс",
+          "большой русский босс",
+          "брб"
+        ],
+        "choices": [
+          "Big Russian Boss",
+          "SQWOZ BAB",
+          "Сява",
+          "Джарахов"
+        ],
+        "correct": 0,
+        "reference": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+        "typed": false,
+        "photo": "media/v16/m-6df7120b1bf032.webp",
+        "alt": "Архивный снимок исполнителя на сцене",
+        "credit": "Okras / Wikimedia Commons, CC BY-SA 4.0; снимок VK Fest 2018, уменьшен и преобразован в WebP",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "sha256": "6df7120b1bf03261684f8748a021691481db7058243a3b4866a8b5d46298a3b4",
+      "bytes": 56100,
+      "id": 26,
+      "classification": "related_portrait_not_original_meme",
+      "actualOriginalMeme": false,
+      "sourcePageStatus": "direct opened",
+      "sourcePageTitle": "File:Big Russian Boss на VK Fest 2018.jpg",
+      "sourceMetadataObserved": [
+        "Date  | 29 July 2018, 17:45:57",
+        "Source  | Own work",
+        "Author  | 【42†Okras】"
+      ],
+      "rightsStatus": "existing license metadata preserved; no new fetch or transfer; content mismatch regardless of rights",
+      "visualInspection": "Actual decoded image inspected on 26-image contact sheet; matches described related/illustrative subject, no authenticated original meme frame.",
+      "action": "retag_rename",
+      "newTheme": "Декабрьская поп-культура: игры и архивное фото",
+      "payloadSha256": "f469894e4e5f8a29736a368553cf31aac43722da8afa588c556ff52e54e40604"
+    }
+  ]
+}

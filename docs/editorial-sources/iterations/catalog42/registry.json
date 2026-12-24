@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "catalog42-source-01",
+      "name": "Telegram / Мемы без надписей",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://t.me/s/membeztexta?before=6454",
+      "allowedPages": [
+        "https://t.me/s/membeztexta?before=6454"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-02",
+      "name": "Tikwm",
+      "sourceType": "community_review",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tikwm.com/video/7719799091718409494.html",
+      "allowedPages": [
+        "https://tikwm.com/video/7719799091718409494.html"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-03",
+      "name": "Karusel official film page",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://www.karusel-tv.ru/announce/10156-vozvrashchenie_bludnogo_popugaya",
+      "allowedPages": [
+        "https://www.karusel-tv.ru/announce/10156-vozvrashchenie_bludnogo_popugaya"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-04",
+      "name": "Telemoon / Мемы без надписей",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://telemoon.app/ru/channel/membeztexta/posts",
+      "allowedPages": [
+        "https://telemoon.app/ru/channel/membeztexta/posts"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-05",
+      "name": "Kommersant",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://www.kommersant.ru/doc/6427078",
+      "allowedPages": [
+        "https://www.kommersant.ru/doc/6427078"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-06",
+      "name": "360.ru onsite reporting",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://360.ru/news/znamenitosti/budu-zhdat-vas-reper-macan-priglasil-putina-na-svoj-kontsert-v-luzhnikah/",
+      "allowedPages": [
+        "https://360.ru/news/znamenitosti/budu-zhdat-vas-reper-macan-priglasil-putina-na-svoj-kontsert-v-luzhnikah"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-07",
+      "name": "TVGram / Рифмы и Панчи",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tvgram.ru/rhymestg/221966",
+      "allowedPages": [
+        "https://tvgram.ru/rhymestg/221966"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-08",
+      "name": "Kirov-Portal / PressIndex report",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://kirov-portal.ru/news/poslednie-novosti/omsk-i-rehper-makan-stali-glavnymi-memami-itogov-goda-s-putinym/",
+      "allowedPages": [
+        "https://kirov-portal.ru/news/poslednie-novosti/omsk-i-rehper-makan-stali-glavnymi-memami-itogov-goda-s-putinym"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-09",
+      "name": "Telegram / Мемы без надписей",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://t.me/s/membeztexta?before=6447",
+      "allowedPages": [
+        "https://t.me/s/membeztexta?before=6447"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-10",
+      "name": "Disney/Pixar official education packet",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://impact.disney.com/app/uploads/2022/01/Incredibles-2-Activity-Packet-Final.pdf",
+      "allowedPages": [
+        "https://impact.disney.com/app/uploads/2022/01/Incredibles-2-Activity-Packet-Final.pdf"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-11",
+      "name": "IMDb dialogue index",
+      "sourceType": "community_review",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://www.imdb.com/title/tt0317705/characters/nm0005266",
+      "allowedPages": [
+        "https://www.imdb.com/title/tt0317705/characters/nm0005266"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-12",
+      "name": "StockQ community film transcript",
+      "sourceType": "community_review",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://www.stockq.org/moviescript/I/incredibles-the.php",
+      "allowedPages": [
+        "https://www.stockq.org/moviescript/I/incredibles-the.php"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-13",
+      "name": "Sber Sokrat automated transcript",
+      "sourceType": "community_review",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://sokrat.sberdevices.ru/video/2298903/",
+      "allowedPages": [
+        "https://sokrat.sberdevices.ru/video/2298903"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-14",
+      "name": "Telegram / Мемы без надписей",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://t.me/s/membeztexta?before=6448",
+      "allowedPages": [
+        "https://t.me/s/membeztexta?before=6448"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-15",
+      "name": "Retail.ru press release",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://www.retail.ru/rbc/pressreleases/brick-labs-i-ozon-zapustili-sovmestnuyu-kollektsiyu-konstruktorov/",
+      "allowedPages": [
+        "https://www.retail.ru/rbc/pressreleases/brick-labs-i-ozon-zapustili-sovmestnuyu-kollektsiyu-konstruktorov"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-16",
+      "name": "LicensingRussia",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://licensingrussia.ru/article/17798-brick-labs-i-ozon-vypustili-sovmestnuiu-kollektsiiu-konstruktorov/",
+      "allowedPages": [
+        "https://licensingrussia.ru/article/17798-brick-labs-i-ozon-vypustili-sovmestnuiu-kollektsiiu-konstruktorov"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-17",
+      "name": "Ozon official Telegram",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://t.me/s/ozonru?before=9514",
+      "allowedPages": [
+        "https://t.me/s/ozonru?before=9514"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-18",
+      "name": "LicensingRussia / AdIndex press-service report",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://licensingrussia.ru/article/17795-maks-vypustil-kollaboratsiiu-s-piatiu-rossiiskimi-brendami/",
+      "allowedPages": [
+        "https://licensingrussia.ru/article/17795-maks-vypustil-kollaboratsiiu-s-piatiu-rossiiskimi-brendami"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-19",
+      "name": "RBC Style",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://style.rbc.ru/repost/6b24f0ec1fae02d6bea0a197?from=newsfeed",
+      "allowedPages": [
+        "https://style.rbc.ru/repost/6b24f0ec1fae02d6bea0a197?from=newsfeed"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-20",
+      "name": "TVGram / Роскошь бутиков",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tvgram.ru/zhidkovskiy_beauty/10554",
+      "allowedPages": [
+        "https://tvgram.ru/zhidkovskiy_beauty/10554"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-21",
+      "name": "ABC News",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://abcnews.com/Lifestyle/christmas-tree-hair-eyebrows-lighting-social-media/story?id=51717807",
+      "allowedPages": [
+        "https://abcnews.com/Lifestyle/christmas-tree-hair-eyebrows-lighting-social-media/story?id=51717807"
+      ],
+      "caveats": "Прочитан текст; права на оригинальные медиа и национальная популярность не установлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-22",
+      "name": "Shorti Instagram metadata analysis",
+      "sourceType": "community_review",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://shorti.ai/en/v/instagram_DgWHlfMxzVN",
+      "allowedPages": [
+        "https://shorti.ai/en/v/instagram_DgWHlfMxzVN"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-23",
+      "name": "Главстат / Ньюсач-Двач",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://xn--80aafc4bzbhb.xn--p1ai/news/post/de36a864-917a-43de-85be-d4bf55197ec4",
+      "allowedPages": [
+        "https://xn--80aafc4bzbhb.xn--p1ai/news/post/de36a864-917a-43de-85be-d4bf55197ec4"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-24",
+      "name": "Baltika official press release",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://corporate.baltika.ru/news/baltika-sovmestila-pivo-i-domashnij-otdyh-brend-vypustil-limitirovannuyu-pivzhamu-so-vstroennym-birmatom/",
+      "allowedPages": [
+        "https://corporate.baltika.ru/news/baltika-sovmestila-pivo-i-domashnij-otdyh-brend-vypustil-limitirovannuyu-pivzhamu-so-vstroennym-birmatom"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-25",
+      "name": "TVGram / Медиа Россия",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tvgram.ru/mediarussia/12634",
+      "allowedPages": [
+        "https://tvgram.ru/mediarussia/12634"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-26",
+      "name": "TVGram / СМИ Россия не Москва",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tvgram.ru/smi_rf_moskva/45566",
+      "allowedPages": [
+        "https://tvgram.ru/smi_rf_moskva/45566"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-27",
+      "name": "Лента новостей Волгограда",
+      "sourceType": "news_context",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://news-volgograd.ru/other/2026/12/16/39145.html",
+      "allowedPages": [
+        "https://news-volgograd.ru/other/2026/12/16/39145.html"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "catalog42-source-28",
+      "name": "TVGram / Город55",
+      "sourceType": "curator",
+      "role": "Проверить отдельный контекст текстовой викторины",
+      "coverage": "Только открытая страница и конкретный контекст, не весь домен.",
+      "entryUrl": "https://tvgram.ru/gorod55ru/24330",
+      "allowedPages": [
+        "https://tvgram.ru/gorod55ru/24330"
+      ],
+      "caveats": "Архив/индекс/текстовые метаданные: не первичный просмотр и не подтверждение масштаба.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    }
+  ]
+}

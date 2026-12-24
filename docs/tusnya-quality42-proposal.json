@@ -1,0 +1,416 @@
+{
+  "status": "proposal_not_independently_approved",
+  "checkedDate": "2026-12-24",
+  "base": "V34 catalog41",
+  "scope": "Reworked after explicit user feedback: 10 text-only scene/punchline candidates, no archival or generated substitute photographs, no audio/video fetched or played. Current dated curator uses, no broad national trend claim; mixed-period meme cohort not fresh14. Original questions/distractors, no copied competition bank. Actual original media held until explicit asset rights and relevance.",
+  "cohorts": [
+    {
+      "title": "Декабрь: чем закончился мем?",
+      "context": "memes",
+      "dateRange": "2026-12-08/2026-12-18",
+      "completeTiers": true,
+      "items": [
+        {
+          "tier": 1,
+          "prompt": "Ты уверяешь коллег, что в офисе ведёшь себя тихо. В декабрьском рилс-меме с попугаем Кешей что он вытворяет в деревне?",
+          "format": "choice",
+          "answer": "Поёт во весь голос",
+          "correct": "Поёт во весь голос",
+          "choices": [
+            "Поёт во весь голос",
+            "Подкрадывается к коту",
+            "Сидит и строит планы побега",
+            "Уговаривает корову работать вместо него"
+          ],
+          "aliases": [
+            "поет",
+            "поёт во весь голос",
+            "поет песню",
+            "поёт песню"
+          ],
+          "explanation": "Подборка 18 декабря вновь использовала поющего в деревне Кешу как реакцию на собственное весёлое поведение дома и в офисе. Пример вопроса — оригинальная подводка к конкретной сцене, не выдуманный мем.",
+          "sourceDate": "2026-12-18",
+          "sources": [
+            {
+              "url": "https://t.me/s/membeztexta?before=6454",
+              "evidence": "Публичная текстовая публикация 18 декабря о сцене Кеши в деревне, ссылка на адаптацию, не общенациональная статистика"
+            },
+            {
+              "url": "https://tikwm.com/video/7719799091718409494.html",
+              "evidence": "Метаданные публикации 16 декабря, комментарии 16–18 декабря, поющие Кеша и ностальгия"
+            },
+            {
+              "url": "https://www.karusel-tv.ru/announce/10156-vozvrashchenie_bludnogo_popugaya",
+              "evidence": "Официальная страница телеканала подтверждает героя"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 2,
+          "prompt": "Начальник: «Ты же сам сюда устроился». Какое старое оправдание Киркорова вернули для этой ситуации в декабрьской подборке для рилсов?",
+          "format": "choice",
+          "answer": "Зашёл не в ту дверь",
+          "correct": "Зашёл не в ту дверь",
+          "choices": [
+            "Меня вообще на фото нет",
+            "Зашёл не в ту дверь",
+            "У меня там была важная встреча",
+            "Я думал, это репетиция"
+          ],
+          "aliases": [
+            "не в ту дверь",
+            "зашел не в ту дверь",
+            "зашёл не в ту дверь",
+            "вошел не в ту дверь"
+          ],
+          "explanation": "Артист в 2023-м объяснял, что не знал, что будет за дверью. В декабрьской подборке 2026 вновь предложили его объяснение для шуток про непредсказуемую работу. Ответ передаёт подлинную известную фразу, без изображения, защищённого видео или новой мнимой цитаты.",
+          "sourceDate": "2026-12-17",
+          "sources": [
+            {
+              "url": "https://t.me/s/membeztexta?before=6454",
+              "evidence": "Публичный пост #6443 о применении старой реплики в рилсах, дата подтверждена Telemoon"
+            },
+            {
+              "url": "https://telemoon.app/ru/channel/membeztexta/posts",
+              "evidence": "Точная дата 17 декабря #6443 и контекст"
+            },
+            {
+              "url": "https://www.kommersant.ru/doc/6427078",
+              "evidence": "Речь 2023 года опубликована артистом, оригинальный смысл подтвержден"
+            }
+          ],
+          "evidenceStatus": "dated curator text plus contemporary 2023 reporting; original footage not fetched",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 3,
+          "prompt": "Макан пришёл на декабрьскую прямую линию, задал серьёзный вопрос о справедливости и неожиданно превратил эфир в самопиар. Что он сделал дальше?",
+          "format": "choice",
+          "answer": "Позвал на свой концерт",
+          "correct": "Позвал на свой концерт",
+          "choices": [
+            "Предложил записать совместный трек",
+            "Позвал на свой концерт",
+            "Попросил оценить новый альбом",
+            "Предложил устроить баттл"
+          ],
+          "aliases": [
+            "позвал на концерт",
+            "пригласил на концерт",
+            "свой концерт"
+          ],
+          "explanation": "В прямом эфире Макан пригласил президента на собственный концерт в Лужниках. Датированный мемный пост 10 декабря назвал этот момент масштабным прогревом к выступлению; Прессиндекс отмечал разговор среди заметных мемных моментов.",
+          "sourceDate": "2026-12-10",
+          "sources": [
+            {
+              "url": "https://360.ru/news/znamenitosti/budu-zhdat-vas-reper-macan-priglasil-putina-na-svoj-kontsert-v-luzhnikah/",
+              "evidence": "Репортеры телеканала на мероприятии; подтверждено приглашение в Лужники"
+            },
+            {
+              "url": "https://tvgram.ru/rhymestg/221966",
+              "evidence": "Декабрьский мем о прогреве к выступлению, 10 декабря"
+            },
+            {
+              "url": "https://telemoon.app/ru/channel/membeztexta/posts",
+              "evidence": "Пост #6436 от 13 декабря о реакции Макана"
+            },
+            {
+              "url": "https://kirov-portal.ru/news/poslednie-novosti/omsk-i-rehper-makan-stali-glavnymi-memami-itogov-goda-s-putinym/",
+              "evidence": "11 декабря, отчёт с данными Прессиндекса о мемных моментах прямой линии"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 4,
+          "prompt": "В декабрьской нарезке Эдна из «Суперсемейки» обозвала старый костюм героя бомжовским. Что ей ответил Боб, окончательно уничтожив её аргумент?",
+          "format": "typed",
+          "answer": "Она сама его сшила",
+          "correct": "Она сама его сшила",
+          "choices": [
+            "Это был подарок жены",
+            "Она сама его сшила",
+            "Он взял его напрокат",
+            "Его сшил злодей"
+          ],
+          "aliases": [
+            "ты сама его сшила",
+            "ты сама его сделала",
+            "ты его сшила",
+            "ты его сделала",
+            "ты его создала",
+            "ты его придумала",
+            "она сама его сшила",
+            "она сама его сделала",
+            "она его сшила",
+            "она его создала",
+            "сама сшила",
+            "ты же его сшила",
+            "вы же его сшили",
+            "ты его разработала"
+          ],
+          "explanation": "В сцене Боб возражает, что костюм разработала сама Эдна. Подборка 8 декабря вновь использовала её реакцию как мем про чужой наряд. Ответ дан смысловым переводом; оригинальный клип не предоставляется.",
+          "sourceDate": "2026-12-08",
+          "sources": [
+            {
+              "url": "https://t.me/s/membeztexta?before=6447",
+              "evidence": "Публичная публикация о сцене с Эдной и примере использования в рилсах"
+            },
+            {
+              "url": "https://telemoon.app/ru/channel/membeztexta/posts",
+              "evidence": "Пост #6427 8 декабря"
+            },
+            {
+              "url": "https://impact.disney.com/app/uploads/2022/01/Incredibles-2-Activity-Packet-Final.pdf",
+              "evidence": "Первичный официальный материал Pixar, PDF page 6: персонаж и специализация"
+            },
+            {
+              "url": "https://www.imdb.com/title/tt0317705/characters/nm0005266",
+              "evidence": "Страница героя IMDb, индексированный текст; прямое открытие недоступно, дополнительная проверка в доступном текстовом сценарии"
+            },
+            {
+              "url": "https://www.stockq.org/moviescript/I/incredibles-the.php",
+              "evidence": "Текст реплики: Bob указывает, что Эдна сама создала этот костюм; без использования фильма"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 5,
+          "prompt": "Бурунов четыре с половиной часа слушал астролога. В «Натальной карте» его спросили, сбылись ли предсказания. Чем он парировал?",
+          "format": "choice",
+          "answer": "Не помню, что говорили. Так легче жить",
+          "correct": "Не помню, что говорили. Так легче жить",
+          "choices": [
+            "Проверю через четыре с половиной года",
+            "Не помню, что говорили. Так легче жить",
+            "Она мне так и не сказала, кто я",
+            "Сбылись только расходы на дорогу"
+          ],
+          "aliases": [
+            "не помню что говорила",
+            "не помню что там говорили",
+            "так легче жить",
+            "ничего не помнит"
+          ],
+          "explanation": "После рассказа про поездку ведущие спросили о сбывшихся предсказаниях. Бурунов ответил, что не помнит, о чём ему говорили, и ему так легче жить. Декабрьская подборка вновь использовала его рассказ.",
+          "sourceDate": "2026-12-11",
+          "sources": [
+            {
+              "url": "https://sokrat.sberdevices.ru/video/2298903/",
+              "evidence": "Машинный транскрипт эпизода #22, реплики 57–71: поездка, вопрос о предсказаниях, ответ про память, без просмотра видео"
+            },
+            {
+              "url": "https://t.me/s/membeztexta?before=6448",
+              "evidence": "Публичный текст к декабрьскому рилсу с Буруновым"
+            },
+            {
+              "url": "https://telemoon.app/ru/channel/membeztexta/posts",
+              "evidence": "Дата 11 декабря, #6433"
+            }
+          ],
+          "evidenceStatus": "dated public curator text and automatic transcript; exact meaning corroborated, original video not fetched",
+          "mediaReady": false,
+          "visualProposal": null
+        }
+      ]
+    },
+    {
+      "title": "Новый год: подарки и декор с приколом",
+      "context": "holiday",
+      "dateRange": "2026-12-16/2026-12-23",
+      "completeTiers": true,
+      "items": [
+        {
+          "tier": 1,
+          "prompt": "В декабре Ozon и Brick Labs выпустили конструктор: посылки, стеллажи, примерочная, сотрудник за стойкой. Что теперь можно открыть на собственном столе?",
+          "format": "choice",
+          "answer": "Пункт выдачи заказов",
+          "correct": "Пункт выдачи заказов",
+          "choices": [
+            "Пункт выдачи заказов",
+            "Сортировочный центр",
+            "Офис маркетплейса",
+            "Курьерскую машину"
+          ],
+          "aliases": [
+            "пункт выдачи",
+            "пвз",
+            "пункт выдачи заказов"
+          ],
+          "explanation": "Новый набор с настоящей миниатюрной примерочной и работником ПВЗ выпустили 17 декабря. В комплекте фигурка сотрудника, стеллажи и посылки.",
+          "sourceDate": "2026-12-17",
+          "sources": [
+            {
+              "url": "https://www.retail.ru/rbc/pressreleases/brick-labs-i-ozon-zapustili-sovmestnuyu-kollektsiyu-konstruktorov/",
+              "evidence": "Датированный пресс-релиз, дата запуска 17 декабря и точный состав"
+            },
+            {
+              "url": "https://licensingrussia.ru/article/17798-brick-labs-i-ozon-vypustili-sovmestnuiu-kollektsiiu-konstruktorov/",
+              "evidence": "Датированная публикация 23 декабря подтверждает полный состав коллекции; официальный каталог проверен в ходе исследования, ссылка-профиль не используется в runtime"
+            },
+            {
+              "url": "https://t.me/s/ozonru?before=9514",
+              "evidence": "Пост бренда о трех новых наборах"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 2,
+          "prompt": "В новогоднем сундуке от мессенджера «Макс» рядом с чашкой и подносом лежат три сладости. Попробовать их — плохая идея. Из чего завод сделал эти конфеты?",
+          "format": "choice",
+          "answer": "Из хрусталя",
+          "correct": "Из хрусталя",
+          "choices": [
+            "Из хрусталя",
+            "Из мыла",
+            "Из фарфора",
+            "Из парафина"
+          ],
+          "aliases": [
+            "хрусталь",
+            "из хрусталя"
+          ],
+          "explanation": "23 декабря СМИ со ссылкой на пресс-службу описали подарочный набор: Гусевской хрустальный завод представил три декоративные конфеты, а другие участники сделали посуду и текстиль.",
+          "sourceDate": "2026-12-23",
+          "sources": [
+            {
+              "url": "https://licensingrussia.ru/article/17795-maks-vypustil-kollaboratsiiu-s-piatiu-rossiiskimi-brendami/",
+              "evidence": "Точный состав набора, пресс-служба через AdIndex"
+            },
+            {
+              "url": "https://style.rbc.ru/repost/6b24f0ec1fae02d6bea0a197?from=newsfeed",
+              "evidence": "Независимая публикация о коллекции"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 3,
+          "prompt": "В декабрьском туториале «Роскоши бутиков» ёлку из волос собирают на обычном предмете из кухни. Что спрятали под волосами вместо покупного каркаса?",
+          "format": "choice",
+          "answer": "Пластиковую бутылку",
+          "correct": "Пластиковую бутылку",
+          "choices": [
+            "Высокий стакан",
+            "Пластиковую бутылку",
+            "Картонную втулку от полотенец",
+            "Мерный кувшин"
+          ],
+          "aliases": [
+            "бутылка",
+            "пластиковая бутылка",
+            "пустая бутылка"
+          ],
+          "explanation": "20 декабря российский бьюти-канал показал возвращение Christmas Tree Hair: пустая бутылка служит основой для волос. Это старый зимний формат с новыми публикациями 2026 года, не новый метод.",
+          "sourceDate": "2026-12-20",
+          "sources": [
+            {
+              "url": "https://tvgram.ru/zhidkovskiy_beauty/10554",
+              "evidence": "Датированная публикация с точным способом"
+            },
+            {
+              "url": "https://abcnews.com/Lifestyle/christmas-tree-hair-eyebrows-lighting-social-media/story?id=51717807",
+              "evidence": "Независимое объяснение старого метода"
+            },
+            {
+              "url": "https://shorti.ai/en/v/instagram_DgWHlfMxzVN",
+              "evidence": "Текстовые метаданные публикации Instagram 30 ноября, обновление 20 декабря; в том варианте использован конус, подтверждает существование формата, не бутылку в этом конкретном видео"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 4,
+          "prompt": "Балтика в декабре придумала домашний костюм со съёмной подставкой под стакан в кармане. Как они назвали гибрид пижамы и пивного мерча?",
+          "format": "typed",
+          "answer": "Пивжама",
+          "correct": "Пивжама",
+          "choices": [
+            "Пивжама",
+            "Пеножама",
+            "Балтихалат",
+            "Бирхуди"
+          ],
+          "aliases": [
+            "пивжама",
+            "пивная пижама"
+          ],
+          "explanation": "В официальном анонсе от 17 декабря бренд назвал костюм «Пивжама». Съёмный круглый элемент служит подставкой под стакан. Это вопрос про смешной дизайн одежды.",
+          "sourceDate": "2026-12-17",
+          "sources": [
+            {
+              "url": "https://xn--80aafc4bzbhb.xn--p1ai/news/post/de36a864-917a-43de-85be-d4bf55197ec4",
+              "evidence": "Доступный текст 18 декабря: точное название Пивжама, съёмная подставка крепится к карману; зеркала публикаций Ньюсач/Двач и других каналов"
+            },
+            {
+              "url": "https://corporate.baltika.ru/news/baltika-sovmestila-pivo-i-domashnij-otdyh-brend-vypustil-limitirovannuyu-pivzhamu-so-vstroennym-birmatom/",
+              "evidence": "Первичный анонс производителя индексируется с полным текстом: наименование, подставка, декабрьский выпуск; прямой web-open может быть недоступен"
+            },
+            {
+              "url": "https://tvgram.ru/mediarussia/12634",
+              "evidence": "19 декабря о необычном съёмном элементе"
+            }
+          ],
+          "evidenceStatus": "verified dated public text; no unlicensed media",
+          "mediaReady": false,
+          "visualProposal": null
+        },
+        {
+          "tier": 5,
+          "prompt": "В декабре один паблик устроил конкурс на самую страшную ёлку. Какой главный приз пообещал победителю?",
+          "format": "typed",
+          "answer": "Праздничное ничего",
+          "correct": "Праздничное ничего",
+          "choices": [
+            "Сертификат на новую ёлку",
+            "Праздничное ничего",
+            "Мешок еловых иголок",
+            "Позорный диплом"
+          ],
+          "aliases": [
+            "праздничное ничего",
+            "ничего",
+            "абсолютно ничего",
+            "никакого приза",
+            "ничего не получит"
+          ],
+          "explanation": "Организаторы шуточного конкурса прямо пообещали победителю праздничное ничего, а зрителям — впечатления. Среди их фаворитов была палка с огоньками из Дрожжино; никаких результатов конкурса мы не утверждаем.",
+          "sourceDate": "2026-12-16",
+          "sources": [
+            {
+              "url": "https://tvgram.ru/smi_rf_moskva/45566",
+              "evidence": "Датированный текст поста организатора/куратора 16 декабря, точная шуточная формулировка приза"
+            },
+            {
+              "url": "https://news-volgograd.ru/other/2026/12/16/39145.html",
+              "evidence": "16 декабря вторичная публикация точного обещания"
+            },
+            {
+              "url": "https://tvgram.ru/gorod55ru/24330",
+              "evidence": "Датированный вторичный репост 16 декабря; тот же шутливый приз"
+            }
+          ],
+          "evidenceStatus": "dated original curator post (text mirror) plus secondary reports; no current meme image fetched",
+          "mediaReady": false,
+          "visualProposal": null
+        }
+      ]
+    }
+  ]
+}

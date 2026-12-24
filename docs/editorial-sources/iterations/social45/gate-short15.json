@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ordinary:charades:party:9c7999da1e4c4d6a97b5",
+    "inventoryId": "ordinary:charades:party:9c7999da1e4c4d6a97b5",
+    "sampleIndex": 15,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V45 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Открыть пакет",
+    "after": "Облиться супом",
+    "beforePayload": "Открыть пакет",
+    "afterPayload": "Облиться супом",
+    "beforeDigest": "9c7999da1e4c4d6a97b55422375059c5c2b9a73e4ca92a20e58fcac78dd63090",
+    "afterDigest": "1e2f7786919a4160f7dc54dcf18a6830d90704fb37abab4b19ea2106a5a88c51",
+    "samplePromptDigest": "dfe260b0aa106c7320f870fbd190a78886cfd8286bd452f2c79d4bef9ac6fb9d",
+    "oldPrompt": "Открыть пакет",
+    "newPrompt": "Облиться супом",
+    "baselineScore": 5.95,
+    "baselineDecision": "revise",
+    "baselineReason": "Generic open a bag, all players guess instantly with no occasion. A fast game should still be entertaining.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Два слова: ложка, наклон, пролитый суп, реакция; безопасная пантомима. Форма/контекст; сторонние медиа не используются."
+    },
+    "reason": "Два слова: ложка, наклон, пролитый суп, реакция; безопасная пантомима.",
+    "editorialStatus": "proposed-await-independent-review",
+    "independentScores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "score": 8.6,
+    "decision": "pass",
+    "hardFailures": [],
+    "independentReason": "Два естественных глагольных слова, видимая пантомима миска/ложка/ошпаренная реакция (без реального горячего супа), простая смешная неловкость. Точный лимит ≤3 выполнен.",
+    "reviewedAt": "2026-12-24",
+    "candidateSha256": "9f2f1076996ea4de40c38732cca370633101595e2dbc330b1638a9e85e9e7e7b"
+  }
+]

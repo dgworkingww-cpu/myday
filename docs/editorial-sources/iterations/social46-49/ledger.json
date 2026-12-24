@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "iteration": "social46-49",
+  "checkedOn": "2026-12-24",
+  "linked": {
+    "gate46.json": {
+      "path": "gate46.json",
+      "sha256": "8214d2d615a53ef065a6b6cfcb2c936b0fd743f36057a9b63f656e535d5f9a85"
+    },
+    "candidate46.json": {
+      "path": "candidate46.json",
+      "sha256": "038b12a30384f57622dfcec80965958b52c42e7cc9cf986faeed29160b46a6a0"
+    },
+    "gate49.json": {
+      "path": "gate49.json",
+      "sha256": "697435e2def3c2158fd9a7d2f80555e59005223e8f628a4a5ec31d79345a9b8f"
+    },
+    "candidate49.json": {
+      "path": "candidate49.json",
+      "sha256": "5e312e7ff59ffdfd6f0b63318aa75420c306301b6f6a6db395467cda581a9f3f"
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "sha256": "10899e9fa6a086ea14f65512a033475e3755c03226d083b00fdff8d194ed4df4"
+    },
+    "runtime32.json": {
+      "path": "runtime32.json",
+      "sha256": "986412b1db7d1a2a68b7a0e6e375301f8673b92e60c50e3adb53c0cf1979e208"
+    },
+    "test46": {
+      "path": "frontend-next/tests/editorial-v46.test.mjs",
+      "sha256": "24c0604dacd849f24a554a72f70db53e9f62c7ec662e58673ea8cd07a1883196"
+    },
+    "test49": {
+      "path": "frontend-next/tests/editorial-v49.test.mjs",
+      "sha256": "2793fdbe4f7b886e6d676cf475ef529a9c61b07a49265fcdddbc0c1dc3922ca2"
+    }
+  },
+  "rows": [
+    {
+      "wave": 46,
+      "candidateId": "b03-da-018",
+      "inventoryIdBefore": "constructor:b03-da-018",
+      "runtimeAuditId": "constructor:b03-da-018",
+      "runtimePromptDigest": "21cfb892522078fe6d75559291b896c1dbdda31558ce76b7fd1df9b6696d7375",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "beforeDigest": "80da4c07bd05d6d2803b15f5e037d36e12202eafa52c73c5abfd98e85d555832",
+      "afterDigest": "9ef02a044efa77fcd1df076c7eccd85df73fed8e904fcbdaeb54cf4309e0d85b",
+      "weightedScore": 9.15,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "ordinary:lie:party:2d74c35a5649f2602087",
+      "inventoryIdBefore": "ordinary:lie:party:2d74c35a5649f2602087",
+      "runtimeAuditId": "ordinary:lie:party:5240e2b61dbf3795c2c0",
+      "runtimePromptDigest": "52abad8f2a26e65a0e11fd9c2d606da2e412a4e1d45799ce81d658d057dc4ba4",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "2d74c35a5649f2602087f11dac87d97ec1910026292f39583bd5f1b65581fe8a",
+      "afterDigest": "5240e2b61dbf3795c2c0a86ee9022c2100f7b979f26f76b16ea74181abb1089d",
+      "weightedScore": 8.95,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b03-fi-017",
+      "inventoryIdBefore": "constructor:b03-fi-017",
+      "runtimeAuditId": "constructor:b03-fi-017",
+      "runtimePromptDigest": "dbb66f92517d0891e939176633d7e1f88de7ce1eefb7695b9ed579a29782f7e5",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "beforeDigest": "08bb00a58f37b639333182926aca5ddd349bd8c063bb4be7b965b4d4093590b0",
+      "afterDigest": "b320559fa0c4d9b6a6bc2396c44034151b7c529936aa9086d368c3cf942f54c6",
+      "weightedScore": 8.8,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b09-ch-004",
+      "inventoryIdBefore": "constructor:b09-ch-004",
+      "runtimeAuditId": "constructor:b09-ch-004",
+      "runtimePromptDigest": "f4c1721169f2442cc5f9f0579d6c43b58e809e64cefbbadd6532f9c886a17385",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "beforeDigest": "d1032c6c5f2cdab536284ffc0a4f77e1a271ace1e1bd688e2c8fe8d478adaf09",
+      "afterDigest": "fb7b88f91784958ea8fd2eb29b99c7d1f2f4f8170e624c80366a19078f648da7",
+      "weightedScore": 8.65,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "ordinary:alias:memes:740badee4efbd40878c9",
+      "inventoryIdBefore": "ordinary:alias:memes:740badee4efbd40878c9",
+      "runtimeAuditId": "ordinary:alias:memes:ef1954aebf7348c2e02d",
+      "runtimePromptDigest": "4fededd5f7835bd8227e7b7907ce5df40687354b74be3c351d4af3af4f1a1593",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "740badee4efbd40878c9ae3c9c8ba595f3a276b266545c580bdaf72aed26a7ba",
+      "afterDigest": "ef1954aebf7348c2e02d804c8a50dc3b8f439ae2fe3c378a3250a5d9c27e33e5",
+      "weightedScore": 8.75,
+      "decision": "pass",
+      "urls": [
+        "https://memepedia.world/glavnye-memy-noyabrya-2026/",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "verified-current-meme"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b06-al-007",
+      "inventoryIdBefore": "constructor:b06-al-007",
+      "runtimeAuditId": "constructor:b06-al-007",
+      "runtimePromptDigest": "ee6bc4162f6adaf8d9501c718694fc1686ef1e13f4b97f9e07ea5fa41aebf1c1",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "beforeDigest": "7b70ac9c198821f91bba8c3d1f3368697bb487436ac316fa9b4cadda84eeb0e9",
+      "afterDigest": "9307be855c314cb8dd64b0fdd28a018b8100714a72a525ca2fcb6da769ee2fa1",
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b04-fl-001",
+      "inventoryIdBefore": "constructor:b04-fl-001",
+      "runtimeAuditId": "constructor:b04-fl-001",
+      "runtimePromptDigest": "50d4a958d0b3e6944e4084c504f3a3b2dba24bae04095fcced6783292bf0af10",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "family",
+        "parents"
+      ],
+      "beforeDigest": "47f68a93647602e7e5bc5771b5d7a460b868bbe0d1a966e2f0a5b1bea2cd38b4",
+      "afterDigest": "e098125a6f0a3077d41f2b488774d2d33345debaae3344f04ea94b0939e8a451",
+      "weightedScore": 9.15,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b03-sy-019",
+      "inventoryIdBefore": "constructor:b03-sy-019",
+      "runtimeAuditId": "constructor:b03-sy-019",
+      "runtimePromptDigest": "a9e4324cf8cf76c0dbb0299b560b65774eb73a4b36f720c086cc1838b3909b34",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "awkwardConfession"
+      ],
+      "beforeDigest": "56397b7366b432b307f087204e1df6d7c769bb180e21e9359082cd4430a38044",
+      "afterDigest": "ee95591852e5175c69feec40590ad540e05765dbc58e5a2fc1e9786fefaefd32",
+      "weightedScore": 8.95,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b16-im-019",
+      "inventoryIdBefore": "constructor:b16-im-019",
+      "runtimeAuditId": "constructor:b16-im-019",
+      "runtimePromptDigest": "0299d38216bade0d0971f9fcba9909a3db1d4627f067db8a0a2ef57772639b39",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "beforeDigest": "ca301488972192d39fa2ba4eeef9c0864491ea426290a59c6f33637f09a83b93",
+      "afterDigest": "9d4c0fa2fe1406bafa5e423dcb966942d0d3aacd292a59f6c99f09d25de3da8f",
+      "weightedScore": 8.7,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "ordinary:wrong:spicy:13f5c7b5608d11ece19a",
+      "inventoryIdBefore": "ordinary:wrong:spicy:13f5c7b5608d11ece19a",
+      "runtimeAuditId": "ordinary:wrong:spicy:c362a86c41acb6025cac",
+      "runtimePromptDigest": "ef7959acd38d5b13e1b2eddc334f3ddcb2bd940a8308b957219ad68143efa979",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "spicy",
+      "adult": true,
+      "topics": null,
+      "beforeDigest": "13f5c7b5608d11ece19a6c0d22d1830047c77b94979efe2113083723b91e6566",
+      "afterDigest": "c362a86c41acb6025cac855809dc74df72f6fdcbbf40204745ad06b6fdc93f96",
+      "weightedScore": 8.4,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.sibrowser.ru/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b06-wr-010",
+      "inventoryIdBefore": "constructor:b06-wr-010",
+      "runtimeAuditId": "constructor:b06-wr-010",
+      "runtimePromptDigest": "64a574db955df576f0e23a7a3c980336396e1948de0d7906ef2496c27d08dceb",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "beforeDigest": "f46d6ffede72ace58903ce7f0dd91d8c7399398cf2e6dcc5332a5428359bc2f8",
+      "afterDigest": "a6f8bc7db7af94e314f5667d1c918f77f9efc05218a185e8caeff80c6b05bd6f",
+      "weightedScore": 8.65,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/quiplash",
+        "https://www.sibrowser.ru/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b09-co-038",
+      "inventoryIdBefore": "constructor:b09-co-038",
+      "runtimeAuditId": "constructor:b09-co-038",
+      "runtimePromptDigest": "4a2a940c5d68c6651d3684cc30975c211dec085a4debb869716af54d129ef8f6",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "beforeDigest": "7796e81c9fdcd4b8cfec12d073b5db546faef186eb899d22dc3b5a9d6c3d3301",
+      "afterDigest": "c2e5f310fdf94055e62b4db020b33ffd03840fa1dc7d121e9fde1c11c87397e5",
+      "weightedScore": 9.0,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "ordinary:story:party:16eaa52734c62aded7f6",
+      "inventoryIdBefore": "ordinary:story:party:16eaa52734c62aded7f6",
+      "runtimeAuditId": "ordinary:story:party:13b024dff847e07bbd89",
+      "runtimePromptDigest": "5edb0c90e6b9c47669531fbcdddb4c68eac1ae05ddfbb1059e29bdc5680591eb",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "16eaa52734c62aded7f6ed071c5c49d90c7878ced5c82bc1c3bb3df6a594e28a",
+      "afterDigest": "13b024dff847e07bbd897b090b40c262b1cfb707cc8d3f85378fd77596781edc",
+      "weightedScore": 9.15,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/quiplash",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 46,
+      "candidateId": "b12-st-012",
+      "inventoryIdBefore": "constructor:b12-st-012",
+      "runtimeAuditId": "constructor:b12-st-012",
+      "runtimePromptDigest": "bae7685945ce7f06e1a237c0f789903dc06a4aab5680e2fdc9aa57d62d83c2ee",
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "beforeDigest": "368f76b2ec6c4826bdf37d57b2093b0229f1e3243f905b192df025b9e9cd397c",
+      "afterDigest": "04cf0428b0cc821e98d2e84ff5bcc2a9bcc2950ee5b34d791a782f5cf4635d54",
+      "weightedScore": 9.2,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/quiplash",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b07-tr-034",
+      "inventoryIdBefore": "constructor:b07-tr-034",
+      "runtimeAuditId": "constructor:b07-tr-034",
+      "runtimePromptDigest": "8c8c23fb23c28e57d0ad6dc7cbdfee45cab4974e8441d9e797168182801e1a4c",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "beforeDigest": "c8f02534cfbb53dec34d85c4e61b12b5c5997df96fa97165470003d20d0d4f80",
+      "afterDigest": "aef7c00358394ed21ce988e532f4e2f8799686c12c08e61f3cf1d11bee8d75d5",
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b09-da-016",
+      "inventoryIdBefore": "constructor:b09-da-016",
+      "runtimeAuditId": "constructor:b09-da-016",
+      "runtimePromptDigest": "d7bce70b95e0854a0256c8f5e6f2ad430cf7b965d7f785dff673162e2ff96a76",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "beforeDigest": "c6da5a3ae53ee8838d6bad396e0f98cfe8090c402e343e5151d81daa6862ce24",
+      "afterDigest": "47afb24bf7c005d518ba3ef9e2faf95e9e2596237b92494053c1b7077c77a480",
+      "weightedScore": 9.15,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b09-da-012",
+      "inventoryIdBefore": "constructor:b09-da-012",
+      "runtimeAuditId": "constructor:b09-da-012",
+      "runtimePromptDigest": "db37ced86fbd1136b1079584428a008507b979c603be96a71eed0dab949cbe53",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "beforeDigest": "10e3c85b43f8a93f19ff42bc693fa0374d720077e6400d3de07d158a3e247c6b",
+      "afterDigest": "bc50ee31b17b119caea601836ecfd75b1be9fd910227653e81d9bf4547d43aae",
+      "weightedScore": 8.95,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+      "inventoryIdBefore": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+      "runtimeAuditId": "ordinary:lie:spicy:97e3589b1fb4246ec9bb",
+      "runtimePromptDigest": "1c0440055dd7de9a8ef447a78df596f6ea594113af0ba7fb9d283198aa83040e",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "adult": true,
+      "topics": null,
+      "beforeDigest": "2e8dd821abb29c6dc65e3db72ae9216452bca3a3e3ac4b4f96a27d1fbcb3bd49",
+      "afterDigest": "97e3589b1fb4246ec9bba9e9af0b502fdbac0c5f736f3d15d4735bfa7e42ea71",
+      "weightedScore": 8.95,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "ordinary:five:memes:37d2441c09b95180e879",
+      "inventoryIdBefore": "ordinary:five:memes:37d2441c09b95180e879",
+      "runtimeAuditId": "ordinary:five:memes:5c90b2bea70c92b5b184",
+      "runtimePromptDigest": "25cd8ad774e9ec0cc3e0879e544114b8050a32ec12c28f9f74d1f28e1d5c7039",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "37d2441c09b95180e87941ff3f6337092e9cb1587405ca0943d841357b1f608c",
+      "afterDigest": "5c90b2bea70c92b5b184f0bf426890a6f55ee4224aa72a6b80351a6b8ef715a5",
+      "weightedScore": 9.15,
+      "decision": "pass",
+      "urls": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "verified-current-meme"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b08-fi-017",
+      "inventoryIdBefore": "constructor:b08-fi-017",
+      "runtimeAuditId": "constructor:b08-fi-017",
+      "runtimePromptDigest": "d1a50f5966ff91d5e8a58b1ee68cfbf1c99aae59140c90e78109fce73fbfdc5f",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "beforeDigest": "8df410a27f1f5464858d534de458b73741060dd6afcee86804acbc4f306b3c64",
+      "afterDigest": "84b0e5f1ad8377d9cdb72e5fb2d49adc39aa8e4a94c896e68a2907ae76126840",
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b12-ch-009",
+      "inventoryIdBefore": "constructor:b12-ch-009",
+      "runtimeAuditId": "constructor:b12-ch-009",
+      "runtimePromptDigest": "354da3e6ef50b3073db7877113420636ca7d98d87fecb6d8d1c0219246861ce5",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "beforeDigest": "968cea8671c83980e5ef7ce41f03b048d0e8df7031faa56723ca0d541b73badd",
+      "afterDigest": "d1acffec737cc616cd031018c2ea2d44e8aa475176d233c1edf9abe920d41f2a",
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+      "inventoryIdBefore": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+      "runtimeAuditId": "ordinary:alias:memes:9817e820164735dcfa9e",
+      "runtimePromptDigest": "36598151ee71140475049078bbcb458fb9cd6e182e5c0566f685bf724dcb2621",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "c7f5a2b5724a98a1862b2190ae89a47e119447faf5c902fe9196dc73dd2eaa3b",
+      "afterDigest": "9817e820164735dcfa9e5afe49a3108543ea251b9848a74f45232597ae1e395a",
+      "weightedScore": 8.65,
+      "decision": "pass",
+      "urls": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "verified-current-meme"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b02-al-004",
+      "inventoryIdBefore": "constructor:b02-al-004",
+      "runtimeAuditId": "constructor:b02-al-004",
+      "runtimePromptDigest": "681fae2a96e84aa6197047d3a2c84d3957b385cdec2a9e11423a92c87858f5e6",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "betrayal",
+        "secrets"
+      ],
+      "beforeDigest": "a8b3ba61d4235d6fe508b672d8025db3f6ac7324c1bc78e76ae794c3bdab495b",
+      "afterDigest": "5defc676cf3a5fe77e0de3849a21ece3095aad1f4bc6d79a94c865efb63eb0ab",
+      "weightedScore": 8.4,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b09-al-009",
+      "inventoryIdBefore": "constructor:b09-al-009",
+      "runtimeAuditId": "constructor:b09-al-009",
+      "runtimePromptDigest": "42e4fe899be7233f383f0e503b85a200e1152addc32d625b9275306ef17ee19d",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "beforeDigest": "3fb95cf5a0b6688bc6f31f20b5263f9158fafc49334fae94aa4c27a1e90de790",
+      "afterDigest": "7658d75ad194d4e32b31b6042aaa8d70ebbf07607da186e57e0b9beb46e203b1",
+      "weightedScore": 8.8,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b10-sp-004",
+      "inventoryIdBefore": "constructor:b10-sp-004",
+      "runtimeAuditId": "constructor:b10-sp-004",
+      "runtimePromptDigest": "523db9a70f2f9a3d3afabfc8859f65f7c010be77951a3c6d15f2f5a0e54838e1",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "beforeDigest": "1d03d1109d01b1a7f21d78d86fba3551444ed130b535d7a9958366794eb40462",
+      "afterDigest": "67e4aa9c279c456aca0b77c74bb0c5c0c8b0fd6e30329c71767941277d007c23",
+      "weightedScore": 8.85,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b15-fl-034",
+      "inventoryIdBefore": "constructor:b15-fl-034",
+      "runtimeAuditId": "constructor:b15-fl-034",
+      "runtimePromptDigest": "636d044a97f9e8904298b9b722f3de3acff87d7eac952f4d2227d2f59cdbf1ad",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "beforeDigest": "0e70a7c517d822b3a18917bfb3530f60f2726886807e2d5f1b145769c06a9ee6",
+      "afterDigest": "485cbc615f7c21bad01a75a5d8796b37e3b1a8fc6e4cbf60d654244c61439bb7",
+      "weightedScore": 9.0,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b15-sy-040",
+      "inventoryIdBefore": "constructor:b15-sy-040",
+      "runtimeAuditId": "constructor:b15-sy-040",
+      "runtimePromptDigest": "864bd700b95423f660badf56d7a6089f867028ad8091f47d9110025544c49bf7",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "intimateSecrets"
+      ],
+      "beforeDigest": "b3df6804423c7adfaa390bca2ba868ba0b5c5d03699aa72f50ffd8f156461614",
+      "afterDigest": "4dc9828f918e4535451b7b3a81a669e5de6c11dc2e602cdb32b87a8ee8f77b54",
+      "weightedScore": 9.05,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b11-im-034",
+      "inventoryIdBefore": "constructor:b11-im-034",
+      "runtimeAuditId": "constructor:b11-im-034",
+      "runtimePromptDigest": "72cc91938aa04295fe76548762369cc6b4d87ec026cc3e48e19a1fda8cc4ba60",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "beforeDigest": "2b6133b0101aeecae04695392798d7ba2b09dcbe7e3013c4ef9ee6a0b4583e9b",
+      "afterDigest": "42b6e7d7c981c3dccfab4ae08986e2700f2af6707a63c88d84846e4e17083620",
+      "weightedScore": 8.7,
+      "decision": "pass",
+      "urls": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b06-im-002",
+      "inventoryIdBefore": "constructor:b06-im-002",
+      "runtimeAuditId": "constructor:b06-im-002",
+      "runtimePromptDigest": "f2a2e6610837f123c5726e774bdd8dc8d55c51318a9ddfdab81313af65f05cf1",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "beforeDigest": "051584aa49571215353be21b05db185b4620e95083031e2431592c3eed5fe3ff",
+      "afterDigest": "677cc47ccd0116961f651a5c0c7cb11ebf11f8e7fc3f90bb0c3f50fa3fc14eae",
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "urls": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b11-ph-016",
+      "inventoryIdBefore": "constructor:b11-ph-016",
+      "runtimeAuditId": "constructor:b11-ph-016",
+      "runtimePromptDigest": "ce0570f424a4c5566c4524b3ed38c86003bbc52b04660a725cbaee724dd8ede4",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "beforeDigest": "cec7cf86931bd41d93805b5a8e87124b09d6b4b72b12771a7db379f1b709a1bb",
+      "afterDigest": "70cdb2f71b6cd62144b761754356ae4e43935f40da064077e09231d56369625c",
+      "weightedScore": 8.6,
+      "decision": "pass",
+      "urls": [
+        "https://garticphone.com/draw",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "b11-wr-003",
+      "inventoryIdBefore": "constructor:b11-wr-003",
+      "runtimeAuditId": "constructor:b11-wr-003",
+      "runtimePromptDigest": "fc03cc57b57aaa4255dacaa08dbdf3504f68b886249e35a40aaa000757f056f8",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "beforeDigest": "5a42a0063c19f83b3535580d5fd7b9b9403e91ef026a958cdb864aed2ac629c0",
+      "afterDigest": "47350509161d4f12c50d0835787e06df28eddfd0c1d857acb6adfacc96cfdea9",
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "urls": [
+        "https://www.sibrowser.ru/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    },
+    {
+      "wave": 49,
+      "candidateId": "ordinary:auction:party:a6742c29933a8ba263ab",
+      "inventoryIdBefore": "ordinary:auction:party:a6742c29933a8ba263ab",
+      "runtimeAuditId": "ordinary:auction:party:e1739d2ab474c777cb1c",
+      "runtimePromptDigest": "8c9ba7cb5421f4fd4414248da9d0ef594924caa091d0f628634be077ae493e8d",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "a6742c29933a8ba263ab85d995fdf2d0622785e44ff328f44f1c593d4edbd1f4",
+      "afterDigest": "e1739d2ab474c777cb1c5cf8ac0506218de5da3176e72f8612ae1532eb42f49e",
+      "weightedScore": 8.95,
+      "decision": "pass",
+      "urls": [
+        "https://www.jackboxgames.com/games/quiplash",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "independentSourceStatus": "no-factual-claim"
+    }
+  ],
+  "counts": {
+    "accepted": 32,
+    "stock": 8,
+    "constructor": 24,
+    "newMedia": 0,
+    "onlineBank": 0,
+    "oldOverlapsRemoved": 2
+  },
+  "inventorySha256": "877aec6be57bc8977218d61b0e59b9e33bfa66a441947f6d9ee19d12909c28d7"
+}

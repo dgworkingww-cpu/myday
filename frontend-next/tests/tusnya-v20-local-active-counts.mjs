@@ -1,3 +1,4 @@
+import {inverseHistoricalAlias} from "./editorial-overlap-history-v46-v49.mjs";
 import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
 import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
 import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
@@ -16,7 +17,7 @@ const norm=s=>s.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').re
 const pairKey=pair=>pair.map(norm).sort().join(' | ');
 const oldKey=(game,c)=>game==='imposter'?pairKey(c):game==='alias'?norm(c.word):game==='sync'?norm(c.prompt):game==='spy'||game==='identity'||game==='wrong'?norm(c[0]):norm(c);
 const newKey=c=>c.game==='imposter'?pairKey(c.pair):norm(c.prompt);
-const old=Object.entries(groups).flatMap(([g,fn])=>moods.flatMap(m=>fn(m).map(c=>({game:g,key:oldKey(g,c)}))));
+const old=Object.entries(groups).flatMap(([g,fn])=>moods.flatMap(m=>fn(m).map(c=>({game:g,key:oldKey(g,inverseHistoricalAlias(g,m,c))}))));
 const custom=[...LOCAL_TOPIC_V20,...NEVER_TOPIC_V20].map(c=>({game:c.game,key:newKey(c)}));
 const set=xs=>new Set(xs.map(c=>c.game+'|'+c.key));
 const os=set(old),cs=set(custom),overlap=[...cs].filter(k=>os.has(k)),sv=Object.values(pool28).flat().map(x=>x.q);
