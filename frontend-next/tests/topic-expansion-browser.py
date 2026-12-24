@@ -25,7 +25,7 @@ with sync_playwright() as pw:
    if game=='who':p.get_by_text('На одном телефоне',exact=True).click()
    p.get_by_role('button',name='Конструктор тем · пилот').click()
    if game=='dare':p.get_by_role('button',name='Действие',exact=True).click()
-   entry=d[game]; assert p.locator('.tc-topic').count()==entry['count'],(game,p.locator('.tc-topic').count(),entry['count'])
+   entry=d[game]; p.locator('.tc-ready').wait_for(state='visible'); assert p.locator('.tc-topic').count()==entry['count'],(game,p.locator('.tc-topic').count(),entry['count'])
    p.locator('.tc-topics summary').filter(has_text=entry['group']).click()
    p.get_by_role('button',name='Добавить '+entry['label'],exact=True).click()
    p.locator('.tc-ready select').select_option('3' if game=='five' else '1')

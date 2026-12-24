@@ -1,0 +1,153 @@
+{
+  "method": "Runtime actual ready moods excluding Mix aggregate, normalized prompt per game, spy location or alias word/identity/wrong question, unordered imposter pair; constructor stable IDs separately. No fuzzy semantic dedup.",
+  "oldRows": 1842,
+  "oldDistinct": 1837,
+  "constructorRows": 2175,
+  "constructorDistinct": 2175,
+  "exactOverlap": 13,
+  "overlap": [
+    "identity|плаксик",
+    "imposter|бекрумс | пустой тц",
+    "imposter|комплимент | подкат",
+    "identity|черемша",
+    "alias|хлопушка",
+    "alias|кликбейт",
+    "alias|презерватив",
+    "alias|бенгальский огонь",
+    "alias|караоке",
+    "alias|любовный треугольник",
+    "spy|елочный базар",
+    "imposter|апельсин | мандарин",
+    "imposter|магазин белья | секс шоп"
+  ],
+  "localCombinedDistinct": 3999,
+  "svoyakRows": 977,
+  "svoyakDistinct": 977,
+  "svoyakArchive": 13,
+  "svoyakDefault": 964,
+  "svoyakMediaUnique": 305,
+  "acrossGameKeysTotal": 4976,
+  "globalDistinctPromptWithoutGame": 4935,
+  "perGame": [
+    {
+      "game": "truth",
+      "old": 114,
+      "custom": 160,
+      "combined": 274
+    },
+    {
+      "game": "dare",
+      "old": 115,
+      "custom": 154,
+      "combined": 269
+    },
+    {
+      "game": "never",
+      "old": 118,
+      "custom": 164,
+      "combined": 282
+    },
+    {
+      "game": "lie",
+      "old": 110,
+      "custom": 71,
+      "combined": 181
+    },
+    {
+      "game": "who",
+      "old": 135,
+      "custom": 164,
+      "combined": 299
+    },
+    {
+      "game": "five",
+      "old": 117,
+      "custom": 58,
+      "combined": 175
+    },
+    {
+      "game": "charades",
+      "old": 171,
+      "custom": 170,
+      "combined": 341
+    },
+    {
+      "game": "alias",
+      "old": 147,
+      "custom": 61,
+      "combined": 198
+    },
+    {
+      "game": "spy",
+      "old": 81,
+      "custom": 99,
+      "combined": 179
+    },
+    {
+      "game": "flag",
+      "old": 80,
+      "custom": 132,
+      "combined": 212
+    },
+    {
+      "game": "sync",
+      "old": 78,
+      "custom": 159,
+      "combined": 237
+    },
+    {
+      "game": "identity",
+      "old": 60,
+      "custom": 99,
+      "combined": 156
+    },
+    {
+      "game": "imposter",
+      "old": 72,
+      "custom": 62,
+      "combined": 130
+    },
+    {
+      "game": "phone",
+      "old": 72,
+      "custom": 155,
+      "combined": 227
+    },
+    {
+      "game": "wrong",
+      "old": 72,
+      "custom": 83,
+      "combined": 155
+    },
+    {
+      "game": "auction",
+      "old": 60,
+      "custom": 100,
+      "combined": 160
+    },
+    {
+      "game": "court",
+      "old": 60,
+      "custom": 103,
+      "combined": 163
+    },
+    {
+      "game": "caption",
+      "old": 60,
+      "custom": 60,
+      "combined": 120
+    },
+    {
+      "game": "ranking",
+      "old": 60,
+      "custom": 58,
+      "combined": 118
+    },
+    {
+      "game": "story",
+      "old": 60,
+      "custom": 63,
+      "combined": 123
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 import {markGameLaunched,tusnyaGameArt} from "./catalog-preferences";
 import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
-import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,Flame,RotateCcw,Timer,Users,X} from "lucide-react";
 import {dealImposter,imposterGroups,imposterResult,normalizeTrendingPlayers,phoneGroups,trendingDeck,trendingMoodLabels,wrongGroups,nextWrongScore,type ImposterPair,type TrendingGame,type TrendingMood,type WrongCard} from "./trending-data";
 import "./trending-games.css";
 import DrawTelephone from "./DrawTelephone";
-import TopicConstructor from "./TopicConstructor";
-import {LOCAL_TOPIC_V16} from "./local-topic-v16";
+import TopicConstructor from "./LazyTopicConstructor";
 import {recordTopicSeen} from "./topic-constructor-model";
 import type {TopicCard} from "./topics-v15/party-topic-engine";
 
@@ -115,7 +114,6 @@ export default function TrendingGames({game,onBack,mood="holiday",allowConstruct
  const [names,setNames]=useState(()=>rosterForGame(3,4)),[gameNames,setGameNames]=useState<string[]|null>(null),[running,setRunning]=useState(false),[exit,setExit]=useState(false);
  const [constructorMode,setConstructorMode]=useState(false),[selected,setSelected]=useState<readonly TopicCard[]|undefined>();
  const custom=allowConstructor&&constructorMode;
- const catalog=useMemo(()=>LOCAL_TOPIC_V16.filter(c=>c.game===game&&(game!=="imposter"||!!c.pair)&&(game!=="wrong"||!!c.answer)),[game]);
  const title=meta[game];const fixedMood=trendingMoodLabels[mood]?mood:"holiday";const valid=(normalizeTrendingPlayers(names)?normalizeCompany(names):null);
  const backButton=useRef<HTMLButtonElement>(null),keepButton=useRef<HTMLButtonElement>(null);
  const start=()=>{markGameLaunched(game,custom?"constructor":mood);setRunning(true)},end=()=>setRunning(false),returnSetup=()=>{setRunning(false);setGameNames(null);setSelected(undefined);};
@@ -125,7 +123,7 @@ export default function TrendingGames({game,onBack,mood="holiday",allowConstruct
  const props=gameNames?{names:gameNames,mood:fixedMood,start,end,returnSetup,topics:selected}:null;
  return <section className="tg-root" data-game={game} aria-label={title.title}><div className="tg-content" inert={exit}><header className="tg-header"><button type="button" ref={backButton} onClick={()=>running?setExit(true):onBack()} aria-label="Назад"><ArrowLeft size={22}/></button><span>ТУСНЯ / {title.title}</span><span className="tg-mood">{custom?"Свои темы":trendingMoodLabels[fixedMood]}</span></header>
   {!props&&<div className="tg-intro"><div className="tg-kicker"><Flame size={15}/> 3–10 ИГРОКОВ · НА ОДНОМ ТЕЛЕФОНЕ</div><div className="tg-title"><h1>{title.title}</h1><img src={tusnyaGameArt(game)} width={76} height={76} alt="" onError={e=>{e.currentTarget.style.display="none"}}/></div><p>{title.sub}</p></div>}
-  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/>{allowConstructor&&<button type="button" className="tg-secondary" aria-pressed={custom} onClick={()=>setConstructorMode(v=>!v)}>{custom?"Вернуться к обычной колоде":"Конструктор тем · пилот"}</button>}{custom?<><p>{game==="phone"?"Одна цепочка с выбранной фразой, текстовый формат.":game==="imposter"?"Одна выбранная пара слов за раунд.":"Каждому игроку одинаковое количество вопросов."}</p><TopicConstructor key={game+":"+names.length} game={game} catalog={catalog} countOptions={game==="wrong"?Array.from({length:Math.floor(10/names.length)},(_,i)=>(i+1)*names.length):[1]} disabled={!valid} onStart={cards=>{if(!valid||!cards.length)return;saveCompany(valid);setSelected(cards);setGameNames(valid);start();}}/></>:<Btn onClick={()=>{if(!valid)return;saveCompany(valid);setSelected(undefined);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn>}</>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
+  {!props?<><details className="tg-panel tg-rules"><summary>Как играть</summary><p>{title.rules}</p></details><Players names={names} setNames={setNames}/>{allowConstructor&&<button type="button" className="tg-secondary" aria-pressed={custom} onClick={()=>setConstructorMode(v=>!v)}>{custom?"Вернуться к обычной колоде":"Конструктор тем · пилот"}</button>}{custom?<><p>{game==="phone"?"Одна цепочка с выбранной фразой, текстовый формат.":game==="imposter"?"Одна выбранная пара слов за раунд.":"Каждому игроку одинаковое количество вопросов."}</p><TopicConstructor key={game+":"+names.length} game={game} countOptions={game==="wrong"?Array.from({length:Math.floor(10/names.length)},(_,i)=>(i+1)*names.length):[1]} disabled={!valid} onStart={cards=>{if(!valid||!cards.length)return;saveCompany(valid);setSelected(cards);setGameNames(valid);start();}}/></>:<Btn onClick={()=>{if(!valid)return;saveCompany(valid);setSelected(undefined);setGameNames(valid);start();}} disabled={!valid}>Играть <ArrowRight size={20}/></Btn>}</>:game==="imposter"?<Imposter key={game} {...props}/>:game==="phone"?<Phone key={game} {...props}/>:<Wrong key={game} {...props}/>}
  </div>{exit&&<div className="tg-shade"><div className="tg-dialog" role="dialog" aria-modal="true" aria-label="Закончить игру"><h2>Выйти из партии?</h2><p>Текущий результат не сохранится.</p><button type="button" ref={keepButton} className="tg-primary" onClick={cancelExit}>Продолжить игру</button><Btn secondary onClick={onBack}>Выйти из партии</Btn></div></div>}
  </section>;
 }

@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    p.get_by_role('button',name='Конструктор тем · пилот',exact=True).click()
    p.get_by_role("button",name="Только 18+",exact=True).click();assert p.get_by_role("button",name="Начать с моими темами").is_disabled()
    p.get_by_role("button",name="Обычная",exact=True).click()
-   entry=d[game]; assert p.locator('.tc-topic').count()==entry['count']
+   entry=d[game]; p.locator('.tc-ready').wait_for(state='visible'); assert p.locator('.tc-topic').count()==entry['count']
    if game!='wrong':
     p.locator('.tc-topics summary').filter(has_text=entry['group']).click()
     p.get_by_role('button',name='Добавить '+entry['label'],exact=True).click()

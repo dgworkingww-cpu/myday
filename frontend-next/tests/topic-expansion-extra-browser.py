@@ -25,7 +25,7 @@ with sync_playwright() as pw:
    p.locator('.tusnya-game-tile[data-game='+game+']').click(timeout=30000)
    if game=='spy':p.get_by_text('На одном телефоне',exact=True).click()
    p.get_by_role('button',name='Конструктор тем · пилот').click()
-   entry=d[game]; assert p.locator('.tc-topic').count()==entry['count'],(game,p.locator('.tc-topic').count(),entry['count'])
+   entry=d[game]; p.locator('.tc-ready').wait_for(state='visible'); assert p.locator('.tc-topic').count()==entry['count'],(game,p.locator('.tc-topic').count(),entry['count'])
    for t in entry['topics']:
     btn=p.get_by_role('button',name='Добавить '+t['label'],exact=True)
     if not btn.is_visible():p.locator('.tc-topics summary').filter(has_text=t['group']).click()

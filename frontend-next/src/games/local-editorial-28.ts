@@ -1,0 +1,17 @@
+import {catalog27,contexts27,archiveThemes27,recencyThemes27,registryCounts27,quota27For20} from "./local-editorial-27.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {localMedia30Batch5} from "./local-media-30-batch5.ts";
+import {localFactualCohorts28,localFactualCohortContexts28} from "./local-factual-cohorts-28.ts";
+import {localRebus28} from "./local-rebus-28.ts";
+export type {Context24};
+const factual=Object.fromEntries(Object.entries(localFactualCohorts28).filter(([n])=>n!=="Геймерская лента: от криперов до Pokémon"));
+const factualContexts=Object.fromEntries(Object.entries(localFactualCohortContexts28).filter(([n])=>Object.hasOwn(factual,n)));
+export const catalog28={...catalog27,...localMedia30Batch5,...factual,...localRebus28};
+export const contexts28:Record<string,Context24>={...contexts27,...{"Животные: папарацци": "party", "Залипательная механика": "smart", "Клипы назад": "party", "Мемы 2026: реальные подсказки": "memes", "Размер немного вышел из чата": "party", "Фрукты вышли из-под контроля": "party", "Нереальные места, реальные фото": "party", "Minecraft: узнаёшь кадр?": "party"},...factualContexts,...Object.fromEntries(Object.keys(localRebus28).map(n=>[n,"party"]))};
+export const archiveThemes28=archiveThemes27;
+export const recencyThemes28=recencyThemes27;
+export const registryCounts28=registryCounts27;
+export const quota28For20=quota27For20;
+export const choices28=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts28).filter(n=>archiveThemes28.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts28[n]!=="adult"&&contexts28[n]!=="holiday":contexts28[n]===context);
+export const themeCounts28=Object.fromEntries(Object.entries(catalog28).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme28=(name:string)=>catalog28[name]?.some(({q})=>!!q.photo||!!q.media)??false;

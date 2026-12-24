@@ -54,7 +54,7 @@ test('strict exact tiers 3 rounds and local 6, no-repeat, old 26 and v14 byte ha
  const fixtures=JSON.parse(readFileSync(new URL('./svoyak-v17-legacy-deck-hashes.json',import.meta.url)));
  for(const f of fixtures.samples){const r={...parseArenaRules({size:3,pack:packs[f.context],context24:f.context}),catalog:f.catalog,variety:true};assert.equal(h([0,1,2].map(n=>arenaDeck(f.seed,n,r))),f.hash);}
  for(const f of fixtures.local){assert.equal(h(localDeck(newGame('solo',['Тест'],true,f.seed,30,f.edition,f.mood))),f.hash);assert.ok(restore(newGame('solo',['Тест'],true,f.seed,30,f.edition,f.mood)));}
- assert.equal(editorialCanJoin(24,27),true);assert.equal(editorialCanJoin(25,27),true);assert.equal(editorialCanJoin(26,27),true);assert.equal(editorialCanJoin(27,26),false);assert.equal(editorialCanJoin(27,27),true);assert.equal(editorialCanJoin(27,28),false);
+ assert.equal(editorialCanJoin(24,27),true);assert.equal(editorialCanJoin(25,27),true);assert.equal(editorialCanJoin(26,27),true);assert.equal(editorialCanJoin(27,26),false);assert.equal(editorialCanJoin(27,27),true);assert.equal(editorialCanJoin(27,28),true);
 });
 test('catalog27 generated clue uses actual locked media gate, no attribution/alt leakage before reveal, MCQ, host-only safe skip',()=>{
  const host='100001',guest='100002',now=1600000;const theme=Object.keys(fusionRebus27)[0],rows=fusionRebus27[theme],q=rows[0].q;const d={rounds:[{name:theme,cells:rows.slice(0,5).map(r=>r.q)}],final:q};const r=rules('party');const go=(s,id,type,extra={},time=now)=>apply(s,id,{type,round:0,...extra},d,time);

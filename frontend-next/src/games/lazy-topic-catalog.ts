@@ -1,0 +1,24 @@
+import {validateCatalog,type TopicCard,type TopicGame} from "./topics-v15/party-topic-engine.ts";
+/** Load editorial modules only when someone explicitly opens the constructor.
+ * Successes are reused on this page even if the connection drops. Failures are
+ * not retained in the app cache and must never silently select the stock deck. */
+export function createTopicCatalogLoader(loaders:{local:()=>Promise<readonly TopicCard[]>;never:()=>Promise<readonly TopicCard[]>}){
+ const views=new Map<TopicGame,readonly TopicCard[]>();
+ const loaded=new Map<keyof typeof loaders,readonly TopicCard[]>(), pending=new Map<keyof typeof loaders,Promise<readonly TopicCard[]>>();
+ function source(game:TopicGame){return game==="never"?"never":"local";}
+ function relevant(game:TopicGame,catalog:readonly TopicCard[]){
+  // Other games cannot qualify in eligibleCards. Keep their stable game-specific
+  // arrays to avoid scanning two thousand entries for every visible topic.
+  const cached=views.get(game);if(cached!==undefined)return cached;
+  const cards=catalog.filter(c=>c.game===game&&(game!=="imposter"||!!c.pair)&&(game!=="wrong"||!!c.answer));views.set(game,cards);return cards;
+ }
+ function peek(game:TopicGame){const data=loaded.get(source(game));return data===undefined?undefined:relevant(game,data);}
+ async function load(game:TopicGame){
+  const kind=source(game),data=loaded.get(kind);if(data!==undefined)return relevant(game,data);
+  let promise=pending.get(kind);
+  if(!promise){promise=Promise.resolve().then(loaders[kind]).then(cards=>{if(!Array.isArray(cards)||cards.length===0)throw new Error("Empty editor catalog");validateCatalog(cards);loaded.set(kind,cards);return cards;}).finally(()=>pending.delete(kind));pending.set(kind,promise);}
+  return relevant(game,await promise);
+ }
+ return {peek,load};
+}
+export const topicCatalog=createTopicCatalogLoader({local:()=>import("./local-topic-v16.ts").then(m=>m.LOCAL_TOPIC_V16),never:()=>import("./never-topic-v15.ts").then(m=>m.NEVER_TOPIC_V15)});

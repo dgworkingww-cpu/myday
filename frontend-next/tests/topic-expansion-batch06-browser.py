@@ -34,7 +34,7 @@ with sync_playwright() as pw:
    else:
     # default equal multiple of roster count. Old cards are all in history so no fallback.
     expected=entry['cards']
-   assert btn('Начать с моими темами').is_enabled(),game
+   btn('Начать с моими темами').wait_for(state='visible'); assert btn('Начать с моими темами').is_enabled(),game
    btn('Начать с моими темами').click()
    if game=='lie':
     btn('Готов писать').click();shown=p.locator('.pg-idea').inner_text()
