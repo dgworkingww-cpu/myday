@@ -9,8 +9,8 @@ type Poll={id:number;options:HubGame[];votes:Record<string,HubGame>;deadline:num
 type Choice={game:HubGame;counts:Partial<Record<HubGame,number>>};
 type Active={game:HubGame;ref:string;seats:string[];party?:PartyRoom;svoyak?:SvoyakRoom;matchProtocol?:2};
 type Result={game:HubGame;ref:string;awards:Record<string,number>};
-export type HubRoom={version:1;phase:HubPhase;host:string;max:number;nextSeat:number;players:Player[];observers:Observer[];pollNumber:number;poll?:Poll;selected?:Choice;active?:Active;history:Result[];blocked:string[];tv?:{hash:string;expires:number}};
-export type HubMutation={action:"join"|"ready"|"rename"|"transfer"|"kick"|"leave"|"poll"|"vote"|"resolve"|"reset"|"close";name?:unknown;role?:unknown;ready?:unknown;target?:unknown;games?:unknown;poll?:unknown;vote?:unknown};
+export type HubRoom={version:1;phase:HubPhase;host:string;max:number;nextSeat:number;players:Player[];observers:Observer[];pollNumber:number;poll?:Poll;selected?:Choice;active?:Active;history:Result[];blocked:string[];tv?:{hash:string;expires:number};adultConsent?:string[];adultStopped?:number};
+export type HubMutation={action:"join"|"ready"|"rename"|"transfer"|"kick"|"leave"|"poll"|"vote"|"resolve"|"reset"|"close"|"adultConsent"|"adultClear";accepted?:unknown;ageConfirmed?:unknown;adultProtocol?:unknown;name?:unknown;role?:unknown;ready?:unknown;target?:unknown;games?:unknown;poll?:unknown;vote?:unknown};
 export type HubCreate={name:string;max:number};
 export class HubError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
 const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
@@ -27,10 +27,16 @@ const canPlay=(game:HubGame,n:number)=>n>=min(game)&&n<=maxFor(game);
 function ensureName(r:HubRoom,input:unknown,own?:string){const name=clean(input);if(!name)return fail("BAD_NAME","Введи псевдоним.",400);if(r.players.some(p=>p.actor!==own&&p.name.toLocaleLowerCase("ru")===name.toLocaleLowerCase("ru")))return fail("NAME_TAKEN","Такой псевдоним уже занят.");return name;}
 export function readCreate(d:Record<string,unknown>):HubCreate{const max=d.max??10;if(typeof max!=="number"||!Number.isInteger(max)||max<2||max>10)return fail("BAD_INPUT","От 2 до 10 игроков.",400);const name=clean(d.name);if(!name)return fail("BAD_NAME","Введи псевдоним.",400);return{name,max};}
 export function createHub(actor:string,o:HubCreate):HubRoom{return{version:1,phase:"lobby",host:actor,max:o.max,nextSeat:2,players:[{actor,seat:"p1",name:o.name,ready:false,score:0}],observers:[],pollNumber:0,history:[],blocked:[]};}
+// Only authenticated player's own current room seat is used. Old rooms have no
+// array and are therefore unconsented, including re-used join identities.
+export const adultAllowed=(r:HubRoom)=>r.players.length>=2&&r.players.every(p=>r.adultConsent?.includes(p.seat)===true);
+export const activeAdult=(r:HubRoom)=>r.phase==="playing"&&(r.active?.party?.mood==="spicy"||r.active?.svoyak?.rules?.pack==="dark");
+export const canReadAdult=(r:HubRoom,actor:string)=>adultAllowed(r)&&r.players.some(p=>p.actor===actor&&r.adultConsent?.includes(p.seat));
+function stopAdult(r:HubRoom){if(activeAdult(r)){r.active=undefined;r.adultStopped=r.pollNumber;reset(r);}}
 const lobby=(r:HubRoom)=>{if(r.phase!=="lobby")return fail("BAD_PHASE","Сначала вернитесь в лобби.");};
 function counts(poll:Poll){const out:Partial<Record<HubGame,number>>={};for(const g of poll.options)out[g]=0;for(const g of Object.values(poll.votes))out[g]=(out[g]??0)+1;return out;}
 function reset(r:HubRoom){r.phase="lobby";r.poll=undefined;r.selected=undefined;r.players.forEach(p=>p.ready=false);}
-export const hostActions=new Set(["transfer","kick","poll","resolve","reset","close"]);
+export const hostActions=new Set(["transfer","kick","poll","resolve","reset","close","adultClear"]);
 export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now()):HubRoom{
  if(old.phase==="closed")return fail("ROOM_CLOSED","Комната закрыта.");
  if(c.action==="join"){
@@ -48,6 +54,21 @@ export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now())
  if(hostActions.has(c.action)&&!hostActor(old,actor))return fail("HOST_ONLY","Это может сделать только ведущий.",403);
  const r=structuredClone(old),p=r.players.find(p=>p.actor===actor)!;
  switch(c.action){
+ case "adultConsent":{
+  if(typeof c.accepted!=="boolean")return fail("BAD_INPUT","Подтверди или отзови согласие.",400);
+  const seats=r.adultConsent??[];
+  if(c.accepted){
+   if(c.adultProtocol!==1||c.ageConfirmed!==true)return fail("AGE_CONFIRMATION","Подтверди, что тебе исполнилось 18 лет и ты согласен на этот режим.",403);
+   if(seats.includes(p.seat))return old;
+   r.adultConsent=[...seats,p.seat];return r;
+  }
+  if(!seats.includes(p.seat)&&!activeAdult(r))return old;
+  r.adultConsent=seats.filter(seat=>seat!==p.seat);stopAdult(r);return r;
+ }
+ case "adultClear":{
+  if(!(r.adultConsent?.length)&&!activeAdult(r))return old;
+  r.adultConsent=[];stopAdult(r);return r;
+ }
  case "rename":lobby(r);p.name=ensureName(r,c.name,actor);return p.name===player.name?old:r;
  case "ready":lobby(r);if(typeof c.ready!=="boolean")return fail("BAD_INPUT","Укажи готовность.",400);if(p.ready===c.ready)return old;p.ready=c.ready;return r;
  case "transfer":{if(r.active?.svoyak)return fail("BAD_PHASE","Ведущий Свояка меняется после матча.");const target=r.players.find(p=>p.seat===c.target);if(!target)return fail("BAD_INPUT","Игрок не найден.",400);if(r.host===target.actor)return old;r.host=target.actor;return r;}
@@ -55,9 +76,9 @@ export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now())
   if(r.phase==="playing")return fail("BAD_PHASE","Дождись завершения текущей игры.");
   const target=r.players.find(p=>p.seat===c.target);if(!target||target.actor===r.host)return fail("BAD_INPUT","Игрок не найден.",400);
   if(r.blocked.length>=100)return fail("ROOM_LIMIT","Слишком много исключений в комнате.");
-  r.blocked.push(target.actor);r.players=r.players.filter(p=>p.actor!==target.actor);reset(r);return r;
+  r.blocked.push(target.actor);r.adultConsent=r.adultConsent?.filter(seat=>seat!==target.seat);r.players=r.players.filter(p=>p.actor!==target.actor);reset(r);return r;
  }
- case "leave":if(r.phase==="playing")return fail("BAD_PHASE","Дождись завершения текущей игры.");r.players=r.players.filter(p=>p.actor!==actor);if(!r.players.length){r.phase="closed";r.observers=[];r.poll=undefined;r.selected=undefined;return r;}if(r.host===actor)r.host=r.players[0].actor;reset(r);return r;
+ case "leave":if(r.phase==="playing")return fail("BAD_PHASE","Дождись завершения текущей игры.");r.adultConsent=r.adultConsent?.filter(seat=>seat!==p.seat);r.players=r.players.filter(p=>p.actor!==actor);if(!r.players.length){r.phase="closed";r.observers=[];r.poll=undefined;r.selected=undefined;return r;}if(r.host===actor)r.host=r.players[0].actor;reset(r);return r;
  case "poll":{
   lobby(r);if(r.players.length<2||r.players.some(p=>!p.ready))return fail("NOT_READY","Дождись готовности всех игроков.");
   if(!Array.isArray(c.games)||c.games.length<1||c.games.length>hubGames.length||!c.games.every(validGame)||new Set(c.games).size!==c.games.length||!c.games.every(g=>canPlay(g,r.players.length)))return fail("BAD_INPUT","Выбери доступные для этой компании игры.",400);
@@ -79,7 +100,7 @@ export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now())
   r.phase="selected";r.selected={game,counts:totals};r.poll=undefined;return r;
  }
  case "reset":if(!["vote","selected","lobby"].includes(r.phase))return fail("BAD_PHASE","Текущая игра ещё не завершена.");reset(r);return r;
- case "close":r.phase="closed";r.poll=undefined;r.selected=undefined;r.active=undefined;r.observers=[];return r;
+ case "close":delete r.adultConsent;delete r.adultStopped;r.phase="closed";r.poll=undefined;r.selected=undefined;r.active=undefined;r.observers=[];return r;
  default:return fail("BAD_INPUT","Неизвестное действие.",400);
  }
 }
@@ -106,5 +127,8 @@ export function hubView(r:HubRoom,actor:string,code:string,rev:number,now=Date.n
  // choice of anyone in poll, child-room ref, internal adapter state, nor blocklist.
  return{code,rev,phase:r.phase,role:me?"player":"observer",me:me?.seat,host:host?.seat,max:r.max,players,observerCount:r.observers.length,now,
  poll:r.poll?{id:r.poll.id,options:[...r.poll.options],deadline:r.poll.deadline,voted:Object.keys(r.poll.votes).length,ownVote:me?r.poll.votes[me.seat]:undefined,counts:Object.keys(r.poll.votes).length===r.players.length||now>=r.poll.deadline?counts(r.poll):undefined}:undefined,selected:r.selected?{game:r.selected.game,counts:{...r.selected.counts}}:undefined,
- active:r.active?{game:r.active.game}:undefined,history:r.history.map(x=>({game:x.game,awards:{...x.awards}})),available:hubGames.filter(g=>canPlay(g,r.players.length))};
+ active:r.active?{game:r.active.game}:undefined,history:r.history.map(x=>({game:x.game,awards:{...x.awards}})),available:hubGames.filter(g=>canPlay(g,r.players.length)),
+ // Only aggregate/current player's own consent, never the consent seat array or
+ // the identity of anyone who refused or revoked. TV receives no consent DTO.
+ adult:me?{own:r.adultConsent?.includes(me.seat)===true,consented:r.players.filter(p=>r.adultConsent?.includes(p.seat)).length,total:r.players.length,allowed:adultAllowed(r),active:!!activeAdult(r),stopped:r.adultStopped===r.pollNumber}:undefined};
 }

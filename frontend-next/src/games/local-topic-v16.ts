@@ -31074,6 +31074,8483 @@ const chunk7:readonly TopicCard[]=[
       "Жаркая ночь",
       "Танцуем до конца"
     ]
+  },
+  {
+    "id": "b11-au-001",
+    "game": "auction",
+    "prompt": "Сколько домашних предметов могут стать призом в самом бесполезном конкурсе?",
+    "topics": [
+      "humor",
+      "parties"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-002",
+    "game": "auction",
+    "prompt": "Сколько необычных материалов использовали дети для строительства шалашей?",
+    "topics": [
+      "childhood",
+      "family"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-au-003",
+    "game": "auction",
+    "prompt": "Сколько бессмысленных должностей в офисе придумаешь за 20 секунд?",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-004",
+    "game": "auction",
+    "prompt": "Сколько странных причин дать машине отдохнуть на парковке назовёшь?",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-005",
+    "game": "auction",
+    "prompt": "Сколько предметов легко принять за шпаргалку, хотя это обычные вещи?",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-006",
+    "game": "auction",
+    "prompt": "Сколько несуразных предметов можно прислать Деду Морозу вместо письма?",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-007",
+    "game": "auction",
+    "prompt": "Сколько вариантов «вложить деньги в воздух» сможешь смешно объяснить?",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-008",
+    "game": "auction",
+    "prompt": "Сколько коротких сообщений делают обычную переписку подозрительной?",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-009",
+    "game": "auction",
+    "prompt": "Сколько нелепых названий подойдут вашей команде по доставке пиццы?",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-010",
+    "game": "auction",
+    "prompt": "Сколько бесполезных вещей можно эффектно рекламировать в блоге?",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-011",
+    "game": "auction",
+    "prompt": "Сколько бытовых звуков заставят родителей спросить «ты там что делаешь»?",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-au-012",
+    "game": "auction",
+    "prompt": "Сколько шуточных завещаний мог бы оставить сломанный телефон?",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-013",
+    "game": "auction",
+    "prompt": "Сколько способов встретить гостей без обычного «привет» придумаешь?",
+    "topics": [
+      "parties",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-014",
+    "game": "auction",
+    "prompt": "Сколько нелепых способов заслужить премию «главный опоздун» назовёшь?",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-015",
+    "game": "auction",
+    "prompt": "Сколько признаков предательства выдаёт персонаж настолки, не произнося ни слова?",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-au-016",
+    "game": "auction",
+    "prompt": "Сколько смешных поводов для разговора с человеком, который нравится, придумаешь?",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-017",
+    "game": "auction",
+    "prompt": "Сколько необычных причин обменяться с бывшим одной забытой вещью назовёшь?",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-018",
+    "game": "auction",
+    "prompt": "Сколько правдоподобных профессий для огромного говорящего голубя придумаешь?",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-020",
+    "game": "auction",
+    "prompt": "Сколько аргументов в пользу сна в одежде придумаешь в шуточном споре?",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-021",
+    "game": "auction",
+    "prompt": "Сколько неловких автозамен могут превратить романтическую записку в рабочую заявку?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-022",
+    "game": "auction",
+    "prompt": "Сколько двусмысленных названий для простых дверных ручек сочинишь?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
   }
 ];
-export const LOCAL_TOPIC_V16:readonly TopicCard[]=[...chunk0,...chunk1,...chunk2,...chunk3,...chunk4,...chunk5,...chunk6,...chunk7];
+const chunk8:readonly TopicCard[]=[
+  {
+    "id": "b11-au-023",
+    "game": "auction",
+    "prompt": "Сколько нелепых способов сказать «ты красиво выглядишь», не произнеся эти слова?",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-024",
+    "game": "auction",
+    "prompt": "Сколько мелких вещей бывшие могут шуточно предъявить друг другу как доказательство прежней любви?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-025",
+    "game": "auction",
+    "prompt": "Сколько причин объяснить консьержу, зачем пришёл домой в слишком нарядном халате, придумаешь?",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-026",
+    "game": "auction",
+    "prompt": "Сколько перепутанных предметов может раскрыть двойную жизнь вымышленного ловеласа?",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-027",
+    "game": "auction",
+    "prompt": "Сколько провокационных названий для воображаемой мастерской по пошиву трусов назовёшь?",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-028",
+    "game": "auction",
+    "prompt": "Сколько нелепых причин закончить первый флирт фразой «продолжим в другой раз»?",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-029",
+    "game": "auction",
+    "prompt": "Сколько безобидных упаковок подарков могли бы выглядеть как неприличные на кассе?",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-030",
+    "game": "auction",
+    "prompt": "Сколько привычек на свидании похожи на поведение человека в службе поддержки?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-031",
+    "game": "auction",
+    "prompt": "Сколько названий ночного кафе можно придумать, чтобы в них слышался пошлый второй смысл?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-032",
+    "game": "auction",
+    "prompt": "Сколько самых смешных причин ревновать любимого к его распорядку дня назовёшь?",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-033",
+    "game": "auction",
+    "prompt": "Сколько романтических фраз будут звучать максимально подозрительно в комментарии к заказу?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-034",
+    "game": "auction",
+    "prompt": "Сколько неловких причин вернуть вымышленный интимный подарок по гарантии придумаешь?",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-035",
+    "game": "auction",
+    "prompt": "Сколько слов можно добавить к встрече с бывшими, чтобы она превратилась в собрание жильцов?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-036",
+    "game": "auction",
+    "prompt": "Сколько двусмысленных слоганов для ночного автобуса сочинишь?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-037",
+    "game": "auction",
+    "prompt": "Сколько самых необычных случайностей может испортить момент признания в симпатии?",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-038",
+    "game": "auction",
+    "prompt": "Сколько вымышленных моделей нижнего белья можно назвать как комплектации автомобилей?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-039",
+    "game": "auction",
+    "prompt": "Сколько смешных вариантов финальной сцены фильма про неверного героя назовёшь?",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-au-040",
+    "game": "auction",
+    "prompt": "Сколько фраз ночного бармена звучат как неприличное предложение, если вырвать их из разговора?",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-wr-002",
+    "game": "wrong",
+    "prompt": "Как называется перерыв, когда сотрудники едят в середине рабочего дня?",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Обед"
+  },
+  {
+    "id": "b11-wr-003",
+    "game": "wrong",
+    "prompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Капот"
+  },
+  {
+    "id": "b11-wr-005",
+    "game": "wrong",
+    "prompt": "Какой головной убор обычно рисуют Деду Морозу?",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Шапку"
+  },
+  {
+    "id": "b11-wr-006",
+    "game": "wrong",
+    "prompt": "В чём обычно хранят бумажные деньги в кармане?",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "В кошельке"
+  },
+  {
+    "id": "b11-wr-007",
+    "game": "wrong",
+    "prompt": "Что нужно нажать, чтобы отправить сообщение, а не оставить его черновиком?",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Отправить"
+  },
+  {
+    "id": "b11-wr-009",
+    "game": "wrong",
+    "prompt": "Как называют короткую электронную отметку одобрения под постом?",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Лайк"
+  },
+  {
+    "id": "b11-wr-011",
+    "game": "wrong",
+    "prompt": "Как называется торжественная речь на шуточных похоронах сломанного телефона?",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Прощальная речь"
+  },
+  {
+    "id": "b11-wr-012",
+    "game": "wrong",
+    "prompt": "Что делают под музыку ногами: танцуют или печатают?",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Танцуют"
+  },
+  {
+    "id": "b11-wr-013",
+    "game": "wrong",
+    "prompt": "Как называют смешное подражание чужой манере речи?",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Пародия"
+  },
+  {
+    "id": "b11-wr-015",
+    "game": "wrong",
+    "prompt": "Что обычно дарят симпатии в букете: цветы или ключи для колёс?",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Цветы"
+  },
+  {
+    "id": "b11-wr-016",
+    "game": "wrong",
+    "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    },
+    "answer": "Предатель"
+  },
+  {
+    "id": "b11-wr-017",
+    "game": "wrong",
+    "prompt": "Каким животным считается крокодил: рептилией или птицей?",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Рептилией"
+  },
+  {
+    "id": "b11-wr-019",
+    "game": "wrong",
+    "prompt": "Как называют обмен противоположными мнениями: спор или стрижка?",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Спор"
+  },
+  {
+    "id": "b11-wr-020",
+    "game": "wrong",
+    "prompt": "Что обычно подписывает знаменитость поклоннику: автограф или квитанцию за свет?",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Автограф"
+  },
+  {
+    "id": "b11-wr-021",
+    "game": "wrong",
+    "prompt": "Как называется электронное письмо с романтическим признанием?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Любовное письмо"
+  },
+  {
+    "id": "b11-wr-022",
+    "game": "wrong",
+    "prompt": "Как называется застёжка на лифчике: крючок или карабин от рюкзака?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Крючок"
+  },
+  {
+    "id": "b11-wr-025",
+    "game": "wrong",
+    "prompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Бармен"
+  },
+  {
+    "id": "b11-wr-026",
+    "game": "wrong",
+    "prompt": "Что называют придуманный рассказ, которым неверный герой прикрывает своё отсутствие?",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Алиби"
+  },
+  {
+    "id": "b11-wr-027",
+    "game": "wrong",
+    "prompt": "Как называют женскую одежду, утягивающую талию: корсет или каска?",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Корсет"
+  },
+  {
+    "id": "b11-wr-028",
+    "game": "wrong",
+    "prompt": "Как называется неискренний комплимент, сказанный ради корысти?",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Лесть"
+  },
+  {
+    "id": "b11-wr-030",
+    "game": "wrong",
+    "prompt": "Как обычно называют романтическую песню под окном?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Серенада"
+  },
+  {
+    "id": "b11-wr-031",
+    "game": "wrong",
+    "prompt": "Что надевают на глаза для декоративного образа в кабаре: маску или капюшон?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Маску"
+  },
+  {
+    "id": "b11-wr-032",
+    "game": "wrong",
+    "prompt": "Как называется человек, которого считают соперником в любви?",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Соперник"
+  },
+  {
+    "id": "b11-wr-033",
+    "game": "wrong",
+    "prompt": "Что означает смайлик с губами на конце флиртующего сообщения?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Поцелуй"
+  },
+  {
+    "id": "b11-wr-036",
+    "game": "wrong",
+    "prompt": "Как называется публичное сценическое танцевальное представление с нарочито кокетливым стилем?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Бурлеск"
+  },
+  {
+    "id": "b11-wr-037",
+    "game": "wrong",
+    "prompt": "Как зовут известного в мифах стреляющего в сердца бога любви?",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Купидон"
+  },
+  {
+    "id": "b11-wr-038",
+    "game": "wrong",
+    "prompt": "Как называют лёгкий кружевной женский домашний халат для ночного отдыха?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Пеньюар"
+  },
+  {
+    "id": "b11-wr-040",
+    "game": "wrong",
+    "prompt": "Как называется шляпа с высоким ровным верхом у ведущего кабаре?",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "answer": "Цилиндр"
+  },
+  {
+    "id": "b11-sp-001",
+    "game": "spy",
+    "prompt": "Станция детской железной дороги",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Машинист",
+      "Проводник",
+      "Пассажир",
+      "Кассир",
+      "Дежурный",
+      "Диспетчер"
+    ]
+  },
+  {
+    "id": "b11-sp-002",
+    "game": "spy",
+    "prompt": "Типография небольших визиток",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Печатник",
+      "Дизайнер",
+      "Заказчик",
+      "Резчик",
+      "Менеджер",
+      "Упаковщик"
+    ]
+  },
+  {
+    "id": "b11-sp-003",
+    "game": "spy",
+    "prompt": "Шиномонтаж",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Шиномонтажник",
+      "Мастер",
+      "Клиент",
+      "Кассир",
+      "Кладовщик",
+      "Администратор"
+    ]
+  },
+  {
+    "id": "b11-sp-004",
+    "game": "spy",
+    "prompt": "Студенческая научная конференция",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Докладчик",
+      "Слушатель",
+      "Модератор",
+      "Секретарь",
+      "Руководитель",
+      "Техник"
+    ]
+  },
+  {
+    "id": "b11-sp-005",
+    "game": "spy",
+    "prompt": "Цех производства ёлочных шаров",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Стеклодув",
+      "Маляр",
+      "Упаковщик",
+      "Дизайнер",
+      "Мастер",
+      "Контролёр"
+    ]
+  },
+  {
+    "id": "b11-sp-006",
+    "game": "spy",
+    "prompt": "Ярмарка винтажных вещей",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Продавец",
+      "Коллекционер",
+      "Покупатель",
+      "Охранник",
+      "Организатор",
+      "Оценщик"
+    ]
+  },
+  {
+    "id": "b11-sp-007",
+    "game": "spy",
+    "prompt": "Городской центр обработки жалоб",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Оператор",
+      "Заявитель",
+      "Начальник",
+      "Юрист",
+      "Диспетчер",
+      "Проверяющий"
+    ]
+  },
+  {
+    "id": "b11-sp-008",
+    "game": "spy",
+    "prompt": "Боулинг-клуб",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Игрок",
+      "Администратор",
+      "Техник",
+      "Бармен",
+      "Кассир",
+      "Инструктор"
+    ]
+  },
+  {
+    "id": "b11-sp-009",
+    "game": "spy",
+    "prompt": "Площадка съёмок обзора посылок",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Оператор",
+      "Гость",
+      "Монтажёр",
+      "Реквизитор",
+      "Продюсер"
+    ]
+  },
+  {
+    "id": "b11-sp-010",
+    "game": "spy",
+    "prompt": "Ателье срочного ремонта одежды",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    },
+    "roles": [
+      "Портной",
+      "Клиент",
+      "Приёмщик",
+      "Дизайнер",
+      "Ученик",
+      "Администратор"
+    ]
+  },
+  {
+    "id": "b11-sp-011",
+    "game": "spy",
+    "prompt": "Выставка шуточных надгробий для старых гаджетов",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Куратор",
+      "Дизайнер",
+      "Зритель",
+      "Реставратор",
+      "Экскурсовод",
+      "Охранник"
+    ]
+  },
+  {
+    "id": "b11-sp-012",
+    "game": "spy",
+    "prompt": "Репетиционная база гаражной группы",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Барабанщик",
+      "Гитарист",
+      "Вокалист",
+      "Басист",
+      "Звукарь",
+      "Администратор"
+    ]
+  },
+  {
+    "id": "b11-sp-013",
+    "game": "spy",
+    "prompt": "Площадка пародийного конкурса резюме",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Конкурсант",
+      "Жюри",
+      "Оператор",
+      "Зритель",
+      "Редактор"
+    ]
+  },
+  {
+    "id": "b11-sp-014",
+    "game": "spy",
+    "prompt": "Мастерская переделки обручальных колец",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ювелир",
+      "Клиент",
+      "Оценщик",
+      "Дизайнер",
+      "Кассир",
+      "Шлифовщик"
+    ]
+  },
+  {
+    "id": "b11-sp-015",
+    "game": "spy",
+    "prompt": "Школа приготовления десертов для пар",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Кондитер",
+      "Ученик",
+      "Организатор",
+      "Дегустатор",
+      "Фотограф",
+      "Администратор"
+    ]
+  },
+  {
+    "id": "b11-sp-016",
+    "game": "spy",
+    "prompt": "Турнир по командной настольной игре",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    },
+    "roles": [
+      "Игрок",
+      "Капитан",
+      "Судья",
+      "Организатор",
+      "Комментатор",
+      "Зритель"
+    ]
+  },
+  {
+    "id": "b11-sp-017",
+    "game": "spy",
+    "prompt": "Склад концертных декораций и реквизита",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Реквизитор",
+      "Кладовщик",
+      "Грузчик",
+      "Художник",
+      "Водитель",
+      "Менеджер"
+    ]
+  },
+  {
+    "id": "b11-sp-019",
+    "game": "spy",
+    "prompt": "Дебатный клуб",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Участник",
+      "Судья",
+      "Модератор",
+      "Секретарь",
+      "Зритель"
+    ]
+  },
+  {
+    "id": "b11-sp-020",
+    "game": "spy",
+    "prompt": "Мастерская изготовления наград и кубков",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Гравировщик",
+      "Дизайнер",
+      "Заказчик",
+      "Упаковщик",
+      "Кассир",
+      "Контролёр"
+    ]
+  },
+  {
+    "id": "b11-sp-021",
+    "game": "spy",
+    "prompt": "Служба романтических поздравлений для взрослых",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Диктор",
+      "Заказчик",
+      "Сценарист",
+      "Оператор",
+      "Менеджер",
+      "Редактор"
+    ]
+  },
+  {
+    "id": "b11-sp-022",
+    "game": "spy",
+    "prompt": "Выставка дизайнерского нижнего белья",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Модель",
+      "Дизайнер",
+      "Фотограф",
+      "Гость",
+      "Организатор",
+      "Костюмер"
+    ]
+  },
+  {
+    "id": "b11-sp-023",
+    "game": "spy",
+    "prompt": "Клуб знакомств после провальных свиданий",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Гость",
+      "Психолог",
+      "Бармен",
+      "Администратор",
+      "Модератор"
+    ]
+  },
+  {
+    "id": "b11-sp-025",
+    "game": "spy",
+    "prompt": "Взрослый костюмированный маскарад в театре",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Гость",
+      "Диджей",
+      "Бармен",
+      "Охранник",
+      "Костюмер",
+      "Организатор"
+    ]
+  },
+  {
+    "id": "b11-sp-026",
+    "game": "spy",
+    "prompt": "Съёмочная площадка комедии о двойной романтической жизни",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Актёр",
+      "Режиссёр",
+      "Оператор",
+      "Сценарист",
+      "Гримёр",
+      "Реквизитор"
+    ]
+  },
+  {
+    "id": "b11-sp-027",
+    "game": "spy",
+    "prompt": "Типография этикеток для интимной продукции",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Печатник",
+      "Дизайнер",
+      "Заказчик",
+      "Редактор",
+      "Упаковщик",
+      "Контролёр"
+    ]
+  },
+  {
+    "id": "b11-sp-028",
+    "game": "spy",
+    "prompt": "Театральная студия пародийных сцен знакомств",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Режиссёр",
+      "Актёр",
+      "Сценарист",
+      "Репетитор",
+      "Костюмер",
+      "Осветитель"
+    ]
+  },
+  {
+    "id": "b11-sp-029",
+    "game": "spy",
+    "prompt": "Отдел возврата интимных товаров интернет-магазина",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Менеджер",
+      "Клиент",
+      "Оператор",
+      "Курьер",
+      "Кладовщик",
+      "Контролёр"
+    ]
+  },
+  {
+    "id": "b11-sp-030",
+    "game": "spy",
+    "prompt": "Студия комедийного фотосета для взрослых пар",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Фотограф",
+      "Модель",
+      "Гримёр",
+      "Стилист",
+      "Декоратор",
+      "Ретушёр"
+    ]
+  },
+  {
+    "id": "b11-sp-031",
+    "game": "spy",
+    "prompt": "Аукцион сценического белья и костюмов для взрослых",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Лотмейстер",
+      "Покупатель",
+      "Костюмер",
+      "Оценщик",
+      "Кассир"
+    ]
+  },
+  {
+    "id": "b11-sp-032",
+    "game": "spy",
+    "prompt": "Телевизионная дискуссия о ревности в паре",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Эксперт",
+      "Ведущий",
+      "Зритель",
+      "Герой",
+      "Редактор",
+      "Оператор"
+    ]
+  },
+  {
+    "id": "b11-sp-033",
+    "game": "spy",
+    "prompt": "Почтовая стойка взрослого бала с любовными записками",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Гость",
+      "Посыльный",
+      "Администратор",
+      "Оформитель",
+      "Бармен"
+    ]
+  },
+  {
+    "id": "b11-sp-034",
+    "game": "spy",
+    "prompt": "Гримерная эротического театрального шоу для взрослых",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Хореограф",
+      "Артист",
+      "Гримёр",
+      "Костюмер",
+      "Реквизитор",
+      "Администратор"
+    ]
+  },
+  {
+    "id": "b11-sp-036",
+    "game": "spy",
+    "prompt": "Взрослый ночной клуб сатирических импровизаций",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Ведущий",
+      "Комик",
+      "Гость",
+      "Звукарь",
+      "Бармен",
+      "Охранник"
+    ]
+  },
+  {
+    "id": "b11-sp-037",
+    "game": "spy",
+    "prompt": "Агентство организации романтических сюрпризов для взрослых",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Клиент",
+      "Организатор",
+      "Флорист",
+      "Курьер",
+      "Фотограф",
+      "Менеджер"
+    ]
+  },
+  {
+    "id": "b11-sp-038",
+    "game": "spy",
+    "prompt": "Салон персонального пошива белья для взрослых",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Портной",
+      "Закройщик",
+      "Модель",
+      "Клиент",
+      "Дизайнер",
+      "Приёмщик"
+    ]
+  },
+  {
+    "id": "b11-sp-039",
+    "game": "spy",
+    "prompt": "Кинозал фестиваля семейных мелодрам",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Зритель",
+      "Кинокритик",
+      "Режиссёр",
+      "Актёр",
+      "Администратор",
+      "Киномеханик"
+    ]
+  },
+  {
+    "id": "b11-sp-040",
+    "game": "spy",
+    "prompt": "Закулисье ночного музыкального театра для взрослых",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "roles": [
+      "Артист",
+      "Конферансье",
+      "Гримёр",
+      "Светотехник",
+      "Звукорежиссёр",
+      "Костюмер"
+    ]
+  },
+  {
+    "id": "b11-im-001",
+    "game": "imposter",
+    "prompt": "Дворовые игры",
+    "topics": [
+      "childhood",
+      "family"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Классики",
+      "Резиночка"
+    ]
+  },
+  {
+    "id": "b11-im-002",
+    "game": "imposter",
+    "prompt": "Канцелярская мелочь",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Планер",
+      "Блокнот"
+    ]
+  },
+  {
+    "id": "b11-im-003",
+    "game": "imposter",
+    "prompt": "Водительский обзор",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Спидометр",
+      "Тахометр"
+    ]
+  },
+  {
+    "id": "b11-im-004",
+    "game": "imposter",
+    "prompt": "Учебная импровизация",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Реферат",
+      "Доклад"
+    ]
+  },
+  {
+    "id": "b11-im-005",
+    "game": "imposter",
+    "prompt": "Праздничное угощение",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Мандарин",
+      "Апельсин"
+    ]
+  },
+  {
+    "id": "b11-im-006",
+    "game": "imposter",
+    "prompt": "Оплата частями",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Кредит",
+      "Рассрочка"
+    ]
+  },
+  {
+    "id": "b11-im-007",
+    "game": "imposter",
+    "prompt": "Прикрепление к сообщению",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Фотография",
+      "Скриншот"
+    ]
+  },
+  {
+    "id": "b11-im-008",
+    "game": "imposter",
+    "prompt": "Игровой вечер",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Квест",
+      "Квиз"
+    ]
+  },
+  {
+    "id": "b11-im-009",
+    "game": "imposter",
+    "prompt": "Звуковая публикация",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Подкаст",
+      "Голосовое"
+    ]
+  },
+  {
+    "id": "b11-im-010",
+    "game": "imposter",
+    "prompt": "Бытовое хозяйство",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    },
+    "pair": [
+      "Таз",
+      "Ведро"
+    ]
+  },
+  {
+    "id": "b11-im-011",
+    "game": "imposter",
+    "prompt": "Поминальная нелепость",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Некролог",
+      "Эпитафия"
+    ]
+  },
+  {
+    "id": "b11-im-012",
+    "game": "imposter",
+    "prompt": "Музыкальный вечер",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Караоке",
+      "Танцпол"
+    ]
+  },
+  {
+    "id": "b11-im-013",
+    "game": "imposter",
+    "prompt": "Подколы в компании",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Сарказм",
+      "Ирония"
+    ]
+  },
+  {
+    "id": "b11-im-014",
+    "game": "imposter",
+    "prompt": "Старое уведомление",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Случайный звонок",
+      "Случайный лайк"
+    ]
+  },
+  {
+    "id": "b11-im-015",
+    "game": "imposter",
+    "prompt": "Тонкий романтический жест",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Подмигивание",
+      "Воздушный поцелуй"
+    ]
+  },
+  {
+    "id": "b11-im-016",
+    "game": "imposter",
+    "prompt": "Смена команды",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    },
+    "pair": [
+      "Предательство",
+      "Саботаж"
+    ]
+  },
+  {
+    "id": "b11-im-017",
+    "game": "imposter",
+    "prompt": "Абсурдные головные уборы",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Дуршлаг",
+      "Кастрюля"
+    ]
+  },
+  {
+    "id": "b11-im-019",
+    "game": "imposter",
+    "prompt": "Громкий спор",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Дебаты",
+      "Скандал"
+    ]
+  },
+  {
+    "id": "b11-im-020",
+    "game": "imposter",
+    "prompt": "Неожиданная слава",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Награда",
+      "Премия"
+    ]
+  },
+  {
+    "id": "b11-im-021",
+    "game": "imposter",
+    "prompt": "Признаться на расстоянии",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Любовное письмо",
+      "Романтическое голосовое"
+    ]
+  },
+  {
+    "id": "b11-im-022",
+    "game": "imposter",
+    "prompt": "Гардероб с кружевом",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Подвязка",
+      "Чулки"
+    ]
+  },
+  {
+    "id": "b11-im-023",
+    "game": "imposter",
+    "prompt": "Сомнительный вечер",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Свидание вслепую",
+      "Быстрые знакомства"
+    ]
+  },
+  {
+    "id": "b11-im-024",
+    "game": "imposter",
+    "prompt": "Бывшие на встрече",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Расставание",
+      "Развод"
+    ]
+  },
+  {
+    "id": "b11-im-025",
+    "game": "imposter",
+    "prompt": "Взрослое ночное развлечение",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Кабаре",
+      "Мюзик-холл"
+    ]
+  },
+  {
+    "id": "b11-im-026",
+    "game": "imposter",
+    "prompt": "Чужая тайна в мелодраме",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Алиби",
+      "Отмазка"
+    ]
+  },
+  {
+    "id": "b11-im-027",
+    "game": "imposter",
+    "prompt": "Витрина с бельём",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Бюстгальтер",
+      "Корсет"
+    ]
+  },
+  {
+    "id": "b11-im-028",
+    "game": "imposter",
+    "prompt": "Самоуверенный ухажёр",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Пикапер",
+      "Казанова"
+    ]
+  },
+  {
+    "id": "b11-im-029",
+    "game": "imposter",
+    "prompt": "Деликатная покупка",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Массажное масло",
+      "Лубрикант"
+    ]
+  },
+  {
+    "id": "b11-im-030",
+    "game": "imposter",
+    "prompt": "На романтическом ужине",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Свеча",
+      "Канделябр"
+    ]
+  },
+  {
+    "id": "b11-im-031",
+    "game": "imposter",
+    "prompt": "Неприличная шутка",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Каламбур",
+      "Двусмысленность"
+    ]
+  },
+  {
+    "id": "b11-im-032",
+    "game": "imposter",
+    "prompt": "Соперник в романе",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Конкурент",
+      "Ревнивец"
+    ]
+  },
+  {
+    "id": "b11-im-033",
+    "game": "imposter",
+    "prompt": "Флирт издалека",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Эмодзи с поцелуем",
+      "Сердечко"
+    ]
+  },
+  {
+    "id": "b11-im-034",
+    "game": "imposter",
+    "prompt": "Неловкая витрина",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Секс-шоп",
+      "Магазин белья"
+    ]
+  },
+  {
+    "id": "b11-im-035",
+    "game": "imposter",
+    "prompt": "Снова по отдельности",
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Одинокий ужин",
+      "Свидание с собой"
+    ]
+  },
+  {
+    "id": "b11-im-036",
+    "game": "imposter",
+    "prompt": "Ночная романтика",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Халат",
+      "Кимоно"
+    ]
+  },
+  {
+    "id": "b11-im-038",
+    "game": "imposter",
+    "prompt": "Одежда, которую неловко забыть",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Семейники",
+      "Боксеры"
+    ]
+  },
+  {
+    "id": "b11-im-039",
+    "game": "imposter",
+    "prompt": "Скрытый роман",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Измена",
+      "Любовный треугольник"
+    ]
+  },
+  {
+    "id": "b11-im-040",
+    "game": "imposter",
+    "prompt": "Театральная сцена взрослых",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    },
+    "pair": [
+      "Бурлеск",
+      "Кабаре"
+    ]
+  },
+  {
+    "id": "b11-id-001",
+    "game": "identity",
+    "prompt": "Смотритель карусели",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-002",
+    "game": "identity",
+    "prompt": "Мастер изготовления печатей",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-003",
+    "game": "identity",
+    "prompt": "Шиномонтажник",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-004",
+    "game": "identity",
+    "prompt": "Преподаватель с красной ручкой",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-005",
+    "game": "identity",
+    "prompt": "Стеклодув ёлочных шаров",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-006",
+    "game": "identity",
+    "prompt": "Оценщик антиквариата",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-007",
+    "game": "identity",
+    "prompt": "Оператор справочной",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-008",
+    "game": "identity",
+    "prompt": "Мастер настольной игры",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-009",
+    "game": "identity",
+    "prompt": "Фотограф с кольцевой лампой",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-010",
+    "game": "identity",
+    "prompt": "Сосед с перфоратором",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-id-011",
+    "game": "identity",
+    "prompt": "Гробовщик компьютерных мышек",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-012",
+    "game": "identity",
+    "prompt": "Уставший барабанщик",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-013",
+    "game": "identity",
+    "prompt": "Стендап-комик с пустым блокнотом",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-014",
+    "game": "identity",
+    "prompt": "Ювелир по переделке колец",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-015",
+    "game": "identity",
+    "prompt": "Уличный музыкант с букетом",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-016",
+    "game": "identity",
+    "prompt": "Игрок-мафиози",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-id-017",
+    "game": "identity",
+    "prompt": "Говорящая кофемолка",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-019",
+    "game": "identity",
+    "prompt": "Ведущий дебатов",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-020",
+    "game": "identity",
+    "prompt": "Гравировщик кубков",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-021",
+    "game": "identity",
+    "prompt": "Диктор любовных признаний",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-022",
+    "game": "identity",
+    "prompt": "Дизайнер чулок",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-023",
+    "game": "identity",
+    "prompt": "Неуверенный пикапер",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-025",
+    "game": "identity",
+    "prompt": "Костюмер взрослого бала",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-026",
+    "game": "identity",
+    "prompt": "Неверный герой ситкома",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-027",
+    "game": "identity",
+    "prompt": "Печатник этикеток секс-шопа",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-028",
+    "game": "identity",
+    "prompt": "Казанова из театральной комедии",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-029",
+    "game": "identity",
+    "prompt": "Курьер интимных товаров",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-030",
+    "game": "identity",
+    "prompt": "Пикапер на танцполе",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-031",
+    "game": "identity",
+    "prompt": "Аукционист сценического белья",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-032",
+    "game": "identity",
+    "prompt": "Ревнивый персонаж мелодрамы",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-033",
+    "game": "identity",
+    "prompt": "Фотограф романтического портрета",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-034",
+    "game": "identity",
+    "prompt": "Хореограф бурлеска",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-036",
+    "game": "identity",
+    "prompt": "Ночной комик",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-037",
+    "game": "identity",
+    "prompt": "Курьер любовного букета",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-038",
+    "game": "identity",
+    "prompt": "Закройщик корсетов",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-039",
+    "game": "identity",
+    "prompt": "Автор мелодрамы об измене",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-id-040",
+    "game": "identity",
+    "prompt": "Конферансье взрослого шоу",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-001",
+    "game": "phone",
+    "prompt": "Клоун катается на карусели задом наперёд.",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-002",
+    "game": "phone",
+    "prompt": "Степлер в галстуке увольняет бумажную скрепку.",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-003",
+    "game": "phone",
+    "prompt": "Автомобиль надувает колёса велосипедным насосом.",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-004",
+    "game": "phone",
+    "prompt": "Студент сдаёт преподавателю огромный лист капусты.",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-005",
+    "game": "phone",
+    "prompt": "Снеговик украшает ёлку морковками.",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-006",
+    "game": "phone",
+    "prompt": "Кошелёк ест монеты ложкой.",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-007",
+    "game": "phone",
+    "prompt": "Кот записывает голосовое в пылесос.",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-008",
+    "game": "phone",
+    "prompt": "Друзья разрезают гигантскую гамбургерную булку ножницами.",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-009",
+    "game": "phone",
+    "prompt": "Человек фотографирует своё селфи в зеркальном чайнике.",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-010",
+    "game": "phone",
+    "prompt": "Сосед сверлит сыр перфоратором.",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-ph-011",
+    "game": "phone",
+    "prompt": "Мышка кладёт венок на разбитую компьютерную мышь.",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-012",
+    "game": "phone",
+    "prompt": "Пингвин играет на барабанах из кастрюль.",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-013",
+    "game": "phone",
+    "prompt": "Комик читает пустой блокнот аудитории кабачков.",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-014",
+    "game": "phone",
+    "prompt": "Два бывших делят вазу молотком.",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-015",
+    "game": "phone",
+    "prompt": "Музыкант играет серенаду телефонной будке.",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-016",
+    "game": "phone",
+    "prompt": "Игровая фишка переходит к чужой команде.",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b11-ph-017",
+    "game": "phone",
+    "prompt": "Кофемолка катается на скейтборде.",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-019",
+    "game": "phone",
+    "prompt": "Ложка спорит с трубочкой перед микрофоном.",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-020",
+    "game": "phone",
+    "prompt": "Голубь получает кубок за опоздание.",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-021",
+    "game": "phone",
+    "prompt": "Ухажёр шлёт сердечко мусорному ведру.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-022",
+    "game": "phone",
+    "prompt": "Манекен держит чулки вместо зонта.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-023",
+    "game": "phone",
+    "prompt": "Кавалер скользит в ресторане по салфетке.",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-024",
+    "game": "phone",
+    "prompt": "Бывшие соревнуются с тележками в супермаркете.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-025",
+    "game": "phone",
+    "prompt": "Гость в вечернем халате уснул в кресле такси.",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-026",
+    "game": "phone",
+    "prompt": "Комедийный изменщик прячет два одинаковых подарка.",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-027",
+    "game": "phone",
+    "prompt": "Утюг в трусах гладит галстук.",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-028",
+    "game": "phone",
+    "prompt": "Пижон целует своё зеркало.",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-029",
+    "game": "phone",
+    "prompt": "Курьер несёт коробку белья, из неё торчит цветок.",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-030",
+    "game": "phone",
+    "prompt": "Романтик держит одну розу в зубах.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-031",
+    "game": "phone",
+    "prompt": "Консультант секс-шопа сидит на огромном кресле с бантом.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "bawdy"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-032",
+    "game": "phone",
+    "prompt": "Ревнивец заслоняет подушкой телевизионного актёра.",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-034",
+    "game": "phone",
+    "prompt": "Коробка презервативов лежит рядом с букетом редисок.",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-035",
+    "game": "phone",
+    "prompt": "Двое бывших несут половинки одного разломанного сердца.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-036",
+    "game": "phone",
+    "prompt": "Артист кабаре репетирует в костюме гигантского банана.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-037",
+    "game": "phone",
+    "prompt": "Влюблённый записывает признание в огромный наушник.",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-038",
+    "game": "phone",
+    "prompt": "Швея вешает корсет на вешалку для галстуков.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b11-ph-040",
+    "game": "phone",
+    "prompt": "Взрослый танцор караоке прячется в блестящем пальто.",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-001",
+    "game": "ranking",
+    "prompt": "Насколько неловко помахать кассиру, думая, что это твой знакомый?",
+    "topics": [
+      "cringe",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-003",
+    "game": "ranking",
+    "prompt": "Насколько раздражает руководитель, который делает вид, будто сам придумал твою шутку?",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-004",
+    "game": "ranking",
+    "prompt": "Насколько кринжово всерьёз спорить с навигатором, когда машина стоит?",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-005",
+    "game": "ranking",
+    "prompt": "Насколько хочется исчезнуть, если на защите включился ролик вместо презентации?",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-006",
+    "game": "ranking",
+    "prompt": "Насколько странно оставить ёлку наряженной до майских праздников?",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  }
+];
+const chunk9:readonly TopicCard[]=[
+  {
+    "id": "b12-ra-008",
+    "game": "ranking",
+    "prompt": "Насколько хуже станет, если после «это не тебе» отправить ещё и стикер?",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-009",
+    "game": "ranking",
+    "prompt": "Насколько смешно встретить друга с оркестром на автобусной остановке?",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-010",
+    "game": "ranking",
+    "prompt": "Насколько позорно для обзорщика снять обзор, ни разу не открыв коробку?",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-011",
+    "game": "ranking",
+    "prompt": "Насколько обидно, если союзник в игре продал твою очередь за бонус?",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ra-012",
+    "game": "ranking",
+    "prompt": "Насколько весело, если хозяин тусовки торжественно представляет новый чайник как гостя?",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-013",
+    "game": "ranking",
+    "prompt": "Насколько драматично устроить минуту молчания после того, как сломался телефон со всеми старыми фотографиями?",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-014",
+    "game": "ranking",
+    "prompt": "Насколько неловко встретить бывшего в магазине с его же забытым пакетом?",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-015",
+    "game": "ranking",
+    "prompt": "Насколько палевно проходить мимо любимого места симпатии в третий раз?",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-016",
+    "game": "ranking",
+    "prompt": "Насколько готов спорить с другом о праве есть пельмени руками?",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-017",
+    "game": "ranking",
+    "prompt": "Насколько смешно получить диплом за навык, который ты вообще не замечал?",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-019",
+    "game": "ranking",
+    "prompt": "Насколько странно узнать, что папа внезапно завёл канал с рецептами?",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ra-020",
+    "game": "ranking",
+    "prompt": "Насколько удивительно было бы обнаружить в подъезде объявление о собрании голубей?",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-021",
+    "game": "ranking",
+    "prompt": "Насколько провалено свидание, если ухажёр эффектно снял пальто, забыв, что под ним рабочий фартук?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-022",
+    "game": "ranking",
+    "prompt": "Насколько неловко на полном серьёзе обсуждать длину и упругость товара в мебельном отделе?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-023",
+    "game": "ranking",
+    "prompt": "Насколько кринжово случайно оставить на фото с новой симпатией кружку с именем бывшего?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-025",
+    "game": "ranking",
+    "prompt": "Насколько нелепа ревность вымышленного ухажёра к любимой куртке?",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-027",
+    "game": "ranking",
+    "prompt": "Насколько палевно неверному герою комедии забыть удалить две одинаковые записи о свидании?",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-028",
+    "game": "ranking",
+    "prompt": "Насколько бы ты заржал, увидев рекламу белья под названием «Грузоподъёмность 100»?",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-029",
+    "game": "ranking",
+    "prompt": "Насколько странно, если симпатия отправляет комплимент в формате кассового чека?",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-030",
+    "game": "ranking",
+    "prompt": "Насколько большой красный флаг, если ухажёр сам объявил себя главным событием вечера?",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-031",
+    "game": "ranking",
+    "prompt": "Насколько стыдно встретить утро января в халате с огромным ценником на спине?",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-032",
+    "game": "ranking",
+    "prompt": "Насколько неловко, если любовное голосовое начинается с дикторского «уважаемый абонент»?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-034",
+    "game": "ranking",
+    "prompt": "Насколько нелепо спорить с бывшим о том, чей это рецепт любимого бутерброда?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-035",
+    "game": "ranking",
+    "prompt": "Насколько смешно получить от гостиницы счёт с формулировкой «дополнительное удовольствие» за завтрак?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-036",
+    "game": "ranking",
+    "prompt": "Насколько провален подкат, если человек отвечает тебе «оплата принята»?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-037",
+    "game": "ranking",
+    "prompt": "Насколько неловко, если кассир спросил пакет для интимной покупки, а ты ответил «в подарок бабушке»?",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-038",
+    "game": "ranking",
+    "prompt": "Насколько сильно настораживает комплимент, который ухажёр сначала оценил сам на пять из пяти?",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-039",
+    "game": "ranking",
+    "prompt": "Насколько стрёмно ночью объяснять соседям, зачем в коридоре лежит один кружевной чулок?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ra-040",
+    "game": "ranking",
+    "prompt": "Насколько неловко на романтической встрече вспомнить имя симпатии из уведомления телефона?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-001",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ребёнок торжественно поднимает кубок из ведра.",
+    "topics": [
+      "childhood",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-002",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: менеджер показывает график, на котором ровная линия подписана «бурный рост».",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-003",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: автомобиль стоит перед ковриком с надписью «снимите обувь».",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-004",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: студент в костюме оленя стоит возле строгой комиссии.",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-005",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ёлка с бухгалтерским калькулятором пересчитывает шары.",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-006",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: банковская карта устало лечится под пледом.",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-007",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: телефон показывает «печатает» возле спящего владельца.",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-008",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: четыре друга несут одну маленькую коробку, словно спасают грузовик.",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-009",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: блогер позирует с совершенно пустой сковородкой.",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-010",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: мама подписывает инструкцию пользования телевизором на всю стену.",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ca-011",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: родственники кружки прощаются с её отломанной ручкой.",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-012",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: одинокий кусочек пиццы на танцполе.",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-013",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: человек с медалью за лучший зевок.",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-014",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: две одинаковые корзины с бывшими подарками у сервиса доставки.",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-016",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: фишка настольной игры тайно пересаживается в другую лодку.",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ca-017",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: голубь в кроссовках ждёт очередь в шиномонтаж.",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-019",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ложка проводит пресс-конференцию против вилок.",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-020",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: у автомата с игрушками стоит человек с дипломом чемпиона.",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-021",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: уверенный ухажёр стоит у ресторана с двумя одинаковыми левыми ботинками.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-022",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: консультант по матрасам с указкой объясняет «сложный изгиб».",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-023",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: бывшие торгуются за последний общий абажур.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-024",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: в телефонной клавиатуре застряло слишком большое сердечко.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-026",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: кассир держит подарочный пакет белья, а покупатель надевает тёмные очки.",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-027",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: неверный герой комедии перепутал два подписанных торта.",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-028",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: на витрине белья стоят строительные каски с надписью «прочная модель».",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-029",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: романтик дарит симпатии один винт в бархатной коробочке.",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-030",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: на свидании кавалер демонстрирует альбом своих лучших автопортретов.",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-031",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: взрослый гость в нарядном халате встречает Новый год возле банкомата.",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-032",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: внезапно распечаталось любовное письмо вместе с меню столовой.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-033",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: на витрине магазина белья висит ценник «семейный тариф».",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-034",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: бывшие тянут одну и ту же штору в разные стороны.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-036",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ухажёр дарит букет, завернутый в инструкцию к шуруповёрту.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-037",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: из коробки на семейном столе торчит яркое кружевное бельё.",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-038",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: кавалер вручает себе медаль в форме красного флага.",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-039",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ведущий ночного кабаре держит огромный фартук с подозрительной надписью.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ca-040",
+    "game": "caption",
+    "prompt": "Воображаемый кадр: ухажёр запутался в длинной красивой ленте от подарка.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-001",
+    "game": "story",
+    "prompt": "Старая детская игрушка неожиданно выиграла городские выборы. Какое первое решение она приняла?",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-002",
+    "game": "story",
+    "prompt": "Начальником офиса назначили огромную чашку. Как изменились правила?",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-003",
+    "game": "story",
+    "prompt": "Навигатор предложил машине взять выходной посреди маршрута. Что случилось дальше?",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-004",
+    "game": "story",
+    "prompt": "В университете случайно открыли кафедру бесполезных хитростей. Что попало на первый экзамен?",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-005",
+    "game": "story",
+    "prompt": "Ёлочная игрушка подала заявление на повышение до звезды. Кто ей отказал?",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-006",
+    "game": "story",
+    "prompt": "Тебе выдали банковский бонус в форме одного огромного шарика. Как ты его потратил?",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-007",
+    "game": "story",
+    "prompt": "В рабочем чате всю ночь писал загадочный робот с твоим именем. Что он придумал?",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-008",
+    "game": "story",
+    "prompt": "Компания друзей решила открыть музей собственных старых шуток. Что стало главным экспонатом?",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-009",
+    "game": "story",
+    "prompt": "Блогер случайно стал популярным из-за обзора одной спички. Как он удержал славу?",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-010",
+    "game": "story",
+    "prompt": "Родители объявили дома продажу подписки на чистый холодильник. Кто первым оплатил?",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-st-011",
+    "game": "story",
+    "prompt": "Вымышленная клавиатура написала завещание, оставив пробелу всё имущество. Как отреагировали другие кнопки?",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-012",
+    "game": "story",
+    "prompt": "После тусовки выяснилось, что все стаканы пронумерованы как участники тайного конкурса. Кто победил?",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-013",
+    "game": "story",
+    "prompt": "Человек выиграл премию за лучший способ ничего не делать. Что стало его выступлением?",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-014",
+    "game": "story",
+    "prompt": "Два бывших пришли получать один и тот же ключ от старого почтового ящика. Что в нём было?",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-015",
+    "game": "story",
+    "prompt": "Голубь случайно унёс записку с признанием совсем не тому человеку. Кто получил письмо?",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-016",
+    "game": "story",
+    "prompt": "Союзник в настолке продал тебя за фальшивую медаль. Как ты придумал вернуть себе ход?",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-st-017",
+    "game": "story",
+    "prompt": "В лифте объявили конкурс самых вежливых пассажиров. Кто оказался самым неожиданным участником?",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-019",
+    "game": "story",
+    "prompt": "Компания объявила, что пиццу больше нельзя резать треугольниками. Что началось?",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-020",
+    "game": "story",
+    "prompt": "Человек прославился благодаря забытой шапке на камере наблюдения. Как он это объяснил?",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-021",
+    "game": "story",
+    "prompt": "Кавалер на свидание принёс не букет, а инструкцию по его сборке. Что сделала симпатия?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-022",
+    "game": "story",
+    "prompt": "Магазину белья случайно заказали вывеску с логотипом автомастерской. Чем закончился первый рабочий день?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-023",
+    "game": "story",
+    "prompt": "Бывшие встретились в кафе и одновременно заказали напиток, который когда-то придумали вместе. Что произошло?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-024",
+    "game": "story",
+    "prompt": "Любовный черновик случайно отправился в приложение для напоминаний. Какой сигнал появился первым?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-025",
+    "game": "story",
+    "prompt": "Ревнивый вымышленный герой принял за соперника манекен и попытался с ним поговорить. Кто услышал?",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-026",
+    "game": "story",
+    "prompt": "Герой решил спрятать интимную покупку в футляр от музыкального инструмента. Что случилось на репетиции?",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-027",
+    "game": "story",
+    "prompt": "В комедии о неверности герой отправил два одинаковых приглашения, но одно попало в почтовый ящик пекарни. Кто пришёл?",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-028",
+    "game": "story",
+    "prompt": "На витрину бельевого магазина попала реклама парикмахерской. Как продавцы объяснили новые правила?",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-030",
+    "game": "story",
+    "prompt": "На первом свидании человеку случайно выдали анкету покупателя автомобиля. Какую графу он заполнил первой?",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-031",
+    "game": "story",
+    "prompt": "Взрослый гость новогодней тусовки вышел утром в халате с ёлочной игрушкой на воротнике. Кто его встретил?",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-032",
+    "game": "story",
+    "prompt": "Голосовое признание с романтическим текстом превратилось в заявку в службу ремонта. Кто перезвонил?",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-033",
+    "game": "story",
+    "prompt": "Продавец интимного магазина неожиданно получил заказ на «семейный набор» от команды квеста. Что там оказалось?",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-034",
+    "game": "story",
+    "prompt": "Один бывший объявил аукцион общих кружек, а другой пришёл с неожиданной ставкой. Что предложил?",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-035",
+    "game": "story",
+    "prompt": "Ночью возле отеля появилось объявление «проверка упругости кроватей». Какой самый нелепый клиент на него откликнулся?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-036",
+    "game": "story",
+    "prompt": "Во время романтического ужина кавалер обнаружил, что всё время обращался к соседнему столу. Что он сказал им?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-038",
+    "game": "story",
+    "prompt": "Самовлюблённый герой назначил свидание у огромного зеркала. Что оказалось на другой стороне?",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-039",
+    "game": "story",
+    "prompt": "В ночном кабаре перепутали объявления смен и вместо артистов объявили работников столовой. Как вышли из положения?",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-st-040",
+    "game": "story",
+    "prompt": "На свидании вместо романтической музыки случайно заиграл звук кассового аппарата. Что сделал ухажёр?",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-001",
+    "game": "court",
+    "prompt": "Подсудимый в детстве объявил игрушечный грузовик настоящей маршруткой и собирал оплату фантиками.",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-002",
+    "game": "court",
+    "prompt": "Подсудимый прикрепил к пустому стулу табличку «лучший сотрудник месяца».",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-003",
+    "game": "court",
+    "prompt": "Подсудимый пытался дать навигатору один балл за то, что тот не понял сарказм.",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-004",
+    "game": "court",
+    "prompt": "Подсудимый выдал список домашних дел за план курсовой работы.",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-005",
+    "game": "court",
+    "prompt": "Подсудимый повесил на ёлку сковородку и рассчитал её как главную гирлянду.",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-006",
+    "game": "court",
+    "prompt": "Подсудимый напечатал личный купон на скидку в магазине, который сам не посещал.",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-007",
+    "game": "court",
+    "prompt": "Подсудимый подписал общий голосовой чат своим именем и теперь требует отвечать только ему.",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-008",
+    "game": "court",
+    "prompt": "Подсудимый принёс друзьям огромный пакет сладостей, в котором оказалась одна конфета.",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-009",
+    "game": "court",
+    "prompt": "Подсудимый снял распаковку холодильника без холодильника.",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-010",
+    "game": "court",
+    "prompt": "Подсудимый вернул родителям пустую банку с наклейкой «на следующую порцию».",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-co-011",
+    "game": "court",
+    "prompt": "Подсудимый устроил минуту молчания посреди онлайн-звонка по случаю разрядившегося пульта.",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-012",
+    "game": "court",
+    "prompt": "Подсудимый объявил диван отдельной зоной VIP и не давал забирать оттуда подушки.",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-013",
+    "game": "court",
+    "prompt": "Подсудимый заказал именной кубок за навык приходить ровно в момент окончания встречи.",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-014",
+    "game": "court",
+    "prompt": "Подсудимый вернул бывшему холодное блюдо, которое когда-то приготовили вместе, в новом контейнере.",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-015",
+    "game": "court",
+    "prompt": "Подсудимый отправил симпатии записку, рекомендующую посмотреть инструкцию к цветку.",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-016",
+    "game": "court",
+    "prompt": "Подсудимый обещал союзнику защитить последнюю игровую фишку и потом обменял её на стикер.",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-co-017",
+    "game": "court",
+    "prompt": "Подсудимый заставил робота-пылесоса отчитываться о каждом потерянном носке.",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-019",
+    "game": "court",
+    "prompt": "Подсудимый создал движение за право есть макароны ножницами.",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-020",
+    "game": "court",
+    "prompt": "Подсудимый указал в резюме «мастер непрочитанных сообщений».",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-021",
+    "game": "court",
+    "prompt": "Подсудимый на свидании попытался оплатить комплимент накопительной картой.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-022",
+    "game": "court",
+    "prompt": "Подсудимый оформил нижнее бельё как премиальный автомобильный аксессуар и потребовал доплату за комплектацию.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-023",
+    "game": "court",
+    "prompt": "Подсудимый вызвал курьера, чтобы вернуть бывшему один шнурок, и оформил доставку как особо ценную.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-024",
+    "game": "court",
+    "prompt": "Подсудимый написал симпатии признание на воображаемом бланке о возврате товара.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-025",
+    "game": "court",
+    "prompt": "Подсудимый объявил телевизор соперником после второго сезона любимого сериала симпатии.",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-026",
+    "game": "court",
+    "prompt": "Подсудимый положил подарочную коробку из секс-шопа в папку с документами и перепутал на кассе.",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-027",
+    "game": "court",
+    "prompt": "Подсудимый в роли неверного героя мелодрамы попытался обосновать два одинаковых букета как тест дизайна.",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-028",
+    "game": "court",
+    "prompt": "Подсудимый представил ассортимент магазина белья словами «кузов без пробега».",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-029",
+    "game": "court",
+    "prompt": "Подсудимый на свидании подарил талон «комплимент вне очереди».",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-030",
+    "game": "court",
+    "prompt": "Подсудимый позвал симпатию на свидание с обязательным дресс-кодом «оденься не лучше меня».",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-031",
+    "game": "court",
+    "prompt": "Подсудимый на новогоднем балу для взрослых попросил подписать его халат «победитель ночи».",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-033",
+    "game": "court",
+    "prompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-034",
+    "game": "court",
+    "prompt": "Подсудимый предъявил бывшему претензию за исчезновение общего плейлиста.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-036",
+    "game": "court",
+    "prompt": "Подсудимый на свидании произносил комплименты как ведущий распродажи с обратным отсчётом.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-037",
+    "game": "court",
+    "prompt": "Подсудимый подписал интимную посылку «запасная деталь» и попросил фотоотчёт о вручении.",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-038",
+    "game": "court",
+    "prompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-039",
+    "game": "court",
+    "prompt": "Подсудимый продавал вымышленному ночному клубу подушки с названием «не задавай вопросов».",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-co-040",
+    "game": "court",
+    "prompt": "Подсудимый заказывал романтический ужин голосом ведущего спортивной программы.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-001",
+    "game": "phone",
+    "prompt": "Слон едет на детском велосипеде в шлеме.",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-002",
+    "game": "phone",
+    "prompt": "Офисный сотрудник печатает на машинке вареники.",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-003",
+    "game": "phone",
+    "prompt": "Автомобиль держит зонтик над своим колесом.",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-004",
+    "game": "phone",
+    "prompt": "Студент прячет тетрадь внутри огромного пирога.",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-005",
+    "game": "phone",
+    "prompt": "Ёлка в кроссовках перепрыгивает коробки подарков.",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-006",
+    "game": "phone",
+    "prompt": "Человек пытается оплатить хлеб мешком монет.",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-008",
+    "game": "phone",
+    "prompt": "Четыре друга пытаются укрыться одним зонтом.",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-009",
+    "game": "phone",
+    "prompt": "Блогер снимает танцы ботинок.",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-010",
+    "game": "phone",
+    "prompt": "Человек несёт торшер вместо зонта.",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ph-011",
+    "game": "phone",
+    "prompt": "Треснувшая тарелка лежит на маленьком катафалке.",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-012",
+    "game": "phone",
+    "prompt": "Гость танцует с коробкой салфеток.",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-013",
+    "game": "phone",
+    "prompt": "Директор вручает медаль креслу.",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-014",
+    "game": "phone",
+    "prompt": "Двое бывших разделяют холодильные магниты.",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-015",
+    "game": "phone",
+    "prompt": "Кавалер дарит цветок роботу на остановке.",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-016",
+    "game": "phone",
+    "prompt": "Шахматный конь прыгает с доски в другую команду.",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ph-017",
+    "game": "phone",
+    "prompt": "Сковородка плавает в бассейне.",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-019",
+    "game": "phone",
+    "prompt": "Гусь спорит с огромной ложкой.",
+    "topics": [
+      "provocations",
+      "hardcore"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-020",
+    "game": "phone",
+    "prompt": "Голубь стоит на пьедестале с дипломом.",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-021",
+    "game": "phone",
+    "prompt": "Кавалер тащит на свидание огромный букет лука.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-022",
+    "game": "phone",
+    "prompt": "Бюстгальтер висит на руле припаркованного велосипеда.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-024",
+    "game": "phone",
+    "prompt": "Влюблённый держит телефон с гигантским сердечком.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-025",
+    "game": "phone",
+    "prompt": "Кавалер заслоняет спутнице рекламный плакат кинозвезды.",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-026",
+    "game": "phone",
+    "prompt": "Покупатель прячет коробку белья за огромным батоном.",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-027",
+    "game": "phone",
+    "prompt": "Герой комедии одновременно вручает два одинаковых букета.",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-028",
+    "game": "phone",
+    "prompt": "Утка идёт по подиуму в розовом корсете.",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-029",
+    "game": "phone",
+    "prompt": "Романтик держит сердце из макарон.",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-030",
+    "game": "phone",
+    "prompt": "Кавалер приносит на свидание кубок со своим фото.",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-032",
+    "game": "phone",
+    "prompt": "Принтер выдаёт лист с сердцем и адресом доставки.",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-033",
+    "game": "phone",
+    "prompt": "Кассир держит коробку белья с длинной ценовой лентой.",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-034",
+    "game": "phone",
+    "prompt": "Бывшие тянут один плед через дверь.",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-035",
+    "game": "phone",
+    "prompt": "Манекен носит огромные семейные трусы поверх пальто.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-036",
+    "game": "phone",
+    "prompt": "Кавалер на свидании уронил салфетку в салат.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-037",
+    "game": "phone",
+    "prompt": "Коробка презервативов спрятана внутри праздничной кастрюли.",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-038",
+    "game": "phone",
+    "prompt": "Ухажёр целует собственную фотографию на стене.",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-039",
+    "game": "phone",
+    "prompt": "Артист кабаре улыбается в костюме гигантской моркови.",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ph-040",
+    "game": "phone",
+    "prompt": "Влюблённый превращает салфетку в букет.",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-001",
+    "game": "charades",
+    "prompt": "Сдувшийся шарик",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-002",
+    "game": "charades",
+    "prompt": "Засыпающий секретарь",
+    "topics": [
+      "work",
+      "roast"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-003",
+    "game": "charades",
+    "prompt": "Хлопающий капот",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-004",
+    "game": "charades",
+    "prompt": "Шуршащая шпаргалка",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-005",
+    "game": "charades",
+    "prompt": "Мишура на ботинке",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-006",
+    "game": "charades",
+    "prompt": "Мелочь в кармане",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-007",
+    "game": "charades",
+    "prompt": "Разбитый экран",
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-008",
+    "game": "charades",
+    "prompt": "Двоим тесно",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-009",
+    "game": "charades",
+    "prompt": "Застывшее селфи",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-010",
+    "game": "charades",
+    "prompt": "Папа красит забор",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "intensity": 1,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ch-011",
+    "game": "charades",
+    "prompt": "Скелет на дискотеке",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-012",
+    "game": "charades",
+    "prompt": "Опоздавший диджей",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-013",
+    "game": "charades",
+    "prompt": "Неловкий поклон",
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-014",
+    "game": "charades",
+    "prompt": "Порванная валентинка",
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-015",
+    "game": "charades",
+    "prompt": "Букет в кармане",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-016",
+    "game": "charades",
+    "prompt": "Перебежчик с флагом",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "intensity": 3,
+    "adult": false,
+    "quality": {
+      "interest": 4,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 4
+    }
+  },
+  {
+    "id": "b12-ch-017",
+    "game": "charades",
+    "prompt": "Павлин на роликах",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-020",
+    "game": "charades",
+    "prompt": "Чемпион по зеванию",
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "intensity": 2,
+    "adult": false,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-021",
+    "game": "charades",
+    "prompt": "Ухажёр роняет розу",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-022",
+    "game": "charades",
+    "prompt": "Корсет на вешалке",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-023",
+    "game": "charades",
+    "prompt": "Бывший под дождём",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-025",
+    "game": "charades",
+    "prompt": "Ревнивый жених",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-027",
+    "game": "charades",
+    "prompt": "Два тайных букета",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-028",
+    "game": "charades",
+    "prompt": "Пеньюар на люстре",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-029",
+    "game": "charades",
+    "prompt": "Кавалер спотыкается",
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  }
+];
+const chunk10:readonly TopicCard[]=[
+  {
+    "id": "b12-ch-030",
+    "game": "charades",
+    "prompt": "Пижон перед зеркалом",
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-031",
+    "game": "charades",
+    "prompt": "Халат с мишурой",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-032",
+    "game": "charades",
+    "prompt": "Робот посылает поцелуй",
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-033",
+    "game": "charades",
+    "prompt": "Чулок с дыркой",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-034",
+    "game": "charades",
+    "prompt": "Возврат букета",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-035",
+    "game": "charades",
+    "prompt": "Семейники на манекене",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-036",
+    "game": "charades",
+    "prompt": "Неловкий воздушный поцелуй",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-037",
+    "game": "charades",
+    "prompt": "Лифчик в рукаве",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-038",
+    "game": "charades",
+    "prompt": "Кавалер с зеркалом",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-039",
+    "game": "charades",
+    "prompt": "Фокусник кабаре",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "intensity": 5,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  },
+  {
+    "id": "b12-ch-040",
+    "game": "charades",
+    "prompt": "Подмигивающий официант",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "intensity": 4,
+    "adult": true,
+    "quality": {
+      "interest": 5,
+      "originality": 5,
+      "emotionalReaction": 4,
+      "relevance": 5,
+      "naturalness": 5
+    }
+  }
+];
+export const LOCAL_TOPIC_V16:readonly TopicCard[]=[...chunk0,...chunk1,...chunk2,...chunk3,...chunk4,...chunk5,...chunk6,...chunk7,...chunk8,...chunk9,...chunk10];

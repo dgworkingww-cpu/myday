@@ -17,6 +17,7 @@ import MoodCards,{type Mood} from "./games/MoodCards";
 import {initializeTelegramWebApp} from "./platform/telegram";
 import "./tusnya.css";
 import "./tusnya-holiday.css";
+import "./tusnya-compact-v18.css";
 
 window.TUSNYA_APP=true;
 document.documentElement.dataset.theme="dark";
@@ -128,12 +129,12 @@ function Tusnya(){
  const lastGame=allIds.find(id=>id===prefs.recent[0]);
  const updatePrefs=(next:typeof prefs)=>{setPrefs(next);writeCatalogPreferences(next,account);};
  const favorite=(id:GameId)=>updatePrefs(catalogFavorite(prefs,id));
- const localGame=section!=="home"&&section!=="svoyak";
+ const localGame=section!=="home";
  const chooseGame=(game:GameId)=>{setMode(isOnline(game)?"choose":"local");setTrendReady(false);setTrendMood(defaultTusnyaMood());setSection(game);};
  const goHome=()=>{returnToCatalog.current=true;setInvite(undefined);setSection("home");};
  const goBackFromGame=()=>{setInvite(undefined);if(isOnline(section)){setTrendReady(false);setTrendMood(defaultTusnyaMood());setMode("choose");}else goHome();};
  const requestHome=()=>{if(section==="svoyak")setAskExit(true);};
- const cancelExit=()=>{setAskExit(false);requestAnimationFrame(()=>allGames.current?.focus());};
+ const cancelExit=()=>{setAskExit(false);requestAnimationFrame(()=>(allGames.current??document.querySelector<HTMLButtonElement>("[data-sv-catalog]"))?.focus());};
  useEffect(()=>{if(section==="home"&&returnToCatalog.current){returnToCatalog.current=false;catalog.current?.querySelector(".tusnya-catalog-title")?.scrollIntoView({block:"start",behavior:"instant"});}else window.scrollTo({top:0,left:0,behavior:"instant"});setAskExit(false);},[section,trendReady,mode]);
  // Only cards that enter the viewport receive a short, one-shot reveal.
  // They stay visible without JS/IntersectionObserver and under reduced motion.
@@ -184,7 +185,7 @@ function Tusnya(){
      </button><button type="button" className="tusnya-tile-favorite" aria-label={(liked?"Убрать из избранного: ":"В избранное: ")+x.name} aria-pressed={liked} onClick={()=>favorite(game)}><Heart size={19} fill={liked?"currentColor":"none"} aria-hidden="true"/></button></article>
     })}
    </div></section>}
-  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
+  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined} onCatalog={requestHome}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
   {section==="home"&&<footer className="tusnya-footer"><span>ТУСНЯ.</span> {seasonal?"С наступающим 2027!":"Хорошей игры!"}</footer>}
   </div>
   {askExit&&<div className="tusnya-exit-shade"><section className="tusnya-exit-dialog" role="dialog" aria-modal="true" aria-label="Все игры"><h2>Вернуться к играм?</h2><p>Свояк закроется на этом экране. Можно будет вернуться позже.</p><button type="button" ref={keepPlaying} className="tusnya-play" onClick={cancelExit}>Остаться в игре</button><button type="button" className="tusnya-exit-secondary" onClick={goHome}>В каталог игр</button></section></div>}

@@ -36,7 +36,7 @@ const specialMeta={
  mystery:{tag:"КОТ В МЕШКЕ",title:"Вопрос с подвохом",detail:"Тема откроется только после выбора отвечающего."},
 };
 
-export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMood?:Mood}={}){
+export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:string;nightMood?:Mood;onCatalog?:()=>void}={}){
  const [incomingCode,setIncomingCode]=useState(inviteCode);
  const [game,setGame]=useState<Game|null>(()=>nightMood?null:initial());
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private">(()=>isTusnya()&&incomingCode?"online":"lobby");
@@ -106,14 +106,14 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":mood==="mix"?"mix":"party";
-  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v14":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined));
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v15":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined));
   if(isTusnya())markGameLaunched("svoyak",mood);
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
  function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
- const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>К играм</button>;
+ const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>{isTusnya()?"К «Свояку»":"К играм"}</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
   <p>Выбери тему и цену. Верно — плюс очки, неверно — минус. Пропуск и тайм-аут в обычном раунде не штрафуются.</p>
@@ -121,7 +121,7 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
  </details>;
  if(view==="private")return <PrivateMedia onBack={()=>setView("lobby")}/>;
  if(view==="online")return <Online inviteCode={incomingCode} onBack={()=>{setIncomingCode(undefined);setView("lobby");}}/>;
- if(view==="lobby")return <div className="games-zone sv-studio">
+ if(view==="lobby")return <div className="games-zone sv-studio">{onCatalog&&<button type="button" className="game-back" data-sv-catalog onClick={onCatalog}><ArrowLeft size={17} aria-hidden="true"/>Все игры</button>}
   <article className="game-card studio-cover">
    <div className="studio-banner"><span><Radio size={14}/> ИГРОВАЯ СТУДИЯ</span><strong>03<span> / СЕЗОН</span></strong></div>
    {title("Свояк")}
@@ -229,7 +229,7 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
    {pilot&&audible&&<MultimediaClueV16 media={pilot} mediaRef={mediaRef} opened={pilotOpened} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} onSkip={()=>{if(turn.reading)dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});answer(null,true);}}/>}
    {turn.reading&&<div className="game-clue-media"><p className="game-note">{pilot?"Открой подсказку или дослушай фрагмент, затем запусти отсчёт.":clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={!pilotGate} onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
-   <div className="game-choices" role="group" aria-label="Варианты ответа">
+   <div className="game-choices" data-compact-options={clue.choices.every(c=>c.length<=32)||undefined} role="group" aria-label="Варианты ответа">
     {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading||!pilotGate}
       data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
       aria-label={clue.choices[i]+(answered?i===clue.answer?", верный ответ":i===turn.selection?", неверный ответ":"":"")}
@@ -237,7 +237,7 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
       {answered&&i===clue.answer?<Check size={18} aria-hidden="true"/>:answered&&i===turn.selection?<X size={18} aria-hidden="true"/>:null}</button>)}
    </div>
    {answered?<><div className={"game-explanation"+(isTusnya()?" tusnya-feedback":"")} role="status" data-tusnya-result={isTusnya()?turn.outcome==="correct"?"right":turn.outcome==="wrong"?"miss":undefined:undefined}>
-    <strong className={isTusnya()?"tusnya-feedback-label":undefined}>{isTusnya()&&(turn.outcome==="correct"?<Check size={17} aria-hidden="true"/>:turn.outcome==="wrong"?<X size={17} aria-hidden="true"/>:turn.outcome==="timeout"?<Clock3 size={17} aria-hidden="true"/>:null)}{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{game.edition==="party-inline-v14"&&clue.reference&&clue.reference!==clue.source&&<p className="game-note"><a href={clue.reference} target="_blank" rel="noreferrer">Проверка факта</a></p>}</div>
+    <strong className={isTusnya()?"tusnya-feedback-label":undefined}>{isTusnya()&&(turn.outcome==="correct"?<Check size={17} aria-hidden="true"/>:turn.outcome==="wrong"?<X size={17} aria-hidden="true"/>:turn.outcome==="timeout"?<Clock3 size={17} aria-hidden="true"/>:null)}{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{(game.edition==="party-inline-v14"||game.edition==="party-inline-v15")&&clue.reference&&clue.reference!==clue.source&&<p className="game-note"><a href={clue.reference} target="_blank" rel="noreferrer">Проверка факта</a></p>}</div>
     <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button></>:
     final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
     <button type="button" className="game-plain" disabled={turn.reading} onClick={()=>answer(null,true)}>Пропустить</button>}

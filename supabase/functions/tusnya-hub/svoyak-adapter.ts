@@ -1,15 +1,16 @@
 import {apply,create,normalize,view,type Room,type Action} from "../myday-svoyak/engine.ts";
 import {arenaDeck,arenaSetupError} from "../myday-svoyak/arena.ts";
 import {parseArenaRules,type ArenaRules} from "../myday-svoyak/rules.ts";
-import {attachTrustedMatch,completeTrustedMatch,hostActor,HubError,type HubRoom} from "./engine.ts";
+import {attachTrustedMatch,completeTrustedMatch,hostActor,adultAllowed,activeAdult,canReadAdult,HubError,type HubRoom} from "./engine.ts";
 const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
-const packs={party:"mix",memes:"stream",smart:"classic",holiday:"mix",mix:"mix"} as const;
+const packs={party:"mix",memes:"stream",smart:"classic",holiday:"mix",mix:"mix",spicy:"dark"} as const;
 const deck=(s:Room)=>arenaDeck(s.arena!.seed,s.arena!.round,s.rules as ArenaRules);
 export function launchSvoyak(old:HubRoom,d:Record<string,unknown>,now:number,random=Math.random){
  if(old.phase!=="selected"||old.selected?.game!=="svoyak"||old.players.length<2||old.players.length>4)return fail("BAD_PHASE","Свояк: нужно 2–4 игрока.");
- const mood=typeof d.mood==="string"?d.mood:"mix";if(!Object.hasOwn(packs,mood))return fail("SPICY_CONSENT","Выбери общий режим без 18+.",403);
+ const mood=typeof d.mood==="string"?d.mood:"mix";if(!Object.hasOwn(packs,mood))return fail("BAD_INPUT","Выбери режим.",400);
+ if(mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);
  const context=mood as keyof typeof packs;
- const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context,themes24:[],topics:[],catalog:24,artwork:true,variety:true};
+ const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context==="spicy"?"adult":context,themes24:[],topics:[],catalog:24,artwork:true,variety:true};
  const error=arenaSetupError(rules);if(error)return fail("NOT_ENOUGH_THEMES",error,422);
  const seed=Math.floor(random()*4294967296),host=old.players.find(p=>p.actor===old.host)!;
  let child=create(host.actor,host.name,old.players.length,0,rules,seed);child.app="tusnya";
@@ -21,6 +22,7 @@ const allowed=new Set(["pick","buzz","answer","next","round","pass","gift","bid"
 export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<string,unknown>,now:number){
  const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return fail("BAD_PHASE","Нет активного Свояка.");
  if(!old.players.some(p=>p.actor===actor))return fail("OBSERVER_ONLY","Зритель не управляет игрой.",403);
+ if(activeAdult(old)&&(d.adultProtocol!==1||!canReadAdult(old,actor)))return fail("SPICY_CONSENT","Согласие 18+ необходимо для продолжения.",403);
  if(d.match!==old.pollNumber)return fail("STALE","Игра уже сменилась.");
  if(action==="gameFinish"){
   if(!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий завершает матч.",403);
@@ -43,7 +45,7 @@ export function advanceSvoyak(old:HubRoom,now:number){
  const next=structuredClone(old);if(!normalize(next.active!.svoyak!,deck(child),now))return old;return next;
 }
 export function svoyakView(old:HubRoom,actor:string,code:string,rev:number,now:number){
- const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return;
+ const child=old.active?.svoyak;if(old.phase!=="playing"||!child||activeAdult(old)&&!canReadAdult(old,actor))return;
  const v=view(child,deck(child),actor,code,rev,now);
  // Observer never gets private selection fields (not even null placeholders).
  if(v.me<0){const {ownWager:_w,ownFinal:_f,...publicView}=v;const clue=v.clue?{...v.clue,ownBid:undefined,bidMax:undefined}:null;return {...publicView,clue,match:old.pollNumber};}

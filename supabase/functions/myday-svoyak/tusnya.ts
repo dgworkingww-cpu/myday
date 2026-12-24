@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=meme17";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=party18";
 export const TUSNYA_NEWS = {
- version: "Мемный раунд · 17",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/8adbfac437a2b13287bd419ff0041371fd4201a1/frontend-next/public/tusnya/news/meme-v17.jpg",
- caption: "🔥 ТУСНЯ — МЕМНЫЙ РАУНД!\n\n• Свояк: +40 фото, видео и звуковых вопросов с источниками, +94 проверенных мем-вопроса.\n• Пять эффектов фотоподсказок, встроенный плеер с повтором фрагмента.\n• Конструктор тем: 1743 отобранные карточки в локальной подборке.\n• Общая комната, QR и ТВ остаются; старые партии сохранены.\n\nЗови друзей и открывай ТУСНЮ!"
+ version: "Больше тусовки · 18",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/1d9278542c00b1479b00f4c2c65f6395b8eb5f04/frontend-next/public/tusnya/news/party-v18.jpg",
+ caption: "🔥 ТУСНЯ — БОЛЬШЕ ТУСОВКИ!\n\n• Свояк: +95 лицензированных фото, видео и звуков, +33 оригинальных ИИ-ребуса и +12 проверенных мем-вопросов.\n• Конструктор тем: +432 локальные карточки, всего 2175 отобранных.\n• Компактнее на телефоне: больше места для игровых карточек и ответов.\n• Общая комната: режим 18+ только после явного согласия всех игроков, которое можно отозвать.\n• QR, ТВ и старые партии сохранены.\n\nЗови друзей и открывай ТУСНЮ!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

@@ -10,7 +10,9 @@ import {PARTY_TOPIC_BATCH_07_CANDIDATES} from "../src/games/topics-v15/party-top
 import {PARTY_TOPIC_BATCH_08_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-08.ts";
 import {PARTY_TOPIC_BATCH_09_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-09.ts";
 import {PARTY_TOPIC_BATCH_10_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-10.ts";
-const all=[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04,...PARTY_TOPIC_BATCH_05_CANDIDATES,...PARTY_TOPIC_BATCH_06_CANDIDATES,...PARTY_TOPIC_BATCH_07_CANDIDATES,...PARTY_TOPIC_BATCH_08_CANDIDATES,...PARTY_TOPIC_BATCH_09_CANDIDATES,...PARTY_TOPIC_BATCH_10_CANDIDATES];
+import {PARTY_TOPIC_BATCH_11_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-11.ts";
+import {PARTY_TOPIC_BATCH_12_CANDIDATES} from "../src/games/topics-v15/party-topic-batch-12.ts";
+const all=[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04,...PARTY_TOPIC_BATCH_05_CANDIDATES,...PARTY_TOPIC_BATCH_06_CANDIDATES,...PARTY_TOPIC_BATCH_07_CANDIDATES,...PARTY_TOPIC_BATCH_08_CANDIDATES,...PARTY_TOPIC_BATCH_09_CANDIDATES,...PARTY_TOPIC_BATCH_10_CANDIDATES,...PARTY_TOPIC_BATCH_11_CANDIDATES,...PARTY_TOPIC_BATCH_12_CANDIDATES];
 validateCatalog(all);
 const deck=all.filter(card=>card.game==="never").map(({id,game,prompt,topics,intensity,adult,quality})=>({id,game,prompt,topics,intensity,adult,quality}));
 writeFileSync(new URL("../src/games/never-topic-v15.ts",import.meta.url),`// Generated from neutral editorial source catalog; only never prompt cards are public.\nimport type {TopicCard} from "./topics-v15/party-topic-engine.ts";\nexport const NEVER_TOPIC_V15:readonly TopicCard[]=${JSON.stringify(deck,null,2)};\n`);

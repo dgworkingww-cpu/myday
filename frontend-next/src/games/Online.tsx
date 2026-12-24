@@ -42,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?26:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?27:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -120,7 +120,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- // Hub transport uses the server-pinned catalog 24; standalone catalog 26 must not alter Hub sessions.
+ // Hub transport uses the server-pinned catalog 24; standalone catalog 27 must not alter Hub sessions.
  const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const pilotGate=!pilot||pilotReady===voiceId;
@@ -337,11 +337,12 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
    {pilot&&audible&&<MultimediaClueV16 media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={room.host} onSkip={()=>void act("media-skip",turn?{cell:turn.cell}:{})}/> }
    {readStage}
-   {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
+   {audible&&(!isTusnya()||room.reading||!(phase==="buzz"||phase==="answer"))&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">
    {phase==="buzz"&&!room.reading&&!djWaiting&&!(q.dj&&room.host)&&<button type="button" className="game-primary online-buzzer" disabled={waiting||pending||!seconds||turn.tried.includes(room.me)} onClick={()=>void act("buzz",{cell:turn.cell,window:turn.window})}>
     <Zap size={24}/>{turn.tried.includes(room.me)?"Ты уже ответил":waiting?`Кнопка через ${seconds} с`:"Ответить"}</button>
     }
+   {isTusnya()&&phase==="answer"&&<span className="v18-buzz-locked" aria-hidden="true"><Check size={18}/>{answerable?"Кнопка принята":"Кнопка закрыта"}</span>}
    </div>}
    {isTusnya()&&phase!=="reveal"&&!turn.typed&&!turn.partyMod?.targeted&&<div className="sv-answer-cue" aria-live="polite">
     {room.reading?"Слушай ведущего":phase==="buzz"?(turn.tried.includes(room.me)?"Остальные ещё могут ответить":turn.window>1?"Окно снова открыто":"Сначала нажми «Ответить»"):raced?(waiting?"Гонка скоро начнётся":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Выбери вариант сейчас"):answerable?"Твой ответ — выбери вариант":"Отвечает "+(nameAt(turn.winner)||"другой игрок")}
@@ -354,11 +355,12 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
     <button type="submit" className="game-primary" disabled={pending||!seconds||!written.trim()}>Отправить ответ</button>
    </form>}
    {answerable&&turn.partyMod?.targeted&&!turn.partyMod.spent&&<label className="game-stake">На кого действует<select value={modifierTarget??""} onChange={e=>setModifierTarget(e.target.value?Number(e.target.value):undefined)}><option value="">Ближайший по счёту</option>{room.players.map((p,i)=>i===room.me?null:<option key={i} value={i}>{p.name}</option>)}</select></label>}
-   {q.choices&&<div className={"game-choices"+(room.arena?" arena-public-options":"")}>{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
+   {q.choices&&<div className={"game-choices"+(room.arena?" arena-public-options":"")} data-compact-options={q.choices.every(c=>c.length<=32)||undefined}>{q.choices.map((option,i)=><button type="button" key={i} disabled={pending||!answerable||!seconds}
     data-answer={q.correct===i?"right":turn.selection===i?"wrong":undefined} onClick={()=>void act("answer",{cell:turn.cell,window:turn.window,choice:i,...(modifierTarget===undefined?{}:{target:modifierTarget})})}><span className="game-letter">{i+1}</span><strong>{option}</strong></button>)}</div>}
+   {audible&&isTusnya()&&!room.reading&&(phase==="buzz"||phase==="answer")&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {phase==="reveal"&&<><div className={"game-explanation sv-reveal-card"+(isTusnya()?" tusnya-feedback":"")} data-outcome={turn.outcome} data-tusnya-result={isTusnya()?turn.outcome==="right"?"right":turn.outcome==="missed"?"miss":undefined:undefined}>
      <span className={"sv-reveal-kicker"+(isTusnya()?" tusnya-feedback-label":"")}>{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<>{isTusnya()&&turn.outcome==="missed"?<><X size={15} aria-hidden="true"/>Ответ не засчитан</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</>}</span>
-     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{q.reference&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
+     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{pilot&&q.credit&&<p className="game-note">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale sv-final-wager" onSubmit={e=>{e.preventDefault();const amount=parseStake(wager,Math.max(me.points,0));if(amount!==null&&room.ownWager===null)void act("wager",{amount});}}>
