@@ -1,0 +1,2 @@
+var e=[{id:`b10-ph-034`,before:{prompt:`Двое бывших держат одну ёлочную звезду.`},after:{prompt:`Бывшая рвёт под ёлкой свадебное фото парня с новой невестой.`}}];function t(t){let n=new Map(e.map(e=>[e.id,e]));return t.map(e=>{let t=n.get(e.id);return t&&Object.entries(t.before).every(([t,n])=>JSON.stringify(e[t])===JSON.stringify(n))?{...e,...t.after}:e})}export{e as constructorChangesV36b,t as reviewV36bTopics};
+//# sourceMappingURL=editorial-topics-v36b-BKEJqB1n.js.map

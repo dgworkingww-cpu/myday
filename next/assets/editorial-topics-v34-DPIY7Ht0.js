@@ -1,0 +1,2 @@
+var e=[{id:`b11-id-022`,before:{prompt:`Дизайнер чулок`},after:{prompt:`Фотограф на нудистском пляже`}}];function t(t){let n=new Map(e.map(e=>[e.id,e]));return t.map(e=>{let t=n.get(e.id);return t&&Object.entries(t.before).every(([t,n])=>JSON.stringify(e[t])===JSON.stringify(n))?{...e,...t.after}:e})}export{e as constructorChangesV34,t as reviewV34Topics};
+//# sourceMappingURL=editorial-topics-v34-DPIY7Ht0.js.map

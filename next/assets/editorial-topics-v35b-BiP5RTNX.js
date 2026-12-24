@@ -1,0 +1,2 @@
+var e=[{id:`b18-al-004`,before:{prompt:`Ёлочная мишура`,forbidden:[`Гирлянда`,`Блестеть`,`Украшение`]},after:{prompt:`Оливье в подарочном пакете`,forbidden:[`Салат`,`Майонез`,`Подарок`]}}];function t(t){let n=new Map(e.map(e=>[e.id,e]));return t.map(e=>{let t=n.get(e.id);return t&&Object.entries(t.before).every(([t,n])=>JSON.stringify(e[t])===JSON.stringify(n))?{...e,...t.after}:e})}export{e as constructorChangesV35b,t as reviewV35bTopics};
+//# sourceMappingURL=editorial-topics-v35b-BiP5RTNX.js.map
