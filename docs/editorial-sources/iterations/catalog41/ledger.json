@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "iteration": "catalog41",
+  "reviewedOn": "2026-12-24",
+  "proposal": {
+    "path": "docs/tusnya-quality41-proposal.json",
+    "sha256": "3430ae18edbee5f707fb78a6d4f628023fa818934bdb7b8f9cadd2baa029a6dc"
+  },
+  "gate": {
+    "path": "docs/tusnya-quality41-independent-gate.json",
+    "sha256": "c481c5a64eb5ae66c425aadbd9bd2e4942b76a965638136c6fc0c56a39c79d2d"
+  },
+  "approved": {
+    "path": "docs/tusnya-quality41-approved.json",
+    "sha256": "10a8dd09b021473ae97ef235204e17c6924aa2033006d490fd3b232f2e199370"
+  },
+  "mediaRights": {
+    "path": "docs/tusnya-quality41-media-rights.md",
+    "sha256": "8c8ad369f4d371018c8345b7e788bf51eb6027eb3b7bbf36ef9827693d161a1d"
+  },
+  "runtimeAsset": {
+    "path": "frontend-next/public/svoyak/media/v16/m-6df7120b1bf032.webp",
+    "sha256": "6df7120b1bf03261684f8748a021691481db7058243a3b4866a8b5d46298a3b4"
+  },
+  "registry": {
+    "path": "registry.json",
+    "sha256": "16eb4339e025e051b3376b52d5cb9c5a17a68d90cfcefa95e6e9b43b7682cba0"
+  },
+  "briefs": {
+    "path": "briefs.json",
+    "sha256": "5bf1d03c476dbf5148b4ef8ee914d82353123b2c293f33c7ff433245fcc4dc27"
+  },
+  "priorV32Registry": {
+    "path": "docs/editorial-sources/registry.json",
+    "sha256": "2a9e1141978fba99edacf1fc339f7d30e29135ed5ccafdc81f1b6853037387c0"
+  },
+  "priorV32Frozen": {
+    "path": "docs/editorial-sources/registry-v32-frozen.json",
+    "sha256": "e8010006e3a956d03cd5bb9e5beda33182230f5921dd2dd6d6b5f8fc0efddd99"
+  },
+  "priorV32Linkage": {
+    "path": "docs/editorial-sources/v32-quality39-source-linkage.json",
+    "sha256": "a989fafa595dfc19fe646e537587dfc1b3be3c92e9afef3dfbe2ad899220fad0"
+  },
+  "priorV33Registry": {
+    "path": "docs/editorial-sources/iterations/catalog40/registry.json",
+    "sha256": "af5969013d5f10981e26ac90e270cd8b2b4dbe41e8cb90ff518233572685acc1"
+  },
+  "priorV33Ledger": {
+    "path": "docs/editorial-sources/iterations/catalog40/ledger.json",
+    "sha256": "f35581573eaf5313e9bf3bdbf73652cdd358e184a1ba62c1034550b47531d1a0"
+  },
+  "sourcePageCounts": {
+    "priorV32": 35,
+    "priorV33": 20,
+    "iteration": 27,
+    "overlapPriorExact": 1
+  },
+  "rows": [
+    {
+      "candidateId": "R1",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "tier": 1,
+      "payloadDigest": "59f342237ee3c9f4021fcd2cddcd0437e9eb4aa182765c86e4755baa9d3486a2",
+      "runtimeDigest": "fbfc4c22941b4798d347e92abba359ba92aad6e6b5fb25717c32d5fc90a4efa7",
+      "runtimeKey": "в декабрьской пародийной озвучке gta v обычный завтрак не спасет от пришельцев какой абсурдный деликатес должен спасти мир",
+      "promptSha256": "f397bc06508e515c992809a498da10a713013c609a07c146296547c7aa5f1c61",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-r1-1",
+        "catalog41-r1-2",
+        "catalog41-r1-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R2",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "tier": 2,
+      "payloadDigest": "c83106a7ba0e8fd9d0c8a3ba3a3f96f2b1ed35b154dd6704d3c43acb2b214848",
+      "runtimeDigest": "f469894e4e5f8a29736a368553cf31aac43722da8afa588c556ff52e54e40604",
+      "runtimeKey": "в начале декабря в рилсах вспоминали школьные годы и пародировали этого рэпера кто на архивном фото",
+      "promptSha256": "6d6250fb4e4ff49200a816de88cb1cd23060e6286c832eab326f3a02195a2b00",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-r2-1",
+        "catalog41-r2-2",
+        "catalog41-r2-3"
+      ],
+      "mediaReady": true
+    },
+    {
+      "candidateId": "R3",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "tier": 3,
+      "payloadDigest": "cbdbff2ba2f2740e0002aaeafb5a66b64f964f3fb253e3063f6fa50c8af622b5",
+      "runtimeDigest": "eba8f5990a64b9ccc42d86650a1fccaadc75d469129e79980b5d23b92409f20d",
+      "runtimeKey": "в декабре tiktok ищет вместо гороскопа журнальную обложку в день твоего рождения из какого культового журнала получается случайное предсказание",
+      "promptSha256": "37245133d2226d8f2869fd44bc6880b2b48668d5b4267080936ebf081682f5f0",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-r3-1",
+        "catalog41-r3-2",
+        "catalog41-r3-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R4",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "tier": 4,
+      "payloadDigest": "c1f639b1d066008421f5a9e415409f174a4268a7d6dc870cddb8e1368913e2ff",
+      "runtimeDigest": "e80433c166461731041ef52348d472328b056820c25cc85839327506b9e721f8",
+      "runtimeKey": "декабрьские эдиты сравнивали gta vi с новой мобильной игрой apex designs в названии тройка а во второй части были арены вместо открытого мира назови игру",
+      "promptSha256": "c142ee8e0152f7d9ba7148bc2b1103e8214e9ffb1ac782f7c00c41425f311e06",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-r4-1",
+        "catalog41-r4-2",
+        "catalog41-r4-3",
+        "catalog41-r4-4"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R5",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "tier": 5,
+      "payloadDigest": "17c1f77a6291ca58acfbc64695813fb0546e81e34583bb4bc3fdde9e1bff9ea9",
+      "runtimeDigest": "9aac9a2db6228bde39fe6ae2daa33c25b30e74b3530f9267bf86d25898d29a9f",
+      "runtimeKey": "в декабрьских переозвучках юных титанов вперед команда чуть не распалась из за чужого сока кто выпил его и даже не раскаялся",
+      "promptSha256": "cecb23f63c07c0fb3d2994de0ef3df59b1aee55bb844a4b06929a032d8a0b638",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-r5-1",
+        "catalog41-r5-2",
+        "catalog41-r5-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H1",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 1,
+      "payloadDigest": "d02b3bd2b7780636794191eee6daf60d325313f381c475eb424f672244271ac2",
+      "runtimeDigest": "6ec3d6a57949fd78118092ca665067ecfc9c0ed2f9d4f5b6bffb0a6f285d0a80",
+      "runtimeKey": "вкусвилл и only me буквально сшили праздничный салат бордовый мех снаружи чешуя на подкладке что за блюдо теперь можно надеть",
+      "promptSha256": "e602e085319a98de58b6d8adef26aee651bc4fb021b1a7b4f66e2c13f109bd07",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-h1-1",
+        "catalog41-h1-2"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H2",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 2,
+      "payloadDigest": "0583cdc316f0310be756d4a40ddc653b52b1ba61709ccbf0c5441c3b1e4d05bf",
+      "runtimeDigest": "93ec4a6492c199b0c1917fd3138cbbf004adc49310b65ed58ef7f52c5c5bbd1d",
+      "runtimeKey": "додо смешала запахи колбасок поджаристой корочки и томатного соуса получилось не блюдо а способ сделать так чтобы дома пахло пиццей что это",
+      "promptSha256": "c4c6e070e2ac1993eb688636f05b9b7aef52d2fc2389d3b2b57c53ae54f02d49",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-h2-1",
+        "catalog41-h2-2",
+        "catalog41-h2-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H3",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 3,
+      "payloadDigest": "3bacc0961933332de61fe1c3af0ce502f0fbd06a4c978880bdb011b771c7eec6",
+      "runtimeDigest": "a695b9874f39d88ae651d822299d0277c2fa15973d1f98fe569b7a398914a1fc",
+      "runtimeKey": "дизайнер в декабре показал щелкунчика в образе босого героя брюса уиллиса в грязной майке какой новогодний боевик обыграли",
+      "promptSha256": "16294639a90211dbc955b69fdbb5a782b485d00a9ee24785326b9845cc8079cd",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-h3-1",
+        "catalog41-h3-2"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H4",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 4,
+      "payloadDigest": "c6f7942d633c04ad8fae1273dbe56b4364fe6d9531f1ff8809d0c023f28961fa",
+      "runtimeDigest": "fffb7c15a7b84df88e38cb6781575e8c7ae8c6b800b996093207ce9aa909460c",
+      "runtimeKey": "на декабрьском розовом свитере с пламбобом из the sims вышили чит на 50 тысяч симолеонов напиши тот код который хотелось бы перенести на банковскую карту",
+      "promptSha256": "010385991d6528b2a7f2bda424b425ad727aea665998830efee436d3ad036420",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-h4-1",
+        "catalog41-h4-2",
+        "catalog41-h4-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H5",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 5,
+      "payloadDigest": "f7d0e548db1ac2e13c1ec812cf46225f222981198a5c0b4db01eaede249911ef",
+      "runtimeDigest": "e5437224ee39845c16020f4e8c9b53d005ee5091b7128f35c46fa08a977b6313",
+      "runtimeKey": "российские дизайнеры представили сервиз где миниатюрные черти проводят корпоративный тимбилдинг какую книгу про круги ада превратили в набор для офисного застолья",
+      "promptSha256": "dc4f0c9ed1a23d512db01f634223ed967b40db6e2745ec848ec2551957070ab0",
+      "decision": "pass",
+      "weightedScore": 8.4,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog41-h5-1",
+        "catalog41-h5-2"
+      ],
+      "mediaReady": false
+    }
+  ],
+  "notes": "Research and independent card approval separate. Mirror/index leads never primary. One actual archival CC BY-SA4 photo with SHA; no other media. Overlap exact URLs counted separately from unique external publishers."
+}

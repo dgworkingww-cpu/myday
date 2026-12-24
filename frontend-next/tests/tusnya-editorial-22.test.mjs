@@ -33,5 +33,5 @@ test('v10 local isolation, restore and compatibility guard',()=>{
   const g=newGame("solo",["Игрок"],true,seed*127,30,"party-inline-v10",mood);assert.deepEqual(restore(g),g);const d=localDeck(g);assert.deepEqual(localDeck(restore(g)),d);assert.equal(d.groups.length,6);
   for(const group of d.groups){const tags=partyEditorial22Topics[group.title];assert.ok(tags);assert.equal(tags.includes("dark"),mood==="hot");for(const q of group.clues)assert.ok(q.choices[q.answer]);}
  }
- const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:40/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/roomCatalog===21\|\|roomCatalog===22/);
+ const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:41/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/roomCatalog===21\|\|roomCatalog===22/);
 });

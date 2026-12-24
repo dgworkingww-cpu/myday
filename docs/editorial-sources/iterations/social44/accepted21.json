@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "ordinary:wrong:memes:9d6c12f04d843d1d7c28",
+    "inventoryId": "ordinary:wrong:memes:9d6c12f04d843d1d7c28",
+    "sampleIndex": 0,
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": [
+      "Как называется фиолетовая платформа для стримов?",
+      "Twitch, Твич"
+    ],
+    "after": [
+      "Что надевают на уши, чтобы ехать в автобусе как мемный кот?",
+      "Наушники"
+    ],
+    "beforePayload": [
+      "Как называется фиолетовая платформа для стримов?",
+      "Twitch, Твич"
+    ],
+    "afterPayload": [
+      "Что надевают на уши, чтобы ехать в автобусе как мемный кот?",
+      "Наушники"
+    ],
+    "beforeDigest": "9d6c12f04d843d1d7c28921811f500763795277e610049c7ff7aa64e25714fd3",
+    "afterDigest": "ecdbde44ac2c584ba00924db1aae5e7d15a26384b50163ae1d293c1bb743d549",
+    "samplePromptDigest": "e601cb95391cd26a1de77da98bfebeec4071644fc777860b8c7ff8c29187cc52",
+    "oldPrompt": "Как называется фиолетовая платформа для стримов?",
+    "newPrompt": "Что надевают на уши, чтобы ехать в автобусе как мемный кот?",
+    "baselineScore": 5.95,
+    "baselineDecision": "revise",
+    "baselineReason": "Twitch is a platform, not a 2026 meme. Actual Wrong UI requires rapid intentionally incorrect answer; neutral brand definition is both unfunny and niche for some players.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+        "https://www.sibrowser.ru/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Афиша 16.12 описала мем 2026 про 3D-кота в автобусе с большими наушниками. Даже без знания ролика ответ «наушники» непосредственный; шутка рождается из быстрого неправильного ответа. Не используем песню, изображение или цитату. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Афиша 16.12 описала мем 2026 про 3D-кота в автобусе с большими наушниками. Даже без знания ролика ответ «наушники» непосредственный; шутка рождается из быстрого неправильного ответа. Не используем песню, изображение или цитату.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Afisha Dec16 exact bus cat with large headphones, article identifies 2026 meme reuse. No song/media needed.",
+    "reviewReason": "Immediate obvious correct response (headphones), current meme explicit enough without requiring lore; strong wrong-answer reflex."
+  },
+  {
+    "id": "ordinary:wrong:memes:85bb5078fff9534a7fb7",
+    "inventoryId": "ordinary:wrong:memes:85bb5078fff9534a7fb7",
+    "sampleIndex": 1,
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": [
+      "Как называют бесконечные пустые комнаты из интернет-хоррора?",
+      "Бекрумс"
+    ],
+    "after": [
+      "Что ищет человек, который хочет выбраться из бесконечных комнат бекрумса?",
+      "Выход"
+    ],
+    "beforePayload": [
+      "Как называют бесконечные пустые комнаты из интернет-хоррора?",
+      "Бекрумс"
+    ],
+    "afterPayload": [
+      "Что ищет человек, который хочет выбраться из бесконечных комнат бекрумса?",
+      "Выход"
+    ],
+    "beforeDigest": "85bb5078fff9534a7fb731bb1d916ffbffc2d928da7b22892ad448d699d6e21b",
+    "afterDigest": "d447656d813ed41a4a0755acbee4431ea0393969188b433135da5af48e3c8660",
+    "samplePromptDigest": "abaa7a0f7d623da2cd47812f57e1f5e1927456837a5fe322221422f05615b895",
+    "oldPrompt": "Как называют бесконечные пустые комнаты из интернет-хоррора?",
+    "newPrompt": "Что ищет человек, который хочет выбраться из бесконечных комнат бекрумса?",
+    "baselineScore": 6.5,
+    "baselineDecision": "revise",
+    "baselineReason": "Backrooms genuinely mentioned in 2026 but the player who never heard it cannot knowingly avoid correct answer. This belongs in factual quiz, not reflex Wrong.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://hi-tech.mail.ru/articles/149812-backrooms/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Медиалогия 14.12 подтверждает узнаваемость бекрумса в 2026; Hi-Tech Mail июнь 2026 — бесконечные комнаты. Ответ «выход» очевиден независимо от знания лора, карта не пересказывает определение и не требует знать название. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Медиалогия 14.12 подтверждает узнаваемость бекрумса в 2026; Hi-Tech Mail июнь 2026 — бесконечные комнаты. Ответ «выход» очевиден независимо от знания лора, карта не пересказывает определение и не требует знать название.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.45,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Medialogia Dec14 cross-platform annual data and Hi-Tech Mail verified 2026 Backrooms infinite corridors context.",
+    "reviewReason": "Correct «выход» is obvious independent of knowing the meme, no ready wrong option. Makes actual selected meme category playable."
+  },
+  {
+    "id": "ordinary:charades:party:0f092fca2eb639f8e7ef",
+    "inventoryId": "ordinary:charades:party:0f092fca2eb639f8e7ef",
+    "sampleIndex": 2,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Пить из бутылки",
+    "after": "Наливать мимо стакана",
+    "beforePayload": "Пить из бутылки",
+    "afterPayload": "Наливать мимо стакана",
+    "beforeDigest": "0f092fca2eb639f8e7ef70cbd9d73169384d8be83e430f8fd3b8758794e429ee",
+    "afterDigest": "1b247717cf3fd87801fac9d1b95c2e8aded869c4657a3ad744a98473c168a9ed",
+    "samplePromptDigest": "058fdb2dee6b46068a63b124c5bb554961e2a4c20d153ddc62e6581aa3d0804c",
+    "oldPrompt": "Пить из бутылки",
+    "newPrompt": "Наливать мимо стакана",
+    "baselineScore": 6.25,
+    "baselineDecision": "revise",
+    "baselineReason": "Single common action trivially recognizable; timed pantomime already has easy gestures. No memorable party situation.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://trendys.io/catalog/entertainment"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Физический смешной промах, три слова и два визуальных признака (воображаемая бутылка и лужа мимо стакана). Trendys 23.12 описывает короткие бытовые фейлы; это новый вымышленный жест, не копия ролика и не реальная жидкость. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Физический смешной промах, три слова и два визуальных признака (воображаемая бутылка и лужа мимо стакана). Trendys 23.12 описывает короткие бытовые фейлы; это новый вымышленный жест, не копия ролика и не реальная жидкость.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original physical scene; Trendys broad context.",
+    "reviewReason": "Three words, recognizable pouring gesture and miss. Strong timed physical comedy without real liquid."
+  },
+  {
+    "id": "ordinary:ranking:spicy:bb3932e7409a2ecd045b",
+    "inventoryId": "ordinary:ranking:spicy:bb3932e7409a2ecd045b",
+    "sampleIndex": 5,
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Уровень стыда за старые переписки",
+    "after": "Насколько стыдно найти в старом чате своё «после секса не привязался» и ещё десять сообщений подряд?",
+    "beforePayload": "Уровень стыда за старые переписки",
+    "afterPayload": "Насколько стыдно найти в старом чате своё «после секса не привязался» и ещё десять сообщений подряд?",
+    "beforeDigest": "bb3932e7409a2ecd045beaa3ce676abfb148b123066674300be0423763839cc7",
+    "afterDigest": "de99d03d8d12f4290624226a2c353f6d7bc565760572c6cf78e1d66de95fdcf4",
+    "samplePromptDigest": "8bfdc72760134eefb62f85eaf7d53531ce02c4d24ffc5cda454baac2bcb9cae8",
+    "oldPrompt": "Уровень стыда за старые переписки",
+    "newPrompt": "Насколько стыдно найти в старом чате своё «после секса не привязался» и ещё десять сообщений подряд?",
+    "baselineScore": 6.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Old chat embarrassment includes school and family chats; 18+ opt-in expects a concrete intimate dilemma.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about",
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Взрослая конкретика и самоироничный контраст сказанного с поведением: можно посмеяться или оценить как сильный конфуз. Вымышленная сцена, не требуем показать чат или раскрыть партнёра. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Взрослая конкретика и самоироничный контраст сказанного с поведением: можно посмеяться или оценить как сильный конфуз. Вымышленная сцена, не требуем показать чат или раскрыть партнёра.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.9,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult scenario, no claim of real chat.",
+    "reviewReason": "Specific contradiction between boast and ten follow-up messages, strong adult embarrassment and varied scales; no disclosure required."
+  },
+  {
+    "id": "ordinary:story:smart:022755eb77e5790cbaa8",
+    "inventoryId": "ordinary:story:smart:022755eb77e5790cbaa8",
+    "sampleIndex": 6,
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "У Луны появился второй спутник.",
+    "after": "Умный холодильник не открывается без оплаты подписки. Как компания достанет еду?",
+    "beforePayload": "У Луны появился второй спутник.",
+    "afterPayload": "Умный холодильник не открывается без оплаты подписки. Как компания достанет еду?",
+    "beforeDigest": "022755eb77e5790cbaa897c0628995f9446ec88b417fac545fcd263ef3e1e0b6",
+    "afterDigest": "f45b2af9d50a9e73988f035601c1a070511abd720cf501c872031d4913646519",
+    "samplePromptDigest": "14be2665279d553aca692a4d30e707a6b9cd3f7a49731ad6ba791f7c3c1cab7b",
+    "oldPrompt": "У Луны появился второй спутник.",
+    "newPrompt": "Умный холодильник не открывается без оплаты подписки. Как компания достанет еду?",
+    "baselineScore": 6.8,
+    "baselineDecision": "revise",
+    "baselineReason": "A second moon is sci-fi premise but no personal conflict or opening for immediate punchline; players face a blank screen.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://trendys.io/catalog/entertainment",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Trendys 23.12 — скетчи о технологиях и абсурде бытовой жизни, Quiplash — открытая завязка с множеством панчлайнов. Техническая проблема и незавершённое решение, только вымысел, не реальная функция прибора. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Trendys 23.12 — скетчи о технологиях и абсурде бытовой жизни, Quiplash — открытая завязка с множеством панчлайнов. Техническая проблема и незавершённое решение, только вымысел, не реальная функция прибора.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.6,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original fictional tech situation, no appliance capability claim.",
+    "reviewReason": "Modern subscription absurdity clearly sets up open problem; distinct from ordinary password lock because monetization, plausible improvised solutions."
+  },
+  {
+    "id": "ordinary:phone:memes:ba5f936d981f8fd0c5b3",
+    "inventoryId": "ordinary:phone:memes:ba5f936d981f8fd0c5b3",
+    "sampleIndex": 7,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Local-only ordinary deck. Hub phone-engine accepts free player-submitted starting text; no stock/constructor prompts, no matching online payload.",
+    "before": "Футболист празднует гол, а мяч оказался капустой.",
+    "after": "Робот с лопатой падает в сугроб.",
+    "beforePayload": "Футболист празднует гол, а мяч оказался капустой.",
+    "afterPayload": "Робот с лопатой падает в сугроб.",
+    "beforeDigest": "ba5f936d981f8fd0c5b30b2e93cf2384153b8f36d73e23831a67c4becd1a1c3a",
+    "afterDigest": "ffd959141fbfb74f6a64ae2bdf1001064803dea06f8448294542da363ec9eaed",
+    "samplePromptDigest": "108107a4c5af052503b08ba66a291604dc89b0bd12b166ddb32911a1cda9108a",
+    "oldPrompt": "Футболист празднует гол, а мяч оказался капустой.",
+    "newPrompt": "Робот с лопатой падает в сугроб.",
+    "baselineScore": 6.55,
+    "baselineDecision": "revise",
+    "baselineReason": "Football cabbage scene is drawable absurdity but no documented 2026 actual meme link; generic object replacement.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://max.ru/tv1/AaKYntiZHT0",
+        "https://vmeste-rf.tv/news/v-saratove-ulitsy-ot-snega-ochishchaet-robot-sema/",
+        "https://sarnovosti.ru/news/robot-v-kostyume-deda-moroza-ne-spravilsya-s-uborkoy-snega-v-saratove/",
+        "https://garticphone.com/draw"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Первый канал 21.12 сообщает о реальном саратовском роботе, упавшем при уборке снега; Вместе РФ и Регион64 23.12 подтверждают робота и контекст. Не заявляем самостоятельность робота или массовость мема. Одна узнаваемая смешная визуальная сцена, легко рисовать, медиа не копируем. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Первый канал 21.12 сообщает о реальном саратовском роботе, упавшем при уборке снега; Вместе РФ и Регион64 23.12 подтверждают робота и контекст. Не заявляем самостоятельность робота или массовость мема. Одна узнаваемая смешная визуальная сцена, легко рисовать, медиа не копируем.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "First Channel MAX Dec21 account text reports humanoid with shovel falling; Region64 Dec23 confirms snow robot and outfit; no clip viewed, no claim nationwide reach.",
+    "reviewReason": "Three instantly drawable elements and distinct visible action, fresh source context not fabricated. Local Phone prompt only; online mode uses player-submitted free text."
+  },
+  {
+    "id": "ordinary:phone:smart:50585e83c714c658695a",
+    "inventoryId": "ordinary:phone:smart:50585e83c714c658695a",
+    "sampleIndex": 8,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Local-only ordinary deck. Hub phone-engine accepts free player-submitted starting text; no stock/constructor prompts, no matching online payload.",
+    "before": "Принтер печатает один носок.",
+    "after": "Робот-пылесос тащит носок, а хозяин тянет обратно.",
+    "beforePayload": "Принтер печатает один носок.",
+    "afterPayload": "Робот-пылесос тащит носок, а хозяин тянет обратно.",
+    "beforeDigest": "50585e83c714c658695adf2c6ce60536ac8bbfeed7e14aba053a39a5f4c47c2f",
+    "afterDigest": "c6a8f8975493efbc70c14504fea8d1d153827bb5079bf35fb20b26b2cec08353",
+    "samplePromptDigest": "08086bf819be5599a298e777143ac9e6d6ec0164a5e106b0cb4071d3d85bf58b",
+    "oldPrompt": "Принтер печатает один носок.",
+    "newPrompt": "Робот-пылесос тащит носок, а хозяин тянет обратно.",
+    "baselineScore": 7.15,
+    "baselineDecision": "revise",
+    "baselineReason": "Printer and sock easily drawn, but no actual stakes: another machine prints random object.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://trendys.io/catalog/entertainment",
+        "https://garticphone.com/draw"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Современная бытовая техника и физический конфликт вместо произвольной печати одного предмета. Два персонажа и один объект, одна короткая сцена, рисуемая за минуту. Авторская выдумка, не описание исходного ролика. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Современная бытовая техника и физический конфликт вместо произвольной печати одного предмета. Два персонажа и один объект, одна короткая сцена, рисуемая за минуту. Авторская выдумка, не описание исходного ролика.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original technical drawing scenario.",
+    "reviewReason": "Physical tug-of-war over sock is visual and simple, humorous technical object, no dialogue or hidden context. Local Phone only."
+  },
+  {
+    "id": "ordinary:court:smart:074356cb80cdf33aadc7",
+    "inventoryId": "ordinary:court:smart:074356cb80cdf33aadc7",
+    "sampleIndex": 9,
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Открыл новую планету на потолке.",
+    "after": "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск.",
+    "beforePayload": "Открыл новую планету на потолке.",
+    "afterPayload": "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск.",
+    "beforeDigest": "074356cb80cdf33aadc73bf5fbeee780df4c70ca5de5a5f47399059110980e9b",
+    "afterDigest": "7a4fdbac141e6f4fed0e2bf4cce8cdc2cef93a99d6b15685f6ff6ae963c57552",
+    "samplePromptDigest": "27aff5fe43610830e823662f24e8a1c13a9e2df4d9bf80083e65a6ca0179f296",
+    "oldPrompt": "Открыл новую планету на потолке.",
+    "newPrompt": "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск.",
+    "baselineScore": 6.05,
+    "baselineDecision": "revise",
+    "baselineReason": "Finding planet on ceiling is not an accusation; defence and prosecutor have nothing to dispute.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://trendys.io/catalog/entertainment",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Trendys 23.12 — скетчи о работе и делегировании ИИ; конкретный вымышленный проступок: подмена коллеги, неожиданный запрос, две стороны спора. Не факт о возможностях конкретной системы. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Trendys 23.12 — скетчи о работе и делегировании ИИ; конкретный вымышленный проступок: подмена коллеги, неожиданный запрос, две стороны спора. Не факт о возможностях конкретной системы.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 9.0,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original fictional AI scenario, Trendys broad context.",
+    "reviewReason": "Clear court fault: delegated attendance to avatar which asked for leave, actual conflict with employer and defense; modern, intelligible."
+  },
+  {
+    "id": "ordinary:court:spicy:652e4f527dbd36c4ab8f",
+    "inventoryId": "ordinary:court:spicy:652e4f527dbd36c4ab8f",
+    "sampleIndex": 10,
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Репетировал флирт перед зеркалом и испугался себя.",
+    "after": "Подсудимый поставил голосовое бывшей после секса на будильник, который услышал новый партнёр.",
+    "beforePayload": "Репетировал флирт перед зеркалом и испугался себя.",
+    "afterPayload": "Подсудимый поставил голосовое бывшей после секса на будильник, который услышал новый партнёр.",
+    "beforeDigest": "652e4f527dbd36c4ab8f77f01dc8f88b1c643070334a9f3ecf4a4041e036321b",
+    "afterDigest": "802ebf61949a5488cfd1758070347e5be09da2a9b5ce77d44d4d0c4f351a7311",
+    "samplePromptDigest": "5212b0a038e87546544f4e27dbdc6fb926d683d70060fa25d478850755f02fed",
+    "oldPrompt": "Репетировал флирт перед зеркалом и испугался себя.",
+    "newPrompt": "Подсудимый поставил голосовое бывшей после секса на будильник, который услышал новый партнёр.",
+    "baselineScore": 6.0,
+    "baselineDecision": "revise",
+    "baselineReason": "Mirror flirt is benign and not 18+ accusation. No affected person or reason for trial.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Взрослая неловкая завязка с ясным конфликтом — приватность, старые отношения и новый партнёр. Вымышленное дело, никакого реального аудио/переписок, защита может быть абсурдной. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Взрослая неловкая завязка с ясным конфликтом — приватность, старые отношения и новый партнёр. Вымышленное дело, никакого реального аудио/переписок, защита может быть абсурдной.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.9,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult fictional case; no real recorded audio requested.",
+    "reviewReason": "Concrete privacy/relationship conflict and absurd alarm choice; strong adult theme and distinct prosecution/defense."
+  },
+  {
+    "id": "b06-wr-017",
+    "inventoryId": "constructor:b06-wr-017",
+    "sampleIndex": 12,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Как называется устное сообщение, которым пытаются заигрывать с человеком: подкат или поддон?",
+      "answer": "Подкат"
+    },
+    "after": {
+      "prompt": "Что первым выключают в видеочате, когда замечают, что в кадре ты голый?",
+      "answer": "Камеру, камера"
+    },
+    "beforePayload": {
+      "id": "b06-wr-017",
+      "game": "wrong",
+      "prompt": "Как называется устное сообщение, которым пытаются заигрывать с человеком: подкат или поддон?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Подкат"
+    },
+    "afterPayload": {
+      "id": "b06-wr-017",
+      "game": "wrong",
+      "prompt": "Что первым выключают в видеочате, когда замечают, что в кадре ты голый?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Камеру, камера"
+    },
+    "beforeDigest": "35000ea9b3b7c09488d45040756502f98cbebd4409ce5233830da439304c31f8",
+    "afterDigest": "bedb97ec3351749d7044a34ad91957adff29174e63b77e80f894491393ee805d",
+    "samplePromptDigest": "a2dfb66885ac147a10033670b5c0b6b8bad63a5b36a61369b0ad8304b661f66e",
+    "oldPrompt": "Как называется устное сообщение, которым пытаются заигрывать с человеком: подкат или поддон?",
+    "newPrompt": "Что первым выключают в видеочате, когда замечают, что в кадре ты голый?",
+    "baselineScore": 5.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Поддон is offered as obvious wrong answer; wording describes oral message while selected adultChats needs actual chat. Correct «подкат» not unique.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Простой понятный ответ «камеру», конкретная неловкость внутри мессенджера и взрослый контекст. Не требует реального звонка/камеры или интимных файлов. Игрок должен сказать неверно, не выбрать подсказку. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Простой понятный ответ «камеру», конкретная неловкость внутри мессенджера и взрослый контекст. Не требует реального звонка/камеры или интимных файлов. Игрок должен сказать неверно, не выбрать подсказку.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.45,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adults-only hypothetical chat, no video/audio or files requested.",
+    "reviewReason": "Instant correct camera, concrete awkward adult chat, no ready wrong alternative. Phrase understandable; fictional."
+  },
+  {
+    "id": "t15-lie-007",
+    "inventoryId": "constructor:t15-lie-007",
+    "sampleIndex": 13,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Три воображаемых оправдания покупки странного нижнего белья."
+    },
+    "after": {
+      "prompt": "Две реальные ситуации, когда ты прятал от гостей интимную вещь, и одну выдуманную."
+    },
+    "beforePayload": {
+      "id": "t15-lie-007",
+      "game": "lie",
+      "prompt": "Три воображаемых оправдания покупки странного нижнего белья.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "t15-lie-007",
+      "game": "lie",
+      "prompt": "Две реальные ситуации, когда ты прятал от гостей интимную вещь, и одну выдуманную.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "1b5dbcedcf176e17d43f8b53e2bfd19108400a8b82067abdfa360eeff6d670c8",
+    "afterDigest": "b0b9e1ac4e68d5844d86a450a5b56e34cfa433e24e3414d9a88041ce805e7e39",
+    "samplePromptDigest": "cdbc16826adf3bc990656af661937ed8c4691892c9395fb42539317c7586cba9",
+    "oldPrompt": "Три воображаемых оправдания покупки странного нижнего белья.",
+    "newPrompt": "Две реальные ситуации, когда ты прятал от гостей интимную вещь, и одну выдуманную.",
+    "baselineScore": 6.9,
+    "baselineDecision": "revise",
+    "baselineReason": "UI requires two true personal statements and exactly one lie; all three imagined excuses contradict it.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Формат двух правд и одной лжи соблюдён, взрослый секрет и конфуз конкретны, но не ограничены одним предметом. Не просим показать вещь или называть людей; добровольный пропуск. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Формат двух правд и одной лжи соблюдён, взрослый секрет и конфуз конкретны, но не ограничены одним предметом. Не просим показать вещь или называть людей; добровольный пропуск.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult lie topic, optional skip.",
+    "reviewReason": "Two genuine and one invented, explicit intimate secret and awkward guests; not narrow single object. No requirement to display or identify persons."
+  },
+  {
+    "id": "b02-li-007",
+    "inventoryId": "constructor:b02-li-007",
+    "sampleIndex": 14,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Три неловкие подписи, которые мой телефон якобы предлагал к романтическому фото."
+    },
+    "after": {
+      "prompt": "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную."
+    },
+    "beforePayload": {
+      "id": "b02-li-007",
+      "game": "lie",
+      "prompt": "Три неловкие подписи, которые мой телефон якобы предлагал к романтическому фото.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b02-li-007",
+      "game": "lie",
+      "prompt": "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6de7a32a256025b9b4d35d2629c763dce68a7dc60a51c80421ae82a616d487e6",
+    "afterDigest": "36a4ad7e351fd2e6c9da0e205766bd96bb6da3ce7d2b357c60df25d1745770ca",
+    "samplePromptDigest": "769ecdaceb6ae7f9b41e4ada76b9d61eb0055472e3a763d10bac7f924a07741c",
+    "oldPrompt": "Три неловкие подписи, которые мой телефон якобы предлагал к романтическому фото.",
+    "newPrompt": "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную.",
+    "baselineScore": 6.15,
+    "baselineDecision": "revise",
+    "baselineReason": "Телефон «якобы» предложил three captions, all imagined; incompatible with required two truths and one lie. Romantic photo not necessarily intimate.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Два собственных сообщения и один блеф, ночная неловкость в переписке и интимность. Не требуем дословно цитировать приватную переписку, можно пересказать общими словами или пропустить. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Два собственных сообщения и один блеф, ночная неловкость в переписке и интимность. Не требуем дословно цитировать приватную переписку, можно пересказать общими словами или пропустить.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult lie topic; can describe/paraphrase instead of revealing messages.",
+    "reviewReason": "Two actual sent lines and one imagined, fits adult chats/intimate secrets. Plausible range and free skip; no screenshots/identities."
+  },
+  {
+    "id": "b05-ch-025",
+    "inventoryId": "constructor:b05-ch-025",
+    "sampleIndex": 15,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Два букета"
+    },
+    "after": {
+      "prompt": "Прятать обручальное кольцо"
+    },
+    "beforePayload": {
+      "id": "b05-ch-025",
+      "game": "charades",
+      "prompt": "Два букета",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b05-ch-025",
+      "game": "charades",
+      "prompt": "Прятать обручальное кольцо",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8bcbf8d5be70c5b6f2fd7a1754215a1ff5ff4cc90f74e8f5d094f8ed31397905",
+    "afterDigest": "b3c0115253e1ad2a29335205b3d6ddb743618a88d51ef16a6ebb3699c16f4ca1",
+    "samplePromptDigest": "502abffa55b1d3bfb84f4ba68cc620c44f2584831f6f2a9e2e1e36fb49123c28",
+    "oldPrompt": "Два букета",
+    "newPrompt": "Прятать обручальное кольцо",
+    "baselineScore": 5.6,
+    "baselineDecision": "retire",
+    "baselineReason": "Два букета не передают измену: может быть любой праздник, невозможно угадать подтекст.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Три слова: показать кольцо на безымянном пальце, снять, спрятать в карман. В контексте взрослой колоды это узнаваемый красный флаг и намёк на измену; никакого реального кольца/контакта. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Три слова: показать кольцо на безымянном пальце, снять, спрятать в карман. В контексте взрослой колоды это узнаваемый красный флаг и намёк на измену; никакого реального кольца/контакта.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult mime, no physical contact or real ring.",
+    "reviewReason": "Recognizable distinct finger ring removal + hiding gesture, cheating/red-flag context plausible. Three words and feasible silent action, much more specific than evicting generic guest."
+  },
+  {
+    "id": "ordinary:auction:memes:d05d86e5c02fa04d7a3d",
+    "inventoryId": "ordinary:auction:memes:d05d86e5c02fa04d7a3d",
+    "sampleIndex": 16,
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Животные, которые стали мемами",
+    "after": "Животные, которых меньше всего хочется обнаружить дома вместо Муси",
+    "beforePayload": "Животные, которые стали мемами",
+    "afterPayload": "Животные, которых меньше всего хочется обнаружить дома вместо Муси",
+    "beforeDigest": "d05d86e5c02fa04d7a3ddb5f26e8db17c8e717aa9f757ec56fbf64fc8f94047c",
+    "afterDigest": "c2547aba8f92db48b1febb61da0c03d74c3c47ec3a93ae63c7bea1a57b737d7f",
+    "samplePromptDigest": "3384cfe54c7bfa10e6d91cf27fcf5eb33e2da9baac01472304e3864dd95a014f",
+    "oldPrompt": "Животные, которые стали мемами",
+    "newPrompt": "Животные, которых меньше всего хочется обнаружить дома вместо Муси",
+    "baselineScore": 6.7,
+    "baselineDecision": "revise",
+    "baselineReason": "Общий список животных не отбирает реальные узнаваемые мемы, ставку можно наполнить любыми.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Афиша 16.12: «Муся, это ты?» 2026 — ошибка узнавания кошки и абсурдная подмена. Добавлен критерий нежелательного домашнего гостя: нельзя просто перечислить милых питомцев, надо смешно обосновать нежелательность каждого. Без исходного фото. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Афиша 16.12: «Муся, это ты?» 2026 — ошибка узнавания кошки и абсурдная подмена. Добавлен критерий нежелательного домашнего гостя: нельзя просто перечислить милых питомцев, надо смешно обосновать нежелательность каждого. Без исходного фото.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 9
+    },
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Afisha Dec16 confirms 2026 Musya lost cat/absurd tiger replacement context; original auction.",
+    "reviewReason": "Criterion now undesirable visitor at home (not all animals equally eligible), encourages humorous justification; source meme explicit, playable auction."
+  },
+  {
+    "id": "ordinary:court:holiday:3847214f376fe66ea3b0",
+    "inventoryId": "ordinary:court:holiday:3847214f376fe66ea3b0",
+    "sampleIndex": 17,
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Завернул себе подарок и забыл, что внутри.",
+    "after": "Подсудимый на Тайного Санту принёс свой прошлогодний подарок с чужой открыткой внутри.",
+    "beforePayload": "Завернул себе подарок и забыл, что внутри.",
+    "afterPayload": "Подсудимый на Тайного Санту принёс свой прошлогодний подарок с чужой открыткой внутри.",
+    "beforeDigest": "3847214f376fe66ea3b0ed68b85194960941529447ea062708c1e4a06c65a111",
+    "afterDigest": "388c1743f6ad0007eca863b9d64e5c02345b70cc9bca01d6455c8b39ba1cc829",
+    "samplePromptDigest": "6a705291ae16dd43a883aff6e2757ada569d8fcd806fdce95707c98ab12e7694",
+    "oldPrompt": "Завернул себе подарок и забыл, что внутри.",
+    "newPrompt": "Подсудимый на Тайного Санту принёс свой прошлогодний подарок с чужой открыткой внутри.",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Праздничный поступок понятен, но нет пострадавшей стороны и спора.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://kz.kursiv.media/2026-12-08/aina-dofaminovye-elki-zahvatyvayut-kvartiry-i-soczseti-pered-novym-godom/",
+        "https://kz.kursiv.media/2026-12-01/aina-bumazhnye-czepochki-i-zvezdochki-iz-detstva-snova-stali-novogodnim-trendom-v-soczsetyah/",
+        "https://radarhit.com/trends/humor/russia",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Курсив 01/08.12 — возвращение праздничного декора и ностальгии, RadarHit декабрьские праздники; новая вымышленная сценка с конкретным ущербом доверия и защитой «передаривание экономит деньги». Не претендует на оригинальный мем. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Курсив 01/08.12 — возвращение праздничного декора и ностальгии, RadarHit декабрьские праздники; новая вымышленная сценка с конкретным ущербом доверия и защитой «передаривание экономит деньги». Не претендует на оригинальный мем.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 9.0,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original fictional festive accusation; Kursiv Dec1/8 holiday decor general context only.",
+    "reviewReason": "Regifting with old card creates concrete embarrassing offense and defendable rationale. Exact New Year context and no real person."
+  },
+  {
+    "id": "ordinary:auction:spicy:2166165db160eb7ef3e3",
+    "inventoryId": "ordinary:auction:spicy:2166165db160eb7ef3e3",
+    "sampleIndex": 18,
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Признаки фейкового пикапера",
+    "after": "Фразы, после которых в постели хочется включить режим «не беспокоить».",
+    "beforePayload": "Признаки фейкового пикапера",
+    "afterPayload": "Фразы, после которых в постели хочется включить режим «не беспокоить».",
+    "beforeDigest": "2166165db160eb7ef3e38d077e91728ecdc69d2460cc37bb2bc2f8b9b9138fce",
+    "afterDigest": "bcdfac79383a2aefa78c2d6b4ae002b1a52c5a93032fc3ae6da0e286fc51df45",
+    "samplePromptDigest": "3df07496fa407bc36d269e0751f6bfde31e252effa8adc140429ce046e7b7242",
+    "oldPrompt": "Признаки фейкового пикапера",
+    "newPrompt": "Фразы, после которых в постели хочется включить режим «не беспокоить».",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Фальшивый пикапер сам по себе слабый adult-повод, легко уйти в нейтральные признаки.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://cosmodrome.games/catalog/for_company/500-zlobnykh-kart-versiya-3-0/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Открытый взрослый аукцион: назови разные неуместные реплики, защити почему это стоп-сигнал. Не оценивает реальные сексуальные навыки и не вынуждает раскрывать детали, добровольный 18+. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Открытый взрослый аукцион: назови разные неуместные реплики, защити почему это стоп-сигнал. Не оценивает реальные сексуальные навыки и не вынуждает раскрывать детали, добровольный 18+.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.85,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original adult prompt, no acts required.",
+    "reviewReason": "Clear five-second-style auction on off-putting lines, specific bed scenario and phone-mode punch. Varied answers, voluntary."
+  },
+  {
+    "id": "ordinary:five:holiday:942ea3241a353db8015f",
+    "inventoryId": "ordinary:five:holiday:942ea3241a353db8015f",
+    "sampleIndex": 19,
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Три места, где прячут подарки.",
+    "after": "Назови три места, где кот найдёт новогодний подарок раньше адресата.",
+    "beforePayload": "Три места, где прячут подарки.",
+    "afterPayload": "Назови три места, где кот найдёт новогодний подарок раньше адресата.",
+    "beforeDigest": "942ea3241a353db8015f95108dc30280a3f684bf78bfdc9866a3181518bd20b6",
+    "afterDigest": "052a9c072e6c26870429613252981e48cf75361db5daa23dc9b602cc7ceab35d",
+    "samplePromptDigest": "41bb72ae7930a5d02246085969cc361e90cbe2c4cbdc3f526a0051b15744154d",
+    "oldPrompt": "Три места, где прячут подарки.",
+    "newPrompt": "Назови три места, где кот найдёт новогодний подарок раньше адресата.",
+    "baselineScore": 7.4,
+    "baselineDecision": "revise",
+    "baselineReason": "Ровно три примера, но очевидный детский список вместо праздничной неловкости.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://kz.kursiv.media/2026-12-08/aina-dofaminovye-elki-zahvatyvayut-kvartiry-i-soczseti-pered-novym-godom/",
+        "https://radarhit.com/trends/humor/russia",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Дофаминовые ёлки и домашний новогодний декор 08.12, короткие бытовые котомемы в витрине RadarHit 24.12. Три реальных тайника, которыми можно аргументировать кошачье любопытство. Полностью выдуманная ситуация. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Дофаминовые ёлки и домашний новогодний декор 08.12, короткие бытовые котомемы в витрине RadarHit 24.12. Три реальных тайника, которыми можно аргументировать кошачье любопытство. Полностью выдуманная ситуация.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.0,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original holiday scene; Kursiv Dec8 general home decor; no claim exact cat video.",
+    "reviewReason": "Three realistic hiding places at New Year, easy to list under timer, light relatable cat joke. Lower reaction but functional and exact category."
+  },
+  {
+    "id": "ordinary:ranking:party:0552bc81eb1de5e12f4a",
+    "inventoryId": "ordinary:ranking:party:0552bc81eb1de5e12f4a",
+    "sampleIndex": 20,
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Насколько хочется отменить планы в последний момент?",
+    "after": "Насколько бесит друг, который отменяет тусовку, когда ты уже в такси?",
+    "beforePayload": "Насколько хочется отменить планы в последний момент?",
+    "afterPayload": "Насколько бесит друг, который отменяет тусовку, когда ты уже в такси?",
+    "beforeDigest": "0552bc81eb1de5e12f4a2e1eab920775bb5429a42310ad73e098aafc11b33e07",
+    "afterDigest": "2a953e9a4d03bb81337bdc77e918ac1f0623af7907e43a306df281a2e3e0b8f1",
+    "samplePromptDigest": "ed096ad62b5ef3b2d3f3f12e2f00cd82fa4f49b5e069c6a15630078a30f41b68",
+    "oldPrompt": "Насколько хочется отменить планы в последний момент?",
+    "newPrompt": "Насколько бесит друг, который отменяет тусовку, когда ты уже в такси?",
+    "baselineScore": 7.65,
+    "baselineDecision": "revise",
+    "baselineReason": "Понятная шкала, слишком общий вопрос настроения без неожиданных обстоятельств.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://radarhit.com/trends/humor/russia",
+        "https://www.wavelength.zone/about",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "RadarHit @demik06 23.12 — бытовой юмор про такси; собственная ситуация потери времени, денег и настроения с обеими сторонами (уважительная причина или безответственность). Разные оценки по шкале. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "RadarHit @demik06 23.12 — бытовой юмор про такси; собственная ситуация потери времени, денег и настроения с обеими сторонами (уважительная причина или безответственность). Разные оценки по шкале.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.6,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original party scenario; RadarHit Dec24 taxi comedy general inspiration.",
+    "reviewReason": "Specific cost and timing makes annoyance relatable; group may differ on reason/money, plausible scale and not vague annoyance."
+  },
+  {
+    "id": "ordinary:five:memes:418c497b0244d4fe61ee",
+    "inventoryId": "ordinary:five:memes:418c497b0244d4fe61ee",
+    "sampleIndex": 21,
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Назови три жанра рилсов, которые тебя затягивают",
+    "after": "Назови три нелепых предмета, которые подошли бы секретному НИИ из мема про черемшу.",
+    "beforePayload": "Назови три жанра рилсов, которые тебя затягивают",
+    "afterPayload": "Назови три нелепых предмета, которые подошли бы секретному НИИ из мема про черемшу.",
+    "beforeDigest": "418c497b0244d4fe61ee53715ebcf13d470cc002e5b8d9296b56407b036efe64",
+    "afterDigest": "a065c016d1a84f8b14b8a660ef1375a5e4ae6f9991e275c14172f72d53323c7f",
+    "samplePromptDigest": "a74c02bd03f703f209616980d33b114fe686ef94a745d0034d037101ec2e18d7",
+    "oldPrompt": "Назови три жанра рилсов, которые тебя затягивают",
+    "newPrompt": "Назови три нелепых предмета, которые подошли бы секретному НИИ из мема про черемшу.",
+    "baselineScore": 7,
+    "baselineDecision": "revise",
+    "baselineReason": "Жанры рилсов — повседневный медиапросмотр, не смешное мемное задание.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Медиалогия 14.12 и Афиша 16.12 подтверждают вымышленный советский НИИ и абсурдного зверя, не реальную историю. Быстро назови предметы, которые визуально образуют невероятную лабораторию, без опасных деталей или реальных экспериментов. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Медиалогия 14.12 и Афиша 16.12 подтверждают вымышленный советский НИИ и абсурдного зверя, не реальную историю. Быстро назови предметы, которые визуально образуют невероятную лабораторию, без опасных деталей или реальных экспериментов.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 9
+    },
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Medialogia Dec14 verifies fictional Cheremsha CGI animal; Afisha Dec16 confirms pseudo-Soviet institute context, not real lab.",
+    "reviewReason": "Current meme explicit, list unusual lab props under pressure. No dangerous experiments or factual claims; plausible funny spontaneous answers."
+  },
+  {
+    "id": "ordinary:truth:smart:a3e27c17dc8e9f2460f2",
+    "inventoryId": "ordinary:truth:smart:a3e27c17dc8e9f2460f2",
+    "sampleIndex": 22,
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Какое бесплатное приложение ты бы купил, даже если б оно стало платным?",
+    "after": "Какое приложение ты удалишь первым, если за каждое открытие с тебя начнут брать деньги?",
+    "beforePayload": "Какое бесплатное приложение ты бы купил, даже если б оно стало платным?",
+    "afterPayload": "Какое приложение ты удалишь первым, если за каждое открытие с тебя начнут брать деньги?",
+    "beforeDigest": "a3e27c17dc8e9f2460f235dc2aa89071b8de93fed96a937714a9a6201a25fbcb",
+    "afterDigest": "ec62f3a9da49dbe066a50f84145e95c2aa0a9e5d67c7d8b3f31d0bf068206daa",
+    "samplePromptDigest": "9a41697d7a091372cc428e3fe1666a2494cf1bb084467107785ba71f573e2fdd",
+    "oldPrompt": "Какое бесплатное приложение ты бы купил, даже если б оно стало платным?",
+    "newPrompt": "Какое приложение ты удалишь первым, если за каждое открытие с тебя начнут брать деньги?",
+    "baselineScore": 7.2,
+    "baselineDecision": "revise",
+    "baselineReason": "Тема полезна, но вопрос про покупку бесплатного приложения тавтологичен; больше опрос рынка, чем тусовка.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://trendys.io/catalog/entertainment",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Trendys 23.12 — цифровой быт и рутина; гипотетический технологический вопрос про привычки и расходы. Каждый выбирает и объясняет, не нужен реальный платёж или личные данные. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Trendys 23.12 — цифровой быт и рутина; гипотетический технологический вопрос про привычки и расходы. Каждый выбирает и объясняет, не нужен реальный платёж или личные данные.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 8.6,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Original tech dilemma, no actual payment.",
+    "reviewReason": "Modern app monetization thought experiment; personal preferences and explanations generate conversation without generic trivia."
+  },
+  {
+    "id": "ordinary:ranking:smart:78bda8efc9c41cd542ce",
+    "inventoryId": "ordinary:ranking:smart:78bda8efc9c41cd542ce",
+    "sampleIndex": 23,
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "V44 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Насколько ты доверишь ИИ выбор фильма?",
+    "after": "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?",
+    "beforePayload": "Насколько ты доверишь ИИ выбор фильма?",
+    "afterPayload": "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?",
+    "beforeDigest": "78bda8efc9c41cd542ce55a9fd741dff64b765c95d664d138b8b2a518ea21cfe",
+    "afterDigest": "bff9f0d56b1f76f75c45464ff0f61c5b1afd3519a625c70746a6b34e8490203c",
+    "samplePromptDigest": "35462c574bb7aed9dd4f1e93fd9817b65dd661f5dcf1fd4f8ddb6d25ed14524e",
+    "oldPrompt": "Насколько ты доверишь ИИ выбор фильма?",
+    "newPrompt": "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Современная технология, но слишком общий выбор без противоречия и ставки.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://media.halvacard.ru/life/liubov-po-tablice",
+        "https://www.businessinsider.com/young-people-use-spreadsheets-track-job-market-applications-dates-dating-2026-12",
+        "https://www.wavelength.zone/about"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Business Insider 13.12 — интервью пяти американских молодых взрослых о таблицах для работы/свиданий; Халва Медиа 22.12 пересказывает конкретные случаи. Оригинальная вымышленная ситуация, не заявляем российскую массовость и не копируем оценки участника. Аналитический инструмент в споре об отношениях, есть две стороны. Источники используются только для формы/контекста; вопрос оригинальный. Сторонние медиа, музыка, исходные банки не используются; не заявляем просмотр исходных TikTok/Reels или общероссийскую популярность по витрине."
+    },
+    "reason": "Business Insider 13.12 — интервью пяти американских молодых взрослых о таблицах для работы/свиданий; Халва Медиа 22.12 пересказывает конкретные случаи. Оригинальная вымышленная ситуация, не заявляем российскую массовость и не копируем оценки участника. Аналитический инструмент в споре об отношениях, есть две стороны.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewer": "independent editorial gate",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weightedScore": 9.0,
+    "decision": "pass",
+    "hardStop": null,
+    "independentSourceReview": "Halva Dec22 text reports dating spreadsheets, linked Business Insider Dec13 article accessible via link (direct opening failed); exact score-flirt scenario fictional, not RF ranking.",
+    "reviewReason": "Natural technical-social conflict with contrasting privacy/efficiency opinions; current context, excellent ranking prompt."
+  }
+]
