@@ -1,0 +1,233 @@
+// 10 authentic 2026 photographs, independently reviewed and rights-verified.
+import type {CaptionScene} from "./caption-visual-data.ts";
+export const captionScenesV26Extra:readonly CaptionScene[] = [
+  {
+    "id": "caption-photo-v26-cat",
+    "file": "media/v16/m-25197ac63895d8.webp",
+    "tag": "animals",
+    "alt": "Котёнок наклонил голову и удивлённо смотрит из-за двери.",
+    "prompts": {
+      "party": "Что пишет друг, когда зашёл «на пять минут», а там целая тусовка?",
+      "memes": "Подпись к фото: когда пришла зарплата, но это был аванс.",
+      "spicy": "Подпиши реакцию, когда после свидания пришло «ты мне как брат»."
+    },
+    "author": "NortheasternEditor",
+    "credit": "Domestic tabby shorthair kitten.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseName": "CC0",
+    "date": "2026-04-29 14:59:55",
+    "edit": "resized/converted to WebP",
+    "sha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+    "bytes": 51494,
+    "width": 600,
+    "height": 720,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-duckrace",
+    "file": "media/v16/m-e0482e96b8a1bf.webp",
+    "tag": "absurd",
+    "alt": "Сотни жёлтых игрушечных уток плывут по реке.",
+    "prompts": {
+      "party": "Подпиши старт гонки друзей к последнему свободному такси.",
+      "memes": "Напиши отчёт о самом массовом исходе из чата дома.",
+      "smart": "Придумай название стартапа, собравшего столько инвесторов."
+    },
+    "author": "Ji-Elle",
+    "credit": "Duck Race 2026-Saint-Dié-des-Vosges (6).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Duck_Race_2026-Saint-Di%C3%A9-des-Vosges_(6).jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "licenseName": "CC BY-SA 4.0",
+    "date": "2026-10-11 16:20:28",
+    "edit": "resized/converted to WebP",
+    "sha256": "e8760fb97331c8dcd766aab3e010f9a7bb6016f6eb1ce9731f00bab09a5c1f61",
+    "bytes": 60594,
+    "width": 720,
+    "height": 405,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-cybertruck",
+    "file": "media/v16/m-a9c02bbc83bfb9.webp",
+    "tag": "tech",
+    "alt": "Угловатый серебристый автомобиль на городской улице, вид сзади.",
+    "prompts": {
+      "party": "Подпиши такси, когда водитель обещал «серебристую легковушку».",
+      "memes": "Как подписать фото после того, как текстуры в игре не прогрузились?",
+      "smart": "Реклама машины, которую нарисовали за три клика."
+    },
+    "author": "Olgierd Rudak",
+    "credit": "Tesla Cybertruck Wrocław Poland (2026-12-19).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "licenseName": "CC BY-SA 4.0",
+    "date": "2026-12-19 13:35:08",
+    "edit": "crop to show vehicle, plate blurred, resized to WebP",
+    "sha256": "89c1e4b4b036e3bd6681cf5dc4fd51addce792c26508bbd12a16b37e046d448f",
+    "bytes": 96026,
+    "width": 720,
+    "height": 518,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-pumpkin",
+    "file": "media/v16/m-acde857dc7051b.webp",
+    "tag": "food",
+    "alt": "Высокая пирамида из оранжевых тыкв на выставке.",
+    "prompts": {
+      "party": "Что сказал друг после «да я чуть-чуть еды взял»?",
+      "memes": "Подпиши фото: скидка по акции «одну возьми, остальные сами».",
+      "smart": "Придумай объявление о продаже этого особняка."
+    },
+    "author": "Freak-Line-Community",
+    "credit": "Kürbisausstellung Weiterstadt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbisausstellung_Weiterstadt.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "licenseName": "CC BY-SA 4.0",
+    "date": "2026-10-17 10:08:53",
+    "edit": "resized/converted to WebP",
+    "sha256": "5e6e88c5f9cce5cb27ed46a45e3083ae6a8fb984d11924a2c44159edbbb13f61",
+    "bytes": 147312,
+    "width": 539,
+    "height": 720,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-robotfoot",
+    "file": "media/v16/m-2191da2a159b2a.webp",
+    "tag": "tech",
+    "alt": "Маленькие роботы на синем мини-футбольном поле.",
+    "prompts": {
+      "party": "Подпиши матч, когда все друзья пришли играть, но никто не хочет бегать.",
+      "memes": "Что напишут комментаторы к самому ленивому голу года?",
+      "smart": "Назови первую тактику команды, если контроллер сел."
+    },
+    "author": "Shixart1985",
+    "credit": "Children play with remote-controlled robots on a small soccer field.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "licenseName": "CC BY 2.0",
+    "date": "2026-05-20 12:05:56",
+    "edit": "resized/converted to WebP",
+    "sha256": "443d367209ab14c7115255e518b09d316aff3dca87af39fbfceb2dcbcf5353d2",
+    "bytes": 33166,
+    "width": 720,
+    "height": 479,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-camera",
+    "file": "media/v16/m-27aa0df312e3d9.webp",
+    "tag": "tech",
+    "alt": "Ряд камер и источников света направлен внутрь многокамерной установки.",
+    "prompts": {
+      "party": "Подпиши фото с вечеринки, когда договорились «без сторис».",
+      "memes": "Что пишет друг, когда попросили скинуть одно доказательство?",
+      "smart": "Как объяснить покупку этой камеры бухгалтерии?",
+      "spicy": "Подпиши фото: когда краш потребовал доказать, что ты ночевал дома."
+    },
+    "author": "Tessa Bury",
+    "credit": "Scan the Wild Camera Array.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "licenseName": "CC BY 4.0",
+    "date": "2026-07-17 20:51:24",
+    "edit": "resized and converted to WebP",
+    "sha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+    "bytes": 50584,
+    "width": 514,
+    "height": 720,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-plaksik",
+    "file": "media/v16/m-d0aa51eeb2f117.webp",
+    "tag": "animals",
+    "alt": "Белая морская свинка с забавной причёской сидит рядом с кормушкой.",
+    "prompts": {
+      "party": "Что сказал друг, который сам подстригся перед тусовкой?",
+      "memes": "Придумай подпись к фото нового барбера: «первый день, не судите».",
+      "spicy": "Как объяснить крашу эту причёску перед первым свиданием?"
+    },
+    "author": "ArtemisiaGentileschiFan",
+    "credit": "Guinea pig with a tonsure.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Guinea_pig_with_a_tonsure.jpg",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseName": "CC0",
+    "date": "2026-03-21 10:04:42",
+    "edit": "resized/converted to WebP",
+    "sha256": "9abe25db926bb0bc58f197050e3e7895afb045a61ee7b46dc2cfcb31576dfd36",
+    "bytes": 117618,
+    "width": 720,
+    "height": 540,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-strawberry-skewer",
+    "file": "media/v16/m-cd4e1f9ffb7c15.webp",
+    "tag": "food",
+    "alt": "Клубника в густом шоколаде на шпажке, очень необычной формы.",
+    "prompts": {
+      "party": "Подпиши отзыв: «заказал десерт по красивой картинке».",
+      "memes": "Назови это блюдо в жутко дорогом ресторане.",
+      "spicy": "Что написал крашу, когда принесли такой десерт на свидании?"
+    },
+    "author": "Sannidhishetty",
+    "credit": "Chocolate-Covered Strawberry Skewer.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate-Covered_Strawberry_Skewer.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "licenseName": "CC BY-SA 4.0",
+    "date": "2026-11-14",
+    "edit": "resized/converted to WebP",
+    "sha256": "214e9b966ff45051b9058324cc90ad37ff7653e78c0e0c707a7f66279078cf14",
+    "bytes": 29982,
+    "width": 503,
+    "height": 720,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-christmasdiy",
+    "file": "media/v16/m-8e8fc7b16f2d1b.webp",
+    "tag": "holiday",
+    "alt": "Самодельное новогоднее украшение из подручных материалов на столе.",
+    "prompts": {
+      "holiday": "Напиши маме, почему эта ёлка стоила ровно ноль рублей."
+    },
+    "author": "Thomas Bresson",
+    "credit": "2026-12-02 09-37-54 CreationDIYNoel.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "licenseName": "CC BY 4.0",
+    "date": "2026-12-02 09:37:54",
+    "edit": "resized and converted to WebP",
+    "sha256": "8e8fc7b16f2d1b2a5a6f8c5af2420456fa5edcdc9f93d7321c15c577da59816a",
+    "bytes": 35704,
+    "width": 480,
+    "height": 720,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  {
+    "id": "caption-photo-v26-lemur",
+    "file": "media/v16/m-ed78d0739c2364.webp",
+    "tag": "animals",
+    "alt": "Крупный план лемура с яркими оранжевыми глазами и напряжённым взглядом.",
+    "prompts": {
+      "party": "Что пишешь другу, увидев, кто опять поставил свою песню?",
+      "memes": "Подпиши взгляд: «я не душнила» — и человек открыл презентацию.",
+      "spicy": "Реакция на «да я бывшей просто лайк поставил»."
+    },
+    "author": "Willem327",
+    "credit": "Ring-tailed Lemur 826.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ring-tailed_Lemur_826.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "licenseName": "CC BY 4.0",
+    "date": "2026-08-02 14:21:16",
+    "edit": "resized and converted to WebP",
+    "sha256": "ed78d0739c236423ebefbc5c6aa5304a16e80974ae466a9a1aa4dc9aaa2e7435",
+    "bytes": 65240,
+    "width": 720,
+    "height": 405,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  }
+];
