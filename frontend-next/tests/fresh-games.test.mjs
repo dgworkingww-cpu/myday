@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "../src/games/editorial-stock-v31.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v33.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';

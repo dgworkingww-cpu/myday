@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=memes28";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=editorial29";
 export const TUSNYA_NEWS = {
- version: "Мемы без душноты · 28",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/bc06225b44973862b64e0e2c094f5b17a1b67098/frontend-next/public/tusnya/news/memes-v28.jpg",
- caption: "🔥 ТУСНЯ — МЕМЫ БЕЗ ДУШНОТЫ!\n\n• 89 переработанных локальных карточек прошли отдельную редакторскую проверку; новые слабые варианты не попали в выпуск. Ещё 11 онлайн-карточек обновлены.\n• В Свояке 39 проверенных замен и 5 оригинальных рисованных ребусов. Мемные темы опираются на реальные источники 2026 года. Ребусы — отдельный авторский формат, не вирусные ролики. Всего 932 вопроса и 490 уникальных медиа.\n• Темы удобнее выбирать с телефона, предпочтения вопросов можно сбросить отдельно от игры.\n• Подключение ТВ по обновлённой ссылке исправлено.\n\nВремя проверить на своей тусовке!"
+ version: "Без скучных вопросов · 29",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/691c5ffe912632e47f6247bbd9730cae811b3a01/frontend-next/public/tusnya/news/editorial-v29.jpg",
+ caption: "🔥 ТУСНЯ — БЕЗ СКУЧНЫХ ВОПРОСОВ!\n\n• 41 локальная карточка прошла независимую редактуру, ещё 6 онлайн обновлены. В «Ответь неправильно» больше коротких открытых вопросов, без готового смешного ответа.\n• 20 проверенных замен в Свояке: три целые темы по интернет-мемам осени и декабря 2026 года, плюс пять отдельных вопросов. Факты и ответы сверены с источниками.\n• Уточнено отображение доступных тем по периоду; не подмешиваем старый мем в свежую подборку. Всего 932 вопроса и 490 уникальных медиа.\n\nСледующая партия — после независимой проверки. Играйте с друзьями!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

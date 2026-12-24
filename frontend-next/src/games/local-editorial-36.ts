@@ -1,0 +1,18 @@
+import {catalog35,contexts35,archiveThemes35,recencyThemes35,quota35For20} from "./local-editorial-35.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {reservedQualityThemes36,revisedQuality36,qualityContexts36} from "./local-quality-36.ts";
+export type {Context24};
+export const catalog36={...Object.fromEntries(Object.entries(catalog35).filter(([n])=>!reservedQualityThemes36.includes(n))),...revisedQuality36};
+export const contexts36:Record<string,Context24>={...Object.fromEntries(Object.entries(contexts35).filter(([n])=>!reservedQualityThemes36.includes(n))),...qualityContexts36};
+export const archiveThemes36=archiveThemes35.filter(n=>Object.hasOwn(catalog36,n));
+export const recencyThemes36=Object.fromEntries(Object.entries(recencyThemes35).filter(([n])=>Object.hasOwn(catalog36,n)));
+export const choices36=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts36).filter(n=>archiveThemes36.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts36[n]!=="adult"&&contexts36[n]!=="holiday":contexts36[n]===context);
+export const themeCounts36=Object.fromEntries(Object.entries(catalog36).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme36=(name:string)=>catalog36[name]?.some(({q})=>!!q.photo||!!q.media)??false;
+const inBucket=(b:string)=>choices36("memes").filter(n=>recencyThemes36[n]===b);
+const bucketCount=(b:string)=>inBucket(b).reduce((sum,n)=>sum+themeCounts36[n],0);
+export const registryCounts36={fresh14:bucketCount("fresh14"),recent30:bucketCount("recent30"),quarter26:bucketCount("quarter26"),year26:bucketCount("year26"),year25:archiveThemes36.filter(n=>recencyThemes36[n]==="year25").reduce((sum,n)=>sum+themeCounts36[n],0),legend:archiveThemes36.filter(n=>recencyThemes36[n]==="legend").reduce((sum,n)=>sum+themeCounts36[n],0)};
+const quotas=quota35For20.quotas;
+const available={fresh14:registryCounts36.fresh14,recent30:registryCounts36.recent30,quarter26:registryCounts36.quarter26,year26:registryCounts36.year26};
+const missing={fresh14:Math.max(0,quotas.fresh14-available.fresh14),recent30:Math.max(0,quotas.recent30-available.recent30),quarter26:Math.max(0,quotas.quarter26-available.quarter26),year26:Math.max(0,quotas.year26-available.year26)};
+export const quota36For20={quotas,available,missing,ok:Object.values(missing).every(n=>n===0)};
