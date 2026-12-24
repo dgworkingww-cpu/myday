@@ -1,12 +1,11 @@
-import {holidayDecks} from "./holiday-data.ts";
-import {flagGroups,syncGroups} from "./fresh-data.ts";
-import {imposterGroups} from "./trending-data.ts";
+import {freshDeck,flagGroups,syncGroups} from "./fresh-data.ts";
+import {trendingDeck,imposterGroups} from "./trending-data.ts";
 import {moodPrompts,moodSpyPlaces} from "./party-data.ts";
 export type PartyOnlineGame="flag"|"sync"|"who"|"spy"|"imposter";
 export type OnlineMood="party"|"memes"|"smart"|"spicy"|"mix"|"holiday";
 export type PartyPhase="lobby"|"discuss"|"vote"|"reveal"|"closed";
 export type PartyRoom={
- code:string;game:PartyOnlineGame;phase:PartyPhase;rev:number;me:number;host:number;
+ code:string;game:PartyOnlineGame;phase:PartyPhase;rev:number;me:number;host:number;bankRevision?:15;
  players:{seat:number;name:string;points:number;ready:boolean;own:boolean}[];
  round:number;total:number;finished?:boolean;max:number;mood:OnlineMood;now?:number;
  prompt?:string;choices?:string[];ownVote?:number|null;voted?:number;
@@ -31,7 +30,7 @@ export function canReveal(room:PartyRoom,now:number){
 
 // The current online revision is generated from exactly these local decks.
 export function partyMoodCount(game:PartyOnlineGame,mood:OnlineMood){
- const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups};
- const cards=mood==="holiday"?holidayDecks[game]:game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>groups[game][m as "party"|"memes"|"smart"] as readonly unknown[]):groups[game][mood];
+ const keep=()=>.999999;
+ const cards=game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):game==="imposter"?trendingDeck(imposterGroups,mood,keep):game==="flag"?freshDeck(flagGroups,mood,keep):freshDeck(syncGroups,mood,keep);
  return new Set((cards as readonly unknown[]).map(x=>JSON.stringify(x))).size;
 }

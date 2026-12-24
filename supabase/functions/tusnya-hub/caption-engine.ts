@@ -1,7 +1,8 @@
+import {currentPhoto,resetVisual,visualDeck,visualProjection,visualWaitMs,type VisualState} from "./caption-visual-engine.ts";
 import {captionBank} from "./caption-bank.ts";
 export type CaptionMood=keyof typeof captionBank|"mix";
 export type CaptionEntry={id:string;seat:string;text:string};
-export type CaptionRound={version:1;mood:CaptionMood;seats:string[];prompts:string[];round:number;total:number;phase:"submit"|"vote"|"reveal";deadline:number|null;submissions:Record<string,string|null>;entries:CaptionEntry[];votes:Record<string,string|null>;points:Record<string,number>;counts?:Record<string,number>;winners?:string[]};
+export type CaptionRound={version:1;mood:CaptionMood;seats:string[];prompts:string[];round:number;total:number;phase:"submit"|"vote"|"reveal";deadline:number|null;submissions:Record<string,string|null>;entries:CaptionEntry[];votes:Record<string,string|null>;points:Record<string,number>;counts?:Record<string,number>;winners?:string[];visual?:VisualState};
 export class CaptionError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
 const fail=(code:string,message:string,status=409):never=>{throw new CaptionError(code,message,status);};
 const has=(x:object,k:string)=>Object.hasOwn(x,k);
@@ -19,6 +20,12 @@ export function createCaption(seats:string[],mood:CaptionMood,total:number,now:n
  return{version:1,mood,seats:[...seats],prompts,round:1,total,phase:"submit",deadline:now+captionDeadline.submit,submissions:{},entries:[],votes:{},points:Object.fromEntries(seats.map(s=>[s,0]))};
 }
 export function cleanCaption(v:unknown){if(typeof v!=="string")return fail("BAD_INPUT","Напиши подпись или нажми «Пропустить».",400);const text=v.normalize("NFC").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/gu," ").trim();if(!text||[...text].length>160)return fail("BAD_INPUT","Подпись должна содержать 1–160 символов.",400);return text;}
+export function createVisualCaption(seats:string[],mood:CaptionMood,total:number,now:number,rng=Math.random):CaptionRound{
+ const r=createCaption(seats,mood,total,now,rng);
+ const deck=visualDeck(mood,total,rng);if(deck.length!==total)return fail("BAD_INPUT","Для этой категории недостаточно фотографий. Выбери меньше раундов.",400);
+ r.prompts=deck.map(x=>x.prompt);r.visual={ids:deck.map(x=>x.scene.id),ready:{},loadDeadline:now+visualWaitMs};r.deadline=null;return r;
+}
+function skipVisual(r:CaptionRound){r.visual!.skipped=true;r.visual!.loadDeadline=null;r.entries=[];r.submissions={};r.votes={};reveal(r);return r;}
 function reveal(r:CaptionRound){
  const counts=Object.fromEntries(r.entries.map(e=>[e.id,0]));for(const v of Object.values(r.votes))if(v!==null&&has(counts,v))counts[v]++;
  const max=Math.max(0,...Object.values(counts));r.counts=counts;r.winners=max>0?r.entries.filter(e=>counts[e.id]===max).map(e=>e.id):[];
@@ -28,6 +35,7 @@ function reveal(r:CaptionRound){
 }
 export function advanceCaption(old:CaptionRound,now:number,rng=Math.random):CaptionRound{
  if(old.phase==="reveal")return old;
+ if(old.visual?.loadDeadline!=null)return now>=old.visual.loadDeadline?skipVisual(structuredClone(old)):old;
  const done=old.phase==="submit"?Object.keys(old.submissions).length===old.seats.length:Object.keys(old.votes).length===old.seats.length;
  if(!done&&(old.deadline===null||now<old.deadline))return old;
  const r=structuredClone(old);
@@ -43,8 +51,22 @@ export function moveCaption(old:CaptionRound,seat:string,action:string,value:unk
  if(!old.seats.includes(seat))return fail("OBSERVER_ONLY","Зритель не играет.",403);
  if(action==="captionNext"){
   if(old.phase!=="reveal"||old.round>=old.total)return fail("BAD_PHASE","Раунд или матч ещё не завершён.");
-  const r=structuredClone(old);r.round++;r.phase="submit";r.deadline=now+captionDeadline.submit;r.submissions={};r.entries=[];r.votes={};delete r.counts;delete r.winners;return r;
+  const r=structuredClone(old);r.round++;r.phase="submit";r.deadline=now+captionDeadline.submit;r.submissions={};r.entries=[];r.votes={};delete r.counts;delete r.winners;resetVisual(r,now);return r;
  }
+ if(old.visual&&old.phase!=="reveal"&&action==="captionMediaSkip"){
+  if(old.visual.loadDeadline===null||!Object.values(old.visual.ready).includes(false))return fail("BAD_PHASE","Пропуск доступен при ошибке загрузки.");return skipVisual(structuredClone(old));
+ }
+ if(old.visual&&old.phase!=="reveal"&&action==="captionMediaReady"){
+  if(old.visual.loadDeadline!==null&&now>=old.visual.loadDeadline)return fail("TIMEOUT","Время загрузки вышло.");
+  if(old.deadline!==null&&now>=old.deadline)return fail("TIMEOUT","Время раунда вышло.");
+  if(typeof value!=="object"||value===null||!("photo" in value)||value.photo!==currentPhoto(old)?.id||!("ready" in value)||typeof value.ready!=="boolean")return fail("BAD_INPUT","Некорректный статус фотографии.",400);
+  if(old.visual.ready[seat]===value.ready)return old;
+  const r=structuredClone(old);r.visual!.ready[seat]=value.ready;
+  if(r.seats.every(s=>r.visual!.ready[s]===true)){r.visual!.loadDeadline=null;r.deadline=now+(r.phase==="submit"?captionDeadline.submit:captionDeadline.vote);}
+  else if(r.visual!.loadDeadline===null){r.visual!.loadDeadline=now+visualWaitMs;r.deadline=null;}
+  return r;
+ }
+ if(old.visual?.loadDeadline!=null)return fail("MEDIA_WAIT","Ждём загрузку фото у всех игроков.");
  if(old.deadline!==null&&now>=old.deadline)return fail("TIMEOUT","Время раунда вышло.");
  if(action==="captionSubmit"){
   if(old.phase!=="submit")return fail("BAD_PHASE","Приём подписей завершён.");
@@ -69,5 +91,5 @@ export function captionView(r:CaptionRound,seat:string|undefined,match:number){
  return{match,game:"caption" as const,mood:r.mood,round:r.round,total:r.total,phase:r.phase,deadline:r.deadline,prompt:r.prompts[r.round-1],submitted:Object.keys(r.submissions).length,voted:Object.keys(r.votes).length,
   ownSubmitted:own?has(r.submissions,own):undefined,ownText:own&&r.phase==="submit"?r.submissions[own]:undefined,ownVoted:own?has(r.votes,own):undefined,
   entries:show?r.entries.map(e=>({id:e.id,text:e.text,own:r.phase==="vote"&&own?e.seat===own:undefined,votes:r.phase==="reveal"?r.counts?.[e.id]:undefined,winner:r.phase==="reveal"?r.winners?.includes(e.id):undefined})):undefined,
-  scores:r.phase==="reveal"?r.seats.map(s=>({seat:s,points:r.points[s]})):undefined,finished:r.phase==="reveal"&&r.round===r.total};
+  scores:r.phase==="reveal"?r.seats.map(s=>({seat:s,points:r.points[s]})):undefined,finished:r.phase==="reveal"&&r.round===r.total,...(r.visual?{visual:visualProjection(r,own)}:{})};
 }

@@ -1,3 +1,5 @@
+import {quickDeck,recordQuickSeen} from "./quick-deck-history";
+import {quickPairKey} from "./quick-pair-key";
 import {markGameLaunched,tusnyaGameArt} from "./catalog-preferences";
 import {rosterForGame,saveCompany,nextPlayerName,normalizeCompany} from "./sessionRoster";
 import {useEffect,useRef,useState,type ReactNode} from "react";
@@ -45,21 +47,21 @@ function Players({names,setNames}:{names:string[];setNames:(s:string[])=>void}){
 function ScoreList({names,scores,mode="points"}:{names:string[];scores:number[];mode?:"points"|"votes"}){
  const max=Math.max(0,...scores);return <div className="tg-score-list tg-rank-list" aria-label={mode==="votes"?"Подозрения: голоса":"Табло очков"}>{names.map((name,i)=>({name,points:scores[i]??0,index:i})).sort((a,b)=>b.points-a.points).map((p,_i,list)=><div key={p.name} data-leading={mode==="points"&&max>0&&p.points===max}><span className="tg-rank">{list.findIndex(x=>x.points===p.points)+1}</span><PlayerToken name={p.name} index={p.index} status={mode==="points"&&max>0&&p.points===max?"Лидер":undefined}/><strong className="tg-score-amount">{p.points}<small>{mode==="votes"?countWord(p.points,"голос","голоса","голосов"):countWord(p.points,"балл","балла","баллов")}</small></strong></div>)}</div>;
 }
-function useQueue<T>(bank:Record<Exclude<TrendingMood,"mix"|"holiday">,readonly T[]>,mood:TrendingMood){
+function useQueue<T>(game:TrendingGame,bank:Record<Exclude<TrendingMood,"mix"|"holiday">,readonly T[]>,mood:TrendingMood,key:(item:T)=>string){
  const queue=useRef<T[]>([]),last=useRef<T|undefined>(undefined),previousMood=useRef(mood);
  return ()=>{
   if(previousMood.current!==mood){queue.current=[];last.current=undefined;previousMood.current=mood;}
-  if(!queue.current.length){queue.current=trendingDeck(bank,mood);if(queue.current.length>1&&queue.current[0]===last.current)[queue.current[0],queue.current[1]]=[queue.current[1],queue.current[0]];}
+  if(!queue.current.length){queue.current=quickDeck(game,trendingDeck(bank,mood),key);if(queue.current.length>1&&last.current!==undefined&&key(queue.current[0])===key(last.current))[queue.current[0],queue.current[1]]=[queue.current[1],queue.current[0]];}
   return last.current=queue.current.shift()!;
  }
 }
 type GameProps={names:string[];mood:TrendingMood;start:()=>void;end:()=>void;returnSetup:()=>void;topics?:readonly TopicCard[]};
 function Imposter({names,mood,start,end,returnSetup,topics}:GameProps){
  type Phase="handoff"|"secret"|"talk"|"vote-handoff"|"vote"|"result";
- const nextPair=useQueue<ImposterPair>(imposterGroups,mood);
+ const nextPair=useQueue<ImposterPair>("imposter",imposterGroups,mood,quickPairKey);
  const [deal,setDeal]=useState(()=>dealImposter(topics?.[0]?.pair??nextPair(),names.length)),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[votes,setVotes]=useState<number[]>([]);
  const [speakers,setSpeakers]=useState(0);
- useEffect(()=>{if(phase==="secret"&&topics?.[0])recordTopicSeen("imposter",topics[0].id);},[phase,topics]);
+ useEffect(()=>{if(phase==="secret"&&topics?.[0])recordTopicSeen("imposter",topics[0].id);if(phase==="talk")recordQuickSeen("imposter",quickPairKey([deal.word,deal.other]));},[phase,topics,deal]);
  function replay(){if(topics){returnSetup();return;}setDeal(dealImposter(nextPair(),names.length));setSeat(0);setVotes([]);setSpeakers(0);setPhase("handoff");start();}
  function record(v:number){const next=[...votes,v];setVotes(next);if(seat+1===names.length){setPhase("result");end();}else{setSeat(seat+1);setPhase("vote-handoff");}}
  const result=imposterResult(votes,deal.spy,names.length);
@@ -73,9 +75,9 @@ function Imposter({names,mood,start,end,returnSetup,topics}:GameProps){
 function Phone({names,mood,start,end,returnSetup,topics}:GameProps){
  const [mode,setMode]=useState<"choose"|"text"|"draw">(topics?"text":"choose");
  type Phase="handoff"|"read"|"write"|"result";
- const nextPhrase=useQueue(phoneGroups,mood);
+ const nextPhrase=useQueue("phone",phoneGroups,mood,x=>x);
  const [chain,setChain]=useState(()=>[topics?.[0]?.prompt??nextPhrase()]),[seat,setSeat]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[text,setText]=useState("");
- useEffect(()=>{if(mode==="text"&&phase==="read"&&seat===0&&topics?.[0])recordTopicSeen("phone",topics[0].id);},[mode,phase,seat,topics]);
+ useEffect(()=>{if(mode==="text"&&phase==="read"&&seat===0){if(topics?.[0])recordTopicSeen("phone",topics[0].id);if(chain[0])recordQuickSeen("phone",chain[0]);}},[mode,phase,seat,topics,chain]);
  if(mode==="choose")return <Stage label="ФОРМАТ ЦЕПОЧКИ" title="Как будем передавать?" detail="Классика — фразы по памяти. Рисованная — каждый следующий видит только предыдущий шаг."><Btn onClick={()=>setMode("text")}>По памяти</Btn><Btn secondary onClick={()=>setMode("draw")}>Рисунок и догадка</Btn></Stage>;
  if(mode==="draw")return <DrawTelephone names={names} nextPhrase={nextPhrase} onReplay={start} onFinish={end} onReturn={()=>{setMode("choose");start();}}/>;
  const replay=()=>{if(topics){returnSetup();return;}setChain([nextPhrase()]);setSeat(0);setText("");setPhase("handoff");start();};
@@ -87,14 +89,14 @@ function Phone({names,mood,start,end,returnSetup,topics}:GameProps){
 }
 function Wrong({names,mood,start,end,returnSetup,topics}:GameProps){
  type Phase="rules"|"handoff"|"play"|"round-result"|"result";
- const draw=useQueue<WrongCard>(wrongGroups,mood);
+ const draw=useQueue<WrongCard>("wrong",wrongGroups,mood,c=>c[0]);
  const [duration,setDuration]=useState(20),[rounds,setRounds]=useState(1),[turn,setTurn]=useState(0),[phase,setPhase]=useState<Phase>("rules");
  const [card,setCard]=useState<WrongCard|null>(null),[scores,setScores]=useState(()=>names.map(()=>0)),[turnScore,setTurnScore]=useState(0);
  const [deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[feedback,setFeedback]=useState<{kind:"hit"|"miss"|"skip";number:number}|null>(null),[questionSerial,setQuestionSerial]=useState(0);
  const seat=turn%names.length, total=topics?names.length:rounds*names.length, perSeat=topics?topics.length/names.length:0;
  const [topicIndex,setTopicIndex]=useState(0);
  const asWrong=(c:TopicCard):WrongCard=>[c.prompt,c.answer!];
- useEffect(()=>{if(phase==="play"&&topics?.[topicIndex])recordTopicSeen("wrong",topics[topicIndex].id);},[phase,topics,topicIndex]);
+ useEffect(()=>{if(phase==="play"){if(topics?.[topicIndex])recordTopicSeen("wrong",topics[topicIndex].id);if(card)recordQuickSeen("wrong",card[0]);}},[phase,topics,topicIndex,card]);
  const lastJudge=useRef(0);const roundRef=useRef(0);
  useEffect(()=>{if(deadline===null)return;const tick=()=>{const leftMs=deadline-Date.now();setLeft(Math.max(0,Math.ceil(leftMs/1000)));if(leftMs<=0){setDeadline(null);setPhase("round-result");}};tick();const id=window.setInterval(tick,100);document.addEventListener("visibilitychange",tick);return()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);};},[deadline]);
  const reset=()=>{if(topics){returnSetup();return;}setScores(names.map(()=>0));setTurn(0);setTurnScore(0);setDeadline(null);setCard(null);setFeedback(null);setQuestionSerial(0);setPhase("rules");start();};

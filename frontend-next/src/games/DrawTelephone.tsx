@@ -1,3 +1,4 @@
+import {recordQuickSeen} from "./quick-deck-history";
 import {useEffect,useRef,useState,type PointerEvent} from "react";
 import {appendTelephone,constrainPoint,inputFor,type ChainItem,type Stroke} from "./telephone-chain";
 import "./draw-telephone.css";
@@ -13,6 +14,7 @@ export default function DrawTelephone({names,nextPhrase,onReplay,onFinish,onRetu
  const [seat,setSeat]=useState(0),[phase,setPhase]=useState<"settings"|"handoff"|"play"|"result">("settings"),[duration,setDuration]=useState(45),[deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[strokes,setStrokes]=useState<Stroke[]>([]),[text,setText]=useState(""),[reveal,setReveal]=useState(1);
  const pointer=useRef<number|null>(null);const commitLock=useRef(false);
  const expected=inputFor(seat),previous=chain[chain.length-1];
+ useEffect(()=>{if(phase==="play"&&seat===0&&chain[0]?.kind==="text")recordQuickSeen("phone",chain[0].text);},[phase,seat,chain]);
  function submit(pass=false){
   if(commitLock.current||phase!=="play")return;
   const item:ChainItem=pass?{kind:"pass",expected}:expected==="draw"?{kind:"draw",strokes}:{kind:"text",text};
