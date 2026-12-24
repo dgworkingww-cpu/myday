@@ -21,4 +21,4 @@ export function createTopicCatalogLoader(loaders:{local:()=>Promise<readonly Top
  }
  return {peek,load};
 }
-export const topicCatalog=createTopicCatalogLoader({local:()=>import("./local-topic-v16.ts").then(m=>m.LOCAL_TOPIC_V16),never:()=>import("./never-topic-v15.ts").then(m=>m.NEVER_TOPIC_V15)});
+export const topicCatalog=createTopicCatalogLoader({local:()=>import("./local-topic-v20.ts").then(m=>m.LOCAL_TOPIC_V20),never:()=>import("./never-topic-v20.ts").then(m=>m.NEVER_TOPIC_V20)});

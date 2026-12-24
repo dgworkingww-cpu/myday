@@ -5,9 +5,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
-DIST=(ROOT/'frontend-next/dist').resolve()
+DIST=Path(os.environ.get('TUSNYA_DIST',str(ROOT/'frontend-next/dist'))).resolve()
 BASE=Path(os.environ['TUSNYA_BASELINE_DIST']).resolve()
-data=json.loads(subprocess.check_output(['node','--experimental-strip-types','--input-type=module','-e',"""import {NEVER_TOPIC_V15 as n} from './frontend-next/src/games/never-topic-v15.ts';import {TOPICS} from './frontend-next/src/games/topics-v15/party-topic-engine.ts';let safe=n.filter(c=>!c.adult&&c.intensity<=3),topic=safe[0].topics[0],cards=safe.filter(c=>c.topics.includes(topic));if(cards.length<2)throw Error('fixture needs >=2');console.log(JSON.stringify({topic,label:TOPICS[topic].label,group:TOPICS[topic].group,cards,history:[cards[0].id]}));"""],cwd=ROOT))
+data=json.loads(subprocess.check_output(['node','--experimental-strip-types','--input-type=module','-e',"""import {NEVER_TOPIC_V20 as n} from './frontend-next/src/games/never-topic-v20.ts';import {TOPICS} from './frontend-next/src/games/topics-v15/party-topic-engine.ts';let safe=n.filter(c=>!c.adult&&c.intensity<=3),topic=safe[0].topics[0],cards=safe.filter(c=>c.topics.includes(topic));if(cards.length<2)throw Error('fixture needs >=2');console.log(JSON.stringify({topic,label:TOPICS[topic].label,group:TOPICS[topic].group,cards,history:[cards[0].id]}));"""],cwd=ROOT))
 URL='https://tusnya.test/myday/next/tusnya.html'
 
 def make(b,width,root,fail=False):
@@ -22,7 +22,7 @@ def make(b,width,root,fail=False):
    if f.is_file() and root in f.parents:
     if f.suffix=='.js':
      calls.append(f.name)
-     if blocked['lazy'] and ('never-topic-v15-' in f.name or 'local-topic-v16-' in f.name):return r.abort('failed')
+     if blocked['lazy'] and ('never-topic-v20-' in f.name or 'local-topic-v20-' in f.name):return r.abort('failed')
     return r.fulfill(path=f)
   return r.abort()
  p.route('**/*',route);p.on('pageerror',lambda e:errors.append(str(e)))
@@ -39,16 +39,17 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
  for w in [320,390]:
   c,p,calls,errors,_=make(b,w,BASE);old=report(BASE,calls);assert not errors,errors;c.close()
-  c,p,calls,errors,blocked=make(b,w,DIST);new=report(DIST,calls);assert not any('topic-v1' in x for x in calls),calls
-  assert new['raw']<old['raw']-600000 and new['gzip_estimate']<old['gzip_estimate']-90000,(old,new)
+  c,p,calls,errors,blocked=make(b,w,DIST);new=report(DIST,calls);assert not any(('topic-v1' in x or 'topic-v20' in x) for x in calls),calls
+  # V20 keeps V19 lazy architecture; more game/quiz code is expected, new local banks must not enter cold startup.
+  assert new['raw']<=old['raw']+250000 and new['gzip_estimate']<=old['gzip_estimate']+70000,(old,new)
   print(w,'cold JS',json.dumps({'baseline':old,'lazy':new}),flush=True)
   p.locator('.tusnya-game-tile[data-game="never"]').click();btn(p,'Конструктор тем · пилот').click();expect(btn(p,'Начать с моими темами')).to_be_visible()
-  assert sum('never-topic-v15-' in x for x in calls)==1 and not any('local-topic-v16-' in x for x in calls),calls
+  assert sum('never-topic-v20-' in x for x in calls)==1 and not any('local-topic-v20-' in x for x in calls),calls
   expect(btn(p,'Сохранённые темы')).to_be_visible();btn(p,'Сохранённые темы').click();expect(p.locator('.tc-ready p[role=status]')).to_contain_text(f'{len(data["cards"])-1} доступно');expect(p.locator('.tc-ready p[role=status]')).to_contain_text('1 уже видели')
   btn(p,'Вернуться к обычной колоде').click();c.set_offline(True);blocked['lazy']=True
   btn(p,'Конструктор тем · пилот').click();expect(btn(p,'Сохранённые темы')).to_be_visible();btn(p,'Сохранённые темы').click();expect(p.locator('.tc-ready p[role=status]')).to_contain_text('1 уже видели');expect(btn(p,'Начать с моими темами')).to_be_enabled();btn(p,'Начать с моими темами').click()
   shown=p.locator('.pg-stage h2').inner_text();assert any(x['prompt'] in shown for x in data['cards'][1:]),shown;assert data['cards'][0]['prompt'] not in shown
-  assert sum('never-topic-v15-' in x for x in calls)==1;assert not errors,errors;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');print(w,'strict saved preset/history, cached offline launch PASS',flush=True);c.close()
+  assert sum('never-topic-v20-' in x for x in calls)==1;assert not errors,errors;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');print(w,'strict saved preset/history, cached offline launch PASS',flush=True);c.close()
   c,p,calls,errors,blocked=make(b,w,DIST,True);p.locator('.tusnya-game-tile[data-game="never"]').click();btn(p,'Конструктор тем · пилот').click();expect(p.get_by_role('alert')).to_contain_text('Не удалось загрузить колоду');expect(btn(p,'Начать с моими темами')).to_have_count(0);expect(btn(p,'Повторить загрузку')).to_be_visible();expect(btn(p,'Перезагрузить приложение')).to_be_visible();btn(p,'Вернуться к обычной колоде').click();btn(p,'Начать').click();expect(p.locator('.pg-stage h2')).to_contain_text('Я никогда не');assert not errors,errors;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');print(w,'cold lazy network failure shows error, no fallback in strict, normal deck explicitly starts PASS',flush=True);c.close()
-  c,p,calls,errors,_=make(b,w,DIST);p.locator('.tusnya-game-tile[data-game="auction"]').click();btn(p,'Конструктор тем · пилот').click();expect(btn(p,'Начать с моими темами')).to_be_visible();assert sum('local-topic-v16-' in x for x in calls)==1 and not any('never-topic-v15-' in x for x in calls),calls;btn(p,'Начать с моими темами').click();expect(p.locator('.np-card h2')).to_be_visible();assert not errors,errors;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');print(w,'general bank requested only by local constructor, actual auction startup PASS',flush=True);c.close()
+  c,p,calls,errors,_=make(b,w,DIST);p.locator('.tusnya-game-tile[data-game="auction"]').click();btn(p,'Конструктор тем · пилот').click();expect(btn(p,'Начать с моими темами')).to_be_visible();assert sum('local-topic-v20-' in x for x in calls)==1 and not any('never-topic-v20-' in x for x in calls),calls;btn(p,'Начать с моими темами').click();expect(p.locator('.np-card h2')).to_be_visible();assert not errors,errors;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1');print(w,'general bank requested only by local constructor, actual auction startup PASS',flush=True);c.close()
  b.close()

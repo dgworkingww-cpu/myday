@@ -1,15 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createTopicCatalogLoader,topicCatalog} from '../src/games/lazy-topic-catalog.ts';
-import {LOCAL_TOPIC_V16} from '../src/games/local-topic-v16.ts';
-import {NEVER_TOPIC_V15} from '../src/games/never-topic-v15.ts';
+import {LOCAL_TOPIC_V20} from '../src/games/local-topic-v20.ts';
+import {NEVER_TOPIC_V20} from '../src/games/never-topic-v20.ts';
 import {GAME_IDS,selectTopicDeck} from '../src/games/topics-v15/party-topic-engine.ts';
 
 test('lazy bank exactly preserves every published ID, payload, and strict per-game selection',async()=>{
- const old=[...LOCAL_TOPIC_V16,...NEVER_TOPIC_V15];assert.equal(new Set(old.map(c=>c.id)).size,2175);
+ const old=[...LOCAL_TOPIC_V20,...NEVER_TOPIC_V20];assert.equal(new Set(old.map(c=>c.id)).size,2636);
  const collected=[];
  for(const game of GAME_IDS.filter(x=>x!=='svoyak')){
-  const actual=await topicCatalog.load(game),expected=game==='never'?NEVER_TOPIC_V15:LOCAL_TOPIC_V16;
+  const actual=await topicCatalog.load(game),expected=game==='never'?NEVER_TOPIC_V20:LOCAL_TOPIC_V20;
   assert.deepEqual(actual.filter(c=>c.game===game),expected.filter(c=>c.game===game));collected.push(...actual.filter(c=>c.game===game));
   const wanted=expected.find(c=>c.game===game&&!c.adult&&c.intensity<=3);
   const sel={game,count:1,seed:'lazy-regression',topics:[wanted.topics[0]],mode:'selected',intensity:3,audience:'safe',adultConsent:false,history:[wanted.id]};
@@ -19,16 +19,16 @@ test('lazy bank exactly preserves every published ID, payload, and strict per-ga
  assert.deepEqual(collected.map(c=>c.id).sort(),old.map(c=>c.id).sort());
 });
 test('loads lazily, shares concurrent requests and keeps successful banks for offline return',async()=>{
- let local=0,never=0,resolve;const row=LOCAL_TOPIC_V16[0];
- const l=createTopicCatalogLoader({local:()=>{local++;return new Promise(r=>resolve=r)},never:async()=>{never++;return NEVER_TOPIC_V15}});
+ let local=0,never=0,resolve;const row=LOCAL_TOPIC_V20[0];
+ const l=createTopicCatalogLoader({local:()=>{local++;return new Promise(r=>resolve=r)},never:async()=>{never++;return NEVER_TOPIC_V20}});
  assert.equal(l.peek('truth'),undefined);assert.equal(local,0);assert.equal(never,0);
  const a=l.load('truth'),b=l.load('dare');await Promise.resolve();assert.equal(local,1);resolve([row]);assert.equal((await a)[0],row);assert.deepEqual(await b,[]);
  assert.equal(l.peek('truth')[0],row);assert.equal((await l.load('truth'))[0],row);assert.equal(local,1);assert.equal(never,0);
  await l.load('never');assert.equal(never,1);assert.equal(local,1);
 });
 test('failed or empty lazy response does not fall back, retry can recover',async()=>{
- let attempts=0;const l=createTopicCatalogLoader({local:async()=>{attempts++;if(attempts===1)throw Error('offline');if(attempts===2)return [];return LOCAL_TOPIC_V16},never:async()=>NEVER_TOPIC_V15});
+ let attempts=0;const l=createTopicCatalogLoader({local:async()=>{attempts++;if(attempts===1)throw Error('offline');if(attempts===2)return [];return LOCAL_TOPIC_V20},never:async()=>NEVER_TOPIC_V20});
  await assert.rejects(l.load('truth'),/offline/);assert.equal(l.peek('truth'),undefined);
  await assert.rejects(l.load('truth'),/Empty/);assert.equal(l.peek('truth'),undefined);
- assert.deepEqual(await l.load('truth'),LOCAL_TOPIC_V16.filter(c=>c.game==='truth'));assert.equal(attempts,3);
+ assert.deepEqual(await l.load('truth'),LOCAL_TOPIC_V20.filter(c=>c.game==='truth'));assert.equal(attempts,3);
 });

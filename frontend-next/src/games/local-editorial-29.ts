@@ -1,0 +1,14 @@
+import {catalog28,contexts28,archiveThemes28,recencyThemes28,registryCounts28,quota28For20} from "./local-editorial-28.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {localRebus29} from "./local-rebus-29.ts";
+export type {Context24};
+import {localMedia31Batch6} from "./local-media-31-batch6.ts";
+export const catalog29={...catalog28,...localRebus29,...localMedia31Batch6};
+export const contexts29:Record<string,Context24>={...contexts28,...{"Звери без дублей": "party", "Дикий крупный план": "party", "Время задом наперёд": "party", "Вещи в движении": "smart", "Движение и оптика": "smart", "Кухня на слух": "party", "Дикий звуковой кастинг": "party", "Странные гаджеты Open Sauce 2026": "party", "Еда, которой не ждали": "party"},...Object.fromEntries(Object.keys(localRebus29).map(n=>[n,"party"]))};
+export const archiveThemes29=archiveThemes28;
+export const recencyThemes29=recencyThemes28;
+export const registryCounts29=registryCounts28;
+export const quota29For20=quota28For20;
+export const choices29=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts29).filter(n=>archiveThemes29.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts29[n]!=="adult"&&contexts29[n]!=="holiday":contexts29[n]===context);
+export const themeCounts29=Object.fromEntries(Object.entries(catalog29).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme29=(name:string)=>catalog29[name]?.some(({q})=>!!q.photo||!!q.media)??false;

@@ -87,7 +87,7 @@ test("HTTP handler integrates CAS and auth; no score submission, no private acto
  q=await m.send(host,"state");assert.equal(q.room.poll.voted,3);q=await m.send(host,"resolve",{poll:q.room.poll.id,rev:q.room.rev});assert.equal(q.room.selected.game,"flag");
  assert.equal((await m.send(host,"completeTrustedMatch",{awards:{p1:99999}})).status,400);
  noPrivate((await m.send(observer,"state")).room);m.step(10001);assert.equal((await m.send(host,"state")).status,404);
- const health=await m.handler(new Request("https://example.test"));assert.deepEqual(await health.json(),{ok:true,hubVersion:1,gameAdapters:["flag","sync","who","spy","imposter","svoyak","caption"]});
+ const health=await m.handler(new Request("https://example.test"));assert.deepEqual(await health.json(),{ok:true,hubVersion:1,gameAdapters:["flag","sync","who","spy","imposter","svoyak","caption","phone"]});
 });
 test("player, observer invite payloads roundtrip; invalid codes never create launch links",()=>{
  for(const role of ["player","observer"]){const url=new URL(hubTelegramLink({role,code:"ABC234"})),payload=url.searchParams.get("start");assert.equal(url.hostname,"t.me");assert.deepEqual(parseHubInvite(payload),{role,code:"ABC234"});const web=new URL(hubWebAppUrl("https://example.test/next/tusnya.html",payload));assert.equal(web.searchParams.get("hub"),payload);}
