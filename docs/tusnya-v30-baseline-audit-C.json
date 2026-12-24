@@ -1,0 +1,3428 @@
+[
+  {
+    "id": "constructor:b10-au-019",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "family"
+    ],
+    "promptDigest": "cb76bd9a18336205f415af93994f8881a038430b7b5093201dd9fede7482817d",
+    "sampleIndex": 0,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.45,
+    "hardFailures": [],
+    "reason": "Празднично, но аукцион запахов быстро уходит в произвольные одинаковые ответы; мало повода смеяться.",
+    "direction": "Назови запахи, которые выдают квартиру после Нового года, но не мандарины.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b10-au-028",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "promptDigest": "ef4d62aca0810670c0f722867ec3a78d11c5ab729f033a1e2c80aec7a252ca41",
+    "sampleIndex": 1,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 7.8,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Двусмысленные бренды веселят, но не интимный/без тормозов уровень 5: обычная игра слов.",
+    "direction": "Сделать рекламный слоган после очень неловкого заказа матраса, повысить точность уровня.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:holiday:2bb71a117464f50c16e0",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "c91f4fdef45c35e0b5d0906062d9d5c739915a16a486411c736df43c152127c3",
+    "sampleIndex": 2,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.55,
+    "hardFailures": [],
+    "reason": "Знакомые праздничные отмазки, легко повышать ставки, хорошее пространство для импровизации.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:memes:4bf50ea781071dd12114",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "45385067852acb1e27e4ac2ce3f372c1194138fca079f3a22ef0a14d6fe27525",
+    "sampleIndex": 3,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 6,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.4,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Грубое слово не делает карточку актуальным мемом; обычные обзоры без конкретного формата.",
+    "direction": "Назови товары, которые блогер из ленты рекламировал бы с пафосом как люкс.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:party:fca011a194796bdadc37",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "f653c6e364059dd16d1964782717a065541369cfe9bc9c65b4e34fb6492f5541",
+    "sampleIndex": 4,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 6,
+      "originality": 3,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 5
+    },
+    "weighted": 5.6,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Инвентаризация кармана вместо смешной ставки.",
+    "direction": "Предметы, которые объясняют, где ты вчера пропадал.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:smart:d63e24813cc14a9b2f4b",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "be7f3951ccf4a26fd66f5a49f25ed56a9edea476608199958a52f37a5fd02ac4",
+    "sampleIndex": 5,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 7,
+      "originality": 3,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 5.75,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Школьный перечень звуков, без интеллектуального зацепа.",
+    "direction": "Звуки, по которым узнаешь, что город уже опаздывает на работу.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:spicy:969a3d83f85d21f38caa",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "23692e5d8964bb71b857928f4a334195181cdbd0b408ee41d008aa40e73cc212",
+    "sampleIndex": 6,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 7.85,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Весёлый провал свидания, но нейтральный для строгого spicy.",
+    "direction": "Самые неудачные места, куда можно заявиться после ночного «приезжай».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b16-au-008",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "promptDigest": "74feabdf36d0c46dcaead28a1b2900417d74edc7f92872cf465c3757826a0f68",
+    "sampleIndex": 7,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.75,
+    "hardFailures": [],
+    "reason": "Абсурдные должности для конкретной общей миссии; друзья могут представить себя.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b11-au-029",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "promptDigest": "79415e6c52855d27ca47b8cdd242a0698eae3e72528dc389175f79686003a06d",
+    "sampleIndex": 8,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 7,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 6,
+      "replay": 7
+    },
+    "weighted": 6.25,
+    "hardFailures": [
+      "WRONG_CATEGORY",
+      "AMBIGUOUS"
+    ],
+    "reason": "Упаковка на кассе без ясного предмета; расплывчатый намёк, не интимные секреты.",
+    "direction": "Сколько вещей из обычного магазина кассир мог бы принять за странную покупку для свидания?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:holiday:62727769af13f3d43eb0",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "d34b27deca98ead731412d53fe61db7488451bb7ef17e38ad01a4f2b7e5e8389",
+    "sampleIndex": 9,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 8,
+      "originality": 4,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 6.1,
+    "hardFailures": [
+      "CHILDISH"
+    ],
+    "reason": "Прямо детские забавы, не ностальгия с взрослым конфликтом.",
+    "direction": "Зимние забавы из детства, за которые сейчас стыдно перед соседями.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:memes:b7a6d61255f7db73f7ce",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "0ee96e2f7e4a45ece5ec037f907b7dd82a640107ab63d29570273411493904e7",
+    "sampleIndex": 10,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 5,
+      "category": 5,
+      "originality": 4,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 5.65,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Слишком широкий абстрактный набор реакций; не привязан к узнаваемым мемам.",
+    "direction": "Назови реакции-мемы 2026 года, которыми можно ответить на «я уже выхожу».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:party:f79e191f2d588e7c9734",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "2a7c9a4fd4c1cdc42b8a0c13805f244c77786186ba9deab941310b6605d35391",
+    "sampleIndex": 11,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 6,
+      "originality": 3,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 5.55,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Бытовой список на скорость, не эмоциональная тусовка.",
+    "direction": "Вещи, которые потерял друг за один вечер, хотя вообще не выходил из дома.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:auction:smart:f49b7ad71324a20bc9da",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "41602e3d7bc34623ee3a3fb71304538e5ff1fb1bbb14061f79698bd4bc1b1f98",
+    "sampleIndex": 12,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 3,
+      "category": 7,
+      "originality": 2,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 4
+    },
+    "weighted": 5.25,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Элементарные цвета, почти нет ставки и разнообразия.",
+    "direction": "Назови дорожные знаки, которые внезапно понадобились бы на домашней вечеринке.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b16-co-016",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "reputation",
+      "opinion"
+    ],
+    "promptDigest": "1bbb50c412d4c252b536b4e17450cdc294c15d05109b4e50ead6d91bf2b964ee",
+    "sampleIndex": 13,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 7,
+      "relevance": 7,
+      "naturalness": 5,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 6.55,
+    "hardFailures": [
+      "FORMAT"
+    ],
+    "reason": "Сам диплом подсудимый, притом обвинение не даёт человеческого защитника и сильного конфликта.",
+    "direction": "Подсудимый занял дипломом половину общего стола, хотя его никогда не спрашивали.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b09-co-028",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "promptDigest": "2e8d13f27db51f4970e4c37b03c32de6d5202d8a10eafdd69c3f70b257cb00d1",
+    "sampleIndex": 14,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 7,
+      "relevance": 7,
+      "naturalness": 6,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.55,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "«Семейная инфраструктура» искусственно уклончиво, не реальная жёсткость уровня 5.",
+    "direction": "Конкретный неловкий проступок с возможными защитой и обвинением вместо технического эвфемизма.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:holiday:3847214f376fe66ea3b0",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "6a705291ae16dd43a883aff6e2757ada569d8fcd806fdce95707c98ab12e7694",
+    "sampleIndex": 15,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.35,
+    "hardFailures": [],
+    "reason": "Праздничный поступок понятен, но нет пострадавшей стороны и спора.",
+    "direction": "Подсудимый подписал себе все одинаковые подарки, а теперь требует обмена.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:memes:303a13f65b821c234a4c",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "d0cbef707d92bba83c16752171ff2b3f858c342f1a342a8cf80cac700ffbc037",
+    "sampleIndex": 16,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 6,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 7.25,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Мем как класс объекта, без конкретной свежей отсылки; смешит умеренно.",
+    "direction": "Подсудимый ответил на обещание вернуть долг сегодняшним мемом про тупую фрукту.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:party:7bc48654db3850054227",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "ebded8461d171dde3a823b8a761599dc58aa41126078b84878c74427aad33a0b",
+    "sampleIndex": 17,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 8.95,
+    "hardFailures": [],
+    "reason": "Чёткий абсурдный проступок, легко обвинять и оправдываться, личных рисков нет.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:smart:1afd4c31c6ec9db6c1a5",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "ffd4d592934fb1e066cd1ab4904c0809ef6295e892e636c3a1c87fc83a675515",
+    "sampleIndex": 18,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 7,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 6.35,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Простая фантазия, не умный спор; нет ущерба и мотива.",
+    "direction": "Подсудимый поставил чайник на учёт как космическую технику и требует бюджет.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:spicy:7d4d6f762058e7ff537b",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "4905b2757d3d58c09976cf78001c644175c15ec33068004a8c52ecb7f96fdc38",
+    "sampleIndex": 19,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "hardFailures": [],
+    "reason": "Конкретный неловкий взрослый провокационный поступок, две стороны и мотив.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-co-016",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "promptDigest": "a4dc8012705df6ee755719c7c7b45fb8a6b3ab85a8c4ed4fd806d2f7dfbc4167",
+    "sampleIndex": 20,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.9,
+    "hardFailures": [],
+    "reason": "Искусственная фишка/стикер, проигрыш слишком мал и неглубокий.",
+    "direction": "Обещал другу защищать последнее место в игре, а продал его за один бонус.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-co-029",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "promptDigest": "df86f0467a09a1fd43890f0599f22f61ec17edd60b0f6714ddffd810b99963fa",
+    "sampleIndex": 21,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 7,
+      "relevance": 7,
+      "naturalness": 6,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.55,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Талон-комплимент детский флирт, не adultCrush/adultFlirt.",
+    "direction": "Устроил двойное свидание по талону и забыл, кому его подарил.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:holiday:16101f7d4ae9734e2c00",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "26b15106c476e72d1a8655555ed41799c6f0ee32df9a4310119b356ee04de1b2",
+    "sampleIndex": 22,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 5,
+      "relevance": 6,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 6.4,
+    "hardFailures": [
+      "CHILDISH"
+    ],
+    "reason": "Поделка детсада, нет внятного судебного состава.",
+    "direction": "Вывесил на ёлку макароны, хотя обещал купить нормальные игрушки.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:memes:ad1f86a1298e2dcd7940",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "2c8898d88bcf64b9e1a57d5ce7d7830d1d3a1e034f89655085647602539972c9",
+    "sampleIndex": 23,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.0,
+    "hardFailures": [],
+    "reason": "Точный конфликт, современное «минус аура», хорошая защита лицемерия.",
+    "direction": "Оставить; это вымышленная компания, не факт о вирусном оригинале.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная сцена, использование распространённого сленга не выдаётся за цитату или конкретный оригинальный мем."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:party:31a9650bd6ed4c22c7c7",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "96495e760855a0774ab8d10bcaeba3de9dd80742f1a64011002916e279cc048e",
+    "sampleIndex": 24,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 5,
+      "category": 6,
+      "originality": 5,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 6.25,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Забыть поесть не абсурдный проступок с потерпевшим.",
+    "direction": "Сфоткал совместный ужин, а затем съел все украшения на тарелках.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:court:smart:037d1604ed704a3dabb8",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "286b6a74fcfb1a7d621ba631350368424eab938b8bf0d251f545dcf0e8092ad4",
+    "sampleIndex": 25,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 3,
+      "category": 4,
+      "originality": 4,
+      "relevance": 5,
+      "naturalness": 6,
+      "clarity": 7,
+      "replay": 4
+    },
+    "weighted": 4.4,
+    "hardFailures": [
+      "WRONG_CATEGORY",
+      "FORMAT"
+    ],
+    "reason": "Буквально школьный абсурд без преступления, конфликта и аргумента.",
+    "direction": "Заменить интеллектуальной аферой с четкими обвинением и защитой.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b06-ra-009",
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "promptDigest": "65fd7034bc8688d382e1f1afb0ccac37c7e4c976ee867f23eec1828363c79118",
+    "sampleIndex": 26,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.1,
+    "hardFailures": [],
+    "reason": "Неприятность почти одинаковая для всех, слабое расхождение оценок.",
+    "direction": "За сколько игровых баллов ты бы простил предательство напарника на финале?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-ra-023",
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "promptDigest": "94faace43305672bea1c496d7af104b8f7d93681cd18008939cbb6440a1a1cb5",
+    "sampleIndex": 27,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.3,
+    "hardFailures": [],
+    "reason": "Конкретная случайная неловкость с бывшим, можно спорить о тяжести.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:holiday:84436495942de65e1db4",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "667ae249782a61564347ac5ef62c7470118c6feda0248972c05dc192ff60be1a",
+    "sampleIndex": 28,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 8,
+      "originality": 3,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 5,
+      "replay": 5
+    },
+    "weighted": 5.65,
+    "hardFailures": [
+      "BANAL",
+      "FORMAT"
+    ],
+    "reason": "Словосочетание без шкального вопроса, трудно понять, что оценивается.",
+    "direction": "Насколько оправданно прятать последний таз оливье от гостей до утра?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:memes:9842e6e6a6c8361d6d12",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "fa5d44862f99a539f771d62a6b11b3e50d781c0ebd253d2fc0b7d210634a74f5",
+    "sampleIndex": 29,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 5,
+      "category": 5,
+      "originality": 5,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 5.95,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Фраза без сцены; шкала понятности почти не даёт смешных разногласий.",
+    "direction": "Насколько уместно ответить «да ты шуешь» на торжественное признание?",
+    "sourceVerification": {
+      "status": "verified-context",
+      "urls": [
+        "https://www.m24.ru/news/18122026/977457"
+      ],
+      "notes": "Подтверждена современная лексика шуешь; не точная цитата исходного вирусного ролика."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:party:2a53cbe6101e338acc42",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "e7af2aaa2d2129a95143aea7c354a9ddbad7d2d05531bb88c15bdca8960bcb28",
+    "sampleIndex": 30,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.15,
+    "hardFailures": [],
+    "reason": "Насущная раздражающая ситуация, естественное обсуждение шкалы.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:smart:cd2144742b2e3b322036",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "ef778026629b9ce402fae89c1d4c6fd66316c0e9112625e10e0de144c97cc8cc",
+    "sampleIndex": 31,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 5,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.0,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Субъективный страх не проверяет ум или логику; универсальная тревога.",
+    "direction": "Оцени вероятность поверить самому страшному результату поиска при обычном симптоме.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:spicy:a445fc5fa67f104393ee",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "67125077dea9946e4d94f5f5e341e6a279539c443037dc69072467a80fb324d7",
+    "sampleIndex": 32,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Взрослые границы ревности; разные оценки у разных людей, без принуждения.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-ra-020",
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "promptDigest": "21a98a821149050d409e02bdb6f7e76affb86d186b105c5053f2408f28dd711e",
+    "sampleIndex": 33,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 8,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.75,
+    "hardFailures": [],
+    "reason": "Смешная картинка сама по себе, шкала удивления недостаточно конфликтна.",
+    "direction": "Насколько серьёзно воспримешь объявление голубей о собрании жильцов подъезда?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b18-ra-025",
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "promptDigest": "2b84ba0996123867f56dc098fe1610c40c26fbeb36f8ed1ba64db0c13d416047",
+    "sampleIndex": 34,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.55,
+    "hardFailures": [],
+    "reason": "Два свидания в одном месте, взрослый социальный риск и разные оценки.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:holiday:4a6895e26afa10bf030a",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "f91a2f989eea1383d9d418442e3a5edefc294a43754bf053f480d46d5b98d2de",
+    "sampleIndex": 35,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.1,
+    "hardFailures": [],
+    "reason": "Узнаваемая праздничная история; ожидания подарка дают спор.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:memes:caee1a61dc8314929ad9",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "844cde614390df4362877f7dbaed86190aa8a4f8c00cc005340e0b54224dcfcd",
+    "sampleIndex": 36,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 7,
+      "replay": 8
+    },
+    "weighted": 7.85,
+    "hardFailures": [],
+    "reason": "Контекст реального тренда есть, но «сила ностальгии» звучит как анкета и слишком общо.",
+    "direction": "Насколько реально хотел бы вернуть интернет 2016, если пришлось бы удалить сегодняшние приложения?",
+    "sourceVerification": {
+      "status": "verified-context",
+      "urls": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://www.rbc.ru/life/news/696e33569a7947d8410d4308"
+      ],
+      "notes": "Рейтинг подтверждает «Верните 2016». РБК Life подтверждает январский старт тренда."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:party:7ce20e553861ed6d26a8",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "21e2461b87665d12c84b44132fac02d9b92e55f00c99a4b074a161cea6308bea",
+    "sampleIndex": 37,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 8.95,
+    "hardFailures": [],
+    "reason": "Мгновенно понятный бытовой конфликт, конкретный смешной момент, оценки различаются.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:ranking:smart:60013298c59986c4d4bd",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "79068293e175a2fb44d2bf4dacc57f7e536e507cad0bee9f186464fa0b06c2c5",
+    "sampleIndex": 38,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 5,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.5,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Личное желание без интеллектуального решения или дилеммы.",
+    "direction": "Насколько разумно уехать на сутки без телефона, если навигация и билеты в нём?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-st-005",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "promptDigest": "d6d88add8c13d0d2f1820969d3cf1de5a05c5f61a8c03d5beff41b856462b112",
+    "sampleIndex": 39,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 9
+    },
+    "weighted": 8.8,
+    "hardFailures": [],
+    "reason": "Праздничная мистика, чёткая завязка открывает множество поворотов.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-st-033",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "promptDigest": "04b72136e621c2241a2d14f30ccd845e4041c0387bdaea028c537ce83806891d",
+    "sampleIndex": 40,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 7,
+      "naturalness": 6,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 7.2,
+    "hardFailures": [],
+    "reason": "Неестественная команда квеста и слабая конкретика «семейного набора»; взрослый магазин сам по себе не шутка.",
+    "direction": "Курьер перепутал два заказа секс-шопа и обычный подарок на день рождения. Что случилось при вручении?",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:holiday:259853594e357a36c81e",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "a7521785ded6a4b0a17e7f5882c6dadb0903e91818d89e5f881b1caa95033be7",
+    "sampleIndex": 41,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.75,
+    "hardFailures": [],
+    "reason": "Две короткие детали, немедленный неожиданный конфликт в 23:59, простор для продолжения.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:memes:7c0331278c5fcee628f3",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "88d44d4d0d3ade99483571006df318182689d280538d88d2a8f5723418509c7e",
+    "sampleIndex": 42,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Узнаваемая современная ностальгия 2016, открытая выдуманная ситуация.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "urls": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://www.rbc.ru/life/news/696e33569a7947d8410d4308"
+      ],
+      "notes": "Вымышленный сюжет на подтверждённом тренде. РБК Life подтверждает январский старт тренда."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:party:d4ad2c696310db148f88",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "667dfffc210a66f536fa631ab608d4641f58da59923dc047ab9b98595d72bd1f",
+    "sampleIndex": 43,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.0,
+    "hardFailures": [],
+    "reason": "Неловкий незнакомец на тусовке, понятный конфликт для импровизации.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:smart:0d9b1a167e1a46d7546d",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "96db95823032a3656d0b00b3974ae2737f9abeee9ae14950f035385ae0c4c5f1",
+    "sampleIndex": 44,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 5,
+      "originality": 7,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 6.95,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Школьная фантазия, легко сделать умной, но сейчас не требует решения.",
+    "direction": "На экзамене учебник стал отвечать сам, но на все вопросы врал с уверенным лицом.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:spicy:0d58c980c4eeced95d4e",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "f2b20547f505101ec4c8b94387e19848d52b473571281f9ac47cb384fa8b9f67",
+    "sampleIndex": 45,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.0,
+    "hardFailures": [],
+    "reason": "Сильная взрослая неудобная завязка, не требует действий или раскрытия личного.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-st-006",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "promptDigest": "eec7effcc12146dc91c7c3a2538726c5cf73a25fcf098f4f3c741a295c8c7005",
+    "sampleIndex": 46,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 5,
+      "category": 5,
+      "originality": 7,
+      "relevance": 6,
+      "naturalness": 6,
+      "clarity": 6,
+      "replay": 7
+    },
+    "weighted": 5.75,
+    "hardFailures": [
+      "AMBIGUOUS"
+    ],
+    "reason": "Бонус-шарик не имеет ясной стоимости или правила, случайный абсурд.",
+    "direction": "Банк начислил бонус целиком мелочью, а доставил её огромным пакетом на работу.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "constructor:b12-st-026",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "promptDigest": "bcfa54bb00c05fe9dfce8434643db31ee28270637b7f62ad0b50527c2021c993",
+    "sampleIndex": 47,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.85,
+    "hardFailures": [],
+    "reason": "Конкретная взрослость и неловкое место возможного раскрытия, хороший открытый поворот.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:holiday:38f95ea5d5fc4869f1ec",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "5e579a01e3f8612a4df2ab0fb3ae4f2d4929502867ad46488b25014b0bf0cd59",
+    "sampleIndex": 48,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "hardFailures": [],
+    "reason": "Праздничный конфликт понятен; подпись оставляет открытым виновника, вору и последствиям.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:memes:5526d3cbc7bb9890f2f8",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "5f84811237ca0b1219e5ed480a94b0b6071d1ba407e228b74cdaeea7deb79cb4",
+    "sampleIndex": 49,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 10,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.15,
+    "hardFailures": [],
+    "reason": "Узнаваемый свежий банан из мема и оригинальная гипотеза, не утверждение о реальном кадре.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "urls": [
+        "https://memepedia.world/tupaya-frukta/",
+        "https://lifehacker.ru/mem-tupaya-frukta/"
+      ],
+      "notes": "Подвешенный банан, декабрь 2026; адвокат выдуман."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:party:67ef28407b5d82869ce5",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "9a89a6cb0a873d820eff088642af7c21386427e0976c0db3d890ad9d08a914ef",
+    "sampleIndex": 50,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 7.55,
+    "hardFailures": [],
+    "reason": "Вечеринка понятна, но разные часы без ставки или героя не провоцируют сильно.",
+    "direction": "Все часы на вечеринке показывают разное время, а курьер требует назвать код доставки за минуту.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "ordinary:story:smart:2d37e7ff48ed22e4c195",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "83e3f38029f4777d1d97202c0eaffbb25808ce793d415598fe78adc7387c3282",
+    "sampleIndex": 51,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 6,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 9
+    },
+    "weighted": 7.75,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Хорошая тревожная завязка, но smart не выражен; приключение любого настроения.",
+    "direction": "Навигатор дважды привёл в один гараж с разными адресами; компания должна найти логическое объяснение.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Вымышленная игровая ситуация, не факт о реальном человеке; оценка прогноз реакции редактора, не пользовательское тестирование."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-b4-santa:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "f4f20249b020fd0b2678d6f8ea3d9393dc6c838b8993694c818ae6566b703eb8",
+    "sampleIndex": 52,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.55,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Забавная новогодняя замена саней, кадр существенно нужен. Возможная собственная прежняя подборка; независимый контроль прав и изображения обязателен.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-robocon:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "f7af17926605b82d6e2e7233e3c9a8dbbba2c64622a00d0dfddeb7cc86a016e5",
+    "sampleIndex": 53,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.25,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Могинг актуален; роботы в выставочном контексте — не сам мем, но подпись осмысленно использует кадр.",
+    "direction": "Независимая визуальная проверка, сохранить отметку контекстного фото.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:UFB_Nebius_robot_(55674216070).jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-spacetoilet:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "866d473f43b6e09a6f293eed988a5bfadb4019694d65f2eb8b98c2a8c66abb7d",
+    "sampleIndex": 54,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.85,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Конкретный санузел как платное жильё даёт сильный визуальный контраст.",
+    "direction": "Независимая визуальная проверка прав/изображения.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Space_toilet,_CNE_2026.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-house:smart",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "83bec747e668925b8b1c88a0409073041ec2580545d57ee8d667847ce25dd779",
+    "sampleIndex": 55,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Абсурдная архитектура, можно придумать оправдание проекта; смысл зависит от изображения.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:The_Upside_Down_House,_Niagara_Falls_2026.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v26-cat:spicy",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "f9a1d29d29d030f411689c20133e382ec849da6f75d4c2b0254b166acbfe5b68",
+    "sampleIndex": 56,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 6,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 7.4,
+    "hardFailures": [
+      "WRONG_CATEGORY",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Обычный отказ на свидании; строгий adult режим не выполняет, даже с выразительным котом.",
+    "direction": "Подпись к реакции после неловкой ночной переписки, затем независимая проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-sydney:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "c2235f8a472cb65cfd385202e7f8e05e00eb49a723e89c8a59ae30e62d0e4bc9",
+    "sampleIndex": 57,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.0,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Праздничная огромная вещь даёт ассоциации, но подпись менее искрометна.",
+    "direction": "Независимая визуальная проверка, уточнить конфликт.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Christmas_decorations_in_Sydney,_2026,_02.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v26-camera:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "02bf0ee94614e589be57b068e516b49d00438f02883a625591776bb6cdafecb6",
+    "sampleIndex": 58,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 5,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 7.0,
+    "hardFailures": [
+      "WRONG_CATEGORY",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Смысл «одно доказательство» есть, но нет конкретной актуальной мемной отсылки; фото камеры само не мем.",
+    "direction": "Связать со свежей шуткой о Vertu без камеры; независимая проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v26-cybertruck:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "3c64e3cd60a5f121bb919eb927c9a622a525b7f93acd47f1ced0e5c3016dd81d",
+    "sampleIndex": 59,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.0,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Кибертрак вместо такси — конкретный визуальный неожиданный поворот.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v26-robotfoot:smart",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "5bf1bdfe8bcb0ee5d6e0960d2e947be69cbbe0c945db1f51b8b91cd7628d469a",
+    "sampleIndex": 60,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Игровая тактика с мёртвым контроллером соответствует кадру, но нужна независимая проверка реального изображения.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-dogball:spicy",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "50343e05f4293da15ec70932ac701207b83e1a94a4c6366b8206f0aa46980603",
+    "sampleIndex": 61,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.0,
+    "hardFailures": [
+      "WRONG_CATEGORY",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Подкол про хвастовство знаком, но без конкретной взрослости; не вся подпись про свидание 18+.",
+    "direction": "Уточнить взрослый конфликт и независимо проверить фото.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Dog_ball_and_Chihuahua_2026-05-03.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v26-christmasdiy:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "016aa406c598cc8dd2ddae152386841b132a11e863e04e563f91f9602b6e86f0",
+    "sampleIndex": 62,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 8.85,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Сезонная экономия и самодельная ёлка — забавный визуальный повод.",
+    "direction": "Независимая визуальная проверка, не утверждать факт цены.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-b5-penguinstreet:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "dab46699439f0b1cd1dcae90170e64dff39cfaf998af11c27fc7b81489316ef0",
+    "sampleIndex": 63,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 6,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.9,
+    "hardFailures": [
+      "SOURCE_CHECK",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Обычный пингвин в Кейптауне не исходник нигилиста; длинная «воображаемая» формулировка смазывает шутку.",
+    "direction": "Проверить актуальную связь мема и изменить на короткую подпись, обозначить контекст.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:A_lone_African_penguin_walks_along_a_quiet_Cape_Town_street_beside_a_fence.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "caption:caption-photo-v21-shocked:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "870a0236616974058d42fb37bbff22870c6b477f3eaa72404c5ad78cd8f89c03",
+    "sampleIndex": 64,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Счёт в компании узнаваем, фото реакции существенно усиливает.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Shocked_cat_in_the_HSS.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Музей, куда с бабушкой не ходят:3:a7293deb986bafcda45a",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "adult",
+    "topics": null,
+    "promptDigest": "fd495af17d21c49ee145fcc8fcdb92c9a943546d45c9894634c3c7b44b8fcaab",
+    "sampleIndex": 65,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "adult",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 7,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.75,
+    "hardFailures": [],
+    "reason": "Необычный предмет взрослой выставки, проверенный точный ответ кольчуга и шипы. Отличное открытие для T3.",
+    "direction": "Оставить; подтверждено музеем.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.museumofsex.com/exhibitions/rubbers-the-life-history-struggle-of-the-condom/"
+      ],
+      "notes": "Официальная выставка описывает кольчугу с шипами."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Шлакоблокунь: Новый год пошёл не так:2:890e7e56a410e561dede",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "544e647f1103481fbee23a4f820263977380601b41a4061984d72683174625bf",
+    "sampleIndex": 66,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.7,
+    "hardFailures": [
+      "MEDIA_RIGHTS",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Стык мандарин+ринг однозначен, но инвентарь не содержит source/license; возможная собственная ранее собранная генерация.",
+    "direction": "Нужны явная маркировка и ledger оригинальной ИИ-иллюстрации, независимая проверка файла.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [
+      "REVIEW_MEDIA_SOURCE_MISSING"
+    ],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Осенний вайб:4:551a25abed0333a90d17",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "05f3965b1fc8606c106eeea11ddd347583473ffc2328b671fb9462e07f7d8dbf",
+    "sampleIndex": 67,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 10,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Свежий точный мем 2026, Metro подтверждает Кендалл; T4 требует знания конкретной модели.",
+    "direction": "Оставить; не утверждать наличие оригинального видео.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/"
+      ],
+      "notes": "Metro прямо называет Kendall Jenner и пародии."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Звери как люди:1:fab72d1a4055993bb9be",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "b17eab8c98297719b6a547b81f6309c106de0804c29dba6866f50bb6a4371323",
+    "sampleIndex": 68,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.4,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Капибара как тренд понятна, но слишком общий вопрос о расслабленности и контекстное фото, не исходный мем.",
+    "direction": "Уточнить визуальную подсказку или заменить; независимая проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Alone_Capybara_in_Surabaya_Zoo.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Видеофокус без нейросети:2:fb36c3122fb3fb8bcd80",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "31f305b3af620b253b178a70e04f50251ab44324547df4252aabfc38633bc602",
+    "sampleIndex": 69,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.55,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Хорошая визуальная логика зеркал, T2 доступен; возможный собственный ранний media batch.",
+    "direction": "Независимо проверить декод/видимость зеркал и права, без музыки.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Man_in_hotel_bathroom_with_mirrors_all_around,_turning_and_making_video_thereof.webm"
+      ],
+      "notes": "Проверена локальная доступность файла; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Факты, от которых неудобно даже ведущему:5:809d5e38bc44ab768c19",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "adult",
+    "topics": null,
+    "promptDigest": "fe3961319fe9965b581f71b88921a444496e0a72be3c1b1dd13e3aa2d4b69665",
+    "sampleIndex": 70,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "adult",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 4,
+      "originality": 9,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 7.2,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Точный факт 67,5 см Guinness; туалетная викторина не равна взрослому интимному/жёсткому вопросу, случайное число T5.",
+    "direction": "Перенести в странные факты, указать измерение вдоль центральной кривой.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.guinnessworldrecords.com/news/2026/3/whats-the-world-record-for-answering-your-most-googled-questions",
+        "https://www.guinnessworldrecords.com/world-records/78871-largest-coprolite-fossilised-excrement-from-a-carnivore"
+      ],
+      "notes": "67.5 см по центральной кривой; крупнейший по размерам экземпляр."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Новый год без фотошопа:1:35dc46e3b3d1f4038912",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "ba5094f44c04f30107e9a54cfd03691ce823859cd1661fdcf452ae80efa942c0",
+    "sampleIndex": 71,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 10,
+      "naturalness": 8,
+      "clarity": 6,
+      "replay": 7
+    },
+    "weighted": 7.25,
+    "hardFailures": [
+      "AMBIGUOUS",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Пальма в помещении не доказывает конкретную страну; варианты слишком явно подсказывают тропики. Собственный прошлый media batch вероятен.",
+    "direction": "Сделать доказуемую визуальную подсказку либо выбрать иной кадр.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Christmas_trees_December_13_2026_giant_decorated_Makati_05.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Интернет-вселенные:1:38c723cb8314d9b0490c",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "036329f6f49d546ba0e36748713014d9ef3b8aab6bf5b5502316d3aa777574c4",
+    "sampleIndex": 72,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 8,
+      "relevance": 10,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.9,
+    "hardFailures": [],
+    "reason": "Реальная узнаваемая ностальгия, Медиалогия подтверждает «Верните 2016»; правильный лёгкий T1.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://www.rbc.ru/society/14/12/2026/6b1fa5fa4f4bb4518f03cd5b",
+        "https://www.rbc.ru/life/news/696e33569a7947d8410d4308"
+      ],
+      "notes": "Рейтинг подтверждает ностальгический тренд «Верните 2016». РБК Life подтверждает январский старт тренда."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Чем кормили ленту 2026:2:3cc6c44a424aabfff4f5",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "87916c6e511add4192f60ce1d911bf7072f777916e8054aa5c699977ed2a25e3",
+    "sampleIndex": 73,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 7,
+      "originality": 4,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 10,
+      "replay": 5
+    },
+    "weighted": 6.0,
+    "hardFailures": [
+      "ANSWER_LEAK",
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Ответ «моти» буквально есть в «моти-чизкейка», медиа не помогает и не показывает заявленный десерт.",
+    "direction": "Заменить на вопрос про реальный изображённый десерт без слова в тексте; независимая проверка.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Jumbo_Strawberry_Mochi_-_Japanese_Caf%C3%A9_an-an_2025-05-18.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Странные предметы из реала:2:0a2e74b5a9d9552fc245",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "05b41654a80267e4061364e140b85ee9035ebd05f595a22f1c58cf4de25b5199",
+    "sampleIndex": 74,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "hardFailures": [
+      "INDEPENDENT_VERIFICATION"
+    ],
+    "reason": "Необычный автомат и логика двух состояний хороши, но крупная надпись или фото продукта могут выдать ответ; собственное прежнее медиа вероятно.",
+    "direction": "Проверить кадр на утечку, лицензию и факт выдачи обоих состояний.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Pizza_Vending_Machine_DAP_1795.jpg"
+      ],
+      "notes": "Проверена локальная доступность файла и декод WebP; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Реалити без здравого смысла:1:c1014a160187b2806387",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "adult",
+    "topics": null,
+    "promptDigest": "f0e58d0e20f3be1d935532083dca3458ba3bc2ae6d236c392883eb4898c1afda",
+    "sampleIndex": 75,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "adult",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Netflix подтверждает стену, но нейтральная романтическая механика шоу не достаточно adult для строгого выбора.",
+    "direction": "Перенести в знакомства/реалити или заменить взрослым неловким эпизодом с источником.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.netflix.com/tudum/articles/best-dating-shows"
+      ],
+      "notes": "Netflix подтверждает стену в капсулах и встречу после помолвки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Угадай праздничный трек:1:f2b2e1a21e88ff6f02f9",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "8301f503f42dc04b9eb06aa65f13042e4f347700c5b6514acc23434eff6bd7ab",
+    "sampleIndex": 76,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 5,
+      "relevance": 5,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 6.85,
+    "hardFailures": [
+      "MEDIA_RIGHTS"
+    ],
+    "reason": "Название старого хита не сочетает молодежь и современную ностальгию; запись CC3.0 заявлена инвентарём, но protected recording не проверял и не проигрывал.",
+    "direction": "Проверить исходную запись, допустимость только авторизованной/публичной версии, не добавлять современный защищённый трек.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Jingle%20Bells%20(ISRC%20USUAN1100187).mp3"
+      ],
+      "notes": "Проверена локальная доступность файла; источник/лицензия из инвентаря не считаются независимой верификацией. Возможен конфликт авторства. Без скачивания или воспроизведения защищённой музыки."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  },
+  {
+    "id": "svoyak:36:Осенний вайб:1:b5a18a8e7e08c7926159",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "6f8c025973c77c55484f758111dcb7231d17fb5a0819fab2daf5aa7e3372baaa",
+    "sampleIndex": 77,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 4,
+      "relevance": 10,
+      "naturalness": 8,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 7.3,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Metro подтверждает тренд с AI, но ответ «нейросеть» очевиден, соперники абсурдно слабы, шутка отсутствует.",
+    "direction": "Спросить неожиданную финальную подпись/реальный поворот тренда; T1 оставить доступным.",
+    "sourceVerification": {
+      "status": "verified-exact",
+      "urls": [
+        "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/"
+      ],
+      "notes": "Metro прямо описывает идеализированные AI-фото с раскрытием настоящего снимка."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-C",
+    "reviewer": "independent-editor-C"
+  }
+]

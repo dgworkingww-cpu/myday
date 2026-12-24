@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "./editorial-stock-v33.ts";
+import {reviewLatestStock} from "./editorial-stock-v38b.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import type {Mood} from "./MoodCards";
 export type NewPartySection="auction"|"court"|"caption"|"ranking"|"story";

@@ -1,7 +1,13 @@
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
 import {reviewV32Stock} from "../src/games/editorial-stock-v32.ts";
 import {reviewV33Stock} from "../src/games/editorial-stock-v33.ts";
-const reviewThroughV33Stock=(game,mood,cards)=>reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards)));
+import {reviewV34Stock} from "../src/games/editorial-stock-v34.ts";
+import {reviewV35Stock} from "../src/games/editorial-stock-v35.ts";
+import {reviewV35bStock} from "../src/games/editorial-stock-v35b.ts";
+import {reviewV36Stock} from "../src/games/editorial-stock-v36.ts";
+import {reviewV37Stock} from "../src/games/editorial-stock-v37.ts";
+import {reviewV37bStock} from "../src/games/editorial-stock-v37b.ts";
+const reviewThroughV37bStock=(game,mood,cards)=>reviewV37bStock(game,mood,reviewV37Stock(game,mood,reviewV36Stock(game,mood,reviewV35bStock(game,mood,reviewV35Stock(game,mood,reviewV34Stock(game,mood,reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards)))))))));
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {stockChangesV27,reviewV27Stock} from '../src/games/editorial-stock-v27.ts';
@@ -26,7 +32,7 @@ test('115 exact editorial replacements reach all nineteen actual ordinary modes 
    all.push(...deck);
    assert.equal(new Set(deck.map(key)).size,deck.length);
    for(const r of rows){
-    const [effective]=reviewThroughV33Stock(game,mood,[r.after]);assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
+    const [effective]=reviewThroughV37bStock(game,mood,[r.after]);assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
     assert.ok(!deck.some(x=>key(x)===key(r.before)),game+' obsolete '+key(r.before));
     assert.deepEqual(reviewV27Stock(game,mood,[r.before]),[r.after]);
    }
@@ -34,7 +40,7 @@ test('115 exact editorial replacements reach all nineteen actual ordinary modes 
   assert.equal(new Set(all.map(c=>stockKey(game,c))).size,all.length,game+' cross mood');
   const mixed=get(game,'mix').map(key),clean=['party','memes','smart'].flatMap(m=>get(game,m)).map(key);
   assert.deepEqual([...mixed].sort(),clean.sort());
-  for(const r of stockChangesV27.filter(r=>r.game===game)){if(['spicy','holiday'].includes(r.mood))assert.ok(!mixed.includes(key(reviewThroughV33Stock(game,r.mood,[r.after])[0])),game+' age or season leak '+key(r.after));}
+  for(const r of stockChangesV27.filter(r=>r.game===game)){if(['spicy','holiday'].includes(r.mood))assert.ok(!mixed.includes(key(reviewThroughV37bStock(game,r.mood,[r.after])[0])),game+' age or season leak '+key(r.after));}
  }
 });
 test('all payloads preserve mechanic and length constraints',()=>{

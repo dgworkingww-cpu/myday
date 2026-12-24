@@ -1,0 +1,3965 @@
+[
+  {
+    "id": "constructor:b15-tr-005",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "promptDigest": "d6d1a7672feb78ac792304aa657349e9fae5b40513f9931324d8ffc1b7a2febc",
+    "availability": "active",
+    "topics": [
+      "students",
+      "secondhand"
+    ],
+    "sampleIndex": 0,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 5,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 7.1,
+    "weightedScore": 7.1,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Вопрос про пару понятен, но «изобретение науки» звучит канцелярски; испанский стыд не гарантирован.",
+    "direction": "Уточнить нелепую уверенную отмазку у доски.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b19-tr-042",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "promptDigest": "c356869c143e1a202a9dc6b71b2cbba3a78e187a2b4280de7e57204b66f0d153",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultFlirt"
+    ],
+    "sampleIndex": 1,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 6,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.45,
+    "weightedScore": 7.45,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Про прозвища бывших конкретно, но уровень 4 и тег флирта не выдержаны: просто неловкая кличка.",
+    "direction": "Привязать к взрослому признанию или снять взрослый тег/уровень.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:holiday:234a4197fb5b80f4cba1",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "holiday",
+    "promptDigest": "901591ed5a75f2b87ff732566fe90074e4b7d7a9223f1c5ba0ea4c15de25a0b1",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 2,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.7,
+    "weightedScore": 8.7,
+    "hardFailures": [],
+    "reason": "Новогодняя еда даёт реальное личное признание и узнаваемые истории.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:memes:279de7b6c68ce25e8d57",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "memes",
+    "promptDigest": "b5e8b276de1ba31feedcdb8dbd4d3760bd0b7f85616e3e0ff190fee0080d094b",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 3,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 4,
+      "originality": 6,
+      "relevance": 7,
+      "naturalness": 6,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 5.7,
+    "weightedScore": 5.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Обычный гардероб с модным словечком не становится мемным заданием; слабый эмоциональный триггер.",
+    "direction": "Связать с конкретным проверенным мемным форматом или перенести в party.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:party:026591a48231de8b68e5",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "party",
+    "promptDigest": "9f7176e2a0fc38cd45ef86646677f45df2b74256e32df3e4e6bbfbeb9d370d2b",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 4,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.05,
+    "weightedScore": 9.05,
+    "hardFailures": [],
+    "reason": "Бытовой позор узнаваем, конкретные поломки вызывают смешные рассказы и спор.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:smart:a3e27c17dc8e9f2460f2",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "smart",
+    "promptDigest": "9a41697d7a091372cc428e3fe1666a2494cf1bb084467107785ba71f573e2fdd",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 5,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 7,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.2,
+    "weightedScore": 7.2,
+    "hardFailures": [],
+    "reason": "Тема полезна, но вопрос про покупку бесплатного приложения тавтологичен; больше опрос рынка, чем тусовка.",
+    "direction": "Спросить какую бесплатную мелочь защищал бы от платной подписки и почему.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:spicy:ee78a2b0716056751c0b",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "spicy",
+    "promptDigest": "511864759ade1ec3825c5b604db0529051ef7da790872265c7df510d9129519b",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 6,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.75,
+    "weightedScore": 8.75,
+    "hardFailures": [],
+    "reason": "Провоцирует близкий компании личный рассказ о скрытой симпатии, кратко и без принуждения.",
+    "direction": "Сохранять возможность пропустить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b03-tr-002",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "promptDigest": "a2ab06412b43ac01420fd3abbe86e50836dd46a428445443c2793dccd437722b",
+    "availability": "active",
+    "topics": [
+      "parties",
+      "opinion"
+    ],
+    "sampleIndex": 7,
+    "status": "retire",
+    "decision": "retire",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 4,
+      "relevance": 9,
+      "naturalness": 7,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 6.6,
+    "weightedScore": 6.6,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Разговор о хорошей вечеринке слишком общий; оговорка не добавляет конфликта.",
+    "direction": "Заменить на конкретный провал тусовки, который хочется повторить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b04-tr-030",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "promptDigest": "492fcda74f8a11cc0a7b5518faf6f27ce12a85ba24ffbba841030bbcc722f9d0",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "doNotTell"
+    ],
+    "sampleIndex": 8,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 5,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 6.5,
+    "weightedScore": 6.5,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Неестественная конструкция «не поверил услышать»; отмазка о свидании не обязательно взрослое признание.",
+    "direction": "Попросить назвать собственную позорную отмазку после свидания; уточнить взрослый конфликт.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:holiday:cd0ffd2fcb82fd519bfc",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "holiday",
+    "promptDigest": "36b3d4045796bc0f11b91790d9d9ceb46661837ae42ae1d78b58b333c6532e35",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 9,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 9.2,
+    "weightedScore": 9.2,
+    "hardFailures": [],
+    "reason": "Сразу конкретный новогодний момент и признание с возможным смешным сюжетом; не требует показать переписку.",
+    "direction": "Оставить, не требовать раскрывать третьих лиц.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:memes:de0ee1f7af8a05fbdffc",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "memes",
+    "promptDigest": "3b4674204e128d88cefabeeb71c2867b7744025ce293113aeb64dfc4f218b7b5",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 10,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.5,
+    "weightedScore": 7.5,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Тренд — не обязательно мем, задача скорее рекламная импровизация; может зависнуть без примера.",
+    "direction": "Указать проверенный формат мема и попросить придумать короткую рекламу.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:truth:party:048fe9a4c78e9ddfe358",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "party",
+    "promptDigest": "7be65016b7a58db739b2a1f55f7c7500694233bf3c6af0cfafb8ebd9268a6547",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 11,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 7
+    },
+    "weighted": 8.15,
+    "weightedScore": 8.15,
+    "hardFailures": [],
+    "reason": "Простой личный конфликт, хороший вход в партию; возможны удивительные мелочные истории.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b02-da-002",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "promptDigest": "6febf9b18c203d7161dbb92765c498021d21192c2c3c5d674ad85c2e70160f1e",
+    "availability": "active",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "sampleIndex": 12,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "reason": "Комичная недопонятость, выполнимый короткий этюд, флирт без обязательного контакта.",
+    "direction": "Оставить, роль воображаемая.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-da-019",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "promptDigest": "9dde49f4fb5b78f45f6496831a807855b77be2a75f955194b79e2411e3876995",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "sampleIndex": 13,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 6,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 6,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 7.0,
+    "weightedScore": 7.0,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Голосами двух роботов и автозамена перегружают ход; не ясно, что делает задание взрослым.",
+    "direction": "Сократить до одного неловкого взрослого сообщения с выдуманной автозаменой.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:holiday:cbfcddcb5b0a09797de4",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "holiday",
+    "promptDigest": "604ca25dc7e8adbffbe42ac74511ea82cbbac75998a818129c8635166b93f931",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 14,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.85,
+    "weightedScore": 7.85,
+    "hardFailures": [],
+    "reason": "Открытый короткий ответ про конкретную компанию, праздничная категория точна, но без неожиданных ограничений мало реакции.",
+    "direction": "Добавить жанр провального новогоднего фильма или неожиданный конфликт.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:memes:60e28b730a4d2a789de8",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "memes",
+    "promptDigest": "5371500671e441e1750119a2c0be0053cb3bae5399ee51f1e647f3207d47ce9d",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 15,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 5,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 7.85,
+    "weightedScore": 7.85,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Гэг с закрытой дверью работает; принадлежность «минус ауры» современной мемной волне независимо не подтверждена.",
+    "direction": "Проверить срок и распространение мема; сохранить как помеченный контекст или перенести в party.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:party:02453e5fea55b856a4de",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "party",
+    "promptDigest": "3dbf9906c731244be573ae8820a01c1bea77911e7267fa6f9f399314239d866d",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 16,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.3,
+    "weightedScore": 9.3,
+    "hardFailures": [],
+    "reason": "Немое караоке понятно и визуально смешно, один исполнимый ход без реквизита.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:smart:a09284484a8664646dcb",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "smart",
+    "promptDigest": "7802a43e49e322bd91d496ab176a7506201adcfdb27c9466a1d5707b2984f4aa",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 17,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.8,
+    "weightedScore": 8.8,
+    "hardFailures": [],
+    "reason": "Быстрый абсурдный питч требует импровизации, не перегружен, подходит smart.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:spicy:e77c7f0508e3eb35d965",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "spicy",
+    "promptDigest": "0e7789729cca9a42a0706a47a6863cbea78aa7ec7661e8dc8b4895c7551c922a",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 18,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.3,
+    "weightedScore": 8.3,
+    "hardFailures": [],
+    "reason": "Конкретный неловкий флирт, можно придумать дерзкую фразу без контакта.",
+    "direction": "Оставить; не произносить адресно против желания.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-da-010",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "promptDigest": "40c7be84a27744f72c8a1e25a399328728508fffb73f5831673e31d10eec648d",
+    "availability": "active",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "sampleIndex": 19,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.0,
+    "weightedScore": 8.0,
+    "hardFailures": [],
+    "reason": "Комичный контраст простого проигрыша и пафосной кричалки; можно выполнить на месте.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b15-da-022",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "promptDigest": "d8fb50598e5a4fb17725693d792b51929ac8db147b16f8f35d920ffdf34e0c9a",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "sampleIndex": 20,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.25,
+    "weightedScore": 8.25,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Техническая поддержка плюс флирт удачная пародия, но взрослая категория и высокий уровень не обеспечены содержанием.",
+    "direction": "Перенести в флирт без adult или добавить добровольный взрослый подтекст.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:holiday:8cdf224029c61acb9a66",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "holiday",
+    "promptDigest": "fc3f19bb9de4dafc8e156797aa3e848df416764acc6f71b6ba88e5503d2832bc",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 21,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 9,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.3,
+    "weightedScore": 7.3,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Фирменная поза не задаёт смешного ограничения или конфликта.",
+    "direction": "Назвать конкретный контраст: «семейный снимок, где каждый что-то скрывает».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:memes:47e89ea636699adc4793",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "memes",
+    "promptDigest": "10b1e46bdc85c895fdc79af902b3328686c0c1ed0cc29aec7eb6341161f1c611",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 22,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 5,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 7.7,
+    "weightedScore": 7.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Отправка стикера начальнику узнаваема, но сама по себе не мем 2026.",
+    "direction": "Перенести в party; для memes указать проверенный формат стикера.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:dare:party:9c0ee6574862d3786af3",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "party",
+    "promptDigest": "40da690e2c8dc2d1420703f6f45c17893d62e53ba430c05b01efc2f11852b6fc",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 23,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.1,
+    "weightedScore": 9.1,
+    "hardFailures": [],
+    "reason": "Легко выполнить тост с понятной абсурдной ситуацией и неожиданной импровизацией.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b03-ne-004",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "promptDigest": "35221896f0814bd1c6a5225da45853b9cb4d83e0f9e4295a5bf9e84522652b4e",
+    "availability": "active",
+    "topics": [
+      "parties",
+      "secondhand"
+    ],
+    "sampleIndex": 24,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.3,
+    "weightedScore": 8.3,
+    "hardFailures": [],
+    "reason": "Реальная неловкая ситуация на тусовке, хороший смешной обмен историями.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b19-ne-034",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "promptDigest": "3b73be2356f40a341b3feb21d1c4cd681ab56588d337531a9fc0ac3ae6829259",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "sampleIndex": 25,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 6,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "weightedScore": 7.9,
+    "hardFailures": [
+      "AGE_GATE",
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Запах духов даёт сильную узнаваемую память, но ревность и adult не выражены; это бывшие/отношения.",
+    "direction": "Точно перетегировать, либо добавить взрослый контекст без давления.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:holiday:572f6e7dda08cc99a0aa",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "holiday",
+    "promptDigest": "6470f13530943a4785519ad802d1543adcd3650162a878f4816349e2245bd7fd",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 26,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 7,
+      "relevance": 4,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.05,
+    "weightedScore": 7.05,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Новогодняя версия 67 и её распространение независимо не подтверждены; родственная реакция доступна не всем.",
+    "direction": "Проверить конкретный мем и датировку; не заявлять новогодний тренд без источника.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:memes:3c1357b21a808a030162",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "memes",
+    "promptDigest": "4b7687c6ffd235a32a0c1612224fcfb696ea77b1ad9a463c87a53ec2cb5def40",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 27,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 4,
+      "naturalness": 7,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 6.5,
+    "weightedScore": 6.5,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Цитата «Да ты шуешь» как мем без проверенного контекста и даты; суть события ограничена.",
+    "direction": "Проверить первоисточник/период, затем уточнить контраст серьёзной новости.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:party:eb9cbf75733710cdd9e9",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "party",
+    "promptDigest": "e74aaa4d9f149e2afe334e0a85b66d77bc677dee6917831073412187f46ca150",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 28,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "reason": "Правдоподобный мелкий бытовой стыд, легко отвечать и обмениваться историями.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:smart:00d32c9c3c90f4b520ae",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "smart",
+    "promptDigest": "eb5274390949b299768ae0b793929ba33937ed83dd0fbd7dc35cc7e8b68542a1",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 29,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.6,
+    "weightedScore": 7.6,
+    "hardFailures": [],
+    "reason": "Формулировка про исходную цену не даёт яркого события; скорее типичный урок финансовой грамотности.",
+    "direction": "Ввести смешную конкретику: «скидка оказалась выше цены вчера».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:spicy:4bf0bd4d7d57b8847665",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "spicy",
+    "promptDigest": "858586005b60924f47d0ce41178b45fa34a97a71d6fbcef4ca3a3576ad98c020",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 30,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "reason": "Взрослая неловкость, конкретная личная история, не требующая подробностей или чужих данных.",
+    "direction": "Оставить с пропуском.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b07-ne-003",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "promptDigest": "b02b6721372933381a94860fb6b75e6a978bfa3e3b404e66b6f0a6e104bf3f9c",
+    "availability": "active",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "sampleIndex": 31,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.85,
+    "weightedScore": 7.85,
+    "hardFailures": [],
+    "reason": "Студенческая неловкость узнаваема, но обычно не вызывает яркой истории; тяжёлый уровень кринжа не нужен.",
+    "direction": "Добавить конкретный нелепый вопрос после звонка.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b19-ne-028",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "promptDigest": "c9ae352497cbf85d8af529ed9f5867b444ca2c04f91105106ab6283b122bdee9",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "uncensored",
+      "dirtyHumor"
+    ],
+    "sampleIndex": 32,
+    "status": "retire",
+    "decision": "retire",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 4,
+      "category": 4,
+      "originality": 5,
+      "relevance": 8,
+      "naturalness": 6,
+      "clarity": 9,
+      "replay": 5
+    },
+    "weighted": 5.5,
+    "weightedScore": 5.5,
+    "hardFailures": [
+      "AGE_GATE",
+      "BANAL"
+    ],
+    "reason": "Двусмысленная вывеска магазина — слишком мягкая и общая для adult/uncensored; реакция «смеялся» уже задана.",
+    "direction": "Заменить взрослой неловкой ситуацией с личным выбором или поступком.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:holiday:890373e0f7ad9b72d1bc",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "holiday",
+    "promptDigest": "c2b2161ff705e0357f4127326a7fb515db2e9bc7ee12c53397fdbbf530459099",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 33,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.85,
+    "weightedScore": 8.85,
+    "hardFailures": [],
+    "reason": "Праздничная сцена узнаваема, юмор в затянувшемся показе; без конкретного непроверенного мема.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:memes:6eb9d5613bf91be4e299",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "memes",
+    "promptDigest": "65d17c63fac6ba083cdfc7de1ac3f915fc61fb2c59a12315d4ed29e0643cd234",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 34,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 5,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 7
+    },
+    "weighted": 7.25,
+    "weightedScore": 7.25,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Спор в комментариях — интернет-быт, но не мемный вопрос.",
+    "direction": "Перенести в social/party либо привязать к реальному мемному спору с проверкой.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:never:party:cc0b9dd1e2ad522e7bc2",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "party",
+    "promptDigest": "d0601291c29ccff1ed68c974c2fd8797ca1a8541576351af3cee72aff5541c3e",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 35,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.25,
+    "weightedScore": 9.25,
+    "hardFailures": [],
+    "reason": "Короткий конкретный контраст, почти готовый анекдот из компании.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b07-wh-005",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "promptDigest": "762eede1e7873a830cc88ce1be715be0ff83511fb0c92a484ce4ad9e396cdbaa",
+    "availability": "active",
+    "topics": [
+      "whoAmong",
+      "money"
+    ],
+    "sampleIndex": 36,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 6,
+      "replay": 8
+    },
+    "weighted": 7.75,
+    "weightedScore": 7.75,
+    "hardFailures": [],
+    "reason": "Неясно, что означает «дорогой пакет»; смысл шутки про выгодность размыт.",
+    "direction": "Уточнить пакет услуг/подписку с бесплатным стаканом воды.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b05-wh-031",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "promptDigest": "912ce546a14117d3c6671f65ec70c3c48e77fd1f9656585989e1412ff76df31a",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor",
+      "whoAmong"
+    ],
+    "sampleIndex": 37,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.3,
+    "weightedScore": 9.3,
+    "hardFailures": [],
+    "reason": "Взрослый бытовой абсурд с точной репликой, голосование ведёт к обсуждению без реального действия.",
+    "direction": "Оставить только adult.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:holiday:d47ec6b784d50de46d92",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "holiday",
+    "promptDigest": "61bb3140b2561e61ccd63a611ce0ed2214641ba9466a7c5f49a8442a890d09a5",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 38,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.85,
+    "weightedScore": 8.85,
+    "hardFailures": [],
+    "reason": "Смешная праздничная привычка, конкретное действие, персонаж выбирается естественно.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:memes:94f1606d838a6e9e2714",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "memes",
+    "promptDigest": "8e24aca7669daf4b94a29e1f2615cdb18b133d265adaef51af3ce8b2a3e730b3",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 39,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.7,
+    "weightedScore": 8.7,
+    "hardFailures": [],
+    "reason": "Интернет-формат анбоксинга узнаваем без заявления о свежем тренде; контраст с пельменями оживляет выбор.",
+    "direction": "Оставить как интернет-юмор, не заявлять мем 2026.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:party:ccfb76ded56eb8869166",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "party",
+    "promptDigest": "1860efd1aefbf4f053cba0b3b88428512d097bf39346d118bb08fd69b3d63f63",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 40,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 7.2,
+    "weightedScore": 7.2,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Обычный запой сериалов почти универсален и слаб для голосования в компании.",
+    "direction": "Добавить конкретный абсурдный поступок после марафона.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:smart:a3f9a1880ed311e667f4",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "smart",
+    "promptDigest": "a3c9faab7e4511050ff3486af26288da92c9836b6414ccf1c57de02ca35324db",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 41,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "weightedScore": 8.45,
+    "hardFailures": [],
+    "reason": "Знакомый псевдоэкспертный спор и конкретный бездействующий товарищ; подходит smart в широком смысле.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:spicy:fb99f17a908629808524",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "spicy",
+    "promptDigest": "ee45d75908079807269495437f23f35a4939d587a829b987641c576497934c52",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 42,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 6,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 7.9,
+    "weightedScore": 7.9,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Шаурмичная на свидании может быть отличным выбором, нет взрослой неловкости; spicy не выдержан.",
+    "direction": "Перенести в отношения/party, либо построить взрослую неловкость без унижения.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b02-wh-007",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "promptDigest": "52073989a76ddfd33f86fc3ae263af8a03a2001dc4999c7e183697100f1420aa",
+    "availability": "active",
+    "topics": [
+      "whoAmong",
+      "newYear"
+    ],
+    "sampleIndex": 43,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.25,
+    "weightedScore": 8.25,
+    "hardFailures": [],
+    "reason": "Характерная новогодняя привычка, можно вспомнить конкретного человека и его вечное блюдо.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b17-wh-034",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "promptDigest": "cd1dcf0f3642000bb86042b1b07f870a201c312ba005fa287c0d8c58e592b9ac",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "awkwardConfession",
+      "adultChats"
+    ],
+    "sampleIndex": 44,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 6,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.05,
+    "weightedScore": 8.05,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Смешная романтическая оплошность, но adult и неловкое признание не гарантированы.",
+    "direction": "Снять adult, оставить переписки/флирт.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:holiday:a2b4d97048d12bc622ee",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "holiday",
+    "promptDigest": "84f7fcab5d36a3e42e53273a3165b0997e54bec2d34fc7065872b53e0a0dcb63",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 45,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.25,
+    "weightedScore": 9.25,
+    "hardFailures": [],
+    "reason": "Понятный конфликт компании и конкретная неожиданная развязка; новогодний корпоратив на месте.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:memes:2948ef020a84414cced9",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "memes",
+    "promptDigest": "3ecaf32e56922415f3a192929aae196c0d5f3b433a0d5396ab160086365208da",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 46,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "weightedScore": 8.45,
+    "hardFailures": [],
+    "reason": "Узнаваемая современная интернет-ситуация, выбор участника интересен; не утверждает дату мема.",
+    "direction": "Оставить как сетевой юмор, не «мем 2026».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:who:party:1468b0ec87c3b8bbc8a4",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "party",
+    "promptDigest": "ed3ae361daa07ec559ca66a52255dbd09721db230ad4b47ba8c64dea111ab503",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 47,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "weighted": 9.3,
+    "weightedScore": 9.3,
+    "hardFailures": [],
+    "reason": "Подарочный рециклинг — конкретный смешной конфликт, отлично работает голосованием.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b19-fi-006",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "promptDigest": "571a10dc9281bb370b70c63be976e4f5cd8bdd162969fadd4fcc1c5b88f46752",
+    "availability": "active",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "sampleIndex": 48,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.8,
+    "weightedScore": 8.8,
+    "hardFailures": [],
+    "reason": "Широкий и конкретный запрос на три нелепых предмета, укладывается в короткий блиц.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b19-fi-027",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "promptDigest": "bd5122f7791dc9c5e436b49a7ddd9c8290bbff6ac2abede7014aed9d0c898a07",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "sampleIndex": 49,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.65,
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "reason": "Взрослый конкретный сценарий, три выдуманные отмазки за пять секунд дают смешную импровизацию.",
+    "direction": "Оставить как гипотезу, без реальных интимных переписок.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:holiday:db3f834eaf1e8adb626e",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "holiday",
+    "promptDigest": "65703e8ca5910a21f4a16a4c0bd3381eb4f16c1f495a5f6a7e78b760946a5490",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 50,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "weightedScore": 8.45,
+    "hardFailures": [],
+    "reason": "Праздничный блиц достаточно широкий и позволяет абсурдные варианты.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:memes:f3df7a131c370502d34b",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "promptDigest": "ece21a4c2e1fb60d7d4aa545a010a156c8029fa179f67fca64f9b81d54b2e45d",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 51,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.3,
+    "weightedScore": 8.3,
+    "hardFailures": [],
+    "reason": "Пафосный эдит как общий интернет-формат даёт широкий смешной список; не претендует на свежий мем.",
+    "direction": "Оставить как онлайн-культуру, не «мем недели».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:party:9d18fa1a15a8840641ca",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "party",
+    "promptDigest": "9052225ccefac5873899090cb1c5d337b73034b07333ef7c34f74f952f78bcd2",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 52,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 7,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 7.05,
+    "weightedScore": 7.05,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Три вещи к белой футболке легко назвать, но типичные ответы — кетчуп и грязь; слабый угар.",
+    "direction": "Добавить задачу вроде трёх вещей, которых боится белая футболка на тусовке.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:smart:6de0407deaa3dddbbd48",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "smart",
+    "promptDigest": "e09c82d8fd196b7e8718a549fcab318e95697d242c058edbb329b8f20e595654",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 53,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.7,
+    "weightedScore": 8.7,
+    "hardFailures": [],
+    "reason": "Современная тема и широкий список; за пять секунд появляются неожиданные ответы.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "spicy",
+    "promptDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 54,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.5,
+    "weightedScore": 8.5,
+    "hardFailures": [],
+    "reason": "Три плохих подката в баре дают смешной блиц; флирт уместен.",
+    "direction": "Оставить добровольно, без обращения к конкретному участнику.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b08-fi-010",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "promptDigest": "f7d7d83f45b8988b73efa5eada464966ad74161f2145101339b8dc7961e08599",
+    "availability": "active",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "sampleIndex": 55,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 6,
+      "clarity": 7,
+      "replay": 6
+    },
+    "weighted": 6.55,
+    "weightedScore": 6.55,
+    "hardFailures": [
+      "LENGTH"
+    ],
+    "reason": "«неожиданно добрых ... которыми ... заинтересовать симпатию» длинно и неестественно для пяти секунд.",
+    "direction": "Сократить до «Три странно милых комплимента».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b08-fi-014",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "promptDigest": "14b6cf3ba32cc50394b5e39d8123eba43aa223defa000dbc2ffc24570f118c1b",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "sampleIndex": 56,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 6,
+      "clarity": 7,
+      "replay": 8
+    },
+    "weighted": 7.6,
+    "weightedScore": 7.6,
+    "hardFailures": [
+      "LENGTH"
+    ],
+    "reason": "Задача про автозамену забавна, но длинная инструкция и два условия тормозят блиц; уровень adult размыт.",
+    "direction": "Сократить до «Три слова, которые испортят пошлый комплимент».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:holiday:829315964172d2a7910f",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "holiday",
+    "promptDigest": "988dec94e12a3fbce3eb875bc86133a66679bfafbe7b051844ff6a3e4f6a3dc8",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 57,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 10,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 7.9,
+    "weightedScore": 7.9,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Три предмета с ёлки — слишком буквальные и предсказуемые ответы, слабый простор для смешного.",
+    "direction": "Спросить три странные причины, почему кот снесёт ёлку.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:memes:418c497b0244d4fe61ee",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "promptDigest": "a74c02bd03f703f209616980d33b114fe686ef94a745d0034d037101ec2e18d7",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 58,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 7.0,
+    "weightedScore": 7.0,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Жанры рилсов — повседневный медиапросмотр, не смешное мемное задание.",
+    "direction": "Указать узнаваемые форматы и пригласить назвать три нелепых; отдельный social.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:five:party:06f0d986f3ed28b9a0ba",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "party",
+    "promptDigest": "dc935805e0f634327c54f173805fcdf5d835a71e0bf4c68adc9c8be02737c630",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 59,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.75,
+    "weightedScore": 8.75,
+    "hardFailures": [],
+    "reason": "Три странных предмета для бани — простой запрос и широкий диапазон абсурда.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b03-ch-001",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "promptDigest": "9d65149bf85b8a85c932e97bea062678e6e4135a636947d7b2ab7d9413eaf488",
+    "availability": "active",
+    "topics": [
+      "students",
+      "stupid"
+    ],
+    "sampleIndex": 60,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 8.15,
+    "weightedScore": 8.15,
+    "hardFailures": [],
+    "reason": "Короткое действие из жизни студента, можно показать поиск зачётки и ужас; стилистика подходит.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b05-ch-020",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "promptDigest": "cc634322d97d5f5e81a647810a69f20e3b81a7157b35cf861717b559810f36f5",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "sampleIndex": 61,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 6,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 6,
+      "replay": 8
+    },
+    "weighted": 7.4,
+    "weightedScore": 7.4,
+    "hardFailures": [
+      "AGE_GATE",
+      "AMBIGUOUS"
+    ],
+    "reason": "«Бывший под столом» может быть любым человеком под столом; бывшего трудно изобразить без слов, adult не раскрыт.",
+    "direction": "Дать конкретный немой жест со взрослым подтекстом или убрать тему бывших.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:holiday:18c1c83a9f242fd8307b",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "holiday",
+    "promptDigest": "a2389c802f14c854482b64de9f62f44976e346f1322ccf3dbceee664e762bfff",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 62,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 10,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 7.8,
+    "weightedScore": 7.8,
+    "hardFailures": [],
+    "reason": "Куранты праздничны, но без звука сливаются с обычными часами; слабый немой объект.",
+    "direction": "Добавить короткое действие «Бой курантов» и разрешить показать полночь.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:memes:1e2220b90b7826eccd1a",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "memes",
+    "promptDigest": "70f5e677687b52760e33ae4579e24d7d638af30ad785904e6070e1765ea595cb",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 63,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 7,
+      "relevance": 3,
+      "naturalness": 7,
+      "clarity": 4,
+      "replay": 6
+    },
+    "weighted": 6.0,
+    "weightedScore": 6.0,
+    "hardFailures": [
+      "SOURCE_CHECK",
+      "AMBIGUOUS"
+    ],
+    "reason": "Не проверены танец/автор/актуальность; игроки не смогут проверить угадываемость без общего контекста.",
+    "direction": "Подтвердить первоисточник и конкретную визуальную позу, потом тестировать.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:party:5b49952d8f7112ef81b6",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "promptDigest": "1227c2c3bbd3313a3e225332f10d2d72ec3da140634dea66ae9924c1d3ca9e59",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 64,
+    "status": "retire",
+    "decision": "retire",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 7,
+      "originality": 4,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 6
+    },
+    "weighted": 6.9,
+    "weightedScore": 6.9,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Обычная распаковка рюкзака, ни неожиданности, ни характерной сценки для вечеринки.",
+    "direction": "Заменить короткой абсурдной распаковкой.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:smart:ae87e4b87d9192188da3",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "smart",
+    "promptDigest": "a3679ea8b9c2d6b4a44f61faed44377edad0541f7f5e0cd0752910f62ad21064",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 65,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 5,
+      "replay": 7
+    },
+    "weighted": 7.1,
+    "weightedScore": 7.1,
+    "hardFailures": [
+      "AMBIGUOUS"
+    ],
+    "reason": "Умную колонку сложно отличить немыми жестами от динамика; слово само не вызывает сцену.",
+    "direction": "Заменить немым взаимодействием с колонкой, которая не поняла команду.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:spicy:d52af1dae0a439076656",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "spicy",
+    "promptDigest": "891019814db8f55889c2091e8f5bfc0ad9c9da84f410cda0aa9b1aa5ab6a25c1",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 66,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 5,
+      "replay": 7
+    },
+    "weighted": 6.6,
+    "weightedScore": 6.6,
+    "hardFailures": [
+      "AGE_GATE",
+      "AMBIGUOUS"
+    ],
+    "reason": "Спрятаться легко, показать именно бывших без слов сложно; adult недостаточно конкретен.",
+    "direction": "Превратить в короткое визуальное действие, не зависящее от отношений.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b17-ch-013",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "promptDigest": "f039b6177104db70f17ee04b07162c677a42af613a573a6164b9fd8dda827f96",
+    "availability": "active",
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "sampleIndex": 67,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 9,
+      "replay": 9
+    },
+    "weighted": 9.3,
+    "weightedScore": 9.3,
+    "hardFailures": [],
+    "reason": "Три слова, яркая немая сцена с длинной шеей в маленьком пространстве; отличный абсурд.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-ch-040",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "promptDigest": "3c37aa5784bd0443eb59894edc49c9840b130ccc16f9e1f4f00891da85172311",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "sampleIndex": 68,
+    "status": "retire",
+    "decision": "retire",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 4,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 7,
+      "clarity": 8,
+      "replay": 6
+    },
+    "weighted": 5.95,
+    "weightedScore": 5.95,
+    "hardFailures": [
+      "AGE_GATE",
+      "BANAL"
+    ],
+    "reason": "Кавалер с цветами банален, «кавалер» архаичен, для adult/уровня выше не годится.",
+    "direction": "Заменить короткой неловкой сценой свидания, показуемой без слов.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:holiday:52058574b7a7c4f56fc5",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "holiday",
+    "promptDigest": "414bc11c32fff317c8d7cf5f0c2960986e3151f6671a14e8941dfb79834cabf3",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 69,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 8
+    },
+    "weighted": 8.8,
+    "weightedScore": 8.8,
+    "hardFailures": [],
+    "reason": "Праздничная узнаваемая фигура и движение, удобно показывать и смеяться.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:memes:7685c50280ff4988b997",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "memes",
+    "promptDigest": "1bdc3644914f47df341e2dc09d7fdbfeb87e72f885fb813984c41eca7f101f67",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 70,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 6,
+      "relevance": 3,
+      "naturalness": 8,
+      "clarity": 4,
+      "replay": 5
+    },
+    "weighted": 5.65,
+    "weightedScore": 5.65,
+    "hardFailures": [
+      "SOURCE_CHECK",
+      "AMBIGUOUS"
+    ],
+    "reason": "Фраза заявлена как мем, но источник и время не проверены; абстрактное «уважать» трудно показать жестами.",
+    "direction": "Подтвердить мем, выбрать короткое визуальное действие с узнаваемой сценой.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:charades:party:dfd2fbc386c4129db2a4",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "promptDigest": "770b0c94e0d006c3c915814d818824caf0a1b68f53c0a5ad7613a4e0541167f9",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 71,
+    "status": "retire",
+    "decision": "retire",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 4,
+      "category": 6,
+      "originality": 3,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 10,
+      "replay": 5
+    },
+    "weighted": 6.25,
+    "weightedScore": 6.25,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Одиночная профессия слишком общая, жест готовки очевиден и скучен.",
+    "direction": "Заменить «Повар в лифте» или иную краткую смешную сцену.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-al-017",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "promptDigest": "87d163cd74ebd9a5ca48be59936c8d1cf4581495b0dadea64ba5644e7b7dfbad",
+    "availability": "active",
+    "topics": [
+      "betrayal",
+      "absurd"
+    ],
+    "sampleIndex": 72,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.85,
+    "weightedScore": 6.85,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Подстава соответствует предательству, но не абсурду; три запрета оставляют объяснение, нет юмора.",
+    "direction": "Уточнить абсурдную ситуацию или оставить только betrayal.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-al-038",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "promptDigest": "2a10df1137954701360d4bcade39d49c1b709acf476df2c1c25c649c6e3eee7f",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "sampleIndex": 73,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 6,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 6.55,
+    "weightedScore": 6.55,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Сердцеед — доступное Alias-слово, но не взрослый red flag сам по себе; запреты дают несколько путей.",
+    "direction": "Оставить отношения без adult, либо выбрать взрослый специфический объект.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:holiday:8265fad95a507d0005e5",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "holiday",
+    "promptDigest": "3a33c2f0ed2d83201ca2ad7f5e410f94c6a47a8db05340aa71928afa49ceee88",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 74,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 10,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 8.1,
+    "weightedScore": 8.1,
+    "hardFailures": [],
+    "reason": "Праздничный узнаваемый объект; запреты сохраняют объяснения из трёх комков, зимней фигуры, Деда Мороза.",
+    "direction": "Оставить в лёгком праздничном наборе.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:memes:86fdbabea45034ffa822",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "promptDigest": "b9214e88d7638358d8a0ae3689e624d778d9c07992b1ef5efcc8818327e8f863",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 75,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 6,
+      "relevance": 3,
+      "naturalness": 7,
+      "clarity": 5,
+      "replay": 6
+    },
+    "weighted": 5.7,
+    "weightedScore": 5.7,
+    "hardFailures": [
+      "SOURCE_CHECK",
+      "AMBIGUOUS"
+    ],
+    "reason": "Не верифицирован конкретный мем «Плаксик»; без контекста ответ может означать человека, запреты указывают на свинку.",
+    "direction": "Проверить точное имя, арт и актуальность; при необходимости дать отличительный термин.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:party:d325dd6e2e7fe61cfbdf",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "party",
+    "promptDigest": "298b111748b6ce984ff6d3a6d969affda8a26498e7a0f1d8a4e762a393328509",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 76,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 9,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.15,
+    "weightedScore": 8.15,
+    "hardFailures": [],
+    "reason": "Узнаваемое ночное событие, запрещённые слова мешают очевидному объяснению, остаются «привезли», «полночь», «пицца».",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:smart:1ca585ca88d0512c62e9",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "smart",
+    "promptDigest": "88c7fa0ac8dc5eb5d62956431cd74024784bc9cb04d6079414204c65acc26d51",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 77,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "weightedScore": 8.45,
+    "hardFailures": [],
+    "reason": "Современный практический объект, три запрета оставляют объяснения через ссылку/оплату/матрицу.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:spicy:1e1ed716554b03f6e2f3",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "spicy",
+    "promptDigest": "227fcf793b7f387e3e72a455b6b9827d45f02906a31d771d244444faac3fd739",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 78,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 6,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 7,
+      "replay": 7
+    },
+    "weighted": 6.8,
+    "weightedScore": 6.8,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "«Номер бывших» звучит искусственно, взрослого контекста нет; запреты возможны, но сам ответ необычен.",
+    "direction": "Перенести в отношения, переформулировать узнаваемым «Номер бывшего».",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b06-al-009",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "promptDigest": "08227cbfe82e8ffafb6c7febc9dfbe7bee97289079b92caf31be3fbe9389feb2",
+    "availability": "active",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "sampleIndex": 79,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "weightedScore": 8.45,
+    "hardFailures": [],
+    "reason": "Метафора разворота позиции знакома аудитории; запреты разрешают описать человека, вчера говорившего наоборот.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "constructor:b09-al-033",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "promptDigest": "e408dde7271e9dd38903912b9d8445f543b738106c60661be480b4c4c19947d1",
+    "availability": "active",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "sampleIndex": 80,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 5,
+      "originality": 6,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 6,
+      "replay": 6
+    },
+    "weighted": 6.05,
+    "weightedScore": 6.05,
+    "hardFailures": [
+      "AGE_GATE"
+    ],
+    "reason": "Пеньюар не секрет и не жёсткий взрослый юмор уровня 5; с запретом «халат, бельё, ночь» менее знакомое слово тяжело объяснять.",
+    "direction": "Перенести в обычные предметы или подобрать узнаваемый взрослый объект соответствующей интенсивности.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:holiday:c1b43d4b292410992152",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "holiday",
+    "promptDigest": "e3109a61425d05fdfb067b76a95fc7573cc1d2210a8c763470a23a95d6d26838",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 81,
+    "status": "pass",
+    "decision": "pass",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 7,
+      "relevance": 9,
+      "naturalness": 10,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.7,
+    "weightedScore": 8.7,
+    "hardFailures": [],
+    "reason": "Ностальгическое новогоднее блюдо вполне узнаваемо; запрещённые слова оставляют описания текстуры и подачи.",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:memes:94a63f9f63294ca0aaaa",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "promptDigest": "1b92539d85cbe72cb5a5b8ed20590a24a83cd338a060620801a56ceb45cc20e9",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 82,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 7,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.35,
+    "weightedScore": 7.35,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Шипперинг — интернет-термин, но его актуальность как мема 2026 не подтверждена; можно описать через персонажей.",
+    "direction": "Проверить контекст/дату или перенести в интернет-сленг без свежести.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [],
+      "notes": "Текущий мемный контекст не верифицирован, выпуск удержать до независимой проверки."
+    },
+    "claimsCurrentMeme": true,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  },
+  {
+    "id": "ordinary:alias:party:e2208f3380385085ecc8",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "party",
+    "promptDigest": "514aabc6bd4a069d2277d95469a73de92b52b63dae2b328935638072839b1322",
+    "availability": "active",
+    "topics": null,
+    "sampleIndex": 83,
+    "status": "revise",
+    "decision": "revise",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "party",
+      "availability": "active"
+    },
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 5,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.25,
+    "weightedScore": 7.25,
+    "hardFailures": [],
+    "reason": "Обычный аксессуар без юмора; запреты делают задачу возможной, но не очень весёлой.",
+    "direction": "Добавить узнаваемый абсурдный объект повседневной жизни.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "urls": [],
+      "notes": "Редакционная оценка личного опыта, бытовой ситуации или гипотетического задания; не утверждение о реальном событии/тренде. Реальное групповое испытание не выполнялось."
+    },
+    "claimsCurrentMeme": false,
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-v29-baseline-A",
+    "reviewer": "Independent QA A (not original author)",
+    "playerFeedback": {
+      "status": "not-tested"
+    }
+  }
+]

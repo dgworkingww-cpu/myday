@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "../src/games/editorial-stock-v33.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v38b.ts";
 import {refineOrdinaryV25} from "../src/games/editorial-local-v25.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import {test} from 'node:test';

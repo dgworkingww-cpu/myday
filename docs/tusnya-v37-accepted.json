@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "b15-tr-005",
+    "inventoryId": "constructor:b15-tr-005",
+    "sampleIndex": 0,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "students",
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Какой ответ на занятии ты начал уверенно, а закончил собственным изобретением науки?"
+    },
+    "after": {
+      "prompt": "Какую чушь ты уверенно сказал у доски, пока вся группа пыталась не заржать?"
+    },
+    "beforePayload": {
+      "id": "b15-tr-005",
+      "game": "truth",
+      "prompt": "Какой ответ на занятии ты начал уверенно, а закончил собственным изобретением науки?",
+      "topics": [
+        "students",
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b15-tr-005",
+      "game": "truth",
+      "prompt": "Какую чушь ты уверенно сказал у доски, пока вся группа пыталась не заржать?",
+      "topics": [
+        "students",
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "c33b7da49ab74af782819b75095c78bcecfb82d8733f96103fbe9ceec5d644bd",
+    "afterDigest": "ed7c77caa1a0eada28e1ac998cfb6defdfab09b530142b646465c3f1e1c85211",
+    "beforePayloadDigest": "a5af13f7359636aa429547e1eec25c3649da37dadb13f9beeceb9e5b8c123826",
+    "afterPayloadDigest": "b20e0b5fb003ff4a57995883a3744321e37acf19ecc663bc9dcb2a81faa2a53b",
+    "samplePromptDigest": "d6d1a7672feb78ac792304aa657349e9fae5b40513f9931324d8ffc1b7a2febc",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Конкретная студенческая неловкость, испанский стыд и личное признание.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 0,
+    "stableId": "constructor:b15-tr-005",
+    "candidateDigest": "ed7c77caa1a0eada28e1ac998cfb6defdfab09b530142b646465c3f1e1c85211",
+    "jsonOrderDigest": "ed7c77caa1a0eada28e1ac998cfb6defdfab09b530142b646465c3f1e1c85211",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b19-tr-042",
+    "inventoryId": "constructor:b19-tr-042",
+    "sampleIndex": 1,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Какое прозвище от бывших было таким кринжовым, что ты бы сразу блокнул нового человека за то же самое?"
+    },
+    "after": {
+      "prompt": "Какой пошлый подкат бывших ты вспоминаешь, хотя на людях бы покраснел?"
+    },
+    "beforePayload": {
+      "id": "b19-tr-042",
+      "game": "truth",
+      "prompt": "Какое прозвище от бывших было таким кринжовым, что ты бы сразу блокнул нового человека за то же самое?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b19-tr-042",
+      "game": "truth",
+      "prompt": "Какой пошлый подкат бывших ты вспоминаешь, хотя на людях бы покраснел?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "baa38b0e24d676af59a81608ec6604a65a0e10d58c172578f266b0ac15d02ab5",
+    "afterDigest": "0f42f12241bca4055377eb80b78bb1804a8a72b1d6645577f7153b1500cb91e1",
+    "beforePayloadDigest": "b47a25bd9c6565c4bb0e0e32fc1b2da85be38c300a06b5a7caac241c1d0e2d40",
+    "afterPayloadDigest": "18f227fede40a9aee9f4ee2639f3c0db1a130ff95ba0a0a6b9cb7d9d0a5c48d1",
+    "samplePromptDigest": "c356869c143e1a202a9dc6b71b2cbba3a78e187a2b4280de7e57204b66f0d153",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Взрослый флирт с бывшими, подкат и личный стыд, без принуждения назвать человека.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 1,
+    "stableId": "constructor:b19-tr-042",
+    "candidateDigest": "0f42f12241bca4055377eb80b78bb1804a8a72b1d6645577f7153b1500cb91e1",
+    "jsonOrderDigest": "0f42f12241bca4055377eb80b78bb1804a8a72b1d6645577f7153b1500cb91e1",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b03-tr-002",
+    "inventoryId": "constructor:b03-tr-002",
+    "sampleIndex": 7,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "parties",
+      "opinion"
+    ],
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Как выглядит идеальная тусовка, кроме фразы «будем веселиться»?"
+    },
+    "after": {
+      "prompt": "Какой провал на тусовке оказался смешнее, чем всё, что вы планировали?"
+    },
+    "beforePayload": {
+      "id": "b03-tr-002",
+      "game": "truth",
+      "prompt": "Как выглядит идеальная тусовка, кроме фразы «будем веселиться»?",
+      "topics": [
+        "parties",
+        "opinion"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b03-tr-002",
+      "game": "truth",
+      "prompt": "Какой провал на тусовке оказался смешнее, чем всё, что вы планировали?",
+      "topics": [
+        "parties",
+        "opinion"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "d9a60c6409a99b5ce5ee128710c2011bc6789fdf8e896817687feaccb79132cf",
+    "afterDigest": "87fed2cc0466aef5405e24f394f3143a5835385a14ab11c6001352e534dce5a1",
+    "beforePayloadDigest": "dd23308ef543b3337ec303f7e2d0c33d6ae306cfefb974fc30b7ed4b01267818",
+    "afterPayloadDigest": "ed56dc194084522a488a8dacbb5a93ebd5bb075aa79b1854ab0b5553cec2d293",
+    "samplePromptDigest": "a2ab06412b43ac01420fd3abbe86e50836dd46a428445443c2793dccd437722b",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Конкретный провал на тусовке вместо общего мнения, допускает разнообразные истории.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 2,
+    "stableId": "constructor:b03-tr-002",
+    "candidateDigest": "87fed2cc0466aef5405e24f394f3143a5835385a14ab11c6001352e534dce5a1",
+    "jsonOrderDigest": "87fed2cc0466aef5405e24f394f3143a5835385a14ab11c6001352e534dce5a1",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b04-tr-030",
+    "inventoryId": "constructor:b04-tr-030",
+    "sampleIndex": 8,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Какую отмазку о неудачном свидании ты бы не поверил услышать даже от очень хорошего друга?"
+    },
+    "after": {
+      "prompt": "Какой красный флаг на свидании ты проигнорировал ради ночёвки, а потом пожалел?"
+    },
+    "beforePayload": {
+      "id": "b04-tr-030",
+      "game": "truth",
+      "prompt": "Какую отмазку о неудачном свидании ты бы не поверил услышать даже от очень хорошего друга?",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "doNotTell"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b04-tr-030",
+      "game": "truth",
+      "prompt": "Какой красный флаг на свидании ты проигнорировал ради ночёвки, а потом пожалел?",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "doNotTell"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "f3ec9989f25303531e713946dac9f23b7fe635e6d73c25442857ba67ba36d442",
+    "afterDigest": "e69bb0f8c16424eeafc8b9db7844ec88dc2b22987a3496c62d8ef656ecc28481",
+    "beforePayloadDigest": "ef4ccb92c81e5d0165d53ddca4135e894c8480ac27745a04a1c90a1179d58f8c",
+    "afterPayloadDigest": "87440696979a87c620ec65752269f7ac1c74fbd670b2dfeda223d59677a50163",
+    "samplePromptDigest": "492fcda74f8a11cc0a7b5518faf6f27ce12a85ba24ffbba841030bbcc722f9d0",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Ясное взрослое признание о проигнорированном флаге и последствиях; добровольный ответ.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 3,
+    "stableId": "constructor:b04-tr-030",
+    "candidateDigest": "e69bb0f8c16424eeafc8b9db7844ec88dc2b22987a3496c62d8ef656ecc28481",
+    "jsonOrderDigest": "e69bb0f8c16424eeafc8b9db7844ec88dc2b22987a3496c62d8ef656ecc28481",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b09-da-019",
+    "inventoryId": "constructor:b09-da-019",
+    "sampleIndex": 13,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Изобрази голосами двух роботов автора неловкого подката и его автозамену."
+    },
+    "after": {
+      "prompt": "Изобрази, как диктуешь пошлый комплимент крашу, а автозамена превращает его в заявку на ремонт."
+    },
+    "beforePayload": {
+      "id": "b09-da-019",
+      "game": "dare",
+      "prompt": "Изобрази голосами двух роботов автора неловкого подката и его автозамену.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-da-019",
+      "game": "dare",
+      "prompt": "Изобрази, как диктуешь пошлый комплимент крашу, а автозамена превращает его в заявку на ремонт.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "950ef83c70b68dd8b189e2f70b82153243213344d2aec77af2a5e138a9bc6789",
+    "afterDigest": "c08c080f8556741042b9fa74236193679eef7d083b3f4482cb04818141729dd6",
+    "beforePayloadDigest": "557a578ea021552d016bbcd7450c612d258625b978d82fc32f6f2f2fde3b65c2",
+    "afterPayloadDigest": "c007eca2109f6636345c8cf415950aafac49347591078af50a9062fc7de5411c",
+    "samplePromptDigest": "9dde49f4fb5b78f45f6496831a807855b77be2a75f955194b79e2411e3876995",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Выполнимая актёрская сцена с вымышленной автозаменой и взрослым флиртом.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 4,
+    "stableId": "constructor:b09-da-019",
+    "candidateDigest": "c08c080f8556741042b9fa74236193679eef7d083b3f4482cb04818141729dd6",
+    "jsonOrderDigest": "c08c080f8556741042b9fa74236193679eef7d083b3f4482cb04818141729dd6",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b15-da-022",
+    "inventoryId": "constructor:b15-da-022",
+    "sampleIndex": 20,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Продиктуй черновик флирта в стиле технической поддержки. Не отправляй сообщение."
+    },
+    "after": {
+      "prompt": "Продиктуй пошлый флирт голосом техподдержки. Ничего не отправляй."
+    },
+    "beforePayload": {
+      "id": "b15-da-022",
+      "game": "dare",
+      "prompt": "Продиктуй черновик флирта в стиле технической поддержки. Не отправляй сообщение.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b15-da-022",
+      "game": "dare",
+      "prompt": "Продиктуй пошлый флирт голосом техподдержки. Ничего не отправляй.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "4709f2576c15c070edc2f935b118fea5d9272ae476621e7868e9d38b33719e44",
+    "afterDigest": "b4ea18e6f8f7b763720a06bcafbcd9ff60f72ab20b552a591feb0b5693cbfa33",
+    "beforePayloadDigest": "a081832c10ea39451cb6cd929dac3b55e6488b2fd18fe2e988cc21740f6a233e",
+    "afterPayloadDigest": "ebf6d0a7fe1a247a902e8d5f2810cc1775c070ab56be25bd955ca81f0958b871",
+    "samplePromptDigest": "d8fb50598e5a4fb17725693d792b51929ac8db147b16f8f35d920ffdf34e0c9a",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Пошлый флирт голосом техподдержки, простой импровизационный ход; явно ничего отправлять не нужно.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 5,
+    "stableId": "constructor:b15-da-022",
+    "candidateDigest": "b4ea18e6f8f7b763720a06bcafbcd9ff60f72ab20b552a591feb0b5693cbfa33",
+    "jsonOrderDigest": "b4ea18e6f8f7b763720a06bcafbcd9ff60f72ab20b552a591feb0b5693cbfa33",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b19-ne-034",
+    "inventoryId": "constructor:b19-ne-034",
+    "sampleIndex": 25,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Я никогда не встречал человека с запахом духов бывших и не замирал на секунду."
+    },
+    "after": {
+      "prompt": "Я никогда не ревновал к бывшим из-за шутки партнёра о постели."
+    },
+    "beforePayload": {
+      "id": "b19-ne-034",
+      "game": "never",
+      "prompt": "Я никогда не встречал человека с запахом духов бывших и не замирал на секунду.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b19-ne-034",
+      "game": "never",
+      "prompt": "Я никогда не ревновал к бывшим из-за шутки партнёра о постели.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "ce78ad06712f13ac209fda477481af45c057925b08165c3c3c944e3adaa175fc",
+    "afterDigest": "bdc125a32ef4337cba597466511d40c080f4cee85b2580eb8517673387d2fb0b",
+    "beforePayloadDigest": "0e961dc2623524117e06b32b03f54c3178b8d6a6922463b9dffbf1bc5912819b",
+    "afterPayloadDigest": "4c6632e263e383ee09ba0d3d1151031aef5925fae0baaf2e2846a26c3634233d",
+    "samplePromptDigest": "3b73be2356f40a341b3feb21d1c4cd681ab56588d337531a9fc0ac3ae6829259",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Понятная связь ревности с бывшими и взрослой шуткой; личное признание.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 6,
+    "stableId": "constructor:b19-ne-034",
+    "candidateDigest": "bdc125a32ef4337cba597466511d40c080f4cee85b2580eb8517673387d2fb0b",
+    "jsonOrderDigest": "bdc125a32ef4337cba597466511d40c080f4cee85b2580eb8517673387d2fb0b",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b19-ne-028",
+    "inventoryId": "constructor:b19-ne-028",
+    "sampleIndex": 32,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Я никогда не замечал двусмысленную вывеску магазина белья и не смеялся над тем, как её придумали."
+    },
+    "after": {
+      "prompt": "Я никогда не ляпнул пошлую шутку так громко, что за соседним столом замолчали."
+    },
+    "beforePayload": {
+      "id": "b19-ne-028",
+      "game": "never",
+      "prompt": "Я никогда не замечал двусмысленную вывеску магазина белья и не смеялся над тем, как её придумали.",
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayload": {
+      "id": "b19-ne-028",
+      "game": "never",
+      "prompt": "Я никогда не ляпнул пошлую шутку так громко, что за соседним столом замолчали.",
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "3d81a7799941b0c6ea4900dcc1904bb7be61dde5060ab422152902eceef101df",
+    "afterDigest": "98ee129ad8fed08b311313e25e50e338ae03ea5062da380442f5e6b9cee2b4eb",
+    "beforePayloadDigest": "658d097c50f9b0f497959d33144ef6a2f85b0f6b096bb7ef8e514dfb08301e87",
+    "afterPayloadDigest": "4a6f7c30e69f39c4e2bf2d380312cc51e8c35993af3811ca749bf063a26cd2be",
+    "samplePromptDigest": "c9ae352497cbf85d8af529ed9f5867b444ca2c04f91105106ab6283b122bdee9",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Реалистичный провал с пошлой шуткой при посторонних, без обязательных подробностей.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 7,
+    "stableId": "constructor:b19-ne-028",
+    "candidateDigest": "98ee129ad8fed08b311313e25e50e338ae03ea5062da380442f5e6b9cee2b4eb",
+    "jsonOrderDigest": "98ee129ad8fed08b311313e25e50e338ae03ea5062da380442f5e6b9cee2b4eb",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b08-fi-010",
+    "inventoryId": "constructor:b08-fi-010",
+    "sampleIndex": 55,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Назови три неожиданно добрых комплимента, которыми можно заинтересовать симпатию."
+    },
+    "after": {
+      "prompt": "Назови три странно милых комплимента тайной симпатии."
+    },
+    "beforePayload": {
+      "id": "b08-fi-010",
+      "game": "five",
+      "prompt": "Назови три неожиданно добрых комплимента, которыми можно заинтересовать симпатию.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b08-fi-010",
+      "game": "five",
+      "prompt": "Назови три странно милых комплимента тайной симпатии.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "7d0e7a20a4b7c9a9f76a289c43dbf83da08051ebe0e6a850a2de3f7c959a47c9",
+    "afterDigest": "62ab3f1774dd2c2fde0b8665450bf14208bcf28bb3b2b77922c542ada98b3b80",
+    "beforePayloadDigest": "2d71766dcf012e7c17f62ebc271085788e86561a63eaea720adc85343c03035a",
+    "afterPayloadDigest": "a53839ad559f2f98200ae8f389d93c3d5e05fdf36dbfc5802a55ae2eacbd956b",
+    "samplePromptDigest": "f7d7d83f45b8988b73efa5eada464966ad74161f2145101339b8dc7961e08599",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Три милых странных комплимента тайной симпатии, открытый быстрый ход.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 8,
+    "stableId": "constructor:b08-fi-010",
+    "candidateDigest": "62ab3f1774dd2c2fde0b8665450bf14208bcf28bb3b2b77922c542ada98b3b80",
+    "jsonOrderDigest": "62ab3f1774dd2c2fde0b8665450bf14208bcf28bb3b2b77922c542ada98b3b80",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b08-fi-014",
+    "inventoryId": "constructor:b08-fi-014",
+    "sampleIndex": 56,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Назови три неожиданных слова, которые автозамена может подставить в откровенный комплимент."
+    },
+    "after": {
+      "prompt": "Три слова, которые автозамена неудачно вставит в пошлый подкат крашу."
+    },
+    "beforePayload": {
+      "id": "b08-fi-014",
+      "game": "five",
+      "prompt": "Назови три неожиданных слова, которые автозамена может подставить в откровенный комплимент.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b08-fi-014",
+      "game": "five",
+      "prompt": "Три слова, которые автозамена неудачно вставит в пошлый подкат крашу.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ba819ce88aaa26f648582289caff91396aa9b803d14e13c994fa31e832282ce2",
+    "afterDigest": "367ea897c0683cb3ea6abddda6112a9ac338ac9efdd49a6d71bf6dc15acf5de1",
+    "beforePayloadDigest": "dd5ff055ef622c36461aa0af1059d9a9fefaba4e907955bdaea33510b84e5ddf",
+    "afterPayloadDigest": "f4fdaf6a060f7e3fa1fa51aa4d14be1ec492caf52a10373f2523067a20491d03",
+    "samplePromptDigest": "14b6cf3ba32cc50394b5e39d8123eba43aa223defa000dbc2ffc24570f118c1b",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Три неожиданных автозамены в пошлом подкате, хороший быстрый вызов.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 9,
+    "stableId": "constructor:b08-fi-014",
+    "candidateDigest": "367ea897c0683cb3ea6abddda6112a9ac338ac9efdd49a6d71bf6dc15acf5de1",
+    "jsonOrderDigest": "367ea897c0683cb3ea6abddda6112a9ac338ac9efdd49a6d71bf6dc15acf5de1",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:memes:1e2220b90b7826eccd1a",
+    "inventoryId": "ordinary:charades:memes:1e2220b90b7826eccd1a",
+    "sampleIndex": 63,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Танец Румпеля",
+    "after": "Румпель на цыпочках",
+    "beforePayload": "Танец Румпеля",
+    "afterPayload": "Румпель на цыпочках",
+    "beforeDigest": "1e2220b90b7826eccd1a26f5cb59db56e8b43cb162dae19e86db234a275fca50",
+    "afterDigest": "5f764907548316ee803c2a94013dbd912f7738c1cdd378f836e74fdc0362d5d6",
+    "beforePayloadDigest": "1e2220b90b7826eccd1a26f5cb59db56e8b43cb162dae19e86db234a275fca50",
+    "afterPayloadDigest": "5f764907548316ee803c2a94013dbd912f7738c1cdd378f836e74fdc0362d5d6",
+    "samplePromptDigest": "70f5e677687b52760e33ae4579e24d7d638af30ad785904e6070e1765ea595cb",
+    "source": "RUMP",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.dvnovosti.ru/khab/2026/12/23/200639/",
+      "checkedDate": "2026-12-24",
+      "note": "Публикация 23 декабря описывает осенний вирусный ИИ-ролик Румпельштильцхена с движением на цыпочках. Редакционное описание движения, не воспроизведение защищённого трека.",
+      "reviewerStatus": "alternate-exact-context",
+      "independentReference": "https://korocheai.com/blog/populyarnye-trendy/",
+      "reviewerNotes": "Dec17 lines74–79 verifies Tip Toe scene, original DV URL inaccessible; alternate source checked."
+    },
+    "reason": "Три слова и узнаваемый 2026 танец гнома на цыпочках; исходная DV ссылка не открылась, но KorocheAI Dec17 article lines74–79 независимо подтверждает точный образ и Tip Toe тренд.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 11,
+    "stableId": "ordinary:charades:memes:1e2220b90b7826eccd1a",
+    "candidateDigest": "5f764907548316ee803c2a94013dbd912f7738c1cdd378f836e74fdc0362d5d6",
+    "jsonOrderDigest": "5f764907548316ee803c2a94013dbd912f7738c1cdd378f836e74fdc0362d5d6",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить с дополнительной проверенной ссылкой.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:party:5b49952d8f7112ef81b6",
+    "inventoryId": "ordinary:charades:party:5b49952d8f7112ef81b6",
+    "sampleIndex": 64,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Распаковать рюкзак",
+    "after": "Рюкзак взорвался",
+    "beforePayload": "Распаковать рюкзак",
+    "afterPayload": "Рюкзак взорвался",
+    "beforeDigest": "5b49952d8f7112ef81b641923aafc57e173b8d337fd517f6407d25a4d4e72274",
+    "afterDigest": "0403a8c0591f6a7d45af8363a420a359ba2d7a416478970c4249f94f4db7535a",
+    "beforePayloadDigest": "5b49952d8f7112ef81b641923aafc57e173b8d337fd517f6407d25a4d4e72274",
+    "afterPayloadDigest": "0403a8c0591f6a7d45af8363a420a359ba2d7a416478970c4249f94f4db7535a",
+    "samplePromptDigest": "1227c2c3bbd3313a3e225332f10d2d72ec3da140634dea66ae9924c1d3ca9e59",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Рюкзак взорвался — простой абсурдный жест, только пантомима без реального действия.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 12,
+    "stableId": "ordinary:charades:party:5b49952d8f7112ef81b6",
+    "candidateDigest": "0403a8c0591f6a7d45af8363a420a359ba2d7a416478970c4249f94f4db7535a",
+    "jsonOrderDigest": "0403a8c0591f6a7d45af8363a420a359ba2d7a416478970c4249f94f4db7535a",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:smart:ae87e4b87d9192188da3",
+    "inventoryId": "ordinary:charades:smart:ae87e4b87d9192188da3",
+    "sampleIndex": 65,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Умная колонка",
+    "after": "Робот-пылесос застрял",
+    "beforePayload": "Умная колонка",
+    "afterPayload": "Робот-пылесос застрял",
+    "beforeDigest": "ae87e4b87d9192188da37c85ece5f68a8cbe7ce4a1106a98c9e032f1c91686a2",
+    "afterDigest": "067a053e2091939034b3cd33526d5a374b379b6af0d46b4273e03fc2d9ef7943",
+    "beforePayloadDigest": "ae87e4b87d9192188da37c85ece5f68a8cbe7ce4a1106a98c9e032f1c91686a2",
+    "afterPayloadDigest": "067a053e2091939034b3cd33526d5a374b379b6af0d46b4273e03fc2d9ef7943",
+    "samplePromptDigest": "a3679ea8b9c2d6b4a44f61faed44377edad0541f7f5e0cd0752910f62ad21064",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Робот-пылесос застрял: три слова, ясно и смешно показывать, tech mood.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 13,
+    "stableId": "ordinary:charades:smart:ae87e4b87d9192188da3",
+    "candidateDigest": "067a053e2091939034b3cd33526d5a374b379b6af0d46b4273e03fc2d9ef7943",
+    "jsonOrderDigest": "067a053e2091939034b3cd33526d5a374b379b6af0d46b4273e03fc2d9ef7943",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:spicy:d52af1dae0a439076656",
+    "inventoryId": "ordinary:charades:spicy:d52af1dae0a439076656",
+    "sampleIndex": 66,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Прячется от бывших",
+    "after": "Примерять стринги",
+    "beforePayload": "Прячется от бывших",
+    "afterPayload": "Примерять стринги",
+    "beforeDigest": "d52af1dae0a4390766564f63e148d980512c98cca9ebe75b5a570282ffc9874a",
+    "afterDigest": "0a1b5be01af387bb906f87e5380fe9e98c86c169889f56278285ed36410814d1",
+    "beforePayloadDigest": "d52af1dae0a4390766564f63e148d980512c98cca9ebe75b5a570282ffc9874a",
+    "afterPayloadDigest": "0a1b5be01af387bb906f87e5380fe9e98c86c169889f56278285ed36410814d1",
+    "samplePromptDigest": "891019814db8f55889c2091e8f5bfc0ad9c9da84f410cda0aa9b1aa5ab6a25c1",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Короткая взрослая пантомима, добровольный пропуск, одежду реально не снимать.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 14,
+    "stableId": "ordinary:charades:spicy:d52af1dae0a439076656",
+    "candidateDigest": "0a1b5be01af387bb906f87e5380fe9e98c86c169889f56278285ed36410814d1",
+    "jsonOrderDigest": "0a1b5be01af387bb906f87e5380fe9e98c86c169889f56278285ed36410814d1",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b09-al-038",
+    "inventoryId": "constructor:b09-al-038",
+    "sampleIndex": 73,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Сердцеед",
+      "forbidden": [
+        "роман",
+        "обольститель",
+        "влюбиться"
+      ]
+    },
+    "after": {
+      "prompt": "Тайный любовник",
+      "forbidden": [
+        "измена",
+        "роман",
+        "секрет"
+      ]
+    },
+    "beforePayload": {
+      "id": "b09-al-038",
+      "game": "alias",
+      "prompt": "Сердцеед",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "роман",
+        "обольститель",
+        "влюбиться"
+      ]
+    },
+    "afterPayload": {
+      "id": "b09-al-038",
+      "game": "alias",
+      "prompt": "Тайный любовник",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "измена",
+        "роман",
+        "секрет"
+      ]
+    },
+    "beforeDigest": "b1d6d33d7e9cbea10e95cfa45c1a24f0eba51e7b91777684b1129ffac6ac2d68",
+    "afterDigest": "1f3b1f2e3c5f86b1cdb94ee8c0949e015309a7d706c3d773a9eb9c3cd3dbdae8",
+    "beforePayloadDigest": "aaf25b10ef25c180ece193e0525e38e63e2108e63e71febe2bc6663661358fe4",
+    "afterPayloadDigest": "d0fb12f16e394b2663a1d8ef54e65ef312405020cfdfd12c12ca6927d4ad02b6",
+    "samplePromptDigest": "2a10df1137954701360d4bcade39d49c1b709acf476df2c1c25c649c6e3eee7f",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Взрослый тайный любовник соответствует редфлагам и симпатии; запреты оставляют объяснение.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 19,
+    "stableId": "constructor:b09-al-038",
+    "candidateDigest": "1f3b1f2e3c5f86b1cdb94ee8c0949e015309a7d706c3d773a9eb9c3cd3dbdae8",
+    "jsonOrderDigest": "ac192b635cf4de7f143d379a864a718d098106c230f2939b3fe89f854534890e",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:alias:memes:86fdbabea45034ffa822",
+    "inventoryId": "ordinary:alias:memes:86fdbabea45034ffa822",
+    "sampleIndex": 75,
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "word": "Плаксик",
+      "forbidden": [
+        "свинка",
+        "глаза",
+        "печаль"
+      ]
+    },
+    "after": {
+      "word": "Плаксик",
+      "forbidden": [
+        "морская",
+        "свинка",
+        "грустный"
+      ]
+    },
+    "beforePayload": {
+      "word": "Плаксик",
+      "forbidden": [
+        "свинка",
+        "глаза",
+        "печаль"
+      ]
+    },
+    "afterPayload": {
+      "word": "Плаксик",
+      "forbidden": [
+        "морская",
+        "свинка",
+        "грустный"
+      ]
+    },
+    "beforeDigest": "00495ae10668aece6508568b3c21aba73abf7b244e3da7bc301e673ea0131747",
+    "afterDigest": "56a2059fd1753150b97d403f25653e377a222ea471e82a3c7a8d5c375f218069",
+    "beforePayloadDigest": "00495ae10668aece6508568b3c21aba73abf7b244e3da7bc301e673ea0131747",
+    "afterPayloadDigest": "56a2059fd1753150b97d403f25653e377a222ea471e82a3c7a8d5c375f218069",
+    "samplePromptDigest": "b9214e88d7638358d8a0ae3689e624d778d9c07992b1ef5efcc8818327e8f863",
+    "source": "CRY",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedDate": "2026-12-24",
+      "note": "Исследование Медиалогии перечисляет Плаксика как образ морской свинки из фильма «Сказки на ночь», вновь популярный в 2026. Только название и объяснение, без медиавоспроизведения.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Узнаваемая морская свинка из 2026 мема, Medialogia line123; запреты оставляют эмоциональные/сюжетные подсказки.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 20,
+    "stableId": "ordinary:alias:memes:86fdbabea45034ffa822",
+    "candidateDigest": "56a2059fd1753150b97d403f25653e377a222ea471e82a3c7a8d5c375f218069",
+    "jsonOrderDigest": "c667c97a2b3c12664bd20224d8c417091338ccbb62a1d6fa531e62ff5f94101c",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:alias:spicy:1e1ed716554b03f6e2f3",
+    "inventoryId": "ordinary:alias:spicy:1e1ed716554b03f6e2f3",
+    "sampleIndex": 78,
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "word": "Номер бывших",
+      "forbidden": [
+        "позвонить",
+        "телефон",
+        "контакт"
+      ]
+    },
+    "after": {
+      "word": "Сообщение после секса",
+      "forbidden": [
+        "чат",
+        "ночь",
+        "постель"
+      ]
+    },
+    "beforePayload": {
+      "word": "Номер бывших",
+      "forbidden": [
+        "позвонить",
+        "телефон",
+        "контакт"
+      ]
+    },
+    "afterPayload": {
+      "word": "Сообщение после секса",
+      "forbidden": [
+        "чат",
+        "ночь",
+        "постель"
+      ]
+    },
+    "beforeDigest": "252e6f7312f98c4b0cd5a6a4b19e3b6ccdebf5a35d9935224fe80b04ebdbb6e3",
+    "afterDigest": "97185afc21f62ee1ab9cce4b41eeb8db5017eda3c104edf3f96b928435b02f68",
+    "beforePayloadDigest": "252e6f7312f98c4b0cd5a6a4b19e3b6ccdebf5a35d9935224fe80b04ebdbb6e3",
+    "afterPayloadDigest": "97185afc21f62ee1ab9cce4b41eeb8db5017eda3c104edf3f96b928435b02f68",
+    "samplePromptDigest": "227fcf793b7f387e3e72a455b6b9827d45f02906a31d771d244444faac3fd739",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Взрослая и понятная фраза, запреты не блокируют современные варианты объяснения.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 21,
+    "stableId": "ordinary:alias:spicy:1e1ed716554b03f6e2f3",
+    "candidateDigest": "97185afc21f62ee1ab9cce4b41eeb8db5017eda3c104edf3f96b928435b02f68",
+    "jsonOrderDigest": "e8ad235d8d2a331a44843dec056fd8f3e11f1e373ccc658e6e76af26f4807b52",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b09-al-033",
+    "inventoryId": "constructor:b09-al-033",
+    "sampleIndex": 80,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Пеньюар",
+      "forbidden": [
+        "халат",
+        "бельё",
+        "ночь"
+      ]
+    },
+    "after": {
+      "prompt": "Секс-игрушка",
+      "forbidden": [
+        "взрослый",
+        "удовольствие",
+        "магазин"
+      ]
+    },
+    "beforePayload": {
+      "id": "b09-al-033",
+      "game": "alias",
+      "prompt": "Пеньюар",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "халат",
+        "бельё",
+        "ночь"
+      ]
+    },
+    "afterPayload": {
+      "id": "b09-al-033",
+      "game": "alias",
+      "prompt": "Секс-игрушка",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "взрослый",
+        "удовольствие",
+        "магазин"
+      ]
+    },
+    "beforeDigest": "9a7e5f4d1734715a7deb251e160881ffa61a0722e4985b46e2942232e6a3d349",
+    "afterDigest": "e9b77eed2f5460ad5a3813d2e39e4d120b309f5af5161039958ff787d680572d",
+    "beforePayloadDigest": "722822abcaa41d0cc115956567efc8cd17ec622bac5a808cc7ea0aca0e1c30a7",
+    "afterPayloadDigest": "3c72459053730d507f6f26a3895fa83df514c7191043eaa306689080f8320ff8",
+    "samplePromptDigest": "e408dde7271e9dd38903912b9d8445f543b738106c60661be480b4c4c19947d1",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Однозначный интимный предмет/понятие взрослой темы, запреты допускают другие объяснения, без реальных действий.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 22,
+    "stableId": "constructor:b09-al-033",
+    "candidateDigest": "e9b77eed2f5460ad5a3813d2e39e4d120b309f5af5161039958ff787d680572d",
+    "jsonOrderDigest": "b13d1fde0362e6c174de9e548c5d94be3168bc4a9d0db9b1e58b7f72ca2e1a19",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:alias:party:e2208f3380385085ecc8",
+    "inventoryId": "ordinary:alias:party:e2208f3380385085ecc8",
+    "sampleIndex": 83,
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "word": "Шопер",
+      "forbidden": [
+        "сумка",
+        "пакет",
+        "магазин"
+      ]
+    },
+    "after": {
+      "word": "Пакет с пакетами",
+      "forbidden": [
+        "пластик",
+        "покупки",
+        "хранить"
+      ]
+    },
+    "beforePayload": {
+      "word": "Шопер",
+      "forbidden": [
+        "сумка",
+        "пакет",
+        "магазин"
+      ]
+    },
+    "afterPayload": {
+      "word": "Пакет с пакетами",
+      "forbidden": [
+        "пластик",
+        "покупки",
+        "хранить"
+      ]
+    },
+    "beforeDigest": "d3dc8f548a36232dd93cbc67e97c486aacd014bc988d4f0b84a8ee296181902d",
+    "afterDigest": "515ab808e57490b1a7dd5a0966c4f46f70d237a77e8bf24535c191f8ae130d12",
+    "beforePayloadDigest": "d3dc8f548a36232dd93cbc67e97c486aacd014bc988d4f0b84a8ee296181902d",
+    "afterPayloadDigest": "515ab808e57490b1a7dd5a0966c4f46f70d237a77e8bf24535c191f8ae130d12",
+    "samplePromptDigest": "514aabc6bd4a069d2277d95469a73de92b52b63dae2b328935638072839b1322",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает внешний факт или личный поступок. Не требовать выполнения интимного/опасного действия, только воображаемое/немое представление. Добровольный пропуск."
+    },
+    "reason": "Бытовой абсурд «пакет с пакетами» узнаваем и смешно объяснять.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 23,
+    "stableId": "ordinary:alias:party:e2208f3380385085ecc8",
+    "candidateDigest": "515ab808e57490b1a7dd5a0966c4f46f70d237a77e8bf24535c191f8ae130d12",
+    "jsonOrderDigest": "85bea3ba085a33b86d7c2f9fe60b07d36fc3cafae1d4a8affe92b88218a01823",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  }
+]

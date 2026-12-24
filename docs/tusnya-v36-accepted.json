@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "b18-li-025",
+    "inventoryId": "constructor:b18-li-025",
+    "sampleIndex": 1,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Два случая, когда измену в сериале раскрыли через переписку, которые видел, и один придуманный."
+    },
+    "after": {
+      "prompt": "Две реальные истории о том, как переписка выдала измену, которые ты знаешь из жизни, и одна выдуманная."
+    },
+    "beforeDigest": "1a38a49698271e9af43570d38fb5bcc001eda3d96ea163ad023975d1373a852f",
+    "afterDigest": "76f308f083e378ae4c6a34649580e1a2df673cde53288c6054d475cfd9930910",
+    "samplePromptDigest": "1a7d8c53f02a6c602290d39a8811b53611eda2844ad26e8b5453cf5fef2fbbd2",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Две реальные истории и одна выдумка, переписка/измена/взрослая тема совпадают; не просит имена.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 0,
+    "stableId": "constructor:b18-li-025",
+    "candidateDigest": "76f308f083e378ae4c6a34649580e1a2df673cde53288c6054d475cfd9930910",
+    "jsonOrderDigest": "76f308f083e378ae4c6a34649580e1a2df673cde53288c6054d475cfd9930910",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:lie:holiday:844a00d11af3e0a53449",
+    "inventoryId": "ordinary:lie:holiday:844a00d11af3e0a53449",
+    "sampleIndex": 2,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Три странных поздравления, которые ты слышал.",
+    "after": "Два реально странных поздравления с Новым годом, которые ты слышал, и одно выдуманное.",
+    "beforeDigest": "844a00d11af3e0a53449ae4bd8ab98e27724bbfc5d865e77ce6111211f022768",
+    "afterDigest": "204a1d9ad9b8435e796b11ec96ddf7b5159b89255ecbf24a9603604309bfd5f8",
+    "samplePromptDigest": "5cf6c541e2a3bb938335e33b985be65a71eaad801dd58e98ed63514cb65564bd",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Праздничные странные поздравления теперь точная схема лжи.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 1,
+    "stableId": "ordinary:lie:holiday:844a00d11af3e0a53449",
+    "candidateDigest": "204a1d9ad9b8435e796b11ec96ddf7b5159b89255ecbf24a9603604309bfd5f8",
+    "jsonOrderDigest": "204a1d9ad9b8435e796b11ec96ddf7b5159b89255ecbf24a9603604309bfd5f8",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:lie:memes:ece9c18142129800744d",
+    "inventoryId": "ordinary:lie:memes:ece9c18142129800744d",
+    "sampleIndex": 3,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Три причины, почему я якобы потребовал вернуть 2016-й.",
+    "after": "Два мема из 2016-го, по которым ты реально скучаешь, и один выдуманный.",
+    "beforeDigest": "ece9c18142129800744d23e73346030785a6c8e480635bb73ac03f5461939782",
+    "afterDigest": "55d180f4f8d0a572b0fdcfeccd1bf9ef2518d80689f0318ea112edcf60c7062f",
+    "samplePromptDigest": "2a1c4e5b368dd75173af8ce03bfe5aa4aa932f42c42af143988f1cefae6a8566",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedDate": "2026-12-24",
+      "note": "Первоисточник Медиалогия, опублик. 14.12.2026, L101. «Верните 2016» занимает девятую строку; не утверждаем даты личных мемов. Рейтинг русскоязычных сообщений 1 января–12 декабря, не специфичный TikTok.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Ностальгия по 2016 подтверждена Medialogia Dec14 line101; две реальные симпатии и один вымысел.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 2,
+    "stableId": "ordinary:lie:memes:ece9c18142129800744d",
+    "candidateDigest": "55d180f4f8d0a572b0fdcfeccd1bf9ef2518d80689f0318ea112edcf60c7062f",
+    "jsonOrderDigest": "55d180f4f8d0a572b0fdcfeccd1bf9ef2518d80689f0318ea112edcf60c7062f",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:lie:party:dc49752e06f9f1937a15",
+    "inventoryId": "ordinary:lie:party:dc49752e06f9f1937a15",
+    "sampleIndex": 4,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Как я однажды попытался быть взрослым и серьёзным.",
+    "after": "Два случая, когда ты пытался выглядеть солидно, но опозорился, и один выдуманный.",
+    "beforeDigest": "dc49752e06f9f1937a15abacb4fd85c0982a9e3418466ab4a6a7f5e3b3afa2c4",
+    "afterDigest": "90ee1d6dd12e7853342bc59964598a6691536ae1ac4ddf258b50ac92610732d5",
+    "samplePromptDigest": "6b1b280b0b38cce6c52bd4fef182d260eff2667d74466d559dcd19dcbb994528",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Конкретный контраст солидности и провала, личные истории и ложь.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 3,
+    "stableId": "ordinary:lie:party:dc49752e06f9f1937a15",
+    "candidateDigest": "90ee1d6dd12e7853342bc59964598a6691536ae1ac4ddf258b50ac92610732d5",
+    "jsonOrderDigest": "90ee1d6dd12e7853342bc59964598a6691536ae1ac4ddf258b50ac92610732d5",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:lie:smart:fe4e0ea317e6fdef2bc7",
+    "inventoryId": "ordinary:lie:smart:fe4e0ea317e6fdef2bc7",
+    "sampleIndex": 5,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Мой самый неожиданный спор с нейросетью.",
+    "after": "Два раза, когда ты реально спорил с ИИ из-за его тупого ответа, и один выдуманный.",
+    "beforeDigest": "fe4e0ea317e6fdef2bc726558a14d0496226148f65299d5f110a0326b2892bf2",
+    "afterDigest": "2ad5a6c00db9d8825e1ad0e1fc2521ff2e587ce532c06bf8189a523aba9c4dff",
+    "samplePromptDigest": "96622a09d7e9ade9dc21cfd916248789e1f132cd5dcffb3896fb7dae4dc6b450",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Узнаваемая современная ситуация с ИИ, две правды и ложь.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 4,
+    "stableId": "ordinary:lie:smart:fe4e0ea317e6fdef2bc7",
+    "candidateDigest": "2ad5a6c00db9d8825e1ad0e1fc2521ff2e587ce532c06bf8189a523aba9c4dff",
+    "jsonOrderDigest": "2ad5a6c00db9d8825e1ad0e1fc2521ff2e587ce532c06bf8189a523aba9c4dff",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "t15-lie-002",
+    "inventoryId": "constructor:t15-lie-002",
+    "sampleIndex": 7,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "work",
+      "reputation"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Три ситуации, когда я якобы делал вид, что понимаю рабочую задачу."
+    },
+    "after": {
+      "prompt": "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+    },
+    "beforeDigest": "7e8ab477e954aa26aef1993c7b4c7f6a233d77bee4ee7799d718dd96c67ea1ee",
+    "afterDigest": "cb39521479fa640e23fe7f8e374e66d5ac480c9a1d384ddf85bddf87746eefcc",
+    "samplePromptDigest": "dba5ab868c40e2063df803d84ca85ec3540674c76d65b8289d64924fab2f706e",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Рабочая неловкость, репутация и точная механика.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 5,
+    "stableId": "constructor:t15-lie-002",
+    "candidateDigest": "cb39521479fa640e23fe7f8e374e66d5ac480c9a1d384ddf85bddf87746eefcc",
+    "jsonOrderDigest": "cb39521479fa640e23fe7f8e374e66d5ac480c9a1d384ddf85bddf87746eefcc",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b18-li-032",
+    "inventoryId": "constructor:b18-li-032",
+    "sampleIndex": 8,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Две смешные причины ревновать бывшего из жизни или кино и одна выдумка."
+    },
+    "after": {
+      "prompt": "Две реальные причины, по которым ты ревновал бывших после расставания, и одна выдуманная."
+    },
+    "beforeDigest": "57011502ebce4cd25cd0dbcc36d1c32989bb0a3d6e49d86bc384bbf9b956b7fe",
+    "afterDigest": "dff8e706c741959e60d7546cd61e859a23d3982b06154cac633672cf260866c7",
+    "samplePromptDigest": "2f165cfb0dd784fc761a82c6b9a2dc9a68af7654622b77ee5d2b7e27e7d30955",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Ревность после разрыва конкретна, два реальных и один выдуманный повод.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 6,
+    "stableId": "constructor:b18-li-032",
+    "candidateDigest": "dff8e706c741959e60d7546cd61e859a23d3982b06154cac633672cf260866c7",
+    "jsonOrderDigest": "dff8e706c741959e60d7546cd61e859a23d3982b06154cac633672cf260866c7",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:lie:holiday:c1edb07d1f9212ff3706",
+    "inventoryId": "ordinary:lie:holiday:c1edb07d1f9212ff3706",
+    "sampleIndex": 9,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Три нелепые покупки в декабре.",
+    "after": "Две нелепые покупки, которые ты реально сделал перед Новым годом, и одна выдуманная.",
+    "beforeDigest": "c1edb07d1f9212ff3706a48796d78595695dbc04d1e7db8d486f9d4e44cbd558",
+    "afterDigest": "e0fd8311441a8d332575bc1d5f5124a0c5358f1d54e86de3be331db04e5a5982",
+    "samplePromptDigest": "c0a90b7628887a9283bc11a150154c8abe4c50da13d19f22e77b8059f68271e7",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Праздничная покупка с нелепым поворотом, задано две правды и ложь.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 7,
+    "stableId": "ordinary:lie:holiday:c1edb07d1f9212ff3706",
+    "candidateDigest": "e0fd8311441a8d332575bc1d5f5124a0c5358f1d54e86de3be331db04e5a5982",
+    "jsonOrderDigest": "e0fd8311441a8d332575bc1d5f5124a0c5358f1d54e86de3be331db04e5a5982",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b02-id-001",
+    "inventoryId": "constructor:b02-id-001",
+    "sampleIndex": 40,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "exes",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Бывший одноклассник"
+    },
+    "after": {
+      "prompt": "Бывший партнёр на встрече выпускников"
+    },
+    "beforeDigest": "527946756338995a75136bcf3da6e992a5956fee77bd08703c17becde76997bf",
+    "afterDigest": "446bb3d5275632d7243037739ce97f46dfc09afb43417f089489bb76a03abe50",
+    "samplePromptDigest": "613967f6b11fe177376cdfe65b31116679c40e5d63d93a66fa6798fc78144f9c",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Конкретная роль бывшего партнёра на встрече, сочетает отношения и кринж; есть да/нет подсказки.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 8,
+    "stableId": "constructor:b02-id-001",
+    "candidateDigest": "446bb3d5275632d7243037739ce97f46dfc09afb43417f089489bb76a03abe50",
+    "jsonOrderDigest": "446bb3d5275632d7243037739ce97f46dfc09afb43417f089489bb76a03abe50",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b16-id-029",
+    "inventoryId": "constructor:b16-id-029",
+    "sampleIndex": 41,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Портье ночного отеля"
+    },
+    "after": {
+      "prompt": "Администратор отеля для свиданий"
+    },
+    "beforeDigest": "ce2e5b84add379a86766c45367f41244351569d925ff1edb1172005f01b9cfd2",
+    "afterDigest": "232e7bbd574536f6e9800a981d74803d352ba43c51b6b4e8ce4b284da7b10160",
+    "samplePromptDigest": "33290bca4cdc65cf74aafd4bcd1a5c06630db27e182f5c195384c757a7d46370",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Узнаваемая взрослая роль, ночной контекст, можно угадывать.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 9,
+    "stableId": "constructor:b16-id-029",
+    "candidateDigest": "232e7bbd574536f6e9800a981d74803d352ba43c51b6b4e8ce4b284da7b10160",
+    "jsonOrderDigest": "232e7bbd574536f6e9800a981d74803d352ba43c51b6b4e8ce4b284da7b10160",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:identity:memes:8b8b8f69651f48c92fe2",
+    "inventoryId": "ordinary:identity:memes:8b8b8f69651f48c92fe2",
+    "sampleIndex": 43,
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": [
+      "Монтажёр рилсов",
+      "Профессия"
+    ],
+    "after": [
+      "Танцующая ёлка из Химок",
+      "Мем"
+    ],
+    "beforeDigest": "8b8b8f69651f48c92fe2a0d2fe3ae37a0253df27758688b0bfde762a27c4b7f5",
+    "afterDigest": "ad2cf5f7f89e17d63621bec367393e556ed55b9f8f220daf709e4f8c5d4bfd77",
+    "samplePromptDigest": "d553ca6d1403f3d4ffe66eb4505a9a6c2c2820cf7410ab5a1bb22b639acd6713",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://tvgram.ru/fontankaspb/115905",
+      "checkedDate": "2026-12-24",
+      "note": "21 декабря 2026 репост публикации Фонтанки описывает танцующую ёлку из Химок как текущий мем. Подтверждает формат, не весь TikTok; карточка не воспроизводит ролик/музыку.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Конкретный свежий узнаваемый мем, Фонтанка Dec21 подтверждает танцующую ёлку из Химок.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 10,
+    "stableId": "ordinary:identity:memes:8b8b8f69651f48c92fe2",
+    "candidateDigest": "ad2cf5f7f89e17d63621bec367393e556ed55b9f8f220daf709e4f8c5d4bfd77",
+    "jsonOrderDigest": "ad2cf5f7f89e17d63621bec367393e556ed55b9f8f220daf709e4f8c5d4bfd77",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:identity:party:2625bbd4e3980bcfd080",
+    "inventoryId": "ordinary:identity:party:2625bbd4e3980bcfd080",
+    "sampleIndex": 44,
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": [
+      "Пингвин",
+      "Животное"
+    ],
+    "after": [
+      "Тамада в костюме пингвина",
+      "Персонаж"
+    ],
+    "beforeDigest": "2625bbd4e3980bcfd080ce2ccfc81b9566c5b75ce733fe5e0bf030c545e9bd29",
+    "afterDigest": "73f4eee47e2363d012f96775ffa2bf041ce140e3fe4fbf3b27ba25a4983b235f",
+    "samplePromptDigest": "45545a82650ee73380b48247d7f104a85da47036ae97c3cb48a96de0d9750707",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Оригинальный абсурдный тамада, понятные признаки и персонаж.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 11,
+    "stableId": "ordinary:identity:party:2625bbd4e3980bcfd080",
+    "candidateDigest": "73f4eee47e2363d012f96775ffa2bf041ce140e3fe4fbf3b27ba25a4983b235f",
+    "jsonOrderDigest": "73f4eee47e2363d012f96775ffa2bf041ce140e3fe4fbf3b27ba25a4983b235f",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b16-id-003",
+    "inventoryId": "constructor:b16-id-003",
+    "sampleIndex": 47,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Парковочный инспектор"
+    },
+    "after": {
+      "prompt": "Инструктор по парковке игрушечных машин"
+    },
+    "beforeDigest": "8138d153c0ee4f2dff5e99a938944cfa9313dbe4d48e0a8a16438090196b7c4d",
+    "afterDigest": "65a98b792fcf9e880f52debf0812b20527410416baf175192d756a0a71a50ace",
+    "samplePromptDigest": "3d27fb15985c8072e24d2ba23b0362cc59c1dcdde417150b3c37c4a337f529c3",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Ясная авто-абсурдная профессия, можно задавать косвенные вопросы.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 12,
+    "stableId": "constructor:b16-id-003",
+    "candidateDigest": "65a98b792fcf9e880f52debf0812b20527410416baf175192d756a0a71a50ace",
+    "jsonOrderDigest": "65a98b792fcf9e880f52debf0812b20527410416baf175192d756a0a71a50ace",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b02-ph-006",
+    "inventoryId": "constructor:b02-ph-006",
+    "sampleIndex": 50,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "memes"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Плаксик в колпаке лежит под ёлкой с будильником."
+    },
+    "after": {
+      "prompt": "Морская свинка Плаксик в колпаке обнимает пустой мешок подарков."
+    },
+    "beforeDigest": "2b455ffae66311aaa77a1578ad7725e348fae5b7f273d8e36d0886cf6c3efac6",
+    "afterDigest": "e82c18f67b633c7a5e20b84bfab4f872a766f2d4a4b021bf4e7e69a3cf201196",
+    "samplePromptDigest": "7cc9772382854d945033342b8bd400500ed1bd61bb99be63b9839be31b5b906f",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedDate": "2026-12-24",
+      "note": "Первоисточник Медиалогия, опублик. 14.12.2026, L123. Плаксик — морская свинка из «Сказок на ночь». Новый рисунок — выдуманная ситуация. Рейтинг русскоязычных сообщений 1 января–12 декабря, не специфичный TikTok.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Морская свинка конкретна и drawable; Плаксик подтверждён Medialogia line123, праздничная сцена явно вымышлена.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 13,
+    "stableId": "constructor:b02-ph-006",
+    "candidateDigest": "e82c18f67b633c7a5e20b84bfab4f872a766f2d4a4b021bf4e7e69a3cf201196",
+    "jsonOrderDigest": "e82c18f67b633c7a5e20b84bfab4f872a766f2d4a4b021bf4e7e69a3cf201196",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:phone:memes:773ac0096d80a6e20f25",
+    "inventoryId": "ordinary:phone:memes:773ac0096d80a6e20f25",
+    "sampleIndex": 53,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": "Плаксик смотрит на одну оставшуюся картошку фри.",
+    "after": "Морская свинка Плаксик роняет последнюю картошку фри.",
+    "beforeDigest": "773ac0096d80a6e20f25ccb4780a40ad3614f01d8ba3a1cfcef88aa7a61eda36",
+    "afterDigest": "4af6e0990533c6e9843b49477cb41bb2d6dd4778ac46f22f63711b3c8e389c97",
+    "samplePromptDigest": "dd5ef70a5e1b488c271bba5f425976d5df12762fbaab42417d744664f47775f0",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedDate": "2026-12-24",
+      "note": "Первоисточник Медиалогия, опублик. 14.12.2026, L123. Плаксик — морская свинка; ситуация с фри вымышлена. Рейтинг русскоязычных сообщений 1 января–12 декабря, не специфичный TikTok.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Чёткая смешная сцена с актуальной морской свинкой, Плаксик подтверждён Medialogia line123; своя выдумка.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 15,
+    "stableId": "ordinary:phone:memes:773ac0096d80a6e20f25",
+    "candidateDigest": "4af6e0990533c6e9843b49477cb41bb2d6dd4778ac46f22f63711b3c8e389c97",
+    "jsonOrderDigest": "4af6e0990533c6e9843b49477cb41bb2d6dd4778ac46f22f63711b3c8e389c97",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:phone:spicy:672f4620162c4a886560",
+    "inventoryId": "ordinary:phone:spicy:672f4620162c4a886560",
+    "sampleIndex": 56,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": "Тамада прочёл чужой чат вместо тоста.",
+    "after": "Тамада разворачивает перед молодожёнами гигантские кружевные трусы.",
+    "beforeDigest": "672f4620162c4a88656000b694989ce1059ae76537b241e140ab3879daeb127a",
+    "afterDigest": "67ee82674e066685dd6464f319d1b588aab8ae4291c43fe285f3fb1e0817b3e3",
+    "samplePromptDigest": "f40253f7b8cec14dfdc4fb3726f75162cfebfbc33ba0c9075aa8a06cf88af2bb",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Конкретный взрослый свадебный конфуз, легко рисуется.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 16,
+    "stableId": "ordinary:phone:spicy:672f4620162c4a886560",
+    "candidateDigest": "67ee82674e066685dd6464f319d1b588aab8ae4291c43fe285f3fb1e0817b3e3",
+    "jsonOrderDigest": "67ee82674e066685dd6464f319d1b588aab8ae4291c43fe285f3fb1e0817b3e3",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b17-ph-011",
+    "inventoryId": "constructor:b17-ph-011",
+    "sampleIndex": 57,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Победителю вручает диплом печальная картошка."
+    },
+    "after": {
+      "prompt": "Картошка вручает опоздавшему другу диплом с огромными часами."
+    },
+    "beforeDigest": "39c1a4add88286ac865bfbd96c7ad48703f0f58f7336e042944c24b766eae8e6",
+    "afterDigest": "c72de1fd8c96086cd3c3a57111e18bc52457c7ab4d814ae22d80df63d00fb36f",
+    "samplePromptDigest": "340a107a22816d563448285eb0c70d9db74d1ada080b36b37900869e912a1882",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Видимый нелепый диплом, часы объясняют опоздание и прожарку.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 17,
+    "stableId": "constructor:b17-ph-011",
+    "candidateDigest": "c72de1fd8c96086cd3c3a57111e18bc52457c7ab4d814ae22d80df63d00fb36f",
+    "jsonOrderDigest": "c72de1fd8c96086cd3c3a57111e18bc52457c7ab4d814ae22d80df63d00fb36f",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b03-ph-010",
+    "inventoryId": "constructor:b03-ph-010",
+    "sampleIndex": 58,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "midnight"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Мужчина в халате утром прячется за памятником от дворника."
+    },
+    "after": {
+      "prompt": "Парень в одних трусах прячется за памятником, а дворник машет ключами."
+    },
+    "beforeDigest": "da5b211f0a4596104b266dca123234bcc425f8ee6c3703db7b7d321e0247a311",
+    "afterDigest": "ce962fa1c655c4ed84de8c32334f4d230c5c583429654775133efb6201a8882a",
+    "samplePromptDigest": "f892b95137a992cfc430813d51afd27b0a8dc0ac5bd316dc67357db45fd2789f",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Короткий ясно рисуемый взрослый конфуз, без графики и действий в реальности.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 18,
+    "stableId": "constructor:b03-ph-010",
+    "candidateDigest": "ce962fa1c655c4ed84de8c32334f4d230c5c583429654775133efb6201a8882a",
+    "jsonOrderDigest": "ce962fa1c655c4ed84de8c32334f4d230c5c583429654775133efb6201a8882a",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b11-wr-022",
+    "inventoryId": "constructor:b11-wr-022",
+    "sampleIndex": 71,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Как называется верхняя часть комплекта нижнего белья?",
+      "answer": "Бюстгальтер, лифчик"
+    },
+    "after": {
+      "prompt": "Что из секс-шопа защёлкивается сразу на обоих запястьях?",
+      "answer": "Наручники"
+    },
+    "beforeDigest": "4b4ad5ce3f0b8086cf957b423140f8f6e54f88f519a3a9191bab9ccd469f6d1e",
+    "afterDigest": "1663fcc23615280a16ee1cc85e7b46d1d8991ecc45a9aa7786f3a6052ac205dd",
+    "samplePromptDigest": "5c37c6c38e4ef16ffd63e9f27fd4a9067490e3acf1e3c049a7295527f79cc36a",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Очевидный взрослый правильный рефлекс, свободный неправильный ответ.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 19,
+    "stableId": "constructor:b11-wr-022",
+    "candidateDigest": "1663fcc23615280a16ee1cc85e7b46d1d8991ecc45a9aa7786f3a6052ac205dd",
+    "jsonOrderDigest": "0f8ee1ffaca213f0699391713573fd598023781d6ef21dd16705146c4567038c",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:wrong:memes:7a1b6ff32a0bf2333662",
+    "inventoryId": "ordinary:wrong:memes:7a1b6ff32a0bf2333662",
+    "sampleIndex": 73,
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": [
+      "Кого просят уважать в меме про пчёл?",
+      "Пчёл, пчёлок"
+    ],
+    "after": [
+      "Кто по мему заслуживает уважения, потому что делает мёд?",
+      "Пчёлы, пчёлки"
+    ],
+    "beforeDigest": "7a1b6ff32a0bf2333662d395beac814d095fc4b5cd89faeb8e0623aeea80dd18",
+    "afterDigest": "144ab8f23bb74fa9e53041ae32d1a94d1159475dc086da81f73efbaebb87c49f",
+    "samplePromptDigest": "b2390c72dcfe19b92787de3618c9d008e20f8015752fd85eee00353aeee06217",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedDate": "2026-12-24",
+      "note": "Первоисточник Медиалогия, опублик. 14.12.2026, L109. Тренд «Кто пчёлок уважает»; мёд — собственная подсказка, не цитата. Рейтинг русскоязычных сообщений 1 января–12 декабря, не специфичный TikTok.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Пчёлы — очевидный рефлекс через мёд, обновлённый вопрос не содержит правильное слово; Medialogia line109 подтверждает мем.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 20,
+    "stableId": "ordinary:wrong:memes:7a1b6ff32a0bf2333662",
+    "candidateDigest": "144ab8f23bb74fa9e53041ae32d1a94d1159475dc086da81f73efbaebb87c49f",
+    "jsonOrderDigest": "144ab8f23bb74fa9e53041ae32d1a94d1159475dc086da81f73efbaebb87c49f",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b06-wr-009",
+    "inventoryId": "constructor:b06-wr-009",
+    "sampleIndex": 77,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "absurd",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Сколько сердец у осьминога?",
+      "answer": "Три"
+    },
+    "after": {
+      "prompt": "Какой палец показывает очень вежливый водитель, которому не уступили дорогу?",
+      "answer": "Средний, средний палец"
+    },
+    "beforeDigest": "130128de5f559fa298c2c4456b634466b9225dfa94b386fb1e4169510338a52e",
+    "afterDigest": "966736ee8cb4330ec4a7aa6695106614c68a8de80aa574fc8183dbd1a13f26a7",
+    "samplePromptDigest": "61b102ab93ac73d943229e83149a6385ed70a0bb674e4cdfd082f4b24a850993",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Саркастическое «очень вежливый» даёт однозначный культурный рефлекс и смешную ситуацию.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 21,
+    "stableId": "constructor:b06-wr-009",
+    "candidateDigest": "966736ee8cb4330ec4a7aa6695106614c68a8de80aa574fc8183dbd1a13f26a7",
+    "jsonOrderDigest": "d960de13bd83c86c62f70357c79d4befb637372c4718d054145efe595eecf06b",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b11-wr-036",
+    "inventoryId": "constructor:b11-wr-036",
+    "sampleIndex": 78,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Как называется публичное сценическое танцевальное представление с нарочито кокетливым стилем?",
+      "answer": "Бурлеск"
+    },
+    "after": {
+      "prompt": "Что нажимают возле двери, если в три ночи приехали к любовнику, а он не открывает?",
+      "answer": "Звонок, дверной звонок, кнопку звонка"
+    },
+    "beforeDigest": "0dcd4fff9ee910d21b3358898fa027b112af3b5bdd3dbbb921bcf69d52d272e3",
+    "afterDigest": "6240c356ff8d65c818d3664f8ad268ad4191325225d318388d3e17bbd4d5d40b",
+    "samplePromptDigest": "ac7c72a314a658702e023c785b393e46751fa4898eef2b75923a30983ff9fc3c",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Конкретный взрослый ночной контекст, очевидный рефлекс звонка, открытый неверный ответ.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 22,
+    "stableId": "constructor:b11-wr-036",
+    "candidateDigest": "6240c356ff8d65c818d3664f8ad268ad4191325225d318388d3e17bbd4d5d40b",
+    "jsonOrderDigest": "11431c497a5cf09fad11bf977effdb567c32f194f145dd7552c6b26685671fbd",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  }
+]

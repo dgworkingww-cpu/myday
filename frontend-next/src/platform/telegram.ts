@@ -13,6 +13,7 @@ export interface TelegramWebApp {
   viewportHeight?: number;
   viewportStableHeight?: number;
   isExpanded?: boolean;
+  HapticFeedback?: { impactOccurred?(style: "light"|"medium"|"heavy"|"rigid"|"soft"): void; selectionChanged?(): void };
   safeAreaInset?: Partial<Record<"top" | "right" | "bottom" | "left", number>>;
   contentSafeAreaInset?: Partial<Record<"top" | "right" | "bottom" | "left", number>>;
   ready(): void;

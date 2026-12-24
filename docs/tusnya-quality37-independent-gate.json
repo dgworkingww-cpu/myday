@@ -1,0 +1,267 @@
+[
+  {
+    "slot": "fresh14-20261224#1",
+    "theme": "Две недели до курантов: мемы 11–24 декабря",
+    "tier": 1,
+    "after": {
+      "tier": 1,
+      "q": {
+        "prompt": "В декабрьском рилсе Снежная королева Ларисы Долиной отказывает герою. Что ей не понравилось?",
+        "choices": [
+          "Его рост",
+          "Его шапка",
+          "Его танец",
+          "Его маникюр"
+        ],
+        "correct": 0,
+        "explanation": "В сцене из фильма «Могнуть Новый год» королева отказывает из-за роста. Ролик обсуждали после декабрьской премьеры.",
+        "reference": "https://likeable.ru/news/kadry-mognut-novyy-god-dolina-snezhnaya-2026-12-22",
+        "source": "https://likeable.ru/news/kadry-mognut-novyy-god-dolina-snezhnaya-2026-12-22",
+        "typed": false
+      }
+    },
+    "evidence": "https://likeable.ru/news/kadry-mognut-novyy-god-dolina-snezhnaya-2026-12-22",
+    "eventDate": "2026-12-21",
+    "sourceDate": "2026-12-22",
+    "sourceContext": "Exact Dec21 coverage https://tvgram.ru/trendsetter/33579, official Dec18 premiere announcement https://t.me/s/milazeniadavidsimka, independent Dec22 https://www.m24.ru/articles/22122026/978786. Specific new short viral scene, not old MOG definition. No clip/lyrics/music.",
+    "materialProvenance": "Text only; no original clip imported or played.",
+    "reviewIndex": 0,
+    "scope": "quiz",
+    "stableId": "fresh14-20261224#1",
+    "candidateDigest": "84ef851d0ecd841b9b387a72157b3a940c5bfed44bffb7ccc7fb8a5ece29e69f",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Свежая кинематографическая реплика, узнаваемый герой, лёгкий ответ.",
+    "sourceVerification": {
+      "status": "exact-text-verified",
+      "url": "https://likeable.ru/news/kadry-mognut-novyy-god-dolina-snezhnaya-2026-12-22",
+      "notes": "Likeable Dec22 lines16,27,43 exact growth-related refusal and date.",
+      "checkedDate": "2026-12-24",
+      "media": "Text metadata only; no protected clips/audio fetched or played."
+    },
+    "cohortDisposition": "eligible",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "slot": "fresh14-20261224#2",
+    "theme": "Две недели до курантов: мемы 11–24 декабря",
+    "tier": 2,
+    "after": {
+      "tier": 2,
+      "q": {
+        "prompt": "В свежем рилсе редкие чипсины получили свои названия. Как окрестили полностью надутый картофельный пузырь?",
+        "choices": [
+          "Кошелёк",
+          "Дирижабль",
+          "Лопата",
+          "Космическая станция"
+        ],
+        "correct": 1,
+        "explanation": "Декабрьская шуточная классификация называла вздутую чипсину дирижаблем, сложенную – кошельком, огромную – лопатой.",
+        "reference": "https://telemoon.app/channel/trendi/posts",
+        "source": "https://telemoon.app/channel/trendi/posts",
+        "typed": false
+      }
+    },
+    "evidence": "https://telemoon.app/channel/trendi/posts",
+    "eventDate": "2026-12-22",
+    "sourceDate": "2026-12-22",
+    "sourceContext": "Actual dated post #9299 22 Dec 08:16 UTC; two other contextual reposts https://telemetr.io/ru/channels/2841190348-trendu/posts and https://max.datool.ru/channels/paket/ confirm exact names. No claims platform-wide or photo viewed.",
+    "materialProvenance": "Text only; no original clip imported or played.",
+    "reviewIndex": 1,
+    "scope": "quiz",
+    "stableId": "fresh14-20261224#2",
+    "candidateDigest": "6427328f05b09101ec9619e7c75313e54c2fa5f8cb27c3d56ba415f25134564a",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Абсурдная классификация чипсов и логически выводимое название; соответствует tier2.",
+    "sourceVerification": {
+      "status": "exact-text-verified",
+      "url": "https://telemoon.app/channel/trendi/posts",
+      "notes": "Telemoon Dec22 post9299 lines464–466 explicitly lists dirижабль.",
+      "checkedDate": "2026-12-24",
+      "media": "Text metadata only; no protected clips/audio fetched or played."
+    },
+    "cohortDisposition": "eligible",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "slot": "fresh14-20261224#3",
+    "theme": "Две недели до курантов: мемы 11–24 декабря",
+    "tier": 3,
+    "after": {
+      "tier": 3,
+      "q": {
+        "prompt": "Якутский памятник нарядили Дедом Морозом, и он стал криповым мемом. Что добавили на этот раз?",
+        "choices": [
+          "Второй нос",
+          "Руку из сугроба",
+          "Второе лицо на затылке",
+          "Третью бороду"
+        ],
+        "correct": 2,
+        "explanation": "Дворника сделали двусторонним: маска с лицом на затылке должна приветствовать людей, идущих в обе стороны проспекта.",
+        "reference": "https://nemoskva.net/2026/12/20/novogodnee-nastroenie-poyushhie-griby-regiony/",
+        "source": "https://nemoskva.net/2026/12/20/novogodnee-nastroenie-poyushhie-griby-regiony/",
+        "typed": false
+      }
+    },
+    "evidence": "https://nemoskva.net/2026/12/20/novogodnee-nastroenie-poyushhie-griby-regiony/",
+    "eventDate": "2026-12-19",
+    "sourceDate": "2026-12-20",
+    "sourceContext": "Dec19 viral Reels textual context https://tvgram.ru/trendsetter/33532; Dec20 regional coverage confirms reason. New mask detail this December, older annual costume clearly distinguished.",
+    "materialProvenance": "Text only; no original clip imported or played.",
+    "reviewIndex": 2,
+    "scope": "quiz",
+    "stableId": "fresh14-20261224#3",
+    "candidateDigest": "7f152c69dfdf9ea9957d8b697197d334dc8b34d61507962b5152b189c60ea5be",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Свежая региональная визуальная нелепость, точная и однозначная деталь на 300.",
+    "sourceVerification": {
+      "status": "exact-text-verified",
+      "url": "https://nemoskva.net/2026/12/20/novogodnee-nastroenie-poyushhie-griby-regiony/",
+      "notes": "NeMoskva Dec20 lines52–55 confirms second face and reason.",
+      "checkedDate": "2026-12-24",
+      "media": "Text metadata only; no protected clips/audio fetched or played."
+    },
+    "cohortDisposition": "eligible",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "slot": "fresh14-20261224#4",
+    "theme": "Две недели до курантов: мемы 11–24 декабря",
+    "tier": 4,
+    "after": {
+      "tier": 4,
+      "q": {
+        "prompt": "На шоу Дрю Бэрримор Юра Борисов вспомнил Масленицу на съёмках «Аноры». Из чего актёры сделали чучело?",
+        "choices": [
+          "Из коробок от пиццы",
+          "Из нижнего белья",
+          "Из киношных сценариев",
+          "Из старых бейджиков"
+        ],
+        "correct": 1,
+        "explanation": "В выпуске 22 декабря Борисов рассказал, как вместе с коллегами праздновал Масленицу и соорудил импровизированное чучело из нижнего белья.",
+        "reference": "https://www.championat.ru/cybersport/news-6751968-yura-borisov-prigotovil-blinchiki-na-shou-dryu-berrimor.html",
+        "source": "https://www.championat.ru/cybersport/news-6751968-yura-borisov-prigotovil-blinchiki-na-shou-dryu-berrimor.html",
+        "typed": false
+      }
+    },
+    "evidence": "https://www.championat.ru/cybersport/news-6751968-yura-borisov-prigotovil-blinchiki-na-shou-dryu-berrimor.html",
+    "eventDate": "2026-12-22",
+    "sourceDate": "2026-12-23",
+    "sourceContext": "Official episode dated Dec22 https://www.thedrewbarrymoreshow.com/episode/tuesday-december-22-yura-borisov-sunny-anderson and official published clip metadata https://embed.thedrewbarrymoreshow.com/videos/jCYh1FUpXiY; exact detail quoted by Championat Dec23 lines87–91; independent MarieClaire https://www.marieclaire.ru/vestnik/ot-gollivudskoi-slavy-do-semeinoi-zhizni-o-chem-yura-borisov-rasskazal-na-shou-dryu-berrimor/ and Big City https://bg.ru/bg/people/people-news/34822-borisov-barrymore confirm. Actual fresh comedic interview excerpt; earlier filming memory distinguished, no claim viral platform reach. No media downloaded/played.",
+    "materialProvenance": "Text only; no original clip imported or played.",
+    "reviewIndex": 3,
+    "scope": "quiz",
+    "stableId": "fresh14-20261224#4",
+    "candidateDigest": "819fac0afa469c561e4116668b1e3804eb5a475253d4242e1e6c702825163e97",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.75,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Свежий смешной интервью-фрагмент и однозначная абсурдная деталь на 400; не утверждает дату старой съёмки или платформенную вирусность.",
+    "sourceVerification": {
+      "status": "exact-text-verified",
+      "url": "https://www.championat.ru/cybersport/news-6751968-yura-borisov-prigotovil-blinchiki-na-shou-dryu-berrimor.html",
+      "notes": "Official Drew episode Dec22 date (lines16–25); Championat Dec23 lines87–91 directly confirms underwear; Big City lines23–29 independently confirms exact detail. Fresh comedic interview context, not a claim of platform-wide meme popularity. No clip fetched/played.",
+      "checkedDate": "2026-12-24",
+      "media": "Text metadata only."
+    },
+    "cohortDisposition": "eligible",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "slot": "fresh14-20261224#5",
+    "theme": "Две недели до курантов: мемы 11–24 декабря",
+    "tier": 5,
+    "after": {
+      "tier": 5,
+      "q": {
+        "prompt": "В декабрьском рилсе три актёра смотрят на студента с лицами-субтитрами. Что он делал во время этюда после долгого молчания?",
+        "choices": [
+          "Смеялся над собой",
+          "Пытался открыть дверь",
+          "Танцевал в полной тишине",
+          "Долго разговаривал по телефону"
+        ],
+        "correct": 3,
+        "explanation": "Павел Майков, Михаил Полицеймако и Владимир Фекленко наблюдали театральный этюд. По словам автора вирусного ролика, студент сначала долго молчал, затем много говорил по телефону.",
+        "reference": "https://tvgram.ru/SuperRu/34620",
+        "source": "https://tvgram.ru/SuperRu/34620",
+        "typed": false
+      }
+    },
+    "evidence": "https://tvgram.ru/SuperRu/34620",
+    "eventDate": "2026-12-15",
+    "sourceDate": "2026-12-15",
+    "sourceContext": "Dec15 public interview with actual creator (same report in MAX https://max.ru/super/AaJ6ccb_Y_Q). Event occurred shortly before date; exact original post date not established, so scope is reported current viral context Dec15, not alleged day of shooting. No private identity details or arbitrary timestamp.",
+    "materialProvenance": "Text only; no original clip imported or played.",
+    "reviewIndex": 4,
+    "scope": "quiz",
+    "stableId": "fresh14-20261224#5",
+    "candidateDigest": "3ef66fb9be9720cdc61bfee108ece2ccdb82fa19dcdfccc937871e30b13b775f",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Неловкий театральный этюд — смешная точная деталь на 500; свежая документированная реакция.",
+    "sourceVerification": {
+      "status": "exact-text-verified",
+      "url": "https://tvgram.ru/SuperRu/34620",
+      "notes": "Super Dec15 statements from creator lines43–52; date of original filming not claimed.",
+      "checkedDate": "2026-12-24",
+      "media": "Text metadata only; no protected clips/audio fetched or played."
+    },
+    "cohortDisposition": "eligible",
+    "reviewRevision": "qa-v1-independent-final"
+  }
+]

@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "caption:caption-photo-v21-b4-santa:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "f4f20249b020fd0b2678d6f8ea3d9393dc6c838b8993694c818ae6566b703eb8",
+    "sampleIndex": 52,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Санта в минивэне различим, хотя качество исходной фотографии скромное; праздничная выдуманная подпись зависит от реального кадра.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg"
+      ],
+      "notes": "CC0 source lines133–141, matching manifest sha; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "6f3ea08b11801ed9cafba8fccbca87e4dbeb91e315106398a649307f1babfe8e",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch7-manifest.json",
+          "file": "media/v16/m-6b872f8283722a.webp",
+          "sha256": "6f3ea08b11801ed9cafba8fccbca87e4dbeb91e315106398a649307f1babfe8e",
+          "source": "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "Mp12049",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "b4-santa"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.35
+  },
+  {
+    "id": "caption:caption-photo-v21-robocon:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "f7af17926605b82d6e2e7233e3c9a8dbbba2c64622a00d0dfddeb7cc86a016e5",
+    "sampleIndex": 53,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.4,
+    "hardFailures": [],
+    "reason": "Робот на выставке даёт визуальный повод для подписи про могинг, не утверждает что фото само было вирусным.",
+    "direction": "Независимая визуальная проверка, сохранить отметку контекстного фото.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:UFB_Nebius_robot_(55674216070).jpg"
+      ],
+      "notes": "CC BY-SA4 source lines131–142 + Flickr review; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "def28612f5c656c3018b2f48d3f9394818a3c3789af3ddce842e5a933740fcd6",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-40a7e53238701a.webp",
+          "sha256": "def28612f5c656c3018b2f48d3f9394818a3c3789af3ddce842e5a933740fcd6",
+          "source": "https://commons.wikimedia.org/wiki/File:UFB_Nebius_robot_(55674216070).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Gage Skidmore",
+          "relationship": "authentic event photograph",
+          "generated": null,
+          "record": "robocon"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.4
+  },
+  {
+    "id": "caption:caption-photo-v21-spacetoilet:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "866d473f43b6e09a6f293eed988a5bfadb4019694d65f2eb8b98c2a8c66abb7d",
+    "sampleIndex": 54,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Реальный необычный туалет и арендная подпись — сильная визуальная шутка.",
+    "direction": "Независимая визуальная проверка прав/изображения.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Space_toilet,_CNE_2026.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines129–149; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "eb6e6a5e792a6dcd21c2c82db16400bfe8edc35fe392caad251884338937b7b2",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-68023d3420c638.webp",
+          "sha256": "eb6e6a5e792a6dcd21c2c82db16400bfe8edc35fe392caad251884338937b7b2",
+          "source": "https://commons.wikimedia.org/wiki/File:Space_toilet,_CNE_2026.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Chicken4War",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "spacetoilet"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "caption:caption-photo-v21-house:smart",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "83bec747e668925b8b1c88a0409073041ec2580545d57ee8d667847ce25dd779",
+    "sampleIndex": 55,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Перевёрнутый дом, ирония о согласовании действительно работает только с фото.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:The_Upside_Down_House,_Niagara_Falls_2026.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines130–150; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "c89c3db857d24cebcddc4b4c9368440607cd47f2cc69d920e7fe64a24f613587",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-6760ea68009546.webp",
+          "sha256": "c89c3db857d24cebcddc4b4c9368440607cd47f2cc69d920e7fe64a24f613587",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Upside_Down_House,_Niagara_Falls_2026.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Chicken4War",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "house"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "caption:caption-photo-v26-cat:spicy",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "f9a1d29d29d030f411689c20133e382ec849da6f75d4c2b0254b166acbfe5b68",
+    "sampleIndex": 56,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Кот выглядит любопытным, но отказ на свидании недостаточно 18+; фото и права теперь подтверждены.",
+    "direction": "Подпись к реакции после неловкой ночной переписки, затем независимая проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg"
+      ],
+      "notes": "CC0 source lines128–136; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch3-manifest.json",
+          "file": "media/v16/m-25197ac63895d8.webp",
+          "sha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+          "source": "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "NortheasternEditor",
+          "relationship": "illustrative reference; not original meme",
+          "generated": null,
+          "record": "cat"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-25197ac63895d8.webp",
+          "sha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+          "source": "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "NortheasternEditor",
+          "relationship": "authentic photograph; original caption task, not a claim of viral origin",
+          "generated": null,
+          "record": "caption-photo-v26-cat"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-25197ac63895d8.webp",
+          "sha256": "5c192f841a729d6c6c77defb6d4d1b454743fc5ca8b188d98657946aacf808ff",
+          "source": "https://commons.wikimedia.org/wiki/File:Domestic_tabby_shorthair_kitten.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "NortheasternEditor",
+          "relationship": "illustrative reference; not original meme",
+          "generated": null,
+          "record": "cat"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.7
+  },
+  {
+    "id": "caption:caption-photo-v21-sydney:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "c2235f8a472cb65cfd385202e7f8e05e00eb49a723e89c8a59ae30e62d0e4bc9",
+    "sampleIndex": 57,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Фасад с огромным бантом, открытая шутка про невозможность упаковать подарок; реальное праздничное фото.",
+    "direction": "Независимая визуальная проверка, уточнить конфликт.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Christmas_decorations_in_Sydney,_2026,_02.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines129–142; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "48571c05327d09556f4b762e57742068b8729ecacc3ba7b04a8e6b20042a87cf",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-780c663d11c2a9.webp",
+          "sha256": "48571c05327d09556f4b762e57742068b8729ecacc3ba7b04a8e6b20042a87cf",
+          "source": "https://commons.wikimedia.org/wiki/File:Christmas_decorations_in_Sydney,_2026,_02.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Chris Olszewski",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "sydney"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.35
+  },
+  {
+    "id": "caption:caption-photo-v26-camera:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "02bf0ee94614e589be57b068e516b49d00438f02883a625591776bb6cdafecb6",
+    "sampleIndex": 58,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Фото массива камер и общая просьба о доказательстве не являются конкретной актуальной мемной отсылкой.",
+    "direction": "Связать со свежей шуткой о Vertu без камеры; независимая проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg"
+      ],
+      "notes": "CC BY4 source lines128–149; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch6-manifest.json",
+          "file": "media/v16/m-27aa0df312e3d9.webp",
+          "sha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+          "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Tessa Bury",
+          "relationship": "authentic photograph",
+          "generated": null,
+          "record": "camera"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-27aa0df312e3d9.webp",
+          "sha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+          "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Tessa Bury",
+          "relationship": "authentic photograph; original caption task, not a claim of viral origin",
+          "generated": null,
+          "record": "caption-photo-v26-camera"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-27aa0df312e3d9.webp",
+          "sha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+          "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Tessa Bury",
+          "relationship": "authentic photograph",
+          "generated": null,
+          "record": "camera"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.7
+  },
+  {
+    "id": "caption:caption-photo-v26-cybertruck:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "3c64e3cd60a5f121bb919eb927c9a622a525b7f93acd47f1ced0e5c3016dd81d",
+    "sampleIndex": 59,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Кибертрак заменяет обещанную легковушку; визуальный абсурд и настоящий кадр.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg"
+      ],
+      "notes": "CC BY-SA4 source lines132–145; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "89c1e4b4b036e3bd6681cf5dc4fd51addce792c26508bbd12a16b37e046d448f",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch3-manifest.json",
+          "file": "media/v16/m-a9c02bbc83bfb9.webp",
+          "sha256": "89c1e4b4b036e3bd6681cf5dc4fd51addce792c26508bbd12a16b37e046d448f",
+          "source": "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Olgierd Rudak",
+          "relationship": "authentic fresh 2026 vehicle photo",
+          "generated": null,
+          "record": "cybertruck"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-a9c02bbc83bfb9.webp",
+          "sha256": "89c1e4b4b036e3bd6681cf5dc4fd51addce792c26508bbd12a16b37e046d448f",
+          "source": "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Olgierd Rudak",
+          "relationship": "authentic photograph; original caption task, not a claim of viral origin",
+          "generated": null,
+          "record": "caption-photo-v26-cybertruck"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-a9c02bbc83bfb9.webp",
+          "sha256": "89c1e4b4b036e3bd6681cf5dc4fd51addce792c26508bbd12a16b37e046d448f",
+          "source": "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Olgierd Rudak",
+          "relationship": "authentic fresh 2026 vehicle photo",
+          "generated": null,
+          "record": "cybertruck"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "caption:caption-photo-v26-robotfoot:smart",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "5bf1bdfe8bcb0ee5d6e0960d2e947be69cbbe0c945db1f51b8b91cd7628d469a",
+    "sampleIndex": 60,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Технический футбол-роботы видны, но задание про севший контроллер слабо провоцирует смешную подпись.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg"
+      ],
+      "notes": "CC BY2 source lines128–149; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "443d367209ab14c7115255e518b09d316aff3dca87af39fbfceb2dcbcf5353d2",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-2191da2a159b2a.webp",
+          "sha256": "443d367209ab14c7115255e518b09d316aff3dca87af39fbfceb2dcbcf5353d2",
+          "source": "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg",
+          "license": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Shixart1985",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "robotfoot"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-2191da2a159b2a.webp",
+          "sha256": "443d367209ab14c7115255e518b09d316aff3dca87af39fbfceb2dcbcf5353d2",
+          "source": "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg",
+          "license": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Shixart1985",
+          "relationship": "authentic photograph; original caption task, not a claim of viral origin",
+          "generated": null,
+          "record": "caption-photo-v26-robotfoot"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-2191da2a159b2a.webp",
+          "sha256": "443d367209ab14c7115255e518b09d316aff3dca87af39fbfceb2dcbcf5353d2",
+          "source": "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg",
+          "license": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Shixart1985",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "robotfoot"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.9
+  },
+  {
+    "id": "caption:caption-photo-v21-dogball:spicy",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "spicy",
+    "topics": null,
+    "promptDigest": "50343e05f4293da15ec70932ac701207b83e1a94a4c6366b8206f0aa46980603",
+    "sampleIndex": 61,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Маленькая собака с большим мячом — визуальная шутка, но взрослый контекст свидания недостаточно специфичен.",
+    "direction": "Уточнить взрослый конфликт и независимо проверить фото.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Dog_ball_and_Chihuahua_2026-05-03.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines128–141; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "f032fa55e452b084da28333033dd259a1d91ab76b23d97c6a8378af2f18f89e4",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-4a4819400d1436.webp",
+          "sha256": "f032fa55e452b084da28333033dd259a1d91ab76b23d97c6a8378af2f18f89e4",
+          "source": "https://commons.wikimedia.org/wiki/File:Dog_ball_and_Chihuahua_2026-05-03.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Nakonana",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "dogball"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.9
+  },
+  {
+    "id": "caption:caption-photo-v26-christmasdiy:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "016aa406c598cc8dd2ddae152386841b132a11e863e04e563f91f9602b6e86f0",
+    "sampleIndex": 62,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Самодельная ёлка из предметов, шутка про нулевую стоимость хорошо опирается на фото; это выдуманная подпись, не реальная цена.",
+    "direction": "Независимая визуальная проверка, не утверждать факт цены.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg"
+      ],
+      "notes": "CC BY4 source lines137–158; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "8e8fc7b16f2d1b2a5a6f8c5af2420456fa5edcdc9f93d7321c15c577da59816a",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "media/v16/m-8e8fc7b16f2d1b.webp",
+          "sha256": "8e8fc7b16f2d1b2a5a6f8c5af2420456fa5edcdc9f93d7321c15c577da59816a",
+          "source": "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Thomas Bresson",
+          "relationship": "authentic photograph; original caption task, not a claim of viral origin",
+          "generated": null,
+          "record": "caption-photo-v26-christmasdiy"
+        },
+        {
+          "manifest": "tusnya-caption-v26-photos-manifest.json",
+          "file": "/workspace/scratch/88a58d782616/tusnya-v16-media-batch8/processed/christmasdiy.webp",
+          "sha256": "8e8fc7b16f2d1b2a5a6f8c5af2420456fa5edcdc9f93d7321c15c577da59816a",
+          "source": "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Thomas Bresson",
+          "relationship": null,
+          "generated": null,
+          "record": "christmasdiy"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "caption:caption-photo-v21-b5-penguinstreet:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "topics": null,
+    "promptDigest": "dab46699439f0b1cd1dcae90170e64dff39cfaf998af11c27fc7b81489316ef0",
+    "sampleIndex": 63,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Пингвин-нигилист существует, но данный снимок явно отдельно от оригинальной сцены; вайб оговорён, недостаточно сильная смешная подпись.",
+    "direction": "Проверить актуальную связь мема и изменить на короткую подпись, обозначить контекст.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:A_lone_African_penguin_walks_along_a_quiet_Cape_Town_street_beside_a_fence.jpg"
+      ],
+      "notes": "CC0 source lines127–135; actual penguin photo manifest matched, trend relationship context-only; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "54866fc533a2532f2bfaa5d8a94dacd97bdf327a3f70171e2775d526d3a59824",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch7-manifest.json",
+          "file": "media/v16/m-d80103e3baca74.webp",
+          "sha256": "54866fc533a2532f2bfaa5d8a94dacd97bdf327a3f70171e2775d526d3a59824",
+          "source": "https://commons.wikimedia.org/wiki/File:A_lone_African_penguin_walks_along_a_quiet_Cape_Town_street_beside_a_fence.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "Stanislav Stelmakhovich",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "b5-penguinstreet"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.7
+  },
+  {
+    "id": "caption:caption-photo-v21-shocked:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "870a0236616974058d42fb37bbff22870c6b477f3eaa72404c5ad78cd8f89c03",
+    "sampleIndex": 64,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Выразительный открытый рот кота прямо усиливает реакцию на общий счёт.",
+    "direction": "Независимая визуальная проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Shocked_cat_in_the_HSS.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines128–141; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "22cdc6baefa2e9e5b5807a605caaf764aa3cda5b4c9a6c1c836ce66bda736313",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch2-manifest.json",
+          "file": "media/v16/m-0c8ef462ad72fa.webp",
+          "sha256": "22cdc6baefa2e9e5b5807a605caaf764aa3cda5b4c9a6c1c836ce66bda736313",
+          "source": "https://commons.wikimedia.org/wiki/File:Shocked_cat_in_the_HSS.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Sandrasingh1",
+          "relationship": "illustrative reference; not Kuki",
+          "generated": null,
+          "record": "shocked"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "svoyak:36:Шлакоблокунь: Новый год пошёл не так:2:890e7e56a410e561dede",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "544e647f1103481fbee23a4f820263977380601b41a4061984d72683174625bf",
+    "sampleIndex": 66,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Оригинальный мандарин-ринг, оба объекта видимы, стык РИН единственный. Реестровые null source/license здесь не внешний файл: происхождение подтверждено exact generated manifest g03 и runtime AI credit.",
+    "direction": "Нужны явная маркировка и ledger оригинальной ИИ-иллюстрации, независимая проверка файла.",
+    "sourceVerification": {
+      "status": "verified-original-ai",
+      "urls": [],
+      "notes": "Original generated g03 exact local SHA/provenance; no third-party photograph; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "efdd6078905c3478d4dc3fa74351ec2d070efb727307016e6da558f2a97659a0",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v21-original-rebus-manifest.json",
+          "file": "media/v16/m-efdd6078905c34.webp",
+          "sha256": "efdd6078905c3478d4dc3fa74351ec2d070efb727307016e6da558f2a97659a0",
+          "source": null,
+          "license": null,
+          "author": null,
+          "relationship": "original AI illustration; non-meme visual rebus",
+          "generated": true,
+          "record": "g03"
+        }
+      ]
+    },
+    "mechanicalFlags": [
+      "REVIEW_MEDIA_SOURCE_MISSING"
+    ],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "svoyak:36:Звери как люди:1:fab72d1a4055993bb9be",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "b17eab8c98297719b6a547b81f6309c106de0804c29dba6866f50bb6a4371323",
+    "sampleIndex": 68,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Реальная капибара на фото, ответ слишком прямолинеен и не смешной; источник права есть, не доказывает мемный оригинал.",
+    "direction": "Уточнить визуальную подсказку или заменить; независимая проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Alone_Capybara_in_Surabaya_Zoo.jpg"
+      ],
+      "notes": "CC0 source lines133–141; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "6e7964abf56c667f426a7edc0569508221d0b011a1ce46801bb63fdda99201a4",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch2-manifest.json",
+          "file": "media/v16/m-a70ce0f7229bae.webp",
+          "sha256": "6e7964abf56c667f426a7edc0569508221d0b011a1ce46801bb63fdda99201a4",
+          "source": "https://commons.wikimedia.org/wiki/File:Alone_Capybara_in_Surabaya_Zoo.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "Zzarrafii",
+          "relationship": "authentic 2026 subject",
+          "generated": null,
+          "record": "capy"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.9
+  },
+  {
+    "id": "svoyak:36:Видеофокус без нейросети:2:fb36c3122fb3fb8bcd80",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "31f305b3af620b253b178a70e04f50251ab44324547df4252aabfc38633bc602",
+    "sampleIndex": 69,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "pass",
+    "decision": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "На фактическом локальном кадре зеркала очевидно создают повторяющиеся отражения; вопрос T2 визуально осмыслен. 10s H264 video-only, audio absent.",
+    "direction": "Независимо проверить декод/видимость зеркал и права, без музыки.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Man_in_hotel_bathroom_with_mirrors_all_around,_turning_and_making_video_thereof.webm"
+      ],
+      "notes": "CC BY-SA4 source lines133–153, Pittigrilli, runtime modified-credit+licence links; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "7104721f9366d8c209a1f8f442960741b5eab51b212e1b5796c865bac6f37013",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch7-manifest.json",
+          "file": "media/v16/m-c91fc6a3b7e76e.mp4",
+          "sha256": "7104721f9366d8c209a1f8f442960741b5eab51b212e1b5796c865bac6f37013",
+          "source": "https://commons.wikimedia.org/wiki/File:Man_in_hotel_bathroom_with_mirrors_all_around,_turning_and_making_video_thereof.webm",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Pittigrilli",
+          "relationship": "authentic silent recording",
+          "generated": null,
+          "record": "mirrorroom"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 8.6
+  },
+  {
+    "id": "svoyak:36:Новый год без фотошопа:1:35dc46e3b3d1f4038912",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "ba5094f44c04f30107e9a54cfd03691ce823859cd1661fdcf452ae80efa942c0",
+    "sampleIndex": 71,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "AMBIGUOUS"
+    ],
+    "reason": "Пальма лишь намекает на тропики, страну невозможно вывести, три холодных страны делают догадку очевидной.",
+    "direction": "Сделать доказуемую визуальную подсказку либо выбрать иной кадр.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Christmas_trees_December_13_2026_giant_decorated_Makati_05.jpg"
+      ],
+      "notes": "CC BY4 source lines127–148; Makati location source correct; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "de2298bb98c4d52df5c23f9fe4680affe000bfa1a8bed3c1ef968d1389bb3453",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch4-manifest.json",
+          "file": "media/v16/m-07bfb163c9797f.webp",
+          "sha256": "de2298bb98c4d52df5c23f9fe4680affe000bfa1a8bed3c1ef968d1389bb3453",
+          "source": "https://commons.wikimedia.org/wiki/File:Christmas_trees_December_13_2026_giant_decorated_Makati_05.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0",
+          "author": "P1898",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "makati"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.7
+  },
+  {
+    "id": "svoyak:36:Чем кормили ленту 2026:2:3cc6c44a424aabfff4f5",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "topics": null,
+    "promptDigest": "87916c6e511add4192f60ce1d911bf7072f777916e8054aa5c699977ed2a25e3",
+    "sampleIndex": 73,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "availability": "active"
+    },
+    "status": "retire",
+    "decision": "retire",
+    "scores": {
+      "reaction": 6,
+      "category": 6,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.25,
+    "hardFailures": [
+      "ANSWER_LEAK"
+    ],
+    "reason": "Слово моти в тексте выдаёт ответ; фото показывает клубничные моти, не чизкейк.",
+    "direction": "Заменить на вопрос про реальный изображённый десерт без слова в тексте; независимая проверка.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Jumbo_Strawberry_Mochi_-_Japanese_Caf%C3%A9_an-an_2025-05-18.jpg"
+      ],
+      "notes": "CC0 source lines130–139; actual photo strawberry mochi; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "3a394c4bce9e8e4ea170f334276f9734e474208d361b870accd175a55e5418bb",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch3-manifest.json",
+          "file": "media/v16/m-4dbda908fb8356.webp",
+          "sha256": "3a394c4bce9e8e4ea170f334276f9734e474208d361b870accd175a55e5418bb",
+          "source": "https://commons.wikimedia.org/wiki/File:Jumbo_Strawberry_Mochi_-_Japanese_Caf%C3%A9_an-an_2025-05-18.jpg",
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "Andy Li",
+          "relationship": "authentic illustrative food photo",
+          "generated": null,
+          "record": "mochi2"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.25
+  },
+  {
+    "id": "svoyak:36:Странные предметы из реала:2:0a2e74b5a9d9552fc245",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "smart",
+    "topics": null,
+    "promptDigest": "05b41654a80267e4061364e140b85ee9035ebd05f595a22f1c58cf4de25b5199",
+    "sampleIndex": 74,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "smart",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "ANSWER_LEAK"
+    ],
+    "reason": "На самом фото крупно написано PIZZA, ответ виден до игры, T2 теряет смысл.",
+    "direction": "Проверить кадр на утечку, лицензию и факт выдачи обоих состояний.",
+    "sourceVerification": {
+      "status": "verified-source-license-and-provenance",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Pizza_Vending_Machine_DAP_1795.jpg"
+      ],
+      "notes": "CC BY-SA4 source lines134–154; actual crop shows PIZZA prominently; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "863e38dde4ed92333089f8935bde33f49b70be119b1d6388e6c4b7a86a04dbc2",
+      "manifestMatches": [
+        {
+          "manifest": "tusnya-v16-media-batch7-manifest.json",
+          "file": "media/v16/m-0cd9cd8071e164.webp",
+          "sha256": "863e38dde4ed92333089f8935bde33f49b70be119b1d6388e6c4b7a86a04dbc2",
+          "source": "https://commons.wikimedia.org/wiki/File:Pizza_Vending_Machine_DAP_1795.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "DnetSvg",
+          "relationship": "authentic photograph; not a viral meme",
+          "generated": null,
+          "record": "b5-pizzavend"
+        }
+      ]
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.7
+  },
+  {
+    "id": "svoyak:36:Угадай праздничный трек:1:f2b2e1a21e88ff6f02f9",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "promptDigest": "8301f503f42dc04b9eb06aa65f13042e4f347700c5b6514acc23434eff6bd7ab",
+    "sampleIndex": 76,
+    "availability": "active",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    },
+    "status": "revise",
+    "decision": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.35,
+    "hardFailures": [
+      "MEDIA_RIGHTS"
+    ],
+    "reason": "Не воспроизводил и не скачивал музыку. Источник метаданных не открылся, допустимый доступ/точное соответствие записи и издателя не подтверждены; старый хит вне целевого современного вкуса.",
+    "direction": "Проверить исходную запись, допустимость только авторизованной/публичной версии, не добавлять современный защищённый трек.",
+    "sourceVerification": {
+      "status": "unverified",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Jingle%20Bells%20(ISRC%20USUAN1100187).mp3"
+      ],
+      "notes": "Commons metadata inaccessible; quality33 older hash only, no current source verification; runtime author/source/licence/changes displayed in caption figure and quiz reveal, no protected media played.",
+      "checkedDate": "2026-12-24",
+      "mediaSha256": "ef9542d7eafc4023ac627f0f83aa2b4d5b794d6966779e2ba046dc8888b2fd64",
+      "manifestMatches": []
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-C-media-recheck",
+    "reviewer": "independent-editor-cross-check",
+    "weightedScore": 7.35
+  }
+]

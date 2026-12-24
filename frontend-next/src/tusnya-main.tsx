@@ -1,6 +1,6 @@
 import EveningHub from "./games/EveningHub";
 import CompanyPanel from "./games/CompanyPanel";
-import React,{useEffect,useRef,useState} from "react";
+import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import ReactDOM from "react-dom/client";
 import {ArrowLeft,ArrowRight,Gamepad2,MessageCircle,Puzzle,Radio,Smartphone,Snowflake,Sparkles,Timer,Wifi,Zap,Heart,History,Search,X} from "lucide-react";
 import Games from "./games/Games";
@@ -15,10 +15,12 @@ import {parseLobbyInvite} from "../../supabase/functions/myday-svoyak/invite";
 import type {FreshGame} from "./games/fresh-data";
 import MoodCards,{type Mood} from "./games/MoodCards";
 import {initializeTelegramWebApp} from "./platform/telegram";
+import {animateArtwork,captureArtwork,catalogArtwork,screenArtwork,tusnyaHaptic,type ArtworkSnapshot} from "./games/tusnya-navigation-motion";
 import "./tusnya.css";
 import "./tusnya-holiday.css";
 import "./tusnya-compact-v18.css";
 import "./tusnya-ux-repair.css";
+import "./tusnya-premium-motion.css";
 
 window.TUSNYA_APP=true;
 document.documentElement.dataset.theme="dark";
@@ -116,6 +118,7 @@ function Tusnya(){
  const [invite,setInvite]=useState(()=>parseLobbyInvite(new URLSearchParams(location.search).get("invite")));
  const [section,setSection]=useState<Section>(()=>invite?.game??"home"),[askExit,setAskExit]=useState(false),[trendMood,setTrendMood]=useState<Mood>("holiday"),[trendReady,setTrendReady]=useState(false),[catalogFilter,setCatalogFilter]=useState<GameCategory>("all"),[mode,setMode]=useState<GameMode>(()=>invite?"online":"local");
  const keepPlaying=useRef<HTMLButtonElement>(null),allGames=useRef<HTMLButtonElement>(null),catalog=useRef<HTMLDivElement>(null),returnToCatalog=useRef(false);
+ const shell=useRef<HTMLElement>(null),flight=useRef<()=>void>(()=>{}),pendingArtwork=useRef<ArtworkSnapshot|undefined>(undefined),returnAnchor=useRef<{game:GameId;top:number}|undefined>(undefined);
  const account=telegram?.initDataUnsafe?.user?.id;
  const [prefs,setPrefs]=useState(()=>readCatalogPreferences(account)),[query,setQuery]=useState("");
  const seasonal=prefs.seasonal!==false;
@@ -132,14 +135,28 @@ function Tusnya(){
  const rowHasHub=(index:number,columns:number)=>visibleIds.slice(Math.floor(index/columns)*columns,Math.floor(index/columns)*columns+columns).some(hasHubLink);
  const jumpToGames=()=>{const title=catalog.current?.querySelector<HTMLElement>(".tusnya-catalog-title");if(!title)return;title.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});title.focus({preventScroll:true});};
  const updatePrefs=(next:typeof prefs)=>{setPrefs(next);writeCatalogPreferences(next,account);};
- const favorite=(id:GameId)=>updatePrefs(catalogFavorite(prefs,id));
+ const favorite=(id:GameId)=>{tusnyaHaptic("selection");updatePrefs(catalogFavorite(prefs,id));};
  const localGame=section!=="home";
- const chooseGame=(game:GameId)=>{setMode(isOnline(game)?"choose":"local");setTrendReady(false);setTrendMood(defaultTusnyaMood());setSection(game);};
- const goHome=()=>{returnToCatalog.current=true;setInvite(undefined);setSection("home");};
- const goBackFromGame=()=>{setInvite(undefined);if(isOnline(section)){setTrendReady(false);setTrendMood(defaultTusnyaMood());setMode("choose");}else goHome();};
+ const stopFlight=()=>{flight.current();flight.current=()=>{};pendingArtwork.current=undefined;};
+ const captureScreen=()=>{stopFlight();pendingArtwork.current=captureArtwork(screenArtwork(shell.current));};
+ const chooseGame=(game:GameId,tile?:HTMLButtonElement)=>{stopFlight();tusnyaHaptic("impact");returnAnchor.current=tile?{game,top:tile.getBoundingClientRect().top}:undefined;pendingArtwork.current=captureArtwork(catalogArtwork(tile??null));setMode(isOnline(game)?"choose":"local");setTrendReady(false);setTrendMood(defaultTusnyaMood());setSection(game);};
+ const goHome=()=>{captureScreen();returnToCatalog.current=true;setInvite(undefined);setSection("home");};
+ const goBackFromGame=()=>{setInvite(undefined);if(isOnline(section)){captureScreen();setTrendReady(false);setTrendMood(defaultTusnyaMood());setMode("choose");}else goHome();};
+ const chooseMode=(next:"local"|"online")=>{captureScreen();tusnyaHaptic("impact");setMode(next);};
+ const enterTrending=()=>{captureScreen();setTrendReady(true);};
  const requestHome=()=>{if(section==="svoyak")setAskExit(true);};
  const cancelExit=()=>{setAskExit(false);requestAnimationFrame(()=>(allGames.current??document.querySelector<HTMLButtonElement>("[data-sv-catalog]"))?.focus());};
- useEffect(()=>{if(section==="home"&&returnToCatalog.current){returnToCatalog.current=false;catalog.current?.querySelector(".tusnya-catalog-title")?.scrollIntoView({block:"start",behavior:"instant"});}else window.scrollTo({top:0,left:0,behavior:"instant"});setAskExit(false);},[section,trendReady,mode]);
+ useLayoutEffect(()=>{
+  let target:HTMLImageElement|null=null;
+  if(section==="home"&&returnToCatalog.current){
+   returnToCatalog.current=false;const anchor=returnAnchor.current;returnAnchor.current=undefined;
+   const tile=anchor?catalog.current?.querySelector<HTMLButtonElement>(`.tusnya-game-tile[data-game="${anchor.game}"]`):null;
+   if(tile&&anchor){tile.dataset.tusnyaReturned="true";tile.dataset.revealed="true";const top=Math.max(12,Math.min(innerHeight-100,anchor.top));window.scrollTo({top:Math.max(0,scrollY+tile.getBoundingClientRect().top-top),left:0,behavior:"instant"});tile.focus({preventScroll:true});target=catalogArtwork(tile);}
+   else catalog.current?.querySelector(".tusnya-catalog-title")?.scrollIntoView({block:"start",behavior:"instant"});
+  }else{window.scrollTo({top:0,left:0,behavior:"instant"});target=screenArtwork(shell.current);}
+  const source=pendingArtwork.current;pendingArtwork.current=undefined;flight.current=animateArtwork(source,target);setAskExit(false);
+  return ()=>{flight.current();flight.current=()=>{};};
+ },[section,trendReady,mode]);
  // Only cards that enter the viewport receive a short, one-shot reveal.
  // They stay visible without JS/IntersectionObserver and under reduced motion.
  useEffect(()=>{
@@ -149,7 +166,7 @@ function Tusnya(){
   return ()=>observer.disconnect();
  },[section,catalogFilter,query,prefs.recent]);
  useEffect(()=>{if(!askExit)return;keepPlaying.current?.focus();const esc=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();cancelExit();}};window.addEventListener("keydown",esc);return ()=>window.removeEventListener("keydown",esc);},[askExit]);
- return <main className="tusnya-shell app-shell" data-prism-motion="on" data-section={section} data-holiday={seasonal?"true":"false"}>
+ return <main ref={shell} className="tusnya-shell app-shell" data-prism-motion="on" data-section={section} data-holiday={seasonal?"true":"false"}>
   {seasonal&&<div className="tusnya-snow" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--snow-x":(i*37%100)+"%","--snow-size":(2+i%4)+"px","--snow-duration":(11+i%8)+"s","--snow-delay":(-i*1.91)+"s","--snow-drift":(i%2===0?18:-20)+"px"} as React.CSSProperties}/>)}</div>}
   <div inert={askExit}>
   {!localGame&&<header className="tusnya-top">
@@ -178,18 +195,18 @@ function Tusnya(){
    </details>
    <div className="tusnya-section-heading tusnya-catalog-title" tabIndex={-1}><h2>Выбирай игру</h2><span>20 ИГР</span></div>
    <div className="tusnya-catalog-tools"><label className="tusnya-search"><Search size={20} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Найти игру" aria-label="Найти игру"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Очистить поиск"><X size={18}/></button>}</label>
-   <fieldset className="tusnya-filters"><legend>Подборки</legend><div className="tusnya-filter-list">{([{id:"all",label:"Все игры",icon:Gamepad2},{id:"favorites",label:"Избранное",icon:Heart},onlineCategory,...categories] as const).map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>setCatalogFilter(c.id)}><c.icon size={14} aria-hidden="true"/>{c.label}</button>)}</div></fieldset></div>
+   <fieldset className="tusnya-filters"><legend>Подборки</legend><div className="tusnya-filter-list">{([{id:"all",label:"Все игры",icon:Gamepad2},{id:"favorites",label:"Избранное",icon:Heart},onlineCategory,...categories] as const).map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>{if(catalogFilter!==c.id)tusnyaHaptic("selection");setCatalogFilter(c.id);}}><c.icon size={14} aria-hidden="true"/>{c.label}</button>)}</div></fieldset></div>
    <div className="tusnya-catalog-summary"><p className="tusnya-catalog-status" role="status">Найдено: <b>{visibleIds.length}</b> из 20</p>{(prefs.favorites.length>0||(prefs.autoSort!==false&&prefs.recent.length>0))&&<span><History size={13}/> {prefs.favorites.length>0?"Избранное сверху":"Недавние сверху"}</span>}</div>
    {visibleIds.length===0?<section className="tusnya-empty"><Heart size={30} aria-hidden="true"/><h3>{query?"Ничего не нашлось":"Здесь пока пусто"}</h3><p>{query?"Попробуй другое название.":"Сохраняй любимые игры сердечком на карточке."}</p><button type="button" onClick={()=>{setCatalogFilter("all");setQuery("");}}>Все игры</button></section>:<section data-category={catalogFilter} className="tusnya-catalog-group tusnya-unified" aria-label="Каталог игр"><div className="tusnya-party-grid">
     {visibleIds.map((game,index)=>{
      const x=gameArt[game],liked=prefs.favorites.includes(game),online=isOnline(game)||game==="svoyak"||game==="caption"||game==="phone"||game==="lie";
-     return <article className="tusnya-game-wrap" key={game} data-aux-pair={rowHasHub(index,2)} data-aux-triple={rowHasHub(index,3)}><button type="button" className="tusnya-game-tile" aria-label={game==="svoyak"?"Открыть Свояк":"Играть в "+x.name+((game==="caption"||game==="phone"||game==="lie")?". На одном телефоне":online?". Онлайн по коду или на одном телефоне":". На одном телефоне")} data-game={game} onClick={()=>chooseGame(game)}>
+     return <article className="tusnya-game-wrap" key={game} data-aux-pair={rowHasHub(index,2)} data-aux-triple={rowHasHub(index,3)}><button type="button" className="tusnya-game-tile" aria-label={game==="svoyak"?"Открыть Свояк":"Играть в "+x.name+((game==="caption"||game==="phone"||game==="lie")?". На одном телефоне":online?". Онлайн по коду или на одном телефоне":". На одном телефоне")} data-game={game} onClick={e=>chooseGame(game,e.currentTarget)}>
       <div className="tusnya-tile-cover"><img src={gameImage(game,seasonal)} loading="lazy" decoding="async" width={320} height={320} alt=""/>{prefs.autoSort!==false&&lastGame===game?<span className="tusnya-tile-new tusnya-holiday-stamp"><History size={12}/> НЕДАВНЯЯ</span>:isNewGame(game)?<span className="tusnya-tile-new tusnya-holiday-stamp"><Sparkles size={12}/> НОВИНКА</span>:null}<span className="tusnya-tile-arrow" aria-hidden="true"><ArrowRight size={19}/></span></div>
       <div className="tusnya-tile-content"><small>{x.tag.replace(/^Новое · /,"")}</small><h4>{x.name}</h4><p>{x.desc}</p><span className="tusnya-tile-modes"><span className="tusnya-local"><Smartphone size={13}/>{x.people??"3–10"} игроков</span>{online&&<span className="tusnya-online-label"><Wifi size={13}/> Онлайн</span>}</span></div>
      </button><button type="button" className="tusnya-tile-favorite" aria-label={(liked?"Убрать из избранного: ":"В избранное: ")+x.name} aria-pressed={liked} onClick={()=>favorite(game)}><Heart size={19} fill={liked?"currentColor":"none"} aria-hidden="true"/></button>{game==="caption"&&<button type="button" className="tusnya-mode-hub-link" onClick={()=>location.assign(import.meta.env.BASE_URL+"hub.html?game=caption")}><Wifi size={16}/> Мем-баттл онлайн</button>}{game==="lie"&&<button type="button" className="tusnya-mode-hub-link" onClick={()=>location.assign(import.meta.env.BASE_URL+"hub.html?game=lie")}><Wifi size={16}/> Две правды онлайн</button>}{game==="phone"&&<button type="button" className="tusnya-mode-hub-link" onClick={()=>location.assign(import.meta.env.BASE_URL+"hub.html?game=phone")}><Wifi size={16}/> Телефон онлайн</button>}</article>
     })}
    </div></section>}
-  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined} onCatalog={requestHome}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={setMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={()=>setTrendReady(true)}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
+  </div>:<div className="tusnya-game-screen" key={section+":"+mode}><GameGuard onBack={goHome}>{section==="evening"?<EveningHub onBack={goHome}/>:section==="svoyak"?<Games inviteCode={invite?.game==="svoyak"?invite.code:undefined} onCatalog={requestHome}/>:isOnline(section)&&mode==="choose"?<ModePicker game={section} onBack={goHome} onChoose={chooseMode}/>:isOnline(section)&&mode==="online"?<PartyOnline game={section} onBack={goBackFromGame} inviteCode={invite?.game===section?invite.code:undefined}/>:isNewGame(section)?<NewPartyGames game={section} onBack={goHome}/>:isFresh(section)?<FreshGames game={section} onBack={goBackFromGame}/>:isTrending(section)?(trendReady?<TrendingGames game={section} mood={trendMood} onBack={goBackFromGame}/>:<section className="tusnya-pregame"><button type="button" className="tusnya-return" onClick={goBackFromGame}><ArrowLeft size={17}/> {isOnline(section)?"Режим игры":"Все игры"}</button><div className="tusnya-pregame-title"><img src={gameImage(section)} alt="" width={78} height={78}/><div><h1>{gameArt[section].name}</h1><p>{gameArt[section].desc}</p></div></div><MoodCards value={trendMood} onChange={setTrendMood}/><button type="button" className="tusnya-play" onClick={enterTrending}>Продолжить <ArrowRight size={20}/></button></section>):<PartyGames game={section} onBack={goBackFromGame}/>}</GameGuard></div>}
   {section==="home"&&<footer className="tusnya-footer"><span>ТУСНЯ.</span> {seasonal?"С наступающим 2027!":"Хорошей игры!"}</footer>}
   </div>
   {askExit&&<div className="tusnya-exit-shade"><section className="tusnya-exit-dialog" role="dialog" aria-modal="true" aria-label="Все игры"><h2>Вернуться к играм?</h2><p>Свояк закроется на этом экране. Можно будет вернуться позже.</p><button type="button" ref={keepPlaying} className="tusnya-play" onClick={cancelExit}>Остаться в игре</button><button type="button" className="tusnya-exit-secondary" onClick={goHome}>В каталог игр</button></section></div>}

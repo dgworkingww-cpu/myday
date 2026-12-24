@@ -1,0 +1,37 @@
+/* One motion system for TUSNYA. Existing keyed game/score animations remain
+ * authoritative; navigation only moves a decorative artwork above real DOM. */
+.tusnya-art-flight{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90;contain:strict}
+.tusnya-art-flight>img{position:absolute;display:block;object-fit:cover;transform-origin:top left;pointer-events:none;will-change:transform}
+[data-tusnya-art-moving="true"]{opacity:0!important}
+.tusnya-home .tusnya-game-tile[data-tusnya-returned="true"]{animation:none!important}
+.tusnya-shell{--t-motion-release:cubic-bezier(.15,.83,.2,1);--t-motion-feedback:160ms}
+@media(prefers-reduced-motion:no-preference){
+ /* The old transformed route imposed a containing block on fixed/sticky UI.
+  * Fade lightly instead; the artwork, not the entire layout, carries zoom. */
+ .tusnya-shell .tusnya-game-screen{animation:tusnya-page-in 160ms ease-out both}
+ @keyframes tusnya-page-in{from{opacity:.9}to{opacity:1}}
+ /* Press feedback keeps the actual hit rectangle fixed. Existing tile art
+  * and symbols may move inside; no button or layout translates. */
+ .tusnya-shell :is(.tusnya-game-tile,.tusnya-play,.tusnya-return,.tusnya-mode-button,.tusnya-mood-card,.tusnya-filter-list button,.pg-primary,.pg-secondary,.pg-ghost,.tg-primary,.tg-secondary,.np-button,.po-primary,.po-secondary,.po-choices button){
+  transition:opacity var(--t-motion-feedback) ease,background-color var(--t-motion-feedback) ease,border-color var(--t-motion-feedback) ease,box-shadow var(--t-motion-feedback) ease;
+ }
+ .tusnya-shell :is(.tusnya-game-tile,.tusnya-play,.tusnya-return,.tusnya-mode-button,.tusnya-mood-card,.tusnya-filter-list button,.pg-primary,.pg-secondary,.pg-ghost,.tg-primary,.tg-secondary,.np-button,.po-primary,.po-secondary,.po-choices button):not(:disabled):active{
+  transform:none!important;opacity:.86;transition-duration:70ms;
+ }
+ .tusnya-shell :is(.tusnya-play,.tusnya-return,.tusnya-mode-button,.pg-primary,.tg-primary,.po-primary)>svg{transition:scale 230ms var(--t-motion-release)}
+ .tusnya-shell :is(.tusnya-play,.tusnya-return,.tusnya-mode-button,.pg-primary,.tg-primary,.po-primary):not(:disabled):active>svg{scale:.91}
+ .tusnya-shell .tusnya-mood-card[aria-pressed=true] .tusnya-mood-check{animation:tusnya-selection-settle 230ms var(--t-motion-release) both}
+ @keyframes tusnya-selection-settle{from{opacity:.65;scale:.85}to{opacity:1;scale:1}}
+ /* New-party games previously had no heading/score transitions. Keys only
+  * change on card/phase or score, so timers and typing never replay them. */
+ .tusnya-shell .np-motion-heading{animation:tusnya-heading-in 185ms var(--t-motion-release) both}
+ .tusnya-shell .np-motion-score{animation:tusnya-score-settle 240ms var(--t-motion-release) both}
+ @keyframes tusnya-heading-in{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes tusnya-score-settle{0%{opacity:.65;scale:.92}65%{opacity:1;scale:1.04}100%{opacity:1;scale:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .tusnya-art-flight{display:none!important}
+ [data-tusnya-art-moving="true"]{opacity:1!important}
+ .tusnya-shell :is(.tusnya-game-screen,.tusnya-game-tile,.tusnya-play,.tusnya-return,.tusnya-mode-button,.tusnya-mood-card,.tusnya-mood-check,.tusnya-filter-list button,.np-motion-heading,.np-motion-score,.pg-primary,.pg-secondary,.pg-ghost,.tg-primary,.tg-secondary,.np-button,.po-primary,.po-secondary,.po-choices button){animation:none!important;transition:none!important}
+ .tusnya-shell :is(.tusnya-game-tile,.tusnya-play,.tusnya-return,.tusnya-mode-button,.tusnya-mood-card,.tusnya-filter-list button,.pg-primary,.pg-secondary,.pg-ghost,.tg-primary,.tg-secondary,.np-button,.po-primary,.po-secondary,.po-choices button):active{transform:none!important;scale:1!important}
+}

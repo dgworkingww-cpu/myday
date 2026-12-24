@@ -1,0 +1,370 @@
+[
+  {
+    "id": "ordinary:charades:holiday:18c1c83a9f242fd8307b",
+    "inventoryId": "ordinary:charades:holiday:18c1c83a9f242fd8307b",
+    "sampleIndex": 62,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Куранты",
+    "after": "Снеговик ест морковь",
+    "beforePayload": "Куранты",
+    "afterPayload": "Снеговик ест морковь",
+    "beforeDigest": "18c1c83a9f242fd8307b3d516cf7b1792a6ef253c3d22ef0b88a05158aa6cb04",
+    "afterDigest": "f8816ebc83dd0f6ddcff630936fbdd6613c9f6e118498b5333ff1f8ab7381938",
+    "beforePayloadDigest": "18c1c83a9f242fd8307b3d516cf7b1792a6ef253c3d22ef0b88a05158aa6cb04",
+    "afterPayloadDigest": "f8816ebc83dd0f6ddcff630936fbdd6613c9f6e118498b5333ff1f8ab7381938",
+    "samplePromptDigest": "a2389c802f14c854482b64de9f62f44976e346f1322ccf3dbceee664e762bfff",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная игровая сцена. Немая безопасная имитация; не требует реального интимного, опасного действия или контакта. Не утверждает реальный факт."
+    },
+    "reason": "Три слова, снеговик ест свою морковь: смешная и немая праздничная сцена.",
+    "editorialStatus": "proposed-await-independent-review",
+    "previousRejectedAfter": "Часы бьют полночь",
+    "previousRejectedAfterDigest": "f7390affc7bfac97b51eee146006a6933a36c9b77df7358af1dc98822e43f7d6",
+    "revision": "held-v37-2",
+    "reviewIndex": 0,
+    "stableId": "ordinary:charades:holiday:18c1c83a9f242fd8307b",
+    "candidateDigest": "f8816ebc83dd0f6ddcff630936fbdd6613c9f6e118498b5333ff1f8ab7381938",
+    "jsonOrderDigest": "f8816ebc83dd0f6ddcff630936fbdd6613c9f6e118498b5333ff1f8ab7381938",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b09-ch-040",
+    "inventoryId": "constructor:b09-ch-040",
+    "sampleIndex": 68,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "adult": true,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Кавалер с цветами"
+    },
+    "after": {
+      "prompt": "Подкат в стрингах"
+    },
+    "beforePayload": {
+      "id": "b09-ch-040",
+      "game": "charades",
+      "prompt": "Кавалер с цветами",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-ch-040",
+      "game": "charades",
+      "prompt": "Подкат в стрингах",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "3ae259475a24ebb66207460fadfcb9f837c9b565af29bb8736bf0b539977e229",
+    "afterDigest": "7c9d27c6b0edeac5e0c2c3770c547bdcd74c8914cf1c4961546d05f9c66da585",
+    "beforePayloadDigest": "b2aec9c9019b2ad5577f487e285cbb05cb82be8fed7f7d958aa4325115888fe1",
+    "afterPayloadDigest": "bc42691abb695af0bbb112828c4fc933170be2acf3e96da65e1cd40c502df0a7",
+    "samplePromptDigest": "3c37aa5784bd0443eb59894edc49c9840b130ccc16f9e1f4f00891da85172311",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная игровая сцена. Немая безопасная имитация; не требует реального интимного, опасного действия или контакта. Не утверждает реальный факт."
+    },
+    "reason": "Три слова, взрослый абсурд и узнаваемый жест флирта; только пантомима с одеждой, не раздеваться.",
+    "editorialStatus": "proposed-await-independent-review",
+    "previousRejectedAfter": {
+      "prompt": "Пошлое селфи крашу"
+    },
+    "previousRejectedAfterDigest": "b816500ba2497f97dfa0e2087df228db1781ebb97aa05be9171a2780f0bd83b6",
+    "revision": "held-v37-2",
+    "reviewIndex": 1,
+    "stableId": "constructor:b09-ch-040",
+    "candidateDigest": "7c9d27c6b0edeac5e0c2c3770c547bdcd74c8914cf1c4961546d05f9c66da585",
+    "jsonOrderDigest": "7c9d27c6b0edeac5e0c2c3770c547bdcd74c8914cf1c4961546d05f9c66da585",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:memes:7685c50280ff4988b997",
+    "inventoryId": "ordinary:charades:memes:7685c50280ff4988b997",
+    "sampleIndex": 70,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Пчёлок уважать",
+    "after": "Тупая фрукта висит",
+    "beforePayload": "Пчёлок уважать",
+    "afterPayload": "Тупая фрукта висит",
+    "beforeDigest": "7685c50280ff4988b99775cc348efb737842383e2396e3836e9a680af7969438",
+    "afterDigest": "65bb91efe6d581236960b5300f7dd378dae75245312e9dcfac9c018ae4e01f18",
+    "beforePayloadDigest": "7685c50280ff4988b99775cc348efb737842383e2396e3836e9a680af7969438",
+    "afterPayloadDigest": "65bb91efe6d581236960b5300f7dd378dae75245312e9dcfac9c018ae4e01f18",
+    "samplePromptDigest": "1bdc3644914f47df341e2dc09d7fdbfeb87e72f885fb813984c41eca7f101f67",
+    "source": "BAN",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.cybersport.ru/tags/other/chto-za-mem-tupaya-frukta-otkuda-on-i-znacheniye",
+      "secondaryReference": "https://www.psychologies.ru/articles/mem-tupaya-frukta-kak-oshibka-v-perevode-i-banany-sveli-s-uma-socseti-i-priveli-k-shutkam-o-revolyucii-v-rossii/",
+      "checkedDate": "2026-12-24",
+      "note": "Декабрь 2026: обе публикации описывают исходную шутку X — подвешенный банан ведёт себя будто на дереве, машинный перевод дал название «тупая фрукта». Физический жест подвешивания соответствует конкретной сцене; без медиа.",
+      "reviewerStatus": "independently-confirmed-exact-context (not exact fictional scene)"
+    },
+    "reason": "Три слова и проверенный декабрьский мем о подвешенном банане; можно отыграть банан и подвешивание без слов. Cybersport Dec8 lines35–39,47–54 точное описание.",
+    "editorialStatus": "proposed-await-independent-review",
+    "previousRejectedAfter": "Пчёлка на скамейке",
+    "previousRejectedAfterDigest": "c9adb926b1372f221bf7353700028a6a51d264f007426ec6cb2569349ee187ae",
+    "revision": "held-v37-2",
+    "reviewIndex": 2,
+    "stableId": "ordinary:charades:memes:7685c50280ff4988b997",
+    "candidateDigest": "65bb91efe6d581236960b5300f7dd378dae75245312e9dcfac9c018ae4e01f18",
+    "jsonOrderDigest": "65bb91efe6d581236960b5300f7dd378dae75245312e9dcfac9c018ae4e01f18",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:party:dfd2fbc386c4129db2a4",
+    "inventoryId": "ordinary:charades:party:dfd2fbc386c4129db2a4",
+    "sampleIndex": 71,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": "Повар",
+    "after": "Диджей взбивает яйца",
+    "beforePayload": "Повар",
+    "afterPayload": "Диджей взбивает яйца",
+    "beforeDigest": "dfd2fbc386c4129db2a465844c3c0aae0edd54cf69d848760c44fede7321670f",
+    "afterDigest": "484630cbd8d3cb10126c753a3bf7a48af4cefb253158d4bc95b830cfce228738",
+    "beforePayloadDigest": "dfd2fbc386c4129db2a465844c3c0aae0edd54cf69d848760c44fede7321670f",
+    "afterPayloadDigest": "484630cbd8d3cb10126c753a3bf7a48af4cefb253158d4bc95b830cfce228738",
+    "samplePromptDigest": "770b0c94e0d006c3c915814d818824caf0a1b68f53c0a5ad7613a4e0541167f9",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная игровая сцена. Немая безопасная имитация; не требует реального интимного, опасного действия или контакта. Не утверждает реальный факт."
+    },
+    "reason": "Три слова, ясная комическая комбинация диджея и кухонного жеста.",
+    "editorialStatus": "proposed-await-independent-review",
+    "previousRejectedAfter": "Повар тушит пожар",
+    "previousRejectedAfterDigest": "92dd32f36591ca88e015c402d56aa7611d7a29316e23f2db1db01d0b8ba73c99",
+    "revision": "held-v37-2",
+    "reviewIndex": 3,
+    "stableId": "ordinary:charades:party:dfd2fbc386c4129db2a4",
+    "candidateDigest": "484630cbd8d3cb10126c753a3bf7a48af4cefb253158d4bc95b830cfce228738",
+    "jsonOrderDigest": "484630cbd8d3cb10126c753a3bf7a48af4cefb253158d4bc95b830cfce228738",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b09-al-017",
+    "inventoryId": "constructor:b09-al-017",
+    "sampleIndex": 72,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "absurd"
+    ],
+    "adult": false,
+    "availability": "active",
+    "origin": "independent baseline A weak rows V29, matched exact current V30",
+    "before": {
+      "prompt": "Подстава",
+      "forbidden": [
+        "обман",
+        "ловушка",
+        "подсунуть"
+      ]
+    },
+    "after": {
+      "prompt": "Хомяк-предатель",
+      "forbidden": [
+        "грызун",
+        "предательство",
+        "клетка"
+      ]
+    },
+    "beforePayload": {
+      "id": "b09-al-017",
+      "game": "alias",
+      "prompt": "Подстава",
+      "topics": [
+        "betrayal",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "обман",
+        "ловушка",
+        "подсунуть"
+      ]
+    },
+    "afterPayload": {
+      "id": "b09-al-017",
+      "game": "alias",
+      "prompt": "Хомяк-предатель",
+      "topics": [
+        "betrayal",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "грызун",
+        "предательство",
+        "клетка"
+      ]
+    },
+    "beforeDigest": "5cddb07487ed0a18c3c66ab89b6b219f63313a2dcbffcf6ca8e0527b5b5b1c4b",
+    "afterDigest": "b105b57d2c147c049cb262ad48ba4fcaaaef2c80233251ac7f18a567b19b47b6",
+    "beforePayloadDigest": "57c8ed79ebaadc36b4d047d9e905500c1dab37654e1537e0bc6461e642a5190a",
+    "afterPayloadDigest": "36e89d6cc5dfe685f5a6c4332913ec911e385830ceb2c859a6a5c6306489b031",
+    "samplePromptDigest": "87d163cd74ebd9a5ca48be59936c8d1cf4581495b0dadea64ba5644e7b7dfbad",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная игровая сцена. Немая безопасная имитация; не требует реального интимного, опасного действия или контакта. Не утверждает реальный факт."
+    },
+    "reason": "Хомяк-предатель — узнаваемый абсурд/предательство, запреты оставляют путь через животное и поступок.",
+    "editorialStatus": "proposed-await-independent-review",
+    "previousRejectedAfter": {
+      "prompt": "Троянский конь",
+      "forbidden": [
+        "лошадь",
+        "греки",
+        "дерево"
+      ]
+    },
+    "previousRejectedAfterDigest": "5fe463ef856529c216cf9aa4195d458adcef96544f7936456463db9e220640fd",
+    "revision": "held-v37-2",
+    "reviewIndex": 4,
+    "stableId": "constructor:b09-al-017",
+    "candidateDigest": "b105b57d2c147c049cb262ad48ba4fcaaaef2c80233251ac7f18a567b19b47b6",
+    "jsonOrderDigest": "e9fe3b64bff414668f8156fbb32b8ea73776c811e85323fd68a39eb156476f36",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  }
+]

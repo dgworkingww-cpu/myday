@@ -1,0 +1,52 @@
+[
+  {
+    "id": "b10-ph-034",
+    "inventoryId": "constructor:b10-ph-034",
+    "sampleIndex": 51,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy",
+      "newYear"
+    ],
+    "adult": true,
+    "origin": "disjoint independent baseline B",
+    "before": {
+      "prompt": "Двое бывших держат одну ёлочную звезду."
+    },
+    "after": {
+      "prompt": "Бывшая рвёт под ёлкой свадебное фото парня с новой невестой."
+    },
+    "beforeDigest": "53f80342c6e535c426fa5b9a07e41e63a067bd4810f0fad6e811375165952ffa",
+    "afterDigest": "60ef30f216890702b70ef7afeeee205390aeb7a0119aaa2baff244d6c77b7ebf",
+    "samplePromptDigest": "528297e602a3c21cf253c8e46833af7ca50477453e71890df6282c3b1537ba64",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация; не утверждает личное событие."
+    },
+    "reason": "Рваное свадебное фото с новой невестой и ёлка дают наблюдаемый конфликт ревности/бывших; сцена короткая, drawable, взрослые теги.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 0,
+    "stableId": "constructor:b10-ph-034",
+    "candidateDigest": "60ef30f216890702b70ef7afeeee205390aeb7a0119aaa2baff244d6c77b7ebf",
+    "jsonOrderDigest": "60ef30f216890702b70ef7afeeee205390aeb7a0119aaa2baff244d6c77b7ebf",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Accept exact payload.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-final"
+  }
+]
