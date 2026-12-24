@@ -1,4 +1,4 @@
-import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v31.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,8 +26,8 @@ test('Crocodile across every ordinary mood and holiday is instantly readable',()
  for(const mood of ['party','memes','smart','spicy'])assert.ok(moodPrompts('charades',mood).every(p=>p.split(/\s+/).length<=3));
 });
 test('Holiday actually delivers the selected decks, while ordinary mode stays distinct',()=>{
- for(const key of ['charades','who','truth','dare','five','alias','never','lie'])assert.deepEqual(moodPrompts(key,'holiday'),reviewCurrentStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])),key);
- assert.deepEqual(moodSpyPlaces('holiday'),reviewCurrentStock('spy','holiday',reviewRemainingStock('spy',holidayDecks.spy)));
- for(const [bank,key] of [[flagGroups,'flag'],[syncGroups,'sync'],[identityGroups,'identity']]) assert.deepEqual(freshDeck(bank,'holiday',()=>.999),reviewCurrentStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
- for(const [bank,key] of [[imposterGroups,'imposter'],[phoneGroups,'phone'],[wrongGroups,'wrong']]) assert.deepEqual(trendingDeck(bank,'holiday',()=>.999),reviewCurrentStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
+ for(const key of ['charades','who','truth','dare','five','alias','never','lie'])assert.deepEqual(moodPrompts(key,'holiday'),reviewLatestStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])),key);
+ assert.deepEqual(moodSpyPlaces('holiday'),reviewLatestStock('spy','holiday',reviewRemainingStock('spy',holidayDecks.spy)));
+ for(const [bank,key] of [[flagGroups,'flag'],[syncGroups,'sync'],[identityGroups,'identity']]) assert.deepEqual(freshDeck(bank,'holiday',()=>.999),reviewLatestStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
+ for(const [bank,key] of [[imposterGroups,'imposter'],[phoneGroups,'phone'],[wrongGroups,'wrong']]) assert.deepEqual(trendingDeck(bank,'holiday',()=>.999),reviewLatestStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
 });

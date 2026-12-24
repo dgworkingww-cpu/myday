@@ -1,0 +1,8 @@
+# V28 independent TV same-document hash rotation fix
+
+Baseline actually reproduced on compiled V27 public hub-tv.html route: host rotates old TV key, old anonymous session disconnects, opening new secret URL in same browser document (marker confirms no reload) leaves disconnected UI and raw fragment unconsumed. No token in network URL. The baseline HubTv, hub-client and hub-tv-main source hashes are byte-identical to exact V27 integrated checkout. Real production Hub handler + in-memory CAS store, mocked Telegram host.
+
+One-file frontend-only fix HubTv.tsx: listen for hashchange; process only #tv= credentials through existing readTvPair (fragment removed, sessionStorage restricted), clear previous room and update pair. Ignore unrelated hashes. Malformed #tv= clears prior local session and displays explicit prompt. Generation ref increments synchronously for pair replacement or exit; every old async poll checks generation before accepting room or clearing stored key, even prior to effect cleanup. No server, schema, token generation or credential policy change; old keys remain revoked by server. No log or URL exposure of secrets.
+
+Actual fixed browser PASS: rotated same-document link switches to new readable room without reload, fragment consumed, real deliberately delayed old-token HTTP 404 cannot clear new key, unrelated hash ignored, malformed TV link cleared, valid link reopened, explicit revoke disconnects and storage cleared, no token in network URL. Three explicit host rotations, one revoke, status/boolean/rev logs only. Vite PASS and patch independently reconstructed 1/1 byte-exact. Physical Telegram/production not tested. No deployment. 
+Prior Hub TV regressions 14/14 PASS.
