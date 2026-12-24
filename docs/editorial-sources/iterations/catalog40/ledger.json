@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "iteration": "catalog40",
+  "reviewedOn": "2026-12-24",
+  "proposal": {
+    "path": "docs/tusnya-quality40-proposal.json",
+    "sha256": "6d3464fab26fc1d479e46ef7e42108dd961d4c1549d0a49a0c7196b4072a5bd4"
+  },
+  "gate": {
+    "path": "docs/tusnya-quality40-independent-gate.json",
+    "sha256": "df3e1649672c479f0618ad1d9d191042d4a05a43eed30f7f907c70021c9f504f"
+  },
+  "registry": {
+    "path": "registry.json",
+    "sha256": "af5969013d5f10981e26ac90e270cd8b2b4dbe41e8cb90ff518233572685acc1"
+  },
+  "briefs": {
+    "path": "briefs.json",
+    "sha256": "b2ab3d3abd6892a862bfacf9dc460d492d36a1781236091497d673d63af46469"
+  },
+  "priorRegistry": {
+    "path": "docs/editorial-sources/registry.json",
+    "sha256": "2a9e1141978fba99edacf1fc339f7d30e29135ed5ccafdc81f1b6853037387c0"
+  },
+  "rows": [
+    {
+      "candidateId": "R1",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payloadDigest": "1a605d4cbf07aa5a29fcf65c2386460089429800d3ea54a7be87226556657f52",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-r1-1",
+        "catalog40-r1-2"
+      ],
+      "runtimeKey": "в декабрьской ветке про кота зрители придумали белость лысость и перекраски как назывался базовый котомем",
+      "promptSha256": "fb35f46e314c9f677c9e76000bc590916ce8c6e53833bce6246320207a54d984",
+      "tier": 1
+    },
+    {
+      "candidateId": "R2",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payloadDigest": "54c6500048ac384e8a366cc90a65fec8a6124d25f7f68eee02778adb6c6ffd3e",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-r2-1"
+      ],
+      "runtimeKey": "в декабре сеть роллов анонсировала шуточную лимитку из нежного филе с морковными нотками кого для нее якобы вылепили поставщики",
+      "promptSha256": "cde46f61ab573dd3ea7384d7455ce846c2a1ebb642088b4cacbe6e5665be33ba",
+      "tier": 2
+    },
+    {
+      "candidateId": "R3",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payloadDigest": "1aa9e0cc7b80f4098a220a33f44488861ff30e231e313f49f3e5b49ce8ff7bed",
+      "decision": "pass",
+      "weightedScore": 8.35,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-r3-1",
+        "catalog40-r3-2"
+      ],
+      "runtimeKey": "в декабрьском форсе комментарии превращали одно слово okay в триггер какое слово дописывали к нему",
+      "promptSha256": "d9c87413e2656421079f863cf40c9e3c3b74582d007d3a5adc039ca1bc8568ee",
+      "tier": 3
+    },
+    {
+      "candidateId": "R4",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payloadDigest": "1ee1ee9b7e9ccee43f248a9be6ad5263b11b51079fa868ef7b3e39ebb9369091",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-r4-1",
+        "catalog40-r4-2"
+      ],
+      "runtimeKey": "джим голд в декабрьском посте объяснял почему ему удивительно быть мемом он снимает контент о драмах как он сам иронично назвал этот формат",
+      "promptSha256": "c5e58074c58a35fdb33fc852d0809b5f0df8e2aa00f372a28a74c8e7234f4841",
+      "tier": 4
+    },
+    {
+      "candidateId": "R5",
+      "cohort": "Декабрьская лента: от котов до абсурда",
+      "payloadDigest": "96ea8b3e3779fe993192a57726e5791562817aadb3ebfa1a9f1d4d0fceb4a8f1",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-r5-1",
+        "catalog40-r5-2",
+        "catalog40-r5-3",
+        "catalog40-r5-4"
+      ],
+      "runtimeKey": "декабрьский мем я зол и разгневан вернул рэп баттл из спецэпизода санджея и крейга 2015 года какой реальный рэпер в нем озвучивал гостевую звезду",
+      "promptSha256": "071e5fca5bbfe6d60345d28a843267f1d2c24f714efd1a4ce9c06c244d82716c",
+      "tier": 5
+    },
+    {
+      "candidateId": "H1",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payloadDigest": "55c9d65c89750a11f8ce4dd2bb0fa556001855839f65eab2b2d32049cc4553c0",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-h1-1",
+        "catalog40-h1-2"
+      ],
+      "runtimeKey": "бургер с этим салатом бутерброд с этим салатом и даже салат с самим собой какой салат захватил декабрьское меню ерша",
+      "promptSha256": "4f6c84b68150c98a3ea5fb6310ce47cad88993750a88e06c6199f0cdc40c907b",
+      "tier": 1
+    },
+    {
+      "candidateId": "H2",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payloadDigest": "2f5318e48cb139ae1297a0f28994e46fafde5d3c478f96a5b1608f59aec8ee61",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-h2-1"
+      ],
+      "runtimeKey": "к новому году дизайнеры придумали банку с лифтом что он поднимает к горлышку вместо того чтобы ловить вилкой",
+      "promptSha256": "44006565ce3478f39ed4f8019d31f27fd733209b0ce88b6a42ca9a77e9ae9465",
+      "tier": 2
+    },
+    {
+      "candidateId": "H3",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payloadDigest": "43332b2ca3cff397ea1a89fdd7f072f740f8b33e7fb8a8bdfcd7ea3b2b1fdd97",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-h3-1",
+        "catalog40-h3-2"
+      ],
+      "runtimeKey": "в декабре придумали сервис шатай kpi он превращает офисную боль за весь год в рэп для корпоратива какой файл предлагают ему скормить",
+      "promptSha256": "97c65feb63d8b91d00c5a0eb0178fe054026f7dd9cc0143b22fe808200f00778",
+      "tier": 3
+    },
+    {
+      "candidateId": "H4",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payloadDigest": "442a951d0d3b425a4c80992f46ea39b859f65651485990d11a02af4a115558e3",
+      "decision": "pass",
+      "weightedScore": 8.25,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-h4-1",
+        "catalog40-h4-2",
+        "catalog40-h4-3"
+      ],
+      "runtimeKey": "вкусно и точка анонсировала набор для геймеров с мини бургерами которые можно поставить прямо на клавиатуру что коллекционировать",
+      "promptSha256": "f341b192ba38443d37e60b060c4a02d3e39333213bd7173e55d63592d37b0f7e",
+      "tier": 4
+    },
+    {
+      "candidateId": "H5",
+      "cohort": "Какие штуки придумали к Новому году",
+      "payloadDigest": "dfe002b4395970e72a223081c7c19725a50d215412922c455e0897aa3004c78e",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog40-h5-1",
+        "catalog40-h5-2"
+      ],
+      "runtimeKey": "под новый год появился авторский елочный поросенок в кепке по имени madp1g на псевдоним какого рэпера намекает название",
+      "promptSha256": "c7a1a73d0668e5aebb7330134b202004b8ea0f2a07ec965a1c8e7998b9f78641",
+      "tier": 5
+    }
+  ],
+  "notes": "Research context and independent card approval are separate. No original media played; archives and search-index-only pages remain individual leads, even if a text question is independently accepted by corroboration.",
+  "approved": {
+    "path": "docs/tusnya-quality40-approved.json",
+    "sha256": "9667032e0172d2f72ec8f0818929b0a41b75d17f6aec5edfde704615e7b5a170"
+  },
+  "priorRegistryFrozen": {
+    "path": "docs/editorial-sources/registry-v32-frozen.json",
+    "sha256": "e8010006e3a956d03cd5bb9e5beda33182230f5921dd2dd6d6b5f8fc0efddd99"
+  },
+  "priorLinkage": {
+    "path": "docs/editorial-sources/v32-quality39-source-linkage.json",
+    "sha256": "a989fafa595dfc19fe646e537587dfc1b3be3c92e9afef3dfbe2ad899220fad0"
+  },
+  "sourcePageCounts": {
+    "priorRegistry": 35,
+    "iterationRegistry": 20,
+    "exactUrlOverlap": 0
+  }
+}

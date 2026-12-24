@@ -9,8 +9,8 @@
 .company-name{display:flex;align-items:center;gap:7px;min-width:0}
 .company-name>span{width:26px;flex:0 0 26px;color:#f8bf99;text-align:center}
 .company-name input{flex:1;min-width:0;width:100%;padding:10px;min-height:44px;background:#281421;color:#fff2e8;border:1px solid #9a505b;border-radius:12px;font:inherit;font-size:16px}
-.company-name button,.company-action,.company-save{touch-action:manipulation;cursor:pointer;font:inherit;min-height:43px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:12px;border:1px solid #9f5560;background:#552536;color:#ffe3d4;padding:8px 10px}
-.company-name button{flex:0 0 42px}
+.company-name button,.company-action,.company-save{touch-action:manipulation;cursor:pointer;font:inherit;min-height:44px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:12px;border:1px solid #9f5560;background:#552536;color:#ffe3d4;padding:8px 10px}
+.company-name button{flex:0 0 44px;min-width:44px}
 .company-save{background:#ff985e;color:#32101b;font-weight:800;border-color:#ffc18a}
 .company-save:disabled{opacity:.5;cursor:default}
 .company-team-list{display:grid;gap:5px;margin:9px 0 0}
