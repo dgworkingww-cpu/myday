@@ -1,0 +1,2 @@
+var e=[{id:`b16-st-026`,before:{prompt:`Взрослый комик купил очень изысканные семейники для вручения на церемонии «Лучший отпуск на диване». Кто неожиданно забрал трофей?`},after:{prompt:`Наутро после секса герой вышел к гостям в чужих кружевных трусах. Что сказал?`}}];function t(t){let n=new Map(e.map(e=>[e.id,e]));return t.map(e=>{let t=n.get(e.id);return t&&Object.entries(t.before).every(([t,n])=>JSON.stringify(e[t])===JSON.stringify(n))?{...e,...t.after}:e})}export{e as constructorChangesV40,t as reviewV40Topics};
+//# sourceMappingURL=editorial-topics-v40-tOQxK3c_.js.map
