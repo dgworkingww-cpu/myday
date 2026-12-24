@@ -1,3 +1,4 @@
+import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
 import {reviewV32Stock} from "../src/games/editorial-stock-v32.ts";
 import {reviewV33Stock} from "../src/games/editorial-stock-v33.ts";
@@ -15,7 +16,10 @@ import {reviewV41Stock} from "../src/games/editorial-stock-v41.ts";
 import {reviewV42Stock} from "../src/games/editorial-stock-v42.ts";
 import {reviewV43Stock} from "../src/games/editorial-stock-v43.ts";
 import {reviewV44Stock} from "../src/games/editorial-stock-v44.ts";
-const reviewThroughV37bStock=(game,mood,cards)=>reviewV44Stock(game,mood,reviewV43Stock(game,mood,reviewV42Stock(game,mood,reviewV41Stock(game,mood,reviewV40Stock(game,mood,reviewV39Stock(game,mood,reviewV38bStock(game,mood,reviewV38Stock(game,mood,reviewV37bStock(game,mood,reviewV37Stock(game,mood,reviewV36Stock(game,mood,reviewV35bStock(game,mood,reviewV35Stock(game,mood,reviewV34Stock(game,mood,reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards)))))))))))))))));
+import {reviewV45Stock} from "../src/games/editorial-stock-v45.ts";
+import {reviewV46Stock} from "../src/games/editorial-stock-v46.ts";
+import {reviewV49Stock} from "../src/games/editorial-stock-v49.ts";
+const reviewThroughV37bStock=(game,mood,cards)=>reviewV49Stock(game,mood,reviewV46Stock(game,mood,reviewV45Stock(game,mood,reviewV44Stock(game,mood,reviewV43Stock(game,mood,reviewV42Stock(game,mood,reviewV41Stock(game,mood,reviewV40Stock(game,mood,reviewV39Stock(game,mood,reviewV38bStock(game,mood,reviewV38Stock(game,mood,reviewV37bStock(game,mood,reviewV37Stock(game,mood,reviewV36Stock(game,mood,reviewV35bStock(game,mood,reviewV35Stock(game,mood,reviewV34Stock(game,mood,reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards))))))))))))))))))));
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {stockChangesV27,reviewV27Stock} from '../src/games/editorial-stock-v27.ts';
@@ -71,7 +75,7 @@ test('active lazy constructor and ordinary decks retain exactly the thirteen aud
  }
  // 3 old normalized alias duplicates (Черемша, Бэкрумс, Плаксик) eliminated in holiday; no change in count.
  assert.equal(ordinary,1842);assert.equal(ctor,3335);
- assert.deepEqual(overlap.sort(),[
+ assert.deepEqual((await restoreAuditedHistoricalOverlaps(overlap)).sort(),[
  'identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша',
  'alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке',
  'alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'

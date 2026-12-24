@@ -1,3 +1,4 @@
+import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {stockChangesV31,reviewV31Stock} from '../src/games/editorial-stock-v31.ts';
@@ -48,5 +49,5 @@ test('ordinary+constructor current overlap identities remain precisely audited o
   for(const c of all.filter(c=>c.game===game))if(keys.has(ctorKey(c)))collisions.push(game+'|'+ctorKey(c));
  }
  assert.equal(n,1842);
- assert.deepEqual(collisions.sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
+ assert.deepEqual((await restoreAuditedHistoricalOverlaps(collisions)).sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
 });

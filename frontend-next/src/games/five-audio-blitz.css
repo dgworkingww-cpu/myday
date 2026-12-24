@@ -1,0 +1,11 @@
+.five-audio-blitz{gap:16px}
+.five-audio-art{width:76px;height:76px;display:grid;place-items:center;margin:auto;border:1px solid #ffc69062;border-radius:26px;background:radial-gradient(circle at 30% 20%,#ffc5984f,#7c284e80);color:#ffd7a9;box-shadow:0 12px 30px #17081055}
+.five-audio-panel{padding:14px;border:1px solid #ffc69035;border-radius:18px;background:#1a101b80;display:grid;gap:12px;min-width:0}
+.five-audio-panel p,.five-audio-blitz .five-audio-credit{margin:0;overflow-wrap:anywhere}
+.five-audio-panel .pg-secondary{min-height:44px;width:100%}
+.five-audio-blitz>.pg-primary,.five-audio-blitz>.pg-ghost{min-height:44px}
+.five-audio-credit a{color:#ffd2af}
+.five-audio-opt-in{display:flex;align-items:flex-start;gap:12px;text-align:left;min-height:44px;padding:12px 0;cursor:pointer}
+.five-audio-opt-in input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#fca768}
+.five-audio-opt-in span{min-width:0;display:grid;gap:4px}
+.five-audio-opt-in small{font-weight:400;color:#f1cebd;line-height:1.35}

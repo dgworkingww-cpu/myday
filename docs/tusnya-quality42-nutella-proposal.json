@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting independent gate",
+  "base": "V34 catalog41",
+  "checkedDate": "2026-12-24",
+  "context": "memes",
+  "theme": "Мемы года: не просто слова",
+  "old": {
+    "tier": 1,
+    "q": {
+      "prompt": "Друг пишет «на бизиках». В трендовом сленге 2026 он сообщает что?",
+      "choices": [
+        "Весь в делах",
+        "Снова проспал",
+        "Едет в такси",
+        "Отключил телефон"
+      ],
+      "correct": 0,
+      "explanation": "РБК 18 декабря приводит значение из годового исследования Яндекса.",
+      "typed": false,
+      "reference": "https://www.rbc.ru/society/18/12/2026/6b2557ba41c4c2b2a7b16c54?from=main_lines_12",
+      "source": "https://www.rbc.ru/society/18/12/2026/6b2557ba41c4c2b2a7b16c54?from=main_lines_12"
+    }
+  },
+  "new": {
+    "tier": 1,
+    "q": {
+      "prompt": "Лунная трансляция NASA, апрель 2026: что внезапно влетело в кадр и стало мемом?",
+      "choices": [
+        "Банка арахисовой пасты",
+        "Банка Nutella",
+        "Тюбик зубной пасты",
+        "Пакет кофе"
+      ],
+      "correct": 1,
+      "explanation": "6 апреля 2026 года в прямой трансляции Artemis II банка шоколадно-ореховой пасты проплыла перед камерой. Этот реальный кадр NASA разошёлся как мем о неожиданной рекламе; агентство не заявляло рекламного контракта, игра не рекламирует продукт.",
+      "typed": false,
+      "aliases": [
+        "банка nutella",
+        "nutella",
+        "нутелла",
+        "банка нутеллы",
+        "банка шоколадной пасты"
+      ],
+      "reference": "https://hi-tech.mail.ru/news/145609-na-translyacii-artemida-2-v-kadr-popala-nutella/",
+      "source": "https://commons.wikimedia.org/wiki/File:Levitating_Nutella_in_Artemis_2.gif",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA — Artemis II, 06.04.2026; public domain (PD-NASA), оригинальный кадр трансляции; GIF преобразован в немой H.264 MP4, уменьшен. Не рекламная интеграция.",
+      "media": {
+        "kind": "video",
+        "file": "media/v16/m-70f212f317c505.mp4",
+        "variant": "original"
+      }
+    }
+  },
+  "asset": {
+    "file": "frontend-next/public/svoyak/media/v16/m-70f212f317c505.mp4",
+    "sha256": "70f212f317c5054b67f6db5b926161a10f236ece48b752db18037728125a647b",
+    "gitBlob": "97b9aacb7b9887d46f1636f9f798c6a8e9c0c44a",
+    "bytes": 431016,
+    "width": 640,
+    "height": 360,
+    "duration": 8,
+    "audioStreams": 0,
+    "codec": "H264",
+    "originalSource": "https://commons.wikimedia.org/wiki/File:Nutella_Artemis_2_(flight_day_6).webm",
+    "gifSource": "https://commons.wikimedia.org/wiki/File:Levitating_Nutella_in_Artemis_2.gif",
+    "gifSha256": "e90d96235c60a328fc352eaae13d18ed87a002e14cea00648cac4aabc921b406",
+    "gifBytes": 10859651,
+    "license": "PD-NASA; Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "NASA (solely created; Eigenveil uploader of derivative GIF)",
+    "date": "2026-04-06",
+    "changes": "Derivative 720×405 GIF 80frames/8 seconds transcoded to 640×360 H264 MP4 exactly 8s, no audio stream; full decode verified and actual contact sheet visually inspected",
+    "rights": "Source explicitly PD-NASA solely created by NASA. Actual 2026 broadcast event, not generic or reenactment. Source public domain not an advertising license; factual quiz use only. No protected music fetched/played. Trademark visible incidentally, no endorsement.",
+    "nasaOriginalMetadata": "https://www.youtube.com/watch?v=z-j1uxBmis0",
+    "nasaUseTerms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "independentMediaManifestSha256": "f494064871c6609c02dfb3130ce96b4406d06e76e4571791de80eb3fabc2ecc3"
+  },
+  "evidence": [
+    {
+      "url": "https://hi-tech.mail.ru/news/145609-na-translyacii-artemida-2-v-kadr-popala-nutella/",
+      "kind": "Russian dated publication 7 April 2026",
+      "fact": "Direct broadcast scene, jar unexpectedly floated into shot, viral, no paid ad"
+    },
+    {
+      "url": "https://nerdist.com/article/random-jar-of-nutella-photobombs-artemis-ii-livestream/",
+      "kind": "independent pop culture reporting",
+      "fact": "Actual meme spread and original scene in NASA broadcast April6"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Levitating_Nutella_in_Artemis_2.gif",
+      "kind": "Exact actual media PD-NASA",
+      "fact": "Derived GIF from original NASA footage, 8s, PD NASA"
+    },
+    {
+      "url": "https://news.zerkalo.io/cellar/124531.html",
+      "kind": "Russian language reporting",
+      "fact": "April6 exact timing and no paid endorsement"
+    },
+    {
+      "url": "https://canadiangeographic.ca/articles/iconic-moments-from-the-artemis-ii-mission-to-the-moon-and-back/",
+      "kind": "independent event reporting",
+      "fact": "Jar drifted across capsule immediately before record"
+    },
+    {
+      "url": "https://kz.kursiv.media/2026-04-07/aina-kak-missiya-artemida-2-prevratila-lunu-v-glavnyi-reklamnyi-trend-goda/",
+      "kind": "Russian language publication April7",
+      "fact": "Actual jar floating in stream and resulting jokes"
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "kind": "NASA primary media usage guidance",
+      "fact": "Factual nonpromotional context; no endorsement."
+    }
+  ],
+  "retiredText": "Old weak definition row remains exact in pinned catalog41; only new42 replaced count-neutral.",
+  "freshness": "year2026 original April, no strict fresh14 tag",
+  "counts": {
+    "questionsDelta": 0,
+    "themesDelta": 0,
+    "newOriginalMedia": 1,
+    "streamVideoDelta": 1,
+    "streamTextDelta": -1
+  }
+}

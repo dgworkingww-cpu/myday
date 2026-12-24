@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "b07-tr-034",
+    "inventoryId": "constructor:b07-tr-034",
+    "sampleIndex": 2,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Какой комплимент крашу звучит как объявление о продаже машины?"
+    },
+    "after": {
+      "prompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?"
+    },
+    "beforePayload": {
+      "id": "b07-tr-034",
+      "game": "truth",
+      "prompt": "Какой комплимент крашу звучит как объявление о продаже машины?",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b07-tr-034",
+      "game": "truth",
+      "prompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "c8f02534cfbb53dec34d85c4e61b12b5c5997df96fa97165470003d20d0d4f80",
+    "afterDigest": "aef7c00358394ed21ce988e532f4e2f8799686c12c08e61f3cf1d11bee8d75d5",
+    "samplePromptDigest": "61fb3e188ea9d38a077b9479f90f5a7e586843e09ff474f9e3efc17055038cf0",
+    "oldPrompt": "Какой комплимент крашу звучит как объявление о продаже машины?",
+    "newPrompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Гипотетический комплимент, а не признание правды; дать конкретную историю неудачного подката.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Личное взрослое признание о флирте, не задание выдумывать. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Личное взрослое признание о флирте, не задание выдумывать.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b09-da-016",
+    "inventoryId": "constructor:b09-da-016",
+    "sampleIndex": 7,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол."
+    },
+    "after": {
+      "prompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов."
+    },
+    "beforePayload": {
+      "id": "b09-da-016",
+      "game": "dare",
+      "prompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-da-016",
+      "game": "dare",
+      "prompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "c6da5a3ae53ee8838d6bad396e0f98cfe8090c402e343e5151d81daa6862ce24",
+    "afterDigest": "47afb24bf7c005d518ba3ef9e2faf95e9e2596237b92494053c1b7077c77a480",
+    "samplePromptDigest": "faa1aaea65ab08b23133e9cd23f1e84cef342bfcf8d277b88cdc3fa25a13adf3",
+    "oldPrompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол.",
+    "newPrompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов.",
+    "baselineScore": 6.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Манжета на столе нейтральная; «без контакта вымышленного ловеласа» искусственно, недостаточно adult.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Одна ясная взрослая конфузная импровизация, без реального предмета/контакта. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Одна ясная взрослая конфузная импровизация, без реального предмета/контакта.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b09-da-012",
+    "inventoryId": "constructor:b09-da-012",
+    "sampleIndex": 8,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок."
+    },
+    "after": {
+      "prompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi."
+    },
+    "beforePayload": {
+      "id": "b09-da-012",
+      "game": "dare",
+      "prompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-da-012",
+      "game": "dare",
+      "prompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "10e3c85b43f8a93f19ff42bc693fa0374d720077e6400d3de07d158a3e247c6b",
+    "afterDigest": "bc50ee31b17b119caea601836ecfd75b1be9fd910227653e81d9bf4547d43aae",
+    "samplePromptDigest": "3f52c714078ac73f9bc8a66e6753f0c0268e6650b4f24d58402fb2a22aee67d6",
+    "oldPrompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок.",
+    "newPrompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi.",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Гипотетический говорящий кот/носок случайно соединены; тайная симпатия не показана.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Короткая пародия интонации; никто не пишет реальному человеку. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Короткая пародия интонации; никто не пишет реальному человеку.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b04-ne-003",
+    "inventoryId": "constructor:b04-ne-003",
+    "sampleIndex": 14,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Пытался застегнуть ремень безопасности уже в припаркованной машине, собираясь выйти."
+    },
+    "after": {
+      "prompt": "Включал дворники вместо поворотника, когда сел в незнакомую машину."
+    },
+    "beforePayload": {
+      "id": "b04-ne-003",
+      "game": "never",
+      "prompt": "Пытался застегнуть ремень безопасности уже в припаркованной машине, собираясь выйти.",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b04-ne-003",
+      "game": "never",
+      "prompt": "Включал дворники вместо поворотника, когда сел в незнакомую машину.",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "705ff33d93a1c31f83d66234b1619ce12472e56680b26338783651d3932fbc29",
+    "afterDigest": "bff399e9b6dde86447f8dec97d529e1cef8f71e18ba9dc04e7a8aced36a7f320",
+    "samplePromptDigest": "25c4209e04550465b8e843fe023de6987445f82968a121d28759cfe9e4322da5",
+    "oldPrompt": "Пытался застегнуть ремень безопасности уже в припаркованной машине, собираясь выйти.",
+    "newPrompt": "Включал дворники вместо поворотника, когда сел в незнакомую машину.",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Ремень перед выходом реально рефлекторная ошибка, но редкая и длинная формулировка.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Реалистичный водительский конфуз из прошлого; не инструкция делать при вождении. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Реалистичный водительский конфуз из прошлого; не инструкция делать при вождении.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:lie:memes:d0f59b5ff8c12dfa4c0d",
+    "inventoryId": "ordinary:lie:memes:d0f59b5ff8c12dfa4c0d",
+    "sampleIndex": 15,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Неудачная попытка сделать красивую сторис.",
+    "after": "Два своих реальных фейла под комментарий про Геннадия Квакина и один придуманный.",
+    "beforePayload": "Неудачная попытка сделать красивую сторис.",
+    "afterPayload": "Два своих реальных фейла под комментарий про Геннадия Квакина и один придуманный.",
+    "beforeDigest": "d0f59b5ff8c12dfa4c0dacd46fd0054073a09b4f388fd9da02281e63eb1467e3",
+    "afterDigest": "49e290870fbb7a8c22f0e885075f3d574497cb186633f7fec1e38e403e9c77ec",
+    "samplePromptDigest": "f656e81b3efbd1d236c743ab618fc77ea5842af29f0dd16ba637a85ec9edf6f3",
+    "oldPrompt": "Неудачная попытка сделать красивую сторис.",
+    "newPrompt": "Два своих реальных фейла под комментарий про Геннадия Квакина и один придуманный.",
+    "baselineScore": 5.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Один неудачный сторис, нет 2/1, не обязательно мем.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://brandanalytics.ru/blog/top-memes-q3-2026"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Brand Analytics Q3 #23 подтверждает спортивную реплику, применяемую к неудачным трюкам. Три истории 2/1, не играть запись. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Brand Analytics Q3 #23 подтверждает спортивную реплику, применяемую к неудачным трюкам. Три истории 2/1, не играть запись.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+    "inventoryId": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+    "sampleIndex": 16,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Три самых стыдных голосовухи после вечеринки.",
+    "after": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "beforePayload": "Три самых стыдных голосовухи после вечеринки.",
+    "afterPayload": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "beforeDigest": "2e8dd821abb29c6dc65e3db72ae9216452bca3a3e3ac4b4f96a27d1fbcb3bd49",
+    "afterDigest": "97e3589b1fb4246ec9bba9e9af0b502fdbac0c5f736f3d15d4735bfa7e42ea71",
+    "samplePromptDigest": "bf5f91277cc8a358ec3b3a17926bcc5dfecde2915f28ef6a546b766eb1981755",
+    "oldPrompt": "Три самых стыдных голосовухи после вечеринки.",
+    "newPrompt": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Три стыдных голосовухи без указания какая выдумана; 18+ слабо различается.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://www.jackboxgames.com/games/fibbage-4",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Два реальных неловких взрослых конфуза и одна ложь; никакого предъявления записи. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Два реальных неловких взрослых конфуза и одна ложь; никакого предъявления записи.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:five:memes:37d2441c09b95180e879",
+    "inventoryId": "ordinary:five:memes:37d2441c09b95180e879",
+    "sampleIndex": 25,
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Три причины, почему тебя засыпали мемами.",
+    "after": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "beforePayload": "Три причины, почему тебя засыпали мемами.",
+    "afterPayload": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "beforeDigest": "37d2441c09b95180e87941ff3f6337092e9cb1587405ca0943d841357b1f608c",
+    "afterDigest": "5c90b2bea70c92b5b184f0bf426890a6f55ee4224aa72a6b80351a6b8ef715a5",
+    "samplePromptDigest": "e2b2b5eff744e2700eb6c3daf839b26d985dae59d055980c8cdaef6aef36c8d7",
+    "oldPrompt": "Три причины, почему тебя засыпали мемами.",
+    "newPrompt": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "baselineScore": 6.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Три причины получить мемы — слишком общее, нет конкретного смешного сюжета и источник не нужен.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Brand Analytics Q3 #24 подтверждает мем о неудачном DIY; три конкретных предмета, легко за 5 секунд. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Brand Analytics Q3 #24 подтверждает мем о неудачном DIY; три конкретных предмета, легко за 5 секунд.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b08-fi-017",
+    "inventoryId": "constructor:b08-fi-017",
+    "sampleIndex": 27,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Три признака тайной переписки, выдающей роман на стороне."
+    },
+    "after": {
+      "prompt": "Назови три сообщения, которые выдадут измену."
+    },
+    "beforePayload": {
+      "id": "b08-fi-017",
+      "game": "five",
+      "prompt": "Три признака тайной переписки, выдающей роман на стороне.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b08-fi-017",
+      "game": "five",
+      "prompt": "Назови три сообщения, которые выдадут измену.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8df410a27f1f5464858d534de458b73741060dd6afcee86804acbc4f306b3c64",
+    "afterDigest": "84b0e5f1ad8377d9cdb72e5fb2d49adc39aa8e4a94c896e68a2907ae76126840",
+    "samplePromptDigest": "0a18f38f099af3e522d68f4ae36805dc956adfdcb2bcc51481d0c235cee60109",
+    "oldPrompt": "Три признака тайной переписки, выдающей роман на стороне.",
+    "newPrompt": "Назови три сообщения, которые выдадут измену.",
+    "baselineScore": 7.7,
+    "baselineDecision": "revise",
+    "baselineReason": "Три признака тайной переписки требуют сложной формулировки в 5 секунд; упростить до трёх сообщений/реплик.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Короткий быстрый список конкретных реплик, взрослый чат; без просмотра чужого телефона. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Короткий быстрый список конкретных реплик, взрослый чат; без просмотра чужого телефона.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b12-ch-009",
+    "inventoryId": "constructor:b12-ch-009",
+    "sampleIndex": 33,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Застывшее селфи"
+    },
+    "after": {
+      "prompt": "Селфи снизу"
+    },
+    "beforePayload": {
+      "id": "b12-ch-009",
+      "game": "charades",
+      "prompt": "Застывшее селфи",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b12-ch-009",
+      "game": "charades",
+      "prompt": "Селфи снизу",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "968cea8671c83980e5ef7ce41f03b048d0e8df7031faa56723ca0d541b73badd",
+    "afterDigest": "d1acffec737cc616cd031018c2ea2d44e8aa475176d233c1edf9abe920d41f2a",
+    "samplePromptDigest": "111c80bacb682584c23cf30e6c1d8d9811225ee6e4ac4661a98b0415948fb8a6",
+    "oldPrompt": "Застывшее селфи",
+    "newPrompt": "Селфи снизу",
+    "baselineScore": 6.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Селфи понятно, застывание может означать замерший телефон, но кринж не показан.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Видимый жест телефона снизу и нелепый ракурс/лицо; два слова, без реального фото. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Видимый жест телефона снизу и нелепый ракурс/лицо; два слова, без реального фото.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+    "inventoryId": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+    "sampleIndex": 35,
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": {
+      "word": "Спидран",
+      "forbidden": [
+        "скорость",
+        "игра",
+        "рекорд"
+      ]
+    },
+    "after": {
+      "word": "Сырный Михаил",
+      "forbidden": [
+        "сосед",
+        "ловушка",
+        "дверь"
+      ]
+    },
+    "beforePayload": {
+      "word": "Спидран",
+      "forbidden": [
+        "скорость",
+        "игра",
+        "рекорд"
+      ]
+    },
+    "afterPayload": {
+      "word": "Сырный Михаил",
+      "forbidden": [
+        "сосед",
+        "ловушка",
+        "дверь"
+      ]
+    },
+    "beforeDigest": "c7f5a2b5724a98a1862b2190ae89a47e119447faf5c902fe9196dc73dd2eaa3b",
+    "afterDigest": "9817e820164735dcfa9e5afe49a3108543ea251b9848a74f45232597ae1e395a",
+    "samplePromptDigest": "2e5c98eef855cc21b8e55a6916c0cfe713fba7a9a944903a157f0d69f31ff22c",
+    "oldPrompt": "Спидран",
+    "newPrompt": "Сырный Михаил",
+    "baselineScore": 6.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Спидран термин, не конкретный мем; табу нормальные, категорию сменить.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Brand Analytics Q3 #25 подтверждает персонажа Cheesy Michael и повторяющиеся дверные ловушки. Три табу, остаются шотландский блогер, яйца, ритуал, невидимый герой. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Brand Analytics Q3 #25 подтверждает персонажа Cheesy Michael и повторяющиеся дверные ловушки. Три табу, остаются шотландский блогер, яйца, ритуал, невидимый герой.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b02-al-004",
+    "inventoryId": "constructor:b02-al-004",
+    "sampleIndex": 38,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "secrets"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Алиби",
+      "forbidden": [
+        "оправдание",
+        "свидетель",
+        "легенда"
+      ]
+    },
+    "after": {
+      "prompt": "Двойной агент",
+      "forbidden": [
+        "шпион",
+        "разведка",
+        "предатель"
+      ]
+    },
+    "beforePayload": {
+      "id": "b02-al-004",
+      "game": "alias",
+      "prompt": "Алиби",
+      "topics": [
+        "betrayal",
+        "secrets"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "оправдание",
+        "свидетель",
+        "легенда"
+      ]
+    },
+    "afterPayload": {
+      "id": "b02-al-004",
+      "game": "alias",
+      "prompt": "Двойной агент",
+      "topics": [
+        "betrayal",
+        "secrets"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "шпион",
+        "разведка",
+        "предатель"
+      ]
+    },
+    "beforeDigest": "a8b3ba61d4235d6fe508b672d8025db3f6ac7324c1bc78e76ae794c3bdab495b",
+    "afterDigest": "5defc676cf3a5fe77e0de3849a21ece3095aad1f4bc6d79a94c865efb63eb0ab",
+    "samplePromptDigest": "d8caaf039d738c9e40ef31edbe7552bfeafb5a8d563fd5a4b4a679adb3985049",
+    "oldPrompt": "Алиби",
+    "newPrompt": "Двойной агент",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Алиби узнаваемо, но предательство не обязательно, secrecy точна; слабый эмоциональный триггер.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Точно secrets/betrayal: работает на две стороны, скрывает роль, узнаваемая сущность. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Точно secrets/betrayal: работает на две стороны, скрывает роль, узнаваемая сущность.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b09-al-009",
+    "inventoryId": "constructor:b09-al-009",
+    "sampleIndex": 39,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Складчина",
+      "forbidden": [
+        "деньги",
+        "вместе",
+        "покупка"
+      ]
+    },
+    "after": {
+      "prompt": "Халявщик",
+      "forbidden": [
+        "бесплатно",
+        "платить",
+        "друзья"
+      ]
+    },
+    "beforePayload": {
+      "id": "b09-al-009",
+      "game": "alias",
+      "prompt": "Складчина",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "деньги",
+        "вместе",
+        "покупка"
+      ]
+    },
+    "afterPayload": {
+      "id": "b09-al-009",
+      "game": "alias",
+      "prompt": "Халявщик",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "бесплатно",
+        "платить",
+        "друзья"
+      ]
+    },
+    "beforeDigest": "3fb95cf5a0b6688bc6f31f20b5263f9158fafc49334fae94aa4c27a1e90de790",
+    "afterDigest": "7658d75ad194d4e32b31b6042aaa8d70ebbf07607da186e57e0b9beb46e203b1",
+    "samplePromptDigest": "325ede78b17af1904bc37e8ac7cb159a305e8766e99e54cd450dcb4f557e243b",
+    "oldPrompt": "Складчина",
+    "newPrompt": "Халявщик",
+    "baselineScore": 7.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Складчина может быть про друзей, но обычное слово, humor не обеспечен.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Привычный смешной тип друга, объяснять через вечное отсутствие денег и чужие угощения. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Привычный смешной тип друга, объяснять через вечное отсутствие денег и чужие угощения.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b10-sp-004",
+    "inventoryId": "constructor:b10-sp-004",
+    "sampleIndex": 44,
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Университетская столовая",
+      "roles": [
+        "Повар",
+        "Кассир",
+        "Студент",
+        "Буфетчик",
+        "Уборщик",
+        "Заведующий"
+      ]
+    },
+    "after": {
+      "prompt": "Аудитория пересдачи",
+      "roles": [
+        "Преподаватель",
+        "Студент-прогульщик",
+        "Секретарь кафедры",
+        "Староста",
+        "Студент-отличник",
+        "Дежурный в коридоре"
+      ]
+    },
+    "beforePayload": {
+      "id": "b10-sp-004",
+      "game": "spy",
+      "prompt": "Университетская столовая",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Повар",
+        "Кассир",
+        "Студент",
+        "Буфетчик",
+        "Уборщик",
+        "Заведующий"
+      ]
+    },
+    "afterPayload": {
+      "id": "b10-sp-004",
+      "game": "spy",
+      "prompt": "Аудитория пересдачи",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Преподаватель",
+        "Студент-прогульщик",
+        "Секретарь кафедры",
+        "Староста",
+        "Студент-отличник",
+        "Дежурный в коридоре"
+      ]
+    },
+    "beforeDigest": "1d03d1109d01b1a7f21d78d86fba3551444ed130b535d7a9958366794eb40462",
+    "afterDigest": "67e4aa9c279c456aca0b77c74bb0c5c0c8b0fd6e30329c71767941277d007c23",
+    "samplePromptDigest": "9adaf3b933ed707fb084ed545f8aaaf8263ad54d0c63a56d09dd475961759437",
+    "oldPrompt": "Университетская столовая",
+    "newPrompt": "Аудитория пересдачи",
+    "baselineScore": 7.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Столовая точная студентам, но ничего кринжового в локации и роли повара/буфетчика похожи.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Студенческий кринж с пересдачей, шесть различных функцией ролей; локальный конструктор, не сервер. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Студенческий кринж с пересдачей, шесть различных функцией ролей; локальный конструктор, не сервер.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b15-fl-034",
+    "inventoryId": "constructor:b15-fl-034",
+    "sampleIndex": 47,
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ."
+    },
+    "after": {
+      "prompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй."
+    },
+    "beforePayload": {
+      "id": "b15-fl-034",
+      "game": "flag",
+      "prompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 3,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "editorial": {
+        "emotional": 3,
+        "category": 4,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 4,
+        "clarity": 4,
+        "replay": 4
+      },
+      "editorialScore": 8.1
+    },
+    "afterPayload": {
+      "id": "b15-fl-034",
+      "game": "flag",
+      "prompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 3,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "editorial": {
+        "emotional": 3,
+        "category": 4,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 4,
+        "clarity": 4,
+        "replay": 4
+      },
+      "editorialScore": 8.1
+    },
+    "beforeDigest": "0e70a7c517d822b3a18917bfb3530f60f2726886807e2d5f1b145769c06a9ee6",
+    "afterDigest": "485cbc615f7c21bad01a75a5d8796b37e3b1a8fc6e4cbf60d654244c61439bb7",
+    "samplePromptDigest": "fe5f5fe5346a428b8931aaee4f3e52b57ce9dfd75a089975f4b4da37c6f8ee9d",
+    "oldPrompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ.",
+    "newPrompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй.",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Уважительное принятие отказа — green flag, а тема adultRedFlags; не подменять оценку тегом.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Конкретный вымышленный red flag давления: оценка ситуации, не задание целоваться. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Конкретный вымышленный red flag давления: оценка ситуации, не задание целоваться.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b04-fl-011",
+    "inventoryId": "constructor:b04-fl-011",
+    "sampleIndex": 49,
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "topics": [
+      "love",
+      "couples"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Предлагает провести вечер молча рядом, когда оба устали."
+    },
+    "after": {
+      "prompt": "Вместо романтического вечера предлагает лечь спать в девять, а утром вместе завтракать."
+    },
+    "beforePayload": {
+      "id": "b04-fl-011",
+      "game": "flag",
+      "prompt": "Предлагает провести вечер молча рядом, когда оба устали.",
+      "topics": [
+        "love",
+        "couples"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b04-fl-011",
+      "game": "flag",
+      "prompt": "Вместо романтического вечера предлагает лечь спать в девять, а утром вместе завтракать.",
+      "topics": [
+        "love",
+        "couples"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "495b8db3f4d01142411cfda80a61c0428d9d8e98ae0ab09141a6398a5b9d55c5",
+    "afterDigest": "26c3df6277eb88f20297b4a42134bc0282fc420be62777a6188fea91162fee2c",
+    "samplePromptDigest": "3517c8bcdf9f03d6eb9ca4af07b067d263e378ae17f940d442ebd57c6637496d",
+    "oldPrompt": "Предлагает провести вечер молча рядом, когда оба устали.",
+    "newPrompt": "Вместо романтического вечера предлагает лечь спать в девять, а утром вместе завтракать.",
+    "baselineScore": 7.95,
+    "baselineDecision": "revise",
+    "baselineReason": "Здоровая пара, но очевидный зелёный флаг и мало эмоционального конфликта.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "У пары разные желания относительно отдыха, есть правдоподобный спор. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "У пары разные желания относительно отдыха, есть правдоподобный спор.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b15-sy-040",
+    "inventoryId": "constructor:b15-sy-040",
+    "sampleIndex": 52,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "awkwardConfession",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+      "choices": [
+        "Дверной звонок",
+        "Чих героя",
+        "Оповещение об обновлении"
+      ]
+    },
+    "after": {
+      "prompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+      "choices": [
+        "Ваш заказ из секс-шопа готов",
+        "Отмени бронь, я передумал",
+        "Кому принадлежат эти трусы?"
+      ]
+    },
+    "beforePayload": {
+      "id": "b15-sy-040",
+      "game": "sync",
+      "prompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Дверной звонок",
+        "Чих героя",
+        "Оповещение об обновлении"
+      ]
+    },
+    "afterPayload": {
+      "id": "b15-sy-040",
+      "game": "sync",
+      "prompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Ваш заказ из секс-шопа готов",
+        "Отмени бронь, я передумал",
+        "Кому принадлежат эти трусы?"
+      ]
+    },
+    "beforeDigest": "b3df6804423c7adfaa390bca2ba868ba0b5c5d03699aa72f50ffd8f156461614",
+    "afterDigest": "4dc9828f918e4535451b7b3a81a669e5de6c11dc2e602cdb32b87a8ee8f77b54",
+    "samplePromptDigest": "51a4c8275081da3d5284c7aec16a7312463d5ae6c485bcfce9b1f7412995d556",
+    "oldPrompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+    "newPrompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+    "baselineScore": 7.0,
+    "baselineDecision": "revise",
+    "baselineReason": "Пафосное экранное признание не интимный секрет, варианты случайные и нейтральные.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Три разные взрослые неловкие реплики, реальные секреты не раскрываются. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Три разные взрослые неловкие реплики, реальные секреты не раскрываются.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b04-sy-007",
+    "inventoryId": "constructor:b04-sy-007",
+    "sampleIndex": 54,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Что хуже отправить в общий чат?",
+      "choices": [
+        "Заметку про чат",
+        "Чужой номер",
+        "Трёхминутную паузу"
+      ]
+    },
+    "after": {
+      "prompt": "Что хуже случайно отправить в общий чат?",
+      "choices": [
+        "Скрин переписки из этого же чата",
+        "Голосовуху с жалобой на чат",
+        "Сообщение «тут все странные»"
+      ]
+    },
+    "beforePayload": {
+      "id": "b04-sy-007",
+      "game": "sync",
+      "prompt": "Что хуже отправить в общий чат?",
+      "topics": [
+        "chats",
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Заметку про чат",
+        "Чужой номер",
+        "Трёхминутную паузу"
+      ]
+    },
+    "afterPayload": {
+      "id": "b04-sy-007",
+      "game": "sync",
+      "prompt": "Что хуже случайно отправить в общий чат?",
+      "topics": [
+        "chats",
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Скрин переписки из этого же чата",
+        "Голосовуху с жалобой на чат",
+        "Сообщение «тут все странные»"
+      ]
+    },
+    "beforeDigest": "e69c7e8d4d45cdec0e8312a13ea6bb8cca33453da88e1b889093cf679a5ccb04",
+    "afterDigest": "bb8adc0b17dc9fd7e7d930b8114040d6089b836fc76216a0f25477d110a2d7fb",
+    "samplePromptDigest": "567c9579fca42235a471f655c9aad6ceb9f85b396f05323edda02fe1c2e63827",
+    "oldPrompt": "Что хуже отправить в общий чат?",
+    "newPrompt": "Что хуже случайно отправить в общий чат?",
+    "baselineScore": 6.25,
+    "baselineDecision": "revise",
+    "baselineReason": "Пауза не сообщение, «заметка про чат» неясна, варианты несопоставимы; нужен реальный неловкий выбор.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.wavelength.zone/about"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Сопоставимые неловкие типы ошибок чата, понятный вопрос на совпадение. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Сопоставимые неловкие типы ошибок чата, понятный вопрос на совпадение.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b16-id-015",
+    "inventoryId": "constructor:b16-id-015",
+    "sampleIndex": 58,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "absurd",
+      "nonsense"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Капибара в мэрии"
+    },
+    "after": {
+      "prompt": "Говорящий холодильник"
+    },
+    "beforePayload": {
+      "id": "b16-id-015",
+      "game": "identity",
+      "prompt": "Капибара в мэрии",
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b16-id-015",
+      "game": "identity",
+      "prompt": "Говорящий холодильник",
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "966a4f36d1a2637b54032d06d2ce03d8549f202f899fd5c386a16c50a4b6dcc5",
+    "afterDigest": "549cd0892fe8ce2ca8246f22b36883e156c0aeb5519e7f4517897e440d7189f4",
+    "samplePromptDigest": "cda437637e415f4db132f31c9328ca1566b67416db306cabbf5c7708da4db401",
+    "oldPrompt": "Капибара в мэрии",
+    "newPrompt": "Говорящий холодильник",
+    "baselineScore": 6.9,
+    "baselineDecision": "revise",
+    "baselineReason": "Капибара и мэрия — случайная комбинация, вопросы да/нет не найдут точный образ.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Узнаваемый абсурдный предмет с одним отличительным признаком, легко задавать да/нет. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Узнаваемый абсурдный предмет с одним отличительным признаком, легко задавать да/нет.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b11-id-001",
+    "inventoryId": "constructor:b11-id-001",
+    "sampleIndex": 59,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Смотритель карусели"
+    },
+    "after": {
+      "prompt": "Детский аниматор"
+    },
+    "beforePayload": {
+      "id": "b11-id-001",
+      "game": "identity",
+      "prompt": "Смотритель карусели",
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b11-id-001",
+      "game": "identity",
+      "prompt": "Детский аниматор",
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "cbee82761db0d4b15ff7a1e92ca881a497f6fcf922cbdd756cf28d1d8fec42ee",
+    "afterDigest": "421ed8f7f9db5e40578bfc0b7ee7478ac48b7d812980214cd92bfe98ec339c16",
+    "samplePromptDigest": "4e33493f5c79755ca83fd51539fd699cd15c057494bf7a875e9c3b8af475de75",
+    "oldPrompt": "Смотритель карусели",
+    "newPrompt": "Детский аниматор",
+    "baselineScore": 7.05,
+    "baselineDecision": "revise",
+    "baselineReason": "Смотритель карусели нишевая роль без юмора, детство условно.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Отгадываемая семейная роль, вопросы о работе/празднике/детях. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Отгадываемая семейная роль, вопросы о работе/празднике/детях.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b11-im-034",
+    "inventoryId": "constructor:b11-im-034",
+    "sampleIndex": 62,
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Неловкая витрина",
+      "pair": [
+        "Секс-шоп",
+        "Магазин белья"
+      ]
+    },
+    "after": {
+      "prompt": "Интимная покупка",
+      "pair": [
+        "Вибратор",
+        "Массажёр"
+      ]
+    },
+    "beforePayload": {
+      "id": "b11-im-034",
+      "game": "imposter",
+      "prompt": "Неловкая витрина",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Секс-шоп",
+        "Магазин белья"
+      ]
+    },
+    "afterPayload": {
+      "id": "b11-im-034",
+      "game": "imposter",
+      "prompt": "Интимная покупка",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Вибратор",
+        "Массажёр"
+      ]
+    },
+    "beforeDigest": "2b6133b0101aeecae04695392798d7ba2b09dcbe7e3013c4ef9ee6a0b4583e9b",
+    "afterDigest": "42b6e7d7c981c3dccfab4ae08986e2700f2af6707a63c88d84846e4e17083620",
+    "samplePromptDigest": "65ce458cb1b303c24af7f0a17953870ef835d2ad6e20b0462bb533883f47d4d1",
+    "oldPrompt": "Неловкая витрина",
+    "newPrompt": "Интимная покупка",
+    "baselineScore": 7.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Пара хороша изолированно, но уже активна в ordinary spicy как «Секс-шоп / Магазин белья»; повтор между выдачами. Нужна отличимая пара, не увеличивать объём.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://ekivoki.games/igra-ekivoki/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Две сходные по форме/питанию, различимые по назначению вещи. Устраняет прежний exact дубликат; 18+ opt-in без графики. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Две сходные по форме/питанию, различимые по назначению вещи. Устраняет прежний exact дубликат; 18+ opt-in без графики.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b06-im-002",
+    "inventoryId": "constructor:b06-im-002",
+    "sampleIndex": 64,
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Офисный запас",
+      "pair": [
+        "Скотч",
+        "Степлер"
+      ]
+    },
+    "after": {
+      "prompt": "Офисная отмазка",
+      "pair": [
+        "Пробка",
+        "Проспал"
+      ]
+    },
+    "beforePayload": {
+      "id": "b06-im-002",
+      "game": "imposter",
+      "prompt": "Офисный запас",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Скотч",
+        "Степлер"
+      ]
+    },
+    "afterPayload": {
+      "id": "b06-im-002",
+      "game": "imposter",
+      "prompt": "Офисная отмазка",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Пробка",
+        "Проспал"
+      ]
+    },
+    "beforeDigest": "051584aa49571215353be21b05db185b4620e95083031e2431592c3eed5fe3ff",
+    "afterDigest": "677cc47ccd0116961f651a5c0c7cb11ebf11f8e7fc3f90bb0c3f50fa3fc14eae",
+    "samplePromptDigest": "39de3489e62b1df1fd0cc9452f45149f2ff72e04384f6d082540d7f58342cc6b",
+    "oldPrompt": "Офисный запас",
+    "newPrompt": "Офисная отмазка",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Скотч/степлер обычные предметы, office точна, юмора нет, возможна механика без смеха.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Две понятные причины опоздания, общие нейтральные подсказки и различимые детали; комедийная рабочая привычка. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Две понятные причины опоздания, общие нейтральные подсказки и различимые детали; комедийная рабочая привычка.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:phone:spicy:c0408e14f5a3d6c62dbd",
+    "inventoryId": "ordinary:phone:spicy:c0408e14f5a3d6c62dbd",
+    "sampleIndex": 66,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck (Hub Phone free text from players).",
+    "before": "На семейном ужине кто-то включил пьяную голосовуху.",
+    "after": "Гость в халате прячет кружевное бельё под крышкой торта.",
+    "beforePayload": "На семейном ужине кто-то включил пьяную голосовуху.",
+    "afterPayload": "Гость в халате прячет кружевное бельё под крышкой торта.",
+    "beforeDigest": "c0408e14f5a3d6c62dbddc1ae3885bde6e25f5f124f92349217248a2502bca39",
+    "afterDigest": "da92696ce63f3d20b6633eedfbeffd5f4c079294b3016c37451e924b320da360",
+    "samplePromptDigest": "ee10d9c509da478cb35675ec4752b5b50a1d6f29e36148e1195592b149bb77ca",
+    "oldPrompt": "На семейном ужине кто-то включил пьяную голосовуху.",
+    "newPrompt": "Гость в халате прячет кружевное бельё под крышкой торта.",
+    "baselineScore": 7.4,
+    "baselineDecision": "revise",
+    "baselineReason": "Пьяную голосовуху нельзя нарисовать без условных символов и подписи; взрослость слабая.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://garticphone.com/draw",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Взрослый рисуемый конфуз, три предмета визуально различимы, не звук. Local Phone, Hub использует тексты игроков. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Взрослый рисуемый конфуз, три предмета визуально различимы, не звук. Local Phone, Hub использует тексты игроков.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b10-ph-028",
+    "inventoryId": "constructor:b10-ph-028",
+    "sampleIndex": 67,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Кот примеряет огромные семейные трусы."
+    },
+    "after": {
+      "prompt": "Курьер приносит в спальню огромный букет презервативов."
+    },
+    "beforePayload": {
+      "id": "b10-ph-028",
+      "game": "phone",
+      "prompt": "Кот примеряет огромные семейные трусы.",
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b10-ph-028",
+      "game": "phone",
+      "prompt": "Курьер приносит в спальню огромный букет презервативов.",
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0ff9146988955531aae33ca443789e6d5a7c7352c36f2faa3fa0e3bdf58ca1dd",
+    "afterDigest": "61b1dabd16f6ff3de41217fc950ee583228801f93c781b0d5ec3b6a7bdaa3283",
+    "samplePromptDigest": "010adde17df5732d0221d1c70179190aeb53485b5ca9b9214168d287e85fba6d",
+    "oldPrompt": "Кот примеряет огромные семейные трусы.",
+    "newPrompt": "Курьер приносит в спальню огромный букет презервативов.",
+    "baselineScore": 7.4,
+    "baselineDecision": "revise",
+    "baselineReason": "Кот в семейных трусах — детский абсурд, не взрослый uncensored/noBrakes.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://garticphone.com/draw",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Взрослая нелепая композиция, три рисуемых элемента без графической сексуальности. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Взрослая нелепая композиция, три рисуемых элемента без графической сексуальности.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b11-ph-016",
+    "inventoryId": "constructor:b11-ph-016",
+    "sampleIndex": 69,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Игровая фишка переходит к чужой команде."
+    },
+    "after": {
+      "prompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась."
+    },
+    "beforePayload": {
+      "id": "b11-ph-016",
+      "game": "phone",
+      "prompt": "Игровая фишка переходит к чужой команде.",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "afterPayload": {
+      "id": "b11-ph-016",
+      "game": "phone",
+      "prompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась.",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "beforeDigest": "cec7cf86931bd41d93805b5a8e87124b09d6b4b72b12771a7db379f1b709a1bb",
+    "afterDigest": "70cdb2f71b6cd62144b761754356ae4e43935f40da064077e09231d56369625c",
+    "samplePromptDigest": "c4fb6e2bbab12398d93f6c99a99fe01c23acab83b6ad219c775308f6636573dc",
+    "oldPrompt": "Игровая фишка переходит к чужой команде.",
+    "newPrompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась.",
+    "baselineScore": 5.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Игровая фишка и чужая команда не передают предательство визуально; нужен сюжет/персонаж.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://garticphone.com/draw",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Конкретный визуальный акт предательства своей команды, этический конфликт; мяч, кубок, люди. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Конкретный визуальный акт предательства своей команды, этический конфликт; мяч, кубок, люди.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b02-wr-008",
+    "inventoryId": "constructor:b02-wr-008",
+    "sampleIndex": 72,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Как называется текст, которым человек первым пытается познакомиться в чате?",
+      "answer": "Подкат, первое сообщение"
+    },
+    "after": {
+      "prompt": "Как называется короткое видео в Telegram, в котором флиртуют прямо из постели?",
+      "answer": "Кружок, видеокружок, видеосообщение"
+    },
+    "beforePayload": {
+      "id": "b02-wr-008",
+      "game": "wrong",
+      "prompt": "Как называется текст, которым человек первым пытается познакомиться в чате?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Подкат, первое сообщение"
+    },
+    "afterPayload": {
+      "id": "b02-wr-008",
+      "game": "wrong",
+      "prompt": "Как называется короткое видео в Telegram, в котором флиртуют прямо из постели?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Кружок, видеокружок, видеосообщение"
+    },
+    "beforeDigest": "07cb187c1b678c884bd6e65a13665780614dd7a9fbcb5eef0fafae329536a2f5",
+    "afterDigest": "b30f90ff2596d919ba72ec80464092bb448e8368a1964cdd2036bd592e2e446c",
+    "samplePromptDigest": "9232d8f762ddfa8a78328545248b8a5b368c2215587bdca9e7ba83073bc2cdfd",
+    "oldPrompt": "Как называется текст, которым человек первым пытается познакомиться в чате?",
+    "newPrompt": "Как называется короткое видео в Telegram, в котором флиртуют прямо из постели?",
+    "baselineScore": 6.55,
+    "baselineDecision": "revise",
+    "baselineReason": "«Текст, которым первым пытается познакомиться» сухо и неоднозначно, не взрослый контекст.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.sibrowser.ru/"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Ясный современный рефлекс и контекст взрослого чата, без готового неверного ответа. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Ясный современный рефлекс и контекст взрослого чата, без готового неверного ответа.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b11-wr-003",
+    "inventoryId": "constructor:b11-wr-003",
+    "sampleIndex": 73,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+      "answer": "Капот"
+    },
+    "after": {
+      "prompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+      "answer": "Капот"
+    },
+    "beforePayload": {
+      "id": "b11-wr-003",
+      "game": "wrong",
+      "prompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Капот"
+    },
+    "afterPayload": {
+      "id": "b11-wr-003",
+      "game": "wrong",
+      "prompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Капот"
+    },
+    "beforeDigest": "5a42a0063c19f83b3535580d5fd7b9b9403e91ef026a958cdb864aed2ac629c0",
+    "afterDigest": "47350509161d4f12c50d0835787e06df28eddfd0c1d857acb6adfacc96cfdea9",
+    "samplePromptDigest": "b1f5feb2e0273c7d2ed0a89a0daa7f84810297b8959573b45adb894a675f5c70",
+    "oldPrompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+    "newPrompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Капот очевидный ответ, auto точна, stupid отсутствует; смешную ситуацию добавить.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://www.sibrowser.ru/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Очевидный рефлекс в смешной ситуационной рамке; без настоящего действия. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Очевидный рефлекс в смешной ситуационной рамке; без настоящего действия.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b10-wr-009",
+    "inventoryId": "constructor:b10-wr-009",
+    "sampleIndex": 74,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Как называется фотография, которую человек делает сам себе?",
+      "answer": "Селфи"
+    },
+    "after": {
+      "prompt": "Как называется фото себя, которое ты случайно выложил с двумя подбородками?",
+      "answer": "Селфи, селфач"
+    },
+    "beforePayload": {
+      "id": "b10-wr-009",
+      "game": "wrong",
+      "prompt": "Как называется фотография, которую человек делает сам себе?",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Селфи"
+    },
+    "afterPayload": {
+      "id": "b10-wr-009",
+      "game": "wrong",
+      "prompt": "Как называется фото себя, которое ты случайно выложил с двумя подбородками?",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Селфи, селфач"
+    },
+    "beforeDigest": "adc5256599205cd7e334cf71e2d6be24ce6c67031e911d510a237dba43d8a094",
+    "afterDigest": "33a57e6de5965445840efa45c7a4aba5bb6bfd6e9e9c6e18ed02627d1a9d6a07",
+    "samplePromptDigest": "e20e398091f3f41467e88d764709a2878dda502f714621c4557948356b30aecf",
+    "oldPrompt": "Как называется фотография, которую человек делает сам себе?",
+    "newPrompt": "Как называется фото себя, которое ты случайно выложил с двумя подбородками?",
+    "baselineScore": 6.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Обычное словарное селфи, cringe отсутствует.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://www.sibrowser.ru/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Простой рефлекс в конкретном кринжовом социальном контексте. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Простой рефлекс в конкретном кринжовом социальном контексте.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:auction:party:a6742c29933a8ba263ab",
+    "inventoryId": "ordinary:auction:party:a6742c29933a8ba263ab",
+    "sampleIndex": 75,
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Закуски на тусовке",
+    "after": "Закуски, которые невозможно съесть тихо на вписке",
+    "beforePayload": "Закуски на тусовке",
+    "afterPayload": "Закуски, которые невозможно съесть тихо на вписке",
+    "beforeDigest": "a6742c29933a8ba263ab85d995fdf2d0622785e44ff328f44f1c593d4edbd1f4",
+    "afterDigest": "e1739d2ab474c777cb1c5cf8ac0506218de5da3176e72f8612ae1532eb42f49e",
+    "samplePromptDigest": "8f6dd37daac8b9abce9da1931cac392e75245ed803f27a97a4e44d49d006c1ff",
+    "oldPrompt": "Закуски на тусовке",
+    "newPrompt": "Закуски, которые невозможно съесть тихо на вписке",
+    "baselineScore": 6.6,
+    "baselineDecision": "revise",
+    "baselineReason": "Список обычных закусок тривиален; добавить один конкретный смешной конфликт, аукцион останется ясным.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://www.jackboxgames.com/games/quiplash",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Конкретный смешной список еды и реальная проверка вариантов (хруст, упаковка). Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Конкретный смешной список еды и реальная проверка вариантов (хруст, упаковка).",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "ordinary:ranking:party:29461b0863053f825d52",
+    "inventoryId": "ordinary:ranking:party:29461b0863053f825d52",
+    "sampleIndex": 85,
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Насколько бесит выбирать фильм часами?",
+    "after": "Насколько бесит друг, который час выбирает фильм, а засыпает на заставке?",
+    "beforePayload": "Насколько бесит выбирать фильм часами?",
+    "afterPayload": "Насколько бесит друг, который час выбирает фильм, а засыпает на заставке?",
+    "beforeDigest": "29461b0863053f825d52ed4bc72e5d339b53bbaf11c74adfe8b950343bbe087b",
+    "afterDigest": "2bb7792fcbda735c91e5b04ef9e00d4dea31705cc259496bface32ed3ef094a8",
+    "samplePromptDigest": "41af3efe9f1b5b9b80abe533c8aec6fa4fa553981db859df0d4a1eb3d2b7b321",
+    "oldPrompt": "Насколько бесит выбирать фильм часами?",
+    "newPrompt": "Насколько бесит друг, который час выбирает фильм, а засыпает на заставке?",
+    "baselineScore": 7.6,
+    "baselineDecision": "revise",
+    "baselineReason": "Узнаваемо, но почти все одинаково раздражены; добавить невозможный выбор фильма.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://www.wavelength.zone/about",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Одно конкретное раздражающее поведение, рейтинг различается по компании. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Одно конкретное раздражающее поведение, рейтинг различается по компании.",
+    "editorialStatus": "proposed-await-independent-review"
+  },
+  {
+    "id": "b18-st-032",
+    "inventoryId": "constructor:b18-st-032",
+    "sampleIndex": 92,
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "adultJealousy"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Бывшие делят абонемент в танцевальную студию."
+    },
+    "after": {
+      "prompt": "Ты пришёл на танцы с новым крашем, а в пару тебе поставили бывшего. Что дальше?"
+    },
+    "beforePayload": {
+      "id": "b18-st-032",
+      "game": "story",
+      "prompt": "Бывшие делят абонемент в танцевальную студию.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b18-st-032",
+      "game": "story",
+      "prompt": "Ты пришёл на танцы с новым крашем, а в пару тебе поставили бывшего. Что дальше?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "7ecfdecf17fcb484232ea44ef4dbe066bd6453e9d2dcf9224bd66102e9ba59bf",
+    "afterDigest": "3222f3a2d697d740073b7841afb0aa59b1a1bf94b97774c29b13ca420240bc14",
+    "samplePromptDigest": "44ef286ea2fa5f85c48087e49ba2e34bc04a8809d4f86542252b1f7ee744dfb6",
+    "oldPrompt": "Бывшие делят абонемент в танцевальную студию.",
+    "newPrompt": "Ты пришёл на танцы с новым крашем, а в пару тебе поставили бывшего. Что дальше?",
+    "baselineScore": 6.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Бывшие делят абонемент, но ревности и развития нет; одна статичная ситуация.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Чёткий взрослый неловкий любовный конфликт, продолжение сочиняет игрок. Источники формы и контекста; вопрос оригинальный. Сторонние медиа и банки не используются; не заявляем просмотры исходных роликов или общероссийскую популярность."
+    },
+    "reason": "Чёткий взрослый неловкий любовный конфликт, продолжение сочиняет игрок.",
+    "editorialStatus": "proposed-await-independent-review"
+  }
+]

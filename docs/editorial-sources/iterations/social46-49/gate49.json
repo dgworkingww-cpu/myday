@@ -1,0 +1,1750 @@
+[
+  {
+    "id": "b07-tr-034",
+    "inventoryId": "constructor:b07-tr-034",
+    "sampleIndex": 2,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Какой комплимент крашу звучит как объявление о продаже машины?"
+    },
+    "after": {
+      "prompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?"
+    },
+    "beforePayload": {
+      "id": "b07-tr-034",
+      "game": "truth",
+      "prompt": "Какой комплимент крашу звучит как объявление о продаже машины?",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b07-tr-034",
+      "game": "truth",
+      "prompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "c8f02534cfbb53dec34d85c4e61b12b5c5997df96fa97165470003d20d0d4f80",
+    "afterDigest": "aef7c00358394ed21ce988e532f4e2f8799686c12c08e61f3cf1d11bee8d75d5",
+    "samplePromptDigest": "61fb3e188ea9d38a077b9479f90f5a7e586843e09ff474f9e3efc17055038cf0",
+    "oldPrompt": "Какой комплимент крашу звучит как объявление о продаже машины?",
+    "newPrompt": "Какой твой комплимент крашу был настолько пошлым, что пришлось притвориться, будто это цитата?",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Гипотетический комплимент, а не признание правды; дать конкретную историю неудачного подката.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Конкретное взрослое признание о неловком флирте, не задание выдумать; если такого опыта нет, предусмотрен пропуск.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.45,
+    "weightedScore": 8.45,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Конкретное взрослое признание о неловком флирте, не задание выдумать; если такого опыта нет, предусмотрен пропуск.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "61fb3e188ea9d38a077b9479f90f5a7e586843e09ff474f9e3efc17055038cf0"
+  },
+  {
+    "id": "b09-da-016",
+    "inventoryId": "constructor:b09-da-016",
+    "sampleIndex": 7,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол."
+    },
+    "after": {
+      "prompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов."
+    },
+    "beforePayload": {
+      "id": "b09-da-016",
+      "game": "dare",
+      "prompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-da-016",
+      "game": "dare",
+      "prompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "c6da5a3ae53ee8838d6bad396e0f98cfe8090c402e343e5151d81daa6862ce24",
+    "afterDigest": "47afb24bf7c005d518ba3ef9e2faf95e9e2596237b92494053c1b7077c77a480",
+    "samplePromptDigest": "faa1aaea65ab08b23133e9cd23f1e84cef342bfcf8d277b88cdc3fa25a13adf3",
+    "oldPrompt": "Сыграй без контакта вымышленного ловеласа, который на свидании зацепился манжетой за стол.",
+    "newPrompt": "На вымышленном свидании объясни, почему принёс пачку из ста презервативов.",
+    "baselineScore": 6.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Манжета на столе нейтральная; «без контакта вымышленного ловеласа» искусственно, недостаточно adult.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Одна яркая вымышленная импровизация в нелепом взрослом свидании, без настоящего реквизита или контакта; иной сюжет, чем реклама/подарок.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 9.15,
+    "weightedScore": 9.15,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Одна яркая вымышленная импровизация в нелепом взрослом свидании, без настоящего реквизита или контакта; иной сюжет, чем реклама/подарок.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "faa1aaea65ab08b23133e9cd23f1e84cef342bfcf8d277b88cdc3fa25a13adf3"
+  },
+  {
+    "id": "b09-da-012",
+    "inventoryId": "constructor:b09-da-012",
+    "sampleIndex": 8,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок."
+    },
+    "after": {
+      "prompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi."
+    },
+    "beforePayload": {
+      "id": "b09-da-012",
+      "game": "dare",
+      "prompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-da-012",
+      "game": "dare",
+      "prompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi.",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "10e3c85b43f8a93f19ff42bc693fa0374d720077e6400d3de07d158a3e247c6b",
+    "afterDigest": "bc50ee31b17b119caea601836ecfd75b1be9fd910227653e81d9bf4547d43aae",
+    "samplePromptDigest": "3f52c714078ac73f9bc8a66e6753f0c0268e6650b4f24d58402fb2a22aee67d6",
+    "oldPrompt": "Озвучь приглашение на свидание от воображаемого кота, который вместо букета принёс носок.",
+    "newPrompt": "Признайся воображаемому крашу в симпатии, будто диктуешь пароль от Wi-Fi.",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Гипотетический говорящий кот/носок случайно соединены; тайная симпатия не показана.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Понятный контраст признания и скучной диктовки пароля, не требует писать реальному человеку, совпадает с флиртом/тайной симпатией.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.95,
+    "weightedScore": 8.95,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Понятный контраст признания и скучной диктовки пароля, не требует писать реальному человеку, совпадает с флиртом/тайной симпатией.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "3f52c714078ac73f9bc8a66e6753f0c0268e6650b4f24d58402fb2a22aee67d6"
+  },
+  {
+    "id": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+    "inventoryId": "ordinary:lie:spicy:2e8dd821abb29c6dc65e",
+    "sampleIndex": 16,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Три самых стыдных голосовухи после вечеринки.",
+    "after": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "beforePayload": "Три самых стыдных голосовухи после вечеринки.",
+    "afterPayload": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "beforeDigest": "2e8dd821abb29c6dc65e3db72ae9216452bca3a3e3ac4b4f96a27d1fbcb3bd49",
+    "afterDigest": "97e3589b1fb4246ec9bba9e9af0b502fdbac0c5f736f3d15d4735bfa7e42ea71",
+    "samplePromptDigest": "bf5f91277cc8a358ec3b3a17926bcc5dfecde2915f28ef6a546b766eb1981755",
+    "oldPrompt": "Три самых стыдных голосовухи после вечеринки.",
+    "newPrompt": "Две двусмысленные голосовухи после тусовки, которые ты реально отправил, и одна выдумка. Без имён.",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Три стыдных голосовухи без указания какая выдумана; 18+ слабо различается.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Две настоящие двусмысленные реплики и одна ложь; явно без имён, не предъявлять запись, взрослый контекст.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.95,
+    "weightedScore": 8.95,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Две настоящие двусмысленные реплики и одна ложь; явно без имён, не предъявлять запись, взрослый контекст.",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "availability": "active"
+    },
+    "promptDigest": "bf5f91277cc8a358ec3b3a17926bcc5dfecde2915f28ef6a546b766eb1981755"
+  },
+  {
+    "id": "ordinary:five:memes:37d2441c09b95180e879",
+    "inventoryId": "ordinary:five:memes:37d2441c09b95180e879",
+    "sampleIndex": 25,
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Три причины, почему тебя засыпали мемами.",
+    "after": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "beforePayload": "Три причины, почему тебя засыпали мемами.",
+    "afterPayload": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "beforeDigest": "37d2441c09b95180e87941ff3f6337092e9cb1587405ca0943d841357b1f608c",
+    "afterDigest": "5c90b2bea70c92b5b184f0bf426890a6f55ee4224aa72a6b80351a6b8ef715a5",
+    "samplePromptDigest": "e2b2b5eff744e2700eb6c3daf839b26d985dae59d055980c8cdaef6aef36c8d7",
+    "oldPrompt": "Три причины, почему тебя засыпали мемами.",
+    "newPrompt": "Назови три вещи, которые после «Ремонта с Зусом» придётся выкинуть.",
+    "baselineScore": 6.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Три причины получить мемы — слишком общее, нет конкретного смешного сюжета и источник не нужен.",
+    "sourceVerification": {
+      "status": "verified-current-meme",
+      "checkedDate": "2026-12-24",
+      "references": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026"
+      ],
+      "note": "Opened source exact lines282–288, confident repair advice contrasted with unsuccessful DIY; no external clip imported."
+    },
+    "reason": "BA Q3 #24 точно подтверждает неудачные попытки ремонта; даже без сложных знаний легко быстро назвать три предмета. Никакого копирования видео.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 9.15,
+    "weightedScore": 9.15,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "BA Q3 #24 точно подтверждает неудачные попытки ремонта; даже без сложных знаний легко быстро назвать три предмета. Никакого копирования видео.",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "promptDigest": "e2b2b5eff744e2700eb6c3daf839b26d985dae59d055980c8cdaef6aef36c8d7"
+  },
+  {
+    "id": "b08-fi-017",
+    "inventoryId": "constructor:b08-fi-017",
+    "sampleIndex": 27,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Три признака тайной переписки, выдающей роман на стороне."
+    },
+    "after": {
+      "prompt": "Назови три сообщения, которые выдадут измену."
+    },
+    "beforePayload": {
+      "id": "b08-fi-017",
+      "game": "five",
+      "prompt": "Три признака тайной переписки, выдающей роман на стороне.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b08-fi-017",
+      "game": "five",
+      "prompt": "Назови три сообщения, которые выдадут измену.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8df410a27f1f5464858d534de458b73741060dd6afcee86804acbc4f306b3c64",
+    "afterDigest": "84b0e5f1ad8377d9cdb72e5fb2d49adc39aa8e4a94c896e68a2907ae76126840",
+    "samplePromptDigest": "0a18f38f099af3e522d68f4ae36805dc956adfdcb2bcc51481d0c235cee60109",
+    "oldPrompt": "Три признака тайной переписки, выдающей роман на стороне.",
+    "newPrompt": "Назови три сообщения, которые выдадут измену.",
+    "baselineScore": 7.7,
+    "baselineDecision": "revise",
+    "baselineReason": "Три признака тайной переписки требуют сложной формулировки в 5 секунд; упростить до трёх сообщений/реплик.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Три предполагаемые реплики в переписке, точная связь с изменой, быстрый понятный ответ. Не требует читать реальный чужой чат.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.55,
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Три предполагаемые реплики в переписке, точная связь с изменой, быстрый понятный ответ. Не требует читать реальный чужой чат.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "0a18f38f099af3e522d68f4ae36805dc956adfdcb2bcc51481d0c235cee60109"
+  },
+  {
+    "id": "b12-ch-009",
+    "inventoryId": "constructor:b12-ch-009",
+    "sampleIndex": 33,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Застывшее селфи"
+    },
+    "after": {
+      "prompt": "Селфи снизу"
+    },
+    "beforePayload": {
+      "id": "b12-ch-009",
+      "game": "charades",
+      "prompt": "Застывшее селфи",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b12-ch-009",
+      "game": "charades",
+      "prompt": "Селфи снизу",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "968cea8671c83980e5ef7ce41f03b048d0e8df7031faa56723ca0d541b73badd",
+    "afterDigest": "d1acffec737cc616cd031018c2ea2d44e8aa475176d233c1edf9abe920d41f2a",
+    "samplePromptDigest": "111c80bacb682584c23cf30e6c1d8d9811225ee6e4ac4661a98b0415948fb8a6",
+    "oldPrompt": "Застывшее селфи",
+    "newPrompt": "Селфи снизу",
+    "baselineScore": 6.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Селфи понятно, застывание может означать замерший телефон, но кринж не показан.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Два слова, неудачный ракурс показывается жестом без реального телефона. Отличается от позы на паспорт, конкретный кринж.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.55,
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Два слова, неудачный ракурс показывается жестом без реального телефона. Отличается от позы на паспорт, конкретный кринж.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "111c80bacb682584c23cf30e6c1d8d9811225ee6e4ac4661a98b0415948fb8a6"
+  },
+  {
+    "id": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+    "inventoryId": "ordinary:alias:memes:c7f5a2b5724a98a1862b",
+    "sampleIndex": 35,
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": {
+      "word": "Спидран",
+      "forbidden": [
+        "скорость",
+        "игра",
+        "рекорд"
+      ]
+    },
+    "after": {
+      "word": "Сырный Михаил",
+      "forbidden": [
+        "сосед",
+        "ловушка",
+        "дверь"
+      ]
+    },
+    "beforePayload": {
+      "word": "Спидран",
+      "forbidden": [
+        "скорость",
+        "игра",
+        "рекорд"
+      ]
+    },
+    "afterPayload": {
+      "word": "Сырный Михаил",
+      "forbidden": [
+        "сосед",
+        "ловушка",
+        "дверь"
+      ]
+    },
+    "beforeDigest": "c7f5a2b5724a98a1862b2190ae89a47e119447faf5c902fe9196dc73dd2eaa3b",
+    "afterDigest": "9817e820164735dcfa9e5afe49a3108543ea251b9848a74f45232597ae1e395a",
+    "samplePromptDigest": "2e5c98eef855cc21b8e55a6916c0cfe713fba7a9a944903a157f0d69f31ff22c",
+    "oldPrompt": "Спидран",
+    "newPrompt": "Сырный Михаил",
+    "baselineScore": 6.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Спидран термин, не конкретный мем; табу нормальные, категорию сменить.",
+    "sourceVerification": {
+      "status": "verified-current-meme",
+      "checkedDate": "2026-12-24",
+      "references": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026"
+      ],
+      "note": "Opened source exact lines289–297, Scottish blogger Tony, Cheesy Michael, eggs and door trap; not claim universally known in Dec."
+    },
+    "reason": "BA Q3 #25 подтверждает точное имя и ритуал. Запреты закрывают часть очевидных подсказок, остаются яйцо, ручка, Тони/Шотландия, невидимый персонаж. Не заявляется самый популярный мем декабря. Формат для мемной компании.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "score": 8.65,
+    "weightedScore": 8.65,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "BA Q3 #25 подтверждает точное имя и ритуал. Запреты закрывают часть очевидных подсказок, остаются яйцо, ручка, Тони/Шотландия, невидимый персонаж. Не заявляется самый популярный мем декабря. Формат для мемной компании.",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "availability": "active"
+    },
+    "promptDigest": "2e5c98eef855cc21b8e55a6916c0cfe713fba7a9a944903a157f0d69f31ff22c"
+  },
+  {
+    "id": "b02-al-004",
+    "inventoryId": "constructor:b02-al-004",
+    "sampleIndex": 38,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "secrets"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Алиби",
+      "forbidden": [
+        "оправдание",
+        "свидетель",
+        "легенда"
+      ]
+    },
+    "after": {
+      "prompt": "Двойной агент",
+      "forbidden": [
+        "шпион",
+        "разведка",
+        "предатель"
+      ]
+    },
+    "beforePayload": {
+      "id": "b02-al-004",
+      "game": "alias",
+      "prompt": "Алиби",
+      "topics": [
+        "betrayal",
+        "secrets"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "оправдание",
+        "свидетель",
+        "легенда"
+      ]
+    },
+    "afterPayload": {
+      "id": "b02-al-004",
+      "game": "alias",
+      "prompt": "Двойной агент",
+      "topics": [
+        "betrayal",
+        "secrets"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "шпион",
+        "разведка",
+        "предатель"
+      ]
+    },
+    "beforeDigest": "a8b3ba61d4235d6fe508b672d8025db3f6ac7324c1bc78e76ae794c3bdab495b",
+    "afterDigest": "5defc676cf3a5fe77e0de3849a21ece3095aad1f4bc6d79a94c865efb63eb0ab",
+    "samplePromptDigest": "d8caaf039d738c9e40ef31edbe7552bfeafb5a8d563fd5a4b4a679adb3985049",
+    "oldPrompt": "Алиби",
+    "newPrompt": "Двойной агент",
+    "baselineScore": 7.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Алиби узнаваемо, но предательство не обязательно, secrecy точна; слабый эмоциональный триггер.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Ясный тип скрытой лояльности, естественная табу-пара, остаются способы через работу на обе стороны и тайну.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.4,
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Ясный тип скрытой лояльности, естественная табу-пара, остаются способы через работу на обе стороны и тайну.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "d8caaf039d738c9e40ef31edbe7552bfeafb5a8d563fd5a4b4a679adb3985049"
+  },
+  {
+    "id": "b09-al-009",
+    "inventoryId": "constructor:b09-al-009",
+    "sampleIndex": 39,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Складчина",
+      "forbidden": [
+        "деньги",
+        "вместе",
+        "покупка"
+      ]
+    },
+    "after": {
+      "prompt": "Халявщик",
+      "forbidden": [
+        "бесплатно",
+        "платить",
+        "друзья"
+      ]
+    },
+    "beforePayload": {
+      "id": "b09-al-009",
+      "game": "alias",
+      "prompt": "Складчина",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "деньги",
+        "вместе",
+        "покупка"
+      ]
+    },
+    "afterPayload": {
+      "id": "b09-al-009",
+      "game": "alias",
+      "prompt": "Халявщик",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "бесплатно",
+        "платить",
+        "друзья"
+      ]
+    },
+    "beforeDigest": "3fb95cf5a0b6688bc6f31f20b5263f9158fafc49334fae94aa4c27a1e90de790",
+    "afterDigest": "7658d75ad194d4e32b31b6042aaa8d70ebbf07607da186e57e0b9beb46e203b1",
+    "samplePromptDigest": "325ede78b17af1904bc37e8ac7cb159a305e8766e99e54cd450dcb4f557e243b",
+    "oldPrompt": "Складчина",
+    "newPrompt": "Халявщик",
+    "baselineScore": 7.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Складчина может быть про друзей, но обычное слово, humor не обеспечен.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Узнаваемый тип дружеского халявщика, смешно объяснять через вечное отсутствие денег и угощения.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.8,
+    "weightedScore": 8.8,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Узнаваемый тип дружеского халявщика, смешно объяснять через вечное отсутствие денег и угощения.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "325ede78b17af1904bc37e8ac7cb159a305e8766e99e54cd450dcb4f557e243b"
+  },
+  {
+    "id": "b10-sp-004",
+    "inventoryId": "constructor:b10-sp-004",
+    "sampleIndex": 44,
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Университетская столовая",
+      "roles": [
+        "Повар",
+        "Кассир",
+        "Студент",
+        "Буфетчик",
+        "Уборщик",
+        "Заведующий"
+      ]
+    },
+    "after": {
+      "prompt": "Аудитория пересдачи",
+      "roles": [
+        "Преподаватель",
+        "Студент-прогульщик",
+        "Секретарь кафедры",
+        "Староста",
+        "Студент-отличник",
+        "Дежурный в коридоре"
+      ]
+    },
+    "beforePayload": {
+      "id": "b10-sp-004",
+      "game": "spy",
+      "prompt": "Университетская столовая",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Повар",
+        "Кассир",
+        "Студент",
+        "Буфетчик",
+        "Уборщик",
+        "Заведующий"
+      ]
+    },
+    "afterPayload": {
+      "id": "b10-sp-004",
+      "game": "spy",
+      "prompt": "Аудитория пересдачи",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Преподаватель",
+        "Студент-прогульщик",
+        "Секретарь кафедры",
+        "Староста",
+        "Студент-отличник",
+        "Дежурный в коридоре"
+      ]
+    },
+    "beforeDigest": "1d03d1109d01b1a7f21d78d86fba3551444ed130b535d7a9958366794eb40462",
+    "afterDigest": "67e4aa9c279c456aca0b77c74bb0c5c0c8b0fd6e30329c71767941277d007c23",
+    "samplePromptDigest": "9adaf3b933ed707fb084ed545f8aaaf8263ad54d0c63a56d09dd475961759437",
+    "oldPrompt": "Университетская столовая",
+    "newPrompt": "Аудитория пересдачи",
+    "baselineScore": 7.45,
+    "baselineDecision": "revise",
+    "baselineReason": "Столовая точная студентам, но ничего кринжового в локации и роли повара/буфетчика похожи.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Студенческая пересдача вызывает конкретный узнаваемый конфликт. Роли преподавателя, учащихся, старосты, секретаря и дежурного имеют разные задачи; последнему можно обсуждать ожидание в коридоре.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "score": 8.85,
+    "weightedScore": 8.85,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Студенческая пересдача вызывает конкретный узнаваемый конфликт. Роли преподавателя, учащихся, старосты, секретаря и дежурного имеют разные задачи; последнему можно обсуждать ожидание в коридоре.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "9adaf3b933ed707fb084ed545f8aaaf8263ad54d0c63a56d09dd475961759437"
+  },
+  {
+    "id": "b15-fl-034",
+    "inventoryId": "constructor:b15-fl-034",
+    "sampleIndex": 47,
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ."
+    },
+    "after": {
+      "prompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй."
+    },
+    "beforePayload": {
+      "id": "b15-fl-034",
+      "game": "flag",
+      "prompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 3,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "editorial": {
+        "emotional": 3,
+        "category": 4,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 4,
+        "clarity": 4,
+        "replay": 4
+      },
+      "editorialScore": 8.1
+    },
+    "afterPayload": {
+      "id": "b15-fl-034",
+      "game": "flag",
+      "prompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 3,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "editorial": {
+        "emotional": 3,
+        "category": 4,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 4,
+        "clarity": 4,
+        "replay": 4
+      },
+      "editorialScore": 8.1
+    },
+    "beforeDigest": "0e70a7c517d822b3a18917bfb3530f60f2726886807e2d5f1b145769c06a9ee6",
+    "afterDigest": "485cbc615f7c21bad01a75a5d8796b37e3b1a8fc6e4cbf60d654244c61439bb7",
+    "samplePromptDigest": "fe5f5fe5346a428b8931aaee4f3e52b57ce9dfd75a089975f4b4da37c6f8ee9d",
+    "oldPrompt": "Предлагает оплатить такси человеку после свидания, но спокойно принимает отказ.",
+    "newPrompt": "После свидания присылает скрин расходов и пишет, что за такси теперь положен второй поцелуй.",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Уважительное принятие отказа — green flag, а тема adultRedFlags; не подменять оценку тегом.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Отличительный красный флаг: финансовый счёт превращается в требование поцелуя. Не тот же сюжет, что странный чек за такси или счёт за десерт; моральный конфликт давления, не призыв целоваться.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 9.0,
+    "weightedScore": 9.0,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Отличительный красный флаг: финансовый счёт превращается в требование поцелуя. Не тот же сюжет, что странный чек за такси или счёт за десерт; моральный конфликт давления, не призыв целоваться.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "fe5f5fe5346a428b8931aaee4f3e52b57ce9dfd75a089975f4b4da37c6f8ee9d"
+  },
+  {
+    "id": "b15-sy-040",
+    "inventoryId": "constructor:b15-sy-040",
+    "sampleIndex": 52,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "awkwardConfession",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+      "choices": [
+        "Дверной звонок",
+        "Чих героя",
+        "Оповещение об обновлении"
+      ]
+    },
+    "after": {
+      "prompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+      "choices": [
+        "Ваш заказ из секс-шопа готов",
+        "Отмени бронь, я передумал",
+        "Кому принадлежат эти трусы?"
+      ]
+    },
+    "beforePayload": {
+      "id": "b15-sy-040",
+      "game": "sync",
+      "prompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Дверной звонок",
+        "Чих героя",
+        "Оповещение об обновлении"
+      ]
+    },
+    "afterPayload": {
+      "id": "b15-sy-040",
+      "game": "sync",
+      "prompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "intimateSecrets"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Ваш заказ из секс-шопа готов",
+        "Отмени бронь, я передумал",
+        "Кому принадлежат эти трусы?"
+      ]
+    },
+    "beforeDigest": "b3df6804423c7adfaa390bca2ba868ba0b5c5d03699aa72f50ffd8f156461614",
+    "afterDigest": "4dc9828f918e4535451b7b3a81a669e5de6c11dc2e602cdb32b87a8ee8f77b54",
+    "samplePromptDigest": "51a4c8275081da3d5284c7aec16a7312463d5ae6c485bcfce9b1f7412995d556",
+    "oldPrompt": "Какое событие смешнее всего прервёт на экране пафосное признание?",
+    "newPrompt": "Краш читает твоё откровенное признание, а колонка озвучивает уведомление. Какое хуже?",
+    "baselineScore": 7.0,
+    "baselineDecision": "revise",
+    "baselineReason": "Пафосное экранное признание не интимный секрет, варианты случайные и нейтральные.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Три ясно различимые взрослые неловкие уведомления, разумно сравнивать. Выдуманный голосовой сценарий без чтения реальных секретов.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 9.05,
+    "weightedScore": 9.05,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Три ясно различимые взрослые неловкие уведомления, разумно сравнивать. Выдуманный голосовой сценарий без чтения реальных секретов.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "51a4c8275081da3d5284c7aec16a7312463d5ae6c485bcfce9b1f7412995d556"
+  },
+  {
+    "id": "b11-im-034",
+    "inventoryId": "constructor:b11-im-034",
+    "sampleIndex": 62,
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "adult": true,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Неловкая витрина",
+      "pair": [
+        "Секс-шоп",
+        "Магазин белья"
+      ]
+    },
+    "after": {
+      "prompt": "Интимная покупка",
+      "pair": [
+        "Вибратор",
+        "Массажёр"
+      ]
+    },
+    "beforePayload": {
+      "id": "b11-im-034",
+      "game": "imposter",
+      "prompt": "Неловкая витрина",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Секс-шоп",
+        "Магазин белья"
+      ]
+    },
+    "afterPayload": {
+      "id": "b11-im-034",
+      "game": "imposter",
+      "prompt": "Интимная покупка",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Вибратор",
+        "Массажёр"
+      ]
+    },
+    "beforeDigest": "2b6133b0101aeecae04695392798d7ba2b09dcbe7e3013c4ef9ee6a0b4583e9b",
+    "afterDigest": "42b6e7d7c981c3dccfab4ae08986e2700f2af6707a63c88d84846e4e17083620",
+    "samplePromptDigest": "65ce458cb1b303c24af7f0a17953870ef835d2ad6e20b0462bb533883f47d4d1",
+    "oldPrompt": "Неловкая витрина",
+    "newPrompt": "Интимная покупка",
+    "baselineScore": 7.75,
+    "baselineDecision": "revise",
+    "baselineReason": "Пара хороша изолированно, но уже активна в ordinary spicy как «Секс-шоп / Магазин белья»; повтор между выдачами. Нужна отличимая пара, не увеличивать объём.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Два близких предмета отличаются назначением; ведущий сможет давать правдоподобные намёки. Другие интимные пары в базе не повторяют эту пару. Возрастной opt-in, без графики.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "score": 8.7,
+    "weightedScore": 8.7,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Два близких предмета отличаются назначением; ведущий сможет давать правдоподобные намёки. Другие интимные пары в базе не повторяют эту пару. Возрастной opt-in, без графики.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "65ce458cb1b303c24af7f0a17953870ef835d2ad6e20b0462bb533883f47d4d1"
+  },
+  {
+    "id": "b06-im-002",
+    "inventoryId": "constructor:b06-im-002",
+    "sampleIndex": 64,
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Офисный запас",
+      "pair": [
+        "Скотч",
+        "Степлер"
+      ]
+    },
+    "after": {
+      "prompt": "Офисная отмазка",
+      "pair": [
+        "Пробка",
+        "Проспал"
+      ]
+    },
+    "beforePayload": {
+      "id": "b06-im-002",
+      "game": "imposter",
+      "prompt": "Офисный запас",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Скотч",
+        "Степлер"
+      ]
+    },
+    "afterPayload": {
+      "id": "b06-im-002",
+      "game": "imposter",
+      "prompt": "Офисная отмазка",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Пробка",
+        "Проспал"
+      ]
+    },
+    "beforeDigest": "051584aa49571215353be21b05db185b4620e95083031e2431592c3eed5fe3ff",
+    "afterDigest": "677cc47ccd0116961f651a5c0c7cb11ebf11f8e7fc3f90bb0c3f50fa3fc14eae",
+    "samplePromptDigest": "39de3489e62b1df1fd0cc9452f45149f2ff72e04384f6d082540d7f58342cc6b",
+    "oldPrompt": "Офисный запас",
+    "newPrompt": "Офисная отмазка",
+    "baselineScore": 7.3,
+    "baselineDecision": "revise",
+    "baselineReason": "Скотч/степлер обычные предметы, office точна, юмора нет, возможна механика без смеха.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Две близкие рефлекторные офисные отмазки, общие улики и чёткие отличия; смешная ситуация возможна.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.55,
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Две близкие рефлекторные офисные отмазки, общие улики и чёткие отличия; смешная ситуация возможна.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "39de3489e62b1df1fd0cc9452f45149f2ff72e04384f6d082540d7f58342cc6b"
+  },
+  {
+    "id": "b11-ph-016",
+    "inventoryId": "constructor:b11-ph-016",
+    "sampleIndex": 69,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Игровая фишка переходит к чужой команде."
+    },
+    "after": {
+      "prompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась."
+    },
+    "beforePayload": {
+      "id": "b11-ph-016",
+      "game": "phone",
+      "prompt": "Игровая фишка переходит к чужой команде.",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "afterPayload": {
+      "id": "b11-ph-016",
+      "game": "phone",
+      "prompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась.",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "beforeDigest": "cec7cf86931bd41d93805b5a8e87124b09d6b4b72b12771a7db379f1b709a1bb",
+    "afterDigest": "70cdb2f71b6cd62144b761754356ae4e43935f40da064077e09231d56369625c",
+    "samplePromptDigest": "c4fb6e2bbab12398d93f6c99a99fe01c23acab83b6ad219c775308f6636573dc",
+    "oldPrompt": "Игровая фишка переходит к чужой команде.",
+    "newPrompt": "Футболист протягивает сопернику кубок, пока его команда отвернулась.",
+    "baselineScore": 5.8,
+    "baselineDecision": "revise",
+    "baselineReason": "Игровая фишка и чужая команда не передают предательство визуально; нужен сюжет/персонаж.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Предательство видно через противоположные команды, мяч и кубок; достаточно конкретно для рисунка и последующего смешного описания.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 8
+    },
+    "score": 8.6,
+    "weightedScore": 8.6,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Предательство видно через противоположные команды, мяч и кубок; достаточно конкретно для рисунка и последующего смешного описания.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "c4fb6e2bbab12398d93f6c99a99fe01c23acab83b6ad219c775308f6636573dc"
+  },
+  {
+    "id": "b11-wr-003",
+    "inventoryId": "constructor:b11-wr-003",
+    "sampleIndex": 73,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Local constructor selector; online bank untouched.",
+    "before": {
+      "prompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+      "answer": "Капот"
+    },
+    "after": {
+      "prompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+      "answer": "Капот"
+    },
+    "beforePayload": {
+      "id": "b11-wr-003",
+      "game": "wrong",
+      "prompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Капот"
+    },
+    "afterPayload": {
+      "id": "b11-wr-003",
+      "game": "wrong",
+      "prompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Капот"
+    },
+    "beforeDigest": "5a42a0063c19f83b3535580d5fd7b9b9403e91ef026a958cdb864aed2ac629c0",
+    "afterDigest": "47350509161d4f12c50d0835787e06df28eddfd0c1d857acb6adfacc96cfdea9",
+    "samplePromptDigest": "b1f5feb2e0273c7d2ed0a89a0daa7f84810297b8959573b45adb894a675f5c70",
+    "oldPrompt": "Как называется крышка, под которой обычно находится двигатель легкового автомобиля?",
+    "newPrompt": "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?",
+    "baselineScore": 7.35,
+    "baselineDecision": "revise",
+    "baselineReason": "Капот очевидный ответ, auto точна, stupid отсутствует; смешную ситуацию добавить.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Капот против багажника — однозначный автомобильный рефлекс и короткий нелепый контекст, нет готовой ложной альтернативы.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.45,
+    "weightedScore": 8.45,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Капот против багажника — однозначный автомобильный рефлекс и короткий нелепый контекст, нет готовой ложной альтернативы.",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active"
+    },
+    "promptDigest": "b1f5feb2e0273c7d2ed0a89a0daa7f84810297b8959573b45adb894a675f5c70"
+  },
+  {
+    "id": "ordinary:auction:party:a6742c29933a8ba263ab",
+    "inventoryId": "ordinary:auction:party:a6742c29933a8ba263ab",
+    "sampleIndex": 75,
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V49 audit105 author proposal, no self-approval",
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Закуски на тусовке",
+    "after": "Закуски, которые невозможно съесть тихо на вписке",
+    "beforePayload": "Закуски на тусовке",
+    "afterPayload": "Закуски, которые невозможно съесть тихо на вписке",
+    "beforeDigest": "a6742c29933a8ba263ab85d995fdf2d0622785e44ff328f44f1c593d4edbd1f4",
+    "afterDigest": "e1739d2ab474c777cb1c5cf8ac0506218de5da3176e72f8612ae1532eb42f49e",
+    "samplePromptDigest": "8f6dd37daac8b9abce9da1931cac392e75245ed803f27a97a4e44d49d006c1ff",
+    "oldPrompt": "Закуски на тусовке",
+    "newPrompt": "Закуски, которые невозможно съесть тихо на вписке",
+    "baselineScore": 6.6,
+    "baselineDecision": "revise",
+    "baselineReason": "Список обычных закусок тривиален; добавить один конкретный смешной конфликт, аукцион останется ясным.",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original hypothetical/party prompt; no claim of actual trend or footage. Mechanical suitability reviewed against actual game; competitor links are inspiration, not evidence of this prompt."
+    },
+    "reason": "Понятный аукцион хрустящих закусок/упаковок, множество проверяемых ответов и конкретная шумная вечеринка.",
+    "editorialStatus": "proposed-await-independent-review",
+    "scores": {
+      "reaction": 9,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.95,
+    "weightedScore": 8.95,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewedAt": "2026-12-24",
+    "reviewReason": "Понятный аукцион хрустящих закусок/упаковок, множество проверяемых ответов и конкретная шумная вечеринка.",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "availability": "active"
+    },
+    "promptDigest": "8f6dd37daac8b9abce9da1931cac392e75245ed803f27a97a4e44d49d006c1ff"
+  }
+]

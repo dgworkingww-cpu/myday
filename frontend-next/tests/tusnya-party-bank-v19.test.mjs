@@ -1,3 +1,4 @@
+import {partyChangesV20} from "../src/games/editorial-party-v20.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,8 @@ import {trendingDeck,imposterGroups} from '../src/games/trending-data.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const actual=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const current20=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const actual=(g,m)=>current20(g,m).map(card=>partyChangesV20.find(r=>r.game===g&&(r.mood===m||m==='mix'&&['party','memes','smart'].includes(r.mood))&&key(r.after)===key(card))?.before??card);
 const reviewed=[{"game": "who", "mood": "party", "before": "Кто займёт лучшее место, пока все разуваются?", "after": "Кто на общем фото попросит переснять, пока остальные выглядят как заложники?", "index": 37}, {"game": "who", "mood": "smart", "before": "Кто объяснит сложное, а потом споткнётся на простом?", "after": "Кто соберёт компьютер с нуля, а потом забудет вставить вилку в розетку?", "index": 10}, {"game": "spy", "mood": "smart", "before": ["Лаборатория безумного учёного", "Учёный", "Лаборант", "Подопытный", "Уборщик", "Стажёр", "Наблюдатель"], "after": ["Мастерская ремонта роботов", "Инженер", "Механик", "Программист", "Приёмщик", "Клиент", "Тестировщик"], "index": 8}, {"game": "spy", "mood": "holiday", "before": ["ТЦ в новогоднюю ночь", "Охранник", "Уборщик", "Продавец", "Покупатель", "Курьер", "Администратор"], "after": ["Магазин подарков 31 декабря", "Продавец", "Кассир", "Покупатель", "Охранник", "Упаковщик", "Управляющий"], "index": 10}, {"game": "flag", "mood": "spicy", "before": "Рассказывает общим друзьям про нюансы вашей интимной жизни без спроса.", "after": "После секса устраивает обсуждение, что получилось, как будто это разбор матча.", "index": 3}, {"game": "sync", "mood": "holiday", "before": {"prompt": "На корпоративе можно заказать один хит из 2016-го. Что выбираем?", "choices": ["Тот, который пели все", "Тот, который стыдно любить", "Тот, под который танцевали"]}, "after": {"prompt": "Что закончится первым за новогодним столом?", "choices": ["Мандарины", "Шутки про прошлый год", "Терпение хозяина"]}, "index": 11}];
 test('V19 exact six independent gate-approved ordinary changes; immutable V18',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v18.ts',import.meta.url))).digest('hex'),'daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e');
@@ -71,8 +73,8 @@ test('Strict V18/V19 clients interoperate with pinned adult rooms; unknown revis
   for(const a of ['a','b']){assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true})).status,403);assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true,ageConfirmed:true})).status,200);await s(a,'ready',{game:'flag',ready:true,partyBankRevision:other});}
   q=await s('h','state',{game:'flag',partyBankRevision:other});q=await s('h','start',{game:'flag',rev:q.room.rev,partyBankRevision:other});assert.equal(q.status,200);
   const old=revision===18?bankV18:bankV19;assert.equal(q.room.prompt,old.flag.spicy[m.row().state.deck[0]]);
-  assert.equal((await s('a','state',{game:'flag',partyBankRevision:20})).status,409);
+  assert.equal((await s('a','state',{game:'flag',partyBankRevision:21})).status,409);
   assert.equal((await s('a','adultRevoke',{game:'flag',partyBankRevision:other})).room.phase,'closed');
  }
- assert.equal((await s('h','create',{game:'flag',partyBankRevision:20})).status,409);
+ assert.equal((await s('h','create',{game:'flag',partyBankRevision:21})).status,409);
 });

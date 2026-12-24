@@ -1,7 +1,7 @@
 import {apply,create,normalize,view,type Room,type Action} from "../myday-svoyak/engine.ts";
 import {arenaDeck,arenaSetupError} from "../myday-svoyak/arena.ts";
 import {parseArenaRules,type ArenaRules} from "../myday-svoyak/rules.ts";
-import {attachTrustedMatch,completeTrustedMatch,hostActor,adultAllowed,activeAdult,canReadAdult,HubError,type HubRoom} from "./engine.ts";
+import {attachTrustedMatch,completeTrustedMatch,hostActor,adultAllowed,activeAdult,canReadAdult,svoyakCatalog42Ready,HubError,type HubRoom} from "./engine.ts";
 const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
 const packs={party:"mix",memes:"stream",smart:"classic",holiday:"mix",mix:"mix",spicy:"dark"} as const;
 const deck=(s:Room)=>arenaDeck(s.arena!.seed,s.arena!.round,s.rules as ArenaRules);
@@ -9,8 +9,10 @@ export function launchSvoyak(old:HubRoom,d:Record<string,unknown>,now:number,ran
  if(old.phase!=="selected"||old.selected?.game!=="svoyak"||old.players.length<2||old.players.length>4)return fail("BAD_PHASE","Свояк: нужно 2–4 игрока.");
  const mood=typeof d.mood==="string"?d.mood:"mix";if(!Object.hasOwn(packs,mood))return fail("BAD_INPUT","Выбери режим.",400);
  if(mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);
+ if(d.svoyakCatalog!==undefined&&d.svoyakCatalog!==24&&d.svoyakCatalog!==42)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ: версия Свояка недоступна.");
+ const catalog=d.svoyakCatalog===42?42:24;if(catalog===42&&!svoyakCatalog42Ready(old))return fail("UPDATE_REQUIRED","Все игроки должны обновить ТУСНЮ и повторить готовность для новой базы Свояка.");
  const context=mood as keyof typeof packs;
- const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context==="spicy"?"adult":context,themes24:[],topics:[],catalog:24,artwork:true,variety:true};
+ const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context==="spicy"?"adult":context,themes24:[],topics:[],catalog,artwork:true,variety:true};
  const error=arenaSetupError(rules);if(error)return fail("NOT_ENOUGH_THEMES",error,422);
  const seed=Math.floor(random()*4294967296),host=old.players.find(p=>p.actor===old.host)!;
  let child=create(host.actor,host.name,old.players.length,0,rules,seed);child.app="tusnya";
@@ -18,11 +20,12 @@ export function launchSvoyak(old:HubRoom,d:Record<string,unknown>,now:number,ran
  const start=apply(child,host.actor,{type:"start"},deck(child),now);if(start.error||start.room.phase!=="board")return fail("BAD_PHASE",start.error??"Не удалось начать.");
  const next=attachTrustedMatch(old,"svoyak","poll-"+old.pollNumber);next.active!.svoyak=start.room;return next;
 }
-const allowed=new Set(["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","wager","final"]);
+const allowed=new Set(["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","wager","final","media-skip"]);
 export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<string,unknown>,now:number){
  const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return fail("BAD_PHASE","Нет активного Свояка.");
  if(!old.players.some(p=>p.actor===actor))return fail("OBSERVER_ONLY","Зритель не управляет игрой.",403);
  if(activeAdult(old)&&(d.adultProtocol!==1||!canReadAdult(old,actor)))return fail("SPICY_CONSENT","Согласие 18+ необходимо для продолжения.",403);
+ if((child.rules as ArenaRules).catalog===42&&d.svoyakCatalog!==42)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ для текущего Свояка.");
  if(d.match!==old.pollNumber)return fail("STALE","Игра уже сменилась.");
  if(action==="gameFinish"){
   if(!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий завершает матч.",403);
@@ -32,7 +35,8 @@ export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<str
   return completeTrustedMatch(old,old.active!.ref,awards);
  }
  if(action!=="svoyakAction"||typeof d.move!=="string"||!allowed.has(d.move))return fail("BAD_INPUT","Неизвестный ход.",400);
- if((d.move==="read-done"||d.move==="dj-start"||d.move==="dj-skip")&&!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий.",403);
+ if(d.move==="media-skip"&&(child.rules as ArenaRules).catalog!==42)return fail("BAD_INPUT","Неизвестный ход.",400);
+ if((d.move==="read-done"||d.move==="dj-start"||d.move==="dj-skip"||d.move==="media-skip")&&!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий.",403);
  // Final actions lack the engine's round check, so require the child revision context too.
  if(d.round!==child.arena!.round)return fail("STALE","Раунд уже сменился.");
  const a:Action={type:d.move};for(const k of ["cell","window","choice","amount","round","target"] as const)if(typeof d[k]==="number"&&Number.isSafeInteger(d[k]))a[k]=d[k];

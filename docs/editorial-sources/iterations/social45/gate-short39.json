@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ordinary:charades:party:ca8d1ebc92505ffd0933",
+    "inventoryId": "ordinary:charades:party:ca8d1ebc92505ffd0933",
+    "sampleIndex": 39,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "origin": "V45 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": false,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Собеседование",
+    "after": "Пожать себе руку",
+    "beforePayload": "Собеседование",
+    "afterPayload": "Пожать себе руку",
+    "beforeDigest": "ca8d1ebc92505ffd0933a8276b8ce348f904cc3b784671cf9e9dd58ce39649c7",
+    "afterDigest": "2df25345ed96d916c3c9ad076f07e3217b150179db81ee66aa184729154ece6d",
+    "samplePromptDigest": "952412b7b40bb3bcb354b70a3c1a57fd82f65bb3de316ee713f6b74319eaf8e8",
+    "oldPrompt": "Собеседование",
+    "newPrompt": "Пожать себе руку",
+    "baselineScore": 7.65,
+    "baselineDecision": "revise",
+    "baselineReason": "Показать собеседование без слов можно, но слишком общий трудовой сценарий.",
+    "sourceVerification": {
+      "status": "source_mechanics_verified",
+      "references": [
+        "https://ekivoki.games/igra-ekivoki/",
+        "https://toz-app.com/ru/blog/party-games/148-uncomfortable-truth-or-dare-questions"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Три слова: рукопожатие собственной руки; одно отчётливое физическое действие с очевидным визуальным конфликтом, без реквизита. Форма/контекст; сторонние медиа не используются."
+    },
+    "reason": "Три слова: рукопожатие собственной руки; одно отчётливое физическое действие с очевидным визуальным конфликтом, без реквизита.",
+    "editorialStatus": "proposed-await-independent-review",
+    "independentScores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "score": 8.6,
+    "decision": "pass",
+    "hardFailures": [],
+    "independentReason": "Три слова, естественная разговорная форма, ясный абсурдный жест собственной руке, без реквизита. Укладывается в лимит ≤3 и сохраняет механику.",
+    "reviewedAt": "2026-12-24",
+    "candidateSha256": "7e25084a49877f0346090a9f4f1a0987ab5e4c37e8ddaea9810a69c1e09e7811"
+  }
+]

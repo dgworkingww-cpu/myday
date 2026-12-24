@@ -1,0 +1,555 @@
+{
+  "gateOriginalFile": {
+    "path": "gate-original25.json",
+    "sha256": "4eb02d910356740a0b89573bd43155e42bd52127482dde42a9dee84a8cfc1e06"
+  },
+  "gateSupplementFile": {
+    "path": "gate-short15.json",
+    "sha256": "bfb0e2c60cf0b6cd720a72f3ad8cda4d3942f2e23a5dab10e61224d35a882a65"
+  },
+  "gateSupplement39File": {
+    "path": "gate-short39.json",
+    "sha256": "39fbd513396d8dc05ac2b84df78da87545910a96bcf179d076f2c90fb920917a"
+  },
+  "schemaVersion": 1,
+  "iteration": "social45",
+  "reviewedOn": "2026-12-24",
+  "acceptedFile": {
+    "path": "accepted25.json",
+    "sha256": "23ea6da104d0275a4c822e63d791d863e2bd1999edbbd6fcea8414ad95973882"
+  },
+  "sourceFile": {
+    "path": "sources.json",
+    "sha256": "05d87b5867cb3d7e31e9d7b7add52ba9369ff14fbba8e9a6033a4a93d9a4bed6"
+  },
+  "runtimeFile": {
+    "path": "runtime25.json",
+    "sha256": "8151cbea4db5e7f50b17c5448720fa48acf3efd17066effe40aa3cef86594a72"
+  },
+  "inventorySha256": "bf897a5fbae21593d2e037d91a2720caafb0a8793df0e3ffb80c9ecda2641ba8",
+  "selectorTest": {
+    "path": "frontend-next/tests/editorial-v45.test.mjs",
+    "sha256": "9bf30370a699c42a37b3abd91d1c112d961e1b83116749fa6132dd5b7492bed6"
+  },
+  "rows": [
+    {
+      "candidateId": "ordinary:truth:memes:0d338a9ecbeccb73557b",
+      "runtimeAuditId": "ordinary:truth:memes:e14930a3918711140d20",
+      "runtimePromptDigest": "9e202af3fab1b24846bf7488c434c17bf12941ae3fd68a34118918063f129267",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "0d338a9ecbeccb73557baded3daa598373bb0f3e693165f3ee67178e8fd4af80",
+      "afterDigest": "e14930a3918711140d20b1424a763506a76158470cc2c1b3ffb56f062a947a4b",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "e14930a3918711140d20b1424a763506a76158470cc2c1b3ffb56f062a947a4b",
+      "decision": "pass",
+      "weightedScore": 9.05,
+      "sources": [
+        "social45-source-01",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "ordinary:dare:memes:751763f421367d571207",
+      "runtimeAuditId": "ordinary:dare:memes:ce86cb46c69a6bc60587",
+      "runtimePromptDigest": "488c7a52905652b839b17571e13a719378e9bac5e2c10d7352e1751a5c9dfa1b",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "751763f421367d571207850845e5819e74b87cef382b0a825c5ff7b3b50ce411",
+      "afterDigest": "ce86cb46c69a6bc60587816e9e55a48b44061386c8bc4ce8b3fb5646d3337ab0",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "ce86cb46c69a6bc60587816e9e55a48b44061386c8bc4ce8b3fb5646d3337ab0",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "sources": [
+        "social45-source-03",
+        "social45-source-04"
+      ]
+    },
+    {
+      "candidateId": "ordinary:alias:memes:7294857331da7882e8c4",
+      "runtimeAuditId": "ordinary:alias:memes:e9363305388d64efeffc",
+      "runtimePromptDigest": "4443d083a36feef725813b69b262a51b02af8742077ad91df1ffbe35d96c113c",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "7294857331da7882e8c42717432d7151dd453630d0a9d7ed4387a89afd250172",
+      "afterDigest": "e9363305388d64efeffc6587ac413a91792ad9f0ff00428c6ffec9f56a5e3cc2",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "9ca68518056997aafcb458d9291a39b0c120e30102c5e0e4220ef7742305793a",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "sources": [
+        "social45-source-03",
+        "social45-source-05"
+      ]
+    },
+    {
+      "candidateId": "ordinary:auction:smart:6813e8d4e401ea3f2baf",
+      "runtimeAuditId": "ordinary:auction:smart:f840b0c20f87ae21ea9b",
+      "runtimePromptDigest": "a2c5683f846cfabf2e8a142ff81698d005d9d79a13a7feded580fc318a66835a",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "6813e8d4e401ea3f2baff0d9d4457653e4aaf1f39ad3fbaf789b52f49a70b030",
+      "afterDigest": "f840b0c20f87ae21ea9b1cc13367dc62cff61ec3af870a734425248ccdcfe493",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "f840b0c20f87ae21ea9b1cc13367dc62cff61ec3af870a734425248ccdcfe493",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-04",
+        "social45-source-06"
+      ]
+    },
+    {
+      "candidateId": "ordinary:story:spicy:923e35041a0bf6082a39",
+      "runtimeAuditId": "ordinary:story:spicy:e9ea8990413083fc2da3",
+      "runtimePromptDigest": "7aed7dcdc0bf065b423ea0e185c5b5c83b70dd87a42f0f85a65bdaa2e59e51d3",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "adult": true,
+      "topics": null,
+      "beforeDigest": "923e35041a0bf6082a3979070c566c57903d5a99e042e21841f8ad0712a54c54",
+      "afterDigest": "e9ea8990413083fc2da373abcd869309dde3beda688713e07c5b6ff9abbc3715",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "e9ea8990413083fc2da373abcd869309dde3beda688713e07c5b6ff9abbc3715",
+      "decision": "pass",
+      "weightedScore": 9.3,
+      "sources": [
+        "social45-source-02",
+        "social45-source-04"
+      ]
+    },
+    {
+      "candidateId": "ordinary:phone:memes:05bc906a98c3abb8af9a",
+      "runtimeAuditId": "ordinary:phone:memes:a4d02936fc837b411f18",
+      "runtimePromptDigest": "d56460b4ac096ae7d55df0f884acd7025856a6b65633ebff616c524309bd041e",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "05bc906a98c3abb8af9ac835681719fda2a700dc611a71e6f5ab9fcfdc3a619d",
+      "afterDigest": "a4d02936fc837b411f18f83d040cb660d929768cb39d31bca17d5d1da32134c5",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "a4d02936fc837b411f18f83d040cb660d929768cb39d31bca17d5d1da32134c5",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-01",
+        "social45-source-07"
+      ]
+    },
+    {
+      "candidateId": "ordinary:phone:smart:95b087e2284a479ae384",
+      "runtimeAuditId": "ordinary:phone:smart:fb8204a602bd1d668ba3",
+      "runtimePromptDigest": "0c97d8761ed5e0d0795dc8a8f720f73293ec127d2ffe345172ea0f6a568e5dcb",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "95b087e2284a479ae384cd0d23191f77c0091762319d20ef20509fd95ed19d5d",
+      "afterDigest": "fb8204a602bd1d668ba333d8089795e4bc79e4440e5a8e3aa0a58427d065f7ad",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "fb8204a602bd1d668ba333d8089795e4bc79e4440e5a8e3aa0a58427d065f7ad",
+      "decision": "pass",
+      "weightedScore": 8.5,
+      "sources": [
+        "social45-source-07",
+        "social45-source-08"
+      ]
+    },
+    {
+      "candidateId": "ordinary:court:smart:261116fd637852419216",
+      "runtimeAuditId": "ordinary:court:smart:f125164a58aec1562245",
+      "runtimePromptDigest": "81310dc85d82d0dcc4d8436ba805584766b98d71cb6390858927291a4b9946f4",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "261116fd63785241921692162a6dde17df4ed30615ef53bbda871e76f3e29662",
+      "afterDigest": "f125164a58aec1562245649aa7625443d1d4c2516c85e45023f67faec0922400",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "f125164a58aec1562245649aa7625443d1d4c2516c85e45023f67faec0922400",
+      "decision": "pass",
+      "weightedScore": 8.95,
+      "sources": [
+        "social45-source-04",
+        "social45-source-08"
+      ]
+    },
+    {
+      "candidateId": "ordinary:identity:smart:8576edd32a5ce970e07f",
+      "runtimeAuditId": "ordinary:identity:smart:adc472312057bc264fb8",
+      "runtimePromptDigest": "524dec364ec94a293df0151b6f2e997ad468061a1f479e07b27f253fb2db6118",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "8576edd32a5ce970e07ff5768186625eedb76a9b001901eb02977173d43ba722",
+      "afterDigest": "adc472312057bc264fb8e49c8b739d05cfcc293ed7dfe4e696d55ff2a8ba0eae",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "adc472312057bc264fb8e49c8b739d05cfcc293ed7dfe4e696d55ff2a8ba0eae",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "sources": [
+        "social45-source-05",
+        "social45-source-08"
+      ]
+    },
+    {
+      "candidateId": "ordinary:lie:memes:2e52db9f870c13b403e3",
+      "runtimeAuditId": "ordinary:lie:memes:43da94a5f38b35fcca06",
+      "runtimePromptDigest": "d5ee023779bcead583fb0c19bb587ce4420d566cbcb7181162cd84b439aec5eb",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "2e52db9f870c13b403e34ff0ca618d9657c7d48054cc503aaf1b177553b19a0d",
+      "afterDigest": "43da94a5f38b35fcca060f1fc5d0f3e57aa4d71864717e31e2e6951cb19d5ac0",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "43da94a5f38b35fcca060f1fc5d0f3e57aa4d71864717e31e2e6951cb19d5ac0",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "sources": [
+        "social45-source-09",
+        "social45-source-10",
+        "social45-source-11"
+      ]
+    },
+    {
+      "candidateId": "ordinary:ranking:memes:0fbf322ecfd8a62d311a",
+      "runtimeAuditId": "ordinary:ranking:memes:ef9679cdd5f83ef6be56",
+      "runtimePromptDigest": "99f79cdcc6726b2e2c2c4a1a988aae93d518db672beba74f3f86826a5b41aa4d",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "0fbf322ecfd8a62d311acd36c258be37aefb3cffdde169137085a60cbb5d6f90",
+      "afterDigest": "ef9679cdd5f83ef6be564a060adcffc5d70fa78f5a90986b6d1097f41292b5a5",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "ef9679cdd5f83ef6be564a060adcffc5d70fa78f5a90986b6d1097f41292b5a5",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "sources": [
+        "social45-source-11",
+        "social45-source-12"
+      ]
+    },
+    {
+      "candidateId": "ordinary:charades:party:9c7999da1e4c4d6a97b5",
+      "runtimeAuditId": "ordinary:charades:party:1e2f7786919a4160f7dc",
+      "runtimePromptDigest": "eeb9b32998367ccbee7197277d6b3d663cbc112e86d711f42398edd68864bf86",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "9c7999da1e4c4d6a97b55422375059c5c2b9a73e4ca92a20e58fcac78dd63090",
+      "afterDigest": "1e2f7786919a4160f7dc54dcf18a6830d90704fb37abab4b19ea2106a5a88c51",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "1e2f7786919a4160f7dc54dcf18a6830d90704fb37abab4b19ea2106a5a88c51",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-05",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "ordinary:charades:memes:63f3f1c4ad643e97a575",
+      "runtimeAuditId": "ordinary:charades:memes:355ed70f92c9fc323270",
+      "runtimePromptDigest": "e92fdb9c8177fdf701d58d9e79abf4698146b3a0fc9ee8d30511eec2606abf2c",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "63f3f1c4ad643e97a575a7acfb15a9c942c1e4369e60c15a67684fb470558b9c",
+      "afterDigest": "355ed70f92c9fc323270344990b7c503e99cf030c5f061750e28905b444d869c",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "355ed70f92c9fc323270344990b7c503e99cf030c5f061750e28905b444d869c",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "sources": [
+        "social45-source-10",
+        "social45-source-13",
+        "social45-source-05"
+      ]
+    },
+    {
+      "candidateId": "ordinary:lie:smart:0d6792610ff5ec3ac2df",
+      "runtimeAuditId": "ordinary:lie:smart:4150c20835e84a97aa57",
+      "runtimePromptDigest": "d098625e08ce8751db915b6c5b871fca754b40085a6d94c1855ceb2db80c1a8e",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "0d6792610ff5ec3ac2df9839563e66361f79fad2761c27a9408d2f8b0eea0afd",
+      "afterDigest": "4150c20835e84a97aa572604a9289fdb2315f62f3e627dc35d033e1b1520c9f9",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "4150c20835e84a97aa572604a9289fdb2315f62f3e627dc35d033e1b1520c9f9",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "sources": [
+        "social45-source-09",
+        "social45-source-08"
+      ]
+    },
+    {
+      "candidateId": "ordinary:story:smart:33caa3dd2118d84b834b",
+      "runtimeAuditId": "ordinary:story:smart:9040b513f1449128c230",
+      "runtimePromptDigest": "07522bc1d829dd30dfa4eb579f8f0e29567dc238e9a7300f9520ce8bf3322638",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "33caa3dd2118d84b834b9a224dc4de0349e21cd6fad7e12e7a82f00ba9f9d185",
+      "afterDigest": "9040b513f1449128c230165f5784b6b1b3c5e88d2b73325326276d671e316192",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "9040b513f1449128c230165f5784b6b1b3c5e88d2b73325326276d671e316192",
+      "decision": "pass",
+      "weightedScore": 9.0,
+      "sources": [
+        "social45-source-04",
+        "social45-source-08"
+      ]
+    },
+    {
+      "candidateId": "b18-al-007",
+      "runtimeAuditId": "constructor:b18-al-007",
+      "runtimePromptDigest": "30459cd611ff9eacb40d410984ac33559255d00fbc5f52cef83191d588678892",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "beforeDigest": "7a31fef6a42d6e22dd0c98d5c43ad9517bfbc9c0393476a7907af97152a8bc2a",
+      "afterDigest": "7fd0299d7dd9b75321d2aa7943bcf28f420029e97f06462d5d399ed54a3b3492",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "d19c8bf09f864732d7841682701f4e98f23ee3f02159f6d003468b01265aa3b9",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-05",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "ordinary:identity:spicy:f952d1fcbfa6ce16f701",
+      "runtimeAuditId": "ordinary:identity:spicy:d5ccc3f0ee5b1c3b801e",
+      "runtimePromptDigest": "56b5d078d03d81f762ed9513e75db3bac539e3d825d1f9937e6f9610beaee5f0",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "spicy",
+      "adult": true,
+      "topics": null,
+      "beforeDigest": "f952d1fcbfa6ce16f70122c0be05a2a3465906a06c6bf74673eb71a753d16f45",
+      "afterDigest": "d5ccc3f0ee5b1c3b801e8e2ed8b0b501e83654b027c0540b30fd77e9dc370b3a",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "d5ccc3f0ee5b1c3b801e8e2ed8b0b501e83654b027c0540b30fd77e9dc370b3a",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-02",
+        "social45-source-05"
+      ]
+    },
+    {
+      "candidateId": "ordinary:five:party:9d18fa1a15a8840641ca",
+      "runtimeAuditId": "ordinary:five:party:f71e5d574e6a20205c28",
+      "runtimePromptDigest": "353114f57f9c4b875d511f742e1348a9db7e09890fa704b641dad0a59e75bb54",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "9d18fa1a15a8840641caa6e609e2796b53ae875f968bc94039f8effadd0544c6",
+      "afterDigest": "f71e5d574e6a20205c2864c07a90a79815c67d80f9bdf4283d59fd8b004b6c0c",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "f71e5d574e6a20205c2864c07a90a79815c67d80f9bdf4283d59fd8b004b6c0c",
+      "decision": "pass",
+      "weightedScore": 8.95,
+      "sources": [
+        "social45-source-04",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "ordinary:auction:memes:eb5bfbd799ba72b69a18",
+      "runtimeAuditId": "ordinary:auction:memes:48a9315799f73196d0d5",
+      "runtimePromptDigest": "591251ad9af20dc47c722675300e7b513ca5b59feb284520cb8a6f5489126e02",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "eb5bfbd799ba72b69a18753824ab2f2ef84f13b26cfeafca7581d3219abd492c",
+      "afterDigest": "48a9315799f73196d0d5fab9003359b89df083b9ec5e4249d97081746562d9b6",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "48a9315799f73196d0d5fab9003359b89df083b9ec5e4249d97081746562d9b6",
+      "decision": "pass",
+      "weightedScore": 8.75,
+      "sources": [
+        "social45-source-13",
+        "social45-source-14",
+        "social45-source-04"
+      ]
+    },
+    {
+      "candidateId": "ordinary:dare:holiday:8cdf224029c61acb9a66",
+      "runtimeAuditId": "ordinary:dare:holiday:fba3106f6dfc3df9b3fe",
+      "runtimePromptDigest": "49ddb2367710bbeda48f1b0df0a9b83fc70cc2e5d50f48dc782db0588d009a38",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "holiday",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "8cdf224029c61acb9a6619c28dade5d9a8b493dee737307b856fa400589b2fd0",
+      "afterDigest": "fba3106f6dfc3df9b3fe69a7e73294dbff37d32c89fe66b278119734bb524962",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "fba3106f6dfc3df9b3fe69a7e73294dbff37d32c89fe66b278119734bb524962",
+      "decision": "pass",
+      "weightedScore": 9.3,
+      "sources": [
+        "social45-source-15",
+        "social45-source-16",
+        "social45-source-04"
+      ]
+    },
+    {
+      "candidateId": "ordinary:alias:memes:94a63f9f63294ca0aaaa",
+      "runtimeAuditId": "ordinary:alias:memes:456c0fcb3905f18f61a0",
+      "runtimePromptDigest": "987f9ab0f1047592d8995a80a73de3a3a51f3922bee74bd3683a2b69ad52906d",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "94a63f9f63294ca0aaaa216f63e453237ad1aaed483549d072c8cae2e68b0198",
+      "afterDigest": "456c0fcb3905f18f61a0b007e16015ddcff1ba9a93cffb0e674c1f3e0e2bd471",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "6a596d9dd2ed6c722ab6e5378e07de600a667095eae57ed6a2becf503d7633de",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "sources": [
+        "social45-source-01",
+        "social45-source-05"
+      ]
+    },
+    {
+      "candidateId": "b10-au-019",
+      "runtimeAuditId": "constructor:b10-au-019",
+      "runtimePromptDigest": "80e7886e52e7948ab224e57707b1de48b50f78bd296bd5601bab745f6185d0af",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "newYear",
+        "family"
+      ],
+      "beforeDigest": "ab9da872d4b743ed728e178fad6c1abd43b01407bb09ec8c72c09827a15922fe",
+      "afterDigest": "f3952ef8737e6a09f3bee29dc591e808f5c94c912bd2cf0880faed6c80a76dab",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "c3e0b943595866ad1f8616cf2815cf2657228eda3206119105d69151b3c5bd5d",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "sources": [
+        "social45-source-15",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "b19-tr-025",
+      "runtimeAuditId": "constructor:b19-tr-025",
+      "runtimePromptDigest": "27a2dc2985fb23c145f89458bb93d541ac079106fa11a5b32bedf2bd94ec6188",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "beforeDigest": "92d4ab12afa89a1df738ec1c7c2901b44e9288c281777b837f7c2603649b7183",
+      "afterDigest": "d2b80733f617fae7cb20a1d14d0d1dac33de517cb8ef6f80f84b8c34f5e4f2c5",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "81bb5b74dc6447f16ec2280ec2b248799a2abf5b035fb8317a7ccabc83d42fe7",
+      "decision": "pass",
+      "weightedScore": 9.15,
+      "sources": [
+        "social45-source-02",
+        "social45-source-17"
+      ]
+    },
+    {
+      "candidateId": "ordinary:story:party:67ef28407b5d82869ce5",
+      "runtimeAuditId": "ordinary:story:party:3f548ab28a67e9f569cd",
+      "runtimePromptDigest": "a37e213f4e968a26807e9df3f5d876854f568e107fcb6d76606f47259dd96b66",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "67ef28407b5d82869ce555d9598fe964e9f56d9587b721e69e8b74d7963bf65f",
+      "afterDigest": "3f548ab28a67e9f569cd65fe37f1cd92df96899a4db22100530c6803fa298b24",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "3f548ab28a67e9f569cd65fe37f1cd92df96899a4db22100530c6803fa298b24",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-04",
+        "social45-source-02"
+      ]
+    },
+    {
+      "candidateId": "ordinary:charades:party:ca8d1ebc92505ffd0933",
+      "runtimeAuditId": "ordinary:charades:party:2df25345ed96d916c3c9",
+      "runtimePromptDigest": "819c1bc083ff162d56a74fdf5cee35bef369ae868c1c22c1ca787513ebac0429",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "adult": false,
+      "topics": null,
+      "beforeDigest": "ca8d1ebc92505ffd0933a8276b8ce348f904cc3b784671cf9e9dd58ce39649c7",
+      "afterDigest": "2df25345ed96d916c3c9ad076f07e3217b150179db81ee66aa184729154ece6d",
+      "digestAlgorithm": "compact JSON UTF8 insertion order SHA256",
+      "semanticPayloadDigest": "2df25345ed96d916c3c9ad076f07e3217b150179db81ee66aa184729154ece6d",
+      "decision": "pass",
+      "weightedScore": 8.6,
+      "sources": [
+        "social45-source-05",
+        "social45-source-02"
+      ]
+    }
+  ],
+  "scope": "Exact source-led local replacements; zero new media, no online bank changes; V35 integrated selector snapshot with independently reviewed supplemental 83-char correction; frozen full hash and later combined subset checks.",
+  "gateSupplement01File": {
+    "path": "gate-short01.json",
+    "sha256": "07cf9494a8f513b3703234e740ed9b835a7ee5eb689fcee15a4997894c0c1810"
+  }
+}

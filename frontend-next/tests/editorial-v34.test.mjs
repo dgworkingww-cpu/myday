@@ -1,6 +1,8 @@
+import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {stockChangesV34,reviewV34Stock} from '../src/games/editorial-stock-v34.ts';
+import {stockChangesV45,reviewV45Stock} from '../src/games/editorial-stock-v45.ts';
 import {constructorChangesV34,reviewV34Topics} from '../src/games/editorial-topics-v34.ts';
 import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {validateCatalog,eligibleCards,GAME_IDS} from '../src/games/topics-v15/party-topic-engine.ts';
@@ -49,11 +51,22 @@ test('ordinary+constructor current overlap identities remain precisely audited o
   for(const c of all.filter(c=>c.game===game))if(keys.has(ctorKey(c)))collisions.push(game+'|'+ctorKey(c));
  }
  assert.equal(n,1842);
- assert.deepEqual(collisions.sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
+ assert.deepEqual((await restoreAuditedHistoricalOverlaps(collisions)).sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
 });
 
 
-test('all three reviewer-held candidates retain exact active baseline and remain outside new overlay',()=>{
+test('V34 reviewer-held wording never enters runtime; later independent V45 replacement is exact',()=>{
  const held=[{"game": "wrong", "mood": "memes", "before": ["Что нажимают, чтобы поделиться рилсом?", "Поделиться, отправить"], "after": ["На каком инструменте Токсис изображает игру пальцами в меме?", "Пианино, фортепиано"]}, {"game": "auction", "mood": "smart", "before": "Столицы Европы", "after": "Способы узнать направление без GPS"}, {"game": "auction", "mood": "smart", "before": "Островные государства", "after": "Способы экономить заряд телефона"}];
- for(const row of held){const deck=get(row.game,row.mood).map(key);assert.equal(deck.filter(x=>x===key(row.before)).length,1);assert.ok(!deck.includes(key(row.after)));assert.deepEqual(reviewV34Stock(row.game,row.mood,[row.before]),[row.before]);}
+ const later=stockChangesV45.filter(p=>p.game==='auction'&&p.mood==='smart'&&p.before==='Столицы Европы');
+ assert.equal(later.length,1);assert.equal(later[0].after,'Вещи, которые можно использовать вместо штатива для телефона');
+ for(const row of held){
+  const deck=get(row.game,row.mood).map(key);
+  assert.ok(!deck.includes(key(row.after)),'original rejected wording must never enter runtime');
+  assert.deepEqual(reviewV34Stock(row.game,row.mood,[row.before]),[row.before]);
+  if(row.game==='auction'&&row.before==='Столицы Европы'){
+   assert.deepEqual(reviewV45Stock(row.game,row.mood,[row.before]),[later[0].after]);
+   assert.equal(deck.filter(x=>x===key(row.before)).length,0);
+   assert.equal(deck.filter(x=>x===key(later[0].after)).length,1);
+  }else assert.equal(deck.filter(x=>x===key(row.before)).length,1);
+ }
 });

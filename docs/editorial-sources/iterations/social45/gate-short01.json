@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ordinary:dare:memes:751763f421367d571207",
+    "inventoryId": "ordinary:dare:memes:751763f421367d571207",
+    "sampleIndex": 1,
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "V45 source-led candidate, author proposal, no self-approval",
+    "advisoryRow": true,
+    "onlineParity": "Ordinary local stock; no server deck.",
+    "before": "Сделай серьёзное интервью с воображаемым комментатором из интернета.",
+    "after": "Сыграй душнилу из GTA: ругай друга за бардак в игре, сам сидя среди грязной посуды.",
+    "beforePayload": "Сделай серьёзное интервью с воображаемым комментатором из интернета.",
+    "afterPayload": "Сыграй душнилу из GTA: ругай друга за бардак в игре, сам сидя среди грязной посуды.",
+    "beforeDigest": "751763f421367d571207850845e5819e74b87cef382b0a825c5ff7b3b50ce411",
+    "afterDigest": "ce86cb46c69a6bc60587816e9e55a48b44061386c8bc4ce8b3fb5646d3337ab0",
+    "samplePromptDigest": "dc3857ec3c20596271746f3a9ee1169fb8435988ba9dcc3bbbea7de972a5261a",
+    "oldPrompt": "Сделай серьёзное интервью с воображаемым комментатором из интернета.",
+    "newPrompt": "Сыграй душнилу из GTA: ругай друга за бардак в игре, сам сидя среди грязной посуды.",
+    "baselineScore": 6.05,
+    "baselineDecision": "revise",
+    "baselineReason": "Абстрактный воображаемый комментатор, нет роли/повода/характерного мема. Игрок вынужден придумать и интервью, и персонажа с нуля.",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "references": [
+        "https://memepedia.world/glavnye-memy-noyabrya-2026/",
+        "https://www.jackboxgames.com/games/quiplash"
+      ],
+      "checkedDate": "2026-12-24",
+      "note": "Подтверждённый Memepedia ноябрьский мем о виртуальном ремонте против реального беспорядка. Короткий вымышленный монолог, без реального оскорбления. Источник контекста; вопрос оригинальный, без медиа."
+    },
+    "reason": "Подтверждённый Memepedia ноябрьский мем о виртуальном ремонте против реального беспорядка. Короткий вымышленный монолог, без реального оскорбления.",
+    "editorialStatus": "proposed-await-independent-review",
+    "independentScores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.7,
+    "decision": "pass",
+    "hardFailures": [],
+    "independentReason": "Сокращение сохраняет реальный контраст GTA/бытовой бардак и рабочую вымышленную импровизацию; 83 символа, без лишних условий.",
+    "reviewedAt": "2026-12-24",
+    "candidateSha256": "8258175ad4f789dcf53303d5c95d31246d84b088829162bc41e7ed7463a5bfb7"
+  }
+]

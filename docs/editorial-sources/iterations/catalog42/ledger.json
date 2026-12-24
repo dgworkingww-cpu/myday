@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "iteration": "catalog42",
+  "reviewedOn": "2026-12-24",
+  "proposal": {
+    "path": "docs/tusnya-quality42-proposal.json",
+    "sha256": "bbaccd2df0908380e5f7535a4cc31e5d077895343769c55693a6aa7f33bd21b6"
+  },
+  "gate": {
+    "path": "docs/tusnya-quality42-independent-gate.json",
+    "sha256": "46c3cb01dab830943fa2304f241f0317ae091ed7853ba21ead323c1cc7b54734"
+  },
+  "approved": {
+    "path": "docs/tusnya-quality42-approved.json",
+    "sha256": "4fe8941fb0abaf23664e6d33802247076a65e1c038ea4f69db412f6a610691dd"
+  },
+  "registry": {
+    "path": "registry.json",
+    "sha256": "80fa76bdc3ed252a30f13778cd5d92068fc7fee9197a99944d3c3fb7e57fd1c5"
+  },
+  "briefs": {
+    "path": "briefs.json",
+    "sha256": "398911546ebc06ae629f332c9fd77067a6de9cbacd26c9e674db65818fcced33"
+  },
+  "priorV32Registry": {
+    "path": "docs/editorial-sources/registry.json",
+    "sha256": "2a9e1141978fba99edacf1fc339f7d30e29135ed5ccafdc81f1b6853037387c0"
+  },
+  "priorV33Registry": {
+    "path": "docs/editorial-sources/iterations/catalog40/registry.json",
+    "sha256": "af5969013d5f10981e26ac90e270cd8b2b4dbe41e8cb90ff518233572685acc1"
+  },
+  "priorV34Registry": {
+    "path": "docs/editorial-sources/iterations/catalog41/registry.json",
+    "sha256": "16eb4339e025e051b3376b52d5cb9c5a17a68d90cfcefa95e6e9b43b7682cba0"
+  },
+  "priorV34Ledger": {
+    "path": "docs/editorial-sources/iterations/catalog41/ledger.json",
+    "sha256": "5e1cad1c25ae9ed5935442b590ccfded8e336ecf15f0d4a7982d796aff1b3a28"
+  },
+  "sourcePageCounts": {
+    "priorV32": 35,
+    "priorV33": 20,
+    "priorV34": 27,
+    "iteration": 28,
+    "overlapPriorExact": 0
+  },
+  "rows": [
+    {
+      "candidateId": "R1",
+      "cohort": "Декабрь: чем закончился мем?",
+      "tier": 1,
+      "payloadDigest": "8cc34c3c55e807d08a678c37cb76352c71f3f5543605abb8e80cc99f62b9300c",
+      "runtimeDigest": "70743488fd5712d1ce1751ee656e13410777f97bd5e3fbfb944240e6be09b200",
+      "runtimeKey": "ты уверяешь коллег что в офисе ведешь себя тихо в декабрьском рилс меме с попугаем кешей что он вытворяет в деревне",
+      "promptSha256": "47e86d875d990fb2cc99a5a63b936f61cfcbcabadd5fc85296200c5e25525218",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-r1-1",
+        "catalog42-r1-2",
+        "catalog42-r1-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R2",
+      "cohort": "Декабрь: чем закончился мем?",
+      "tier": 2,
+      "payloadDigest": "42e5fc4031c1fe4e450db4cf069e7aeed6928596317c915d8cf55985b4e254ea",
+      "runtimeDigest": "622dbb39ea82f0d4ce5244e63d1df2f91cec839073610b6c71357bae30bccc2b",
+      "runtimeKey": "начальник ты же сам сюда устроился какое старое оправдание киркорова вернули для этой ситуации в декабрьской подборке для рилсов",
+      "promptSha256": "fa52ed3325125060ed9e6f0ca6b6ad30dda9c44a4e125691ce4e8f4f98354c43",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-r2-1",
+        "catalog42-r2-2",
+        "catalog42-r2-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R3",
+      "cohort": "Декабрь: чем закончился мем?",
+      "tier": 3,
+      "payloadDigest": "633b11dc2f0937574c3981887153ada9646ad47262a5c8f6e738749a33eddf89",
+      "runtimeDigest": "3cadd676c5a56d122dea8a5f46073ca9101ffd5cdbeceb8cb6c6b9a2c1d874ea",
+      "runtimeKey": "макан пришел на декабрьскую прямую линию задал серьезный вопрос о справедливости и неожиданно превратил эфир в самопиар что он сделал дальше",
+      "promptSha256": "a1bec9255afaddeebf31343a6640896bfb1ad58014b2280df812c1f877a00b87",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-r3-1",
+        "catalog42-r3-2",
+        "catalog42-r3-3",
+        "catalog42-r3-4"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R4",
+      "cohort": "Декабрь: чем закончился мем?",
+      "tier": 4,
+      "payloadDigest": "726b6f503caa94ae43ea27b0e58ab18fccf175a5b275409514ad0392d98fe8b9",
+      "runtimeDigest": "92ec30f5d8c7e9806025f31452fe488293e6f5e8f45737e06e07f468487f9b5d",
+      "runtimeKey": "в декабрьской нарезке эдна из суперсемейки обозвала старый костюм героя бомжовским что ей ответил боб окончательно уничтожив ее аргумент",
+      "promptSha256": "e9d3c473f9f2f86fd4d9a757ccd79aeb626d1f15c35042cbe2400e68fe901f1d",
+      "decision": "pass",
+      "weightedScore": 8.65,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-r4-1",
+        "catalog42-r4-2",
+        "catalog42-r4-3",
+        "catalog42-r4-4",
+        "catalog42-r4-5"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "R5",
+      "cohort": "Декабрь: чем закончился мем?",
+      "tier": 5,
+      "payloadDigest": "f48c6e02ab9a22a2c5394adc699961f86793a48918834f980aa8bc3d6b3da76d",
+      "runtimeDigest": "2fdf09908e5fa04c02047a3c59cd3d99247f5bf53c459419e00de9682a7f0542",
+      "runtimeKey": "бурунов четыре с половиной часа слушал астролога в натальной карте его спросили сбылись ли предсказания чем он парировал",
+      "promptSha256": "f366adcb55595822bc047a42d7519a2a497b45c8a028c664e02d6437cadc5917",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-r5-1",
+        "catalog42-r5-2",
+        "catalog42-r5-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H1",
+      "cohort": "Новый год: подарки и декор с приколом",
+      "tier": 1,
+      "payloadDigest": "980890f6f33edf7dedbb732357db75de70be375e6481192509eea3ef550c3cb3",
+      "runtimeDigest": "386083b6cdbce678fa58a4a9ab972efa4b0043db4dc60dcc19c5b43c0000a108",
+      "runtimeKey": "в декабре ozon и brick labs выпустили конструктор посылки стеллажи примерочная сотрудник за стойкой что теперь можно открыть на собственном столе",
+      "promptSha256": "8c085e3f240faed4209eef69f602623d6f372f672e1afab8a438a5c90e6cb0c6",
+      "decision": "pass",
+      "weightedScore": 8.55,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-h1-1",
+        "catalog42-h1-2",
+        "catalog42-h1-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H2",
+      "cohort": "Новый год: подарки и декор с приколом",
+      "tier": 2,
+      "payloadDigest": "dcc928233942cde8a7eb998fecf3d125971757dc2d3fa8e989e13e60d63f32da",
+      "runtimeDigest": "9352b259cedf729a3e2b9106baef0a37f7af0d7a5b1c607b267c956b11c1eddc",
+      "runtimeKey": "в новогоднем сундуке от мессенджера макс рядом с чашкой и подносом лежат три сладости попробовать их плохая идея из чего завод сделал эти конфеты",
+      "promptSha256": "87a98c67dc87bfb0d3e095ff38ce9773e0594e2ed30c4fc6950675ccd3c6e86b",
+      "decision": "pass",
+      "weightedScore": 8.8,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-h2-1",
+        "catalog42-h2-2"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H3",
+      "cohort": "Новый год: подарки и декор с приколом",
+      "tier": 3,
+      "payloadDigest": "0cbb9d643f9f01684a9c323095fbae8e2db2725b5b52c7ec5c3679c4da3ae230",
+      "runtimeDigest": "fb7cdd595651a1c816048f42a1e470452bd5d41ed6bd9c4536ff3d4ded11d41f",
+      "runtimeKey": "в декабрьском туториале роскоши бутиков елку из волос собирают на обычном предмете из кухни что спрятали под волосами вместо покупного каркаса",
+      "promptSha256": "894992ab119c19cc03a366c008006b41794b463b8ee7f4eb4cfaf3bf5c674919",
+      "decision": "pass",
+      "weightedScore": 8.45,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-h3-1",
+        "catalog42-h3-2",
+        "catalog42-h3-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H4",
+      "cohort": "Новый год: подарки и декор с приколом",
+      "tier": 4,
+      "payloadDigest": "480c6d1e89239918145978590d1226aadb7aa6ef4b36f1ee832cd0a26e49c31b",
+      "runtimeDigest": "682b3de001a8b38180331d72d830ce2bf92149fce642988deca2811a4e65731e",
+      "runtimeKey": "балтика в декабре придумала домашний костюм со съемной подставкой под стакан в кармане как они назвали гибрид пижамы и пивного мерча",
+      "promptSha256": "05ca7b771be9410aa7446dd2aebdb3005627ef81b58eca790c8d81210e7c63d2",
+      "decision": "pass",
+      "weightedScore": 8.7,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-h4-1",
+        "catalog42-h4-2",
+        "catalog42-h4-3"
+      ],
+      "mediaReady": false
+    },
+    {
+      "candidateId": "H5",
+      "cohort": "Новый год: подарки и декор с приколом",
+      "tier": 5,
+      "payloadDigest": "497d70a3cb47415ddb33e23a6a63159e05b6b0f6443b5154bc1d613ae2613cba",
+      "runtimeDigest": "e50da4b0f9b69618ac4f63ea676f582ff85bdfd81f9ecfdfbf4d95d0ac6d9e0d",
+      "runtimeKey": "в декабре один паблик устроил конкурс на самую страшную елку какой главный приз пообещал победителю",
+      "promptSha256": "4054cecaad0bb17e133f8b783c33beec8e1c6c2a8c1136f8d09c73a1941417ab",
+      "decision": "pass",
+      "weightedScore": 8.95,
+      "releaseEligible": true,
+      "sourceBriefIds": [
+        "catalog42-h5-1",
+        "catalog42-h5-2",
+        "catalog42-h5-3"
+      ],
+      "mediaReady": false
+    }
+  ],
+  "notes": "Textual cohorts and independently gated existing-media move/actual NASA original are separate. No new archive portrait or fake meme screenshot. Old related photos retagged, Punch cohort held; prior catalog bytes and assets immutable.",
+  "retagProposal": {
+    "path": "docs/tusnya-quality42-retag-proposal.json",
+    "sha256": "14f3c8705dabc5559d299355b7012c01aaba3b0d2dc8e5b89a4046932e8d84f9"
+  },
+  "retagGate": {
+    "path": "docs/tusnya-quality42-retag-gate.json",
+    "sha256": "29af55ef4c225c674bda34b2a16577b38fa1534245fd02b0f304562e240a254e"
+  },
+  "media67Proposal": {
+    "path": "docs/tusnya-quality42-media67-proposal.json",
+    "sha256": "0b759ae69e0fac44f22eb44606a4ee2e751b376605dd639078a8c40ccc621e46"
+  },
+  "media67Gate": {
+    "path": "docs/tusnya-quality42-media67-gate.json",
+    "sha256": "2511e31099de211ee4d455af4c1c822101a580e121d2796d6c0f92b4452339c6"
+  },
+  "nutellaProposal": {
+    "path": "docs/tusnya-quality42-nutella-proposal.json",
+    "sha256": "5c47f5efb1526b42a9774908ed84106b6c4ca32e212ddba84603a7a45a42f76b"
+  },
+  "nutellaGate": {
+    "path": "docs/tusnya-quality42-nutella-gate.json",
+    "sha256": "bbd938a2ec82b41a8b88cadb43f32256daebcbe1dae55e6057d0e6537657bcc7"
+  },
+  "mediaCredits": {
+    "path": "frontend-next/public/svoyak/media/v16/catalog42-credits.json",
+    "sha256": "4b535a6efd1ee0d377952e4413df56aa51af917f1fc65157c6d393b89355879e"
+  },
+  "media67OriginalAsset": {
+    "path": "frontend-next/public/svoyak/media/tv1512.mp4",
+    "sha256": "331a6f677a0dc6facf971eda2faefd62b710a694a834bd1879fe8f3efc587fc9"
+  },
+  "media67AliasAsset": {
+    "path": "frontend-next/public/svoyak/media/v16/m-331a6f677a0dc6.mp4",
+    "sha256": "331a6f677a0dc6facf971eda2faefd62b710a694a834bd1879fe8f3efc587fc9"
+  },
+  "nutellaAsset": {
+    "path": "frontend-next/public/svoyak/media/v16/m-70f212f317c505.mp4",
+    "sha256": "70f212f317c5054b67f6db5b926161a10f236ece48b752db18037728125a647b"
+  },
+  "mediaSources": {
+    "path": "media-sources.json",
+    "sha256": "98d30f8c506b03512d571d360131347ca8314ab908b17fb499553e694a6f2145"
+  },
+  "mediaCounts": {
+    "underlyingOriginalNew": 1,
+    "reusedExistingPerformance": 1,
+    "newAudio": 0,
+    "newPhoto": 0
+  }
+}

@@ -1,3 +1,5 @@
+import {constructorChangesV49} from "../src/games/editorial-topics-v49.ts";
+import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {constructorChangesV29,reviewV29Topics} from '../src/games/editorial-topics-v29.ts';
@@ -25,7 +27,7 @@ const by=new Map(constructorChangesV29.map(r=>[r.id,r]));
 // then require the original historical after/before fields exactly as before.
 async function snapshot(){
  const loaded=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat();
- const superseded=[["V37b",constructorChangesV37b],["V37",constructorChangesV37],["V36",constructorChangesV36]].map(([label,rows])=>[label,new Map(rows.map(r=>[r.id,r]))]);
+ const superseded=[["V49",constructorChangesV49],["V37b",constructorChangesV37b],["V37",constructorChangesV37],["V36",constructorChangesV36]].map(([label,rows])=>[label,new Map(rows.map(r=>[r.id,r]))]);
  return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;
   for(const [label,changes] of superseded){const latest=changes.get(c.id);if(!latest)continue;for(const [k,v] of Object.entries(latest.after))assert.deepEqual(c[k],v,c.id+' actual '+label);c={...c,...latest.before};}
   for(const [k,v] of Object.entries(r.after))assert.deepEqual(c[k],v,c.id+' actual lazy selector');return {...c,...r.before};
@@ -60,5 +62,5 @@ test('all active ordinary and constructor prompts retain precisely historic over
  for(const game of GAME_IDS.filter(g=>g!=='svoyak')){const stock=moods.flatMap(m=>get(game,m)),keys=new Set(stock.map(c=>stockKey(game,c)));oldRows+=stock.length;
  for(const c of reviewed.filter(c=>c.game===game)){if(keys.has(ctorKey(c)))collisions.push(game+'|'+ctorKey(c));}}
  assert.equal(oldRows,1842);
- assert.deepEqual(collisions.sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
+ assert.deepEqual((await restoreAuditedHistoricalOverlaps(collisions)).sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
 });

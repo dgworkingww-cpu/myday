@@ -10,7 +10,7 @@ import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh
 import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
 import {newPartyMeta,newPartyDeck} from '../src/games/new-party-data.ts';
 import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
-import {captionPool} from '../src/games/caption-visual-model.ts';
+import {localCaptionPool,localCaptionMoods} from '../src/games/caption-meme-integrity.ts';
 const moods=['party','memes','smart','spicy','holiday'];
 const groups={};
 for(const g of ['truth','dare','never','lie','who','five','charades','alias'])groups[g]=m=>moodPrompts(g,m);
@@ -40,7 +40,7 @@ for(const [game,selector] of Object.entries(groups))for(const mood of moods)for(
 for(const g of Object.keys(groups)){for(const card of await topicCatalog.load(g)){
  add({id:'constructor:'+card.id,scope:'constructor',game:g,mood:null,prompt:card.prompt,payload:card,topics:card.topics,adult:card.adult,availability:'active'});
 }}
-for(const mood of moods)for(const {scene,prompt} of captionPool(mood,[],3)){
+for(const {id:mood} of localCaptionMoods.filter(m=>m.id!=='mix'))for(const {scene,prompt} of localCaptionPool(mood,[])){
  add({id:'caption:'+scene.id+':'+mood,scope:'caption',game:'caption',mood,prompt,payload:{sceneId:scene.id,tag:scene.tag},adult:mood==='spicy',media:scene.file,source:scene.source,license:scene.license,availability:'active'});
 }
 let version=Number(process.argv.find(x=>x.startsWith('--catalog='))?.split('=')[1]??0);
@@ -55,4 +55,4 @@ for(const [theme,cards] of Object.entries(pool))for(const {tier,q} of cards){
 const ids=new Set(rows.map(r=>r.id));if(ids.size!==rows.length)throw Error('duplicate audit identity');
 const count=(f)=>Object.fromEntries([...new Set(rows.map(f))].map(k=>[k,rows.filter(r=>f(r)===k).length]));
 const ignoredCaption={ordinary:moods.reduce((n,m)=>n+newPartyDeck('caption',m).length,0),constructor:(await topicCatalog.load('caption')).length,reason:'Inactive local text archive: current playable Meme-battle uses visual Caption pool'};
-console.log(JSON.stringify({version,method:'Actual non-Mix selectors + actual lazy game constructor + caption photo choices + current quiz catalog with explicit archived themes marked. Each row is an audit unit; not a claim of unique simultaneous questions. Mechanical flags are review leads only.',summary:{auditRows:rows.length,active:rows.filter(r=>r.availability==='active').length,byScope:count(r=>r.scope),byGame:count(r=>r.game),byAvailability:count(r=>r.availability),ignoredCaption,unreviewed:rows.length},rows},null,2));
+console.log(JSON.stringify({version,method:'Actual non-Mix selectors + actual lazy game constructor + actual local caption selectors (verified originals and separate creative reactions) + current quiz catalog with explicit archived themes marked. Each row is an audit unit; not a claim of unique simultaneous questions. Mechanical flags are review leads only.',summary:{auditRows:rows.length,active:rows.filter(r=>r.availability==='active').length,byScope:count(r=>r.scope),byGame:count(r=>r.game),byAvailability:count(r=>r.availability),ignoredCaption,unreviewed:rows.length},rows},null,2));
