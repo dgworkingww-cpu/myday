@@ -1,3 +1,4 @@
+import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
 import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
@@ -41,7 +42,7 @@ test('187 reviewed constructor IDs rewrite only prompts, all real payload fields
  }
  for(const game of groups){
   const cards=await topicCatalog.load(game);
-  assert.deepEqual(cards,reviewV26Topics(reviewed.filter(c=>c.game===game)));
+  assert.deepEqual(cards,reviewV28Topics(reviewV26Topics(reviewed.filter(c=>c.game===game))));
   const options={game,count:1,seed:'editorial-v25',topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false};
   assert.ok(eligibleCards(cards,options).every(c=>!c.adult),game);
   const adult={...options,audience:'adult',adultConsent:true,topics:['adult']};

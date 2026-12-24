@@ -1,3 +1,4 @@
+import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
 import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
@@ -24,6 +25,6 @@ test('all 182 constructor edits preserve stable IDs and adult flag, unedited car
  assert.equal(n,182);
 });
 test('actual lazy constructor exposes repaired cards only under allowed topics/context; no adult leakage in safe filters',async()=>{
- const revised=reviewV26Topics(reviewRemainingTopics(LOCAL_TOPIC_V21));
+ const revised=reviewV28Topics(reviewV26Topics(reviewRemainingTopics(LOCAL_TOPIC_V21)));
  for(const game of Object.keys(remainingStockRevisions)){const deck=await topicCatalog.load(game),expected=revised.filter(c=>c.game===game&&(game!=='imposter'||!!c.pair)&&(game!=='wrong'||!!c.answer));assert.deepEqual(deck,expected,game);for(const card of deck.filter(c=>remainingTopicRevisions[c.id])){const sel={game,count:1,seed:'audit',mode:'selected',topics:card.topics.slice(0,1),intensity:5,audience:card.adult?'adult':'safe',adultConsent:card.adult};assert.ok(eligibleCards(deck,sel).some(x=>x.id===card.id),card.id);if(card.adult)assert.ok(!eligibleCards(deck,{...sel,audience:'safe',adultConsent:false,topics:[],mode:'random'}).some(x=>x.id===card.id));}}
 });

@@ -5,7 +5,7 @@ export type HubGame=keyof typeof gameNames;
 export type HubRole="player"|"observer";
 export type HubMood="party"|"memes"|"smart"|"holiday"|"mix"|"spicy";
 export type HubView={code:string;rev:number;phase:"lobby"|"vote"|"selected"|"playing"|"closed";role:HubRole;me?:string;host?:string;max:number;players:{seat:string;name:string;score:number;ready:boolean;host:boolean}[];observerCount:number;now:number;available:HubGame[];implemented:HubGame[];
- adultHidden?:boolean;captionHidden?:boolean;captionVisualAvailable?:boolean;caption?:CaptionView;lieHidden?:boolean;lie?:LieView;phoneHidden?:boolean;phone?:PhoneView;adult?:{own:boolean;consented:number;total:number;allowed:boolean;active:boolean;stopped:boolean};
+ adultHidden?:boolean;captionHidden?:boolean;captionVisualAvailable?:boolean;captionBankRevision?:3;caption?:CaptionView;lieHidden?:boolean;lie?:LieView;phoneHidden?:boolean;phone?:PhoneView;adult?:{own:boolean;consented:number;total:number;allowed:boolean;active:boolean;stopped:boolean};
  poll?:{id:number;options:HubGame[];deadline:number;voted:number;ownVote?:HubGame;counts?:Partial<Record<HubGame,number>>};
  selected?:{game:HubGame;counts:Partial<Record<HubGame,number>>};
  svoyak?:(Omit<OnlineState,"ownWager"|"ownFinal"> & {ownWager?:number|null;ownFinal?:boolean;match:number});
