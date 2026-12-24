@@ -1,0 +1,51 @@
+import {apply,create,normalize,view,type Room,type Action} from "../myday-svoyak/engine.ts";
+import {arenaDeck,arenaSetupError} from "../myday-svoyak/arena.ts";
+import {parseArenaRules,type ArenaRules} from "../myday-svoyak/rules.ts";
+import {attachTrustedMatch,completeTrustedMatch,hostActor,HubError,type HubRoom} from "./engine.ts";
+const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
+const packs={party:"mix",memes:"stream",smart:"classic",holiday:"mix",mix:"mix"} as const;
+const deck=(s:Room)=>arenaDeck(s.arena!.seed,s.arena!.round,s.rules as ArenaRules);
+export function launchSvoyak(old:HubRoom,d:Record<string,unknown>,now:number,random=Math.random){
+ if(old.phase!=="selected"||old.selected?.game!=="svoyak"||old.players.length<2||old.players.length>4)return fail("BAD_PHASE","Свояк: нужно 2–4 игрока.");
+ const mood=typeof d.mood==="string"?d.mood:"mix";if(!Object.hasOwn(packs,mood))return fail("SPICY_CONSENT","Выбери общий режим без 18+.",403);
+ const context=mood as keyof typeof packs;
+ const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context,themes24:[],topics:[],catalog:24,artwork:true,variety:true};
+ const error=arenaSetupError(rules);if(error)return fail("NOT_ENOUGH_THEMES",error,422);
+ const seed=Math.floor(random()*4294967296),host=old.players.find(p=>p.actor===old.host)!;
+ let child=create(host.actor,host.name,old.players.length,0,rules,seed);child.app="tusnya";
+ for(const p of old.players.filter(p=>p.actor!==old.host)){const j=apply(child,p.actor,{type:"join",name:p.name},deck(child),now);if(j.error)return fail("BAD_PHASE",j.error);child=j.room;}
+ const start=apply(child,host.actor,{type:"start"},deck(child),now);if(start.error||start.room.phase!=="board")return fail("BAD_PHASE",start.error??"Не удалось начать.");
+ const next=attachTrustedMatch(old,"svoyak","poll-"+old.pollNumber);next.active!.svoyak=start.room;return next;
+}
+const allowed=new Set(["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","wager","final"]);
+export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<string,unknown>,now:number){
+ const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return fail("BAD_PHASE","Нет активного Свояка.");
+ if(!old.players.some(p=>p.actor===actor))return fail("OBSERVER_ONLY","Зритель не управляет игрой.",403);
+ if(d.match!==old.pollNumber)return fail("STALE","Игра уже сменилась.");
+ if(action==="gameFinish"){
+  if(!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий завершает матч.",403);
+  if(child.phase!=="end")return fail("BAD_PHASE","Матч ещё не завершён.");
+  // Shared series uses placement points; raw SV scores can go negative or into thousands.
+  const awards=Object.fromEntries(old.players.map(p=>{const points=child.players.find(x=>x.id===p.actor)!.points;return [p.seat,Math.max(0,3-child.players.filter(x=>x.points>points).length)];}));
+  return completeTrustedMatch(old,old.active!.ref,awards);
+ }
+ if(action!=="svoyakAction"||typeof d.move!=="string"||!allowed.has(d.move))return fail("BAD_INPUT","Неизвестный ход.",400);
+ if((d.move==="read-done"||d.move==="dj-start"||d.move==="dj-skip")&&!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий.",403);
+ // Final actions lack the engine's round check, so require the child revision context too.
+ if(d.round!==child.arena!.round)return fail("STALE","Раунд уже сменился.");
+ const a:Action={type:d.move};for(const k of ["cell","window","choice","amount","round","target"] as const)if(typeof d[k]==="number"&&Number.isSafeInteger(d[k]))a[k]=d[k];
+ if(typeof d.text==="string")a.text=d.text.trim().slice(0,120);
+ const result=apply(child,actor,a,deck(child),now);if(result.error)return fail("BAD_MOVE",result.error);
+ if(!result.changed)return old;const next=structuredClone(old);next.active!.svoyak=result.room;return next;
+}
+export function advanceSvoyak(old:HubRoom,now:number){
+ const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return old;
+ const next=structuredClone(old);if(!normalize(next.active!.svoyak!,deck(child),now))return old;return next;
+}
+export function svoyakView(old:HubRoom,actor:string,code:string,rev:number,now:number){
+ const child=old.active?.svoyak;if(old.phase!=="playing"||!child)return;
+ const v=view(child,deck(child),actor,code,rev,now);
+ // Observer never gets private selection fields (not even null placeholders).
+ if(v.me<0){const {ownWager:_w,ownFinal:_f,...publicView}=v;const clue=v.clue?{...v.clue,ownBid:undefined,bidMax:undefined}:null;return {...publicView,clue,match:old.pollNumber};}
+ return {...v,match:old.pollNumber};
+}
