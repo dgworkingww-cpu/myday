@@ -1,0 +1,13 @@
+import {catalog25,contexts25} from "./local-editorial-25.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {localMedia27Batch2} from "./local-media-27-batch2.ts";
+import {localMemeRegistry26,recencyThemes26,registryCounts26,quota20} from "./local-meme-registry-26.ts";
+export type {Context24};
+export {recencyThemes26,registryCounts26,quota20};
+const mediaContexts:Record<string,Context24>=Object.fromEntries(Object.keys(localMedia27Batch2).map(n=>[n,n==="Рунет 2026: звери и легенды"?"memes":"party"]));
+export const archiveThemes26=Object.keys(recencyThemes26).filter(n=>recencyThemes26[n]==="year25"||recencyThemes26[n]==="legend");
+export const catalog26={...catalog25,...localMedia27Batch2,...localMemeRegistry26};
+export const contexts26:Record<string,Context24>={...contexts25,...mediaContexts,...Object.fromEntries(Object.keys(localMemeRegistry26).map(n=>[n,"memes"]))};
+export const choices26=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts26).filter(n=>archiveThemes26.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts26[n]!=="adult"&&contexts26[n]!=="holiday":contexts26[n]===context);
+export const themeCounts26=Object.fromEntries(Object.entries(catalog26).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme26=(name:string)=>catalog26[name]?.some(({q})=>!!q.photo||!!q.media)??false;

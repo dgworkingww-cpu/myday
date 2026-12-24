@@ -1,0 +1,3639 @@
+{
+  "asOf": "2026-12-24",
+  "language": "ru",
+  "sources": {
+    "MLG": {
+      "label": "Медиалогия, рейтинг русскоязычных сообщений (1 янв–12 дек 2026)",
+      "url": "https://www.mlg.ru/ratings/research/15270/",
+      "kind": "annual-social-monitoring"
+    },
+    "BA1": {
+      "label": "Brand Analytics Q1, 1 янв–31 мар 2026",
+      "url": "https://brandanalytics.ru/blog/15-top-of-memes-russian-2026",
+      "kind": "quarter-social-monitoring"
+    },
+    "BA2": {
+      "label": "Brand Analytics Q2, 1 апр–30 июн 2026",
+      "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "kind": "quarter-social-monitoring"
+    },
+    "BA3": {
+      "label": "Brand Analytics Q3, 1 июл–30 сен 2026",
+      "url": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "kind": "quarter-social-monitoring"
+    },
+    "TJ": {
+      "label": "Т—Ж, обзор мемов 2026, редакция по месяцам",
+      "url": "https://t-j.ru/best-memes-2026/",
+      "kind": "editorial-chronology"
+    },
+    "METRO": {
+      "label": "Metro, обзор октября и ноября 2026",
+      "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "kind": "editorial-chronology"
+    },
+    "RIAMO": {
+      "label": "РИАМО, обзор 2026",
+      "url": "https://riamo.ru/articles/istorii/fa-vatafa-panch-i-mognu-glavnye-memy-2026-goda-kotorye-zapolonili-lentu/",
+      "kind": "editorial-chronology"
+    },
+    "RBC": {
+      "label": "РБК, темы соцмедиа 1 янв–1 дек 2026",
+      "url": "https://www.rbc.ru/society/14/12/2026/6b200ee46e3d5be97506b035",
+      "kind": "annual-social-monitoring"
+    },
+    "TJREG": {
+      "label": "Likeable, обзор 14 декабря 2026",
+      "url": "https://likeable.ru/news/siks-seven-vozglavil-top-memov-2026-2026-12-14",
+      "kind": "secondary-editorial"
+    },
+    "ECO": {
+      "label": "Т—Ж, экономические итоги 2026",
+      "url": "https://t-j.ru/economic-memes-2026/",
+      "kind": "secondary-editorial"
+    },
+    "MEMNOV": {
+      "label": "Мемепедия, ноябрь 2026, опубликовано 30 ноября",
+      "url": "https://memepedia.world/glavnye-memy-noyabrya-2026/",
+      "kind": "editorial-chronology"
+    },
+    "VV": {
+      "label": "ЩИ ВкусВилл, итоги 2026",
+      "url": "https://vkusvill.ru/media/journal/moti-chizkeyk-babuin-i-kola-chem-zapomnilsya-internet-v-2026-godu-chast-2.html",
+      "kind": "secondary-editorial"
+    },
+    "THIRD": {
+      "label": "Т—Ж, теория третьего варианта, середина декабря 2026 в русскоязычном сегменте",
+      "url": "https://t-j.ru/pord-verpno-meme/",
+      "kind": "editorial-chronology"
+    },
+    "DUROV": {
+      "label": "Мемепедия, выступление 2 декабря и пост автора 3 декабря 2026",
+      "url": "https://memepedia.world/durov-v-majke-prezentoval-novostnuyu-lentu-i-vse-zabyli-o-novostyax/",
+      "kind": "editorial-with-primary-post"
+    },
+    "GAZYAVA": {
+      "label": "Мемепедия, опубликовано 19 декабря, обновлено 23 декабря 2026, волна с конца ноября",
+      "url": "https://memepedia.world/gazyava/",
+      "kind": "editorial-chronology"
+    },
+    "DUMBFRUIT": {
+      "label": "Мемепедия, исходный пост 6 декабря, статья 8 декабря 2026",
+      "url": "https://memepedia.world/tupaya-frukta/",
+      "kind": "editorial-with-primary-post"
+    },
+    "TREND": {
+      "label": "Мемепедия, редакционная страница «Сегодня в тренде», проверена 24 декабря 2026",
+      "url": "https://memepedia.world/trending/",
+      "kind": "site-specific-trend-list"
+    },
+    "PORDMAIL": {
+      "label": "Hi-Tech Mail, обзор мема 22 декабря 2026",
+      "url": "https://hi-tech.mail.ru/articles/164056-pord-mem/",
+      "kind": "editorial-chronology"
+    },
+    "AIHERE": {
+      "label": "AIHere, коммерческий блог, сезонный формат, декабрь 2026",
+      "url": "https://aihere.ru/blog/trendy/trend-proshchay-2026-privet-2027/",
+      "kind": "commercial-lead-only"
+    },
+    "BA25": {
+      "label": "Brand Analytics, 1 янв–30 ноя 2025",
+      "url": "https://brandanalytics.ru/blog/brand-analytics-memes-2025-popular",
+      "kind": "annual-social-monitoring"
+    },
+    "MLG25": {
+      "label": "Медиалогия, мемы 2025",
+      "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-nazvala-samye-populyarnye-memy-2025-goda/",
+      "kind": "annual-social-monitoring"
+    },
+    "VED25": {
+      "label": "Ведомости, мемы 2025",
+      "url": "https://ved.vedomosti.ru/longreads/single/69539699a1530f7d78d34af2",
+      "kind": "editorial-chronology"
+    },
+    "VZHUH": {
+      "label": "Мемепедия, история Вжуха",
+      "url": "https://memepedia.world/vjuh/",
+      "kind": "editorial-chronology"
+    },
+    "FIASKO": {
+      "label": "Мемепедия, история фиаско",
+      "url": "https://memepedia.world/eto-fiasko-bratan/",
+      "kind": "editorial-chronology"
+    },
+    "NATASHA": {
+      "label": "Мемепедия, история Наташи",
+      "url": "https://memepedia.world/natash-my-tam-vsyo-uronili/",
+      "kind": "editorial-chronology"
+    },
+    "ZHDUN": {
+      "label": "Мемепедия, история Ждуна",
+      "url": "https://memepedia.world/zhdun/",
+      "kind": "editorial-chronology"
+    },
+    "DOG2018": {
+      "label": "Мемепедия, собачьи мемы 2018",
+      "url": "https://memepedia.world/sobachij-god-glavnye-memy-s-simvolom-2018/",
+      "kind": "editorial-chronology"
+    }
+  },
+  "recencyRules": {
+    "fresh14": {
+      "window": "2026-12-10..2026-12-24",
+      "weight": 40
+    },
+    "recent30": {
+      "window": "2026-11-24..2026-12-09",
+      "weight": 35
+    },
+    "quarter26": {
+      "window": "2026-09-24..2026-11-23",
+      "weight": 15
+    },
+    "year26": {
+      "window": "2026-01-01..2026-09-23 or only annual-wide evidence",
+      "weight": 10
+    },
+    "year25": {
+      "weight": 0
+    },
+    "legend": {
+      "weight": 0
+    },
+    "candidate": {
+      "weight": 0
+    },
+    "strict": "Conservative: date of source publication is not meme popularity date. Uncertain month crossing cutoff falls into older bucket. A year-wide ranking never promotes to fresh. Do not silently fill the quota; report shortage and ask to broaden. No duplicates by meme-family ID."
+  },
+  "counts": {
+    "year26": 66,
+    "quarter26": 17,
+    "fresh14": 1,
+    "recent30": 3,
+    "candidate": 1,
+    "year25": 8,
+    "legend": 5
+  },
+  "items": [
+    {
+      "id": "ru-meme-six-seven",
+      "title": "6–7",
+      "origin": "2025, западный мем; новая волна весной 2026",
+      "popularityWindow": "2026-03..05",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA1",
+        "TJ"
+      ],
+      "context": "Жест ладонями вверх-вниз, произвольная реакция.",
+      "question": {
+        "prompt": "Какую пару цифр выкрикивают с жестом, напоминающим весы?",
+        "acceptedAnswers": [
+          "67",
+          "сикс севен",
+          "six seven"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 2100000,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-cheremsha",
+      "title": "Черемша",
+      "origin": "точный день неизвестен",
+      "popularityWindow": "2026-05",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2",
+        "TJ"
+      ],
+      "context": "Вымышленный зверь из псевдосоветских ИИ-историй.",
+      "question": {
+        "prompt": "Как зовут героя советского нейробрейнрота с львиной головой и заячьим телом?",
+        "acceptedAnswers": [
+          "черемша"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 1100000,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-burmalda",
+      "title": "Бурмалда",
+      "origin": "неизвестно; заметный рост Q2",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2"
+      ],
+      "context": "Абсурдное многозначное слово стримерской среды.",
+      "question": {
+        "prompt": "Как называется мемное слово для бессмыслицы и фантастического зверя?",
+        "acceptedAnswers": [
+          "бурмалда"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 1000000,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-backrooms",
+      "title": "Бэкрумс",
+      "origin": "старый интернет-хоррор; новая волна 2026",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2"
+      ],
+      "context": "Пустые коридоры, знакомая и тревожная архитектура.",
+      "question": {
+        "prompt": "Как называют интернет-вселенную бесконечных пустых комнат и коридоров?",
+        "acceptedAnswers": [
+          "бэкрумс",
+          "бекрумс",
+          "backrooms",
+          "закулисье"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 642800,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kotost",
+      "title": "Котость",
+      "origin": "неизвестно; Q2 рост",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2"
+      ],
+      "context": "Нелепые слова с приставками и суффиксами «муринского» словаря.",
+      "question": {
+        "prompt": "Какое мемное слово с суффиксом «-ость» стало ярлыком кошачьего сленга?",
+        "acceptedAnswers": [
+          "котость"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 642000,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-mozno",
+      "title": "Можно, а зачем?",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA1",
+        "RIAMO"
+      ],
+      "context": "Ответ представителя АвтоВАЗа на автомобильный вопрос.",
+      "question": {
+        "prompt": "Какую короткую отговорку мемного директора АвтоВАЗа используют, когда не хотят что-то улучшать?",
+        "acceptedAnswers": [
+          "можно а зачем",
+          "а зачем"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 518300,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kanye-concert",
+      "title": "Концерт Канье",
+      "origin": "лето 2026, ожидание концерта",
+      "popularityWindow": "2026-07..08",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "RBC"
+      ],
+      "context": "Шутки вокруг возможного приезда рэпера.",
+      "question": {
+        "prompt": "Какого американского рэпера ждали в России так активно, что ожидание стало мемом?",
+        "acceptedAnswers": [
+          "канье",
+          "канье уэст",
+          "kanye west"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 303100,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-ganvest",
+      "title": "Словарь Ганвеста",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA1",
+        "TJ"
+      ],
+      "context": "Набор нарочито бессмысленных слов.",
+      "question": {
+        "prompt": "Какой рэпер превратил «фа», «пепе» и «шнейне» в мемный словарь?",
+        "acceptedAnswers": [
+          "ганвест",
+          "ganvest"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 296900,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-return2016",
+      "title": "Верните 2016",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA1"
+      ],
+      "context": "Ностальгия по интернету десятилетней давности.",
+      "question": {
+        "prompt": "Какой год интернет в начале 2026 предложил вернуть?",
+        "acceptedAnswers": [
+          "2016",
+          "две тысячи шестнадцатый"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 266800,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-hermesovka",
+      "title": "Баронесса де Синяк / Эрмесовка",
+      "origin": "лето 2026; отдельная осенняя волна",
+      "popularityWindow": "2026-07..11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "METRO",
+        "MLG"
+      ],
+      "context": "Вымышленный псевдоархив с узнаваемым персонажем. Отдельная метка общего мемного семейства, не факт биографии.",
+      "question": {
+        "prompt": "Как называли вымышленное место из мемов про баронессу де Синяк?",
+        "acceptedAnswers": [
+          "эрмесовка",
+          "гермесовка"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 266700,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "широкая семья Синяка, не отдельная карточка"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kolbasenko",
+      "title": "Данил Колбасенко",
+      "origin": "неизвестно точнее января",
+      "popularityWindow": "2026-01",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "TJ"
+      ],
+      "context": "Мемное представление на стриме. Без подробностей о несовершеннолетнем.",
+      "question": {
+        "prompt": "Как зовут героя мемного энергичного представления на стриме начала 2026?",
+        "acceptedAnswers": [
+          "данил колбасенко",
+          "даниил колбасенко"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 264800,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-koch",
+      "title": "Коч братан",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-01..12",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG"
+      ],
+      "context": "Реплика для повторения в чатах.",
+      "question": null,
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 224300,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-bees",
+      "title": "Кто пчёлок уважает",
+      "origin": "старая песня; viral ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "RIAMO"
+      ],
+      "context": "Ироническое объяснение неудач отношением к пчёлам.",
+      "question": {
+        "prompt": "Кого якобы нужно уважать, чтобы неприятности обходили стороной?",
+        "acceptedAnswers": [
+          "пчёлок",
+          "пчёл"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 189300,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-dog-tiger",
+      "title": "Вот такие дела, собачка",
+      "origin": "фото конец 2010-х; возвращение август 2026",
+      "popularityWindow": "2026-08..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA3",
+        "TJ"
+      ],
+      "context": "Тигр делится проблемами с собакой.",
+      "question": {
+        "prompt": "Какое животное выслушивает хищника в меме про бассейн?",
+        "acceptedAnswers": [
+          "собака",
+          "собачка",
+          "овчарка"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 135200,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-toxis",
+      "title": "Возьми телефон, детка",
+      "origin": "трек 2025; мем февраль 2026",
+      "popularityWindow": "2026-02",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA1",
+        "TJ"
+      ],
+      "context": "Мемный концертный фрагмент о звонке.",
+      "question": {
+        "prompt": "Какой рэпер стал героем мемов про невозможность дозвониться?",
+        "acceptedAnswers": [
+          "токсис",
+          "токсисc",
+          "toxis",
+          "toxi$"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only",
+        "contextPortrait": {
+          "url": "https://commons.wikimedia.org/wiki/File:Toxis_(2026-06-16)_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "credit": "Forbes",
+          "note": "Портрет из другого видео, а не оригинальный мем/аудио; кадр кадрирован/увеличен.",
+          "status": "license-page-verified-not-original-meme",
+          "downloaded": false
+        }
+      },
+      "ranking": {
+        "approximateMentions": 126900,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-ohayo",
+      "title": "Охаёшечки Даттебаёшечки",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA3"
+      ],
+      "context": "Пародийное приветствие аниме-фанатов.",
+      "question": {
+        "prompt": "Из какого аниме пришло словечко «даттэбаё», обыгранное в приветствии?",
+        "acceptedAnswers": [
+          "наруто",
+          "naruto"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 122900,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-shuesh",
+      "title": "Да ты шуешь",
+      "origin": "ИИ-ролики Q2",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2"
+      ],
+      "context": "Ошибка произношения в нейропародии мультфильма.",
+      "question": {
+        "prompt": "Какой мультсериал пародировали, когда ИИ выдал «Да ты шуешь»?",
+        "acceptedAnswers": [
+          "барбоскины"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 113200,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-haaland",
+      "title": "Холанд",
+      "origin": "футбольные мемы ранее; новая волна 2026",
+      "popularityWindow": "2026-06..07",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2",
+        "RIAMO"
+      ],
+      "context": "Скорость норвежского нападающего стала шаблоном.",
+      "question": {
+        "prompt": "Какого норвежского футболиста обыгрывали в эдитах как невероятно быстрого героя?",
+        "acceptedAnswers": [
+          "холанд",
+          "холланн",
+          "холланд",
+          "эрлинг холанд",
+          "haaland"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only",
+        "contextPortrait": {
+          "url": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023.jpg",
+          "license": "CC BY-SA 4.0",
+          "credit": "Jacek Stanislawek",
+          "note": "Фото футболиста в матче 2023, не мемный кадр; учитывать права личности.",
+          "status": "license-page-verified-not-original-meme",
+          "downloaded": false
+        }
+      },
+      "ranking": {
+        "approximateMentions": 102800,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-musya",
+      "title": "Муся, это ты?",
+      "origin": "весна 2026",
+      "popularityWindow": "2026-04",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "TJ"
+      ],
+      "context": "Поиск домашнего питомца в абсурдных ситуациях.",
+      "question": {
+        "prompt": "Как звали кошку, которую пытались опознать в болоте?",
+        "acceptedAnswers": [
+          "муся",
+          "муся это ты"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 99600,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-plaksik",
+      "title": "Плаксик",
+      "origin": "фильм 2008; возвращение весна 2026",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG",
+        "BA2"
+      ],
+      "context": "Большеглазая морская свинка для реакции на драму.",
+      "question": {
+        "prompt": "Морскую свинку с огромными глазами в мемах зовут как?",
+        "acceptedAnswers": [
+          "плаксик"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": {
+        "approximateMentions": 97100,
+        "source": "MLG",
+        "window": "2026-01-01/2026-12-12",
+        "scope": "all monitored Russian-language social media, not TikTok-only",
+        "caveat": "число сообщений, не просмотры/уникальные люди"
+      },
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-vozduhan",
+      "title": "Воздухан",
+      "origin": "точный день неизвестен",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Слова вместо действий.",
+      "question": {
+        "prompt": "Как одним мемным словом называют того, кто обещает, но ничего не делает?",
+        "acceptedAnswers": [
+          "воздухан"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-puhosos",
+      "title": "Пухосос",
+      "origin": "июнь 2026",
+      "popularityWindow": "2026-06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Мифическая городская техника для тополиного пуха.",
+      "question": {
+        "prompt": "Как называли воображаемую машину, собирающую тополиный пух?",
+        "acceptedAnswers": [
+          "пухосос"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-everest",
+      "title": "Гора Эверест на фоне меня",
+      "origin": "2026, весна",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Музыкальный шаблон преувеличенного превосходства. Без воспроизведения трека.",
+      "question": {
+        "prompt": "Какая гора стала символом иронического превосходства в мемах на песню INSTASAMKA?",
+        "acceptedAnswers": [
+          "эверест",
+          "джомолунгма",
+          "гора эверест"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-sedaya",
+      "title": "ИИ-версия «Седой ночи»",
+      "origin": "2026, весна",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Необычная ИИ-интерпретация известной песни; не подлинное исполнение.",
+      "question": {
+        "prompt": "Какой рэпер стал персонажем нейрокавера «Седая ночь»?",
+        "acceptedAnswers": [
+          "канье уэст",
+          "канье",
+          "kanye west"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-brdysh",
+      "title": "Брдыщ",
+      "origin": "2026, весна",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Существо из псевдосоветской вселенной.",
+      "question": {
+        "prompt": "Какой советский нейрозверь совмещает рыбу и пса?",
+        "acceptedAnswers": [
+          "брдыщ"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-defoe",
+      "title": "Как у Уиллема Дефо",
+      "origin": "весна 2026",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2",
+        "TJREG"
+      ],
+      "context": "Рэп и позы актёра стали объектом пародий.",
+      "question": {
+        "prompt": "Чьё лицо стало мемным эталоном в тренде на трек «ДЭФО»?",
+        "acceptedAnswers": [
+          "уиллем дефо",
+          "виллем дефо",
+          "willem dafoe",
+          "дефо"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-mouse-shame",
+      "title": "Мышь позора",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Комментарий обгоняет исходный пост по реакциям.",
+      "question": {
+        "prompt": "Как зовут мемного грызуна, когда комментарий популярнее поста?",
+        "acceptedAnswers": [
+          "мышь позора"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-math49",
+      "title": "7×7=49",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Числовая мемная система типажей.",
+      "question": null,
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-apple-spy",
+      "title": "Сок «Любимый»",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "В составе вкусов находят один и тот же фрукт.",
+      "question": {
+        "prompt": "Какой фрукт шутники ищут в разных вкусах сока «Любимый»?",
+        "acceptedAnswers": [
+          "яблоко",
+          "яблоки"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-sancho",
+      "title": "Санчо Панчо",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Кулинарное название превращается в универсальную реплику.",
+      "question": {
+        "prompt": "Как назывался мемный тортик с рифмующимся названием?",
+        "acceptedAnswers": [
+          "санчо панчо"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-mirrors",
+      "title": "Межбоковые зеркала",
+      "origin": "июнь 2026, ПМЭФ",
+      "popularityWindow": "2026-06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA2"
+      ],
+      "context": "Необычный автомобильный термин в презентации.",
+      "question": {
+        "prompt": "Какое странное название зеркал прозвучало на презентации Lada Azimut?",
+        "acceptedAnswers": [
+          "межбоковые зеркала",
+          "межбоковые"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-mognu",
+      "title": "Я тебя могну",
+      "origin": "слово старше; трек лето 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "TJ",
+        "ECO"
+      ],
+      "context": "Шутливое обозначение превосходства.",
+      "question": {
+        "prompt": "Какой глагол из мемов про луксмаксинг означает затмить другого?",
+        "acceptedAnswers": [
+          "могнуть",
+          "могать",
+          "могну"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-owl-rope",
+      "title": "Сова на скакалке",
+      "origin": "июль 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "RIAMO"
+      ],
+      "context": "Карточка-предсказание неудачи.",
+      "question": {
+        "prompt": "На каком спортивном снаряде прыгает мемная сова, предвещающая провал?",
+        "acceptedAnswers": [
+          "скакалка",
+          "скакалке",
+          "на скакалке"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kolobok",
+      "title": "Колобок против Человека-паука",
+      "origin": "июль–август 2026",
+      "popularityWindow": "2026-07..08",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "RIAMO",
+        "RBC"
+      ],
+      "context": "Мемный конфликт кинопроката.",
+      "question": {
+        "prompt": "Какой сказочный герой стал мемным конкурентом Человека-паука?",
+        "acceptedAnswers": [
+          "колобок"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zayka",
+      "title": "Очень необычно, зайка",
+      "origin": "старый портрет; подпись лето 2026",
+      "popularityWindow": "2026-08",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "TJ"
+      ],
+      "context": "Вежливое неодобрение в реакции на спорную идею.",
+      "question": {
+        "prompt": "Какой актёр изображён в оригинальной фотографии мема «Очень необычно, зайка»?",
+        "acceptedAnswers": [
+          "элайджа вуд",
+          "элайджа вудд",
+          "elijah wood",
+          "вуд"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only",
+        "contextPortrait": {
+          "url": "https://commons.wikimedia.org/wiki/File:Elijah_Wood_(47955397556).jpg",
+          "license": "CC BY-SA 2.0",
+          "credit": "Gage Skidmore",
+          "note": "Фото 2019, не исходный портрет мема.",
+          "status": "license-page-verified-not-original-meme",
+          "downloaded": false
+        }
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-fly-brain",
+      "title": "Мозг мухи",
+      "origin": "осень 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Шутки о цифровой модели дрозофилы. Не утверждаем загрузку сознания.",
+      "question": {
+        "prompt": "Мозгу какого насекомого интернет придумал виртуальную работу и Doom?",
+        "acceptedAnswers": [
+          "муха",
+          "дрозофила",
+          "мухи"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-fake-bento",
+      "title": "Фейковый бенто",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Интонация из ролика о муляже торта.",
+      "question": {
+        "prompt": "Что было фейковым в завирусившемся ролике о декоративном тортике?",
+        "acceptedAnswers": [
+          "бенто",
+          "бенто торт"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-homer-barts",
+      "title": "Гомер Бартов выпустил",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Пародийный ролик, не оригинальная серия.",
+      "question": {
+        "prompt": "Кого Гомер выпустил толпой в мемном ролике?",
+        "acceptedAnswers": [
+          "бартов",
+          "барт",
+          "барта"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-hoa",
+      "title": "Хоа-хоа-хоа",
+      "origin": "старый сезонный мем; новая волна осень 2026",
+      "popularityWindow": "2026-09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Осенняя эстетика, ассоциация с вампирской сагой.",
+      "question": {
+        "prompt": "Какая вампирская сага ассоциируется с осенними эдитами «хоа хоа хоа»?",
+        "acceptedAnswers": [
+          "сумерки",
+          "twilight"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-i-vladu",
+      "title": "И Владу",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Большая порция еды по сравнению с обычной.",
+      "question": {
+        "prompt": "Кому в мемных кулинарных роликах достается непропорционально огромная порция?",
+        "acceptedAnswers": [
+          "владу",
+          "влад"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-burkovsky",
+      "title": "Язык Бурковского",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Пародии на частое переключение русского и английского.",
+      "question": {
+        "prompt": "Какой актёр оказался героем мемов про смешанную русско-английскую речь?",
+        "acceptedAnswers": [
+          "андрей бурковский",
+          "бурковский"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zazerkalie",
+      "title": "Зазеркалье",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3",
+        "TJ"
+      ],
+      "context": "Абсурдная игровая вселенная с собственными терминами.",
+      "question": {
+        "prompt": "В какой вымышленной мемной вселенной живет Сатор Арепыч?",
+        "acceptedAnswers": [
+          "зазеркалье"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-quadro",
+      "title": "Квадробика угу",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Звуковая реакция с узнаваемой интонацией.",
+      "question": {
+        "prompt": "О каком увлечении говорили в мемном звуке с протяжным «угу»?",
+        "acceptedAnswers": [
+          "квадробика",
+          "квадробике"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-mbappe",
+      "title": "Диктатор Мбаппе",
+      "origin": "шутки старше; волна 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Фанатская вымышленная карикатура власти.",
+      "question": {
+        "prompt": "Какого футболиста мемы изображают всесильным правителем футбола?",
+        "acceptedAnswers": [
+          "мбаппе",
+          "килиан мбаппе",
+          "mbappe"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-chip45",
+      "title": "На 45-й секунде",
+      "origin": "старое видео; волна летом 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Реакция на постепенное ухудшение ситуации.",
+      "question": {
+        "prompt": "Какой острый снек ел Ванзай в источнике мема о слезах на 45-й секунде?",
+        "acceptedAnswers": [
+          "чипсы",
+          "острые чипсы"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-sunny",
+      "title": "Ты солнечная?",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Ироническая реплика о странном поступке.",
+      "question": {
+        "prompt": "Какой вопрос про солнце стал мемной реакцией на нелогичные решения?",
+        "acceptedAnswers": [
+          "ты солнечная"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zachek",
+      "title": "Зачекушье",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Пародия на Backrooms с отдельными вымышленными уровнями.",
+      "question": {
+        "prompt": "Как называется мемная пародия на Закулисье, связанная с чекушкой?",
+        "acceptedAnswers": [
+          "зачекушье"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-messi-yamal",
+      "title": "Месси купает Ямаля",
+      "origin": "фото 2007; известность 2024; волна 2026",
+      "popularityWindow": "2026-07",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Старая фотосессия и фанатская легенда о передаче таланта.",
+      "question": {
+        "prompt": "Какого будущего футболиста Месси купал младенцем на фото 2007 года?",
+        "acceptedAnswers": [
+          "ламин ямаль",
+          "ямаль",
+          "lamine yamal"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kvakin",
+      "title": "Геннадий Квакин",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Абсурдный комментарий поверх неудачных действий.",
+      "question": {
+        "prompt": "На каком гимнастическом снаряде якобы выступал вымышленный Геннадий Квакин?",
+        "acceptedAnswers": [
+          "бревно",
+          "бревне"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zus",
+      "title": "Ремонт с Зусом",
+      "origin": "старый мультфильм; волна 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Мемная рубрика неудачного ремонта.",
+      "question": {
+        "prompt": "Из какого мультсериала мастер Зус, известный мемными ремонтами?",
+        "acceptedAnswers": [
+          "гравити фолз",
+          "gravity falls"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-cheesy",
+      "title": "Сырный Михаил",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Таинственный герой шотландского блогера.",
+      "question": {
+        "prompt": "Как на русский переводят имя мемного соседа Cheesy Michael?",
+        "acceptedAnswers": [
+          "сырный михаил",
+          "сырный миша"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-genius",
+      "title": "Привет друзья, зовусь я гений",
+      "origin": "старый мультфильм; волна 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Ироническая реакция на сомнительное изобретение.",
+      "question": {
+        "prompt": "Из какого мультфильма мемная самопрезентация гения?",
+        "acceptedAnswers": [
+          "фиксики против кработов",
+          "фиксики"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-pants",
+      "title": "Штаны топ",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Абсурдные рифмы и обзоры одежды.",
+      "question": {
+        "prompt": "Какой предмет одежды мем описывает через нелепые карманы?",
+        "acceptedAnswers": [
+          "штаны",
+          "брюки"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-diamonds33",
+      "title": "Дом на Алмазной 33",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Музыкальная история из Minecraft-контента.",
+      "question": {
+        "prompt": "На какой улице находится мемный дом номер 33 из роликов Влада Владуса?",
+        "acceptedAnswers": [
+          "алмазная",
+          "алмазной",
+          "алмазная 33"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-systems",
+      "title": "Все системы включены",
+      "origin": "старый мультфильм; волна 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Грандиозный старт мелкой бытовой задачи.",
+      "question": {
+        "prompt": "Из какого мультсериала реплика о включении всех систем?",
+        "acceptedAnswers": [
+          "супер крылья",
+          "super wings"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-grades",
+      "title": "Математика 2",
+      "origin": "старое видео; волна 2026",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Комическое перечисление одинаковых школьных оценок.",
+      "question": {
+        "prompt": "Какую оценку выставляли всем предметам в мемном ролике про учительницу?",
+        "acceptedAnswers": [
+          "2",
+          "два",
+          "двойка"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-pastila",
+      "title": "Директор Пастилы",
+      "origin": "июнь; волна сентябрь 2026",
+      "popularityWindow": "2026-06..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Постановочный мем о преданности любимому продукту.",
+      "question": {
+        "prompt": "Какой сладостью в мемных роликах требует увлекаться директор предприятия?",
+        "acceptedAnswers": [
+          "пастила",
+          "белевская пастила"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-chile",
+      "title": "Узкий Чили",
+      "origin": "сентябрь 2026",
+      "popularityWindow": "2026-09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Суженные автомобили и предметы в честь очертаний страны.",
+      "question": {
+        "prompt": "Какую страну делают мемно узкой вместе со всеми вещами внутри неё?",
+        "acceptedAnswers": [
+          "чили",
+          "chile"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-kontorka",
+      "title": "Конторка",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-07..09",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA3"
+      ],
+      "context": "Сатирическая вымышленная офисная вселенная.",
+      "question": {
+        "prompt": "Чем по мемной мифологии Конторки выдают зарплату?",
+        "acceptedAnswers": [
+          "кукишами",
+          "кукиши",
+          "кукиш"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-dryas",
+      "title": "Дрысясися",
+      "origin": "неизвестно",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA1"
+      ],
+      "context": "Фиолетовый ИИ-персонаж, которому постоянно не везёт.",
+      "question": {
+        "prompt": "Как зовут фиолетового мемного героя, у которого в нейросериалах всё идет не так?",
+        "acceptedAnswers": [
+          "дрысясися"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zhkh",
+      "title": "ЖКХ, вы чё творите?",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA1"
+      ],
+      "context": "Реакция на квитанции и коммунальные сюрпризы.",
+      "question": {
+        "prompt": "Какую сферу высмеивают фразой «вы чё творите?» в мемных роликах о квитанциях?",
+        "acceptedAnswers": [
+          "жкх",
+          "коммунальные услуги",
+          "коммуналка"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-centralcat",
+      "title": "Ыыыыффф",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA1"
+      ],
+      "context": "Странное сообщение официального канала, объяснённое котом-админом.",
+      "question": {
+        "prompt": "Какой регулятор объяснил бессмысленный пост котом на клавиатуре?",
+        "acceptedAnswers": [
+          "банк россии",
+          "центробанк",
+          "цб",
+          "цбр"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-filyai",
+      "title": "Филяй",
+      "origin": "начало 2026",
+      "popularityWindow": "2026-01..03",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA1"
+      ],
+      "context": "Русское слуховое переосмысление немецкого слова.",
+      "question": {
+        "prompt": "Какое мемное слово расслышали в немецком «vielleicht»?",
+        "acceptedAnswers": [
+          "филяй",
+          "филяи"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-penguin",
+      "title": "Пингвин-нигилист",
+      "origin": "старый документальный кадр; волна январь 2026",
+      "popularityWindow": "2026-01",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Одинокий пингвин направляется к горам; не воспроизводить трагические детали ради шутки.",
+      "question": {
+        "prompt": "Кто один идет к горам в мемном документальном кадре?",
+        "acceptedAnswers": [
+          "пингвин",
+          "пингвин нигилист"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-jacket",
+      "title": "Самонадутие",
+      "origin": "февраль 2026",
+      "popularityWindow": "2026-02",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Переписка на площадке объявлений о необычном свойстве куртки. Не путать с безопасной одежной инструкцией.",
+      "question": {
+        "prompt": "В каком предмете одежды в мемном объявлении интересовались способностью надуваться от воды?",
+        "acceptedAnswers": [
+          "куртка",
+          "пуховик",
+          "куртке",
+          "пуховике"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-punch",
+      "title": "Панч",
+      "origin": "февраль 2026; новая новость в декабре, не свежий мем",
+      "popularityWindow": "2026-02",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Макака в зоопарке с плюшевой игрушкой; не шутить о смерти или издевательствах.",
+      "question": {
+        "prompt": "Как звали обезьянку, которую интернет запомнил с плюшевым другом?",
+        "acceptedAnswers": [
+          "панч",
+          "пунч",
+          "punch"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-fruit",
+      "title": "Фруктовые ИИ-сериалы",
+      "origin": "весна 2026",
+      "popularityWindow": "2026-04",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "TJ",
+        "BA1"
+      ],
+      "context": "Абсурдная мелодрама с ожившими ягодами.",
+      "question": {
+        "prompt": "Какой фрукт появляется у двух клубник в мемной нейромелодраме?",
+        "acceptedAnswers": [
+          "банан",
+          "бананчик"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-pibble",
+      "title": "Пиббл",
+      "origin": "старый образ; весна 2026",
+      "popularityWindow": "2026-04..06",
+      "recencyBucket": "year26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Невозмутимый белый пёс на серфе.",
+      "question": {
+        "prompt": "Какой породы белый пес из мемных ИИ-роликов о серфинге?",
+        "acceptedAnswers": [
+          "французский бульдог",
+          "бульдог"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-blue-fruity",
+      "title": "Блути-фрути",
+      "origin": "15 октября 2026",
+      "popularityWindow": "2026-10..11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "METRO"
+      ],
+      "context": "Две маленькие хихикающие феи общаются тарабарщиной.",
+      "question": {
+        "prompt": "Как называются мемные слова двух смеющихся лысых фей?",
+        "acceptedAnswers": [
+          "блути фрути"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-child-photo",
+      "title": "В детстве я любила фотографироваться",
+      "origin": "осень 2026",
+      "popularityWindow": "2026-10..11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "METRO"
+      ],
+      "context": "Идеализированные снимки постепенно уступают реальным.",
+      "question": {
+        "prompt": "Чем генерируют идеальные детские фото в тренде, завершающемся настоящим снимком?",
+        "acceptedAnswers": [
+          "ии",
+          "нейросеть",
+          "нейросети",
+          "искусственный интеллект"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-makeup",
+      "title": "Макияж силой мысли",
+      "origin": "сентябрь–ноябрь 2026",
+      "popularityWindow": "2026-10..11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "METRO"
+      ],
+      "context": "Пародии на косметическую рекламу без заметного нанесения.",
+      "question": {
+        "prompt": "Какую модель обыгрывали в тренде про нанесение макияжа почти без косметики?",
+        "acceptedAnswers": [
+          "кендалл дженнер",
+          "кендалл",
+          "kendall jenner"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-vertu",
+      "title": "Vertu без камеры",
+      "origin": "ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "METRO"
+      ],
+      "context": "Мемное оправдание отсутствия фотографий.",
+      "question": {
+        "prompt": "Телефон какого люксового бренда стал мемом про отсутствие камеры?",
+        "acceptedAnswers": [
+          "vertu",
+          "верту"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-capisco",
+      "title": "Каписько",
+      "origin": "ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "METRO"
+      ],
+      "context": "Шутливая передача звучания итальянского слова.",
+      "question": {
+        "prompt": "Как в мемах переиначили итальянское capisco?",
+        "acceptedAnswers": [
+          "каписько",
+          "каписко"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-knight-cat",
+      "title": "Котёнок-рыцарь",
+      "origin": "август 2026; волна октябрь",
+      "popularityWindow": "2026-10",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Маленький кот с мечом как символ решимости.",
+      "question": {
+        "prompt": "Кто стал мемным маленьким воином, готовым справиться с тяжелым понедельником?",
+        "acceptedAnswers": [
+          "котенок",
+          "котенок рыцарь",
+          "кот"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-airfryer",
+      "title": "Аэрогрильный образ жизни",
+      "origin": "осень 2026",
+      "popularityWindow": "2026-10",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Бытовой прибор в пародиях на потребительский уклад.",
+      "question": {
+        "prompt": "Какой кухонный прибор стал героем осенних мемов про привычный быт?",
+        "acceptedAnswers": [
+          "аэрогриль"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-rumple",
+      "title": "Румпельштильцхен",
+      "origin": "осень 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "ИИ-фэнтези, ошибочно принятое за кинокадр.",
+      "question": {
+        "prompt": "Какого сказочного персонажа изображает танцующий человечек из нейроролика на сеновале?",
+        "acceptedAnswers": [
+          "румпельштильцхен",
+          "румпельштильцхену",
+          "rumplestiltskin"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-ufc-wave",
+      "title": "Боец UFC машет рукой",
+      "origin": "конец октября 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Сдержанный жест на фоне восторга фанатов.",
+      "question": {
+        "prompt": "Какой боец стал мемом про скромный взмах руки с яблоком в другой?",
+        "acceptedAnswers": [
+          "мовсар евлоев",
+          "евлоев"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-snowmei",
+      "title": "Мэй-Мэй",
+      "origin": "фото 2024; переработка осень 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ"
+      ],
+      "context": "Ирбис с большими глазами и протянутой лапой.",
+      "question": {
+        "prompt": "Какого зверя с глазами кошки Мэй-Мэй стали отправлять в чаты?",
+        "acceptedAnswers": [
+          "снежный барс",
+          "барс",
+          "ирбис"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-pattinson",
+      "title": "Паттинсон заберёт работу",
+      "origin": "ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "TJ",
+        "MEMNOV"
+      ],
+      "context": "Пародийные монтажи актёра в самых разных профессиях.",
+      "question": {
+        "prompt": "Какой актёр в мемах якобы заберёт всю работу вместо ИИ?",
+        "acceptedAnswers": [
+          "роберт паттинсон",
+          "паттинсон",
+          "robert pattinson"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-baboon",
+      "title": "Озадаченный бабуин",
+      "origin": "фото около 2016; мем начало ноября 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "MEMNOV",
+        "VV"
+      ],
+      "context": "Выразительная гримаса обезьяны как неловкая реакция.",
+      "question": {
+        "prompt": "Какой примат стал мемом с прищуренными глазами и оскалом?",
+        "acceptedAnswers": [
+          "бабуин"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-add-something",
+      "title": "Они что-то добавляют",
+      "origin": "старый игровой мем; волна осень 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "MEMNOV"
+      ],
+      "context": "Пародийное объяснение бытовых неудобств таинственной добавкой.",
+      "question": {
+        "prompt": "Из какой игры пришла исходная фраза про в воду что-то добавляют?",
+        "acceptedAnswers": [
+          "half life 2",
+          "халф лайф 2"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-kojima",
+      "title": "Кодзима думает",
+      "origin": "ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "MEMNOV"
+      ],
+      "context": "Фото геймдизайнера с абсурдными псевдофилософскими мыслями.",
+      "question": {
+        "prompt": "Какого геймдизайнера в мемах изображают размышляющим о нелепых вещах?",
+        "acceptedAnswers": [
+          "хидео кодзима",
+          "кодзима",
+          "hideo kojima"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only",
+        "contextPortrait": {
+          "url": "https://commons.wikimedia.org/wiki/File:Hideo_Kojima_2025_SXSW.jpg",
+          "license": "CC BY-SA 4.0",
+          "credit": "AirEdits",
+          "note": "Фото 2025, не мемеозная задумчивая фотография.",
+          "status": "license-page-verified-not-original-meme",
+          "downloaded": false
+        }
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    },
+    {
+      "id": "ru-meme-gta6",
+      "title": "Мемы вокруг GTA VI",
+      "origin": "ноябрь 2026",
+      "popularityWindow": "2026-11",
+      "recencyBucket": "quarter26",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "MEMNOV"
+      ],
+      "context": "Мемы о долгом ожидании игры и виртуальной бытовой жизни.",
+      "question": {
+        "prompt": "Какую игру объявили в мемах главным способом выпасть из реальной жизни после долгого ожидания?",
+        "acceptedAnswers": [
+          "gta 6",
+          "gta vi",
+          "гта 6",
+          "гта шесть"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-third-option",
+      "title": "Теория третьего варианта",
+      "origin": "лето западный интернет; русский тренд середина декабря",
+      "popularityWindow": "2026-12-10..24",
+      "recencyBucket": "fresh14",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "THIRD",
+        "PORDMAIL"
+      ],
+      "context": "В придуманный третий пункт добавляют порд, триан, сикнорп; всё одно семейство.",
+      "question": {
+        "prompt": "Как в декабрьском меме называют третью температуру наряду с «горячо» и «холодно»?",
+        "acceptedAnswers": [
+          "порд",
+          "пордово"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-durov-shirt",
+      "title": "Дуров в майке",
+      "origin": "2 декабря 2026, публикация 4 декабря",
+      "popularityWindow": "2026-12-02..04",
+      "recencyBucket": "recent30",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "DUROV"
+      ],
+      "context": "Шутки про внешность при показе новостной ленты.",
+      "question": {
+        "prompt": "Что на себя надел Дуров при показе новой ленты, отвлекая внимание от новости?",
+        "acceptedAnswers": [
+          "майка",
+          "майку"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-2027-burning",
+      "title": "Прощай 2026, привет 2027",
+      "origin": "формат 2025; адаптация ноябрь–декабрь 2026",
+      "popularityWindow": "2026-12",
+      "recencyBucket": "candidate",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "candidate",
+      "sourceRefs": [
+        "AIHERE"
+      ],
+      "context": "Огонь, снег и огромные цифры года; коммерческий блог, не измеренная популярность.",
+      "question": {
+        "prompt": "Какой год приветствуют в декабрьских видео с гигантскими горящими цифрами?",
+        "acceptedAnswers": [
+          "2027",
+          "две тысячи двадцать седьмой"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "human-editor-pass-required"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-okak",
+      "title": "Окак",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25",
+        "MLG25"
+      ],
+      "context": "Короткая реакция с котом.",
+      "question": {
+        "prompt": "Какая короткая реплика стала главным мемом 2025 по версии Brand Analytics?",
+        "acceptedAnswers": [
+          "окак"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-brainrot",
+      "title": "Итальянский брейнрот",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25",
+        "MLG25"
+      ],
+      "context": "Семейство бессмысленных ИИ-гибридов.",
+      "question": {
+        "prompt": "Как называется жанр с псевдоитальянскими именами ИИ-животных?",
+        "acceptedAnswers": [
+          "итальянский брейнрот",
+          "брейнрот",
+          "italian brainrot"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-fortytwo",
+      "title": "42 братуха",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25"
+      ],
+      "context": "Мемное обращение и идентичность сообщества.",
+      "question": {
+        "prompt": "Какое число в мемах 2025 сопровождалось обращением «братуха»?",
+        "acceptedAnswers": [
+          "42",
+          "сорок два"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-cucumber",
+      "title": "Дикий огурец",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25",
+        "MLG25"
+      ],
+      "context": "Вирусная шутка о странном овоще.",
+      "question": {
+        "prompt": "Какой овощ из мемов 2025 называли диким?",
+        "acceptedAnswers": [
+          "огурец",
+          "дикий огурец"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-beaver",
+      "title": "Сидим с бобром за столом",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25"
+      ],
+      "context": "Мемный образ животного за столом; только текстовая trivia.",
+      "question": {
+        "prompt": "С каким грызуном в мемах 2025 сидели за столом?",
+        "acceptedAnswers": [
+          "бобр",
+          "бобром"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-glasses",
+      "title": "Умный человек в очках",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "MLG25"
+      ],
+      "context": "Портрет популяризатора науки в мемной подписи.",
+      "question": {
+        "prompt": "Какой блогер стал героем мемного портрета «умного человека в очках»?",
+        "acceptedAnswers": [
+          "ян топлес",
+          "топлес"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-bulanova",
+      "title": "Подтанцовка Булановой",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25"
+      ],
+      "context": "Пародии на танцевальный номер.",
+      "question": {
+        "prompt": "Подтанцовку какой певицы копировали в вирусных роликах 2025?",
+        "acceptedAnswers": [
+          "татьяна буланова",
+          "буланова"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-sam",
+      "title": "Сам решу",
+      "origin": "2025",
+      "popularityWindow": "2025-01..11",
+      "recencyBucket": "year25",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-ranking",
+      "sourceRefs": [
+        "BA25",
+        "VED25"
+      ],
+      "context": "Реплика специалиста, не желающего слушать советы клиента.",
+      "question": {
+        "prompt": "Какой двухсловный ответ в мемах произносит специалист, когда клиент учит его работе?",
+        "acceptedAnswers": [
+          "сам решу"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-vzhuh",
+      "title": "Вжух",
+      "origin": "2016, декабрь",
+      "popularityWindow": "2016-12",
+      "recencyBucket": "legend",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "VZHUH"
+      ],
+      "context": "Кот-волшебник и мгновенное превращение.",
+      "question": {
+        "prompt": "Как называется мем с волшебным котом и мгновенным превращением?",
+        "acceptedAnswers": [
+          "вжух"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-fiasko",
+      "title": "Это фиаско, братан",
+      "origin": "26 сентября 2017",
+      "popularityWindow": "2017-09",
+      "recencyBucket": "legend",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "FIASKO"
+      ],
+      "context": "Неудачное пересечение ручья псом.",
+      "question": {
+        "prompt": "Какой породы пёс из мема «Это фиаско, братан»?",
+        "acceptedAnswers": [
+          "сиба ину",
+          "шиба ину"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-natasha",
+      "title": "Наташ, мы всё уронили",
+      "origin": "2020, весна",
+      "popularityWindow": "2020-03",
+      "recencyBucket": "legend",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "NATASHA"
+      ],
+      "context": "Коты над спящим человеком сообщают о катастрофе.",
+      "question": {
+        "prompt": "Как зовут героиню, которую будят котики сообщением о том, что они всё уронили?",
+        "acceptedAnswers": [
+          "наташа",
+          "наталья",
+          "наташ"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-zhdun",
+      "title": "Ждун",
+      "origin": "скульптура 2016, мем 2017",
+      "popularityWindow": "2017-01..02",
+      "recencyBucket": "legend",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "ZHDUN"
+      ],
+      "context": "Сидящий персонаж бесконечного ожидания.",
+      "question": {
+        "prompt": "Как в Рунете зовут скульптуру, олицетворяющую ожидание?",
+        "acceptedAnswers": [
+          "ждун"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-dratuti",
+      "title": "Дратути",
+      "origin": "2016",
+      "popularityWindow": "2016",
+      "recencyBucket": "legend",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "DOG2018"
+      ],
+      "context": "Кусок фанеры похож на собачью морду.",
+      "question": {
+        "prompt": "Каким исковерканным приветствием подписывали мем с собачьей мордой на фанере?",
+        "acceptedAnswers": [
+          "дратути",
+          "дратуте"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-gazyava",
+      "title": "Газява",
+      "origin": "слово старше; трек 13 ноября 2026",
+      "popularityWindow": "2026-11-26..12-09",
+      "recencyBucket": "recent30",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "GAZYAVA"
+      ],
+      "context": "Газировка, хрустящие закуски и сельские поездки стали мемным набором; танцевальная волна началась к декабрю.",
+      "question": {
+        "prompt": "Что называют газявой в мемах про питбайки и кирики?",
+        "acceptedAnswers": [
+          "газировку",
+          "газировка",
+          "газированная вода"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Точный исходный звук/ролик не имеет проверенной открытой лицензии; не встраивать, не скачивать.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": null
+    },
+    {
+      "id": "ru-meme-dumb-fruit",
+      "title": "Тупая фрукта",
+      "origin": "6 декабря 2026",
+      "popularityWindow": "2026-12-06..08",
+      "recencyBucket": "recent30",
+      "verifiedAsOf": "2026-12-24",
+      "evidenceLevel": "verified-editorial",
+      "sourceRefs": [
+        "DUMBFRUIT"
+      ],
+      "context": "Ошибка автоперевода бразильской публикации про хранение бананов.",
+      "question": {
+        "prompt": "Какой фрукт в меме с ошибкой переводчика «обманывают» специальной подставкой?",
+        "acceptedAnswers": [
+          "банан",
+          "бананы"
+        ],
+        "match": "exact-normalized",
+        "format": "text",
+        "review": "draft-fact-checked"
+      },
+      "media": {
+        "status": "unknown-not-cleared",
+        "url": null,
+        "license": null,
+        "reason": "Открытая лицензия точного исходного изображения/видео не установлена. Не встраивать автоматически.",
+        "safeAlternative": "original-art-inspired-by-general-idea, clearly labeled; or text-only"
+      },
+      "ranking": null,
+      "currentEditorialSignal": {
+        "source": "TREND",
+        "asOf": "2026-12-24",
+        "scope": "Мемепедия: редакционный список; не более широкие данные TikTok"
+      }
+    }
+  ]
+}

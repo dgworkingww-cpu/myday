@@ -9,7 +9,7 @@ export type HubView={code:string;rev:number;phase:"lobby"|"vote"|"selected"|"pla
  selected?:{game:HubGame;counts:Partial<Record<HubGame,number>>};
  svoyak?:(Omit<OnlineState,"ownWager"|"ownFinal"> & {ownWager?:number|null;ownFinal?:boolean;match:number});
  history:{game:HubGame;awards:Record<string,number>}[];
- match?:{game:HubGame;mood:HubMood;phase:"discuss"|"vote"|"reveal";round:number;total:number;deadline:number|null;prompt:string;choices?:string[];role?:{kind:"spy"|"word"|"civilian";word?:string;detail?:string};voted:number;ownVote?:number|null;finished:boolean;result?:{counts:number[];winner:number|null;secret?:string;otherSecret?:string;caught?:boolean;roleSeat?:string};scores:{seat:string;points:number}[]};
+ match?:{match?:number;game:HubGame;mood:HubMood;phase:"discuss"|"vote"|"reveal";round:number;total:number;deadline:number|null;prompt:string;choices?:string[];role?:{kind:"spy"|"word"|"civilian";word?:string;detail?:string};voted:number;ownVote?:number|null;finished:boolean;result?:{counts:number[];winner:number|null;secret?:string;otherSecret?:string;caught?:boolean;roleSeat?:string};scores:{seat:string;points:number}[]};
 };
 export type TvPair={code:string;token:string;expires?:number};
 export type HubReply={room?:HubView;tvPair?:TvPair;left?:boolean;code?:string;error?:string};

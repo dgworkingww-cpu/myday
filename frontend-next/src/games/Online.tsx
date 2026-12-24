@@ -42,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?25:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?26:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -120,7 +120,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- // Hub transport uses the server-pinned catalog 24; standalone catalog 25 must not alter Hub sessions.
+ // Hub transport uses the server-pinned catalog 24; standalone catalog 26 must not alter Hub sessions.
  const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const pilotGate=!pilot||pilotReady===voiceId;
@@ -335,7 +335,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
    {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
-   {pilot&&audible&&<MultimediaClueV16 media={pilot} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={room.host} onSkip={()=>void act("media-skip",turn?{cell:turn.cell}:{})}/> }
+   {pilot&&audible&&<MultimediaClueV16 media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={room.host} onSkip={()=>void act("media-skip",turn?{cell:turn.cell}:{})}/> }
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">
@@ -370,6 +370,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
   {phase==="final"&&q&&<article className="game-card game-question" data-final data-tusnya-stage={isTusnya()?"question":undefined}><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
    {title(isTusnya()?tusnyaCluePrompt(q.prompt):q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
    {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()}/>}
+   {pilot&&audible&&<MultimediaClueV16 media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={false} onSkip={()=>{}}/>}
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={room.reading||pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}

@@ -1,7 +1,8 @@
 from playwright.sync_api import sync_playwright,expect
+import subprocess
 import json
 from pathlib import Path
-src=(Path(__file__).resolve().parents[1]/'src/games/local-topic-v16.ts').read_text(); catalog=json.loads(src[src.index('=[')+1:src.rindex('];')+1])
+catalog=json.loads(subprocess.check_output(['node','--experimental-strip-types','--input-type=module','-e',"import {LOCAL_TOPIC_V16} from './src/games/local-topic-v16.ts';console.log(JSON.stringify(LOCAL_TOPIC_V16))"],cwd=Path(__file__).resolve().parents[1]))
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
 from urllib.parse import urlparse

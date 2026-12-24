@@ -12,3 +12,5 @@
 .private-audio-art i:nth-child(5n){animation-delay:-.6s}
 @keyframes private-eq{to{transform:scaleY(.5)}}
 @media(prefers-reduced-motion:reduce){.private-audio-art[data-playing=true] i{animation:none}}
+.private-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:#ffe5cb;padding:11px;border:1px solid #ffc08b44;border-radius:13px;background:#39212b}.private-consent input{accent-color:#ffb071;width:20px;height:20px;flex-shrink:0;margin:0}
+.private-media-zone .game-primary:disabled{opacity:.48;cursor:default;filter:saturate(.6)}

@@ -23,10 +23,15 @@ export function mutateAdapter(old:HubRoom,actor:string,action:string,d:Record<st
   // lives atomically inside the same CAS row; selecting twice cannot create
   // orphan child rooms or double-award any score.
   const next=attachTrustedMatch(old,game,"poll-"+old.pollNumber);
-  next.active!.party=child;return next;
+  next.active!.party=child;if(d.matchProtocol===2)next.active!.matchProtocol=2;return next;
  }
  if(old.active?.svoyak)return mutateSvoyak(old,actor,action,d,now);
  const current=old.active?.party;if(old.phase!=="playing"||!current)return fail("BAD_PHASE","Нет активной игры.");
+ // V2 rooms explicitly opt in at launch. Old active rooms and old clients
+ // retain legacy behavior when the epoch is absent, but any explicit stale
+ // epoch is rejected. New V2 rooms require it on every move.
+ if(old.active!.matchProtocol===2&&d.match===undefined)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ, чтобы продолжить эту игру.",409);
+ if(d.match!==undefined&&d.match!==old.pollNumber)return fail("STALE","Матч уже сменился.");
  if(typeof d.gameRound!=="number"||d.gameRound!==current.round)return fail("STALE","Раунд игры уже изменился.");
  if(action==="gameFinish"){
   if(current.phase!=="reveal"||current.round!==current.total)return fail("BAD_PHASE","Матч ещё не завершён.");
@@ -57,7 +62,7 @@ export function adapterView(room:HubRoom,actor:string){
  }
  // Public TV and observer: no role, private answers, actor IDs, or per-player
  // vote. Even player projection is explicit allowlist, not the child state.
- return{game:child.game,mood:child.mood,phase:child.phase,round:child.round,total:child.total,deadline:child.deadline,prompt:child.card?.prompt,choices:child.phase!=="discuss"&&card?.choices?[...card.choices]:undefined,role,voted:child.votes.filter(v=>v!==null).length,ownVote:player>=0?child.votes[player]:undefined,finished:child.phase==="reveal"&&child.round===child.total,
+ return{match:room.pollNumber,game:child.game,mood:child.mood,phase:child.phase,round:child.round,total:child.total,deadline:child.deadline,prompt:child.card?.prompt,choices:child.phase!=="discuss"&&card?.choices?[...card.choices]:undefined,role,voted:child.votes.filter(v=>v!==null).length,ownVote:player>=0?child.votes[player]:undefined,finished:child.phase==="reveal"&&child.round===child.total,
  result:result?{counts:[...result.counts],winner:result.winner,secret:result.secret,otherSecret:result.otherSecret,caught:result.caught,roleSeat:result.roleSeat==null?undefined:room.players[result.roleSeat]?.seat}:undefined,
  scores:room.players.map(p=>({seat:p.seat,points:child.players.find(x=>x.actor===p.actor)?.points??0}))};
 }
