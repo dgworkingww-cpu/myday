@@ -1,0 +1,144 @@
+{
+  "method": "Runtime actual ready moods excluding Mix aggregate, normalized prompt per game, spy location or alias word/identity/wrong question, unordered imposter pair; constructor stable IDs separately. No fuzzy semantic dedup.",
+  "oldRows": 1842,
+  "oldDistinct": 1837,
+  "constructorRows": 1077,
+  "constructorDistinct": 1077,
+  "exactOverlap": 7,
+  "overlap": [
+    "identity|плаксик",
+    "imposter|бекрумс | пустой тц",
+    "imposter|комплимент | подкат",
+    "identity|черемша",
+    "alias|хлопушка",
+    "alias|кликбейт",
+    "alias|презерватив"
+  ],
+  "localCombinedDistinct": 2907,
+  "svoyakRows": 514,
+  "svoyakDistinct": 514,
+  "acrossGameKeysTotal": 3421,
+  "globalDistinctPromptWithoutGame": 3384,
+  "perGame": [
+    {
+      "game": "truth",
+      "old": 114,
+      "custom": 84,
+      "combined": 198
+    },
+    {
+      "game": "dare",
+      "old": 115,
+      "custom": 79,
+      "combined": 194
+    },
+    {
+      "game": "never",
+      "old": 118,
+      "custom": 117,
+      "combined": 235
+    },
+    {
+      "game": "lie",
+      "old": 110,
+      "custom": 33,
+      "combined": 143
+    },
+    {
+      "game": "who",
+      "old": 135,
+      "custom": 117,
+      "combined": 252
+    },
+    {
+      "game": "five",
+      "old": 117,
+      "custom": 38,
+      "combined": 155
+    },
+    {
+      "game": "charades",
+      "old": 171,
+      "custom": 97,
+      "combined": 268
+    },
+    {
+      "game": "alias",
+      "old": 147,
+      "custom": 24,
+      "combined": 164
+    },
+    {
+      "game": "spy",
+      "old": 81,
+      "custom": 24,
+      "combined": 105
+    },
+    {
+      "game": "flag",
+      "old": 80,
+      "custom": 113,
+      "combined": 193
+    },
+    {
+      "game": "sync",
+      "old": 78,
+      "custom": 112,
+      "combined": 190
+    },
+    {
+      "game": "identity",
+      "old": 60,
+      "custom": 24,
+      "combined": 81
+    },
+    {
+      "game": "imposter",
+      "old": 72,
+      "custom": 24,
+      "combined": 94
+    },
+    {
+      "game": "phone",
+      "old": 72,
+      "custom": 44,
+      "combined": 116
+    },
+    {
+      "game": "wrong",
+      "old": 72,
+      "custom": 23,
+      "combined": 95
+    },
+    {
+      "game": "auction",
+      "old": 60,
+      "custom": 23,
+      "combined": 83
+    },
+    {
+      "game": "court",
+      "old": 60,
+      "custom": 27,
+      "combined": 87
+    },
+    {
+      "game": "caption",
+      "old": 60,
+      "custom": 24,
+      "combined": 84
+    },
+    {
+      "game": "ranking",
+      "old": 60,
+      "custom": 24,
+      "combined": 84
+    },
+    {
+      "game": "story",
+      "old": 60,
+      "custom": 26,
+      "combined": 86
+    }
+  ]
+}

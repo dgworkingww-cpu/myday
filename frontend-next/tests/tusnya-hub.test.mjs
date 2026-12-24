@@ -153,14 +153,14 @@ test("real Svoyak three boards and final, server clock, narrator authorization, 
  q=await m.send(host,"state");q=await m.send(host,"poll",{games:["svoyak"],rev:q.room.rev});assert.equal(q.status,200);
  for(const who of [host,a,b])await m.send(who,"vote",{poll:q.room.poll.id,vote:"svoyak"});q=await m.send(host,"state");q=await m.send(host,"resolve",{poll:q.room.poll.id,rev:q.room.rev});
  assert.equal((await m.send(host,"launch",{mood:"spicy",rev:q.room.rev})).code,"SPICY_CONSENT");
- q=await m.send(host,"launch",{mood:"mix",rules:{size:3,twists:false,typed:false,bonus:false,penalty:false},rev:q.room.rev});assert.equal(q.status,200,JSON.stringify(q));assert.equal(q.room.svoyak.phase,"board");const match=q.room.svoyak.match;
+ q=await m.send(host,"launch",{mood:"mix",rules:{size:3,twists:false,typed:false,bonus:false,penalty:false,catalog:25},editorialRevision:25,rev:q.room.rev});assert.equal(q.status,200,JSON.stringify(q));assert.equal(q.room.svoyak.phase,"board");assert.equal(q.room.svoyak.rules.catalog,24,"Hub pins catalog24 even for new clients");const match=q.room.svoyak.match;
  assert.equal((await m.send(host,"transfer",{target:"p2",rev:q.room.rev})).code,"BAD_PHASE");
  const move=(actor,move,round,data={})=>m.send(actor,"svoyakAction",{move,round,match,...data});
  assert.equal((await move(observer,"pick",0,{cell:0})).code,"OBSERVER_ONLY");assert.equal((await move(a,"pick",0,{cell:0})).code,"BAD_MOVE");
  for(let round=0;round<3;round++){
   const board=(await m.send(host,"state")).room.svoyak;assert.equal(board.arena.round,round+1);
   for(let cell=0;cell<board.themes.length*5;cell++){
-   q=await move(host,"pick",round,{cell});assert.equal(q.status,200,JSON.stringify(q));const clue=q.room.svoyak;assert.equal(clue.question.correct,undefined);
+   q=await move(host,"pick",round,{cell});assert.equal(q.status,200,JSON.stringify(q));const clue=q.room.svoyak;assert.equal(clue.question.correct,undefined);assert.ok(!(clue.question.photo??clue.question.media?.file??"").startsWith("media/v16/"));
    const tv=(await m.send(observer,"state")).room.svoyak;assert.equal(tv.question.correct,undefined);assert.equal(tv.ownWager,undefined);assert.equal(tv.ownFinal,undefined);noPrivate(tv);
    if(clue.reading){assert.equal(clue.deadline,0);assert.equal((await move(a,"read-done",round,{cell})).code,"HOST_ONLY");q=await move(host,"read-done",round,{cell});assert.equal(q.status,200);}
    // Score one real answer, then drive the rest by the actual server clock.

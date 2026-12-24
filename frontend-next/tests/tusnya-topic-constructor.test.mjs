@@ -19,12 +19,14 @@ test("adult consent is ephemeral and not part of presets",()=>{
  const draft=normalizeTopicDraft({...initialTopicDraft,audience:"adult",topics:["adultChats"],intensity:5,adultConsent:true,mode:"selected"});
  assert.ok(!("adultConsent" in draft));assert.throws(()=>eligibleCards(PARTY_TOPIC_PILOT,topicSelection("never",draft,false,[])),{code:"ADULT_CONSENT_REQUIRED"});
 });
-test("local public deck mirrors only Never cards from all four catalog batches, no answer keys",async()=>{
+test("local public deck mirrors only Never cards from all six catalog batches (only approved candidates), no answer keys",async()=>{
  const {NEVER_TOPIC_V15}=await import("../src/games/never-topic-v15.ts");
  const {PARTY_TOPIC_BATCH_02}=await import("../src/games/topics-v15/party-topic-batch-02.ts");
  const {PARTY_TOPIC_BATCH_03}=await import("../src/games/topics-v15/party-topic-batch-03.ts");
  const {PARTY_TOPIC_BATCH_04}=await import("../src/games/topics-v15/party-topic-batch-04.ts");
- assert.deepEqual(NEVER_TOPIC_V15,[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04].filter(c=>c.game==="never"));
- assert.equal(NEVER_TOPIC_V15.length,79);
+ const {PARTY_TOPIC_BATCH_05_CANDIDATES}=await import("../src/games/topics-v15/party-topic-batch-05.ts");
+ const {PARTY_TOPIC_BATCH_06_CANDIDATES}=await import("../src/games/topics-v15/party-topic-batch-06.ts");
+ assert.deepEqual(NEVER_TOPIC_V15,[...PARTY_TOPIC_PILOT,...PARTY_TOPIC_BATCH_02,...PARTY_TOPIC_BATCH_03,...PARTY_TOPIC_BATCH_04,...PARTY_TOPIC_BATCH_05_CANDIDATES,...PARTY_TOPIC_BATCH_06_CANDIDATES].filter(c=>c.game==="never").map(({id,game,prompt,topics,intensity,adult,quality})=>({id,game,prompt,topics,intensity,adult,quality})));
+ assert.equal(NEVER_TOPIC_V15.length,117);
  assert.ok(NEVER_TOPIC_V15.every(c=>!c.answer&&!c.roles&&!c.choices));
 });

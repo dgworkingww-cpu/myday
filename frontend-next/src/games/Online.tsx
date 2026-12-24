@@ -1,3 +1,5 @@
+import {MultimediaClueV16} from "./MultimediaClueV16";
+import {pilotMedia} from "./multimedia-v16-model";
 import {markGameLaunched,defaultTusnyaMood} from "./catalog-preferences";
 import {contextMood24} from "./Themes24";
 import {validThemes24} from "./Themes24";
@@ -40,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?24:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?25:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -118,10 +120,14 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
+ // Hub transport uses the server-pinned catalog 24; standalone catalog 25 must not alter Hub sessions.
+ const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
+ const [pilotReady,setPilotReady]=useState<string|null>(null);
+ const pilotGate=!pilot||pilotReady===voiceId;
  const voice=useQuestionVoice(voiceId,audible&&room?.question?(isTusnya()?tusnyaCluePrompt(room.question.prompt):room.question.prompt):null);
  const readSent=useRef<string|null>(null);
  useEffect(()=>{
-  if(!room?.host||!room.reading||room.question?.media||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
+  if(!room?.host||!room.reading||room.question?.media||pilot||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
   readSent.current=voiceId;
   void act("read-done",room.clue?{cell:room.clue.cell}:{});
  },[room?.host,room?.reading,voiceId,voice.completed]);
@@ -230,7 +236,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
   }))}/>:<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
- const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
+ const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{pilot?"Ведущий открывает общий отсчёт после готовности медиа. Если файл не загрузился, можно повторить или пропустить вопрос.":room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending||!pilotGate} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{pilot||room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
  const timer=!room.reading&&room.deadline>0?<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>
   :isTusnya()&&["buzz","answer","race","final"].includes(phase??"")?<span className="sv-clock-space" aria-hidden="true"/>:null;
  const closed=phase==="closed";
@@ -300,7 +306,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    <div className="studio-stage" role="status" data-active={answerable||(phase==="buzz"&&!waiting&&!turn.tried.includes(room.me))}>
     {room.reading?"Слушай вопрос":phase==="buzz"?(djWaiting?"Диджей подбирает момент":waiting?"Читай вопрос":turn.tried.includes(room.me)?"Остальные ещё могут ответить":isTusnya()?"Знаешь? Жми кнопку!":"2. Кто первый нажмёт?"):phase==="answer"?(answerable?(isTusnya()?"Твой ход — выбери ответ":"3. Твой ответ"):"Отвечает "+nameAt(turn.winner)):raced?(waiting?"Читай. Старт через "+seconds+" с":turn.tried.includes(room.me)?"Ответ принят. Ждём других.":"Отвечай без кнопки сейчас"):turn.outcome==="right"?"Ответ засчитан":turn.outcome==="timeout"?"Время вышло":"Ответ раскрыт"}
    </div>
-   {q.photo&&!photoError&&(photoZoom?
+   {q.photo&&!pilot&&!photoError&&(photoZoom?
     <figure className="arena-hybrid">
      <button type="button" className="arena-hybrid-zoom" aria-label="Рассмотреть иллюстрацию" onClick={()=>artworkDialog.current?.showModal()}>
       <img src={photoUrl(q.photo)} alt={photoAlt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
@@ -328,7 +334,8 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
      {phase==="buzz"&&<button type="button" className="game-plain" disabled={pending} onClick={()=>void act("dj-skip",{cell:turn.cell})}>Пропустить трек</button>}
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
-   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
+   {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
+   {pilot&&audible&&<MultimediaClueV16 media={pilot} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={room.host} onSkip={()=>void act("media-skip",turn?{cell:turn.cell}:{})}/> }
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">
@@ -362,7 +369,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
   </form>}
   {phase==="final"&&q&&<article className="game-card game-question" data-final data-tusnya-stage={isTusnya()?"question":undefined}><div className="game-question-top"><div className="game-kicker">ФИНАЛ · ОТВЕТЫ</div>{timer}</div>
    {title(isTusnya()?tusnyaCluePrompt(q.prompt):q.prompt,isTusnya()?String(room.arena?.round)+":"+String(turn?.cell??"final"):undefined)}
-   {q.media&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()}/>}
+   {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()}/>}
    {readStage}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {room.ownFinal?<p>Ответ принят. Остальные его не видят до конца.</p>:<div className="game-choices">{q.choices?.map((t,i)=><button type="button" key={i} disabled={room.reading||pending||!seconds} onClick={()=>void act("final",{choice:i})}><span className="game-letter">{i+1}</span><strong>{t}</strong></button>)}</div>}

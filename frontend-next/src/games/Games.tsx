@@ -1,3 +1,5 @@
+import {MultimediaClueV16} from "./MultimediaClueV16";
+import {pilotMedia} from "./multimedia-v16-model";
 import {markGameLaunched,defaultTusnyaMood} from "./catalog-preferences";
 import {Themes24,moodContext24,validThemes24} from "./Themes24";
 import { useEffect, useRef, useState } from "react";
@@ -60,9 +62,12 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
  const turn=game?.turn;
  const audible=view==="game"&&!!turn&&(phase==="clue"||phase==="finalClue");
  const voiceId=audible&&turn?game?.seed+":"+turn.id+":"+turn.player:null;
+ const pilot=audible&&turn?pilotMedia(clueAt(turn.id)):undefined;
+ const [pilotReady,setPilotReady]=useState<string|null>(null);
+ const pilotGate=!pilot||pilotReady===voiceId;
  const voice=useQuestionVoice(voiceId,audible&&turn?(isTusnya()?tusnyaCluePrompt(clueAt(turn.id).prompt):clueAt(turn.id).prompt):null);
  useEffect(()=>{
-  if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl||clueAt(turn.id).media)return;
+  if(!turn?.reading||!voiceId||voice.completed!==voiceId||clueAt(turn.id).djUrl||clueAt(turn.id).media||pilot)return;
   dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});
  },[turn?.reading,voiceId,voice.completed]);
  const activeClock = !!turn?.deadline && view==="game" && (phase==="clue" || phase==="finalClue");
@@ -100,7 +105,7 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":mood==="mix"?"mix":"party";
-  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v12":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined));
+  setGame(newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v13":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined));
   if(isTusnya())markGameLaunched("svoyak",mood);
   setNow(Date.now());
   setConfirmReset(false);
@@ -215,15 +220,16 @@ export default function Games({inviteCode,nightMood}:{inviteCode?:string;nightMo
     {isTusnya()&&!activeClock&&phase!=="result"&&<span className="sv-clock-space" aria-hidden="true"/>}{activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
-   {clue.photo&&<CluePhoto key={clue.photo} file={clue.photo} alt={isTusnya()&&(clue.visual||legacyPromptPhoto(clue.prompt))&&!answered?undefined:clue.alt}/>}
+   {clue.photo&&!pilot&&<CluePhoto key={clue.photo} file={clue.photo} alt={isTusnya()&&(clue.visual||legacyPromptPhoto(clue.prompt))&&!answered?undefined:clue.alt}/>}
    {!clue.photo&&(clue.visual||legacyPhoto)&&(isTusnya()?legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="game-note clue-photo-error" role="status">Картинка недоступна. Можно пропустить вопрос.</p>:turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(isTusnya()?tusnyaCluePrompt(clue.prompt):clue.prompt,isTusnya()?String(turn.id):undefined)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
-   {clue.media&&audible&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
-   {turn.reading&&<div className="game-clue-media"><p className="game-note">{clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
+   {clue.media&&audible&&!pilot&&<ClueMedia key={clue.media.file} source={clue.media} mediaRef={mediaRef} onPlay={voice.hush}/>}
+   {pilot&&audible&&<MultimediaClueV16 media={pilot} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} onSkip={()=>{if(turn.reading)dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()});answer(null,true);}}/>}
+   {turn.reading&&<div className="game-clue-media"><p className="game-note">{pilot?"Открой подсказку или дослушай фрагмент, затем запусти отсчёт.":clue.djUrl||clue.media?"Запусти отсчёт, когда все услышат фрагмент.":"Отсчёт начнётся, когда ведущий дочитает."}</p>{(clue.djUrl||!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={!pilotGate} onClick={()=>dispatch({type:"read",id:turn.id,player:turn.player,now:Date.now()})}>Начать отсчёт</button>}</div>}
    {audible&&<VoiceControls voice={{...voice,replay:()=>{mediaRef.current?.pause();voice.replay();},toggle:()=>{if(!voice.enabled)mediaRef.current?.pause();voice.toggle();}}} question/>}
    <div className="game-choices" role="group" aria-label="Варианты ответа">
-    {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading}
+    {optionsOrder(game,turn.id).map((i,index)=><button type="button" key={i} disabled={answered||turn.reading||!pilotGate}
       data-answer={answered?(i===clue.answer?"right":i===turn.selection?"wrong":undefined):undefined}
       aria-label={clue.choices[i]+(answered?i===clue.answer?", верный ответ":i===turn.selection?", неверный ответ":"":"")}
       onClick={()=>answer(i)}><span className="game-letter" aria-hidden="true">{keyHint[index]}</span><strong>{clue.choices[i]}</strong>

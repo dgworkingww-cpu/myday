@@ -1,3 +1,4 @@
+import {catalog25,choices25} from "./local-editorial-25.ts";
 import {catalog24,choices24} from "./local-editorial-24.ts";
 import {holiday23,holidayFinal23} from "./local-holiday-23.ts";
 import type { Category, Clue, Game } from "./svoyak.ts";
@@ -75,15 +76,16 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood"|"themes24">|null):{groups:Category[];final:Clue}{
- if(game?.edition==="party-inline-v12"){
+ if(game?.edition==="party-inline-v12"||game?.edition==="party-inline-v13"){
+ const catalog=game.edition==="party-inline-v13"?catalog25:catalog24, choices=game.edition==="party-inline-v13"?choices25:choices24;
  const context=game.mood==="hot"?"adult":game.mood==="stream"?"memes":game.mood??"party";
  let seed=game.seed>>>0; const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
- const selected=choices24(context).filter(n=>!game.themes24?.length||game.themes24.includes(n));
+ const selected=choices(context).filter(n=>!game.themes24?.length||game.themes24.includes(n));
  const randomize=(q:Clue)=>{const correct=q.choices[q.answer],choices=shuffle(q.choices);return {...q,choices,answer:choices.indexOf(correct)};};
  const ordered=shuffle(selected);
- const anchor=context==="holiday"||context==="party"||context==="memes"||context==="mix"?[ordered.find(n=>catalog24[n].every(({q})=>q.photo)),ordered.find(n=>catalog24[n].every(({q})=>q.media?.kind==="audio")),ordered.find(n=>catalog24[n].every(({q})=>q.media?.kind==="video"))].filter((n):n is string=>!!n):[];
+ const anchor=context==="holiday"||context==="party"||context==="memes"||context==="mix"?[ordered.find(n=>catalog[n].every(({q})=>q.photo)),ordered.find(n=>catalog[n].every(({q})=>q.media?.kind==="audio")),ordered.find(n=>catalog[n].every(({q})=>q.media?.kind==="video"))].filter((n):n is string=>!!n):[];
  const selectedSix=shuffle([...anchor,...ordered.filter(n=>!anchor.includes(n)).slice(0,6-anchor.length)]);
- const groups=selectedSix.map(title=>({title,clues:[1,2,3,4,5].map(t=>randomize(shuffle(catalog24[title].filter(q=>q.tier===t))[0].q))}));
+ const groups=selectedSix.map(title=>({title,clues:[1,2,3,4,5].map(t=>randomize(shuffle(catalog[title].filter(q=>q.tier===t))[0].q))}));
  const final=localDeck({...game,edition:"party-inline-v11",mood:game.mood==="mix"?"party":game.mood}).final;
  return {groups,final};
  }
