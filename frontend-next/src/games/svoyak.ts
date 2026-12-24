@@ -1,3 +1,4 @@
+import {choices26} from "./local-editorial-26.ts";
 import {choices25} from "./local-editorial-25.ts";
 import {choices24} from "./local-editorial-24.ts";
 export type Clue = {prompt:string;choices:string[];answer:number;explanation:string;visual?:string;photo?:string;alt?:string;label?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string;credit?:string;source?:string;license?:string;reference?:string};
@@ -7,7 +8,7 @@ export type Phase = "board" | "special" | "clue" | "result" | "finalStake" | "fi
 export type Special = "double" | "auction" | "mystery";
 export type Turn = {id:number; player:number; stake:number; deadline:number; selection:number|null; outcome:"correct"|"wrong"|"timeout"|"skip"|null;reading?:true};
 export type Mood = "party"|"stream"|"hot"|"smart"|"holiday"|"mix";
-export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;mood?:Mood;themes24?:string[];edition?:"youth-2026"|"party-2026"|"party-inline-2026"|"party-inline-v2"|"party-inline-v3"|"party-inline-v4"|"party-inline-v5"|"party-inline-v6"|"party-inline-v7"|"party-inline-v8"|"party-inline-v9"|"party-inline-v10"|"party-inline-v11"|"party-inline-v12"|"party-inline-v13"};
+export type Game = {mode:Mode; teams:{name:string;score:number}[]; phase:Phase; active:number; found:number; attempted:number; seen:number[]; turn:Turn|null; finalIndex:number; finalLog:{stake:number;selection:number|null;delta:number}[]; seed:number; timer:boolean;answerSeconds?:number;mood?:Mood;themes24?:string[];edition?:"youth-2026"|"party-2026"|"party-inline-2026"|"party-inline-v2"|"party-inline-v3"|"party-inline-v4"|"party-inline-v5"|"party-inline-v6"|"party-inline-v7"|"party-inline-v8"|"party-inline-v9"|"party-inline-v10"|"party-inline-v11"|"party-inline-v12"|"party-inline-v13"|"party-inline-v14"};
 export const VALUES = [100, 200, 300, 400, 500];
 export const CLUE_COUNT = 30;
 export const TIMER_SECONDS = 25;
@@ -17,7 +18,7 @@ export const BEST_KEY = "myday-svoyak-record-s01-v1";
 export function newGame(mode:Mode, names:string[], timer:boolean, seed:number,answerSeconds?:number,edition?:Game["edition"],mood?:Mood,themes24?:string[]):Game {
  const limited = mode==="solo"?["Ты"]:names.slice(0,4);
  const teams=limited.length>=2||mode==="solo"?limited:["Команда 1","Команда 2"];
- return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer,answerSeconds,edition,...((edition==="party-inline-v12"||edition==="party-inline-v13")?{themes24:themes24??[]}:{}),...((edition==="party-inline-v4"||edition==="party-inline-v5"||edition==="party-inline-v6"||edition==="party-inline-v7"||edition==="party-inline-v8"||edition==="party-inline-v9"||edition==="party-inline-v10"||edition==="party-inline-v11"||edition==="party-inline-v12"||edition==="party-inline-v13")?{mood:mood??"party"}:{})};
+ return {mode,teams:teams.map((n,i)=>({name:n.trim().slice(0,22)||"Команда "+(i+1),score:0})),phase:"board",active:0,found:0,attempted:0,seen:[],turn:null,finalIndex:0,finalLog:[],seed:seed>>>0,timer,answerSeconds,edition,...((edition==="party-inline-v12"||edition==="party-inline-v13"||edition==="party-inline-v14")?{themes24:themes24??[]}:{}),...((edition==="party-inline-v4"||edition==="party-inline-v5"||edition==="party-inline-v6"||edition==="party-inline-v7"||edition==="party-inline-v8"||edition==="party-inline-v9"||edition==="party-inline-v10"||edition==="party-inline-v11"||edition==="party-inline-v12"||edition==="party-inline-v13"||edition==="party-inline-v14")?{mood:mood??"party"}:{})};
 }
 export function eventAt(id:number, seed:number):Special|undefined {
  const c=seed%6, r=(seed>>>5)%3;
@@ -43,7 +44,7 @@ export type Action =
  | {type:"final";now:number;stake:number};
 function deadline(g:Game,now:number,seconds:number){return g.timer?now+seconds*1000:0;}
 function newClock(g:Game,now:number,seconds:number){
- return (g.edition==="party-2026"||g.edition==="party-inline-2026"||g.edition==="party-inline-v2"||g.edition==="party-inline-v3"||g.edition==="party-inline-v4"||g.edition==="party-inline-v5"||g.edition==="party-inline-v6"||g.edition==="party-inline-v7"||g.edition==="party-inline-v8"||g.edition==="party-inline-v9"||g.edition==="party-inline-v10"||g.edition==="party-inline-v11"||g.edition==="party-inline-v12"||g.edition==="party-inline-v13")&&g.timer?{deadline:0,reading:true as const}:{deadline:deadline(g,now,seconds)};
+ return (g.edition==="party-2026"||g.edition==="party-inline-2026"||g.edition==="party-inline-v2"||g.edition==="party-inline-v3"||g.edition==="party-inline-v4"||g.edition==="party-inline-v5"||g.edition==="party-inline-v6"||g.edition==="party-inline-v7"||g.edition==="party-inline-v8"||g.edition==="party-inline-v9"||g.edition==="party-inline-v10"||g.edition==="party-inline-v11"||g.edition==="party-inline-v12"||g.edition==="party-inline-v13"||g.edition==="party-inline-v14")&&g.timer?{deadline:0,reading:true as const}:{deadline:deadline(g,now,seconds)};
 }
 function bet(value:number|undefined,max:number,minimum=100){
  const n=value??minimum;
@@ -99,11 +100,11 @@ export function play(g:Game,a:Action):Game {
 export function restore(raw: unknown):Game|null {
  if(!raw||typeof raw!=="object")return null;
  const x=raw as Partial<Game>;
- if(x.edition!==undefined&&x.edition!=="youth-2026"&&x.edition!=="party-2026"&&x.edition!=="party-inline-2026"&&x.edition!=="party-inline-v2"&&x.edition!=="party-inline-v3"&&x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13")return null;
- if(x.mood!==undefined&&(!["party","stream","hot","smart","holiday","mix"].includes(x.mood)||x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13"))return null;
- if(x.edition==="party-inline-v12"||x.edition==="party-inline-v13"){
+ if(x.edition!==undefined&&x.edition!=="youth-2026"&&x.edition!=="party-2026"&&x.edition!=="party-inline-2026"&&x.edition!=="party-inline-v2"&&x.edition!=="party-inline-v3"&&x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13"&&x.edition!=="party-inline-v14")return null;
+ if(x.mood!==undefined&&(!["party","stream","hot","smart","holiday","mix"].includes(x.mood)||x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13"&&x.edition!=="party-inline-v14"))return null;
+ if(x.edition==="party-inline-v12"||x.edition==="party-inline-v13"||x.edition==="party-inline-v14"){
  const context=x.mood==="hot"?"adult":x.mood==="stream"?"memes":x.mood??"party";
- const choices=x.edition==="party-inline-v13"?choices25(context):choices24(context);
+ const choices=x.edition==="party-inline-v14"?choices26(context,Array.isArray(x.themes24)?x.themes24:[]):x.edition==="party-inline-v13"?choices25(context):choices24(context);
  if(!Array.isArray(x.themes24)||x.themes24.length>100||new Set(x.themes24).size!==x.themes24.length||x.themes24.some(n=>!choices.includes(n))||(x.themes24.length>0&&x.themes24.length<6))return null;
  }
  const integer=(n:unknown,min:number,max:number)=>Number.isInteger(n)&&Number(n)>=min&&Number(n)<=max;
@@ -118,7 +119,7 @@ export function restore(raw: unknown):Game|null {
  if(isTurn!==!!x.turn)return null;
  if(x.turn){
   const t=x.turn;
-  if(t.reading!==undefined&&(t.reading!==true||t.deadline!==0||(x.edition!=="party-2026"&&x.edition!=="party-inline-2026"&&x.edition!=="party-inline-v2"&&x.edition!=="party-inline-v3"&&x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13")||!["clue","finalClue"].includes(x.phase!)))return null;
+  if(t.reading!==undefined&&(t.reading!==true||t.deadline!==0||(x.edition!=="party-2026"&&x.edition!=="party-inline-2026"&&x.edition!=="party-inline-v2"&&x.edition!=="party-inline-v3"&&x.edition!=="party-inline-v4"&&x.edition!=="party-inline-v5"&&x.edition!=="party-inline-v6"&&x.edition!=="party-inline-v7"&&x.edition!=="party-inline-v8"&&x.edition!=="party-inline-v9"&&x.edition!=="party-inline-v10"&&x.edition!=="party-inline-v11"&&x.edition!=="party-inline-v12"&&x.edition!=="party-inline-v13"&&x.edition!=="party-inline-v14")||!["clue","finalClue"].includes(x.phase!)))return null;
   if(!integer(t.id,0,CLUE_COUNT)||!integer(t.player,0,x.teams.length-1)||!integer(t.stake,0,40000)||!integer(t.deadline,0,1e15)||
    (t.selection!==null&&!integer(t.selection,0,3))||![null,"correct","wrong","timeout","skip"].includes(t.outcome)||
    (x.phase==="finalClue"?t.id!==CLUE_COUNT||t.player!==x.finalIndex:t.id===CLUE_COUNT)||

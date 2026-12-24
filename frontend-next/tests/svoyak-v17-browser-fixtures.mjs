@@ -1,0 +1,11 @@
+import {newGame,eventAt} from '../src/games/svoyak.ts';
+import {localDeck} from '../src/games/local-youth.ts';
+import {choices26} from '../src/games/local-editorial-26.ts';
+const themes=["Десертная лента 2026","Архитектор не выспался","Гифка ломает мозг","Что это в соседней комнате?","Гаджеты из параллельной жизни","Звери как люди"];
+const picks=themes;
+const game=newGame('solo',['Тест'],true,61,60,'party-inline-v14','party',picks);
+const groups=localDeck(game).groups;
+const cells=groups.flatMap((c,j)=>c.clues.map((q,i)=>({name:c.title,cell:j*5+i,file:q.photo??q.media?.file,kind:q.photo?'image':q.media?.kind,answer:q.answer,choice:q.choices[q.answer],special:eventAt(j*5+i,game.seed)})));
+let chosen={};for(const kind of ['image','audio','video'])chosen[kind]=cells.find(x=>x.kind===kind&&x.file?.startsWith('media/v16/')&&!x.special);
+const legacy=newGame('solo',['Тест'],true,61,60,'party-inline-v12','party');
+console.log(JSON.stringify({game,chosen,legacy}));

@@ -111,7 +111,7 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
  if(a.type==="close"&&seat===0){s.phase="closed";s.deadline=0;s.openAt=0;s.reading=undefined;changed=true;return out();}
  if(a.type==="start"&&seat===0&&s.phase==="lobby"&&s.players.length>=2){s.phase="board";if(s.arena)s.arena.roundBaseline=s.players.map(p=>p.points);changed=true;return out();}
  if(s.arena&&["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip"].includes(a.type)&&a.round!==s.arena.round)return out("Раунд уже сменился. Смотри актуальное табло.");
- if(a.type==="media-skip"&&seat===0&&modOptions(s)?.catalog===25&&s.clue&&a.cell===s.clue.cell&&["buzz","answer","race"].includes(s.phase)){
+ if(a.type==="media-skip"&&seat===0&&(modOptions(s)?.catalog===25||modOptions(s)?.catalog===26)&&s.clue&&a.cell===s.clue.cell&&["buzz","answer","race"].includes(s.phase)){
   const q=getQuestion(s,d,s.clue.cell);if((q.photo??q.media?.file)?.startsWith("media/v16/")){s.reading=undefined;reveal(s,now,"missed");changed=true;return out();}
  }
  if(s.reading){

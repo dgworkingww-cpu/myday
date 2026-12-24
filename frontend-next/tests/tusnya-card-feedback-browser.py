@@ -1,6 +1,7 @@
 """Run prebuilt Vite static app; mock Telegram identity only. No live rooms."""
 from pathlib import Path
 from urllib.parse import urlparse
+import subprocess
 import json,os,re
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(os.environ.get('TUSNYA_DIST','/tmp/feedback16-dist')).resolve()
@@ -11,8 +12,7 @@ def route(r):
   f=(ROOT/p.path.removeprefix('/myday/next/')).resolve()
   if f.is_file() and ROOT in f.parents:return r.fulfill(path=f)
  return r.abort()
-src=(Path(__file__).resolve().parents[1]/'src/games/local-topic-v16.ts').read_text()
-catalog=json.loads(src[src.index('=[')+1:src.rindex('];')+1])
+catalog=json.loads(subprocess.check_output(['node','--experimental-strip-types','--input-type=module','-e',"import {LOCAL_TOPIC_V16} from './src/games/local-topic-v16.ts';console.log(JSON.stringify(LOCAL_TOPIC_V16))"],cwd=Path(__file__).resolve().parents[1]))
 with sync_playwright() as runner:
  browser=runner.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
  for w in [320,390]:
