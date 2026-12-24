@@ -1,0 +1,8 @@
+import {createServer} from "node:http";
+import {createHubHandler} from "../../supabase/functions/tusnya-hub/api.ts";
+import {createPartyHandler} from "../../supabase/functions/tusnya-party/api.ts";
+function makeStore(){const rows=new Map();return{async health(){return true},async admit(){return true},async create(code,state){if(rows.has(code))return null;const row={state:structuredClone(state),rev:0,expires_at:new Date(Date.now()+3600000).toISOString()};rows.set(code,row);return structuredClone(row)},async read(code){return rows.has(code)?structuredClone(rows.get(code)):null},async cas(code,rev,state,now){const r=rows.get(code);if(!r||r.rev!==rev||Date.parse(r.expires_at)<=now)return null;const row={...r,rev:rev+1,state:structuredClone(state)};rows.set(code,row);return structuredClone(row)}}}
+const authenticate=async raw=>{if(!/^hub-test-[a-z]+$/.test(raw))throw Error("bad");return raw;};
+const hub=createHubHandler({store:makeStore(),authenticate,code:()=>"ABC234"});
+const party=createPartyHandler({store:makeStore(),authenticate,code:()=>"ABC234",random:()=>.999999});
+createServer(async(req,res)=>{const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=chunks.length?Buffer.concat(chunks):undefined;const handler=req.url.includes("/tusnya-party")?party:hub;const result=await handler(new Request("http://127.0.0.1:4800"+req.url,{method:req.method,headers:req.headers,body}));res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));}).listen(4800,"127.0.0.1",()=>console.log("Party15 browser harness: 4800"));

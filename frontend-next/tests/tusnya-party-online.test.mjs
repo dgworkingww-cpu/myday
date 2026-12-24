@@ -149,12 +149,12 @@ test("Telegram Ed25519 production verifier rejects forged data; no production te
  const pub=new Uint8Array(await crypto.subtle.exportKey("raw",pair.publicKey));
  const t=100000;
  const params=new URLSearchParams({auth_date:String(t),user:JSON.stringify({id:42,first_name:"Тест"})});
- const check="9050111427:WebAppData\n"+Array.from(params.entries()).sort().map(([k,v])=>k+"="+v).join("\n");
+ const check=["123456","WebAppData"].join(":")+"\n"+Array.from(params.entries()).sort().map(([k,v])=>k+"="+v).join("\n");
  const signed=await crypto.subtle.sign("Ed25519",pair.privateKey,new TextEncoder().encode(check));
  params.set("signature",Buffer.from(signed).toString("base64url"));
- assert.equal(await validateTusnyaInitData(params.toString(),"9050111427",pub,t),"42");
- await assert.rejects(validateTusnyaInitData(params.toString(),"9050111427",pub,t+86401));
- await assert.rejects(validateTusnyaInitData(params.toString(),"9050111428",pub,t));
+ assert.equal(await validateTusnyaInitData(params.toString(),"123456",pub,t),"42");
+ await assert.rejects(validateTusnyaInitData(params.toString(),"123456",pub,t+86401));
+ await assert.rejects(validateTusnyaInitData(params.toString(),"123457",pub,t));
  await assert.rejects(validateTusnyaInitData(params.toString()));
 });
 test("migration privileges isolate private rooms and RPC",()=>{
@@ -189,5 +189,5 @@ test("all six selected moods in five games across three phone identities: every 
 test("health exposes current strict bank revision",async()=>{
  const m=mock();
  const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
- assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:14});
+ assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:15});
 });

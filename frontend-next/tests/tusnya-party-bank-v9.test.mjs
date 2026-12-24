@@ -15,7 +15,7 @@ import {flagGroups,syncGroups} from "../src/games/fresh-data.ts";
 import {imposterGroups} from "../src/games/trending-data.ts";
 import {partyMoodCount} from "../src/games/party-online-model.ts";
 import {moodPrompts,moodSpyPlaces} from "../src/games/party-data.ts";
-import {applyParty,createParty,currentPartyBankRevision,games,moods,partyView,readCreate} from "../../supabase/functions/tusnya-party/engine.ts";
+import {applyParty,createParty,legacyPartyBankRevision,games,moods,partyView,readCreate} from "../../supabase/functions/tusnya-party/engine.ts";
 const oldMoods=moods.filter(mood=>mood!=="holiday");
 const norm=(a)=>new Set(a.map(x=>JSON.stringify(x)));
 const uniq=(v)=>[...new Map(v.map(x=>[JSON.stringify(x),x])).values()];
@@ -103,7 +103,7 @@ test("revision 11 lobbies and active rooms retain their old card indices",()=>{
 test("new rooms pin editorial revision and all six moods select new unique deck indices",()=>{
  for(const game of games)for(const mood of moods){
   let room=ready(createParty("host",readCreate({game,mood,acceptedSpicy:true,total:3,name:"Host"}),()=>.23));
-  assert.equal(room.bankRevision,currentPartyBankRevision);assert.equal(new Set(room.deck).size,room.total);
+  assert.equal(room.bankRevision,legacyPartyBankRevision);assert.equal(new Set(room.deck).size,room.total);
   room=applyParty(room,"host",{action:"start"},0,()=>.23);expectCard(room,bankV14,room.deck[0]);checkPrivate(room);
   const next=nextRound(room);assert.equal(next.bankRevision,14);expectCard(next,bankV14,next.deck[1]);checkPrivate(next);
  }

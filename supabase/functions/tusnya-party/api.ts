@@ -10,7 +10,7 @@ export type PartyStore={
 export type PartyDeps={store:PartyStore;authenticate:(raw:string)=>Promise<string>;now?:()=>number;code?:()=>string;random?:()=>number};
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS, GET","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 export const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
-const actions=new Set(["create","join","state","ready","start","vote","reveal","next","close","kick","leave"]);
+const actions=new Set(["create","join","state","ready","start","vote","reveal","next","close","kick","leave","adultRevoke"]);
 const hostActions=new Set(["start","reveal","next","close","kick"]);
 async function body(req:Request){
  const limit=16000;
@@ -75,6 +75,7 @@ export function createPartyHandler(deps:PartyDeps){
      if(!await store.admit(actor,"join"))return limited();
      return missing();
     }
+    if(row.state.bankRevision===15&&row.state.mood==="spicy"&&data.partyBankRevision!==15&&action!=="adultRevoke")return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);
     if(action==="state")return json({room:partyView(row.state,actor,code,row.rev,now)});
     if(action==="join"&&seat>=0)return json({room:partyView(row.state,actor,code,row.rev,now)});
     if(hostActions.has(action)){
@@ -82,7 +83,7 @@ export function createPartyHandler(deps:PartyDeps){
      if(seat!==0)return json({error:"Это может сделать только ведущий.",code:"HOST_ONLY"},403);
      if(data.rev!==row.rev)return stale(row,actor,code,now);
     }
-    const next=applyParty(row.state,actor,{action,target:data.target,name:data.name,choice:data.choice,ready:data.ready,round:data.round,acceptedSpicy:data.acceptedSpicy} as Mutation,now,deps.random);
+    const next=applyParty(row.state,actor,{action,target:data.target,name:data.name,choice:data.choice,ready:data.ready,round:data.round,acceptedSpicy:data.acceptedSpicy,ageConfirmed:data.ageConfirmed,partyBankRevision:data.partyBankRevision} as Mutation,now,deps.random);
     if(next===row.state)return json({room:partyView(row.state,actor,code,row.rev,now)});
     const saved=await store.cas(code,row.rev,next,now);
     if(saved)return action==="leave"?json({left:true}):json({room:partyView(saved.state,actor,code,saved.rev,clock())});
@@ -90,7 +91,7 @@ export function createPartyHandler(deps:PartyDeps){
     // immutable-vote checks. Host commands must match the new revision first.
    }
    const current=await store.read(code);
-   if(current&&current.state.game===data.game&&Date.parse(current.expires_at)>clock()&&seatOf(current.state,actor)>=0)return stale(current,actor,code,clock());
+   if(current&&current.state.game===data.game&&Date.parse(current.expires_at)>clock()&&seatOf(current.state,actor)>=0){if(current.state.bankRevision===15&&current.state.mood==="spicy"&&data.partyBankRevision!==15)return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);return stale(current,actor,code,clock());}
    return json({error:"Комната обновляется. Повтори попытку.",code:"STALE"},409);
   }catch(e){
    if(e instanceof PartyError)return json({error:e.message,code:e.code},e.status);

@@ -1,3 +1,4 @@
+import {quickDeck,recordQuickSeen} from "./quick-deck-history";
 import TopicConstructor from "./LazyTopicConstructor";
 import CaptionVisualGame from "./CaptionVisualGame";
 import {recordTopicSeen} from "./topic-constructor-model";
@@ -23,11 +24,11 @@ function TextPartyGames({game,onBack,nightMood}:NewPartyProps){
  const meta=newPartyMeta[game], [names,setNames]=useState(()=>rosterForGame(3,3)),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[rounds,setRounds]=useState(3),[phase,setPhase]=useState<Phase>("setup"),[deck,setDeck]=useState<string[]>([]),[turn,setTurn]=useState(0),[seat,setSeat]=useState(0),[scores,setScores]=useState<number[]>([]),[entries,setEntries]=useState<Entry[]>([]),[ordered,setOrdered]=useState<Entry[]>([]),[votes,setVotes]=useState<number[]>([]),[input,setInput]=useState(""),[rating,setRating]=useState(5),[guesses,setGuesses]=useState<number[]>([]),[bid,setBid]=useState(0),[leader,setLeader]=useState(-1),[passed,setPassed]=useState<number[]>([]),[deadline,setDeadline]=useState(0),[left,setLeft]=useState(30),[note,setNote]=useState("");
  const [constructorMode,setConstructorMode]=useState(false),[topicIds,setTopicIds]=useState<string[]>([]);
  const dialog=useRef<HTMLDialogElement>(null), [roster,setRoster]=useState<string[]>([]);
- useEffect(()=>{const shown=game==="auction"?phase==="bid":game==="court"?phase==="handoff":phase==="secret";if(shown&&topicIds[turn])recordTopicSeen(game,topicIds[turn]);},[phase,game,turn,topicIds]);
+ useEffect(()=>{const shown=game==="auction"?phase==="bid":game==="court"?phase==="handoff":phase==="secret";if(shown){if(topicIds[turn])recordTopicSeen(game,topicIds[turn]);if(deck[turn])recordQuickSeen(game,deck[turn]);}},[phase,game,turn,topicIds,deck]);
  const n=roster.length, host=n?turn%n:0, card=deck[turn]||"",valid=normalizeCompany(names);
  useEffect(()=>{if(!deadline)return;const tick=()=>setLeft(Math.max(0,Math.ceil((deadline-Date.now())/1000)));tick();const id=setInterval(tick,200);return()=>clearInterval(id)},[deadline]);
  useEffect(()=>{if(left!==0||!deadline)return;if(phase==="defense"){setDeadline(0);setSeat((host+1)%n);setPhase("vote-handoff");}if(phase==="answer"){setDeadline(0);setPhase("judge");}},[left,deadline,phase,host,n]);
- const begin=(players:string[],fresh:boolean,selected?:readonly TopicCard[])=>{if(constructorMode&&!selected){setPhase("setup");return;}if(fresh){markGameLaunched(game,selected?"constructor":mood);saveCompany(players);setRoster(players);setDeck(selected?selected.map(c=>c.prompt):shuffled(newPartyDeck(game,mood)).slice(0,rounds));setTopicIds(selected?selected.map(c=>c.id):[]);setTurn(0);setScores(players.map(()=>0));}resetRound(0,players.length);};
+ const begin=(players:string[],fresh:boolean,selected?:readonly TopicCard[])=>{if(constructorMode&&!selected){setPhase("setup");return;}if(fresh){markGameLaunched(game,selected?"constructor":mood);saveCompany(players);setRoster(players);setDeck(selected?selected.map(c=>c.prompt):quickDeck(game,newPartyDeck(game,mood),s=>s).slice(0,rounds));setTopicIds(selected?selected.map(c=>c.id):[]);setTurn(0);setScores(players.map(()=>0));}resetRound(0,players.length);};
  function resetRound(index:number,count:number){setEntries([]);setOrdered([]);setVotes([]);setGuesses([]);setRating(5);setInput("");setBid(0);setLeader(-1);setPassed([]);setNote("");setDeadline(0);setLeft(30);setSeat(index%count);setPhase(game==="auction"?"bid":"handoff");}
  const next=()=>{if(turn+1>=deck.length){setPhase("done");return}setTurn(t=>t+1);resetRound(turn+1,n)};
  const addPoints=(p:number,score:number)=>setScores(s=>s.map((v,i)=>i===p?v+score:v));

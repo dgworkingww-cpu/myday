@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {quickPairKey} from '../src/games/quick-pair-key.ts';
+import {orderQuickDeck,normalizeQuickHistory,appendQuickSeen} from '../src/games/quick-deck-history.ts';
+import {moodSpyPlaces,moodPrompts} from '../src/games/party-data.ts';
+import {newPartyDeck} from '../src/games/new-party-data.ts';
+import {trendingDeck,imposterGroups,phoneGroups,wrongGroups} from '../src/games/trending-data.ts';
+const RNG=()=>.38;
+const cases=[['spy',moodSpyPlaces('mix'),x=>x[0]],['lie',moodPrompts('lie','mix'),x=>x],['imposter',trendingDeck(imposterGroups,'mix',RNG),quickPairKey],['phone',trendingDeck(phoneGroups,'mix',RNG),x=>x],['wrong',trendingDeck(wrongGroups,'mix',RNG),x=>x[0]],...['auction','court','ranking','story'].map(g=>[g,newPartyDeck(g,'mix'),x=>x])];
+test('unordered secret pair has the same history key regardless of role assignment and spelling',()=>{assert.equal(quickPairKey(['Ёлка!','Подарок']),quickPairKey(['подарок','елка']));assert.notEqual(quickPairKey(['Ёлка','Подарок']),quickPairKey(['Ёлка','Мандарин']));assert.notEqual(quickPairKey(['a b','c']),quickPairKey(['a','b c']));});
+for(const [game,deck,key] of cases)test(game+' quick stock next party prioritizes unseen and preserves actual mood',()=>{const first=orderQuickDeck(deck,[],key,RNG);let seen=[];for(const c of first.slice(0,3))seen=appendQuickSeen(seen,key(c));const second=orderQuickDeck(deck,seen,key,RNG);const checked=second.slice(0,3).map(key);assert.equal(new Set(checked).size,checked.length);assert.ok(checked.every(p=>!normalizeQuickHistory([p]).some(v=>seen.includes(v))));assert.equal(first.length,second.length);assert.deepEqual(new Set(first),new Set(second));});

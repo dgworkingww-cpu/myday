@@ -23,7 +23,7 @@ function store(key:string,value:string){try{if(value)localStorage.setItem(key,va
 async function request(action:string,data:Record<string,unknown>,signal:AbortSignal){
  const p=window.MYDAY_CONFIG;
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн пока недоступен.");
- const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-party",{method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData()}),signal,cache:"no-store"});
+ const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-party",{method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),partyBankRevision:15}),signal,cache:"no-store"});
  const reply=await res.json().catch(()=>({})) as PartyReply;
  if(reply.code==="AUTH_REQUIRED")reply.error="Открой ТУСНЮ через Telegram, чтобы играть онлайн.";
  if(!res.ok&&!reply.error)reply.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -85,8 +85,8 @@ export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnl
  const share=async()=>{if(!room)return;const value=title+" в ТУСНЕ: https://t.me/TYSNYABOT\nКод комнаты: "+room.code;try{if(navigator.share){await navigator.share({text:value});return;}}catch(e){if(e instanceof Error&&e.name==="AbortError")return;}try{await navigator.clipboard.writeText(value);setNotice("Приглашение скопировано");}catch{setNotice("Код комнаты: "+room.code);}};
  const leave=()=>{reset(true);onBack();};
  const available=partyMoodCount(game,theme),roundLimit=Math.min(10,available);
- const create=()=>act("create",{name:name.trim(),max,total:Math.min(total,roundLimit),mood:theme,acceptedSpicy:adult});
- const join=()=>act("join",{name:name.trim(),acceptedSpicy:adult,code:partyCode(code)});
+ const create=()=>act("create",{name:name.trim(),max,total:Math.min(total,roundLimit),mood:theme,acceptedSpicy:adult,ageConfirmed:adult});
+ const join=()=>act("join",{name:name.trim(),acceptedSpicy:adult,ageConfirmed:adult,code:partyCode(code)});
  const result=room?.phase==="reveal"?room.result:undefined;
  const names=room?.players.map(p=>p.name)??[];
  const choices=room?.choices??(game==="who"||game==="spy"||game==="imposter"?names:[]);
@@ -106,11 +106,11 @@ export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnl
     <label>Раундов<select value={Math.min(total,roundLimit)} onChange={e=>setTotal(Number(e.target.value))}>{Array.from({length:Math.max(0,roundLimit-2)},(_,i)=>i+3).map(n=><option key={n}>{n}</option>)}</select></label></div>
     <MoodCards value={theme} confirmAdult={false} choices={["holiday","party","memes","smart","spicy","mix"]} onChange={v=>{setTheme(v);store(key+":mood",v);setAdult(false);setTotal(n=>Math.min(n,Math.min(10,partyMoodCount(game,v))));}}/>
     <div className="po-selection" role="status"><strong><ShieldCheck size={17}/> {roomMood[theme]} · {available} карточек</strong><span>{theme==="mix"?"Смешиваем тусовку, мемы и умное; без 18+ и Нового года.":"Только выбранная категория. Не подмешиваем другие темы."}</span></div>
-    {theme==="spicy"&&<label className="po-check"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/> Только совершеннолетние, все согласны. Можно выйти в любой момент.</label>}
+    {theme==="spicy"&&<label className="po-check"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/> Мне 18+, я согласен на горячую тему. Каждый участник подтверждает сам.</label>}
     <button className="po-primary" disabled={pending||!name.trim()||roundLimit<3||theme==="spicy"&&!adult} onClick={create}>{pending?"Создаём…":"Создать комнату"}</button></>}
   </div>:closed?<div className="po-stage"><h2>Комната закрыта</h2><button className="po-primary" onClick={()=>reset()}>В меню комнаты</button></div>:<>
    <div className="po-room-bar"><span><Users size={15}/> {room.players.length}/{room.max}</span><button type="button" onClick={share} aria-label="Поделиться кодом комнаты"><Copy size={15}/><strong>{room.code}</strong></button><span>{roomMood[room.mood]}</span></div>
-   <div className="po-stage" key={room.phase+":"+room.round}>
+   {room.bankRevision===15&&room.mood==="spicy"&&<button type="button" className="po-secondary" disabled={pending} onClick={()=>{if(window.confirm("Отозвать согласие и остановить взрослую игру для всех?"))void act("adultRevoke");}}>Отозвать согласие 18+</button>}<div className="po-stage" key={room.phase+":"+room.round}>
     {room.phase==="lobby"?<>
      <h2>{room.mood==="holiday"?"Собираем новогоднюю тусу":"Собираем компанию"}</h2><p>Друзья открывают «{title}» → Онлайн → По коду. Начинаем, когда все готовы.</p>
      <LobbyInvite game={game} code={room.code}/>

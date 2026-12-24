@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality22";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=together23";
 export const TUSNYA_NEWS = {
- version: "Перезагрузка вопросов · 22",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/78f75f48ceb4d5435e26fbf3ce6a019dea72fefb/frontend-next/public/tusnya/news/content-v16.jpg",
- caption: "🔥 ТУСНЯ — ПЕРЕЗАГРУЗКА ВОПРОСОВ!\n\n• 844 переработанные карточки в локальных играх и конструкторе: короче, живее и по выбранным темам.\n• Свояк: отсеяли 175 слабых вопросов (35 тем), добавили 15 проверенных. Теперь 987 вопросов и 475 медиа.\n• Мем-баттл на одном телефоне: 20 реальных фото, подписи друзей, тайное голосование и итоги.\n• В 9 локальных играх сначала появляются ещё не виденные карточки.\n• Исправили размеры плиток, контраст и управление на маленьких экранах.\n• 20 игр, 9 онлайн. Горячий режим 18+ только с согласием.\n\nЗови друзей и проверь новую партию!"
+ version: "Играем вместе · 23",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/9b31cab888e50c38c413225bb83a414c753dc4fb/frontend-next/public/tusnya/news/together-v23.jpg",
+ caption: "🔥 ТУСНЯ — ИГРАЕМ ВМЕСТЕ!\n\n• Во втором проходе Свояка исключены 95 слабых вопросов, 35 новых проверенных фактов, ещё два заменены, переписаны спорные формулировки. 927 вопросов, 160 тем, 475 медиа.\n• В новых онлайн-комнатах пять игр получили 120 переработанных обычных карточек. Старые партии сохраняют прежние колоды.\n• Онлайн Мем-баттл в обновлённой общей комнате: 20 реальных фото на телефонах и ТВ, тайные ответы и голосование.\n• История карточек теперь в 18 локальных играх, а в шести можно оценить вопросы: «Класс», «Скучно», «Уже было».\n• 18+ только с явным согласием.\n\nЗови друзей и проверь новую партию!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
