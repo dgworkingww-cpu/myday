@@ -1,0 +1,48 @@
+.company-svoyak{--cp-line:rgba(255,215,181,.18);--cp-muted:#e6c6b7;--cp-panel:#3d1c24;display:grid;gap:12px;color:#fff4e8;min-width:0;padding-bottom:24px}
+.company-svoyak .cp-content{display:grid;gap:12px;min-width:0}
+.company-svoyak *{box-sizing:border-box;min-width:0}
+.company-svoyak h1,.company-svoyak h2,.company-svoyak p{margin:0;overflow-wrap:anywhere}
+.company-svoyak h1{font-size:clamp(25px,7vw,34px);line-height:1.12;letter-spacing:-.03em}
+.company-svoyak h2{font-size:18px;line-height:1.24}
+.company-svoyak p{line-height:1.5;color:var(--cp-muted);font-size:14px}
+.company-svoyak .cp-header,.company-svoyak .cp-panel,.company-svoyak .cp-topic{padding:16px;border:1px solid var(--cp-line);border-radius:20px;display:grid;gap:12px;background:linear-gradient(145deg,#48212b,#2d141b)}
+.company-svoyak .cp-header{background:radial-gradient(ellipse at 92% 10%,#a83f25 0%,transparent 65%),linear-gradient(140deg,#632832,#341720)}
+.company-svoyak .cp-kicker{display:flex;align-items:center;gap:6px;color:#ffc478;font-size:11px;font-weight:800;letter-spacing:.03em}
+.company-svoyak button,.company-svoyak .cp-upload{font:inherit;min-height:44px;border-radius:13px;border:1px solid var(--cp-line);padding:10px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:750;color:#fff0df;background:#562933;white-space:normal;overflow-wrap:anywhere}
+.company-svoyak .cp-primary{color:#2c1110;background:linear-gradient(155deg,#ffbb73,#ff7843);border:0;box-shadow:0 6px 12px #16070940;width:100%}
+.company-svoyak .cp-secondary{background:#562d35;width:100%}
+.company-svoyak .cp-danger{color:#ffd2d4;background:#6c2531;border-color:#a04a56}
+.company-svoyak .cp-back{justify-self:start;background:transparent;border:0;padding-inline:0;color:#ffdcbe}
+.company-svoyak button:disabled,.company-svoyak .cp-upload:has(input:disabled){opacity:.42;cursor:not-allowed}
+.company-svoyak button:focus-visible,.company-svoyak input:focus-visible,.company-svoyak textarea:focus-visible,.company-svoyak summary:focus-visible{outline:2px solid #ffc379;outline-offset:3px}
+.company-svoyak label:not(.cp-upload){display:grid;gap:6px;font-size:13px;font-weight:650;color:#ffdeca}
+.company-svoyak input:not([type=file]),.company-svoyak textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--cp-line);border-radius:12px;background:#1f1318;color:#fff4e8;padding:11px;min-height:44px;resize:vertical}
+.company-svoyak input::placeholder,.company-svoyak textarea::placeholder{color:#bf9d93}
+.company-svoyak .cp-editor,.company-svoyak .cp-question-editor,.company-svoyak form,.company-svoyak .cp-result{display:grid;gap:12px}
+.company-svoyak .cp-question-editor{border:1px solid var(--cp-line);border-radius:16px;padding:12px;background:#2c171d}
+.company-svoyak .cp-line,.company-svoyak .cp-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.company-svoyak .cp-actions .cp-primary,.company-svoyak .cp-actions .cp-secondary{width:auto;flex:1}
+.company-svoyak .cp-line .cp-danger,.company-svoyak .cp-actions .cp-danger{flex:0 0 44px;padding:8px}
+.company-svoyak .cp-upload{position:relative;background:#3c2730;width:100%;overflow:hidden}
+.company-svoyak .cp-upload input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.company-svoyak .cp-photo-edit{display:grid;gap:8px}
+.company-svoyak .cp-photo-edit img,.company-svoyak .cp-clue-photo{display:block;width:100%;max-height:300px;object-fit:contain;background:#221217;border-radius:14px}
+.company-svoyak summary{cursor:pointer;color:#ffc478;min-height:44px;padding-block:12px;font-size:13px}
+.company-svoyak .cp-notice{border:1px solid #e0a267;border-radius:14px;padding:12px;background:#513028;color:#fff0dc;overflow-wrap:anywhere;font-size:14px}
+.company-svoyak .cp-notice ul{padding-left:20px;margin-block:8px 0}
+.company-svoyak .cp-muted{font-size:13px}
+.company-svoyak .cp-segments,.company-svoyak .cp-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.company-svoyak .cp-board{grid-template-columns:repeat(5,minmax(0,1fr))}
+.company-svoyak .cp-board button{padding:8px 2px;color:#ffcc87;background:#442532;font-variant-numeric:tabular-nums}
+.company-svoyak .cp-segments button[aria-pressed=true]{background:#ff9855;color:#2c1110}
+.company-svoyak .cp-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.company-svoyak .cp-scoreboard div{display:grid;gap:4px;padding:10px;border:1px solid var(--cp-line);background:#3a1d27;border-radius:14px;font-size:13px;overflow-wrap:anywhere}
+.company-svoyak .cp-scoreboard div[data-active=true]{border-color:#ffb36b;box-shadow:inset 4px 0 #ffb36b}
+.company-svoyak .cp-scoreboard b{font-size:21px;color:#ffca88;font-variant-numeric:tabular-nums}
+.company-svoyak .cp-result[data-result=correct]>strong{color:#8ce5b2}
+.company-svoyak .cp-result[data-result=wrong]>strong{color:#ffb4bc}
+.company-svoyak .cp-confirm{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#190914c9;padding:20px}
+.company-svoyak .cp-confirm>div{width:min(100%,360px);padding:18px;border:1px solid var(--cp-line);background:#3d2029;border-radius:22px;display:grid;gap:12px}
+.company-svoyak .cp-confirm .cp-danger{width:100%}
+@media (max-width:350px){.company-svoyak .cp-panel,.company-svoyak .cp-topic,.company-svoyak .cp-header{padding:12px}.company-svoyak .cp-board{gap:4px}.company-svoyak .cp-actions{gap:5px}.company-svoyak .cp-actions button{padding-inline:7px}.company-svoyak .cp-question-editor{padding:9px}}
+@media (prefers-reduced-motion:no-preference){.company-svoyak button{transition:transform .14s,filter .14s}.company-svoyak button:active:not(:disabled){transform:scale(.97);filter:brightness(.93)}}

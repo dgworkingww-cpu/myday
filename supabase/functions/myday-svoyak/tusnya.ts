@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=motion30";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=company31";
 export const TUSNYA_NEWS = {
- version: "Плавнее. Угарнее. · 30",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/34e8897b6ae9aece5f09db28e754d9c741288933/frontend-next/public/tusnya/news/motion-v30.jpg",
- caption: "🔥 ТУСНЯ 30 — ПЛАВНЕЕ. УГАРНЕЕ.\n\n• 114 карточек прошли независимую редактуру: 109 замен, пять свежих мемов 11–24 декабря. Больше коротких, выполнимых и подходящих игровым правилам вопросов. В Свояке 937 вопросов.\n• Удобнее настройки на маленьких экранах, крупнее зоны нажатия и читаемее описания.\n• Обновлены плавные переходы и реакции на нажатия. Системное сокращение движения учитывается.\n• Понятнее код общей комнаты и восстановление соединения.\n\nРедактура всей базы продолжается. Играйте с друзьями!"
+ version: "Свои правила · 31",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/79285518d3567839a8e37b56ebf75888b8d4b28b/frontend-next/public/tusnya/news/company-v31.jpg",
+ caption: "🔥 ТУСНЯ 31 — СВОИ ПРАВИЛА.\n\n• Свой мини-Свояк: придумайте вопросы про вашу компанию, добавьте личные фото с телефона. Наборы остаются только на устройстве.\n• «Весь вечер» теперь подбирает следующие игры по вашим оценкам, темпу и свободному времени; можно выбрать альтернативу, сделать паузу и вернуться.\n• 28 карточек прошли независимую редактуру, в Свояке 942 вопроса. Добавлены пять проверенных декабрьских мемных вопросов, у двух фото убраны подсказки ответа.\n• Состав компании при возобновлении взрослого вечера проверяется заново.\n\nСобирайте друзей и играйте по своим правилам!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

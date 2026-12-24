@@ -4,6 +4,8 @@ import {constructorChangesV28,reviewV28Topics} from '../src/games/editorial-topi
 import {constructorChangesV36} from '../src/games/editorial-topics-v36.ts';
 import {constructorChangesV37} from '../src/games/editorial-topics-v37.ts';
 import {constructorChangesV37b} from '../src/games/editorial-topics-v37b.ts';
+import {constructorChangesV39} from '../src/games/editorial-topics-v39.ts';
+import {constructorChangesV40} from '../src/games/editorial-topics-v40.ts';
 import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {validateCatalog,eligibleCards,GAME_IDS} from '../src/games/topics-v15/party-topic-engine.ts';
 import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
@@ -25,7 +27,7 @@ const by=new Map(constructorChangesV28.map(r=>[r.id,r]));
 // then require the original historical after/before fields exactly as before.
 async function snapshot(){
  const loaded=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat();
- const superseded=[["V37b",constructorChangesV37b],["V37",constructorChangesV37],["V36",constructorChangesV36]].map(([label,rows])=>[label,new Map(rows.map(r=>[r.id,r]))]);
+ const superseded=[["V40",constructorChangesV40],["V39",constructorChangesV39],["V37b",constructorChangesV37b],["V37",constructorChangesV37],["V36",constructorChangesV36]].map(([label,rows])=>[label,new Map(rows.map(r=>[r.id,r]))]);
  return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;
   for(const [label,changes] of superseded){const latest=changes.get(c.id);if(!latest)continue;for(const [k,v] of Object.entries(latest.after))assert.deepEqual(c[k],v,c.id+' actual '+label);c={...c,...latest.before};}
   for(const [k,v] of Object.entries(r.after))assert.deepEqual(c[k],v,c.id+' actual lazy selector');return {...c,...r.before};

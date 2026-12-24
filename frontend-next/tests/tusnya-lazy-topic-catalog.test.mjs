@@ -9,7 +9,9 @@ import {reviewV37Topics} from "../src/games/editorial-topics-v37.ts";
 import {reviewV37bTopics} from "../src/games/editorial-topics-v37b.ts";
 import {reviewV36bTopics} from "../src/games/editorial-topics-v36b.ts";
 import {reviewV38Topics} from "../src/games/editorial-topics-v38.ts";
-const reviewThroughV38Topics=cards=>reviewV38Topics(reviewV36bTopics(reviewV37bTopics(reviewV37Topics(reviewV36Topics(reviewV35bTopics(reviewV35Topics(reviewV34Topics(reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)))))))))));
+import {reviewV39Topics} from "../src/games/editorial-topics-v39.ts";
+import {reviewV40Topics} from "../src/games/editorial-topics-v40.ts";
+const reviewThroughV39Topics=cards=>reviewV40Topics(reviewV39Topics(reviewV38Topics(reviewV36bTopics(reviewV37bTopics(reviewV37Topics(reviewV36Topics(reviewV35bTopics(reviewV35Topics(reviewV34Topics(reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)))))))))))));
 import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
@@ -27,7 +29,7 @@ test('lazy bank preserves every published ID with explicit editorial overlay and
  const old=[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21];assert.equal(new Set(old.map(c=>c.id)).size,3335);
  const collected=[];
  for(const game of GAME_IDS.filter(x=>x!=='svoyak')){
-  const actual=await topicCatalog.load(game),expected=reviewThroughV38Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(game==='never'?refineConstructorV25(NEVER_TOPIC_V21):reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21)))))));
+  const actual=await topicCatalog.load(game),expected=reviewThroughV39Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(game==='never'?refineConstructorV25(NEVER_TOPIC_V21):reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21)))))));
   assert.deepEqual(actual.filter(c=>c.game===game),expected.filter(c=>c.game===game));collected.push(...actual.filter(c=>c.game===game));
   const wanted=expected.find(c=>c.game===game&&!c.adult&&c.intensity<=3);
   const sel={game,count:1,seed:'lazy-regression',topics:[wanted.topics[0]],mode:'selected',intensity:3,audience:'safe',adultConsent:false,history:[wanted.id]};
