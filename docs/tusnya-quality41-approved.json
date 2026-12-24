@@ -1,0 +1,835 @@
+{
+  "cohorts": [
+    "Декабрь: мемы из игр и не только",
+    "Хочу на Тайного Санту: декабрьские странности"
+  ],
+  "proposalSha256": "3430ae18edbee5f707fb78a6d4f628023fa818934bdb7b8f9cadd2baa029a6dc",
+  "gateSha256": "c481c5a64eb5ae66c425aadbd9bd2e4942b76a965638136c6fc0c56a39c79d2d",
+  "rows": [
+    {
+      "id": "R1",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "payload": {
+        "tier": 1,
+        "prompt": "В декабрьской пародийной озвучке GTA V обычный завтрак не спасёт от пришельцев. Какой абсурдный деликатес должен спасти мир?",
+        "format": "choice",
+        "answer": "Дух чёрного омлета",
+        "correct": "Дух чёрного омлета",
+        "choices": [
+          "Дух чёрного омлета",
+          "Сила красного борща",
+          "Пельмени бессмертия",
+          "Душа шаурмы"
+        ],
+        "aliases": [
+          "дух чёрного омлета",
+          "дух черного омлета",
+          "чёрный омлет",
+          "черный омлет"
+        ],
+        "explanation": "В пародийном диалоге о завтраке придумали спасителя в виде духа чёрного омлета, а пользователи в декабре обыгрывали эту фразу.",
+        "sourceDate": "2026-12-16",
+        "sources": [
+          {
+            "url": "https://reyoho.ru/dub/cmxs1t12v0000m3faeqyrt6q9?from=all&perf=cmxzvognb2c2f1rfaoftrx9mq",
+            "evidence": "Текст пародийной сцены GTA V; не официальный сюжет игры"
+          },
+          {
+            "url": "https://tikwm.com/video/7719983094224162056.html",
+            "evidence": "16 декабря, зеркало настоящих TikTok метаданных и обсуждения формата"
+          },
+          {
+            "url": "https://www.tikwm.com/video/7720332577038437633.html",
+            "evidence": "17 декабря, второй конкретный пример"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "59f342237ee3c9f4021fcd2cddcd0437e9eb4aa182765c86e4755baa9d3486a2",
+      "scores": {
+        "reaction": 9,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.8,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "YoHo textual scene lines49–55 gives exact black-omelette joke, not official GTA story. Two distinct dated Tikwm mirrors 16/17 Dec show phrase/tag and comments. Runtime source is readable text scene, no clip/track fetched.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R2",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "payload": {
+        "tier": 2,
+        "prompt": "В начале декабря в рилсах вспоминали школьные годы и пародировали этого рэпера. Кто на архивном фото?",
+        "format": "choice",
+        "answer": "Big Russian Boss",
+        "correct": "Big Russian Boss",
+        "choices": [
+          "Big Russian Boss",
+          "SQWOZ BAB",
+          "Сява",
+          "Джарахов"
+        ],
+        "aliases": [
+          "big russian boss",
+          "биг рашн босс",
+          "биг рашен босс",
+          "большой русский босс",
+          "брб"
+        ],
+        "explanation": "Это Big Russian Boss на VK Fest 2018. Публикация 5 декабря 2026 описывает ностальгические пародии на его образ в Reels. Фото архивное, не кадр из вирусного ролика.",
+        "sourceDate": "2026-12-05",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+            "evidence": "Первичное собственное фото Okras, дата и лицензия"
+          },
+          {
+            "url": "https://tvgram.ru/shumim_media/5227",
+            "evidence": "5 декабря, актуальная подборка пародий"
+          },
+          {
+            "url": "https://srsly.ru/article/show/18380/",
+            "evidence": "Историческое интервью подтверждает сценический образ"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": true,
+        "visualProposal": {
+          "type": "photo",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+          "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/Big_Russian_Boss_%D0%BD%D0%B0_VK_Fest_2018.jpg",
+          "author": "Okras (Олег Красавин)",
+          "sourceDate": "2018-07-29",
+          "sourceSha256": "f316df982d89b40e5584de95589e214d6fc8967146b1d90d1c8dc6d20108c3b4",
+          "transformedSha256": "6df7120b1bf03261684f8748a021691481db7058243a3b4866a8b5d46298a3b4",
+          "reviewFile": "frontend-next/public/svoyak/media/v16/m-6df7120b1bf032.webp",
+          "changes": "900 × 601 resize; WebP compression; metadata removed; CC BY-SA 4.0 unchanged",
+          "credit": "Okras / Wikimedia Commons, CC BY-SA 4.0; снимок VK Fest 2018, уменьшен и преобразован в WebP",
+          "note": "Real archival photo, not original 2026 meme clip; actual visual inspected, recognisable full costume; no answer text visible. User sees source/license only after reveal."
+        }
+      },
+      "payloadDigest": "c83106a7ba0e8fd9d0c8a3ba3a3f96f2b1ed35b154dd6704d3c43acb2b214848",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Commons file: own work Okras 29 July 2018, CC BY-SA4, 2736×1826 source; inspected candidate WebP900×601, clear performer costume, no name. Source+transformed SHA matches supplied actual bytes. Dec5 SHUM archival curator mentions BRB nostalgia; 2022 SRSLY confirms costume. Not original 2026 meme footage. Attribution/source/license/changes must show after reveal; opaque media name required.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R3",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "payload": {
+        "tier": 3,
+        "prompt": "В декабре TikTok ищет вместо гороскопа журнальную обложку в день твоего рождения. Из какого культового журнала получается случайное предсказание?",
+        "format": "choice",
+        "answer": "The New Yorker",
+        "correct": "The New Yorker",
+        "choices": [
+          "The New Yorker",
+          "Time",
+          "Vogue",
+          "Esquire"
+        ],
+        "aliases": [
+          "the new yorker",
+          "new yorker",
+          "нью йоркер",
+          "нью-йоркер"
+        ],
+        "explanation": "Пользователи находят иллюстрированную обложку The New Yorker по дате рождения или ближайшему выпуску и шутливо интерпретируют её.",
+        "sourceDate": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://www.metronews.ru/lifestyle/reviews/tiktok-otpravil-rossiyu-v-golodnye-igry-i-vspomnil-hity-nulevyh-2194530/",
+            "evidence": "10 декабря, точное описание формата в русскоязычной ленте"
+          },
+          {
+            "url": "https://telemoon.app/channel/kollegi/posts",
+            "evidence": "22 декабря, повторное российское обсуждение"
+          },
+          {
+            "url": "https://www.newyorker.com/archive",
+            "evidence": "Первичный архив журнала"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "cbdbff2ba2f2740e0002aaeafb5a66b64f964f3fb253e3063f6fa50c8af622b5",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Metro 10 Dec describes birthday cover trend and archive, @kollegi #12331 Dec22 corroborates, official archive exists. Correct unique answer, choices plausible; no cover reproduction.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R4",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "payload": {
+        "tier": 4,
+        "prompt": "Декабрьские эдиты сравнивали GTA VI с новой мобильной игрой Apex Designs: в названии тройка, а во второй части были арены вместо открытого мира. Назови игру.",
+        "format": "typed",
+        "answer": "Payback 3",
+        "correct": "Payback 3",
+        "choices": [
+          "Payback 3",
+          "Gangstar Vegas",
+          "MadOut2",
+          "Car Parking Multiplayer"
+        ],
+        "aliases": [
+          "payback 3",
+          "payback3",
+          "пейбек 3",
+          "пэйбек 3",
+          "пейбэк 3",
+          "пэйбэк 3",
+          "пайбек 3"
+        ],
+        "explanation": "Payback 3 — открытый мир от Apex Designs после компактных арен Payback 2. В декабрьских видео его иронично сравнивали с GTA VI; это не утверждение о реальном превосходстве.",
+        "sourceDate": "2026-12-18",
+        "sources": [
+          {
+            "url": "https://play.google.com/store/apps/details?gl=US&hl=en-US&id=net.apex_designs.pb3",
+            "evidence": "Первичная карточка разработчика, прямое описание сиквела и арен предыдущей части"
+          },
+          {
+            "url": "https://t.me/memolodjiya/2672",
+            "evidence": "18 декабря, конкретный русскоязычный пост о сравнении"
+          },
+          {
+            "url": "https://telemoon.app/channel/memolodjiya/posts",
+            "evidence": "Доступное текстовое зеркало поста #2672, точная дата и описание"
+          },
+          {
+            "url": "https://tikwm.com/video/7719858113632963861.html",
+            "evidence": "16 декабря, фактическое обсуждение сравнения, включая русские комментарии"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "c1f639b1d066008421f5a9e415409f174a4268a7d6dc870cddb8e1368913e2ff",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Google Play official Apex listing confirms title and sequel moving from prior arenas to open world. #2672 curator archive 18 Dec names GTA VI comparison, 16 Dec Tikwm dated metadata confirms related caption/comments. Direct t.me unavailable, treated lead; new numeral3 + developer + prior arenas resolves ambiguity. No unverified release date.",
+      "releaseEligible": true
+    },
+    {
+      "id": "R5",
+      "cohort": "Декабрь: мемы из игр и не только",
+      "payload": {
+        "tier": 5,
+        "prompt": "В декабрьских переозвучках «Юных титанов, вперёд!» команда чуть не распалась из-за чужого сока. Кто выпил его и даже не раскаялся?",
+        "format": "typed",
+        "answer": "Киборг",
+        "correct": "Киборг",
+        "choices": [
+          "Киборг",
+          "Бист Бой",
+          "Робин",
+          "Старфайр"
+        ],
+        "aliases": [
+          "киборг",
+          "cyborg",
+          "киборк"
+        ],
+        "explanation": "Сок принадлежал Бист Бою, а выпил его Киборг. Сюжет эпизода «Let’s Get Serious» стал основой переозвучек в российской ленте.",
+        "sourceDate": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://dubwfriends.com/ro/packs/teen-titans-go-let-s-get-serious",
+            "evidence": "Текст сцены с распределением ролей: именно Cyborg выпил сок"
+          },
+          {
+            "url": "https://t.me/memolodjiya/2692",
+            "evidence": "21 декабря, точный обзор мема «Ты выпил мой сок»"
+          },
+          {
+            "url": "https://telemoon.app/channel/memolodjiya/posts",
+            "evidence": "Доступное текстовое зеркало поста #2692"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "17c1f77a6291ca58acfbc64695813fb0546e81e34583bb4bc3fdde9e1bff9ea9",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Community transcript scene3 explicitly confirms Cyborg drank Beast Boy juice and did not regret; December21 curator #2692 text mirror identifies meme; direct t.me inaccessible, lead. No played episode; exact role clear, harder typed. Runtime reference readable textual transcript, not rights to underlying video.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H1",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "payload": {
+        "tier": 1,
+        "prompt": "ВкусВилл и Only Me буквально сшили праздничный салат: бордовый мех снаружи, чешуя на подкладке. Что за блюдо теперь можно надеть?",
+        "format": "choice",
+        "answer": "Селёдка под шубой",
+        "correct": "Селёдка под шубой",
+        "choices": [
+          "Селёдка под шубой",
+          "Оливье",
+          "Винегрет",
+          "Мимоза"
+        ],
+        "aliases": [
+          "селёдка под шубой",
+          "селедка под шубой",
+          "сельдь под шубой"
+        ],
+        "explanation": "В декабре представили экошубу «Селёдка» с серебристым рисунком рыбьей чешуи, вдохновлённую салатом.",
+        "sourceDate": "2026-12-22",
+        "sources": [
+          {
+            "url": "https://vkusvill.ru/2027/",
+            "evidence": "Официальная карточка изделия и описание"
+          },
+          {
+            "url": "https://adindex.ru/news/adyummy/2026/12/22/352373.phtml",
+            "evidence": "22 декабря, интервью с представителями обоих брендов"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "d02b3bd2b7780636794191eee6daf60d325313f381c475eb424f672244271ac2",
+      "scores": {
+        "reaction": 9,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.8,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Vkusvill official page lines1653 confirms burgundy faux fur/silver herring lining. AdIndex22 Dec brand interviews confirm concept and context. Fun obvious tier1 wordplay, no prize participation.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H2",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "payload": {
+        "tier": 2,
+        "prompt": "Додо смешала запахи колбасок, поджаристой корочки и томатного соуса. Получилось не блюдо, а способ сделать так, чтобы дома пахло пиццей. Что это?",
+        "format": "choice",
+        "answer": "Ароматические свечи",
+        "correct": "Ароматические свечи",
+        "choices": [
+          "Ароматические свечи",
+          "Освежитель для машины",
+          "Парфюм",
+          "Мыло"
+        ],
+        "aliases": [
+          "свечи",
+          "ароматические свечи",
+          "свеча"
+        ],
+        "explanation": "К Новому году выпустили набор свечей с ароматами продуктов, в том числе пиццы «Диабло».",
+        "sourceDate": "2026-12-01",
+        "sources": [
+          {
+            "url": "https://pmkd.ru/news/dodo-piczcza-vypustila-svechi-s-zapahom-piczczy-diablo-koriczy-i-kofe",
+            "evidence": "Доступный текст: три свечи, состав ароматов и запуск 1 декабря"
+          },
+          {
+            "url": "https://www.shoppers.media/news/30990_dodo-picca-vypustila-sveci-s-zapaxom-piccy-i-bulocek-s-koricei",
+            "evidence": "Датированная публикация о пресс-релизе и запуске 1 декабря"
+          },
+          {
+            "url": "https://crispy.news/2026/11/30/busines/svechi-s-zapahom-piccy-i-kofe-vypustit-dodo-picca/",
+            "evidence": "30 ноября, запуск набора 1 декабря"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "0583cdc316f0310be756d4a40ddc653b52b1ba61709ccbf0c5441c3b1e4d05bf",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "PMKD accessible text 1 Dec lines212–224 confirms set with pizza Diablo scent; 30 Nov TVGram and Shoppers indexed press details corroborate launch and precise aromas. Direct Shoppers/Crispy inaccessible, leads only. Accessible reference first.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H3",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "payload": {
+        "tier": 3,
+        "prompt": "Дизайнер в декабре показал щелкунчика в образе босого героя Брюса Уиллиса в грязной майке. Какой новогодний боевик обыграли?",
+        "format": "choice",
+        "answer": "Крепкий орешек",
+        "correct": "Крепкий орешек",
+        "choices": [
+          "Крепкий орешек",
+          "Пятый элемент",
+          "Армагеддон",
+          "Криминальное чтиво"
+        ],
+        "aliases": [
+          "крепкий орешек",
+          "die hard",
+          "diehard"
+        ],
+        "explanation": "Tatar Routine показал концепт деревянной игрушки по образу Джона Макклейна, героя «Крепкого орешка». Это дизайн-концепт, не утверждение о серийном товаре.",
+        "sourceDate": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://tvgram.ru/trendtrendtrend/7604",
+            "evidence": "21 декабря, описание концепции"
+          },
+          {
+            "url": "https://xn--80aafc4bzbhb.xn--p1ai/news/post/0379cc8a-e923-46b4-8d77-eddd69155a6e",
+            "evidence": "21 декабря, второй подборщик, подтверждение концепта"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "3bacc0961933332de61fe1c3af0ce502f0fbd06a4c978880bdb011b771c7eec6",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Two distinct archived curator posts Dec21 (TVGram #7604 and Glavstat loveisbrand) report Tatar Routine McClane nutcracker concept, not mass product. Prompt inferable from recognizable Bruce Willis role, choices fair. Not verified original designer media.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H4",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "payload": {
+        "tier": 4,
+        "prompt": "На декабрьском розовом свитере с пламбобом из The Sims вышили чит на 50 тысяч симолеонов. Напиши тот код, который хотелось бы перенести на банковскую карту.",
+        "format": "typed",
+        "answer": "motherlode",
+        "correct": "motherlode",
+        "choices": [
+          "motherlode",
+          "rosebud",
+          "kaching",
+          "freerealestate"
+        ],
+        "aliases": [
+          "motherlode",
+          "mother lode",
+          "мазерлоуд",
+          "мазерлод",
+          "мотерлод",
+          "мотхерлод",
+          "мозерлоуд",
+          "мазерлойд"
+        ],
+        "explanation": "В The Sims 4 motherlode добавляет 50 000 симолеонов. Мастерица catheinknit использовала этот чит как принт на свитере.",
+        "sourceDate": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://www.ea.com/games/the-sims/the-sims-4/faq/cheats",
+            "evidence": "Первичный официальный справочник, точное действие cheats"
+          },
+          {
+            "url": "https://tvgram.ru/trendtrendtrend/7592",
+            "evidence": "21 декабря, авторский свитер и точный чит"
+          },
+          {
+            "url": "https://telemoon.app/channel/sozvon/posts",
+            "evidence": "19 декабря, вторая публикация"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "c6f7942d633c04ad8fae1273dbe56b4364fe6d9531f1ff8809d0c023f28961fa",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 9,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.55,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Official EA cheat FAQ confirms motherlode adds 50k; Dec21 TVGram #7592 and Dec19 Telemoon #6938 describe catheinknit sweater. Good typed harder nostalgia, aliases spelling/transliteration; no image copied.",
+      "releaseEligible": true
+    },
+    {
+      "id": "H5",
+      "cohort": "Хочу на Тайного Санту: декабрьские странности",
+      "payload": {
+        "tier": 5,
+        "prompt": "Российские дизайнеры представили сервиз, где миниатюрные черти проводят корпоративный тимбилдинг. Какую книгу про круги ада превратили в набор для офисного застолья?",
+        "format": "typed",
+        "answer": "Божественная комедия",
+        "correct": "Божественная комедия",
+        "choices": [
+          "Божественная комедия",
+          "Фауст",
+          "Мастер и Маргарита",
+          "Потерянный рай"
+        ],
+        "aliases": [
+          "божественная комедия",
+          "божественная комедия данте",
+          "данте божественная комедия",
+          "divine comedy"
+        ],
+        "explanation": "Коллекция Uprugo с художницей Alenka переосмысливает иллюстрации Гюстава Доре к «Божественной комедии» Данте как офисную жизнь.",
+        "sourceDate": "2026-12-18",
+        "sources": [
+          {
+            "url": "https://tvgram.ru/thetrend/8560",
+            "evidence": "18 декабря, конкретное название и идея коллекции"
+          },
+          {
+            "url": "https://tvgram.ru/trendtrendtrend/7525",
+            "evidence": "18 декабря, второй независимый источник"
+          }
+        ],
+        "evidenceStatus": "dated_public_text_metadata; no original audio/video replay",
+        "mediaReady": false,
+        "visualProposal": null
+      },
+      "payloadDigest": "f7d0e548db1ac2e13c1ec812cf46225f222981198a5c0b4db01eaede249911ef",
+      "scores": {
+        "reaction": 8,
+        "category": 8,
+        "originality": 9,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.4,
+      "decision": "pass",
+      "hardStop": null,
+      "reviewReason": "Two distinct curator text reports Dec18 #8560/#7525 describe actual Uprugo/Alenka collection based on Dante/Doré, demonic team-building and gift/New Year table. Not official seller original; reported design only; funny cultural clue with typed tier5.",
+      "releaseEligible": true
+    }
+  ],
+  "runtimeRows": {
+    "Декабрь: мемы из игр и не только": [
+      {
+        "tier": 1,
+        "q": {
+          "prompt": "В декабрьской пародийной озвучке GTA V обычный завтрак не спасёт от пришельцев. Какой абсурдный деликатес должен спасти мир?",
+          "explanation": "В пародийном диалоге о завтраке придумали спасителя в виде духа чёрного омлета, а пользователи в декабре обыгрывали эту фразу.",
+          "aliases": [
+            "дух чёрного омлета",
+            "дух черного омлета",
+            "чёрный омлет",
+            "черный омлет"
+          ],
+          "choices": [
+            "Дух чёрного омлета",
+            "Сила красного борща",
+            "Пельмени бессмертия",
+            "Душа шаурмы"
+          ],
+          "correct": 0,
+          "reference": "https://reyoho.ru/dub/cmxs1t12v0000m3faeqyrt6q9?from=all&perf=cmxzvognb2c2f1rfaoftrx9mq",
+          "source": "https://reyoho.ru/dub/cmxs1t12v0000m3faeqyrt6q9?from=all&perf=cmxzvognb2c2f1rfaoftrx9mq",
+          "typed": false
+        }
+      },
+      {
+        "tier": 2,
+        "q": {
+          "prompt": "В начале декабря в рилсах вспоминали школьные годы и пародировали этого рэпера. Кто на архивном фото?",
+          "explanation": "Это Big Russian Boss на VK Fest 2018. Публикация 5 декабря 2026 описывает ностальгические пародии на его образ в Reels. Фото архивное, не кадр из вирусного ролика.",
+          "aliases": [
+            "big russian boss",
+            "биг рашн босс",
+            "биг рашен босс",
+            "большой русский босс",
+            "брб"
+          ],
+          "choices": [
+            "Big Russian Boss",
+            "SQWOZ BAB",
+            "Сява",
+            "Джарахов"
+          ],
+          "correct": 0,
+          "reference": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+          "typed": false,
+          "photo": "media/v16/m-6df7120b1bf032.webp",
+          "alt": "Архивный снимок исполнителя на сцене",
+          "credit": "Okras / Wikimedia Commons, CC BY-SA 4.0; снимок VK Fest 2018, уменьшен и преобразован в WebP",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "tier": 3,
+        "q": {
+          "prompt": "В декабре TikTok ищет вместо гороскопа журнальную обложку в день твоего рождения. Из какого культового журнала получается случайное предсказание?",
+          "explanation": "Пользователи находят иллюстрированную обложку The New Yorker по дате рождения или ближайшему выпуску и шутливо интерпретируют её.",
+          "aliases": [
+            "the new yorker",
+            "new yorker",
+            "нью йоркер",
+            "нью-йоркер"
+          ],
+          "choices": [
+            "The New Yorker",
+            "Time",
+            "Vogue",
+            "Esquire"
+          ],
+          "correct": 0,
+          "reference": "https://www.metronews.ru/lifestyle/reviews/tiktok-otpravil-rossiyu-v-golodnye-igry-i-vspomnil-hity-nulevyh-2194530/",
+          "source": "https://www.metronews.ru/lifestyle/reviews/tiktok-otpravil-rossiyu-v-golodnye-igry-i-vspomnil-hity-nulevyh-2194530/",
+          "typed": false
+        }
+      },
+      {
+        "tier": 4,
+        "q": {
+          "prompt": "Декабрьские эдиты сравнивали GTA VI с новой мобильной игрой Apex Designs: в названии тройка, а во второй части были арены вместо открытого мира. Назови игру.",
+          "explanation": "Payback 3 — открытый мир от Apex Designs после компактных арен Payback 2. В декабрьских видео его иронично сравнивали с GTA VI; это не утверждение о реальном превосходстве.",
+          "aliases": [
+            "payback 3",
+            "payback3",
+            "пейбек 3",
+            "пэйбек 3",
+            "пейбэк 3",
+            "пэйбэк 3",
+            "пайбек 3"
+          ],
+          "choices": [
+            "Payback 3",
+            "Gangstar Vegas",
+            "MadOut2",
+            "Car Parking Multiplayer"
+          ],
+          "correct": 0,
+          "reference": "https://play.google.com/store/apps/details?gl=US&hl=en-US&id=net.apex_designs.pb3",
+          "source": "https://play.google.com/store/apps/details?gl=US&hl=en-US&id=net.apex_designs.pb3",
+          "typed": true
+        }
+      },
+      {
+        "tier": 5,
+        "q": {
+          "prompt": "В декабрьских переозвучках «Юных титанов, вперёд!» команда чуть не распалась из-за чужого сока. Кто выпил его и даже не раскаялся?",
+          "explanation": "Сок принадлежал Бист Бою, а выпил его Киборг. Сюжет эпизода «Let’s Get Serious» стал основой переозвучек в российской ленте.",
+          "aliases": [
+            "киборг",
+            "cyborg",
+            "киборк"
+          ],
+          "choices": [
+            "Киборг",
+            "Бист Бой",
+            "Робин",
+            "Старфайр"
+          ],
+          "correct": 0,
+          "reference": "https://dubwfriends.com/ro/packs/teen-titans-go-let-s-get-serious",
+          "source": "https://dubwfriends.com/ro/packs/teen-titans-go-let-s-get-serious",
+          "typed": true
+        }
+      }
+    ],
+    "Хочу на Тайного Санту: декабрьские странности": [
+      {
+        "tier": 1,
+        "q": {
+          "prompt": "ВкусВилл и Only Me буквально сшили праздничный салат: бордовый мех снаружи, чешуя на подкладке. Что за блюдо теперь можно надеть?",
+          "explanation": "В декабре представили экошубу «Селёдка» с серебристым рисунком рыбьей чешуи, вдохновлённую салатом.",
+          "aliases": [
+            "селёдка под шубой",
+            "селедка под шубой",
+            "сельдь под шубой"
+          ],
+          "choices": [
+            "Селёдка под шубой",
+            "Оливье",
+            "Винегрет",
+            "Мимоза"
+          ],
+          "correct": 0,
+          "reference": "https://vkusvill.ru/2027/",
+          "source": "https://vkusvill.ru/2027/",
+          "typed": false
+        }
+      },
+      {
+        "tier": 2,
+        "q": {
+          "prompt": "Додо смешала запахи колбасок, поджаристой корочки и томатного соуса. Получилось не блюдо, а способ сделать так, чтобы дома пахло пиццей. Что это?",
+          "explanation": "К Новому году выпустили набор свечей с ароматами продуктов, в том числе пиццы «Диабло».",
+          "aliases": [
+            "свечи",
+            "ароматические свечи",
+            "свеча"
+          ],
+          "choices": [
+            "Ароматические свечи",
+            "Освежитель для машины",
+            "Парфюм",
+            "Мыло"
+          ],
+          "correct": 0,
+          "reference": "https://pmkd.ru/news/dodo-piczcza-vypustila-svechi-s-zapahom-piczczy-diablo-koriczy-i-kofe",
+          "source": "https://pmkd.ru/news/dodo-piczcza-vypustila-svechi-s-zapahom-piczczy-diablo-koriczy-i-kofe",
+          "typed": false
+        }
+      },
+      {
+        "tier": 3,
+        "q": {
+          "prompt": "Дизайнер в декабре показал щелкунчика в образе босого героя Брюса Уиллиса в грязной майке. Какой новогодний боевик обыграли?",
+          "explanation": "Tatar Routine показал концепт деревянной игрушки по образу Джона Макклейна, героя «Крепкого орешка». Это дизайн-концепт, не утверждение о серийном товаре.",
+          "aliases": [
+            "крепкий орешек",
+            "die hard",
+            "diehard"
+          ],
+          "choices": [
+            "Крепкий орешек",
+            "Пятый элемент",
+            "Армагеддон",
+            "Криминальное чтиво"
+          ],
+          "correct": 0,
+          "reference": "https://tvgram.ru/trendtrendtrend/7604",
+          "source": "https://tvgram.ru/trendtrendtrend/7604",
+          "typed": false
+        }
+      },
+      {
+        "tier": 4,
+        "q": {
+          "prompt": "На декабрьском розовом свитере с пламбобом из The Sims вышили чит на 50 тысяч симолеонов. Напиши тот код, который хотелось бы перенести на банковскую карту.",
+          "explanation": "В The Sims 4 motherlode добавляет 50 000 симолеонов. Мастерица catheinknit использовала этот чит как принт на свитере.",
+          "aliases": [
+            "motherlode",
+            "mother lode",
+            "мазерлоуд",
+            "мазерлод",
+            "мотерлод",
+            "мотхерлод",
+            "мозерлоуд",
+            "мазерлойд"
+          ],
+          "choices": [
+            "motherlode",
+            "rosebud",
+            "kaching",
+            "freerealestate"
+          ],
+          "correct": 0,
+          "reference": "https://www.ea.com/games/the-sims/the-sims-4/faq/cheats",
+          "source": "https://www.ea.com/games/the-sims/the-sims-4/faq/cheats",
+          "typed": true
+        }
+      },
+      {
+        "tier": 5,
+        "q": {
+          "prompt": "Российские дизайнеры представили сервиз, где миниатюрные черти проводят корпоративный тимбилдинг. Какую книгу про круги ада превратили в набор для офисного застолья?",
+          "explanation": "Коллекция Uprugo с художницей Alenka переосмысливает иллюстрации Гюстава Доре к «Божественной комедии» Данте как офисную жизнь.",
+          "aliases": [
+            "божественная комедия",
+            "божественная комедия данте",
+            "данте божественная комедия",
+            "divine comedy"
+          ],
+          "choices": [
+            "Божественная комедия",
+            "Фауст",
+            "Мастер и Маргарита",
+            "Потерянный рай"
+          ],
+          "correct": 0,
+          "reference": "https://tvgram.ru/thetrend/8560",
+          "source": "https://tvgram.ru/thetrend/8560",
+          "typed": true
+        }
+      }
+    ]
+  },
+  "status": "candidate not deployed"
+}

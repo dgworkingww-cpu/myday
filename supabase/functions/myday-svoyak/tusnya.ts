@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=evening33";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=author34";
 export const TUSNYA_NEWS = {
- version: "Итоги тусни · 33",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/496192e6bb43ff0d13faa8212ade8f0bd3af4f25/frontend-next/public/tusnya/news/evening-v33.jpg",
- caption: "🏆 ТУСНЯ 33 — ИТОГИ ТУСНИ.\n\n• В режиме «Весь вечер» теперь есть итоги: отмеченные игры, победы и задания, честный общий счёт и карточка PNG для друзей без имён и личных ответов.\n• В 16 длинных настройках появился быстрый переход к запуску; выбор тем и обязательное согласие 18+ остаются под вашим контролем.\n• 26 карточек прошли независимую редактуру: 16 заменены, 10 новых вопросов о декабрьских мемах и новогодних находках. В Свояке 957 вопросов.\n• Кнопки удаления игроков крупнее, интерфейс удобнее с клавиатурой и на узких экранах.\n\nСобирайте компанию, играйте и делитесь итогами!"
+ version: "Чей мем? · 34",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/8dea5546638b075570a39cb084f326f622b95124/frontend-next/public/tusnya/news/author-v34.jpg",
+ caption: "🔥 ТУСНЯ 34 — ЧЕЙ МЕМ?\n\n• Новый режим «Чей мем?» в Мем-баттле: пишите анонимные подписи к фото, угадывайте, кто из друзей их придумал, и зарабатывайте очки.\n• 31 карточка прошла независимую редактуру: 21 заменена, 10 новых вопросов о декабрьских мемах и новогодних находках. В Свояке 967 вопросов.\n• Добавили настоящую лицензированную архивную фотографию для визуального вопроса, с точным источником и авторством.\n• Исправили прокрутку длинных голосований, итогов и возврата к настройкам: на новом этапе вопрос и результат снова видны сверху.\n\nСобирайте друзей, придумывайте шутки и угадывайте авторов!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

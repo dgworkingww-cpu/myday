@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "./editorial-stock-v42.ts";
+import {reviewLatestStock} from "./editorial-stock-v44.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";
 import {spicy14} from "./spicy-v14.ts";

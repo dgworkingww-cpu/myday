@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "./editorial-stock-v43.ts";
+import {reviewLatestStock} from "./editorial-stock-v44.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import type {Mood} from "./MoodCards";
 export {newPartyMeta} from "./new-party-meta.ts";
