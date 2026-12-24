@@ -1,0 +1,13 @@
+import {catalog30,contexts30,archiveThemes30,recencyThemes30,registryCounts30,quota30For20} from "./local-editorial-30.ts";
+import type {Context24} from "./local-editorial-24.ts";
+import {reservedQualityThemes31,revisedQuality31,revisedQualityContexts31} from "./local-quality-31.ts";
+export type {Context24};
+export const catalog31={...Object.fromEntries(Object.entries(catalog30).filter(([n])=>!reservedQualityThemes31.includes(n))),...revisedQuality31};
+export const contexts31:Record<string,Context24>={...Object.fromEntries(Object.entries(contexts30).filter(([n])=>!reservedQualityThemes31.includes(n))),...revisedQualityContexts31};
+export const archiveThemes31=archiveThemes30.filter(n=>Object.hasOwn(catalog31,n));
+export const recencyThemes31=recencyThemes30;
+export const registryCounts31=registryCounts30;
+export const quota31For20=quota30For20;
+export const choices31=(context:Context24,selected:readonly string[]=[])=>Object.keys(contexts31).filter(n=>archiveThemes31.includes(n)?context==="memes"&&selected.includes(n):context==="mix"?contexts31[n]!=="adult"&&contexts31[n]!=="holiday":contexts31[n]===context);
+export const themeCounts31=Object.fromEntries(Object.entries(catalog31).map(([n,rows])=>[n,rows.length]));
+export const mediaTheme31=(name:string)=>catalog31[name]?.some(({q})=>!!q.photo||!!q.media)??false;

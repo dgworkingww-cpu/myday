@@ -1,3 +1,5 @@
+import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
+import {refineOrdinaryV25} from "./editorial-local-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";
 import {spicy14} from "./spicy-v14.ts";
 import {refineOrdinary} from "./ordinary-refine-v13.ts";
@@ -16,13 +18,13 @@ const text:Record<TextKind,Group<string>>={charades:{...quickCharades,spicy:spic
 const aliases:Group<AliasCard>={...refineGroup(rewriteB.alias),spicy:spicy14.alias};
 const places:Group<readonly string[]>={...refineGroup(rewriteC.spy),spicy:spicy14.spy};
 export const spyPlaces=places.party;
-export const charadePrompts=text.charades.party;
-export const whoPrompts=text.who.party;
-export const truthPrompts=text.truth.party;
-export const darePrompts=text.dare.party;
+export const charadePrompts=refineOrdinaryV25("charades","party",text.charades.party);
+export const whoPrompts=refineOrdinaryV25("who","party",text.who.party);
+export const truthPrompts=refineOrdinaryV25("truth","party",text.truth.party);
+export const darePrompts=refineOrdinaryV25("dare","party",text.dare.party);
 export const fivePrompts=text.five.party;
 export const aliasPrompts=aliases.party;
-export const neverPrompts=text.never.party;
+export const neverPrompts=refineOrdinaryV25("never","party",text.never.party);
 export const liePrompts=text.lie.party;
 export function shuffleParty<T>(items:readonly T[],random=Math.random):T[]{
  const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
@@ -56,11 +58,11 @@ export function scoreLie(votes:readonly number[],lie:number,author:number){
 export function moodPrompts(kind:TextKind,mood?:Mood):readonly string[];
 export function moodPrompts(kind:'alias',mood?:Mood):readonly AliasCard[];
 export function moodPrompts(kind:TextKind|'alias',mood:Mood='party'):readonly string[]|readonly AliasCard[]{
- if(mood==='holiday')return holidayDecks[kind];
- if(kind==='alias')return mood==='mix'?[...aliases.party,...aliases.memes,...aliases.smart]:aliases[mood];
- const group=text[kind];return mood==='mix'?[...group.party,...group.memes,...group.smart]:group[mood];
+ if(mood==='holiday')return kind==='alias'?reviewRemainingStock(kind,holidayDecks[kind]):reviewRemainingStock(kind,refineOrdinaryV25(kind,mood,holidayDecks[kind]));
+ if(kind==='alias')return reviewRemainingStock(kind,mood==='mix'?[...aliases.party,...aliases.memes,...aliases.smart]:aliases[mood]);
+ const group=text[kind];return reviewRemainingStock(kind,mood==='mix'?[...refineOrdinaryV25(kind,'party',group.party),...refineOrdinaryV25(kind,'memes',group.memes),...refineOrdinaryV25(kind,'smart',group.smart)]:refineOrdinaryV25(kind,mood,group[mood]));
 }
 export function moodSpyPlaces(mood:Mood='party'):readonly (readonly string[])[]{
- if(mood==='holiday')return holidayDecks.spy;
- return mood==='mix'?[...places.party,...places.memes,...places.smart]:places[mood];
+ if(mood==='holiday')return reviewRemainingStock('spy',holidayDecks.spy);
+ return reviewRemainingStock('spy',mood==='mix'?[...places.party,...places.memes,...places.smart]:places[mood]);
 }

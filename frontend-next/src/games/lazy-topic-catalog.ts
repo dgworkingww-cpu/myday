@@ -21,4 +21,4 @@ export function createTopicCatalogLoader(loaders:{local:()=>Promise<readonly Top
  }
  return {peek,load};
 }
-export const topicCatalog=createTopicCatalogLoader({local:()=>import("./local-topic-v21.ts").then(m=>m.LOCAL_TOPIC_V21),never:()=>import("./never-topic-v21.ts").then(m=>m.NEVER_TOPIC_V21)});
+export const topicCatalog=createTopicCatalogLoader({local:()=>Promise.all([import("./local-topic-v21.ts"),import("./editorial-constructor-v25.ts"),import("./editorial-local-remaining-topics-v25.ts")]).then(([m,e,r])=>r.reviewRemainingTopics(e.refineConstructorV25(m.LOCAL_TOPIC_V21))),never:()=>Promise.all([import("./never-topic-v21.ts"),import("./editorial-constructor-v25.ts")]).then(([m,e])=>e.refineConstructorV25(m.NEVER_TOPIC_V21))});

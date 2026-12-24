@@ -1,3 +1,5 @@
+import {refineOrdinaryV25} from "../src/games/editorial-local-v25.ts";
+import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -122,12 +124,13 @@ test("revision 13 stored lobbies and active rooms still use revision-13 indices"
   const next=nextRound(JSON.parse(JSON.stringify(room)));assert.equal(next.bankRevision,13);expectCard(next,bankV13,5);checkPrivate(next);
  }
 });
-test("revision 14 mirrors the latest local ordinary decks, clean mix and unique cards",()=>{
+test("revision 14 stays frozen; explicit local review overlay mirrors current ordinary decks",()=>{
  for(const game of games)for(const mood of oldMoods){
   const groups={flag:flagGroups,sync:syncGroups,imposter:imposterGroups}[game];
-  const want=game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>groups[m]):groups[mood];
+  const want=game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>reviewRemainingStock(game,groups[m])):reviewRemainingStock(game,groups[mood]);
   const cards=bankV14[game][mood];
-  assert.deepEqual(cards,uniq(want),game+" "+mood);
+  const reviewed=mood==="mix"?["party","memes","smart"].flatMap(m=>reviewRemainingStock(game,refineOrdinaryV25(game,m,bankV14[game][m]))):reviewRemainingStock(game,refineOrdinaryV25(game,mood,cards));
+  assert.deepEqual(uniq(reviewed),uniq(want),game+" "+mood);
   assert.equal(norm(cards).size,cards.length);
   if(mood==="mix"){const adult=norm(bankV14[game].spicy);assert.ok(cards.every(x=>!adult.has(JSON.stringify(x))),game);}
  }
@@ -135,7 +138,7 @@ test("revision 14 mirrors the latest local ordinary decks, clean mix and unique 
 test("holiday snapshot mirrors the local party decks and does not add adult cards to mix",()=>{
  for(const game of games){
   const cards=bankV14[game].holiday;
-  assert.deepEqual(cards,uniq(holidayDecks[game]),game);
+  assert.deepEqual(uniq(refineOrdinaryV25(game,"holiday",cards)),uniq(holidayDecks[game]),game);
   assert.ok(cards.length>=10,game);
   assert.equal(norm(cards).size,cards.length);
   assert.deepEqual(bankV14[game].mix,uniq(["party","memes","smart"].flatMap(mood=>bankV14[game][mood])));

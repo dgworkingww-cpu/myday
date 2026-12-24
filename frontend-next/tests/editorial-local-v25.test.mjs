@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {ORDINARY_EDITORIAL_V25} from "../src/games/editorial-local-v25.ts";
+import {CONSTRUCTOR_EDITORIAL_V25,refineConstructorV25} from "../src/games/editorial-constructor-v25.ts";
+import {moodPrompts} from '../src/games/party-data.ts';
+import {flagGroups,freshDeck} from '../src/games/fresh-data.ts';
+import {LOCAL_TOPIC_V21} from '../src/games/local-topic-v21.ts';
+import {NEVER_TOPIC_V21} from '../src/games/never-topic-v21.ts';
+import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {validateCatalog,eligibleCards} from '../src/games/topics-v15/party-topic-engine.ts';
+const moods=['party','memes','smart','spicy','holiday'];
+const groups=Object.keys(ORDINARY_EDITORIAL_V25);
+const norm=x=>x.normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const actual=(g,m)=>g==='flag'?m==='holiday'?freshDeck(flagGroups,m,()=>.999999):m==='mix'?freshDeck(flagGroups,m,()=>.999999):flagGroups[m]:moodPrompts(g,m);
+test('all 266 reviewed stock substitutions reach actual six-game mood selectors; no age leakage and exact distinctness',()=>{
+ let count=0,total=0;
+ for(const g of groups){
+  for(const m of moods){
+   const deck=actual(g,m);total+=deck.length;
+   assert.equal(new Set(deck.map(norm)).size,deck.length,g+' '+m);
+   const map=ORDINARY_EDITORIAL_V25[g][m]??{};
+   for(const [old,fresh] of Object.entries(map)){assert.ok(deck.includes(fresh),g+' '+m+' '+fresh);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
+  }
+  const ordinary=actual(g,'mix');
+  assert.ok(actual(g,'spicy').every(v=>!ordinary.includes(v)));
+  assert.ok(actual(g,'holiday').every(v=>!ordinary.includes(v)));
+ }
+ assert.equal(count,266);assert.equal(total,733);
+});
+test('187 reviewed constructor IDs rewrite only prompts, all real payload fields unchanged; strict filter and short crocodile',async()=>{
+ const raw=[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21],reviewed=refineConstructorV25(raw);
+ const patches=Object.entries(CONSTRUCTOR_EDITORIAL_V25);
+ assert.equal(patches.length,187);
+ assert.equal(reviewed.length,raw.length);assert.equal(new Set(reviewed.map(c=>norm(c.prompt))).size,reviewed.length);validateCatalog(reviewed);
+ for(let i=0;i<raw.length;i++){
+  const before=raw[i],after=reviewed[i],patch=CONSTRUCTOR_EDITORIAL_V25[before.id];
+  if(!patch)assert.deepEqual(before,after);
+  else{assert.equal(before.prompt,patch.before);assert.equal(after.prompt,patch.after);assert.deepEqual({...after,prompt:before.prompt},before);}
+ }
+ for(const game of groups){
+  const cards=await topicCatalog.load(game);
+  assert.deepEqual(cards,reviewed.filter(c=>c.game===game));
+  const options={game,count:1,seed:'editorial-v25',topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false};
+  assert.ok(eligibleCards(cards,options).every(c=>!c.adult),game);
+  const adult={...options,audience:'adult',adultConsent:true,topics:['adult']};
+  assert.ok(eligibleCards(cards,adult).every(c=>c.adult),game);
+ }
+ for(const m of moods)assert.ok(moodPrompts('charades',m).every(x=>x.split(/\s+/).length<=3));
+ assert.ok((await topicCatalog.load('charades')).every(c=>c.prompt.split(/\s+/).length<=3));
+});

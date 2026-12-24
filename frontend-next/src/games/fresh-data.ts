@@ -1,3 +1,5 @@
+import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
+import {refineOrdinaryV25} from "./editorial-local-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";
 import {spicy14} from "./spicy-v14.ts";
 import {refineOrdinary} from "./ordinary-refine-v13.ts";
@@ -30,14 +32,16 @@ export const identityGroups=groups<IdentityCard>(
  [["Ведущий шоу знакомств", "Профессия"], ["Флорист на свидании", "Персонаж"], ["Парный браслет", "Предмет"], ["Гость девичника", "Персонаж"], ["Фотограф молодожёнов", "Профессия"], ["Участник свидания вслепую", "Персонаж"], ["Коробка с романтическим подарком", "Предмет"], ["Официант на годовщине", "Персонаж"], ["Хореограф парного танца", "Профессия"], ["Бармен вечеринки знакомств", "Профессия"]]
 );
 flagGroups.spicy=spicy14.flag as typeof flagGroups.spicy;
+for(const mood of ["party","memes","smart","spicy"] as const)flagGroups[mood]=refineOrdinaryV25("flag",mood,flagGroups[mood]);
 syncGroups.spicy=spicy14.sync as typeof syncGroups.spicy;
 identityGroups.spicy=spicy14.identity as typeof identityGroups.spicy;
 export function freshDeck<T>(bank:Bank<T>,mood:TrendingMood,random=Math.random):T[]{
+ const game=bank===syncGroups?"sync":bank===identityGroups?"identity":"";
  if(mood==="holiday"){
- const seasonal=bank===flagGroups?holidayDecks.flag:bank===syncGroups?holidayDecks.sync:bank===identityGroups?holidayDecks.identity:bank.party;
- return shuffled(seasonal as readonly T[],random);
+ const seasonal=bank===flagGroups?refineOrdinaryV25("flag","holiday",holidayDecks.flag):bank===syncGroups?holidayDecks.sync:bank===identityGroups?holidayDecks.identity:bank.party;
+ return shuffled(reviewRemainingStock(game,seasonal as readonly T[]),random);
  }
- return shuffled(mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood],random);
+ return shuffled(reviewRemainingStock(game,mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood]),random);
 }
 export function flagVotes(votes:readonly number[]){
  return {red:votes.filter(v=>v===0).length,green:votes.filter(v=>v===1).length,beige:votes.filter(v=>v===2).length,skip:votes.filter(v=>v<0).length};

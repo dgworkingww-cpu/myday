@@ -1,3 +1,5 @@
+import {refineConstructorV25} from "../src/games/editorial-constructor-v25.ts";
+import {reviewRemainingTopics} from "../src/games/editorial-local-remaining-topics-v25.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createTopicCatalogLoader,topicCatalog} from '../src/games/lazy-topic-catalog.ts';
@@ -5,11 +7,11 @@ import {LOCAL_TOPIC_V21} from '../src/games/local-topic-v21.ts';
 import {NEVER_TOPIC_V21} from '../src/games/never-topic-v21.ts';
 import {GAME_IDS,selectTopicDeck} from '../src/games/topics-v15/party-topic-engine.ts';
 
-test('lazy bank exactly preserves every published ID, payload, and strict per-game selection',async()=>{
+test('lazy bank preserves every published ID with explicit editorial overlay and strict per-game selection',async()=>{
  const old=[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21];assert.equal(new Set(old.map(c=>c.id)).size,3335);
  const collected=[];
  for(const game of GAME_IDS.filter(x=>x!=='svoyak')){
-  const actual=await topicCatalog.load(game),expected=game==='never'?NEVER_TOPIC_V21:LOCAL_TOPIC_V21;
+  const actual=await topicCatalog.load(game),expected=game==='never'?refineConstructorV25(NEVER_TOPIC_V21):reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21));
   assert.deepEqual(actual.filter(c=>c.game===game),expected.filter(c=>c.game===game));collected.push(...actual.filter(c=>c.game===game));
   const wanted=expected.find(c=>c.game===game&&!c.adult&&c.intensity<=3);
   const sel={game,count:1,seed:'lazy-regression',topics:[wanted.topics[0]],mode:'selected',intensity:3,audience:'safe',adultConsent:false,history:[wanted.id]};

@@ -1,0 +1,27 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {LOCAL_TOPIC_V21} from '../src/games/local-topic-v21.ts';
+import {reviewRemainingTopics,remainingTopicRevisions} from '../src/games/editorial-local-remaining-topics-v25.ts';
+import {remainingStockRevisions} from '../src/games/editorial-local-remaining-v25.ts';
+import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {validateCatalog,eligibleCards} from '../src/games/topics-v15/party-topic-engine.ts';
+import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
+import {trendingDeck,imposterGroups,phoneGroups,wrongGroups} from '../src/games/trending-data.ts';
+import {freshDeck,syncGroups,identityGroups} from '../src/games/fresh-data.ts';
+import {newPartyDeck} from '../src/games/new-party-data.ts';
+const moods=['party','memes','smart','spicy','holiday'];
+const get=(g,m)=>g==='spy'?moodSpyPlaces(m):['five','alias','lie'].includes(g)?moodPrompts(g,m):['imposter','phone','wrong'].includes(g)?trendingDeck({imposter:imposterGroups,phone:phoneGroups,wrong:wrongGroups}[g],m,()=>.99):['sync','identity'].includes(g)?freshDeck({sync:syncGroups,identity:identityGroups}[g],m,()=>.99):newPartyDeck(g,m);
+test('all 209 exact changed stock cards reached from actual public deck entry points; no duplicate cards inside any mood',()=>{
+ let total=0;for(const [g,by] of Object.entries(remainingStockRevisions)){const hits=new Set();for(const m of moods){const c=get(g,m),serialized=c.map(x=>JSON.stringify(x));assert.equal(new Set(serialized).size,c.length,g+' '+m);for(const [old,replacement] of Object.entries(by)){if(serialized.includes(JSON.stringify(replacement)))hits.add(old);assert.ok(!serialized.includes(old),g+' '+old);}}
+ assert.equal(hits.size,Object.keys(by).length,g);total+=hits.size;const clean=[...get(g,'party'),...get(g,'memes'),...get(g,'smart')];assert.deepEqual(get(g,'mix').map(x=>JSON.stringify(x)).sort(),clean.map(x=>JSON.stringify(x)).sort());}
+ assert.equal(total,209);
+});
+test('all 182 constructor edits preserve stable IDs and adult flag, unedited cards untouched; no normalized duplicates',()=>{
+ const revised=reviewRemainingTopics(LOCAL_TOPIC_V21);validateCatalog(revised);assert.equal(revised.length,LOCAL_TOPIC_V21.length);let n=0;
+ for(const [i,c] of LOCAL_TOPIC_V21.entries()){const x=revised[i];if(Object.hasOwn(remainingTopicRevisions,c.id)){assert.equal(x.id,c.id);assert.equal(x.game,c.game);assert.equal(x.adult,c.adult);assert.notDeepEqual(x,c);n++}else assert.equal(x,c);}
+ assert.equal(n,182);
+});
+test('actual lazy constructor exposes repaired cards only under allowed topics/context; no adult leakage in safe filters',async()=>{
+ const revised=reviewRemainingTopics(LOCAL_TOPIC_V21);
+ for(const game of Object.keys(remainingStockRevisions)){const deck=await topicCatalog.load(game),expected=revised.filter(c=>c.game===game&&(game!=='imposter'||!!c.pair)&&(game!=='wrong'||!!c.answer));assert.deepEqual(deck,expected,game);for(const card of deck.filter(c=>remainingTopicRevisions[c.id])){const sel={game,count:1,seed:'audit',mode:'selected',topics:card.topics.slice(0,1),intensity:5,audience:card.adult?'adult':'safe',adultConsent:card.adult};assert.ok(eligibleCards(deck,sel).some(x=>x.id===card.id),card.id);if(card.adult)assert.ok(!eligibleCards(deck,{...sel,audience:'safe',adultConsent:false,topics:[],mode:'random'}).some(x=>x.id===card.id));}}
+});
