@@ -79,7 +79,7 @@ export function adapterView(room:HubRoom,actor:string){
  }
  // Public TV and observer: no role, private answers, actor IDs, or per-player
  // vote. Even player projection is explicit allowlist, not the child state.
- return{match:room.pollNumber,game:child.game,mood:child.mood,bankRevision:child.bankRevision===15||child.bankRevision===16?child.bankRevision:undefined,phase:child.phase,round:child.round,total:child.total,deadline:child.deadline,prompt:child.card?.prompt,choices:child.phase!=="discuss"&&card?.choices?[...card.choices]:undefined,role,voted:child.votes.filter(v=>v!==null).length,ownVote:player>=0?child.votes[player]:undefined,finished:child.phase==="reveal"&&child.round===child.total,
+ return{match:room.pollNumber,game:child.game,mood:child.mood,bankRevision:child.bankRevision===15||child.bankRevision===16||child.bankRevision===17?child.bankRevision:undefined,phase:child.phase,round:child.round,total:child.total,deadline:child.deadline,prompt:child.card?.prompt,choices:child.phase!=="discuss"&&card?.choices?[...card.choices]:undefined,role,voted:child.votes.filter(v=>v!==null).length,ownVote:player>=0?child.votes[player]:undefined,finished:child.phase==="reveal"&&child.round===child.total,
  result:result?{counts:[...result.counts],winner:result.winner,secret:result.secret,otherSecret:result.otherSecret,caught:result.caught,roleSeat:result.roleSeat==null?undefined:room.players[result.roleSeat]?.seat}:undefined,
  scores:room.players.map(p=>({seat:p.seat,points:child.players.find(x=>x.actor===p.actor)?.points??0}))};
 }

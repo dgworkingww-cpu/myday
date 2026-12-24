@@ -1,4 +1,4 @@
-import {reviewV26Stock} from "./editorial-stock-v26.ts";
+import {reviewCurrentStock} from "./editorial-stock-v27.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineOrdinaryV25} from "./editorial-local-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";
@@ -59,11 +59,11 @@ export function scoreLie(votes:readonly number[],lie:number,author:number){
 export function moodPrompts(kind:TextKind,mood?:Mood):readonly string[];
 export function moodPrompts(kind:'alias',mood?:Mood):readonly AliasCard[];
 export function moodPrompts(kind:TextKind|'alias',mood:Mood='party'):readonly string[]|readonly AliasCard[]{
- if(mood==='holiday')return kind==='alias'?reviewV26Stock(kind,mood,reviewRemainingStock(kind,holidayDecks[kind])):reviewV26Stock(kind,mood,reviewRemainingStock(kind,refineOrdinaryV25(kind,mood,holidayDecks[kind])));
- if(kind==='alias')return reviewV26Stock(kind,mood,reviewRemainingStock(kind,mood==='mix'?[...aliases.party,...aliases.memes,...aliases.smart]:aliases[mood]));
- const group=text[kind];return reviewV26Stock(kind,mood,reviewRemainingStock(kind,mood==='mix'?[...refineOrdinaryV25(kind,'party',group.party),...refineOrdinaryV25(kind,'memes',group.memes),...refineOrdinaryV25(kind,'smart',group.smart)]:refineOrdinaryV25(kind,mood,group[mood])));
+ if(mood==='holiday')return kind==='alias'?reviewCurrentStock(kind,mood,reviewRemainingStock(kind,holidayDecks[kind])):reviewCurrentStock(kind,mood,reviewRemainingStock(kind,refineOrdinaryV25(kind,mood,holidayDecks[kind])));
+ if(kind==='alias')return reviewCurrentStock(kind,mood,reviewRemainingStock(kind,mood==='mix'?[...aliases.party,...aliases.memes,...aliases.smart]:aliases[mood]));
+ const group=text[kind];return reviewCurrentStock(kind,mood,reviewRemainingStock(kind,mood==='mix'?[...refineOrdinaryV25(kind,'party',group.party),...refineOrdinaryV25(kind,'memes',group.memes),...refineOrdinaryV25(kind,'smart',group.smart)]:refineOrdinaryV25(kind,mood,group[mood])));
 }
 export function moodSpyPlaces(mood:Mood='party'):readonly (readonly string[])[]{
- if(mood==='holiday')return reviewV26Stock('spy',mood,reviewRemainingStock('spy',holidayDecks.spy));
- return reviewV26Stock('spy',mood,reviewRemainingStock('spy',mood==='mix'?[...places.party,...places.memes,...places.smart]:places[mood]));
+ if(mood==='holiday')return reviewCurrentStock('spy',mood,reviewRemainingStock('spy',holidayDecks.spy));
+ return reviewCurrentStock('spy',mood,reviewRemainingStock('spy',mood==='mix'?[...places.party,...places.memes,...places.smart]:places[mood]));
 }
