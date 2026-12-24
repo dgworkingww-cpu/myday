@@ -1,0 +1,37 @@
+name: TUSNYA mobile review
+on:
+  push:
+    branches: [codex/tusnya-22-editorial]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: frontend-next
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install project and browser
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts
+          python -m pip install playwright
+          python -m playwright install chromium
+      - name: Build
+        run: npm run build
+      - name: Mobile layouts
+        run: python tests/tusnya-review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tusnya-review
+          path: frontend-next/review/
+          retention-days: 7
+      - name: Tests
+        run: npm test
