@@ -42,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?33:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?34:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -120,7 +120,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- // Hub transport uses the server-pinned catalog 24; standalone catalog 33 must not alter Hub sessions.
+ // Hub transport uses the server-pinned catalog 24; standalone catalog 34 must not alter Hub sessions.
  const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const pilotGate=!pilot||pilotReady===voiceId;

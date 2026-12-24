@@ -1,3 +1,4 @@
+import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {refineConstructorV25} from "../src/games/editorial-constructor-v25.ts";
@@ -21,7 +22,7 @@ const pairKey=pair=>pair.map(norm).sort().join(' | ');
 const oldKey=(game,c)=>game==='imposter'?pairKey(c):game==='alias'?norm(c.word):game==='sync'?norm(c.prompt):game==='spy'||game==='identity'||game==='wrong'?norm(c[0]):norm(c);
 const newKey=c=>c.game==='imposter'?pairKey(c.pair):norm(c.prompt);
 const old=Object.entries(groups).flatMap(([g,fn])=>moods.flatMap(m=>fn(m).map(c=>({game:g,key:oldKey(g,c)}))));
-const actual=process.argv.includes("--quality")?reviewV28Topics(reviewV26Topics([...reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21)),...refineConstructorV25(NEVER_TOPIC_V21)])):[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21];
+const actual=process.argv.includes("--quality")?reviewV29Topics(reviewV28Topics(reviewV26Topics([...reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21)),...refineConstructorV25(NEVER_TOPIC_V21)]))):[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21];
 const custom=actual.map(c=>({game:c.game,key:newKey(c)}));
 const set=xs=>new Set(xs.map(c=>c.game+'|'+c.key));
 const os=set(old),cs=set(custom),overlap=[...cs].filter(k=>os.has(k)),sv=Object.values(pool29).flat().map(x=>x.q);

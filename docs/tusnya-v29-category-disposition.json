@@ -1,0 +1,1902 @@
+{
+  "observations": 210,
+  "uniqueCards": 190,
+  "decisions": {
+    "rewritten": 123,
+    "defer-confirmed-or-borderline": 36,
+    "retain-contextual-match": 47,
+    "retagged": 4
+  },
+  "cards": [
+    {
+      "id": "b04-tr-018",
+      "game": "truth",
+      "tag": "adultCheating",
+      "prompt": "Как бы назывался сериал про человека, который перепутал всех своих бывших в поздравлениях?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultCheating: old joke about confusing greetings lacks infidelity"
+    },
+    {
+      "id": "b04-tr-028",
+      "game": "truth",
+      "tag": "adultJealousy",
+      "prompt": "Какой самый нелепый способ скрыть роман на стороне ты видел в кино?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultJealousy: explicit suspicion and cheating rather than generic film"
+    },
+    {
+      "id": "b07-tr-032",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "Какая отмазка в комедии спасёт героя с двумя романтическими бронями?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and infidelity both concrete"
+    },
+    {
+      "id": "b07-tr-032",
+      "game": "truth",
+      "tag": "adultCheating",
+      "prompt": "Какая отмазка в комедии спасёт героя с двумя романтическими бронями?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and infidelity both concrete"
+    },
+    {
+      "id": "b07-tr-037",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "Какую деловую фразу ты точно не хотел бы случайно добавить к признанию?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats: personal confession rather than hypothetical phrase"
+    },
+    {
+      "id": "b07-tr-045",
+      "game": "truth",
+      "tag": "adultExes",
+      "prompt": "Какой предмет мог бы выдать изменщика в дешёвой комедии, кроме очевидных переписок?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultExes explicit, not film-writing assignment"
+    },
+    {
+      "id": "b09-tr-019",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "За какое флиртовое фото тебе теперь было бы максимально стыдно?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific adult chat and crush"
+    },
+    {
+      "id": "b09-tr-022",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "Какой неожиданный прокол выдаст героя сериала с романом на стороне?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b09-tr-022",
+      "game": "truth",
+      "tag": "adultCheating",
+      "prompt": "Какой неожиданный прокол выдаст героя сериала с романом на стороне?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b15-tr-025",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "Какую ложь в отношениях невозможно надолго скрыть, даже если очень красиво её сформулировать?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b15-tr-025",
+      "game": "truth",
+      "tag": "adultCheating",
+      "prompt": "Какую ложь в отношениях невозможно надолго скрыть, даже если очень красиво её сформулировать?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b15-tr-032",
+      "game": "truth",
+      "tag": "adultJealousy",
+      "prompt": "Какой подарок из прошлых отношений хотелось выбросить, но он оказался слишком полезным?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultJealousy was missing"
+    },
+    {
+      "id": "b19-tr-021",
+      "game": "truth",
+      "tag": "adultExes",
+      "prompt": "Какую свою старую романтическую привычку ты бы не взял в новые отношения?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit former partner, awkward confession"
+    },
+    {
+      "id": "b19-tr-024",
+      "game": "truth",
+      "tag": "adultChats",
+      "prompt": "Какое слово могло бы выдать твой неуклюжий флирт, даже без имён и переписок?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "concrete chat/crush"
+    },
+    {
+      "id": "b19-tr-042",
+      "game": "truth",
+      "tag": "adultExes",
+      "prompt": "Какое самое кринжовое прозвище тебе давали в отношениях?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "former partner and flirt context"
+    },
+    {
+      "id": "b03-da-022",
+      "game": "dare",
+      "tag": "adultCheating",
+      "prompt": "Изобрази героя комедии, пытающегося объяснить два одновременных бронирования столика на свидание.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b04-da-019",
+      "game": "dare",
+      "tag": "adultCheating",
+      "prompt": "Разыграй пресс-конференцию вымышленного ловеласа с календарём свиданий, в котором всё поехало.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b04-da-029",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Преврати сухое «добрый вечер» в нелепый подкат, меняя лишь интонацию.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats: voice message, not generic intonation"
+    },
+    {
+      "id": "b07-da-032",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Сыграй героя сериала, который забыл, как зовут его второго партнёра.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and infidelity explicit, perform alone"
+    },
+    {
+      "id": "b07-da-032",
+      "game": "dare",
+      "tag": "adultCheating",
+      "prompt": "Сыграй героя сериала, который забыл, как зовут его второго партнёра.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and infidelity explicit, perform alone"
+    },
+    {
+      "id": "b07-da-045",
+      "game": "dare",
+      "tag": "adultCheating",
+      "prompt": "Изобрази сценку из комедии, где герой случайно называет двух бывших одним именем.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "infidelity and exes explicit, no real participant targeting"
+    },
+    {
+      "id": "b09-da-022",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Зачитай смешное вымышленное объявление о пропаже календаря из мелодрамы про неверного героя.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b15-da-025",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Сыграй допрос вымышленного изменщика, перепутавшего два имени.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats: context, not merely names"
+    },
+    {
+      "id": "b15-da-030",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Произнеси вымышленное романтическое признание голосом банковского робота. Никаких имён.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific voice message, no actual sending"
+    },
+    {
+      "id": "b15-da-037",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Озвучь текст воображаемой анкеты знакомств от лица честного, скучного принтера.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats/crush rather than generic fake profile"
+    },
+    {
+      "id": "b15-da-039",
+      "game": "dare",
+      "tag": "adultJealousy",
+      "prompt": "Сочини заголовок газеты про любовный треугольник, где третья сторона — любимый диван.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultJealousy concrete, dirty double meaning"
+    },
+    {
+      "id": "b18-da-025",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Сыграй следователя мыльной оперы, разоблачающего любовные треугольники по меню трёх кафе.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b18-da-030",
+      "game": "dare",
+      "tag": "adultChats",
+      "prompt": "Объяви экстренную новость: краш прочитал признание и не ответил.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b04-wh-024",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас случайно оставит черновик подката в поле названия доставки?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Digital or flirt context exists but chosen secondary category can be interpreted too broadly; strict-topic review still needed."
+    },
+    {
+      "id": "b04-wh-030",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас напишет смешной вымышленный сценарий, где неверный герой запутался в собственных алиби?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and cheating, direct vote"
+    },
+    {
+      "id": "b05-wh-036",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас лучше всех сыграет актёра, изображающего романтический скандал, не поняв сценария?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific actual infidelity/chat vote instead of actor"
+    },
+    {
+      "id": "b05-wh-036",
+      "game": "who",
+      "tag": "adultCheating",
+      "prompt": "Кто из нас лучше всех сыграет актёра, изображающего романтический скандал, не поняв сценария?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific actual infidelity/chat vote instead of actor"
+    },
+    {
+      "id": "b07-wh-032",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас озвучит сериал про неверного героя так, что каждая отмазка окажется смешнее предыдущей?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b07-wh-045",
+      "game": "who",
+      "tag": "adultExes",
+      "prompt": "Кто из нас в комедии про изменщика сыграет курьера, который знает всё и даже не понял этого?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultExes and cheating context, user-generated reaction"
+    },
+    {
+      "id": "b07-wh-047",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас напишет «наша встреча состоялась успешно», будто закрывает рабочую задачу?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b15-wh-022",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас напишет вымышленное признание в симпатии и закончит его словами «с уважением»?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b15-wh-037",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто из нас придумает самый запоминающийся ник для вымышленного героя приложения знакомств?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "real crush interaction rather than invented nickname"
+    },
+    {
+      "id": "b17-wh-027",
+      "game": "who",
+      "tag": "adultJealousy",
+      "prompt": "Кто превратит один невинный взгляд официанта в трёхтомный роман?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b17-wh-029",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто разоблачит измену вымышленного героя по одинаковым подарочным пакетам?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating/chat correspondence"
+    },
+    {
+      "id": "b17-wh-034",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто в ответ на «скучаю» пришлёт расписание автобуса и непреднамеренно добьёт романтику?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b17-wh-036",
+      "game": "who",
+      "tag": "adultJealousy",
+      "prompt": "Кто после расставания устроит шуточный тендер на право оставить любимую кружку?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b18-wh-022",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто забудет переключить раскладку в признании и получит ответ на том же языке?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b18-wh-025",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто раскусит героя сериала, который обманул двух симпатий одинаковой историей про трамвай?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats actual medium, no generic story"
+    },
+    {
+      "id": "b18-wh-025",
+      "game": "who",
+      "tag": "adultCheating",
+      "prompt": "Кто раскусит героя сериала, который обманул двух симпатий одинаковой историей про трамвай?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats actual medium, no generic story"
+    },
+    {
+      "id": "b18-wh-032",
+      "game": "who",
+      "tag": "adultJealousy",
+      "prompt": "Кто спустя год после расставания будет гордо спорить, чей был рецепт салата?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes/jealousy, distinct everyday"
+    },
+    {
+      "id": "b19-wh-008",
+      "game": "who",
+      "tag": "darkHumor",
+      "prompt": "Кто откроет виртуальный некрополь всех пропавших носков?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd: replace repeated appliance-style funeral"
+    },
+    {
+      "id": "b19-wh-027",
+      "game": "who",
+      "tag": "adultChats",
+      "prompt": "Кто вычислит неверного персонажа комедии по одинаковым упаковкам конфет у его симпатий?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b04-ne-021",
+      "game": "never",
+      "tag": "adultCheating",
+      "prompt": "Замечал флирт несвободного знакомого раньше, чем он сам признавал его флиртом.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b04-ne-022",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Начинал писать откровенный комплимент, а потом не стирал его до одного «класс».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "correct grammatical confusion and actual chat"
+    },
+    {
+      "id": "b04-ne-024",
+      "game": "never",
+      "tag": "adultJealousy",
+      "prompt": "Обижался на чужую аватарку, потому что узнал, кто её сфотографировал.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b04-ne-026",
+      "game": "never",
+      "tag": "adultExes",
+      "prompt": "Сравнивал меню нового свидания с тем, куда меня водили раньше.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "former partner and bad date explicit"
+    },
+    {
+      "id": "b05-ne-022",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Удалял реакцию на слишком старое фото симпатии, чтобы не спалить архивный рейд.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Digital or flirt context exists but chosen secondary category can be interpreted too broadly; strict-topic review still needed."
+    },
+    {
+      "id": "b05-ne-027",
+      "game": "never",
+      "tag": "adultCheating",
+      "prompt": "Слышал такую абсурдную отмазку про чужой роман, что не знал, смеяться или сочувствовать.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b05-ne-036",
+      "game": "never",
+      "tag": "adultExes",
+      "prompt": "Случайно открывал старую переписку и ловил себя на мысли, что тогда писал совсем другим языком.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes + chat, short"
+    },
+    {
+      "id": "b07-ne-045",
+      "game": "never",
+      "tag": "adultExes",
+      "prompt": "Видел, как вымышленный герой романа спалился из-за такой мелочи, что хотелось кричать в экран.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual voluntary confession; explicit former partner/cheating"
+    },
+    {
+      "id": "b07-ne-047",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Начинал флирт с такого официального приветствия, что самому стало стыдно.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult chat and flirt"
+    },
+    {
+      "id": "b15-ne-022",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Я никогда не продолжал флирт по ошибке вежливой рабочей фразой вроде «принял в работу».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "fix duplicate UI prefix and chat context"
+    },
+    {
+      "id": "b19-ne-024",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Я никогда не писал признание симпатии, а потом оставлял в черновике на неделю.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "suffix grammar and explicit chat"
+    },
+    {
+      "id": "b19-ne-027",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Я никогда не спорил с друзьями, когда мы вычисляли неверного персонажа сериала.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "suffix grammar, chat/cheating"
+    },
+    {
+      "id": "b19-ne-032",
+      "game": "never",
+      "tag": "adultChats",
+      "prompt": "Я никогда не читал подкат пять раз, решая, это флирт или меня послали.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "suffix grammar and chat"
+    },
+    {
+      "id": "b04-ch-016",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Подмигивание исподтишка",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats: visible phone action, max3 words"
+    },
+    {
+      "id": "b04-ch-017",
+      "game": "charades",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивец следит",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b04-ch-019",
+      "game": "charades",
+      "tag": "adultCheating",
+      "prompt": "Два свидания",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b04-ch-024",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Удалил признание",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b05-ch-023",
+      "game": "charades",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый взгляд",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b05-ch-025",
+      "game": "charades",
+      "tag": "adultCheating",
+      "prompt": "Два букета",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b05-ch-036",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Спрятал второй букет",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats/cheating visible motion"
+    },
+    {
+      "id": "b09-ch-024",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Послать сердечко",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b09-ch-027",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Тайное свидание",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats/cheating clear short"
+    },
+    {
+      "id": "b09-ch-032",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Комплимент шёпотом",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult chat and awkward doable mime"
+    },
+    {
+      "id": "b09-ch-034",
+      "game": "charades",
+      "tag": "adultExes",
+      "prompt": "Сбежавший ухажёр",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b09-ch-034",
+      "game": "charades",
+      "tag": "adultJealousy",
+      "prompt": "Сбежавший ухажёр",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b12-ch-025",
+      "game": "charades",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый жених",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b12-ch-027",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Два тайных букета",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit chat; distinguishable from hiding screen"
+    },
+    {
+      "id": "b12-ch-032",
+      "game": "charades",
+      "tag": "adultChats",
+      "prompt": "Робот посылает поцелуй",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat and awkward action"
+    },
+    {
+      "id": "b12-ch-034",
+      "game": "charades",
+      "tag": "adultExes",
+      "prompt": "Вернул цветы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy, short"
+    },
+    {
+      "id": "b12-ch-034",
+      "game": "charades",
+      "tag": "adultJealousy",
+      "prompt": "Вернул цветы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy, short"
+    },
+    {
+      "id": "b02-fi-007",
+      "game": "five",
+      "tag": "adultCheating",
+      "prompt": "Назови три тупые отмазки за случайно отправленное не туда романтическое сообщение.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b08-fi-017",
+      "game": "five",
+      "tag": "adultChats",
+      "prompt": "Три способа спалить вруна на двух свиданиях.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChat/cheating, short playable"
+    },
+    {
+      "id": "b17-fi-026",
+      "game": "five",
+      "tag": "adultChats",
+      "prompt": "Назови три слова, от которых признание звучит как бухгалтерский отчёт.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and crush"
+    },
+    {
+      "id": "b17-fi-029",
+      "game": "five",
+      "tag": "adultChats",
+      "prompt": "Назови три предмета, которые выдадут выдуманного двоежёнца.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat not unrelated objects"
+    },
+    {
+      "id": "b19-fi-027",
+      "game": "five",
+      "tag": "adultChats",
+      "prompt": "Назови три нелепых оправдания неверного персонажа ситкома.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "both adult tags clear, short"
+    },
+    {
+      "id": "b06-al-015",
+      "game": "alias",
+      "tag": "adultJealousy",
+      "prompt": "Скандал на свидании",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "precise jealousy/red flags"
+    },
+    {
+      "id": "b06-al-017",
+      "game": "alias",
+      "tag": "adultChats",
+      "prompt": "Пошлый анекдот",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat/awkward context instead of generic joke"
+    },
+    {
+      "id": "b09-al-022",
+      "game": "alias",
+      "tag": "adultExes",
+      "prompt": "Возвращённое кольцо",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Separation, returning relationship items or past relationship context implies exes."
+    },
+    {
+      "id": "b09-al-024",
+      "game": "alias",
+      "tag": "adultChats",
+      "prompt": "Секретный поклонник",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "both crush+chat, taboo functional"
+    },
+    {
+      "id": "b09-al-027",
+      "game": "alias",
+      "tag": "adultChats",
+      "prompt": "Двойная жизнь",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating/chat clear taboo cues"
+    },
+    {
+      "id": "b09-al-034",
+      "game": "alias",
+      "tag": "adultJealousy",
+      "prompt": "Разводный процесс",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retagged",
+      "editorialNote": "remove unsupported jealousy label; divorce process is recognizable and exes-specific, no need to change good payload"
+    },
+    {
+      "id": "b18-al-025",
+      "game": "alias",
+      "tag": "adultChats",
+      "prompt": "Запасное алиби",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific chat deception; adult age preserved"
+    },
+    {
+      "id": "b18-al-030",
+      "game": "alias",
+      "tag": "adultChats",
+      "prompt": "Случайное признание",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "awkward chat term, identifiable"
+    },
+    {
+      "id": "t15-lie-008",
+      "game": "lie",
+      "tag": "adultExes",
+      "prompt": "Три причины, почему я якобы сбежал с худшего свидания.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "restore two actual truths and explicit exes"
+    },
+    {
+      "id": "b06-li-012",
+      "game": "lie",
+      "tag": "adultExes",
+      "prompt": "Два смешных оправдания, услышанных в романтических отношениях, и одно выдуманное без имён.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and badDate exact"
+    },
+    {
+      "id": "b06-li-017",
+      "game": "lie",
+      "tag": "adultChats",
+      "prompt": "Два реальных неловких комплимента и один, который никто не должен был бы произнести.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat context and three statements"
+    },
+    {
+      "id": "b09-li-027",
+      "game": "lie",
+      "tag": "adultChats",
+      "prompt": "Две реальные комедии о неверности, которые ты смотрел, и одну сочини сам как вымышленный фильм.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b09-li-034",
+      "game": "lie",
+      "tag": "adultJealousy",
+      "prompt": "Два смешных предмета, которые реально делили после расставания в кино или жизни, и один придуманный.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "jealousy and exes exact"
+    },
+    {
+      "id": "b18-li-022",
+      "game": "lie",
+      "tag": "adultChats",
+      "prompt": "Две неловкие любовные фразы из кино или своей жизни и одна выдумка.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit chat/crush"
+    },
+    {
+      "id": "b18-li-025",
+      "game": "lie",
+      "tag": "adultChats",
+      "prompt": "Две нелепые развязки любовных интриг известных тебе сериалов и одна выдумка.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating/chat exact, two real facts"
+    },
+    {
+      "id": "b18-li-025",
+      "game": "lie",
+      "tag": "adultCheating",
+      "prompt": "Две нелепые развязки любовных интриг известных тебе сериалов и одна выдумка.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating/chat exact, two real facts"
+    },
+    {
+      "id": "b02-sp-006",
+      "game": "spy",
+      "tag": "adultExes",
+      "prompt": "Съёмки шоу о неудачных свиданиях",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "former partners venue/roles, coherent"
+    },
+    {
+      "id": "b06-sp-017",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Съёмки рекламы интимного магазина",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retagged",
+      "editorialNote": "retag genuine adult scene: no chat context; avoid forced chat"
+    },
+    {
+      "id": "b10-sp-027",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Мелодраматическая съёмка в отеле",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult chat+cheating venue, recognizable roles"
+    },
+    {
+      "id": "b10-sp-027",
+      "game": "spy",
+      "tag": "adultCheating",
+      "prompt": "Мелодраматическая съёмка в отеле",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult chat+cheating venue, recognizable roles"
+    },
+    {
+      "id": "b11-sp-021",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Служба романтических поздравлений для взрослых",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat medium and awkward confession"
+    },
+    {
+      "id": "b11-sp-026",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Съёмочная площадка комедии о двойной романтической жизни",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific chat/cheating fiction venue"
+    },
+    {
+      "id": "b11-sp-033",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Почтовая стойка взрослого бала с любовными записками",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Digital or flirt context exists but chosen secondary category can be interpreted too broadly; strict-topic review still needed."
+    },
+    {
+      "id": "b11-sp-039",
+      "game": "spy",
+      "tag": "adultCheating",
+      "prompt": "Кинозал фестиваля семейных мелодрам",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating context explicit"
+    },
+    {
+      "id": "b16-sp-011",
+      "game": "spy",
+      "tag": "darkHumor",
+      "prompt": "Музей провальных изобретений",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd venue instead of neutral inventions"
+    },
+    {
+      "id": "b16-sp-022",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Редакция рубрики объявлений знакомств",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b16-sp-025",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Редакция журнала о неудачных любовных аферах",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-sp-025",
+      "game": "spy",
+      "tag": "adultCheating",
+      "prompt": "Редакция журнала о неудачных любовных аферах",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-sp-032",
+      "game": "spy",
+      "tag": "adultExes",
+      "prompt": "Юридическая консультация по брачному договору",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b16-sp-032",
+      "game": "spy",
+      "tag": "adultJealousy",
+      "prompt": "Юридическая консультация по брачному договору",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b18-sp-025",
+      "game": "spy",
+      "tag": "adultCheating",
+      "prompt": "Съёмки любовного детектива",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific infidelity theme rather than generic romantic detective"
+    },
+    {
+      "id": "b18-sp-030",
+      "game": "spy",
+      "tag": "adultChats",
+      "prompt": "Театральная читка о провальных любовных признаниях",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat + awkward confession"
+    },
+    {
+      "id": "b02-fl-010",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Хвастается, что флиртует с тремя людьми и никто ни о чём не знает.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating and chat exact"
+    },
+    {
+      "id": "b02-fl-010",
+      "game": "flag",
+      "tag": "adultCheating",
+      "prompt": "Хвастается, что флиртует с тремя людьми и никто ни о чём не знает.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating and chat exact"
+    },
+    {
+      "id": "b03-fl-015",
+      "game": "flag",
+      "tag": "adultCheating",
+      "prompt": "Пытается оправдать ночную романтическую переписку «тестированием нового тарифа».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b04-fl-016",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Присылает подкат, а потом просит вернуться через пять минут: дорабатывает редактуру.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b04-fl-024",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Предлагает готовый текст романтического ответа, потому что твой «недостаточно кинематографичный».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b05-fl-023",
+      "game": "flag",
+      "tag": "adultJealousy",
+      "prompt": "Ставит грустную реакцию на фотографию симпатии с её любимой собакой.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b05-fl-036",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Хвастается, что может придумать десяток отмазок для неверного героя романтической комедии.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat, betrayal, debatable"
+    },
+    {
+      "id": "b05-fl-040",
+      "game": "flag",
+      "tag": "adultExes",
+      "prompt": "При возврате общих вещей требует выдать справку об отсутствии романтических претензий.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Separation, returning relationship items or past relationship context implies exes."
+    },
+    {
+      "id": "b08-fl-015",
+      "game": "flag",
+      "tag": "adultJealousy",
+      "prompt": "Устраивает романтический спор с игрушечным медведем, потому что тот получил слишком много внимания.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b08-fl-017",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Считает смешным коллективный план алиби для героя комедии о неверности.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific adult chat/cheating behavior"
+    },
+    {
+      "id": "b15-fl-022",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Не получает ответ на флирт, принимает это спокойно и не требует объяснений.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Digital or flirt context exists but chosen secondary category can be interpreted too broadly; strict-topic review still needed."
+    },
+    {
+      "id": "b15-fl-023",
+      "game": "flag",
+      "tag": "adultJealousy",
+      "prompt": "Обижается на обычный комплимент другому человеку и требует такой же себе.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b15-fl-025",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Считает, что правила верности действуют только тогда, когда партнёр лично присутствует.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit adult concept and vote"
+    },
+    {
+      "id": "b15-fl-025",
+      "game": "flag",
+      "tag": "adultCheating",
+      "prompt": "Считает, что правила верности действуют только тогда, когда партнёр лично присутствует.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit adult concept and vote"
+    },
+    {
+      "id": "b15-fl-037",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Отвечает раз в полдня, но заранее честно говорит, когда будет на связи.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b15-fl-039",
+      "game": "flag",
+      "tag": "adultCheating",
+      "prompt": "На обсуждение неприятной истории из прошлых отношений отвечает: «да ладно, всё было давно».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult cheating/exes exact"
+    },
+    {
+      "id": "b17-fl-026",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "После флирта человек присылает согласованную редакцию комплимента с исправлениями.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b17-fl-034",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Человек признаётся в симпатии, а следом присылает «это был черновик».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b19-fl-027",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Герой вымышленного сериала оправдывает любовную ложь тем, что «перепутал месяцы».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual chat/cheating vs fictional generic"
+    },
+    {
+      "id": "b19-fl-027",
+      "game": "flag",
+      "tag": "adultCheating",
+      "prompt": "Герой вымышленного сериала оправдывает любовную ложь тем, что «перепутал месяцы».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual chat/cheating vs fictional generic"
+    },
+    {
+      "id": "b19-fl-032",
+      "game": "flag",
+      "tag": "adultChats",
+      "prompt": "Признаётся в симпатии, а после твоего ответа внезапно пишет «это было на спор».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b19-fl-034",
+      "game": "flag",
+      "tag": "adultJealousy",
+      "prompt": "После расставания избегает общего кафе, хотя оно рядом с домом.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b03-sy-014",
+      "game": "sync",
+      "tag": "adultCheating",
+      "prompt": "На телефоне вымышленного героя два свидания на одно время. Какой план самый слабый?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b05-sy-036",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Что комедийный изменщик забудет отключить?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats+infidelity exact"
+    },
+    {
+      "id": "b08-sy-015",
+      "game": "sync",
+      "tag": "adultJealousy",
+      "prompt": "Чему вымышленный ревнивец завидует смешнее?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b08-sy-017",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Какая отмазка героя комедии про изменщика смешнее?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific chat cheating, three choices"
+    },
+    {
+      "id": "b10-sy-011",
+      "game": "sync",
+      "tag": "darkHumor",
+      "prompt": "Кому нужна торжественная речь на пенсию?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd, choices plausible"
+    },
+    {
+      "id": "b10-sy-019",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Какой автоперевод сделает признание в любви максимально нелепым?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b10-sy-022",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Какую улику вымышленный неверный герой смешнее всего забудет в пиццерии?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "specific chat/media and cheating"
+    },
+    {
+      "id": "b15-sy-022",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Как завершить вымышленное признание так, чтобы оно стало самым сухим?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b15-sy-025",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Какой случайный предмет смешнее всего разрушает выдуманное алиби героя?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit both topics"
+    },
+    {
+      "id": "b15-sy-037",
+      "game": "sync",
+      "tag": "adultChats",
+      "prompt": "Какой символ в вымышленной анкете знакомств быстрее всех вызывает улыбку?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b15-sy-039",
+      "game": "sync",
+      "tag": "adultCheating",
+      "prompt": "Какое место лучше всего для неожиданной встречи бывших в комедии?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes+cheating both"
+    },
+    {
+      "id": "b06-id-015",
+      "game": "identity",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый ухажёр",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b06-id-017",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Автор неловких любовных писем",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b10-id-024",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Неудачливый онлайн-романтик",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b10-id-025",
+      "game": "identity",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый муж из мелодрамы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b10-id-032",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Автор неловких романтических анкет",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b11-id-021",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Диктор любовных признаний",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "recognizable chat/awkward role"
+    },
+    {
+      "id": "b11-id-026",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Неверный герой ситкома",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat/cheating specific role"
+    },
+    {
+      "id": "b11-id-032",
+      "game": "identity",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый персонаж мелодрамы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b11-id-033",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Фотограф романтического портрета",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retagged",
+      "editorialNote": "photo role implies crush/flirt, not chat; adult flag unchanged"
+    },
+    {
+      "id": "b16-id-022",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Модератор приложения знакомств",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b16-id-023",
+      "game": "identity",
+      "tag": "adultJealousy",
+      "prompt": "Певец ревнивого дуэта",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "plain recognizable role, red flag context"
+    },
+    {
+      "id": "b16-id-025",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Детектив в любовном романе",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-id-025",
+      "game": "identity",
+      "tag": "adultCheating",
+      "prompt": "Детектив в любовном романе",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-id-030",
+      "game": "identity",
+      "tag": "adultChats",
+      "prompt": "Комментатор романтической драмы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-id-032",
+      "game": "identity",
+      "tag": "adultExes",
+      "prompt": "Суфлёр ромкома",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b16-id-032",
+      "game": "identity",
+      "tag": "adultJealousy",
+      "prompt": "Суфлёр ромкома",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "exes and jealousy explicit"
+    },
+    {
+      "id": "b06-im-012",
+      "game": "imposter",
+      "tag": "adultExes",
+      "prompt": "Провал романтики",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "distinct exes situations vs generic ignore/panic"
+    },
+    {
+      "id": "b11-im-026",
+      "game": "imposter",
+      "tag": "adultChats",
+      "prompt": "Чужая тайна в мелодраме",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "distinguishable chat evidence, cheating theme"
+    },
+    {
+      "id": "b11-im-033",
+      "game": "imposter",
+      "tag": "adultChats",
+      "prompt": "Флирт издалека",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b11-im-035",
+      "game": "imposter",
+      "tag": "adultExes",
+      "prompt": "Снова по отдельности",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-im-020",
+      "game": "imposter",
+      "tag": "adultExes",
+      "prompt": "Разойтись без драмы",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Separation, returning relationship items or past relationship context implies exes."
+    },
+    {
+      "id": "b16-im-023",
+      "game": "imposter",
+      "tag": "adultJealousy",
+      "prompt": "Красные флаги общения",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b10-ph-027",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Мужчина несёт два букета в разные двери.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b10-ph-027",
+      "game": "phone",
+      "tag": "adultCheating",
+      "prompt": "Мужчина несёт два букета в разные двери.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b10-ph-032",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Влюблённый посылает сердечко в рабочий принтер.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "drawable awkward chat"
+    },
+    {
+      "id": "b11-ph-021",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Ухажёр шлёт сердечко мусорному ведру.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "drawable chat reaction"
+    },
+    {
+      "id": "b11-ph-026",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Комедийный изменщик прячет два одинаковых подарка.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b11-ph-032",
+      "game": "phone",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивец заслоняет подушкой телевизионного актёра.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b12-ph-011",
+      "game": "phone",
+      "tag": "darkHumor",
+      "prompt": "Треснувшая тарелка лежит на маленьком катафалке.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd drawable scene not object funeral"
+    },
+    {
+      "id": "b12-ph-025",
+      "game": "phone",
+      "tag": "adultJealousy",
+      "prompt": "Кавалер заслоняет спутнице рекламный плакат кинозвезды.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b12-ph-027",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Герой комедии одновременно вручает два одинаковых букета.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "drawable cheating chat conflict"
+    },
+    {
+      "id": "b12-ph-027",
+      "game": "phone",
+      "tag": "adultCheating",
+      "prompt": "Герой комедии одновременно вручает два одинаковых букета.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "drawable cheating chat conflict"
+    },
+    {
+      "id": "b12-ph-032",
+      "game": "phone",
+      "tag": "adultChats",
+      "prompt": "Принтер выдаёт лист с сердцем и адресом доставки.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b17-ph-027",
+      "game": "phone",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивец заслоняет статую большим зонтом.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b17-ph-029",
+      "game": "phone",
+      "tag": "adultCheating",
+      "prompt": "Парень зажимает два телефона с сердечками.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Digital or flirt context exists but chosen secondary category can be interpreted too broadly; strict-topic review still needed."
+    },
+    {
+      "id": "b02-wr-008",
+      "game": "wrong",
+      "tag": "adultChats",
+      "prompt": "Как называют романтическую встречу двух людей?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "obvious reflex adult chat/flirt"
+    },
+    {
+      "id": "b10-wr-027",
+      "game": "wrong",
+      "tag": "adultChats",
+      "prompt": "Как называется тайный роман, нарушающий договорённость пары о верности?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual chat and infidelity"
+    },
+    {
+      "id": "b10-wr-034",
+      "game": "wrong",
+      "tag": "adultJealousy",
+      "prompt": "Что официально оформили супруги под Новый год, если расторгли брак?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retagged",
+      "editorialNote": "retag: divorce can be unrelated to jealousy; preserve adult seasonal exes"
+    },
+    {
+      "id": "b11-wr-026",
+      "game": "wrong",
+      "tag": "adultChats",
+      "prompt": "Что называют придуманный рассказ, которым неверный герой прикрывает своё отсутствие?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultChats and cheating anchor"
+    },
+    {
+      "id": "b02-au-004",
+      "game": "auction",
+      "tag": "adultExes",
+      "prompt": "Сколько самых нелепых причин сбежать с воображаемого свидания перечислишь?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "explicit exes/badDate"
+    },
+    {
+      "id": "b10-au-027",
+      "game": "auction",
+      "tag": "adultChats",
+      "prompt": "Сколько вещей герой комедии о неверности случайно забудет в чужой квартире?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "open auction, both tags"
+    },
+    {
+      "id": "b11-au-026",
+      "game": "auction",
+      "tag": "adultChats",
+      "prompt": "Сколько перепутанных предметов может раскрыть двойную жизнь вымышленного ловеласа?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-au-011",
+      "game": "auction",
+      "tag": "darkHumor",
+      "prompt": "Сколько смешных прощальных слоганов можно придумать для батарейки, которая села в самый нужный момент?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd, quick challenge"
+    },
+    {
+      "id": "b16-au-022",
+      "game": "auction",
+      "tag": "adultChats",
+      "prompt": "Назови максимальное число смешных нейтральных ответов на неуклюжий флирт вымышленного робота.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat/flirt adult exact"
+    },
+    {
+      "id": "b16-au-030",
+      "game": "auction",
+      "tag": "adultChats",
+      "prompt": "Сколько забавных названий дать кнопке, после которой вымышленное любовное признание автоматически переписывается?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual message context and awkward"
+    },
+    {
+      "id": "b02-co-005",
+      "game": "court",
+      "tag": "adultCheating",
+      "prompt": "Обвиняемый организовал два свидания в одном кафе и назвал это оптимизацией логистики.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b06-co-017",
+      "game": "court",
+      "tag": "adultChats",
+      "prompt": "Подсудимый вставил признание в шаблон счета на ремонт, а затем подписал его как «согласовано сторонами».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "clear charge, both tags"
+    },
+    {
+      "id": "b09-co-025",
+      "game": "court",
+      "tag": "adultJealousy",
+      "prompt": "Подсудимый предъявил претензии к зеркалу, потому что симпатия слишком долго смотрела на себя.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b09-co-027",
+      "game": "court",
+      "tag": "adultCheating",
+      "prompt": "Подсудимый в роли героя мелодрамы случайно отправил двум романтическим партнёрам одинаковое электронное приглашение.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "A secret romance, simultaneous dates, attached person or infidelity implication is present; no explicit keyword required."
+    },
+    {
+      "id": "b12-co-024",
+      "game": "court",
+      "tag": "adultChats",
+      "prompt": "Подсудимый написал симпатии признание на воображаемом бланке о возврате товара.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "actual chat/crush charge"
+    },
+    {
+      "id": "b12-co-027",
+      "game": "court",
+      "tag": "adultChats",
+      "prompt": "Подсудимый в роли неверного героя мелодрамы попытался обосновать два одинаковых букета как тест дизайна.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "chat and cheating actual fictional charge"
+    },
+    {
+      "id": "b16-co-011",
+      "game": "court",
+      "tag": "darkHumor",
+      "prompt": "Подсудимый ночник обвиняется в срыве плана лечь рано, потому что слишком красиво выглядит в темноте.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "dark absurd fictional charge"
+    },
+    {
+      "id": "b16-co-025",
+      "game": "court",
+      "tag": "adultCheating",
+      "prompt": "Подсудимый отправил двум людям одинаковое любовное письмо.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b16-co-030",
+      "game": "court",
+      "tag": "adultChats",
+      "prompt": "Подсудимый ответил на признание «давайте уточним».",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "awkward chat charge"
+    },
+    {
+      "id": "b02-ra-005",
+      "game": "ranking",
+      "tag": "adultJealousy",
+      "prompt": "Насколько смешно вместо признания в любви случайно отправить человеку список его достоинств из заметок?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "both crush and jealousy"
+    },
+    {
+      "id": "b12-ra-027",
+      "game": "ranking",
+      "tag": "adultChats",
+      "prompt": "Насколько палевно неверному герою комедии забыть удалить две одинаковые записи о свидании?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adult chat cheating scale"
+    },
+    {
+      "id": "b18-ra-025",
+      "game": "ranking",
+      "tag": "adultCheating",
+      "prompt": "Оцени тупость героя сериала, который назначил два свидания в одном кинотеатре.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "defer-confirmed-or-borderline",
+      "editorialNote": "Secondary tag remains weak or ambiguous on manual review; avoid duplicate plot or unnatural label stuffing. Next editorial/taxonomy decision."
+    },
+    {
+      "id": "b18-ra-030",
+      "game": "ranking",
+      "tag": "adultChats",
+      "prompt": "Насколько неприятно получить «передумал» сразу после красивого признания?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b19-ra-027",
+      "game": "ranking",
+      "tag": "adultChats",
+      "prompt": "Насколько глупо перепутать даты двух свиданий?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating and chat clear"
+    },
+    {
+      "id": "b19-ra-027",
+      "game": "ranking",
+      "tag": "adultCheating",
+      "prompt": "Насколько глупо перепутать даты двух свиданий?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "cheating and chat clear"
+    },
+    {
+      "id": "b19-ra-032",
+      "game": "ranking",
+      "tag": "adultChats",
+      "prompt": "Насколько обидно получить «принято» в ответ на признание?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Digital message, post, reply, dating profile, letter, online reaction or phone context is implicit; keyword absent does not make it off-category."
+    },
+    {
+      "id": "b06-st-014",
+      "game": "story",
+      "tag": "adultJealousy",
+      "prompt": "Ревнивый персонаж встретил в ресторане свою симпатию с таинственным спутником. Спутник оказался восковой фигурой. Что дальше?",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "retain-contextual-match",
+      "editorialNote": "Jealous reaction or rivalry is implicit in behavior or role; no explicit keyword required."
+    },
+    {
+      "id": "b18-st-025",
+      "game": "story",
+      "tag": "adultCheating",
+      "prompt": "Два человека получили одинаковое любовное сообщение.",
+      "status": "manual review required; no keyword match, not proof of mismatch",
+      "decision": "rewritten",
+      "editorialNote": "adultCheating explicitly exclusive relationship context; story hook"
+    }
+  ]
+}

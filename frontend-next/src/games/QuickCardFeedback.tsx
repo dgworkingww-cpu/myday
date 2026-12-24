@@ -11,11 +11,12 @@ export function useQuickFeedbackRevision(){
 }
 const choices=[{id:"great",label:"Класс",Icon:ThumbsUp},{id:"boring",label:"Скучно",Icon:Meh},{id:"repeat",label:"Уже было",Icon:RotateCcw}] as const;
 const notes:Record<QuickRating,string>={great:"Сохранено. Среди повторных карточек понравившиеся выше, новые всё равно раньше.",boring:"Сохранено. В следующей партии эта карточка будет в конце колоды.",repeat:"Сохранено. В следующей партии эта карточка будет скрыта."};
+const boardNotes:Record<QuickRating,string>={great:"Сохранено. Предпочтём этот вопрос среди одинаково свежих вариантов новых партий.",boring:"Сохранено. Постараемся реже выбирать этот вопрос в новых партиях.",repeat:"Сохранено. Постараемся заменить этот вопрос в новой партии. Если в выбранных темах нет замены, он может повториться."};
 /** Only mount on a revealed/public question or public result, never private votes. */
-export default function QuickCardFeedback({game,prompt}:{game:TopicGame;prompt:string}){
+export default function QuickCardFeedback({game,prompt,policy="deck"}:{game:TopicGame;prompt:string;policy?:"deck"|"board"}){
  useQuickFeedbackRevision();
  const id=quickCardId(prompt),selected=readQuickFeedback(game)[id];if(!id)return null;
- return <section className="qcf" aria-label="Оценка карточки"><div className="qcf-heading">Как карточка? <span>Необязательно</span></div><div className="qcf-choices" role="group" aria-label="Поставить оценку">{choices.map(({id:choice,label,Icon})=><button type="button" key={choice} aria-pressed={selected===choice} onClick={()=>setQuickRating(game,prompt,choice)}><Icon size={16} aria-hidden="true"/><span>{label}</span></button>)}</div><p role="status" className="qcf-note">{selected?notes[selected]:"Оценка только на этом устройстве. Не влияет на текущую партию."}</p></section>;
+ return <section className="qcf" aria-label="Оценка карточки"><div className="qcf-heading">Как карточка? <span>Необязательно</span></div><div className="qcf-choices" role="group" aria-label="Поставить оценку">{choices.map(({id:choice,label,Icon})=><button type="button" key={choice} aria-pressed={selected===choice} onClick={()=>setQuickRating(game,prompt,choice)}><Icon size={16} aria-hidden="true"/><span>{label}</span></button>)}</div><p role="status" className="qcf-note">{selected?(policy==="board"?boardNotes:notes)[selected]:"Оценка только на этом устройстве. Не влияет на текущую партию."}</p></section>;
 }
 export function QuickDeckNotice({game,prompts,label,requested=1,minimum=1}:{game:TopicGame;prompts:readonly string[];label?:string;requested?:number;minimum?:number}){
  useQuickFeedbackRevision();const stats=quickDeckStats(game,prompts);
