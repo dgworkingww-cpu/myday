@@ -1,18 +1,19 @@
+import type {LieRound} from "./lie-engine.ts";
 import type {PhoneRound} from "./phone-engine.ts";
 import type {CaptionRound} from "./caption-engine.ts";
 import type {Room as SvoyakRoom} from "../myday-svoyak/engine.ts";
 import type {PartyRoom} from "../tusnya-party/engine.ts";
-export const hubGames=["svoyak","flag","sync","who","spy","imposter","caption","phone"] as const;
+export const hubGames=["svoyak","flag","sync","who","spy","imposter","caption","phone","lie"] as const;
 export type HubGame=typeof hubGames[number];
 export type HubPhase="lobby"|"vote"|"selected"|"playing"|"closed";
-type Player={actor:string;seat:string;name:string;ready:boolean;score:number;captionV1?:boolean;phoneV1?:boolean};
+type Player={actor:string;seat:string;name:string;ready:boolean;score:number;captionV1?:boolean;phoneV1?:boolean;lieV1?:boolean};
 type Observer={actor:string};
 type Poll={id:number;options:HubGame[];votes:Record<string,HubGame>;deadline:number};
 type Choice={game:HubGame;counts:Partial<Record<HubGame,number>>};
-type Active={game:HubGame;ref:string;seats:string[];party?:PartyRoom;svoyak?:SvoyakRoom;caption?:CaptionRound;phone?:PhoneRound;matchProtocol?:2};
+type Active={game:HubGame;ref:string;seats:string[];party?:PartyRoom;svoyak?:SvoyakRoom;caption?:CaptionRound;phone?:PhoneRound;lie?:LieRound;matchProtocol?:2};
 type Result={game:HubGame;ref:string;awards:Record<string,number>};
 export type HubRoom={version:1;phase:HubPhase;host:string;max:number;nextSeat:number;players:Player[];observers:Observer[];pollNumber:number;poll?:Poll;selected?:Choice;active?:Active;history:Result[];blocked:string[];tv?:{hash:string;expires:number};adultConsent?:string[];adultStopped?:number};
-export type HubMutation={action:"join"|"ready"|"rename"|"transfer"|"kick"|"leave"|"poll"|"vote"|"resolve"|"reset"|"close"|"adultConsent"|"adultClear";accepted?:unknown;ageConfirmed?:unknown;adultProtocol?:unknown;captionProtocol?:unknown;phoneProtocol?:unknown;name?:unknown;role?:unknown;ready?:unknown;target?:unknown;games?:unknown;poll?:unknown;vote?:unknown};
+export type HubMutation={action:"join"|"ready"|"rename"|"transfer"|"kick"|"leave"|"poll"|"vote"|"resolve"|"reset"|"close"|"adultConsent"|"adultClear";accepted?:unknown;ageConfirmed?:unknown;adultProtocol?:unknown;captionProtocol?:unknown;phoneProtocol?:unknown;lieProtocol?:unknown;name?:unknown;role?:unknown;ready?:unknown;target?:unknown;games?:unknown;poll?:unknown;vote?:unknown};
 export type HubCreate={name:string;max:number};
 export class HubError extends Error{code:string;status:number;constructor(code:string,message:string,status=409){super(message);this.code=code;this.status=status;}}
 const fail=(code:string,message:string,status=409):never=>{throw new HubError(code,message,status);};
@@ -28,7 +29,8 @@ export const hostActor=(r:HubRoom,actor:string)=>r.host===actor;
 const canPlay=(game:HubGame,n:number)=>n>=min(game)&&n<=maxFor(game);
 export const captionReady=(r:HubRoom)=>r.players.length>=3&&r.players.every(p=>p.captionV1===true);
 export const phoneReady=(r:HubRoom)=>r.players.length>=3&&r.players.every(p=>p.phoneV1===true);
-const canPlayHere=(r:HubRoom,game:HubGame)=>canPlay(game,r.players.length)&&(game!=="caption"||captionReady(r))&&(game!=="phone"||phoneReady(r));
+export const lieReady=(r:HubRoom)=>r.players.length>=3&&r.players.every(p=>p.lieV1===true);
+const canPlayHere=(r:HubRoom,game:HubGame)=>canPlay(game,r.players.length)&&(game!=="caption"||captionReady(r))&&(game!=="phone"||phoneReady(r))&&(game!=="lie"||lieReady(r));
 function ensureName(r:HubRoom,input:unknown,own?:string){const name=clean(input);if(!name)return fail("BAD_NAME","Введи псевдоним.",400);if(r.players.some(p=>p.actor!==own&&p.name.toLocaleLowerCase("ru")===name.toLocaleLowerCase("ru")))return fail("NAME_TAKEN","Такой псевдоним уже занят.");return name;}
 export function readCreate(d:Record<string,unknown>):HubCreate{const max=d.max??10;if(typeof max!=="number"||!Number.isInteger(max)||max<2||max>10)return fail("BAD_INPUT","От 2 до 10 игроков.",400);const name=clean(d.name);if(!name)return fail("BAD_NAME","Введи псевдоним.",400);return{name,max};}
 export function createHub(actor:string,o:HubCreate):HubRoom{return{version:1,phase:"lobby",host:actor,max:o.max,nextSeat:2,players:[{actor,seat:"p1",name:o.name,ready:false,score:0}],observers:[],pollNumber:0,history:[],blocked:[]};}
@@ -75,7 +77,7 @@ export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now())
   r.adultConsent=[];stopAdult(r);return r;
  }
  case "rename":lobby(r);p.name=ensureName(r,c.name,actor);return p.name===player.name?old:r;
- case "ready":lobby(r);if(typeof c.ready!=="boolean")return fail("BAD_INPUT","Укажи готовность.",400);const cap=c.captionProtocol===1,phone=c.phoneProtocol===1;if(p.ready===c.ready&&!!p.captionV1===cap&&!!p.phoneV1===phone)return old;p.ready=c.ready;p.captionV1=cap||undefined;p.phoneV1=phone||undefined;return r;
+ case "ready":lobby(r);if(typeof c.ready!=="boolean")return fail("BAD_INPUT","Укажи готовность.",400);const cap=c.captionProtocol===1,phone=c.phoneProtocol===1,lie=c.lieProtocol===1;if(p.ready===c.ready&&!!p.captionV1===cap&&!!p.phoneV1===phone&&!!p.lieV1===lie)return old;p.ready=c.ready;p.captionV1=cap||undefined;p.phoneV1=phone||undefined;p.lieV1=lie||undefined;return r;
  case "transfer":{if(r.active?.svoyak)return fail("BAD_PHASE","Ведущий Свояка меняется после матча.");const target=r.players.find(p=>p.seat===c.target);if(!target)return fail("BAD_INPUT","Игрок не найден.",400);if(r.host===target.actor)return old;r.host=target.actor;return r;}
  case "kick":{
   if(r.phase==="playing")return fail("BAD_PHASE","Дождись завершения текущей игры.");
@@ -118,6 +120,7 @@ export function attachTrustedMatch(old:HubRoom,game:HubGame,ref:string):HubRoom{
 }
 export function abortTrustedCaption(old:HubRoom):HubRoom{if(old.phase!=="playing"||!old.active?.caption)return fail("BAD_PHASE","Нет активного Мем-баттла.");const r=structuredClone(old);r.active=undefined;reset(r);return r;}
 export function abortTrustedPhone(old:HubRoom):HubRoom{if(old.phase!=="playing"||!old.active?.phone)return fail("BAD_PHASE","Нет активного Испорченного телефона.");const r=structuredClone(old);r.active=undefined;reset(r);return r;}
+export function abortTrustedLie(old:HubRoom):HubRoom{if(old.phase!=="playing"||!old.active?.lie)return fail("BAD_PHASE","Нет активной игры.");const r=structuredClone(old);r.active=undefined;reset(r);return r;}
 export function completeTrustedMatch(old:HubRoom,ref:string,awards:Record<string,number>):HubRoom{
  if(old.phase!=="playing"||old.active?.ref!==ref)return fail("STALE","Матч уже завершён или не совпадает.");
  if(old.history.length>=200)return fail("ROOM_LIMIT","Лимит сыгранных игр достигнут.");

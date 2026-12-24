@@ -1,0 +1,7 @@
+# ТУСНЯ V21 candidate
+
+Standalone revision30: 1147 unique normalized quiz prompts in 204 complete five-tier themes, 475 distinct media paths (+45 real licensed photo/silent video/nonmusical recording and +40 original illustrated rebuses, no new protected music). 322 photo, 59 audio, 100 video, 666 text. B10 Christmas theme stays strict holiday; current meme freshness registry stays source-backed and unchanged. Historical catalogs24–29 deterministic seeded boards and local saves intact. Local edition v18. Hub pinned24.
+
+New actual constructor: 699 approved authored entries (366 voluntary adult), 3335 unique IDs total, 1676 adult. No new exact stock or per-game/normalized prompt/ID collisions. Old constructor IDs/payloads, per-game projection, lazy split, history and consent preserved. 5159 local per-game normalized keys, 6306 inclusive quiz. Local visual side-round additions 10 separately tracked new prompts across 3 new interaction families (2 new five-tier themes; 20 total prompts across 8 families). Six reused original AI illustrations, no extra unique media claimed.
+
+20 games, ninth online mode «Две правды, одна ложь» for 3–10 participants. User-written short statements and private ballots (not automatically moderated); transparent current scoring, timed phases, old capabilities/consent/TV isolation intact. NewParty local native exit dialog CSS defect addressed: closed dialog hidden, explicit open/continue/exit preserved. No schema changes and no production by preparer.
