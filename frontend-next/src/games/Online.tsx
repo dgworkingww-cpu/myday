@@ -42,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?38:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?39:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -120,7 +120,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- // Hub transport uses the server-pinned catalog 24; standalone catalog 38 must not alter Hub sessions.
+ // Hub transport uses the server-pinned catalog 24; standalone catalog 39 must not alter Hub sessions.
  const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const pilotGate=!pilot||pilotReady===voiceId;
@@ -360,7 +360,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    {audible&&isTusnya()&&!room.reading&&(phase==="buzz"||phase==="answer")&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {phase==="reveal"&&<><div className={"game-explanation sv-reveal-card"+(isTusnya()?" tusnya-feedback":"")} data-outcome={turn.outcome} data-tusnya-result={isTusnya()?turn.outcome==="right"?"right":turn.outcome==="missed"?"miss":undefined:undefined}>
      <span className={"sv-reveal-kicker"+(isTusnya()?" tusnya-feedback-label":"")}>{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<>{isTusnya()&&turn.outcome==="missed"?<><X size={15} aria-hidden="true"/>Ответ не засчитан</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</>}</span>
-     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{pilot&&q.credit&&<p className="game-note">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":"Первичный источник"}</a>}</div>
+     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{pilot&&q.credit&&<p className="game-note">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":turn&&room.themes[Math.floor(turn.cell/rowSize)]==="Из русской ленты: ноябрь–декабрь 2026"?"Источник факта":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale sv-final-wager" onSubmit={e=>{e.preventDefault();const amount=parseStake(wager,Math.max(me.points,0));if(amount!==null&&room.ownWager===null)void act("wager",{amount});}}>

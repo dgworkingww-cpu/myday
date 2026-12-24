@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-24",
+  "historicalRegistrySha256": "e8010006e3a956d03cd5bb9e5beda33182230f5921dd2dd6d6b5f8fc0efddd99",
+  "extendedRegistrySha256": "2a9e1141978fba99edacf1fc339f7d30e29135ed5ccafdc81f1b6853037387c0",
+  "frozenGateSha256": "c0952e4abc407d3480f28836efd7090caa02eded2fb19e1b77fed69fedebe2b1",
+  "approvedRuntimeFileSha256": "f47c8627e58ce3443299af7aa721deefd96320f8d8035180aa8dfe6858dc4ebe",
+  "typedFallbackFileSha256": "a99a7c1d4f6e83ec6468b75a0ba1d3ff8d0023c68a01dc466454afd4b35af55a",
+  "registeredHistoricalCount": 17,
+  "addedExactGateUrls": 15,
+  "addedSupplementalUrls": 3,
+  "sources": [
+    {
+      "sourceId": "v32-kuchenland-likeable",
+      "exactUrl": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+      "canonicalAllowedPage": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-11-24",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Датированный текст описывает качающуюся игрушку-зайца Kuchenland как образ усталости ноября.",
+      "limits": "Не проверял первичный ролик, цифры просмотров и репрезентативность.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "498005d8cb84f202fff3b086ce75f85f01fcc9d4a5808eb4faf5f99f627760fc"
+    },
+    {
+      "sourceId": "v32-kuchenland-tvgram",
+      "exactUrl": "https://tvgram.ru/mediarussia/11743",
+      "canonicalAllowedPage": "https://tvgram.ru/mediarussia/11743",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-11-23",
+      "access": "source_text",
+      "evidenceRole": "corroborating_lead",
+      "observed": "Зеркало поста @mediarussia: текст про зайца Kuchenland и ноябрьскую усталость.",
+      "limits": "Зеркало, авторский оригинал/видео не просмотрен; не самостоятельное подтверждение метрик.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "7cc8f9d869f5f521f9495a5814ebab604289bd5929d50f0efbad9717a35a548b"
+    },
+    {
+      "sourceId": "v32-pianist-76-lead",
+      "exactUrl": "https://76.ru/text/gorod/2026/12/15/76831763/",
+      "canonicalAllowedPage": "https://76.ru/text/gorod/2026/12/15/76831763",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-15",
+      "access": "unavailable",
+      "evidenceRole": "unavailable_lead",
+      "observed": "Запрошенный точный URL недоступен инструменту; дата только из исходного контекста.",
+      "limits": "Не подтверждает факт; альтернативный проверенный текст Likeable и Ярославль1 ниже.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "a4b8e215d366540019837eb913dc73736ebeee0edc86b740d9652e3c2cf9c80f"
+    },
+    {
+      "sourceId": "v32-pianist-official",
+      "exactUrl": "https://vladimirvishnevskii.ru/concerts",
+      "canonicalAllowedPage": "https://vladimirvishnevskii.ru/concerts",
+      "checkedOn": "2026-12-24",
+      "publicationDate": null,
+      "access": "metadata",
+      "evidenceRole": "identity_metadata",
+      "observed": "Календарь указывает имя и реальные концертные выступления пианиста.",
+      "limits": "Не содержит подтверждения мема/сравнения с эльфами; только идентичность.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "bc558493e02717d443e70b15f56bd6bba24279aaa8e930f8dd552780e764861f"
+    },
+    {
+      "sourceId": "v32-pianist-likeable",
+      "exactUrl": "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15",
+      "canonicalAllowedPage": "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-15",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Текст называет Владимира Вишневского из Рыбинска, зрительское сравнение с эльфами «Властелина колец», интервью о выборе удобных длинных накидок.",
+      "limits": "Пересказ интервью, не просмотр оригинального видео.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "a1eceea5315c03656a3f9956ad0ee21e070ecb1d3927114db3d258df15cd6094"
+    },
+    {
+      "sourceId": "v32-alt-tikwm",
+      "exactUrl": "https://www.tikwm.com/video/7720239873373900084.html",
+      "canonicalAllowedPage": "https://www.tikwm.com/video/7720239873373900084.html",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-17",
+      "access": "metadata",
+      "evidenceRole": "mirror_metadata_lead",
+      "observed": "Зеркало отображает хештеги альтернативы/мемов, дату, текстовые комментарии.",
+      "limits": "Не доверять метрикам/региону зеркала как независимой оценке, никакого скачивания или просмотра ролика.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "2ab13c611a4e2d053a1bc43c8afb94af4d12f6ddd03ae4a98f67d9030b9ca21d"
+    },
+    {
+      "sourceId": "v32-alt-techora",
+      "exactUrl": "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21",
+      "canonicalAllowedPage": "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-21",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Текст описывает добавление другой шутки в подписи к тому же видео и вариации формата.",
+      "limits": "Не устанавливает первоавтора, охват или точный пример кошелька; пример игры оригинальный.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "d7c144f60f45137259f2b8e903ca44e483f37406ea19e96481c2aede987d4484"
+    },
+    {
+      "sourceId": "v32-alt-tvgram",
+      "exactUrl": "https://tvgram.ru/trendu/10733",
+      "canonicalAllowedPage": "https://tvgram.ru/trendu/10733",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-19",
+      "access": "source_text",
+      "evidenceRole": "corroborating_lead",
+      "observed": "Зеркало @trendu описывает две разные шутки к одному изображению, обычную и альтернативную подписи.",
+      "limits": "Зеркало, оригинал и медиа не просмотрены; не подтверждение самостоятельных метрик.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "68ca562973e4a66accf88c65edd01ad66d16e83cd7e15107b2a404c40ab26918"
+    },
+    {
+      "sourceId": "v32-merch-moskvich",
+      "exactUrl": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+      "canonicalAllowedPage": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-16",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Датированный текст прямо называет Freelosophy, пародии Mr. Proper и Vanish; женская версия розовая.",
+      "limits": "Вопрос о логотипе, не утверждение о людях; права на фото/бренд не предоставлены.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "2f98a399e3e4b77f1cfe0c9e3bc6729c063d10a57285ffd2b03e45334769d9d7"
+    },
+    {
+      "sourceId": "v32-merch-cleu",
+      "exactUrl": "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16",
+      "canonicalAllowedPage": "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-16",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Текст подтверждает оба логотипа и розовый Vanish.",
+      "limits": "Возможный редакционный пересказ, не независимый охват; без использования изображений.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "307a6556e609f503540858f7d0f33274a81e56e931f738dda5272c82245fd7bd"
+    },
+    {
+      "sourceId": "v32-merch-tvgram",
+      "exactUrl": "https://tvgram.ru/lider/23377",
+      "canonicalAllowedPage": "https://tvgram.ru/lider/23377",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-16",
+      "access": "source_text",
+      "evidenceRole": "corroborating_lead",
+      "observed": "Зеркало поста @lider описывает марку Feelosophy и две расцветки с Mr. Proper.",
+      "limits": "Текст не называет Vanish, фото не проверены; не самостоятельное доказательство ответа.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "5d65ad4c497ba041c9a36705227b9608c552f6444a0e2cfcbfa70f01d9585a1b"
+    },
+    {
+      "sourceId": "v32-merch-store",
+      "exactUrl": "https://feelosophy.ru/clothes/t-shirts",
+      "canonicalAllowedPage": "https://feelosophy.ru/clothes/t-shirts",
+      "checkedOn": "2026-12-24",
+      "publicationDate": null,
+      "access": "source_text",
+      "evidenceRole": "listing_lead",
+      "observed": "Открылась витрина магазина; поиск по тексту «Грязнулька» не показал совпадения.",
+      "limits": "Не подтверждает наличие, ассортимент или розовый лот; ответ основан на датированных статьях.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "efd526d1a1b7070b0788a1a44cf0a73ab468720c04952f3f34cffd3434797431"
+    },
+    {
+      "sourceId": "v32-minecraft-ttanon",
+      "exactUrl": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+      "canonicalAllowedPage": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-11-24",
+      "access": "source_text",
+      "evidenceRole": "mirror_transcript_lead",
+      "observed": "Зеркало показывает дату, аккаунт, транскрипт рассказа о возвращении в Minecraft через 13 лет и происхождении песни.",
+      "limits": "Транскрипт зеркала не первичный доступ; не воспроизводили видео/музыку, не подтверждаем регион или просмотры.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "4ac07c6c4fd4c8198d2923201f7322582e1c3c68b272c05507993ae0c5256a66"
+    },
+    {
+      "sourceId": "v32-minecraft-halva",
+      "exactUrl": "https://media.halvacard.ru/entertainment/ia-kopaiu-mem",
+      "canonicalAllowedPage": "https://media.halvacard.ru/entertainment/ia-kopaiu-mem",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-15",
+      "access": "source_text",
+      "evidenceRole": "fact_context",
+      "observed": "Текст прямо называет псевдоним «так себе чел», ролик о возвращении через 13 лет, десятиминутную шахту и ускорение с сочинением песни.",
+      "limits": "Только фактический текст, не прослушивали песню, не использовали цитаты текста/медиа и не подтверждаем числа просмотров.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "947b0c37c8884226a4be80c9cad140b3700ee04fbefe3f3a2722169e84da1c74"
+    },
+    {
+      "sourceId": "v32-court-trendys",
+      "exactUrl": "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283",
+      "canonicalAllowedPage": "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-11-12",
+      "access": "source_text",
+      "evidenceRole": "inspiration_only",
+      "observed": "Текст AI-разбора описывает шутку о серьёзной подаче мелкой кражи бесплатного шарика.",
+      "limits": "Оригинальный TikTok не просматривали; это только источник вдохновения для вымышленного суда. Карточка не интегрирована в V32.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "7ffd8028d4636466dd8a5c4e383a74e526f6fbe4a03d67d4134172c9ddbeb485"
+    },
+    {
+      "sourceId": "v32-kuchenland-cleu-extra",
+      "exactUrl": "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08",
+      "canonicalAllowedPage": "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-08",
+      "access": "source_text",
+      "evidenceRole": "supplemental_fact",
+      "observed": "Текст подтверждает дополнительный факт объяснения: к зайцу присоединились пингвин и овечка.",
+      "limits": "Не просмотрены ролики; не заявляем охват.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "4b8e36255b5a14b0857126a60d1180d619a2693f6803c59e69e0ff53565d9849"
+    },
+    {
+      "sourceId": "v32-pianist-regional-extra",
+      "exactUrl": "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974/",
+      "canonicalAllowedPage": "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974",
+      "checkedOn": "2026-12-24",
+      "publicationDate": "2026-12-15",
+      "access": "source_text",
+      "evidenceRole": "supplemental_fact",
+      "observed": "Датированный региональный текст подтверждает Рыбинск, имя, сравнение с эльфами «Властелина колец» и интервью о нарядах.",
+      "limits": "Альтернативный доступный источник к недоступной точной ссылке 76.ru; не первичное видео.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "aa703f5d3296f9ae678897b41d63828a4693fb98c592402d4c6f0ac55b6660e8"
+    },
+    {
+      "sourceId": "v32-minecraft-zvuk-extra",
+      "exactUrl": "https://zvuk.com/track/187510506",
+      "canonicalAllowedPage": "https://zvuk.com/track/187510506",
+      "checkedOn": "2026-12-24",
+      "publicationDate": null,
+      "access": "metadata",
+      "evidenceRole": "supplemental_metadata",
+      "observed": "Страница каталога идентифицирует «Я копаю», исполнителя «так себе чел», альбом и правообладателя.",
+      "limits": "Только название/исполнитель, не аудио, текст песни или разрешение на их использование.",
+      "originalMediaSeen": false,
+      "mediaRights": "none_claimed",
+      "recordDigest": "83ad999f8cf13c74e111f893919e083d7ce437916524df535e52e3b59e5aa22d"
+    }
+  ],
+  "links": [
+    {
+      "id": "quiz:1:1",
+      "gatePayloadDigest": "79a631178a00e434c4ad6c3cd961867876558824455336f0f10cb25878d4d85a",
+      "approvedRuntimeDigest": "b44d79733e6bae9564bd7cb1516b5e71e798537a5afc5a5b1710640ad8455089",
+      "disposition": "runtime_approved",
+      "gateSourceIds": [
+        "v32-kuchenland-likeable",
+        "v32-kuchenland-tvgram"
+      ],
+      "supplementalSourceIds": [
+        "v32-kuchenland-cleu-extra"
+      ],
+      "factEvidenceSourceIds": [
+        "v32-kuchenland-likeable",
+        "v32-kuchenland-cleu-extra"
+      ],
+      "inspirationSourceIds": [],
+      "runtimeReferenceSourceId": "v32-kuchenland-likeable",
+      "typedFallbackDigest": null
+    },
+    {
+      "id": "quiz:1:2",
+      "gatePayloadDigest": "0d93f9b7aa7878e182d0b781dfbe2ecdcf25babb103394f82795c8683c0d733b",
+      "approvedRuntimeDigest": "e599f8a199c8e031aaf59d87760b34ea59a923f2348b78a1648d7a1fd766d46e",
+      "disposition": "runtime_approved",
+      "gateSourceIds": [
+        "v32-pianist-76-lead",
+        "v32-pianist-official",
+        "v32-pianist-likeable"
+      ],
+      "supplementalSourceIds": [
+        "v32-pianist-regional-extra"
+      ],
+      "factEvidenceSourceIds": [
+        "v32-pianist-likeable",
+        "v32-pianist-regional-extra"
+      ],
+      "inspirationSourceIds": [],
+      "runtimeReferenceSourceId": "v32-pianist-76-lead",
+      "typedFallbackDigest": null
+    },
+    {
+      "id": "quiz:1:3",
+      "gatePayloadDigest": "35fa757938300bc5c5e32a4f1635bd53b112d29d6726d52158eedd0ec493f4b2",
+      "approvedRuntimeDigest": "76970d3af65c8c61ffddb34882cdb4cc5ce3ef048f815d1cf26aaa38123d7f3e",
+      "disposition": "runtime_approved",
+      "gateSourceIds": [
+        "v32-alt-tikwm",
+        "v32-alt-techora",
+        "v32-alt-tvgram"
+      ],
+      "supplementalSourceIds": [],
+      "factEvidenceSourceIds": [
+        "v32-alt-techora"
+      ],
+      "inspirationSourceIds": [],
+      "runtimeReferenceSourceId": "v32-alt-tikwm",
+      "typedFallbackDigest": null
+    },
+    {
+      "id": "quiz:1:4",
+      "gatePayloadDigest": "9a15c0cf7bda36582e4fcf8c455ec5618f623335521e1d31f3a2147b3450aade",
+      "approvedRuntimeDigest": "b753d86befb4eeab7390a241b4ef0421dcac9996b3eab4cac90559c5e4bef9bf",
+      "disposition": "runtime_approved",
+      "gateSourceIds": [
+        "v32-merch-moskvich",
+        "v32-merch-cleu",
+        "v32-merch-tvgram",
+        "v32-merch-store"
+      ],
+      "supplementalSourceIds": [],
+      "factEvidenceSourceIds": [
+        "v32-merch-moskvich",
+        "v32-merch-cleu"
+      ],
+      "inspirationSourceIds": [],
+      "runtimeReferenceSourceId": "v32-merch-moskvich",
+      "typedFallbackDigest": "4110e3bea3a64865e01efe176b880054032155b5f5110c9a3b59bcafe1ab7b74"
+    },
+    {
+      "id": "quiz:1:5",
+      "gatePayloadDigest": "66f6ffb202990311f844bb08f61ef2a4a094652bfa20630c4438448024855e1a",
+      "approvedRuntimeDigest": "aad81cd06bff439fd934d6cef4d0e750a47e7f0548c6d3739b1b7bd6a529206c",
+      "disposition": "runtime_approved",
+      "gateSourceIds": [
+        "v32-minecraft-ttanon",
+        "v32-minecraft-halva"
+      ],
+      "supplementalSourceIds": [
+        "v32-minecraft-zvuk-extra"
+      ],
+      "factEvidenceSourceIds": [
+        "v32-minecraft-halva"
+      ],
+      "inspirationSourceIds": [],
+      "runtimeReferenceSourceId": "v32-minecraft-ttanon",
+      "typedFallbackDigest": "ca373c1c40ffcec3d92626a019add1b94c3e63c22e023e2d3e6a294ff1837b92"
+    },
+    {
+      "id": "social:5",
+      "gatePayloadDigest": "41d8f34c980590c26efcb3c31124c3e2f07f5166e5187c4254632c14f8f7cb9c",
+      "approvedRuntimeDigest": null,
+      "disposition": "reviewed_not_integrated",
+      "gateSourceIds": [
+        "v32-court-trendys"
+      ],
+      "supplementalSourceIds": [],
+      "factEvidenceSourceIds": [],
+      "inspirationSourceIds": [
+        "v32-court-trendys"
+      ],
+      "runtimeReferenceSourceId": null,
+      "typedFallbackDigest": null
+    }
+  ],
+  "scope": "Text and metadata research only. No original media seen, no rights or reach claims. Source linkage is add-only; historical gate and approved runtime frozen. Social:5 was reviewed but not integrated."
+}

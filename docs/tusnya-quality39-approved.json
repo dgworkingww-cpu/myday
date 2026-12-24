@@ -1,0 +1,415 @@
+{
+  "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+  "proposalSha256": "51e49d36b1695e42a4a50e38c0b1483368091453ec596417ac58f1181806682d",
+  "gateSha256": "c0952e4abc407d3480f28836efd7090caa02eded2fb19e1b77fed69fedebe2b1",
+  "rows": [
+    {
+      "id": "quiz:1:1",
+      "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+      "payload": {
+        "tier": 1,
+        "prompt": "В конце ноября в рилсах вместо мотивационных цитат качалась уставшая игрушка Kuchenland. Кто так и не дождался отпуска?",
+        "format": "choice",
+        "answer": "Заяц",
+        "correct": "Заяц",
+        "choices": [
+          "Заяц",
+          "Сова",
+          "Панда",
+          "Енот"
+        ],
+        "aliases": [
+          "заяц",
+          "кролик"
+        ],
+        "explanation": "Качающаяся фигурка зайца стала образом ноябрьской усталости. Уже в декабре обсуждали похожих овечку и пингвина.",
+        "sourceDate": "2026-11-24",
+        "sources": [
+          {
+            "url": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+            "evidence": "Датированная публикация о фигурке и реакции"
+          },
+          {
+            "url": "https://tvgram.ru/mediarussia/11743",
+            "evidence": "23 ноября, ранний независимый пост"
+          }
+        ],
+        "evidenceStatus": "corroborated_editorial_not_original_clip",
+        "visualProposal": null,
+        "mediaReady": false,
+        "releaseGate": "Independent source and quality gate required. Any card relying on an unverified primary scene must be held; no substitute filler."
+      },
+      "payloadDigest": "79a631178a00e434c4ad6c3cd961867876558824455336f0f10cb25878d4d85a",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "independentEvidenceStatus": "corroborated_editorial_not_original",
+      "reviewReason": "Likeable 24 Nov and @mediarussia 23 Nov both identify toy rabbit as November exhaustion; Cleu 8 Dec confirms sheep/penguin follow-ups. Actual source scene not viewed, question asks species as described, no clip claim. Light comedic premise suits tier1.",
+      "rewriteSuggestion": null,
+      "cohortEligible": true,
+      "releaseEligible": true
+    },
+    {
+      "id": "quiz:1:2",
+      "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+      "payload": {
+        "tier": 2,
+        "prompt": "Ярославский пианист в длинной мантии собрал в декабре комментарии про фэнтези. В какой кинотрилогии ему нашли бы работу без собеседования?",
+        "format": "choice",
+        "answer": "Властелин колец",
+        "correct": "Властелин колец",
+        "choices": [
+          "Властелин колец",
+          "Пираты Карибского моря",
+          "Матрица",
+          "Голодные игры"
+        ],
+        "aliases": [
+          "властелин колец",
+          "lord of the rings"
+        ],
+        "explanation": "В роликах Владимира Вишневского зрители увидели сходство с эльфами из мира Толкина; сам музыкант объяснял выбор одежды удобством.",
+        "sourceDate": "2026-12-15",
+        "sources": [
+          {
+            "url": "https://76.ru/text/gorod/2026/12/15/76831763/",
+            "evidence": "Датированный региональный материал, интервью и контекст исходного ролика"
+          },
+          {
+            "url": "https://vladimirvishnevskii.ru/concerts",
+            "evidence": "Официальный сайт музыканта, личность подтверждена"
+          },
+          {
+            "url": "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15",
+            "evidence": "Второй пересказ точной реакции"
+          }
+        ],
+        "evidenceStatus": "corroborated_editorial_not_original_clip",
+        "visualProposal": null,
+        "mediaReady": false,
+        "releaseGate": "Independent source and quality gate required. Any card relying on an unverified primary scene must be held; no substitute filler."
+      },
+      "payloadDigest": "0d93f9b7aa7878e182d0b781dfbe2ecdcf25babb103394f82795c8683c0d733b",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 8,
+        "replay": 8
+      },
+      "weightedScore": 8.35,
+      "decision": "pass",
+      "hardStop": null,
+      "independentEvidenceStatus": "corroborated_editorial_not_original",
+      "reviewReason": "Likeable 15 Dec + Yaroslavl1/RU176 regional report + official Mariinsky biography confirm Rybinsk pianist and comparison to Tolkien elves; 76.ru given link inaccessible but equivalent source confirms. Clear unique trilogy among choices; lightly playful not mockery.",
+      "rewriteSuggestion": null,
+      "cohortEligible": true,
+      "releaseEligible": true
+    },
+    {
+      "id": "quiz:1:3",
+      "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+      "payload": {
+        "tier": 3,
+        "prompt": "Кадр: парень с пустым кошельком. Сверху «Купил подарки». Какая вторая подпись сделает из него альтернативный мем, а не продолжение первой шутки?",
+        "format": "choice",
+        "answer": "Оплатил коммуналку",
+        "correct": "Оплатил коммуналку",
+        "choices": [
+          "Оплатил коммуналку",
+          "Зато подарки красивые",
+          "Теперь до зарплаты без денег",
+          "Осталась одна мелочь"
+        ],
+        "aliases": [
+          "оплатил коммуналку",
+          "оплата жкх",
+          "коммуналка"
+        ],
+        "explanation": "В декабре один видеоряд стали сопровождать несколькими самостоятельными подписями. Здесь обе ситуации обыгрывают пустой кошелёк, а остальные варианты лишь продолжают историю о подарках. Пример придуман для игры, не цитата из ролика.",
+        "sourceDate": "2026-12-17",
+        "sources": [
+          {
+            "url": "https://www.tikwm.com/video/7720239873373900084.html",
+            "evidence": "Метаданные конкретного TikTok @durmazon и датированные комментарии о формате; не скачивали ролик"
+          },
+          {
+            "url": "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21",
+            "evidence": "21 декабря, точное описание структуры"
+          },
+          {
+            "url": "https://tvgram.ru/trendu/10733",
+            "evidence": "19 декабря, разбор того же формата"
+          }
+        ],
+        "evidenceStatus": "context_verified",
+        "visualProposal": {
+          "kind": "original_layout",
+          "description": "Собственный простой кадр пустого кошелька и верхняя подпись «Купил подарки»; варианты снизу. Не оригинальный мем и не готовый медиафайл. Текстовой версии визуал не требуется."
+        },
+        "mediaReady": false,
+        "releaseGate": "Independent source and quality gate required. Any card relying on an unverified primary scene must be held; no substitute filler."
+      },
+      "payloadDigest": "35fa757938300bc5c5e32a4f1635bd53b112d29d6726d52158eedd0ec493f4b2",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 7,
+        "clarity": 8,
+        "replay": 7
+      },
+      "weightedScore": 8.2,
+      "decision": "pass",
+      "hardStop": null,
+      "independentEvidenceStatus": "documented_context_original_application",
+      "reviewReason": "Verified source format unchanged: @trendu Dec19 and Techora Dec21 describe two alternative jokes under one image; Tikwm Dec17 corroborates metadata. Original empty-wallet application now replaces definition: «Оплатил коммуналку» creates another standalone cause for the image, while remaining choices are commentary/consequences of the first cause. «Осталась одна мелочь» describes image rather than a second independent event. A/B choice uniquely defensible, natural youth-life context, slightly long but no visual dependency. Source does not claim that exact wallet example appeared online.",
+      "rewriteSuggestion": null,
+      "cohortEligible": true,
+      "releaseEligible": true
+    },
+    {
+      "id": "quiz:1:4",
+      "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+      "payload": {
+        "tier": 4,
+        "prompt": "Декабрьские футболки про грязнулек обыграли две упаковки бытовой химии: лысого мистера и розовую. Назови розовый бренд.",
+        "format": "typed",
+        "answer": "Vanish",
+        "correct": "Vanish",
+        "choices": [],
+        "aliases": [
+          "vanish",
+          "ваниш"
+        ],
+        "explanation": "Мерч обыграл упаковки Mr. Proper и Vanish; вопрос про рекламную стилизацию, не оценку людей.",
+        "sourceDate": "2026-12-16",
+        "sources": [
+          {
+            "url": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+            "evidence": "16 декабря, два конкретных логотипа"
+          },
+          {
+            "url": "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16",
+            "evidence": "Сопоставимое описание двух футболок"
+          },
+          {
+            "url": "https://tvgram.ru/lider/23377",
+            "evidence": "Датированная тематическая публикация об оригинальном бренде"
+          },
+          {
+            "url": "https://feelosophy.ru/clothes/t-shirts",
+            "evidence": "Официальный магазин подтвердил наличие футболки Мистер Грязнулька; розовая пара подтверждена отдельно редакционными источниками."
+          }
+        ],
+        "evidenceStatus": "corroborated_editorial_not_original_listing",
+        "visualProposal": null,
+        "mediaReady": false,
+        "releaseGate": "Independent source and quality gate required. Any card relying on an unverified primary scene must be held; no substitute filler."
+      },
+      "payloadDigest": "9a15c0cf7bda36582e4fcf8c455ec5618f623335521e1d31f3a2147b3450aade",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "independentEvidenceStatus": "corroborated_editorial_not_original_listing",
+      "reviewReason": "Moskvich Mag Dec16 explicitly documents two Freelosophy shirts and pink Vanish logo. The question is about the packaging parody only, not misogynistic premise. Tier4 typed reasonable; official listing of pink item not personally verified, no screenshot/media claimed.",
+      "rewriteSuggestion": null,
+      "cohortEligible": true,
+      "releaseEligible": true
+    },
+    {
+      "id": "quiz:1:5",
+      "cohort": "Из русской ленты: ноябрь–декабрь 2026",
+      "payload": {
+        "tier": 5,
+        "prompt": "Человек вернулся в Minecraft спустя 13 лет, а скучную запись шахты превратил в мемный трек «Я копаю». Под каким самоироничным псевдонимом он выступает?",
+        "format": "typed",
+        "answer": "так себе чел",
+        "correct": "так себе чел",
+        "choices": [],
+        "aliases": [
+          "так себе чел",
+          "таксебечел"
+        ],
+        "explanation": "В ноябрьском объяснении автор рассказал: на записи десять минут добывал камень, ускорил этот отрезок и специально сочинил песню.",
+        "sourceDate": "2026-11-24",
+        "sources": [
+          {
+            "url": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+            "evidence": "Метаданные и текст собственного объяснения автора; оригинальное видео и музыка не скачивались Дата публикации 24 ноября."
+          },
+          {
+            "url": "https://media.halvacard.ru/entertainment/ia-kopaiu-mem",
+            "evidence": "Декабрьский редакционный разбор той же истории"
+          }
+        ],
+        "evidenceStatus": "creator_transcript_mirror_plus_editorial",
+        "visualProposal": null,
+        "mediaReady": false,
+        "releaseGate": "Independent source and quality gate required. Any card relying on an unverified primary scene must be held; no substitute filler."
+      },
+      "payloadDigest": "66f6ffb202990311f844bb08f61ef2a4a094652bfa20630c4438448024855e1a",
+      "scores": {
+        "reaction": 8,
+        "category": 9,
+        "originality": 8,
+        "relevance": 9,
+        "naturalness": 8,
+        "clarity": 9,
+        "replay": 8
+      },
+      "weightedScore": 8.45,
+      "decision": "pass",
+      "hardStop": null,
+      "independentEvidenceStatus": "creator_transcript_mirror_plus_editorial",
+      "reviewReason": "TTAnon 24 Nov creator transcript gives exact alias, Minecraft return after 13 years, ten-minute footage accelerated and song origin. Halva Dec15 corroborates. Textual metadata only, no music playback.",
+      "rewriteSuggestion": null,
+      "cohortEligible": true,
+      "releaseEligible": true
+    }
+  ],
+  "choiceFallbacks": {
+    "4": [
+      "Ariel",
+      "Vanish",
+      "Persil",
+      "Udalix"
+    ],
+    "5": [
+      "Мукка",
+      "Валера Мушкет",
+      "так себе чел",
+      "Дайте танк (!)"
+    ]
+  },
+  "runtimeRows": [
+    {
+      "tier": 1,
+      "q": {
+        "prompt": "В конце ноября в рилсах вместо мотивационных цитат качалась уставшая игрушка Kuchenland. Кто так и не дождался отпуска?",
+        "explanation": "Качающаяся фигурка зайца стала образом ноябрьской усталости. Уже в декабре обсуждали похожих овечку и пингвина.",
+        "aliases": [
+          "заяц",
+          "кролик"
+        ],
+        "choices": [
+          "Заяц",
+          "Сова",
+          "Панда",
+          "Енот"
+        ],
+        "correct": 0,
+        "reference": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+        "source": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+        "typed": false
+      }
+    },
+    {
+      "tier": 2,
+      "q": {
+        "prompt": "Ярославский пианист в длинной мантии собрал в декабре комментарии про фэнтези. В какой кинотрилогии ему нашли бы работу без собеседования?",
+        "explanation": "В роликах Владимира Вишневского зрители увидели сходство с эльфами из мира Толкина; сам музыкант объяснял выбор одежды удобством.",
+        "aliases": [
+          "властелин колец",
+          "lord of the rings"
+        ],
+        "choices": [
+          "Властелин колец",
+          "Пираты Карибского моря",
+          "Матрица",
+          "Голодные игры"
+        ],
+        "correct": 0,
+        "reference": "https://76.ru/text/gorod/2026/12/15/76831763/",
+        "source": "https://76.ru/text/gorod/2026/12/15/76831763/",
+        "typed": false
+      }
+    },
+    {
+      "tier": 3,
+      "q": {
+        "prompt": "Кадр: парень с пустым кошельком. Сверху «Купил подарки». Какая вторая подпись сделает из него альтернативный мем, а не продолжение первой шутки?",
+        "explanation": "В декабре один видеоряд стали сопровождать несколькими самостоятельными подписями. Здесь обе ситуации обыгрывают пустой кошелёк, а остальные варианты лишь продолжают историю о подарках. Пример придуман для игры, не цитата из ролика.",
+        "aliases": [
+          "оплатил коммуналку",
+          "оплата жкх",
+          "коммуналка"
+        ],
+        "choices": [
+          "Оплатил коммуналку",
+          "Зато подарки красивые",
+          "Теперь до зарплаты без денег",
+          "Осталась одна мелочь"
+        ],
+        "correct": 0,
+        "reference": "https://www.tikwm.com/video/7720239873373900084.html",
+        "source": "https://www.tikwm.com/video/7720239873373900084.html",
+        "typed": false
+      }
+    },
+    {
+      "tier": 4,
+      "q": {
+        "prompt": "Декабрьские футболки про грязнулек обыграли две упаковки бытовой химии: лысого мистера и розовую. Назови розовый бренд.",
+        "explanation": "Мерч обыграл упаковки Mr. Proper и Vanish; вопрос про рекламную стилизацию, не оценку людей.",
+        "aliases": [
+          "vanish",
+          "ваниш"
+        ],
+        "choices": [
+          "Ariel",
+          "Vanish",
+          "Persil",
+          "Udalix"
+        ],
+        "correct": 1,
+        "reference": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+        "source": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+        "typed": true
+      }
+    },
+    {
+      "tier": 5,
+      "q": {
+        "prompt": "Человек вернулся в Minecraft спустя 13 лет, а скучную запись шахты превратил в мемный трек «Я копаю». Под каким самоироничным псевдонимом он выступает?",
+        "explanation": "В ноябрьском объяснении автор рассказал: на записи десять минут добывал камень, ускорил этот отрезок и специально сочинил песню.",
+        "aliases": [
+          "так себе чел",
+          "таксебечел"
+        ],
+        "choices": [
+          "Мукка",
+          "Валера Мушкет",
+          "так себе чел",
+          "Дайте танк (!)"
+        ],
+        "correct": 2,
+        "reference": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+        "source": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+        "typed": true
+      }
+    }
+  ],
+  "status": "candidate not deployed"
+}

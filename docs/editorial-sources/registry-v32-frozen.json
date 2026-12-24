@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "radarhit-humor",
+      "name": "RadarHit",
+      "sourceType": "trend_sample",
+      "role": "Поиск оригинальных роликов и формата шутки",
+      "coverage": "Собственная скользящая 7-дневная выборка юмористических клипов РФ и СНГ",
+      "entryUrl": "https://radarhit.com/trends/humor/russia",
+      "allowedPages": [
+        "https://radarhit.com/trends/humor/russia"
+      ],
+      "caveats": "Наблюдаемая выборка сервиса, не национальный рейтинг; по описанию нельзя утверждать просмотр или развязку. Метрики автора — не число жителей РФ.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "trendys-entertainment",
+      "name": "Trendys — юмор",
+      "sourceType": "trend_sample",
+      "role": "Искать сюжетные механики и паттерны подачи",
+      "coverage": "Витрина 32 роликов на дату проверки; AI-разборы формата",
+      "entryUrl": "https://trendys.io/catalog/entertainment",
+      "allowedPages": [
+        "https://trendys.io/catalog/entertainment"
+      ],
+      "caveats": "Витрина и машинная классификация не показывают всю платформу. Без оригинала не подтверждать сюжет.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "trendys-week",
+      "name": "Trendys — неделя",
+      "sourceType": "trend_sample",
+      "role": "Исторические недельные снимки и повторяемые форматы",
+      "coverage": "Датированная недельная выборка по всем нишам каталога, не только юмору",
+      "entryUrl": "https://trendys.io/trendy-nedeli",
+      "allowedPages": [
+        "https://trendys.io/trendy-nedeli"
+      ],
+      "caveats": "Рейтинг только из собственной витрины; не свежий национальный чарт. Дата обновляемого URL изменится, хранить конкретный период.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "memolodjiya",
+      "name": "Мемолоджия / Telemoon",
+      "sourceType": "curator",
+      "role": "Новые мемные названия для независимого поиска",
+      "coverage": "Кураторский Telegram и датированный вторичный архив",
+      "entryUrl": "https://t.me/s/memolodjiya",
+      "allowedPages": [
+        "https://t.me/s/memolodjiya",
+        "https://t.me/memolodjiya/",
+        "https://telemoon.app/channel/memolodjiya/posts"
+      ],
+      "caveats": "Число реакций канала и слова автора не подтверждают популярность в TikTok; клипы не просмотрены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "channel_post_metrics"
+      ]
+    },
+    {
+      "id": "memepedia",
+      "name": "Memepedia",
+      "sourceType": "meme_context",
+      "role": "Происхождение, описание, дата публикации и ссылки",
+      "coverage": "Редакционные статьи о мемах, отдельные обзоры",
+      "entryUrl": "https://memepedia.world/",
+      "allowedPages": [
+        "https://memepedia.world/"
+      ],
+      "caveats": "Дата статьи не равна дате возникновения тренда. Фото/трек/ролик не становятся свободными от публикации.",
+      "rights": "per_asset_license_required",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "medialogia-2026",
+      "name": "Медиалогия",
+      "sourceType": "primary_ranking",
+      "role": "Проверять узнаваемость годовых ориентиров",
+      "coverage": "Русскоязычные сообщения исследованных соцмедиа, форумов и блогов; период 01.01–12.12.2026",
+      "entryUrl": "https://www.mlg.ru/ratings/research/15270/",
+      "allowedPages": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://www.mlg.ru/ratings/research/15251/"
+      ],
+      "caveats": "Не лента текущего дня, не уникальные пользователи, не просмотры TikTok. Указать период, поставщика и единицу измерения.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "russian_social_messages"
+      ]
+    },
+    {
+      "id": "brandanalytics-q3",
+      "name": "Brand Analytics",
+      "sourceType": "primary_ranking",
+      "role": "Исторический контекст и сопоставление годового рейтинга",
+      "coverage": "35 мемов по упоминаниям в исследованном русскоязычном корпусе 01.07–30.09.2026",
+      "entryUrl": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "allowedPages": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026"
+      ],
+      "caveats": "Рейтинг только корпуса и квартала, не просмотры/уникальные люди, не все мемы и не свежий декабрь.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "russian_social_messages"
+      ]
+    },
+    {
+      "id": "yandex-search-2026",
+      "name": "Яндекс — поисковые интересы",
+      "sourceType": "search_ranking",
+      "role": "Проверять поисковый интерес, отдельно от соцсетей",
+      "coverage": "Годовой проект по поисковым интересам; конкретный показатель требует проверки доступного раздела",
+      "entryUrl": "https://ya.ru/project/search-2026",
+      "allowedPages": [
+        "https://ya.ru/project/search-2026"
+      ],
+      "caveats": "В текущем просмотре текст отчёта недоступен. Не выводить TikTok/Reels просмотры из поисковых данных.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": [
+        "search_growth"
+      ]
+    },
+    {
+      "id": "tiktok-creative",
+      "name": "TikTok Creative Center",
+      "sourceType": "trend_sample",
+      "role": "Официальная discovery при реально доступной географии",
+      "coverage": "Регион и период только по видимому фильтру интерфейса",
+      "entryUrl": "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag",
+      "allowedPages": [
+        "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag"
+      ],
+      "caveats": "В исходном обзоре доступность RF не доказана. Не выдавать другую страну за РФ, не подставлять рейтинг по памяти.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "m24-news",
+      "name": "Москва 24",
+      "sourceType": "news_context",
+      "role": "Проверить фактическую завязку конкретного события",
+      "coverage": "Датированное описание новогоднего фестиваля в Химках",
+      "entryUrl": "https://www.m24.ru/videos/22122026/978610",
+      "allowedPages": [
+        "https://www.m24.ru/videos/22122026/978610"
+      ],
+      "caveats": "Описание прочитано, сам клип и музыка не воспроизводились. Нет данных о числе просмотров; права на видео не предоставлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "sibrowser",
+      "name": "SIBrowser",
+      "sourceType": "community_catalog",
+      "role": "Изучать категории, формат и длину пакетов",
+      "coverage": "Публичные метаданные пользовательских пакетов, сортировка по дате/скачиваниям",
+      "entryUrl": "https://www.sibrowser.ru/",
+      "allowedPages": [
+        "https://www.sibrowser.ru/"
+      ],
+      "caveats": "Скачивания каталога не лицензия и не подтверждение качества. Не загружать .siq/медиа и не копировать карточки.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "koval-official",
+      "name": "Дима Коваль — официальный шоу-ориентир",
+      "sourceType": "official_show",
+      "role": "Найти точный официальный выпуск и формат шоу",
+      "coverage": "Официальный сайт подтверждает существование шоу; карточка выпуска 19.12 проверяется отдельно",
+      "entryUrl": "https://etokoval.ru/",
+      "allowedPages": [
+        "https://etokoval.ru/",
+        "https://www.youtube.com/watch?v=Ie2wlwuC0_g",
+        "https://t.me/s/etozhekoval"
+      ],
+      "caveats": "Текст полного YouTube-выпуска недоступен в текущем просмотре. Не приписывать конкретные вопросы/таймкоды.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "toz-rules",
+      "name": "TOZ",
+      "sourceType": "mechanic_reference",
+      "role": "Сравнение социальных механик и лаконичной структуры",
+      "coverage": "Официальные правила Кто скорее всего, легкий/взрослый режим",
+      "entryUrl": "https://toz-app.com/ru/games/most-likely-to",
+      "allowedPages": [
+        "https://toz-app.com/ru/games/",
+        "https://toz-app.com/ru/blog/party-games/"
+      ],
+      "caveats": "Не копировать примеры, платную/бесплатную базу, объявления, не переносить алкогольные штрафы. Популярность автора не независимый отзыв.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "jackbox-quiplash",
+      "name": "Jackbox — Quiplash",
+      "sourceType": "mechanic_reference",
+      "role": "Социальная импровизация и анонимный выбор ответа",
+      "coverage": "Официальное описание механики дуэли шуток",
+      "entryUrl": "https://www.jackboxgames.com/games/quiplash",
+      "allowedPages": [
+        "https://www.jackboxgames.com/games/",
+        "https://www.jackboxgames.com/page/party-games/"
+      ],
+      "caveats": "Не копировать приведенные карточки, тексты, изображения или целую игру. Официальное описание не отзыв.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "slovomut-rules",
+      "name": "Шлакоблокунь / словомут",
+      "sourceType": "mechanic_reference",
+      "role": "Форма визуальной склейки слов и критерии однозначности",
+      "coverage": "Публичные правила, иллюстрации и текст уровня под отдельными правами",
+      "entryUrl": "https://slovomut.ru/pravila",
+      "allowedPages": [
+        "https://slovomut.ru/pravila"
+      ],
+      "caveats": "Использовать свои ребусы, не выгружать чужой банк. Реальный оригинал и производная иллюстрация различаются.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "ekivoki",
+      "name": "Экивоки",
+      "sourceType": "mechanic_reference",
+      "role": "Словесные и жестовые ограничения, динамика хода",
+      "coverage": "Официальный издатель и правила конкретных игр",
+      "entryUrl": "https://ekivoki.games/",
+      "allowedPages": [
+        "https://ekivoki.games/"
+      ],
+      "caveats": "Не переносить готовые карточки. Сравнение формы, не количественный независимый рейтинг.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "commons-file",
+      "name": "Wikimedia Commons",
+      "sourceType": "media_library",
+      "role": "Проверка прав и фактического файла для оригинального визуального задания",
+      "coverage": "Только конкретная страница файла, источник, лицензия и скачиваемые байты при разрешении",
+      "entryUrl": "https://commons.wikimedia.org/",
+      "allowedPages": [
+        "https://commons.wikimedia.org/"
+      ],
+      "caveats": "Лицензия проекта не общая для всех файлов. Указывать автора, точную лицензию, URL, проверять совместимость и файл. Не использовать protected music.",
+      "rights": "per_asset_license_required",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    }
+  ]
+}

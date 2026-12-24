@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-24",
+  "briefs": [
+    {
+      "id": "radarhit-week-24dec",
+      "sourceId": "radarhit-humor",
+      "sourceUrl": "https://radarhit.com/trends/humor/russia",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "research",
+      "claim": {
+        "kind": "metric",
+        "statement": "В выборке RadarHit за скользящие семь дней указано 1559 роликов; витрина выделяет 30 из них.",
+        "scope": "provider_sample",
+        "periodStart": "2026-12-18",
+        "periodEnd": "2026-12-24",
+        "metric": {
+          "name": "размер выборки",
+          "value": 1559,
+          "unit": "count",
+          "population": "ролики собственной базы RadarHit, ниша юмор и скетчи",
+          "region": "Россия и страны СНГ в обозначении сервиса"
+        }
+      },
+      "freshness": {
+        "bucket": "7d",
+        "basis": "metric_period"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Заголовок и текст методики, строки 1–3, обновлено 24.12 17:51 МСК",
+        "summary": "Страница сообщает размер своей базы и отбор вершины рейтинга. Начало 18 декабря — календарная интерпретация 7 дней, а не точная граница часов. Оригинальные клипы не открывались.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Сначала получить разрешённый оригинальный контекст интересующего скетча; выбирать игровой принцип паузы/визуальной загадки, не копировать реплики и музыкальную дорожку.",
+      "blockedReason": null
+    },
+    {
+      "id": "trendys-humor-snapshot",
+      "sourceId": "trendys-entertainment",
+      "sourceUrl": "https://trendys.io/catalog/entertainment",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": "2026-12-23",
+      "eventOn": null,
+      "status": "verified",
+      "format": "research",
+      "claim": {
+        "kind": "metric",
+        "statement": "В витрине юмора Trendys 23 декабря представлено 32 ролика; AI-классификатор отнёс 12 к формату говорящей головы.",
+        "scope": "provider_sample",
+        "periodStart": "2026-12-23",
+        "periodEnd": "2026-12-23",
+        "metric": {
+          "name": "число карточек витрины",
+          "value": 32,
+          "unit": "count",
+          "population": "видимые ролики витрины юмора, не вся сеть",
+          "region": "география витрины отдельно не заявлена"
+        }
+      },
+      "freshness": {
+        "bucket": "reference",
+        "basis": "reference"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Описание витрины 17–22, пояснение AI-анализа 53–57",
+        "summary": "Это дата обновления каталога и размер витрины, не длительность наблюдения всех роликов. Классификация формата принадлежит сервису.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Использовать контраст бытовой нелепости и статуса как общую механику; придумать свои ситуации. Не считать AI-пересказ досмотренным клипом.",
+      "blockedReason": null
+    },
+    {
+      "id": "trendys-week-14-20",
+      "sourceId": "trendys-week",
+      "sourceUrl": "https://trendys.io/trendy-nedeli",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "research",
+      "claim": {
+        "kind": "metric",
+        "statement": "Фиксированный снимок Trendys за 14–20 декабря включает 32 опубликованных ролика каталога; отображается верхняя двадцатка.",
+        "scope": "provider_sample",
+        "periodStart": "2026-12-14",
+        "periodEnd": "2026-12-20",
+        "metric": {
+          "name": "размер недельной выборки",
+          "value": 32,
+          "unit": "count",
+          "population": "ролики из всех ниш каталога Trendys",
+          "region": "география не раскрыта на странице"
+        }
+      },
+      "freshness": {
+        "bucket": "30d",
+        "basis": "metric_period"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Методика снимка 14–20 декабря, строки 14–23; сбор 21 декабря",
+        "summary": "Перечислен конкретный интервал публикаций; снимок не пересчитывается. Нельзя считать общей статистикой TikTok.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Сравнить форматы разных недель; обновить игровой контекст только после проверки оригинала.",
+      "blockedReason": null
+    },
+    {
+      "id": "gazyava-dec-context",
+      "sourceId": "memepedia",
+      "sourceUrl": "https://memepedia.world/gazyava/",
+      "checkedOn": "2026-12-24",
+      "publishedOn": "2026-12-19",
+      "updatedOn": "2026-12-23",
+      "eventOn": null,
+      "status": "verified",
+      "format": "quiz_fact",
+      "claim": {
+        "kind": "context_fact",
+        "statement": "Статья Memepedia связывает свежий декабрьский сленговый мем о газировке с сельскими образами, питбайками и перекусами.",
+        "scope": "source_context",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "7d",
+        "basis": "publication"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Статья опубликована 19.12, обновлена 23.12, абзацы происхождения 38–46",
+        "summary": "Из текста подтверждается смысл и культурный контекст. Не воспроизводились песня, пародия, клипы или изображения.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Написать новую короткую текстовую загадку по контексту после независимой проверки ответа; не использовать музыкальный фрагмент, кадры сериалов или текст песни.",
+      "blockedReason": null
+    },
+    {
+      "id": "medialogia-67-year",
+      "sourceId": "medialogia-2026",
+      "sourceUrl": "https://www.mlg.ru/ratings/research/15270/",
+      "checkedOn": "2026-12-24",
+      "publishedOn": "2026-12-14",
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "research",
+      "claim": {
+        "kind": "metric",
+        "statement": "В годовом исследовании Медиалогии 6–7 занял первое место по числу сообщений; указано около 2,1 миллиона.",
+        "scope": "russian_social_messages",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-12-12",
+        "metric": {
+          "name": "сообщения о 6–7",
+          "value": 2100000,
+          "unit": "messages",
+          "population": "русскоязычные сообщения исследованных платформ, форумов и блогов",
+          "region": "русскоязычный соцмедийный корпус, не геолокация пользователей"
+        }
+      },
+      "freshness": {
+        "bucket": "year",
+        "basis": "metric_period"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Таблица 85; методика и даты 131–138",
+        "summary": "Результат опубликован 14 декабря и относится к 1 января–12 декабря, число округлено в самом рейтинге. Это не число людей или просмотров.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Использовать как ориентир годовой узнаваемости, не выдавать за свежую неделю; выбрать небанальный самостоятельный контекст.",
+      "blockedReason": null
+    },
+    {
+      "id": "brandanalytics-q3-context",
+      "sourceId": "brandanalytics-q3",
+      "sourceUrl": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "research",
+      "claim": {
+        "kind": "metric",
+        "statement": "В рейтинге Brand Analytics за третий квартал первое место занимал сюжет разговора тигра и собаки.",
+        "scope": "russian_social_messages",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "metric": {
+          "name": "позиция в рейтинге",
+          "value": 1,
+          "unit": "rank",
+          "population": "35 заметных мемов исследованного корпуса русскоязычных соцмедиа",
+          "region": "русскоязычный корпус"
+        }
+      },
+      "freshness": {
+        "bucket": "reference",
+        "basis": "reference"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Период/единица 86; первый сюжет 88–92; методика 401–405",
+        "summary": "Отмечено возвращение мема в августе. Рейтинг не исчерпывает все мемы квартала и не измеряет просмотры или уникальных людей.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Архивная тема для осмысленного социального задания; исключить из свежей недели, без заимствования исходной фотографии.",
+      "blockedReason": null
+    },
+    {
+      "id": "m24-tree-fact",
+      "sourceId": "m24-news",
+      "sourceUrl": "https://www.m24.ru/videos/22122026/978610",
+      "checkedOn": "2026-12-24",
+      "publishedOn": "2026-12-22",
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "quiz_fact",
+      "claim": {
+        "kind": "context_fact",
+        "statement": "Москва 24 описывает праздничный фестиваль в Химках, где один артист в костюме ёлки выделился отдельным танцем.",
+        "scope": "source_context",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "7d",
+        "basis": "publication"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Заголовок публикации от 22.12; текст под плеером 286–288",
+        "summary": "Из доступного текста подтверждаются город, костюм и отдельное выступление. Не просмотрен видеоряд, не прослушана дорожка; объём популярности не измерен.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Подготовить оригинальную короткую текстовую загадку с проверяемым ответом; видео и музыка исключены до конкретного разрешения.",
+      "blockedReason": null
+    },
+    {
+      "id": "toz-social-mechanics",
+      "sourceId": "toz-rules",
+      "sourceUrl": "https://toz-app.com/ru/games/most-likely-to",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "mechanic_reference",
+      "claim": {
+        "kind": "mechanic",
+        "statement": "В официальных правилах TOZ участники выбирают друга, подходящего к зачитанной ситуации; предусмотрены разные уровни откровенности.",
+        "scope": "published_rules",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "reference",
+        "basis": "reference"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Правила и контексты 111–133",
+        "summary": "Описание механики прочитано, карточки/примеры не заимствуются. Вариант с напитками не переносится.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Писать конкретные оригинальные бытовые ситуации для голосования, затем давать добровольное обсуждение. Уровень 18+ отдельный по согласию; никаких наказаний алкоголем.",
+      "blockedReason": null
+    },
+    {
+      "id": "jackbox-social-mechanics",
+      "sourceId": "jackbox-quiplash",
+      "sourceUrl": "https://www.jackboxgames.com/games/quiplash",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "verified",
+      "format": "mechanic_reference",
+      "claim": {
+        "kind": "mechanic",
+        "statement": "Официально Quiplash предлагает участникам самостоятельно сочинять короткие ответы, после чего другие игроки выбирают победителя пары.",
+        "scope": "published_rules",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "reference",
+        "basis": "reference"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Раздел About the Game, 23–30",
+        "summary": "Подтверждена общая механика авторских ответов и голосования; конкретные примеры не копировались.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Использовать самостоятельный панчлайн игроков в мем-баттле/импровизации, составлять новые завязки и не копировать чужое оформление.",
+      "blockedReason": null
+    },
+    {
+      "id": "memolodjiya-2711-lead",
+      "sourceId": "memolodjiya",
+      "sourceUrl": "https://telemoon.app/channel/memolodjiya/posts",
+      "checkedOn": "2026-12-24",
+      "publishedOn": "2026-12-24",
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "lead",
+      "format": "research",
+      "claim": {
+        "kind": "lead",
+        "statement": "Куратор 24 декабря описал возвращение шуточной реакции на находку золотого билета из фильма. Оригинальная сцена и распространение ещё не проверены.",
+        "scope": "unconfirmed_context",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "7d",
+        "basis": "publication"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Запись архива №2711, 24.12 08:09 UTC, строки 94–102",
+        "summary": "Датированное описание и реакция подписчиков видны в архиве. Ссылка ведёт на кураторский пост, а не на доказанный оригинал фильма. Нет проверки клипа или массовости.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": [
+          "https://t.me/memolodjiya/2711"
+        ]
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Найти допустимый первоисточник и независимо подтвердить контекст; пока не писать готовый фактический вопрос или мультимедиа.",
+      "blockedReason": "Нужны первоисточник и независимая проверка конкретной сцены; описание куратора не равно просмотру видео."
+    },
+    {
+      "id": "sibrowser-pack-hold",
+      "sourceId": "sibrowser",
+      "sourceUrl": "https://www.sibrowser.ru/",
+      "checkedOn": "2026-12-24",
+      "publishedOn": "2026-12-23",
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "hold",
+      "format": "media_real",
+      "claim": {
+        "kind": "metadata_fact",
+        "statement": "В метаданных каталога есть пользовательский пакет от 23 декабря с несколькими визуальными форматами и тематическими раундами.",
+        "scope": "source_metadata",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "7d",
+        "basis": "publication"
+      },
+      "evidence": {
+        "access": "source_text",
+        "locator": "Список новых пакетов, 27–53",
+        "summary": "Доступны метаданные раундов и доли форматов; пакет .siq не загружался, конкретные вопросы/медиа не прочитаны.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "video",
+        "use": "none",
+        "rights": "unverified",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "unknown"
+      },
+      "plan": "Использовать метаданные исключительно как ориентир структуры. Не импортировать пакет или его клипы.",
+      "blockedReason": "Нет разрешения автора или подтверждённых прав на составляющие медиа/банк; не готов даже как мультимедийный прототип."
+    },
+    {
+      "id": "koval-episode-hold",
+      "sourceId": "koval-official",
+      "sourceUrl": "https://www.youtube.com/watch?v=Ie2wlwuC0_g",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "hold",
+      "format": "quiz_fact",
+      "claim": {
+        "kind": "metadata_fact",
+        "statement": "Доступное название карточки выпуска указывает на шоу Свояк и участников; полный набор вопросов и ход выпуска не проверены.",
+        "scope": "source_metadata",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "unknown",
+        "basis": "unknown"
+      },
+      "evidence": {
+        "access": "metadata",
+        "locator": "Заголовок страницы YouTube; текущий текст открытия ограничен формой аккаунта",
+        "summary": "В предыдущем исследовании дата выпуска указана 19.12, здесь доступен только заголовок. Официальный сайт подтверждает существование шоу, не конкретные вопросы.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": [
+          "https://etokoval.ru/"
+        ]
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Найти доступный первичный текст или допустимый просмотр; изучать механику и ритм, не копировать вопрос, ответы или видео.",
+      "blockedReason": "Нет доступа к полному выпуску/транскрипту. Нельзя приписывать выпуску конкретные вопросы, модификаторы или таймкоды."
+    },
+    {
+      "id": "yandex-search-lead",
+      "sourceId": "yandex-search-2026",
+      "sourceUrl": "https://ya.ru/project/search-2026",
+      "checkedOn": "2026-12-24",
+      "publishedOn": null,
+      "updatedOn": null,
+      "eventOn": null,
+      "status": "lead",
+      "format": "research",
+      "claim": {
+        "kind": "lead",
+        "statement": "Яндекс публикует проект поисковых интересов 2026 года; конкретные ряды и значения на текущей странице в виде текста не получены.",
+        "scope": "unconfirmed_context",
+        "periodStart": null,
+        "periodEnd": null,
+        "metric": null
+      },
+      "freshness": {
+        "bucket": "unknown",
+        "basis": "unknown"
+      },
+      "evidence": {
+        "access": "metadata",
+        "locator": "Титул страницы, открытие показало изображения без читаемой статистики",
+        "summary": "Поисковый интерес потенциально помогает сверить узнаваемость, но здесь числовые данные не извлечены.",
+        "originalMediaSeen": false,
+        "originalUrl": null,
+        "corroboratingUrls": []
+      },
+      "media": {
+        "kind": "none",
+        "use": "text_only",
+        "rights": "not_applicable",
+        "assetVerified": false,
+        "rightsUrl": null,
+        "rightsEvidence": null,
+        "libraryRef": null,
+        "assetSha256": null,
+        "musicPresence": "none"
+      },
+      "plan": "Вручную открыть доступный раздел проекта и фиксировать именно поисковый показатель, если найден; не делать выводы о просмотрах Reels.",
+      "blockedReason": "Нет читаемого конкретного показателя и его методики в текущем открытии."
+    }
+  ]
+}

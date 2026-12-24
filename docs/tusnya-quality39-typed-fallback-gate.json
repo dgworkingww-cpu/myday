@@ -1,0 +1,60 @@
+[
+  {
+    "id": "quiz:1:4",
+    "originalPayloadDigest": "9a15c0cf7bda36582e4fcf8c455ec5618f623335521e1d31f3a2147b3450aade",
+    "approvedPrompt": "Декабрьские футболки про грязнулек обыграли две упаковки бытовой химии: лысого мистера и розовую. Назови розовый бренд.",
+    "approvedAnswer": "Vanish",
+    "choices": [
+      "Ariel",
+      "Vanish",
+      "Persil",
+      "Udalix"
+    ],
+    "correctIndex": 1,
+    "format": "typed",
+    "typedDefaultPreserved": true,
+    "fallbackOnlyOnExplicitWrittenOptOut": true,
+    "exactAmendedPayloadDigest": "4110e3bea3a64865e01efe176b880054032155b5f5110c9a3b59bcafe1ab7b74",
+    "decision": "pass",
+    "hardStop": null,
+    "weightedScore": 8.45,
+    "fallbackReviewReason": "All options genuine laundry/stain-removal brands. The precise Freelosophy pink-logo merchandise report names Vanish, so branding question has a single correct answer even though product packaging may vary. No distractor is a synonym. Typed default preserved.",
+    "sources": [
+      "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+      "https://udalix.com/pyatnokarandash",
+      "https://www.vanish.ru/produkciya/usiliteli-stirki/gel-multisila-cvetnoy/"
+    ],
+    "checkedDate": "2026-12-24",
+    "mediaScope": "text metadata only, no music playback or download"
+  },
+  {
+    "id": "quiz:1:5",
+    "originalPayloadDigest": "66f6ffb202990311f844bb08f61ef2a4a094652bfa20630c4438448024855e1a",
+    "approvedPrompt": "Человек вернулся в Minecraft спустя 13 лет, а скучную запись шахты превратил в мемный трек «Я копаю». Под каким самоироничным псевдонимом он выступает?",
+    "approvedAnswer": "так себе чел",
+    "choices": [
+      "Мукка",
+      "Валера Мушкет",
+      "так себе чел",
+      "Дайте танк (!)"
+    ],
+    "correctIndex": 2,
+    "format": "typed",
+    "typedDefaultPreserved": true,
+    "fallbackOnlyOnExplicitWrittenOptOut": true,
+    "exactAmendedPayloadDigest": "ca373c1c40ffcec3d92626a019add1b94c3e63c22e023e2d3e6a294ff1837b92",
+    "decision": "pass",
+    "hardStop": null,
+    "weightedScore": 8.45,
+    "fallbackReviewReason": "All genuine artist/band names, plausibly associated with alternative Russian music. Valera Mushket is an especially plausible collaborator (other joint albums exist), but the specific recording and official creator explanation credit only так себе чел; no ambiguity about this song. Typed default preserved.",
+    "sources": [
+      "https://zvuk.com/track/187510506",
+      "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+      "https://zvuk.com/release/38351197",
+      "https://www.youtube.com/watch?v=zY7yvZcZIoE",
+      "https://live.mts.ru/lifestyle/news/daite-tank-gosti-studii-mts-live"
+    ],
+    "checkedDate": "2026-12-24",
+    "mediaScope": "text metadata only, no music playback or download"
+  }
+]

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "radarhit-humor",
+      "name": "RadarHit",
+      "sourceType": "trend_sample",
+      "role": "Поиск оригинальных роликов и формата шутки",
+      "coverage": "Собственная скользящая 7-дневная выборка юмористических клипов РФ и СНГ",
+      "entryUrl": "https://radarhit.com/trends/humor/russia",
+      "allowedPages": [
+        "https://radarhit.com/trends/humor/russia"
+      ],
+      "caveats": "Наблюдаемая выборка сервиса, не национальный рейтинг; по описанию нельзя утверждать просмотр или развязку. Метрики автора — не число жителей РФ.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "trendys-entertainment",
+      "name": "Trendys — юмор",
+      "sourceType": "trend_sample",
+      "role": "Искать сюжетные механики и паттерны подачи",
+      "coverage": "Витрина 32 роликов на дату проверки; AI-разборы формата",
+      "entryUrl": "https://trendys.io/catalog/entertainment",
+      "allowedPages": [
+        "https://trendys.io/catalog/entertainment"
+      ],
+      "caveats": "Витрина и машинная классификация не показывают всю платформу. Без оригинала не подтверждать сюжет.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "trendys-week",
+      "name": "Trendys — неделя",
+      "sourceType": "trend_sample",
+      "role": "Исторические недельные снимки и повторяемые форматы",
+      "coverage": "Датированная недельная выборка по всем нишам каталога, не только юмору",
+      "entryUrl": "https://trendys.io/trendy-nedeli",
+      "allowedPages": [
+        "https://trendys.io/trendy-nedeli"
+      ],
+      "caveats": "Рейтинг только из собственной витрины; не свежий национальный чарт. Дата обновляемого URL изменится, хранить конкретный период.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "provider_sample"
+      ]
+    },
+    {
+      "id": "memolodjiya",
+      "name": "Мемолоджия / Telemoon",
+      "sourceType": "curator",
+      "role": "Новые мемные названия для независимого поиска",
+      "coverage": "Кураторский Telegram и датированный вторичный архив",
+      "entryUrl": "https://t.me/s/memolodjiya",
+      "allowedPages": [
+        "https://t.me/s/memolodjiya",
+        "https://t.me/memolodjiya/",
+        "https://telemoon.app/channel/memolodjiya/posts"
+      ],
+      "caveats": "Число реакций канала и слова автора не подтверждают популярность в TikTok; клипы не просмотрены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "channel_post_metrics"
+      ]
+    },
+    {
+      "id": "memepedia",
+      "name": "Memepedia",
+      "sourceType": "meme_context",
+      "role": "Происхождение, описание, дата публикации и ссылки",
+      "coverage": "Редакционные статьи о мемах, отдельные обзоры",
+      "entryUrl": "https://memepedia.world/",
+      "allowedPages": [
+        "https://memepedia.world/"
+      ],
+      "caveats": "Дата статьи не равна дате возникновения тренда. Фото/трек/ролик не становятся свободными от публикации.",
+      "rights": "per_asset_license_required",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "medialogia-2026",
+      "name": "Медиалогия",
+      "sourceType": "primary_ranking",
+      "role": "Проверять узнаваемость годовых ориентиров",
+      "coverage": "Русскоязычные сообщения исследованных соцмедиа, форумов и блогов; период 01.01–12.12.2026",
+      "entryUrl": "https://www.mlg.ru/ratings/research/15270/",
+      "allowedPages": [
+        "https://www.mlg.ru/ratings/research/15270/",
+        "https://www.mlg.ru/ratings/research/15251/"
+      ],
+      "caveats": "Не лента текущего дня, не уникальные пользователи, не просмотры TikTok. Указать период, поставщика и единицу измерения.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "russian_social_messages"
+      ]
+    },
+    {
+      "id": "brandanalytics-q3",
+      "name": "Brand Analytics",
+      "sourceType": "primary_ranking",
+      "role": "Исторический контекст и сопоставление годового рейтинга",
+      "coverage": "35 мемов по упоминаниям в исследованном русскоязычном корпусе 01.07–30.09.2026",
+      "entryUrl": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "allowedPages": [
+        "https://brandanalytics.ru/blog/top-memes-q3-2026"
+      ],
+      "caveats": "Рейтинг только корпуса и квартала, не просмотры/уникальные люди, не все мемы и не свежий декабрь.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": [
+        "russian_social_messages"
+      ]
+    },
+    {
+      "id": "yandex-search-2026",
+      "name": "Яндекс — поисковые интересы",
+      "sourceType": "search_ranking",
+      "role": "Проверять поисковый интерес, отдельно от соцсетей",
+      "coverage": "Годовой проект по поисковым интересам; конкретный показатель требует проверки доступного раздела",
+      "entryUrl": "https://ya.ru/project/search-2026",
+      "allowedPages": [
+        "https://ya.ru/project/search-2026"
+      ],
+      "caveats": "В текущем просмотре текст отчёта недоступен. Не выводить TikTok/Reels просмотры из поисковых данных.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": [
+        "search_growth"
+      ]
+    },
+    {
+      "id": "tiktok-creative",
+      "name": "TikTok Creative Center",
+      "sourceType": "trend_sample",
+      "role": "Официальная discovery при реально доступной географии",
+      "coverage": "Регион и период только по видимому фильтру интерфейса",
+      "entryUrl": "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag",
+      "allowedPages": [
+        "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag"
+      ],
+      "caveats": "В исходном обзоре доступность RF не доказана. Не выдавать другую страну за РФ, не подставлять рейтинг по памяти.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "m24-news",
+      "name": "Москва 24",
+      "sourceType": "news_context",
+      "role": "Проверить фактическую завязку конкретного события",
+      "coverage": "Датированное описание новогоднего фестиваля в Химках",
+      "entryUrl": "https://www.m24.ru/videos/22122026/978610",
+      "allowedPages": [
+        "https://www.m24.ru/videos/22122026/978610"
+      ],
+      "caveats": "Описание прочитано, сам клип и музыка не воспроизводились. Нет данных о числе просмотров; права на видео не предоставлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "sibrowser",
+      "name": "SIBrowser",
+      "sourceType": "community_catalog",
+      "role": "Изучать категории, формат и длину пакетов",
+      "coverage": "Публичные метаданные пользовательских пакетов, сортировка по дате/скачиваниям",
+      "entryUrl": "https://www.sibrowser.ru/",
+      "allowedPages": [
+        "https://www.sibrowser.ru/"
+      ],
+      "caveats": "Скачивания каталога не лицензия и не подтверждение качества. Не загружать .siq/медиа и не копировать карточки.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "koval-official",
+      "name": "Дима Коваль — официальный шоу-ориентир",
+      "sourceType": "official_show",
+      "role": "Найти точный официальный выпуск и формат шоу",
+      "coverage": "Официальный сайт подтверждает существование шоу; карточка выпуска 19.12 проверяется отдельно",
+      "entryUrl": "https://etokoval.ru/",
+      "allowedPages": [
+        "https://etokoval.ru/",
+        "https://www.youtube.com/watch?v=Ie2wlwuC0_g",
+        "https://t.me/s/etozhekoval"
+      ],
+      "caveats": "Текст полного YouTube-выпуска недоступен в текущем просмотре. Не приписывать конкретные вопросы/таймкоды.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "toz-rules",
+      "name": "TOZ",
+      "sourceType": "mechanic_reference",
+      "role": "Сравнение социальных механик и лаконичной структуры",
+      "coverage": "Официальные правила Кто скорее всего, легкий/взрослый режим",
+      "entryUrl": "https://toz-app.com/ru/games/most-likely-to",
+      "allowedPages": [
+        "https://toz-app.com/ru/games/",
+        "https://toz-app.com/ru/blog/party-games/"
+      ],
+      "caveats": "Не копировать примеры, платную/бесплатную базу, объявления, не переносить алкогольные штрафы. Популярность автора не независимый отзыв.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "jackbox-quiplash",
+      "name": "Jackbox — Quiplash",
+      "sourceType": "mechanic_reference",
+      "role": "Социальная импровизация и анонимный выбор ответа",
+      "coverage": "Официальное описание механики дуэли шуток",
+      "entryUrl": "https://www.jackboxgames.com/games/quiplash",
+      "allowedPages": [
+        "https://www.jackboxgames.com/games/",
+        "https://www.jackboxgames.com/page/party-games/"
+      ],
+      "caveats": "Не копировать приведенные карточки, тексты, изображения или целую игру. Официальное описание не отзыв.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "slovomut-rules",
+      "name": "Шлакоблокунь / словомут",
+      "sourceType": "mechanic_reference",
+      "role": "Форма визуальной склейки слов и критерии однозначности",
+      "coverage": "Публичные правила, иллюстрации и текст уровня под отдельными правами",
+      "entryUrl": "https://slovomut.ru/pravila",
+      "allowedPages": [
+        "https://slovomut.ru/pravila"
+      ],
+      "caveats": "Использовать свои ребусы, не выгружать чужой банк. Реальный оригинал и производная иллюстрация различаются.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "ekivoki",
+      "name": "Экивоки",
+      "sourceType": "mechanic_reference",
+      "role": "Словесные и жестовые ограничения, динамика хода",
+      "coverage": "Официальный издатель и правила конкретных игр",
+      "entryUrl": "https://ekivoki.games/",
+      "allowedPages": [
+        "https://ekivoki.games/"
+      ],
+      "caveats": "Не переносить готовые карточки. Сравнение формы, не количественный независимый рейтинг.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "commons-file",
+      "name": "Wikimedia Commons",
+      "sourceType": "media_library",
+      "role": "Проверка прав и фактического файла для оригинального визуального задания",
+      "coverage": "Только конкретная страница файла, источник, лицензия и скачиваемые байты при разрешении",
+      "entryUrl": "https://commons.wikimedia.org/",
+      "allowedPages": [
+        "https://commons.wikimedia.org/"
+      ],
+      "caveats": "Лицензия проекта не общая для всех файлов. Указывать автора, точную лицензию, URL, проверять совместимость и файл. Не использовать protected music.",
+      "rights": "per_asset_license_required",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-likeable",
+      "name": "Likeable — заяц",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Датированный текст описывает качающуюся игрушку-зайца Kuchenland как образ усталости ноября.",
+      "entryUrl": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+      "allowedPages": [
+        "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24"
+      ],
+      "caveats": "Не проверял первичный ролик, цифры просмотров и репрезентативность.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-tvgram",
+      "name": "TVGram / Медиа Россия",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало поста @mediarussia: текст про зайца Kuchenland и ноябрьскую усталость.",
+      "entryUrl": "https://tvgram.ru/mediarussia/11743",
+      "allowedPages": [
+        "https://tvgram.ru/mediarussia/11743"
+      ],
+      "caveats": "Зеркало, авторский оригинал/видео не просмотрен; не самостоятельное подтверждение метрик.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-76-lead",
+      "name": "76.ru — ссылка на региональный материал",
+      "sourceType": "news_context",
+      "role": "unavailable_lead",
+      "coverage": "Запрошенный точный URL недоступен инструменту; дата только из исходного контекста.",
+      "entryUrl": "https://76.ru/text/gorod/2026/12/15/76831763/",
+      "allowedPages": [
+        "https://76.ru/text/gorod/2026/12/15/76831763"
+      ],
+      "caveats": "Не подтверждает факт; альтернативный проверенный текст Likeable и Ярославль1 ниже.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-official",
+      "name": "Владимир Вишневский — официальный календарь",
+      "sourceType": "news_context",
+      "role": "identity_metadata",
+      "coverage": "Календарь указывает имя и реальные концертные выступления пианиста.",
+      "entryUrl": "https://vladimirvishnevskii.ru/concerts",
+      "allowedPages": [
+        "https://vladimirvishnevskii.ru/concerts"
+      ],
+      "caveats": "Не содержит подтверждения мема/сравнения с эльфами; только идентичность.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-likeable",
+      "name": "Likeable — пианист",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст называет Владимира Вишневского из Рыбинска, зрительское сравнение с эльфами «Властелина колец», интервью о выборе удобных длинных накидок.",
+      "entryUrl": "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15",
+      "allowedPages": [
+        "https://likeable.ru/news/24-letniy-pianist-iz-rybinska-stal-2026-12-15"
+      ],
+      "caveats": "Пересказ интервью, не просмотр оригинального видео.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-tikwm",
+      "name": "Tikwm — метаданные публикации @durmazon",
+      "sourceType": "curator",
+      "role": "mirror_metadata_lead",
+      "coverage": "Зеркало отображает хештеги альтернативы/мемов, дату, текстовые комментарии.",
+      "entryUrl": "https://www.tikwm.com/video/7720239873373900084.html",
+      "allowedPages": [
+        "https://www.tikwm.com/video/7720239873373900084.html"
+      ],
+      "caveats": "Не доверять метрикам/региону зеркала как независимой оценке, никакого скачивания или просмотра ролика.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-techora",
+      "name": "Techora — альтернативный текст",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст описывает добавление другой шутки в подписи к тому же видео и вариации формата.",
+      "entryUrl": "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21",
+      "allowedPages": [
+        "https://techora.ru/news/tiktokery-sdelali-a-b-testirovanie-memnym-2026-12-21"
+      ],
+      "caveats": "Не устанавливает первоавтора, охват или точный пример кошелька; пример игры оригинальный.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-alt-tvgram",
+      "name": "TVGram / Тренды моей ленты",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало @trendu описывает две разные шутки к одному изображению, обычную и альтернативную подписи.",
+      "entryUrl": "https://tvgram.ru/trendu/10733",
+      "allowedPages": [
+        "https://tvgram.ru/trendu/10733"
+      ],
+      "caveats": "Зеркало, оригинал и медиа не просмотрены; не подтверждение самостоятельных метрик.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-moskvich",
+      "name": "Москвич Mag — футболки",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Датированный текст прямо называет Freelosophy, пародии Mr. Proper и Vanish; женская версия розовая.",
+      "entryUrl": "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv/",
+      "allowedPages": [
+        "https://moskvichmag.ru/gorod/moskovskij-brend-vypustil-futbolki-s-memom-gryaznulka-v-stile-logotipov-populyarnyh-moyushhih-sredstv"
+      ],
+      "caveats": "Вопрос о логотипе, не утверждение о людях; права на фото/бренд не предоставлены.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-cleu",
+      "name": "Cleu — футболки",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст подтверждает оба логотипа и розовый Vanish.",
+      "entryUrl": "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16",
+      "allowedPages": [
+        "https://cleu.ru/news/moskovskiy-brend-vypustil-futbolki-gryaznulka-v-2026-12-16"
+      ],
+      "caveats": "Возможный редакционный пересказ, не независимый охват; без использования изображений.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-tvgram",
+      "name": "TVGram / @lider",
+      "sourceType": "curator",
+      "role": "corroborating_lead",
+      "coverage": "Зеркало поста @lider описывает марку Feelosophy и две расцветки с Mr. Proper.",
+      "entryUrl": "https://tvgram.ru/lider/23377",
+      "allowedPages": [
+        "https://tvgram.ru/lider/23377"
+      ],
+      "caveats": "Текст не называет Vanish, фото не проверены; не самостоятельное доказательство ответа.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-merch-store",
+      "name": "Feelosophy — каталог футболок",
+      "sourceType": "news_context",
+      "role": "listing_lead",
+      "coverage": "Открылась витрина магазина; поиск по тексту «Грязнулька» не показал совпадения.",
+      "entryUrl": "https://feelosophy.ru/clothes/t-shirts",
+      "allowedPages": [
+        "https://feelosophy.ru/clothes/t-shirts"
+      ],
+      "caveats": "Не подтверждает наличие, ассортимент или розовый лот; ответ основан на датированных статьях.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-ttanon",
+      "name": "TTAnon — зеркало @tak.sebe.chel.official",
+      "sourceType": "curator",
+      "role": "mirror_transcript_lead",
+      "coverage": "Зеркало показывает дату, аккаунт, транскрипт рассказа о возвращении в Minecraft через 13 лет и происхождении песни.",
+      "entryUrl": "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309",
+      "allowedPages": [
+        "https://ttanon.com/@tak.sebe.chel.official/video/7711727898461228309"
+      ],
+      "caveats": "Транскрипт зеркала не первичный доступ; не воспроизводили видео/музыку, не подтверждаем регион или просмотры.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "lead_only",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-halva",
+      "name": "Халва Медиа — история песни",
+      "sourceType": "news_context",
+      "role": "fact_context",
+      "coverage": "Текст прямо называет псевдоним «так себе чел», ролик о возвращении через 13 лет, десятиминутную шахту и ускорение с сочинением песни.",
+      "entryUrl": "https://media.halvacard.ru/entertainment/ia-kopaiu-mem",
+      "allowedPages": [
+        "https://media.halvacard.ru/entertainment/ia-kopaiu-mem"
+      ],
+      "caveats": "Только фактический текст, не прослушивали песню, не использовали цитаты текста/медиа и не подтверждаем числа просмотров.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-court-trendys",
+      "name": "Trendys — кликбейт про шарик",
+      "sourceType": "trend_sample",
+      "role": "inspiration_only",
+      "coverage": "Текст AI-разбора описывает шутку о серьёзной подаче мелкой кражи бесплатного шарика.",
+      "entryUrl": "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283",
+      "allowedPages": [
+        "https://trendys.io/catalog/entertainment/reaktsiya-na-absurdnye-zagolovki-smi-14283"
+      ],
+      "caveats": "Оригинальный TikTok не просматривали; это только источник вдохновения для вымышленного суда. Карточка не интегрирована в V32.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-kuchenland-cleu-extra",
+      "name": "Cleu — декабрьские игрушки",
+      "sourceType": "news_context",
+      "role": "supplemental_fact",
+      "coverage": "Текст подтверждает дополнительный факт объяснения: к зайцу присоединились пингвин и овечка.",
+      "entryUrl": "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08",
+      "allowedPages": [
+        "https://cleu.ru/news/vygorevshiy-zayats-i-bezzhiznennyy-pingvin-kuchenland-2026-12-08"
+      ],
+      "caveats": "Не просмотрены ролики; не заявляем охват.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-pianist-regional-extra",
+      "name": "Ярославль1 — региональный материал",
+      "sourceType": "news_context",
+      "role": "supplemental_fact",
+      "coverage": "Датированный региональный текст подтверждает Рыбинск, имя, сравнение с эльфами «Властелина колец» и интервью о нарядах.",
+      "entryUrl": "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974/",
+      "allowedPages": [
+        "https://yaroslavl1.ru/gorod/pianist-iz-yaroslavskoi-oblasti-stal-zvezdoi-seti-id703974"
+      ],
+      "caveats": "Альтернативный доступный источник к недоступной точной ссылке 76.ru; не первичное видео.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "text_checked",
+      "metricScopes": []
+    },
+    {
+      "id": "v32-minecraft-zvuk-extra",
+      "name": "Звук — метаданные трека",
+      "sourceType": "news_context",
+      "role": "supplemental_metadata",
+      "coverage": "Страница каталога идентифицирует «Я копаю», исполнителя «так себе чел», альбом и правообладателя.",
+      "entryUrl": "https://zvuk.com/track/187510506",
+      "allowedPages": [
+        "https://zvuk.com/track/187510506"
+      ],
+      "caveats": "Только название/исполнитель, не аудио, текст песни или разрешение на их использование.",
+      "rights": "research_only",
+      "checkedOn": "2026-12-24",
+      "review": "metadata_checked",
+      "metricScopes": []
+    }
+  ]
+}
