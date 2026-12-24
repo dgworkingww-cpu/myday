@@ -1,0 +1,43 @@
+/* Targeted V21 mobile layout repair. Standalone TUSNYA only; no changes to rules or state. */
+:root[data-tusnya=true] .tusnya-home .tusnya-feature.tusnya-feature-simple{
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "play";gap:12px;padding:15px 14px;border-radius:22px
+}
+:root[data-tusnya=true] .tusnya-home .tusnya-feature-simple h3{font-size:clamp(24px,6.2vw,34px);line-height:1.08;letter-spacing:-.04em;margin:0 0 6px}
+:root[data-tusnya=true] .tusnya-home .tusnya-feature-simple p{max-width:none;width:auto;font-size:13px;line-height:1.4}
+:root[data-tusnya=true] .tusnya-home .tusnya-feature-simple .tusnya-play{min-height:48px;margin:0}
+.tusnya-hero-jump{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:12px 0 0;padding:9px 14px;border:1px solid #ffc7979c;border-radius:14px;color:#4a201d;background:linear-gradient(145deg,#ffe4bb,#ffaf77);font-size:14px;font-weight:800;box-shadow:0 5px 13px #16070c50;cursor:pointer}
+.tusnya-hero-jump svg{flex:none}.tusnya-catalog-title{scroll-margin-top:max(12px,env(safe-area-inset-top,0px),var(--prism-tg-top,0px))}
+.tusnya-catalog-title:focus{outline:none}.tusnya-catalog-title:focus-visible{outline:2px solid #ffcc91;outline-offset:4px;border-radius:8px}
+:root[data-tusnya=true] .tusnya-home .tusnya-filter-list>button,:root[data-tusnya=true] .tusnya-recommend-choices button,:root[data-tusnya=true] .tusnya-recommend-options select{min-height:44px}
+:root[data-tusnya=true] .tusnya-recommend-options select{font-size:16px}
+:root[data-tusnya=true] .tusnya-search>button{width:44px;height:44px}
+:root[data-tusnya=true] .tusnya-tile-favorite{width:44px;height:44px;top:6px;right:6px;border-radius:15px}
+:root[data-tusnya=true] .tusnya-tile-favorite svg{width:19px;height:19px}
+:root[data-tusnya=true] .tusnya-home .tusnya-unified .tusnya-holiday-stamp{max-width:calc(100% - 60px);overflow:hidden}
+:root[data-tusnya=true] .tusnya-game-wrap{grid-template-rows:minmax(0,1fr);align-content:stretch;min-height:0}
+:root[data-tusnya=true] .tusnya-home .tusnya-unified .tusnya-game-tile{min-height:0;height:100%}
+:root[data-tusnya=true] .tusnya-mode-hub-link{margin-top:0;min-height:44px;height:44px;line-height:1.15;font-size:11px;padding:4px 5px;white-space:normal}
+.tusnya-mode-hub-link svg{flex:none}
+@media(max-width:579px){
+ :root[data-tusnya=true] .tusnya-game-wrap[data-aux-pair=true]{grid-template-rows:minmax(0,1fr) 44px;row-gap:5px}
+}
+@media(min-width:580px){
+ :root[data-tusnya=true] .tusnya-game-wrap[data-aux-triple=true]{grid-template-rows:minmax(0,1fr) 44px;row-gap:5px}
+}
+@media(max-width:430px){
+ :root[data-tusnya=true] .tusnya-home .tusnya-unified .tusnya-tile-modes{display:grid;grid-template-rows:17px 17px;gap:3px;min-height:40px;align-content:start;margin-top:auto}
+ :root[data-tusnya=true] .tusnya-home .tusnya-unified .tusnya-tile-modes .tusnya-local{margin-top:0;padding:0;min-height:17px;align-items:center}
+ :root[data-tusnya=true] .tusnya-home .tusnya-unified .tusnya-online-label{min-height:17px;align-items:center}
+}
+:root[data-tusnya=true] .tusnya-shell .games-zone .game-modes button[aria-pressed=true] small{color:#572c23}
+:root[data-tusnya=true] .fg-start{background:#301c28f5;bottom:max(8px,env(safe-area-inset-bottom,0px),var(--prism-tg-bottom,0px));border:1px solid #ffc19728}
+:root[data-tusnya=true] .vr-credits summary{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ffe0c5;font-weight:650;border:1px solid #ffc19738;border-radius:10px;padding:8px 10px;background:#3a2531;min-height:44px}
+:root[data-tusnya=true] .vr-credits summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:3px;margin-top:-3px}
+:root[data-tusnya=true] .vr-credits[open] summary::after{transform:rotate(225deg);margin-top:3px}
+:root[data-tusnya=true] .vr-credits summary:focus-visible{outline:2px solid #ffcc91;outline-offset:2px}
+/* Avoid orphan last letters in the ordinary two-column hero on narrow phones. */
+@media(max-width:430px){
+ :root[data-tusnya=true] .tusnya-shell[data-holiday=false] .tusnya-home .tusnya-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.78fr);gap:10px}
+ :root[data-tusnya=true] .tusnya-shell[data-holiday=false] .tusnya-home .tusnya-hero h1{font-size:clamp(28px,7.8vw,36px);line-height:1.04;letter-spacing:-.04em;word-break:normal;overflow-wrap:normal}
+ :root[data-tusnya=true] .tusnya-shell[data-holiday=false] .tusnya-home .tusnya-hero-jump{font-size:13px;font-weight:800;padding-inline:11px;white-space:nowrap;max-width:100%}
+}

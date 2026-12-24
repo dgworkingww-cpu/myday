@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=truth21";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality22";
 export const TUSNYA_NEWS = {
- version: "Мем-баттл · 19",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/af1de288e789e9686b0930602e421badd911b1e3/frontend-next/public/tusnya/news/truth-v21.jpg",
- caption: "🎭 ТУСНЯ — ДВЕ ПРАВДЫ, ОДНА ЛОЖЬ!\n\n• Девятая онлайн-игра для 3–10 участников: придумай три утверждения, спрячь ложь и угадывай ответы друзей. Голосование тайное до раскрытия.\n• Свояк: 1147 вопросов, 204 темы и 475 медиа. +45 реальных лицензированных фото, видео и звуков, +40 оригинальных ИИ-ребусов.\n• +699 новых уникальных вопросов и заданий в конструкторе тем.\n• +10 визуальных заданий и 3 новые механики: найди отличие, собери слово и отличи фото от иллюстрации.\n• Все восемь предыдущих онлайн-игр, история и настройки сохранены. 18+ по явному согласию.\n\nЗови друзей и открывай ТУСНЮ!"
+ version: "Перезагрузка вопросов · 22",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/78f75f48ceb4d5435e26fbf3ce6a019dea72fefb/frontend-next/public/tusnya/news/content-v16.jpg",
+ caption: "🔥 ТУСНЯ — ПЕРЕЗАГРУЗКА ВОПРОСОВ!\n\n• 844 переработанные карточки в локальных играх и конструкторе: короче, живее и по выбранным темам.\n• Свояк: отсеяли 175 слабых вопросов (35 тем), добавили 15 проверенных. Теперь 987 вопросов и 475 медиа.\n• Мем-баттл на одном телефоне: 20 реальных фото, подписи друзей, тайное голосование и итоги.\n• В 9 локальных играх сначала появляются ещё не виденные карточки.\n• Исправили размеры плиток, контраст и управление на маленьких экранах.\n• 20 игр, 9 онлайн. Горячий режим 18+ только с согласием.\n\nЗови друзей и проверь новую партию!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
@@ -52,5 +52,5 @@ export function tusnyaBotReply(update:unknown):Record<string,unknown>{
   method:"sendPhoto",chat_id:m.chat.id,photo:TUSNYA_NEWS.photo,caption:TUSNYA_NEWS.caption,
   reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}
  };
- return {method:"sendMessage",chat_id:m.chat.id,text:"🔥 ТУСНЯ — когда просто сидеть уже скучно.\n\n20 игр для друзей, 6 онлайн по коду: «Свояк», «Красный флаг», «На одной волне», «Кто из нас?», «Шпион» и «Самозванец».\n\nВыбирай настроение, собирай компанию и жми кнопку. Весь движ прямо здесь, в Telegram!\n\nЧто нового: /news",reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}};
+ return {method:"sendMessage",chat_id:m.chat.id,text:"🔥 ТУСНЯ — когда просто сидеть уже скучно.\n\n20 игр для друзей, 9 онлайн по коду: «Свояк», «Красный флаг», «На одной волне», «Кто из нас?», «Шпион», «Самозванец», «Мем-баттл», «Испорченный телефон» и «Две правды, одна ложь».\n\nВыбирай настроение, собирай компанию и жми кнопку. Весь движ прямо здесь, в Telegram!\n\nЧто нового: /news",reply_markup:{inline_keyboard:[[{text:"🎮 Открыть ТУСНЮ",web_app:{url:TUSNYA_URL}}]]}};
 }

@@ -1,3 +1,4 @@
+import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {holidayDecks,quickCharades} from '../src/games/holiday-data.ts';
@@ -24,8 +25,8 @@ test('Crocodile across every ordinary mood and holiday is instantly readable',()
  for(const mood of ['party','memes','smart','spicy'])assert.ok(moodPrompts('charades',mood).every(p=>p.split(/\s+/).length<=3));
 });
 test('Holiday actually delivers the selected decks, while ordinary mode stays distinct',()=>{
- for(const key of ['charades','who','truth','dare','five','alias','never','lie'])assert.deepEqual(moodPrompts(key,'holiday'),holidayDecks[key],key);
- assert.deepEqual(moodSpyPlaces('holiday'),holidayDecks.spy);
- for(const [bank,key] of [[flagGroups,'flag'],[syncGroups,'sync'],[identityGroups,'identity']]) assert.deepEqual(freshDeck(bank,'holiday',()=>.999),holidayDecks[key]);
- for(const [bank,key] of [[imposterGroups,'imposter'],[phoneGroups,'phone'],[wrongGroups,'wrong']]) assert.deepEqual(trendingDeck(bank,'holiday',()=>.999),holidayDecks[key]);
+ for(const key of ['charades','who','truth','dare','five','alias','never','lie'])assert.deepEqual(moodPrompts(key,'holiday'),reviewRemainingStock(key,holidayDecks[key]),key);
+ assert.deepEqual(moodSpyPlaces('holiday'),reviewRemainingStock('spy',holidayDecks.spy));
+ for(const [bank,key] of [[flagGroups,'flag'],[syncGroups,'sync'],[identityGroups,'identity']]) assert.deepEqual(freshDeck(bank,'holiday',()=>.999),reviewRemainingStock(key,holidayDecks[key]));
+ for(const [bank,key] of [[imposterGroups,'imposter'],[phoneGroups,'phone'],[wrongGroups,'wrong']]) assert.deepEqual(trendingDeck(bank,'holiday',()=>.999),reviewRemainingStock(key,holidayDecks[key]));
 });

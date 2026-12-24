@@ -1,4 +1,5 @@
 import TopicConstructor from "./LazyTopicConstructor";
+import CaptionVisualGame from "./CaptionVisualGame";
 import {recordTopicSeen} from "./topic-constructor-model";
 import type {TopicCard} from "./topics-v15/party-topic-engine.ts";
 import {markGameLaunched,defaultTusnyaMood,tusnyaGameArt} from "./catalog-preferences";
@@ -16,7 +17,9 @@ const instructions:Record<NewPartySection,string>={
  ranking:"Один игрок тайно ставит ситуации оценку от 1 до 10. Остальные угадывают. Точное совпадение даёт 2 балла, промах в 1 — один.",
  story:"Каждый дописывает одну фразу к общей истории. После раскрытия проголосуйте за лучший чужой поворот. Победители получают балл."
 };
-export default function NewPartyGames({game,onBack,nightMood}:{game:NewPartySection;onBack:()=>void;nightMood?:Mood}){
+type NewPartyProps={game:NewPartySection;onBack:()=>void;nightMood?:Mood};
+export default function NewPartyGames(props:NewPartyProps){return props.game==="caption"?<CaptionVisualGame onBack={props.onBack} nightMood={props.nightMood}/>:<TextPartyGames {...props}/>;}
+function TextPartyGames({game,onBack,nightMood}:NewPartyProps){
  const meta=newPartyMeta[game], [names,setNames]=useState(()=>rosterForGame(3,3)),[mood,setMood]=useState<Mood>(nightMood??defaultTusnyaMood()),[rounds,setRounds]=useState(3),[phase,setPhase]=useState<Phase>("setup"),[deck,setDeck]=useState<string[]>([]),[turn,setTurn]=useState(0),[seat,setSeat]=useState(0),[scores,setScores]=useState<number[]>([]),[entries,setEntries]=useState<Entry[]>([]),[ordered,setOrdered]=useState<Entry[]>([]),[votes,setVotes]=useState<number[]>([]),[input,setInput]=useState(""),[rating,setRating]=useState(5),[guesses,setGuesses]=useState<number[]>([]),[bid,setBid]=useState(0),[leader,setLeader]=useState(-1),[passed,setPassed]=useState<number[]>([]),[deadline,setDeadline]=useState(0),[left,setLeft]=useState(30),[note,setNote]=useState("");
  const [constructorMode,setConstructorMode]=useState(false),[topicIds,setTopicIds]=useState<string[]>([]);
  const dialog=useRef<HTMLDialogElement>(null), [roster,setRoster]=useState<string[]>([]);

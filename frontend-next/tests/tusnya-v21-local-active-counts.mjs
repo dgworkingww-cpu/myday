@@ -1,3 +1,5 @@
+import {refineConstructorV25} from "../src/games/editorial-constructor-v25.ts";
+import {reviewRemainingTopics} from "../src/games/editorial-local-remaining-topics-v25.ts";
 import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
 import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
 import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
@@ -17,7 +19,8 @@ const pairKey=pair=>pair.map(norm).sort().join(' | ');
 const oldKey=(game,c)=>game==='imposter'?pairKey(c):game==='alias'?norm(c.word):game==='sync'?norm(c.prompt):game==='spy'||game==='identity'||game==='wrong'?norm(c[0]):norm(c);
 const newKey=c=>c.game==='imposter'?pairKey(c.pair):norm(c.prompt);
 const old=Object.entries(groups).flatMap(([g,fn])=>moods.flatMap(m=>fn(m).map(c=>({game:g,key:oldKey(g,c)}))));
-const custom=[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21].map(c=>({game:c.game,key:newKey(c)}));
+const actual=process.argv.includes("--quality")?[...reviewRemainingTopics(refineConstructorV25(LOCAL_TOPIC_V21)),...refineConstructorV25(NEVER_TOPIC_V21)]:[...LOCAL_TOPIC_V21,...NEVER_TOPIC_V21];
+const custom=actual.map(c=>({game:c.game,key:newKey(c)}));
 const set=xs=>new Set(xs.map(c=>c.game+'|'+c.key));
 const os=set(old),cs=set(custom),overlap=[...cs].filter(k=>os.has(k)),sv=Object.values(pool29).flat().map(x=>x.q);
 const svSet=new Set(sv.map(q=>norm(q.prompt)));const global=new Set([...old,...custom].map(x=>x.key));for(const q of sv)global.add(norm(q.prompt));

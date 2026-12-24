@@ -7,6 +7,7 @@ import {trendingMoodLabels} from "./trending-data";
 import CardFeedback from "./CardFeedback";
 import TopicConstructor from "./LazyTopicConstructor";
 import {TOPICS,type TopicCard} from "./topics-v15/party-topic-engine";
+import {quickDeck,recordQuickSeen} from "./quick-deck-history";
 import {recordTopicSeen} from "./topic-constructor-model";
 import {holidayDecks} from "./holiday-data";
 import "./trending-games.css";
@@ -64,13 +65,13 @@ type SharedProps={names:string[];mood:Mood;rounds:number;duration:number;start:(
 type PollProps=SharedProps&{kind:"flag"|"sync"};
 type PollPhase="question"|"handoff"|"vote"|"result"|"recap";
 function PollGame({kind,names,mood,rounds,start,stop,returnSetup,topics}:PollProps){
- const make=():SyncCard[]=>topics?topics.map(c=>({prompt:c.prompt,choices:kind==="flag"?["🚩 Красный","💚 Зелёный","⬜ Без разницы"]:c.choices as SyncCard["choices"]})):kind==="flag"?freshDeck(flagGroups,mood).map(prompt=>({prompt,choices:["🚩 Красный","💚 Зелёный","⬜ Без разницы"] as const})):freshDeck(syncGroups,mood);
+ const make=():SyncCard[]=>topics?topics.map(c=>({prompt:c.prompt,choices:kind==="flag"?["🚩 Красный","💚 Зелёный","⬜ Без разницы"]:c.choices as SyncCard["choices"]})):kind==="flag"?quickDeck("flag",freshDeck(flagGroups,mood),p=>p).map(prompt=>({prompt,choices:["🚩 Красный","💚 Зелёный","⬜ Без разницы"] as const})):quickDeck("sync",freshDeck(syncGroups,mood),c=>c.prompt);
  const [deck,setDeck]=useState<SyncCard[]>(make),[card,setCard]=useState(0),[seat,setSeat]=useState(0),[votes,setVotes]=useState<number[]>([]),[phase,setPhase]=useState<PollPhase>("question");
  const [scores,setScores]=useState(()=>names.map(()=>0)),[recap,setRecap]=useState({red:0,green:0,beige:0,skip:0,unanimous:0,total:0});
  const [stories,setStories]=useState<{prompt:string;text:string}[]>([]);
  const current=deck[card],size=Math.min(deck.length,rounds);
- useEffect(()=>{if(phase==="question"&&topics?.[card])recordTopicSeen(kind,topics[card].id);},[phase,card,topics,kind]);
- const replay=()=>{if(topics){returnSetup();return;}const next=make();if(next.length>1&&next[0].prompt===deck[0].prompt)[next[0],next[1]]=[next[1],next[0]];setDeck(next);setCard(0);setSeat(0);setVotes([]);setScores(names.map(()=>0));setRecap({red:0,green:0,beige:0,skip:0,unanimous:0,total:0});setStories([]);setPhase("question");start();};
+ useEffect(()=>{if(phase==="question"){if(topics?.[card])recordTopicSeen(kind,topics[card].id);if(current?.prompt)recordQuickSeen(kind,current.prompt);}},[phase,card,topics,kind,current]);
+ const replay=()=>{if(topics){returnSetup();return;}const next=make();setDeck(next);setCard(0);setSeat(0);setVotes([]);setScores(names.map(()=>0));setRecap({red:0,green:0,beige:0,skip:0,unanimous:0,total:0});setStories([]);setPhase("question");start();};
  const nextCard=()=>{if(card+1>=size){setPhase("recap");stop();}else{setCard(c=>c+1);setSeat(0);setVotes([]);setPhase("question");}};
  const finishVotes=(v:number[])=>{
   const result=flagVotes(v),sync=syncRound(v);
@@ -102,11 +103,11 @@ function PollGame({kind,names,mood,rounds,start,stop,returnSetup,topics}:PollPro
 }
 function Identity({names,mood,rounds,duration,start,stop,returnSetup,topics}:SharedProps){
  type Phase="handoff"|"secret"|"play"|"judge"|"result"|"recap";
- const [deck,setDeck]=useState<IdentityCard[]>(()=>topics?topics.map(c=>[c.prompt,TOPICS[c.topics[0]].label] as const):freshDeck(identityGroups,mood)),[turn,setTurn]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[scores,setScores]=useState(()=>names.map(()=>0)),[deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[lastWin,setLastWin]=useState(false),[history,setHistory]=useState<{seat:number;word:string;win:boolean}[]>([]);
+ const [deck,setDeck]=useState<IdentityCard[]>(()=>topics?topics.map(c=>[c.prompt,TOPICS[c.topics[0]].label] as const):quickDeck("identity",freshDeck(identityGroups,mood),c=>c[0])),[turn,setTurn]=useState(0),[phase,setPhase]=useState<Phase>("handoff"),[scores,setScores]=useState(()=>names.map(()=>0)),[deadline,setDeadline]=useState<number|null>(null),[left,setLeft]=useState(0),[lastWin,setLastWin]=useState(false),[history,setHistory]=useState<{seat:number;word:string;win:boolean}[]>([]);
  const seat=turn%names.length,total=Math.min(deck.length,names.length*rounds),word=deck[turn];const commitRef=useRef(false);
  useEffect(()=>{if(deadline===null)return;const tick=()=>{const remaining=deadline-Date.now();setLeft(Math.max(0,Math.ceil(remaining/1000)));if(remaining<=0){setDeadline(null);setPhase("judge");}};tick();const id=window.setInterval(tick,100);document.addEventListener("visibilitychange",tick);return()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);}},[deadline]);
- useEffect(()=>{if((phase==="secret"||phase==="result")&&topics?.[turn])recordTopicSeen("identity",topics[turn].id);},[phase,turn,topics]);
- const reset=()=>{if(topics){returnSetup();return;}let next=freshDeck(identityGroups,mood);if(next.length>1&&next[0][0]===deck[0][0])[next[0],next[1]]=[next[1],next[0]];setDeck(next);setTurn(0);setScores(names.map(()=>0));setHistory([]);setDeadline(null);commitRef.current=false;setPhase("handoff");start();};
+ useEffect(()=>{if(phase==="secret"||phase==="result"){if(topics?.[turn])recordTopicSeen("identity",topics[turn].id);if(word?.[0])recordQuickSeen("identity",word[0]);}},[phase,turn,topics,word]);
+ const reset=()=>{if(topics){returnSetup();return;}const next=quickDeck("identity",freshDeck(identityGroups,mood),c=>c[0]);setDeck(next);setTurn(0);setScores(names.map(()=>0));setHistory([]);setDeadline(null);commitRef.current=false;setPhase("handoff");start();};
  const score=(guessed:boolean)=>{if(commitRef.current)return;commitRef.current=true;const win=guessed&&deadline!==null&&Date.now()<deadline;setDeadline(null);setLastWin(win);setScores(s=>identityScore(s,seat,win));setHistory(h=>[...h,{seat,word:word[0],win}]);setPhase("result");};
  if(phase==="handoff")return <Stage scene="handoff" sceneKey={String(turn)} label={`ХОД ${turn+1}/${total}`} title="Угадывающий, отвернись!" detail="Телефон берёт любой другой игрок. Не подсказывайте ответ."><PlayerBadge name={names[seat]} index={seat} status="Отвернись от экрана" active/><div className="tg-private tg-card-back" aria-hidden="true"><div className="tg-card-glyph"><EyeOff size={36}/><small>КТО Я?</small></div></div><Btn onClick={()=>setPhase("secret")}><Eye size={19}/> Остальные готовы посмотреть</Btn><Btn secondary onClick={()=>{setDeadline(null);score(false);}}>Пропустить ход</Btn></Stage>;
  if(phase==="secret")return <Stage scene="secret" sceneKey={String(turn)} label="КАРТОЧКА · НЕ ПОКАЗЫВАЙ УГАДЫВАЮЩЕМУ" title={word[0]} detail={`Категория: ${word[1]}. Остальные запомните ответ.`}><div className="tg-secret-mark"><EyeOff size={20}/> ТОЛЬКО ДЛЯ ОСТАЛЬНЫХ</div><Btn onClick={()=>{setLeft(duration);setDeadline(Date.now()+duration*1000);setPhase("play");}}><EyeOff size={19}/> Скрыть слово и начать</Btn></Stage>;
