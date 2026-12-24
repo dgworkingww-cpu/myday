@@ -1,3 +1,4 @@
+import {catalog28,choices28} from "./local-editorial-28.ts";
 import {catalog27,choices27} from "./local-editorial-27.ts";
 import {catalog26,choices26} from "./local-editorial-26.ts";
 import {catalog25,choices25} from "./local-editorial-25.ts";
@@ -78,8 +79,8 @@ const finals:Clue[]=[
  q(["Чат получил спойлер в заголовке, а его текст скрыли под плашкой. Спасает ли плашка?",["Нет: спойлер уже в заголовке","Да: заголовок никто не читает","Да, но только на телефоне","Да, если добавить смайл"],0,"Отдельная плашка не прячет текст, доступный рядом с ней."]),
 ];
 export function localDeck(game?:Pick<Game,"edition"|"seed"|"mood"|"themes24">|null):{groups:Category[];final:Clue}{
- if(game?.edition==="party-inline-v12"||game?.edition==="party-inline-v13"||game?.edition==="party-inline-v14"||game?.edition==="party-inline-v15"){
- const catalog=game.edition==="party-inline-v15"?catalog27:game.edition==="party-inline-v14"?catalog26:game.edition==="party-inline-v13"?catalog25:catalog24, choices=game.edition==="party-inline-v15"?((c:Parameters<typeof choices27>[0])=>choices27(c,game.themes24)):game.edition==="party-inline-v14"?((c:Parameters<typeof choices26>[0])=>choices26(c,game.themes24)):game.edition==="party-inline-v13"?choices25:choices24;
+ if(game?.edition==="party-inline-v12"||game?.edition==="party-inline-v13"||game?.edition==="party-inline-v14"||game?.edition==="party-inline-v15"||game?.edition==="party-inline-v16"){
+ const catalog=game.edition==="party-inline-v16"?catalog28:game.edition==="party-inline-v15"?catalog27:game.edition==="party-inline-v14"?catalog26:game.edition==="party-inline-v13"?catalog25:catalog24, choices=game.edition==="party-inline-v16"?((c:Parameters<typeof choices28>[0])=>choices28(c,game.themes24)):game.edition==="party-inline-v15"?((c:Parameters<typeof choices27>[0])=>choices27(c,game.themes24)):game.edition==="party-inline-v14"?((c:Parameters<typeof choices26>[0])=>choices26(c,game.themes24)):game.edition==="party-inline-v13"?choices25:choices24;
  const context=game.mood==="hot"?"adult":game.mood==="stream"?"memes":game.mood??"party";
  let seed=game.seed>>>0; const shuffle=<T>(values:T[]):T[]=>{const out=[...values];for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1),t=out[i];out[i]=out[j];out[j]=t;}return out;};
  const selected=choices(context).filter(n=>!game.themes24?.length||game.themes24.includes(n));

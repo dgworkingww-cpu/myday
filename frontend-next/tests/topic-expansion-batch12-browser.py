@@ -29,7 +29,7 @@ with sync_playwright() as pw:
    if game in ('imposter','phone','wrong'):btn('Продолжить').click()
    btn('Свои темы' if game in ('identity','flag','sync') else 'Конструктор тем · пилот').click()
    if game=='dare':btn('Действие').click()
-   assert p.locator('.tc-topic').count()==entry['count']
+   p.locator('.tc-ready').wait_for(state='visible'); assert p.locator('.tc-topic').count()==entry['count']
    for t in entry['topics']:
     add=btn('Добавить '+t['label'])
     if not add.is_visible():p.locator('.tc-topics summary').filter(has_text=t['group']).click()

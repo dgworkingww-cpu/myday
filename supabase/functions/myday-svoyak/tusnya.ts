@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=party18";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=battle19";
 export const TUSNYA_NEWS = {
- version: "Больше тусовки · 18",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/1d9278542c00b1479b00f4c2c65f6395b8eb5f04/frontend-next/public/tusnya/news/party-v18.jpg",
- caption: "🔥 ТУСНЯ — БОЛЬШЕ ТУСОВКИ!\n\n• Свояк: +95 лицензированных фото, видео и звуков, +33 оригинальных ИИ-ребуса и +12 проверенных мем-вопросов.\n• Конструктор тем: +432 локальные карточки, всего 2175 отобранных.\n• Компактнее на телефоне: больше места для игровых карточек и ответов.\n• Общая комната: режим 18+ только после явного согласия всех игроков, которое можно отозвать.\n• QR, ТВ и старые партии сохранены.\n\nЗови друзей и открывай ТУСНЮ!"
+ version: "Мем-баттл · 19",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/de72d891676352f543f9fda042181f799e9f7116/frontend-next/public/tusnya/news/battle-v19.jpg",
+ caption: "🔥 ТУСНЯ — МЕМ-БАТТЛ!\n\n• Седьмая онлайн-игра в общей комнате для 3–10 участников: придумай тайную подпись, голосуй анонимно, открывай результаты на ТВ.\n• Свояк: 977 вопросов, +40 лицензированных фото и видео, +19 оригинальных ИИ-ребусов, +130 вопросов с источниками.\n• 305 уникальных медиа, 178 тем.\n• Конструктор тем загружает банк только по запросу; привычные колоды, история и настройки сохранены.\n• 18+ по явному согласию, QR и ТВ остаются.\n\nЗови друзей и открывай ТУСНЮ!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
