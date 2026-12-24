@@ -1,3 +1,4 @@
+import {reviewV26Visual} from "./editorial-visual-v26.ts";
 import {captionScenes,type CaptionMood,type CaptionTag,type CaptionScene} from "./caption-visual-data.ts";
 export const captionMoods:readonly {id:CaptionMood;label:string;desc:string}[]=[
  {id:"mix",label:"Микс",desc:"Тусовка, реакции и техно · без 18+ и сезонных кадров"},
@@ -14,7 +15,7 @@ function promptFor(scene:CaptionScene,mood:CaptionMood,index:number):string|unde
  if(mood!=="mix")return scene.prompts[mood];
  const candidates=safePrompts(scene);return candidates[index%candidates.length];
 }
-export function captionPool(mood:CaptionMood,tags:readonly CaptionTag[]=[]):CaptionRound[]{return captionScenes.flatMap((scene,index)=>{const prompt=promptFor(scene,mood,index);return prompt&&(!tags.length||tags.includes(scene.tag))?[{scene,prompt}]:[]});}
+export function captionPool(mood:CaptionMood,tags:readonly CaptionTag[]=[]):CaptionRound[]{return reviewV26Visual(captionScenes).flatMap((scene,index)=>{const prompt=promptFor(scene,mood,index);return prompt&&(!tags.length||tags.includes(scene.tag))?[{scene,prompt}]:[]});}
 export function captionCount(mood:CaptionMood,tags:readonly CaptionTag[],seen:readonly string[],repeat:boolean){const all=captionPool(mood,tags);const fresh=all.filter(r=>!seen.includes(r.scene.id));return {total:all.length,fresh:fresh.length,available:repeat?all.length:fresh.length};}
 function shuffle<T>(input:readonly T[],rng:()=>number){const a=[...input];for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(rng()*(i+1)));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function drawCaptionRounds(mood:CaptionMood,tags:readonly CaptionTag[],seen:readonly string[],rounds:number,repeat:boolean,rng=Math.random):CaptionRound[]{

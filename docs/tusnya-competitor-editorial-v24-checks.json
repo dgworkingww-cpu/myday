@@ -1,0 +1,1128 @@
+[
+  {
+    "source": "stock-overlay.json",
+    "game": "truth",
+    "locator": "party:4",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "broad",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "Сузить до узнаваемого повода для истории; ответ не сводится к общему вкусу.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "truth",
+    "locator": "memes:3",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "truth",
+    "locator": "spicy:5",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "dare",
+    "locator": "party:9",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "dare",
+    "locator": "memes:2",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "dare",
+    "locator": "spicy:4",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "who",
+    "locator": "party:4",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "who",
+    "locator": "memes:9",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "who",
+    "locator": "spicy:0",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "never",
+    "locator": "party:7",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "never",
+    "locator": "memes:4",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "never",
+    "locator": "spicy:3",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "charades",
+    "locator": "party:3",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "charades",
+    "locator": "memes:8",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "charades",
+    "locator": "spicy:9",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "five",
+    "locator": "party:4",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "broad",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "Сузить до узнаваемого повода для истории; ответ не сводится к общему вкусу.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "five",
+    "locator": "memes:7",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "five",
+    "locator": "spicy:0",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "alias",
+    "locator": "party:5",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "taboo",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "Три разных полезных табу; не расходовать запрет на тот же корень.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "alias",
+    "locator": "memes:6",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "obscure",
+    "rubricDimensions": [
+      "clarity",
+      "relevance"
+    ],
+    "whyReplace": "Заменить малоузнаваемое слово на описанный актуальный мем.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "alias",
+    "locator": "spicy:8",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "lie",
+    "locator": "party:4",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "mechanic",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "В явном виде две правды и одна ложь, а не один или три истинных факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "lie",
+    "locator": "memes:5",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "mechanic",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "В явном виде две правды и одна ложь, а не один или три истинных факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "lie",
+    "locator": "spicy:6",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "mechanic",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "В явном виде две правды и одна ложь, а не один или три истинных факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "spy",
+    "locator": "party:26",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "niche",
+    "rubricDimensions": [
+      "clarity",
+      "relevance"
+    ],
+    "whyReplace": "Понятная знакомая роль или место вместо редкой специализированной профессии.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "spy",
+    "locator": "memes:2",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "spy",
+    "locator": "spicy:4",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "flag",
+    "locator": "party:6",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "flag",
+    "locator": "memes:7",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "debate",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "replayability"
+    ],
+    "whyReplace": "Ситуация допускает защиту и критику, не всегда очевидный приговор.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "flag",
+    "locator": "spicy:14",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "sync",
+    "locator": "party:4",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "choice",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "Три допустимых ответа на один понятный вопрос, ни один не единственно нормативный.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "sync",
+    "locator": "memes:12",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "sync",
+    "locator": "spicy:2",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "identity",
+    "locator": "party:7",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "identity",
+    "locator": "memes:7",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "identity",
+    "locator": "spicy:8",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "imposter",
+    "locator": "party:5",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "overlap",
+    "rubricDimensions": [
+      "originality",
+      "mechanic"
+    ],
+    "whyReplace": "У двух скрытых слов есть общие признаки и различающая деталь.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "imposter",
+    "locator": "memes:8",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "overlap",
+    "rubricDimensions": [
+      "originality",
+      "mechanic"
+    ],
+    "whyReplace": "У двух скрытых слов есть общие признаки и различающая деталь.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "imposter",
+    "locator": "spicy:8",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "balance",
+    "rubricDimensions": [
+      "mechanic",
+      "clarity"
+    ],
+    "whyReplace": "Пара в одном смысловом поле, без слишком очевидного чужого слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "phone",
+    "locator": "party:6",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "drawable",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "Короткий конкретный объект и действие, которое можно быстро нарисовать.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "phone",
+    "locator": "memes:5",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "drawable",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "Короткий конкретный объект и действие, которое можно быстро нарисовать.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "phone",
+    "locator": "spicy:7",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "drawable",
+    "rubricDimensions": [
+      "clarity",
+      "mechanic"
+    ],
+    "whyReplace": "Короткий конкретный объект и действие, которое можно быстро нарисовать.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "wrong",
+    "locator": "party:0",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "literal",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "mechanic"
+    ],
+    "whyReplace": "Сохранить лёгкий канонический ответ, но убрать тавтологию в самом вопросе.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "wrong",
+    "locator": "memes:1",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "wrong",
+    "locator": "spicy:2",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "obvious",
+    "rubricDimensions": [
+      "category",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Подсказка остаётся лёгкой; соответствует взрослому контексту.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "auction",
+    "locator": "party:11",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "auction",
+    "locator": "memes:2",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "auction",
+    "locator": "spicy:7",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "court",
+    "locator": "party:3",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "court",
+    "locator": "memes:1",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "court",
+    "locator": "spicy:2",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "ranking",
+    "locator": "party:0",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "ranking",
+    "locator": "memes:2",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "ranking",
+    "locator": "spicy:7",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "story",
+    "locator": "party:6",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "bland",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "originality"
+    ],
+    "whyReplace": "У конкретного события есть неожиданная деталь и пространство для собственного ответа.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "story",
+    "locator": "memes:1",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "stock-overlay.json",
+    "game": "story",
+    "locator": "spicy:7",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "truth",
+    "locator": "b19-tr-039",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "dare",
+    "locator": "b18-da-033",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "who",
+    "locator": "b19-wh-041",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "absurd",
+    "rubricDimensions": [
+      "naturalness",
+      "originality"
+    ],
+    "whyReplace": "Избавиться от натянутой конструкции; оставить сыгрываемую бытовую неловкость.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "never",
+    "locator": "b19-ne-039",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "charades",
+    "locator": "b17-ch-038",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "five",
+    "locator": "b19-fi-039",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "alias",
+    "locator": "b18-al-033",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "lie",
+    "locator": "b18-li-033",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "repeat",
+    "rubricDimensions": [
+      "originality",
+      "replayability"
+    ],
+    "whyReplace": "Отличить смысл от соседней карточки, оставить другую ситуацию.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "spy",
+    "locator": "b18-sp-032",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "flag",
+    "locator": "b19-fl-042",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "sync",
+    "locator": "b15-sy-038",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "identity",
+    "locator": "b16-id-035",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "niche",
+    "rubricDimensions": [
+      "clarity",
+      "relevance"
+    ],
+    "whyReplace": "Понятная знакомая роль или место вместо редкой специализированной профессии.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "imposter",
+    "locator": "b16-im-035",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "overlap",
+    "rubricDimensions": [
+      "originality",
+      "mechanic"
+    ],
+    "whyReplace": "У двух скрытых слов есть общие признаки и различающая деталь.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "phone",
+    "locator": "b17-ph-041",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "category",
+    "rubricDimensions": [
+      "category",
+      "relevance"
+    ],
+    "whyReplace": "Действие/слово/реплика соответствует выбранной теме, без добавления вымышленного факта.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "wrong",
+    "locator": "b11-wr-040",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "niche",
+    "rubricDimensions": [
+      "clarity",
+      "relevance"
+    ],
+    "whyReplace": "Понятная знакомая роль или место вместо редкой специализированной профессии.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "auction",
+    "locator": "b16-au-031",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "tooLong",
+    "rubricDimensions": [
+      "clarity",
+      "naturalness"
+    ],
+    "whyReplace": "Убрать лишнюю инструкцию, оставить ясную задачу за ограниченное время.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "court",
+    "locator": "b16-co-038",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "ranking",
+    "locator": "b19-ra-041",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "constructor-overlay.json",
+    "game": "story",
+    "locator": "b18-st-037",
+    "mode": "builder",
+    "adult": true,
+    "beforeDefect": "abstract",
+    "rubricDimensions": [
+      "clarity",
+      "emotionalReaction"
+    ],
+    "whyReplace": "Вместо общих оценок — наблюдаемое действие или ситуация.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "visual-overlay.json",
+    "game": "caption",
+    "locator": "caption-photo-v21-dogs",
+    "mode": "party",
+    "adult": false,
+    "beforeDefect": "visualMismatch",
+    "rubricDimensions": [
+      "category",
+      "mechanic"
+    ],
+    "whyReplace": "Текст затравки соотносится с реальным изображением, лицензия и исходный кадр не меняются.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "visual-overlay.json",
+    "game": "caption",
+    "locator": "caption-photo-v21-punch",
+    "mode": "memes",
+    "adult": false,
+    "beforeDefect": "forced",
+    "rubricDimensions": [
+      "category",
+      "naturalness",
+      "relevance"
+    ],
+    "whyReplace": "Мемная ситуация естественно соотносится с форматом, а не с произнесением случайного слова.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "visual-overlay.json",
+    "game": "caption",
+    "locator": "caption-photo-v21-dogball",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "visualMismatch",
+    "rubricDimensions": [
+      "category",
+      "mechanic"
+    ],
+    "whyReplace": "Текст затравки соотносится с реальным изображением, лицензия и исходный кадр не меняются.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  },
+  {
+    "source": "visual-overlay.json",
+    "game": "caption",
+    "locator": "caption-photo-v21-spacetoilet",
+    "mode": "spicy",
+    "adult": true,
+    "beforeDefect": "soft",
+    "rubricDimensions": [
+      "emotionalReaction",
+      "category"
+    ],
+    "whyReplace": "Взрослая тема — конкретная неловкость, подкат или отношения, а не просто повседневность.",
+    "afterEditorialStatus": "candidate passes targeted editorial check and contract test; actual humor not yet player-rated"
+  }
+]

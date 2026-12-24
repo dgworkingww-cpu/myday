@@ -189,5 +189,5 @@ test("all six selected moods in five games across three phone identities: every 
 test("health exposes current strict bank revision",async()=>{
  const m=mock();
  const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
- assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:15});
+ assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:16});
 });

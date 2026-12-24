@@ -1,3 +1,5 @@
+import {reviewV26Stock} from "../src/games/editorial-stock-v26.ts";
+import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {ORDINARY_EDITORIAL_V25} from "../src/games/editorial-local-v25.ts";
@@ -11,7 +13,7 @@ import {validateCatalog,eligibleCards} from '../src/games/topics-v15/party-topic
 const moods=['party','memes','smart','spicy','holiday'];
 const groups=Object.keys(ORDINARY_EDITORIAL_V25);
 const norm=x=>x.normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const actual=(g,m)=>g==='flag'?m==='holiday'?freshDeck(flagGroups,m,()=>.999999):m==='mix'?freshDeck(flagGroups,m,()=>.999999):flagGroups[m]:moodPrompts(g,m);
+const actual=(g,m)=>g==='flag'?freshDeck(flagGroups,m,()=>.999999):moodPrompts(g,m);
 test('all 266 reviewed stock substitutions reach actual six-game mood selectors; no age leakage and exact distinctness',()=>{
  let count=0,total=0;
  for(const g of groups){
@@ -19,7 +21,7 @@ test('all 266 reviewed stock substitutions reach actual six-game mood selectors;
    const deck=actual(g,m);total+=deck.length;
    assert.equal(new Set(deck.map(norm)).size,deck.length,g+' '+m);
    const map=ORDINARY_EDITORIAL_V25[g][m]??{};
-   for(const [old,fresh] of Object.entries(map)){assert.ok(deck.includes(fresh),g+' '+m+' '+fresh);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
+   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewV26Stock(g,m,[fresh]);assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
   }
   const ordinary=actual(g,'mix');
   assert.ok(actual(g,'spicy').every(v=>!ordinary.includes(v)));
@@ -39,7 +41,7 @@ test('187 reviewed constructor IDs rewrite only prompts, all real payload fields
  }
  for(const game of groups){
   const cards=await topicCatalog.load(game);
-  assert.deepEqual(cards,reviewed.filter(c=>c.game===game));
+  assert.deepEqual(cards,reviewV26Topics(reviewed.filter(c=>c.game===game)));
   const options={game,count:1,seed:'editorial-v25',topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false};
   assert.ok(eligibleCards(cards,options).every(c=>!c.adult),game);
   const adult={...options,audience:'adult',adultConsent:true,topics:['adult']};

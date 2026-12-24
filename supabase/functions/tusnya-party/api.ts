@@ -1,4 +1,4 @@
-import {applyParty,createParty,currentPartyBankRevision,generateCode,games,PartyError,partyView,readCreate,seatOf,validCode,type Mutation,type PartyRoom} from "./engine.ts";
+import {applyParty,createParty,currentPartyBankRevision,strictPartyRevision,generateCode,games,PartyError,partyView,readCreate,seatOf,validCode,type Mutation,type PartyRoom} from "./engine.ts";
 export type Row={state:PartyRoom;rev:number;expires_at:string};
 export type PartyStore={
  admit(actor:string,action:"create"|"join"|"state"|"mutation"):Promise<boolean>;
@@ -75,7 +75,7 @@ export function createPartyHandler(deps:PartyDeps){
      if(!await store.admit(actor,"join"))return limited();
      return missing();
     }
-    if(row.state.bankRevision===15&&row.state.mood==="spicy"&&data.partyBankRevision!==15&&action!=="adultRevoke")return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);
+    if(strictPartyRevision(row.state.bankRevision)&&row.state.mood==="spicy"&&!strictPartyRevision(data.partyBankRevision)&&action!=="adultRevoke")return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);
     if(action==="state")return json({room:partyView(row.state,actor,code,row.rev,now)});
     if(action==="join"&&seat>=0)return json({room:partyView(row.state,actor,code,row.rev,now)});
     if(hostActions.has(action)){
@@ -91,7 +91,7 @@ export function createPartyHandler(deps:PartyDeps){
     // immutable-vote checks. Host commands must match the new revision first.
    }
    const current=await store.read(code);
-   if(current&&current.state.game===data.game&&Date.parse(current.expires_at)>clock()&&seatOf(current.state,actor)>=0){if(current.state.bankRevision===15&&current.state.mood==="spicy"&&data.partyBankRevision!==15)return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);return stale(current,actor,code,clock());}
+   if(current&&current.state.game===data.game&&Date.parse(current.expires_at)>clock()&&seatOf(current.state,actor)>=0){if(strictPartyRevision(current.state.bankRevision)&&current.state.mood==="spicy"&&!strictPartyRevision(data.partyBankRevision))return json({error:"Обнови ТУСНЮ для взрослой комнаты.",code:"UPDATE_REQUIRED"},409);return stale(current,actor,code,clock());}
    return json({error:"Комната обновляется. Повтори попытку.",code:"STALE"},409);
   }catch(e){
    if(e instanceof PartyError)return json({error:e.message,code:e.code},e.status);

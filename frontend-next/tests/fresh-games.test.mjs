@@ -1,3 +1,4 @@
+import {reviewV26Stock} from "../src/games/editorial-stock-v26.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,10 +6,10 @@ import {freshDeck,flagGroups,syncGroups,identityGroups,flagVotes,syncRound,ident
 const moods=["party","memes","smart","spicy"];
 test("three original decks have enough distinct cards per mood and no spicy in mix",()=>{
  for(const bank of [flagGroups,syncGroups,identityGroups]){
-  const game=bank===flagGroups?"flag":bank===syncGroups?"sync":"identity",all=moods.flatMap(m=>reviewRemainingStock(game,bank[m]));
+  const game=bank===flagGroups?"flag":bank===syncGroups?"sync":"identity",all=moods.flatMap(m=>reviewV26Stock(game,m,reviewRemainingStock(game,bank[m])));
   const expected=bank===identityGroups?10:15;assert.equal(all.length,expected*4);assert.equal(new Set(all.map(JSON.stringify)).size,expected*4);
-  for(const mood of moods){const deck=freshDeck(bank,mood);assert.equal(deck.length,expected);assert.ok(deck.every(x=>reviewRemainingStock(game,bank[mood]).includes(x)));}
-  const mix=freshDeck(bank,"mix");assert.equal(mix.length,expected*3);assert.ok(!mix.some(x=>reviewRemainingStock(game,bank.spicy).includes(x)));
+  for(const mood of moods){const deck=freshDeck(bank,mood);assert.equal(deck.length,expected);assert.ok(deck.every(x=>reviewV26Stock(game,mood,reviewRemainingStock(game,bank[mood])).some(y=>JSON.stringify(y)===JSON.stringify(x))));}
+  const mix=freshDeck(bank,"mix");assert.equal(mix.length,expected*3);assert.ok(!mix.some(x=>reviewV26Stock(game,'spicy',reviewRemainingStock(game,bank.spicy)).some(y=>JSON.stringify(y)===JSON.stringify(x))));
  }
  for(const card of Object.values(syncGroups).flat()){assert.equal(card.choices.length,3);assert.equal(new Set(card.choices).size,3)}
  const identity=Object.values(identityGroups).flat();assert.equal(new Set(identity.map(x=>x[0])).size,identity.length);

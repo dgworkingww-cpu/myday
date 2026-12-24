@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=together23";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=editorial24";
 export const TUSNYA_NEWS = {
- version: "Играем вместе · 23",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/9b31cab888e50c38c413225bb83a414c753dc4fb/frontend-next/public/tusnya/news/together-v23.jpg",
- caption: "🔥 ТУСНЯ — ИГРАЕМ ВМЕСТЕ!\n\n• Во втором проходе Свояка исключены 95 слабых вопросов, 35 новых проверенных фактов, ещё два заменены, переписаны спорные формулировки. 927 вопросов, 160 тем, 475 медиа.\n• В новых онлайн-комнатах пять игр получили 120 переработанных обычных карточек. Старые партии сохраняют прежние колоды.\n• Онлайн Мем-баттл в обновлённой общей комнате: 20 реальных фото на телефонах и ТВ, тайные ответы и голосование.\n• История карточек теперь в 18 локальных играх, а в шести можно оценить вопросы: «Класс», «Скучно», «Уже было».\n• 18+ только с явным согласием.\n\nЗови друзей и проверь новую партию!"
+ version: "Вопросы без скуки · 24",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/03f3b7877cccd420911090d22425a93144b80f53/frontend-next/public/tusnya/news/editorial-v24.jpg",
+ caption: "🔥 ТУСНЯ — ВОПРОСЫ БЕЗ СКУКИ!\n\n• Сравнили все 20 игр с близкими аналогами: 57 источников и отзывов/правил.\n• 80 точечных замен слабых карточек: 57 обычных, 19 в конструкторе, 4 задания к реальным фото. Из них 40 взрослых, только при явном выборе 18+.\n• Пять онлайн-игр и Мем-баттл получили такую же редактуру для новых комнат. Старые партии не изменились.\n• Короткие задания, понятные правила, меньше предсказуемого текста.\n\nЗовите друзей, отмечайте скучные вопросы и играйте!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
