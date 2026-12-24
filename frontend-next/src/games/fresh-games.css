@@ -24,12 +24,12 @@
 .fg-poll-totals b{font-variant-numeric:tabular-nums;font-size:20px}
 .fg-story{padding:9px 0;border-bottom:1px solid #ffc19720;overflow-wrap:anywhere}.fg-story:last-child{border-bottom:0}
 .fg-story>b{font-size:14px}.fg-story p{font-size:12px!important;margin-top:3px!important}
-.fg-start{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:3;padding:6px;border-radius:20px;background:#301c288f;backdrop-filter:blur(16px)}
+.fg-start{position:static;padding:6px;border-radius:20px;background:#301c288f}
 .fg-exit{border:0;background:transparent;padding:0;max-width:min(92vw,380px);color:inherit;overflow:visible}
 .fg-exit::backdrop{background:#160711d1}
 .fg-exit .tg-dialog{width:100%;max-width:100%;box-sizing:border-box}
 .fg-root .tusnya-moods{margin:10px 0}
-@media(max-width:350px){.fg-player>span{width:27px;height:27px;border-radius:9px}.fg-player>strong{font-size:13px}.fg-root .tg-score-list>div>strong{font-size:12px}.fg-start{bottom:max(6px,env(safe-area-inset-bottom,0px))}}
+@media(max-width:350px){.fg-player>span{width:27px;height:27px;border-radius:9px}.fg-player>strong{font-size:13px}.fg-root .tg-score-list>div>strong{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.fg-tally-row i{animation:fg-tally .3s ease-out both}@keyframes fg-tally{from{transform:scaleX(0);transform-origin:left center}to{transform:scaleX(1);transform-origin:left center}}}
 
 /* Individual shows: flag tally, sync wave, and identity reveal/timer. */

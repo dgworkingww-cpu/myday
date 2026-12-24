@@ -2,6 +2,7 @@ import {useState} from "react";
 import {Check} from "lucide-react";
 import "./mood-cards.css";
 import {isTusnya} from "./game-brand";
+import {tusnyaHaptic} from "./tusnya-navigation-motion";
 
 export type Mood="party"|"memes"|"smart"|"spicy"|"holiday"|"mix";
 const moods:ReadonlyArray<{id:Mood;name:string;description:string}>=[
@@ -14,7 +15,7 @@ const moods:ReadonlyArray<{id:Mood;name:string;description:string}>=[
 ];
 export default function MoodCards({value,onChange,label="Настроение компании",choices,confirmAdult=true}:{value:Mood;onChange:(mood:Mood)=>void;label?:string;choices?:readonly Mood[];confirmAdult?:boolean}){
  const [confirmSpicy,setConfirmSpicy]=useState(false);
- const choose=(mood:Mood)=>{if(confirmAdult&&mood==="spicy"&&value!=="spicy"){setConfirmSpicy(true);return;}setConfirmSpicy(false);onChange(mood);};
+ const choose=(mood:Mood)=>{if(confirmAdult&&mood==="spicy"&&value!=="spicy"){setConfirmSpicy(true);return;}setConfirmSpicy(false);if(isTusnya()&&mood!==value)tusnyaHaptic("selection");onChange(mood);};
  return <fieldset className="tusnya-moods">
   <legend>{label}</legend>
   <div className="tusnya-mood-grid">
@@ -25,7 +26,7 @@ export default function MoodCards({value,onChange,label="Настроение к
      {value===m.id&&<span className="tusnya-mood-check" aria-hidden="true"><Check size={14} strokeWidth={3}/></span>}
     </button>)}
   </div>
-  {confirmSpicy&&<div className="tusnya-mood-confirm" role="group" aria-label="Подтверждение режима 18+"><strong>Все участники — совершеннолетние?</strong><p>Неловкие признания и острые шутки. Только по общему согласию; пропуск доступен.</p><div><button type="button" onClick={()=>{setConfirmSpicy(false);onChange("spicy");}}>Да, выбираем 18+</button><button type="button" onClick={()=>setConfirmSpicy(false)}>Не сейчас</button></div></div>}
+  {confirmSpicy&&<div className="tusnya-mood-confirm" role="group" aria-label="Подтверждение режима 18+"><strong>Все участники — совершеннолетние?</strong><p>Неловкие признания и острые шутки. Только по общему согласию; пропуск доступен.</p><div><button type="button" onClick={()=>{setConfirmSpicy(false);if(isTusnya()&&value!=="spicy")tusnyaHaptic("selection");onChange("spicy");}}>Да, выбираем 18+</button><button type="button" onClick={()=>setConfirmSpicy(false)}>Не сейчас</button></div></div>}
   {value==="spicy"&&<p className="tusnya-mood-note" role="status">Только для совершеннолетней компании и если все согласны. Неудобный вопрос? Можно пропустить без объяснений.</p>}
  </fieldset>;
 }

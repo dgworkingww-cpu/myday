@@ -1,3 +1,4 @@
+import {useRosterState,useEveningRoster} from "./EveningRosterContext";
 import SvoyakLocalPreferences from "./SvoyakLocalPreferences";
 import QuickCardFeedback from "./QuickCardFeedback";
 import {readQuickFeedback, readQuickHistory, recordQuickSeen} from "./quick-deck-history";
@@ -45,15 +46,16 @@ const specialMeta={
 };
 
 export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:string;nightMood?:Mood;onCatalog?:()=>void}={}){
+ const locked=useEveningRoster();
  const [incomingCode,setIncomingCode]=useState(inviteCode);
  const [game,setGame]=useState<Game|null>(()=>nightMood?null:initial());
  const [view,setView]=useState<"lobby"|"setup"|"game"|"online"|"private"|"visual">(()=>isTusnya()&&incomingCode?"online":"lobby");
  const [mode,setMode]=useState<Mode>(()=>isTusnya()&&readCompany()?"party":"solo");
  const [mood,setMood]=useState<Mood>(nightMood??(isTusnya()?defaultTusnyaMood():"party"));
  const [themes24,setThemes24]=useState<string[]>([]); const [consent24,setConsent24]=useState(nightMood==="spicy");
- const [company,setCompany]=useState(()=>rosterForGame(2,2));
- const [size,setSize]=useState(()=>isTusnya()?Math.min(4,readCompany()?.length??2):2);
- const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(rosterForGame(2,2),Math.min(4,readCompany()?.length??2)):namesDefault);
+ const [company,setCompany]=useRosterState(()=>rosterForGame(2,2));
+ const [size,setSize]=useState(()=>isTusnya()?Math.min(4,locked?.length??readCompany()?.length??2):2);
+ const [teamNames,setTeamNames]=useState(()=>isTusnya()?companyTeamNames(locked??rosterForGame(2,2),Math.min(4,locked?.length??readCompany()?.length??2)):namesDefault);
  const [timer,setTimer]=useState(true);
  const [answerSeconds,setAnswerSeconds]=useState(30);
  const [now,setNow]=useState(Date.now);
@@ -114,21 +116,21 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
  },[phase,game?.active,turn?.id,game?.finalIndex]);
 
  const validCompany=!isTusnya()||mode!=="party"||!!normalizeCompany(company)&&teamNames.slice(0,size).every(n=>n.trim())&&new Set(teamNames.slice(0,size).map(n=>n.trim().slice(0,22).toLocaleLowerCase("ru"))).size===size;
- function updateCompany(names:string[],teamCount=size){const next=[...names];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
- function changeSize(n:number){setSize(n);if(isTusnya())updateCompany(company,n);}
+ function updateCompany(names:readonly string[],teamCount=size){if(locked&&teamCount>locked.length)return;const next=[...(locked??names)];while(next.length<teamCount)next.push(nextPlayerName(next));setCompany(next);setTeamNames(companyTeamNames(next,teamCount));}
+ function changeSize(n:number){if(locked&&n>locked.length)return;setSize(n);if(isTusnya())updateCompany(company,n);}
  function start(){
   if(!validCompany||(isTusnya()&&(!validThemes24(moodContext24(mood),themes24,6)||mood==="spicy"&&!consent24)))return;
   if(isTusnya()&&mode==="party")saveCompany(company);
   const seed=Math.floor(Math.random()*0x100000000);
   const localMood=mood==="holiday"?"holiday":mood==="memes"?"stream":mood==="spicy"?"hot":mood==="smart"?"smart":mood==="mix"?"mix":"party";
-  const base=newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v24":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined);
+  const base=newGame(mode,isTusnya()&&mode==="solo"?namesDefault:teamNames.slice(0,size),timer,seed,answerSeconds,isTusnya()?"party-inline-v25":"party-inline-2026",isTusnya()?localMood:undefined,isTusnya()?themes24:undefined);
   setGame(isTusnya()?preferLocalBoardSeed(base,localDeck,readQuickFeedback("svoyak"),readQuickHistory("svoyak")):base);
   if(isTusnya())markGameLaunched("svoyak",mood);
   setNow(Date.now());
   setConfirmReset(false);
   setView("game");
  }
- function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
+ function openSetup(){setConfirmReset(false);if(isTusnya()){setMood(nightMood??defaultTusnyaMood());setThemes24([]);setConsent24(nightMood==="spicy");const saved=locked??readCompany();if(saved){const count=Math.min(4,saved.length);setSize(count);setMode("party");updateCompany(saved,count);}}setView("setup");}
  const back=<button type="button" className="game-back" onClick={()=>{setView("lobby");setConfirmReset(false);}}><ArrowLeft size={17} aria-hidden="true"/>{isTusnya()?"К «Свояку»":"К играм"}</button>;
  const title=(s:string,key?:string)=> <h2 key={key} tabIndex={-1} ref={heading}>{s}</h2>;
  const rules=<details className="game-rules"><summary><CircleHelp size={18} aria-hidden="true"/> Правила</summary>
@@ -162,13 +164,13 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
   <section className="game-card">
    <div className="game-kicker">НАСТРОЙКА ПАРТИИ</div>{title("Как играем?")}
    <div className="game-modes" role="group" aria-label="Режим">
-    <button type="button" disabled={!!nightMood} aria-pressed={mode==="solo"} onClick={()=>setMode("solo")}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
+    <button type="button" disabled={!!nightMood} aria-pressed={mode==="solo"} onClick={()=>{if(!locked)setMode("solo");}}><Gamepad2 size={20} aria-hidden="true"/><strong>Соло</strong><small>Побей свой рекорд</small></button>
     <button type="button" aria-pressed={mode==="party"} onClick={()=>setMode("party")}><Users size={20} aria-hidden="true"/><strong>Компания</strong><small>На одном телефоне</small></button>
    </div>
    {mode==="party"&&<div className="game-teams">
-    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>changeSize(n)}>{n}</button>)}</div></fieldset>
+    <fieldset><legend>Сколько команд?</legend><div className="game-segments">{[2,3,4].map(n=><button type="button" key={n} aria-pressed={size===n} disabled={!!locked&&n>locked.length} onClick={()=>changeSize(n)}>{n}</button>)}</div></fieldset>
     {isTusnya()&&<TeamCompany names={company} count={size} min={size} onChange={n=>updateCompany(n)}/>}
-    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} onChange={e=>{const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
+    {teamNames.slice(0,size).map((name,i)=><label key={i}>Команда {i+1}<input value={name} readOnly={!!locked&&company.length===size} onChange={e=>{if(locked&&company.length===size)return;const value=e.target.value;setTeamNames(ns=>ns.map((s,j)=>j===i?value:s));if(!locked&&isTusnya()&&company.length===size)setCompany(ns=>ns.map((n,j)=>j===i?value:n));}} maxLength={22} placeholder={namesDefault[i]}/></label>)}{!validCompany&&<p role="status">Введите разные непустые имена и названия команд.</p>}
    </div>}
    {isTusnya()&&!nightMood&&<MoodCards confirmAdult={false} value={mood} onChange={m=>{setMood(m);setThemes24([]);setConsent24(false);}} choices={["holiday","party","memes","smart","spicy","mix"]} label="Какие вопросы хочется?"/>}
    {isTusnya()&&<Themes24 context={moodContext24(mood)} selected={themes24} set={setThemes24} required={6}/>}
@@ -199,7 +201,7 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
   }))}/>:<div className="game-score-strip" aria-label="Счёт команд">{game.teams.map((team,i)=><div className="game-score" data-current={player===team&&phase!=="end"} key={i}>
   <span>{team.name}</span><strong>{team.score<0?"−"+Math.abs(team.score):team.score}</strong></div>)}</div>;
  const answered=phase==="result";
- const typed=(game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24")&&!!clue&&(manualLocal33(clue)||((game.edition==="party-inline-v23"||game.edition==="party-inline-v24")&&manualLocal35(clue)));
+ const typed=(game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24"||game.edition==="party-inline-v25")&&!!clue&&(manualLocal33(clue)||((game.edition==="party-inline-v23"||game.edition==="party-inline-v24"||game.edition==="party-inline-v25")&&manualLocal35(clue)));
  if(phase==="end"){
   const highest=Math.max(...game.teams.map(t=>t.score));
   const winners=game.teams.filter(t=>t.score===highest);
@@ -242,7 +244,7 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
     {isTusnya()&&!activeClock&&phase!=="result"&&<span className="sv-clock-space" aria-hidden="true"/>}{activeClock&&<div className="game-clock" data-low={remaining<=5} aria-label={`Осталось ${remaining} секунд`}><Clock3 size={16} aria-hidden="true"/>{remaining} с</div>}
    </div>
    {activeClock&&<div className="game-time-track" aria-hidden="true"><i style={{transform:`scaleX(${Math.min(1,remaining/(final?FINAL_SECONDS:(game.answerSeconds??TIMER_SECONDS)))})`}}/></div>}
-   {clue.photo&&!pilot&&<CluePhoto key={clue.photo} file={clue.photo} alt={isTusnya()&&(game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24"||clue.visual||legacyPromptPhoto(clue.prompt))&&!answered?undefined:clue.alt}/>}
+   {clue.photo&&!pilot&&<CluePhoto key={clue.photo} file={clue.photo} alt={isTusnya()&&(game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24"||game.edition==="party-inline-v25"||clue.visual||legacyPromptPhoto(clue.prompt))&&!answered?undefined:clue.alt}/>}
    {!clue.photo&&(clue.visual||legacyPhoto)&&(isTusnya()?legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="game-note clue-photo-error" role="status">Картинка недоступна. Можно пропустить вопрос.</p>:turn.id>=5&&turn.id<10?<div className="game-picture"><ClueArt id={turn.id} label={clue.label??"Визуальная подсказка"}/></div>:<div className="game-picture" role="img" aria-label={clue.label??"Визуальная подсказка"}>{clue.visual}</div>)}
    {title(isTusnya()?tusnyaCluePrompt(clue.prompt):clue.prompt,isTusnya()?String(turn.id):undefined)}
    {clue.djUrl&&audible&&<div className="game-clue-media"><p className="game-note">Передай телефон диджею, чтобы он включил оригинал.</p><a className="game-ghost" href={clue.djUrl} target="_blank" rel="noreferrer" onClick={voice.hush}>Включить трек</a></div>}
@@ -258,7 +260,7 @@ export default function Games({inviteCode,nightMood,onCatalog}:{inviteCode?:stri
       {answered&&i===clue.answer?<Check size={18} aria-hidden="true"/>:answered&&i===turn.selection?<X size={18} aria-hidden="true"/>:null}</button>)}
    </div>}
    {answered?<><div className={"game-explanation"+(isTusnya()?" tusnya-feedback":"")} role="status" data-tusnya-result={isTusnya()?turn.outcome==="correct"?"right":turn.outcome==="wrong"?"miss":undefined:undefined}>
-    <strong className={isTusnya()?"tusnya-feedback-label":undefined}>{isTusnya()&&(turn.outcome==="correct"?<Check size={17} aria-hidden="true"/>:turn.outcome==="wrong"?<X size={17} aria-hidden="true"/>:turn.outcome==="timeout"?<Clock3 size={17} aria-hidden="true"/>:null)}{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{(game.edition==="party-inline-v14"||game.edition==="party-inline-v15"||game.edition==="party-inline-v16"||game.edition==="party-inline-v17"||game.edition==="party-inline-v18"||game.edition==="party-inline-v19"||game.edition==="party-inline-v20"||game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24")&&clue.reference&&(!clue.credit||clue.reference!==clue.source)&&<p className="game-note"><a href={clue.reference} target="_blank" rel="noreferrer">Проверка факта</a></p>}</div>
+    <strong className={isTusnya()?"tusnya-feedback-label":undefined}>{isTusnya()&&(turn.outcome==="correct"?<Check size={17} aria-hidden="true"/>:turn.outcome==="wrong"?<X size={17} aria-hidden="true"/>:turn.outcome==="timeout"?<Clock3 size={17} aria-hidden="true"/>:null)}{turn.outcome==="correct"?`Верно · +${turn.stake}`:turn.outcome==="wrong"?`Мимо · −${turn.stake}`:turn.outcome==="timeout"?"Время вышло":"Вопрос пропущен"}</strong><p>{clue.explanation}</p>{clue.credit&&<p className="game-note">{clue.credit}{clue.source&&<> · <a href={clue.source} target="_blank" rel="noreferrer">Источник</a></>}{clue.license&&<> · <a href={clue.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{(game.edition==="party-inline-v14"||game.edition==="party-inline-v15"||game.edition==="party-inline-v16"||game.edition==="party-inline-v17"||game.edition==="party-inline-v18"||game.edition==="party-inline-v19"||game.edition==="party-inline-v20"||game.edition==="party-inline-v21"||game.edition==="party-inline-v22"||game.edition==="party-inline-v23"||game.edition==="party-inline-v24"||game.edition==="party-inline-v25")&&clue.reference&&(!clue.credit||clue.reference!==clue.source)&&<p className="game-note"><a href={clue.reference} target="_blank" rel="noreferrer">Проверка факта</a></p>}</div>
     <button type="button" className="game-primary" onClick={()=>dispatch({type:"continue"})}>{game.seen.length===CLUE_COUNT?"К финалу":"К табло"}<ArrowRight size={17} aria-hidden="true"/></button>{isTusnya()&&<QuickCardFeedback key={turn.id} game="svoyak" prompt={clue.prompt} policy="board"/>}</>:
     final?<p className="game-note">Правильный ответ откроется после всех ставок.</p>:
     <button type="button" className="game-plain" disabled={turn.reading} onClick={()=>answer(null,true)}>Пропустить</button>}

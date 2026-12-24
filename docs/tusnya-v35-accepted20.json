@@ -1,0 +1,971 @@
+[
+  {
+    "id": "ordinary:truth:spicy:dbce374d9ec898db52d2",
+    "inventoryId": "ordinary:truth:spicy:dbce374d9ec898db52d2",
+    "sampleIndex": 0,
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": "Какого бывшего ты бы не признал даже на детекторе лжи?",
+    "after": "О ком из бывших тебе было бы неловко признаться новому партнёру, что вы всё ещё переписываетесь?",
+    "beforeDigest": "dbce374d9ec898db52d2735b9aed7fccaf347246d95ea904ac54e9c797bf91b1",
+    "afterDigest": "8d7a2d672819e95af09ad0e80338c297541b9b20ae7f8e71df9bc922bdf885a0",
+    "samplePromptDigest": "cf64ccb5f7cf541590e7993dd1bae4e1a353bcb03e4922e63fd3c562d0d94650",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Конкретная взрослая неоднозначность; добровольный ответ можно без имени.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 0,
+    "stableId": "ordinary:truth:spicy:dbce374d9ec898db52d2",
+    "candidateDigest": "8d7a2d672819e95af09ad0e80338c297541b9b20ae7f8e71df9bc922bdf885a0",
+    "jsonOrderDigest": "8d7a2d672819e95af09ad0e80338c297541b9b20ae7f8e71df9bc922bdf885a0",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:never:memes:fb8b74fedb0411679682",
+    "inventoryId": "ordinary:never:memes:fb8b74fedb0411679682",
+    "sampleIndex": 6,
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Пытался повторить вирусный танец и понял, что ноги против.",
+    "after": "Кидал танцующую ёлку из Химок вместо ответа на серьёзное сообщение.",
+    "beforeDigest": "fb8b74fedb04116796827c3a0eeddced690981a147594c0e6690f77ae98a3ce3",
+    "afterDigest": "fb1d7a719e0dd45f62e9f60f136ba843ca56352661d252d283577b638e7fb396",
+    "samplePromptDigest": "fed37ec729273e0f0454159d9420099eedd62e078378de53504100c96a236b9d",
+    "source": "TREE",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://tvgram.ru/fontankaspb/115905",
+      "checkedDate": "2026-12-24",
+      "note": "21 декабря 2026 репост публикации Фонтанки описывает танцующую ёлку из Химок как текущий мем. Подтверждает формат, не весь TikTok; карточка не воспроизводит ролик/музыку.",
+      "reviewerStatus": "independently-confirmed-exact-context"
+    },
+    "reason": "Правдоподобное действие с реальным свежим мемом, Фонтанка Dec21 подтверждает танцующую ёлку.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 1,
+    "stableId": "ordinary:never:memes:fb8b74fedb0411679682",
+    "candidateDigest": "fb1d7a719e0dd45f62e9f60f136ba843ca56352661d252d283577b638e7fb396",
+    "jsonOrderDigest": "fb1d7a719e0dd45f62e9f60f136ba843ca56352661d252d283577b638e7fb396",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.65,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:never:holiday:fe1de6f9bfe7614f7ca4",
+    "inventoryId": "ordinary:never:holiday:fe1de6f9bfe7614f7ca4",
+    "sampleIndex": 7,
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "…пел новогоднюю песню не теми словами.",
+    "after": "…так уверенно путал слова новогодней песни, что друзья начали повторять мою версию.",
+    "beforeDigest": "fe1de6f9bfe7614f7ca440760190f8a4367205775af73deea43856cab68dfc6a",
+    "afterDigest": "58d5f5f92992120ef0439056855179253c128fbf3b4ac7743691b5872fb873bf",
+    "samplePromptDigest": "91031726d871f8c143198dd4e6c2aa40c1d955226fdbfb1deb8c9e06c203cc9d",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Праздничный провал с хорошей неожиданной реакцией друзей.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 2,
+    "stableId": "ordinary:never:holiday:fe1de6f9bfe7614f7ca4",
+    "candidateDigest": "58d5f5f92992120ef0439056855179253c128fbf3b4ac7743691b5872fb873bf",
+    "jsonOrderDigest": "58d5f5f92992120ef0439056855179253c128fbf3b4ac7743691b5872fb873bf",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b19-ne-006",
+    "inventoryId": "constructor:b19-ne-006",
+    "sampleIndex": 9,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Я никогда не искал ёлочную игрушку, которую уже сам повесил."
+    },
+    "after": {
+      "prompt": "Я никогда не прятал новогодний подарок так хорошо, что потом сам не мог его найти."
+    },
+    "beforeDigest": "cb2422fab661abe11572049718692f5d6c2e06326d9c13453b47e09f5a89dd4a",
+    "afterDigest": "de08d9f49e77802e39f1e3de2a42b79dd67c32d2309537fa99b619341a41fcde",
+    "samplePromptDigest": "2da1702815998bf9e66c5c6f9221f28075668c14e607685f5ce31aba75e66011",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Узнаваемая праздничная нелепость, реально могла случиться, конкретный скрытый подарок.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 3,
+    "stableId": "constructor:b19-ne-006",
+    "candidateDigest": "de08d9f49e77802e39f1e3de2a42b79dd67c32d2309537fa99b619341a41fcde",
+    "jsonOrderDigest": "de08d9f49e77802e39f1e3de2a42b79dd67c32d2309537fa99b619341a41fcde",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b18-li-023",
+    "inventoryId": "constructor:b18-li-023",
+    "sampleIndex": 13,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Две смешные причины ревности в знакомых фильмах и одну придумай."
+    },
+    "after": {
+      "prompt": "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+    },
+    "beforeDigest": "f63aca33c5b1a23cc76dfb022a27739ec7e6252ce554809703a7bacb9161b5e2",
+    "afterDigest": "100d65e478c56dbbe8bb954705e0c730d84d6166b49bc238c9f04cf3f7457d65",
+    "samplePromptDigest": "f5fee6803f7e4a402478d8d0ea7d75166c3131f74307e2fc7b249ed0756f9fdd",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Конкретная ревность к бывшим и реальные истории; добровольно без имён.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 6,
+    "stableId": "constructor:b18-li-023",
+    "candidateDigest": "100d65e478c56dbbe8bb954705e0c730d84d6166b49bc238c9f04cf3f7457d65",
+    "jsonOrderDigest": "100d65e478c56dbbe8bb954705e0c730d84d6166b49bc238c9f04cf3f7457d65",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b03-fi-007",
+    "inventoryId": "constructor:b03-fi-007",
+    "sampleIndex": 24,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "parties"
+    ],
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Назови три фразы, которые говорит человек, открывая первый подарок."
+    },
+    "after": {
+      "prompt": "Три фразы, которыми спасаешь неловкость, распаковав ужасный новогодний подарок."
+    },
+    "beforeDigest": "d06d9b88230835262fa80c6980b471f1781589cd8f72f7902d5ad0cd8b4cc036",
+    "afterDigest": "fa1823e51795e2b774e5e6f0ff9670ea927a8a465f3e7c6a3c2010650e6ffed2",
+    "samplePromptDigest": "0dbf3be54724975b2650d7d96d5afba71c8d38e8a2c5f931896902a8c9bd0cc2",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Три естественных быстрых ответа, сильная праздничная неловкость.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 7,
+    "stableId": "constructor:b03-fi-007",
+    "candidateDigest": "fa1823e51795e2b774e5e6f0ff9670ea927a8a465f3e7c6a3c2010650e6ffed2",
+    "jsonOrderDigest": "fa1823e51795e2b774e5e6f0ff9670ea927a8a465f3e7c6a3c2010650e6ffed2",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:charades:holiday:d12114ac03b19cb6c8ec",
+    "inventoryId": "ordinary:charades:holiday:d12114ac03b19cb6c8ec",
+    "sampleIndex": 27,
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Сугроб у ёлки",
+    "after": "Поскользнуться с ёлкой",
+    "beforeDigest": "d12114ac03b19cb6c8ec4cd159f03e11d45cac0d5abefaec17d3ad1968751d84",
+    "afterDigest": "59e2b88c52c91b28c8fed93ad13784be20e305b86e2514ec6f1959b659014717",
+    "samplePromptDigest": "f7af5a29b638b0a75cab0f4d943ab5d7b829e4835f27f4eff648c17e4876db87",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Три слова, естественная пантомима с праздничным предметом; только изобразить.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 8,
+    "stableId": "ordinary:charades:holiday:d12114ac03b19cb6c8ec",
+    "candidateDigest": "59e2b88c52c91b28c8fed93ad13784be20e305b86e2514ec6f1959b659014717",
+    "jsonOrderDigest": "59e2b88c52c91b28c8fed93ad13784be20e305b86e2514ec6f1959b659014717",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b15-fl-026",
+    "inventoryId": "constructor:b15-fl-026",
+    "sampleIndex": 43,
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "На вечеринке для взрослых начинает читать лекцию о романтике, хотя остальные пришли играть и шутить."
+    },
+    "after": {
+      "prompt": "В компании рассказывает, кто из бывших был лучше в постели, но не называет имён."
+    },
+    "beforeDigest": "db9e9bc821d8b01be97a88a222f8f6f015942860ef02706b5e82e55c0dcad578",
+    "afterDigest": "dfe8681f7b1e3b6d2dc4aef090320b7ba9e539896dfe409c47c32ff63f9fd0bb",
+    "samplePromptDigest": "ac0d7ce3f59745c700cbdc2d97bd9f3545afb6df1f86b41cb4164bd754d44a81",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Действительно взрослый бестактный поступок, анонимность оставляет две стороны спора.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 10,
+    "stableId": "constructor:b15-fl-026",
+    "candidateDigest": "dfe8681f7b1e3b6d2dc4aef090320b7ba9e539896dfe409c47c32ff63f9fd0bb",
+    "jsonOrderDigest": "dfe8681f7b1e3b6d2dc4aef090320b7ba9e539896dfe409c47c32ff63f9fd0bb",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b15-sy-041",
+    "inventoryId": "constructor:b15-sy-041",
+    "sampleIndex": 48,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Какую табличку смешнее всего повесить перед входом в клуб для ночных разговоров?",
+      "choices": [
+        "До первой зевоты",
+        "Только без пафоса",
+        "Режим «серьёзность выключена»"
+      ]
+    },
+    "after": {
+      "prompt": "Какая фраза после полуночи заставит тебя пожалеть, что включил громкую связь?",
+      "choices": [
+        "К кому едем после этого?",
+        "Твои трусы у меня",
+        "Это тот самый бывший?"
+      ]
+    },
+    "beforeDigest": "0c9d371542d9914fd3cdc95991d7a2d050586e97065f2e60a660b74440e15427",
+    "afterDigest": "f39f2afea0082120e35c05881ac621a23a7759dac259eb407da89f65540138d8",
+    "samplePromptDigest": "5f26513c754abaf44c4de86dda116c5b222340fda045616d00710c701602ebd5",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Три короткие сравнимые неловкие взрослые реплики; выбор без раскрытия приватной информации.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 11,
+    "stableId": "constructor:b15-sy-041",
+    "candidateDigest": "f39f2afea0082120e35c05881ac621a23a7759dac259eb407da89f65540138d8",
+    "jsonOrderDigest": "3a49346238ffba5bb950dc8729c8db09ddd87f5cc62761f8671d918ae081dbaf",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b10-sy-030",
+    "inventoryId": "constructor:b10-sy-030",
+    "sampleIndex": 49,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark",
+      "newYear"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Что двусмысленнее звучит в рекламе ночного новогоднего клуба?",
+      "choices": [
+        "Вход с подарком",
+        "Жаркая ночь",
+        "Танцуем до конца"
+      ]
+    },
+    "after": {
+      "prompt": "Какую надпись на новогоднем подарке из секс-шопа смешнее всего прочитать при бабушке?",
+      "choices": [
+        "Открыть после полуночи",
+        "Для тихого вечера",
+        "Батарейки в комплекте"
+      ]
+    },
+    "beforeDigest": "ca09eb124655daf2ff369de7112f55dbd6cf999338cd02efef6df11dc828cecc",
+    "afterDigest": "12fe46f2e77d01379ae1d8b72259f265f63ef7e24c43c5f6402ce4e1896dc3af",
+    "samplePromptDigest": "2d8b04cd7c4ef3d9ca5670881551fb8fe2807737bd0aca5c42a9bc91de6a1715",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Все четыре тематических тега точны, абсурдная взрослая гипотеза, варианты сравнимы.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 12,
+    "stableId": "constructor:b10-sy-030",
+    "candidateDigest": "12fe46f2e77d01379ae1d8b72259f265f63ef7e24c43c5f6402ce4e1896dc3af",
+    "jsonOrderDigest": "85d64e73c1db1074c5bdd949162c08436ac1aa1592087dc8bd22c12761483cfa",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:identity:spicy:5a48a6b4e3fa1eb28233",
+    "inventoryId": "ordinary:identity:spicy:5a48a6b4e3fa1eb28233",
+    "sampleIndex": 50,
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": [
+      "Серийный флиртун",
+      "Персонаж"
+    ],
+    "after": [
+      "Ведущий стрип-шоу",
+      "Профессия"
+    ],
+    "beforeDigest": "5a48a6b4e3fa1eb28233150051f9b3eb2c2940a403d23ae7a5facf61b4358aab",
+    "afterDigest": "9a1535c6c11373a6782f0e9d5ae8a0401be1a2899dab8f9a89f67b170a740f62",
+    "samplePromptDigest": "d85bf22b1e067b1832fed396a58bd975c1ef4a5a99f912a7b8ac760e057d98ab",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Взрослая узнаваемая роль, ясные свойства для вопросов да/нет.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 13,
+    "stableId": "ordinary:identity:spicy:5a48a6b4e3fa1eb28233",
+    "candidateDigest": "9a1535c6c11373a6782f0e9d5ae8a0401be1a2899dab8f9a89f67b170a740f62",
+    "jsonOrderDigest": "9a1535c6c11373a6782f0e9d5ae8a0401be1a2899dab8f9a89f67b170a740f62",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b16-im-024",
+    "inventoryId": "constructor:b16-im-024",
+    "sampleIndex": 58,
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Личный сюрприз",
+      "pair": [
+        "Шкатулка с секретом",
+        "Конверт с запиской"
+      ]
+    },
+    "after": {
+      "prompt": "Секретные переписки",
+      "pair": [
+        "Переписка с бывшими",
+        "Переписка с тайной симпатией"
+      ]
+    },
+    "beforeDigest": "61e48dd188d0ddf335a0d01430588c3e4d11b637c9c8dc01c64560f08c6c868b",
+    "afterDigest": "f06a02805ccce5a7af6c296afbaff47c3e1022d8482f461291d0dd3c9cdb6d41",
+    "samplePromptDigest": "dfafca3d8f9511b75e20607c46aeec22ec6ecadb907af43fdf2cdefa3a651708",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Две близкие приватно-романтические ситуации, понятные косвенные подсказки, точные теги.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 15,
+    "stableId": "constructor:b16-im-024",
+    "candidateDigest": "f06a02805ccce5a7af6c296afbaff47c3e1022d8482f461291d0dd3c9cdb6d41",
+    "jsonOrderDigest": "aed2ad8d8d74b5e627d1b8755d16092d370ee1c674227e4d6fa6267d86218b49",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:phone:holiday:a49a34ab1a79a07c1701",
+    "inventoryId": "ordinary:phone:holiday:a49a34ab1a79a07c1701",
+    "sampleIndex": 62,
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Пчела в шапке открывает новогодний корпоратив.",
+    "after": "Из подарочной коробки вылезает гость с гирляндой на шее.",
+    "beforeDigest": "a49a34ab1a79a07c1701453761b962926ed49160e7ef932e29fbbd6c5cf8f690",
+    "afterDigest": "c609114b5a4f639ebb1c8510a243275cb68987d01b27a5c4a2f76037776a5ca3",
+    "samplePromptDigest": "3ad5263941c749e98bcbe94ea6df795b09433eed95d1052c4196f81a8f0f65ec",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Ясная смешная картинка для рисунка, новогодний контекст.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 16,
+    "stableId": "ordinary:phone:holiday:a49a34ab1a79a07c1701",
+    "candidateDigest": "c609114b5a4f639ebb1c8510a243275cb68987d01b27a5c4a2f76037776a5ca3",
+    "jsonOrderDigest": "c609114b5a4f639ebb1c8510a243275cb68987d01b27a5c4a2f76037776a5ca3",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:wrong:memes:3786fe982f9ea9086a15",
+    "inventoryId": "ordinary:wrong:memes:3786fe982f9ea9086a15",
+    "sampleIndex": 66,
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": [
+      "Какое число произносят вторым в меме 6–7?",
+      "Семь"
+    ],
+    "after": [
+      "Что в меме «Тупая фрукта» висит дома вместо того, чтобы расти на пальме?",
+      "Банан"
+    ],
+    "beforeDigest": "3786fe982f9ea9086a15a41f2797295b1dfc8367a2dc9791b252de41a8398428",
+    "afterDigest": "002d2ce23a0faa2a28e64ca22ea7f5237d79e28cf4416c9086353bee1f814d55",
+    "samplePromptDigest": "6e8db08f2adf1a9a6334819f5b10f44c7ffd03cc11c29517c4fad4b92bdf1554",
+    "source": "BAN",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://memepedia.world/tupaya-frukta/",
+      "checkedDate": "2026-12-24",
+      "note": "6 декабря 2026 человек из Бразилии подвесил бананы и шутил, что они думают, будто всё ещё на дереве; неверный автоперевод стал мемом русскоязычных соцмедиа.",
+      "reviewerStatus": "independently-confirmed-exact-context"
+    },
+    "reason": "Пальма и фрукт создают очевидный рефлекс, точный свежий мем подтверждён Memepedia Dec8 lines38–58.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 17,
+    "stableId": "ordinary:wrong:memes:3786fe982f9ea9086a15",
+    "candidateDigest": "002d2ce23a0faa2a28e64ca22ea7f5237d79e28cf4416c9086353bee1f814d55",
+    "jsonOrderDigest": "002d2ce23a0faa2a28e64ca22ea7f5237d79e28cf4416c9086353bee1f814d55",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:wrong:holiday:156b0ab32df6c8241b11",
+    "inventoryId": "ordinary:wrong:holiday:156b0ab32df6c8241b11",
+    "sampleIndex": 67,
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": [
+      "Кто постоянно роняет ёлку у себя дома?",
+      "Кот, кошка"
+    ],
+    "after": [
+      "Кто мяукает, усевшись на макушке ёлки?",
+      "Кот, кошка"
+    ],
+    "beforeDigest": "156b0ab32df6c8241b110223a528f412c9cdcd38484fba821dd0a970c0fbdaba",
+    "afterDigest": "a4cfcd13ecead6cc41dd87f8f28604609ac35b34bd4a53e78d121b9b148b7432",
+    "samplePromptDigest": "523e0b6c9a2288a9bdfca1ae4e5706abf4ed4faf5e0c0f2643812fdbde4e6d1c",
+    "source": "K",
+    "sourceVerification": {
+      "status": "stable_common_knowledge",
+      "note": "Обычная лексика/узнаваемое действие с единым простым ответом; рефлекс намеренно лёгкий для Wrong Answer."
+    },
+    "reason": "Однозначный рефлекс по мяуканью, праздничная картинка, нет готового неверного ответа.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 18,
+    "stableId": "ordinary:wrong:holiday:156b0ab32df6c8241b11",
+    "candidateDigest": "a4cfcd13ecead6cc41dd87f8f28604609ac35b34bd4a53e78d121b9b148b7432",
+    "jsonOrderDigest": "a4cfcd13ecead6cc41dd87f8f28604609ac35b34bd4a53e78d121b9b148b7432",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b06-wr-013",
+    "inventoryId": "constructor:b06-wr-013",
+    "sampleIndex": 68,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Чем обычно подмигивают во время флирта: глазом или коленом?",
+      "answer": "Глазом"
+    },
+    "after": {
+      "prompt": "Чем обычно подмигивают человеку, которому только что прислали пошлый комплимент?",
+      "answer": "Глазом"
+    },
+    "beforeDigest": "25b8d4c87ee3d6e55a9cb1f3b184cfcb19053facd465b2ef4a31d14629d8dc2f",
+    "afterDigest": "c792b12d1740d2d1f5c252ac55d0beaef96ed36d443736d11657deac724488a6",
+    "samplePromptDigest": "a5022cbba912d872accdfc5f170ba1796d3402e4bd124f8d63cfc65dd5d369a8",
+    "source": "K",
+    "sourceVerification": {
+      "status": "stable_common_knowledge",
+      "note": "Обычная лексика/узнаваемое действие с единым простым ответом; рефлекс намеренно лёгкий для Wrong Answer."
+    },
+    "reason": "Ясный рефлекс, взрослый контекст, свободный неправильный ответ.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 19,
+    "stableId": "constructor:b06-wr-013",
+    "candidateDigest": "c792b12d1740d2d1f5c252ac55d0beaef96ed36d443736d11657deac724488a6",
+    "jsonOrderDigest": "72f61f44366c6b1a436ec15997458f59fd7088025bbdab30ab144a918d76728d",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "b10-wr-018",
+    "inventoryId": "constructor:b10-wr-018",
+    "sampleIndex": 69,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "У какой птицы из мема про плохое предзнаменование скакалка может запутаться в гирлянде?",
+      "answer": "У совы"
+    },
+    "after": {
+      "prompt": "Какое праздничное дерево стало декабрьским танцором из Химок?",
+      "answer": "Ёлка, ель"
+    },
+    "beforeDigest": "c0d44095d307fff8790fb715ef9f6cb5ded3d29ae15478f4619fe15448662891",
+    "afterDigest": "0318124dacfcf6d0e80a7edceee40199ef5b34441f98d53df6eec59afc3a9d56",
+    "samplePromptDigest": "9b3c81d59b7bba5385a3fe5015aa738763bec31846960c5c5639627c4705e6cc",
+    "source": "TREE",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://tvgram.ru/fontankaspb/115905",
+      "checkedDate": "2026-12-24",
+      "note": "21 декабря 2026 репост публикации Фонтанки описывает танцующую ёлку из Химок как текущий мем. Подтверждает формат, не весь TikTok; карточка не воспроизводит ролик/музыку.",
+      "reviewerStatus": "independently-confirmed-exact-context"
+    },
+    "reason": "Из праздничного дерева легко вывести правильный рефлекс, свежий мем подтверждён Фонтанкой Dec21.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 20,
+    "stableId": "constructor:b10-wr-018",
+    "candidateDigest": "0318124dacfcf6d0e80a7edceee40199ef5b34441f98d53df6eec59afc3a9d56",
+    "jsonOrderDigest": "fe0a51f6ab68817b49d980f384ad806d98d183f1c5e5fa6a9ae440d492895e26",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:court:spicy:913d0abf10144e39c1f4",
+    "inventoryId": "ordinary:court:spicy:913d0abf10144e39c1f4",
+    "sampleIndex": 75,
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "origin": "new100 independent weak sample",
+    "before": "Поставил фото с чужим букетом в профиль.",
+    "after": "Выложил фото с чужим букетом, чтобы заставить бывших ревновать, а дарителя даже не знает.",
+    "beforeDigest": "913d0abf10144e39c1f46e98d7d6af4159afe234c85cab8a393e07644bd7d270",
+    "afterDigest": "d58e9bdfb5f96021e75f061c7be7514b85222be5a9c19c455bdebaab9135a362",
+    "samplePromptDigest": "18797ac27b8fd8ff8878cb58e14342c2185f6d14de43790c006d78658348ac45",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Необычная взрослая социальная провокация, есть обвинение и мотив; можно защищать.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 21,
+    "stableId": "ordinary:court:spicy:913d0abf10144e39c1f4",
+    "candidateDigest": "d58e9bdfb5f96021e75f061c7be7514b85222be5a9c19c455bdebaab9135a362",
+    "jsonOrderDigest": "d58e9bdfb5f96021e75f061c7be7514b85222be5a9c19c455bdebaab9135a362",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:court:holiday:9ffc0ab6769e0b53a307",
+    "inventoryId": "ordinary:court:holiday:9ffc0ab6769e0b53a307",
+    "sampleIndex": 77,
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Съел мандарины до полуночи.",
+    "after": "Объявил, что оливье должно настояться до полуночи, а сам тайком доел всю миску.",
+    "beforeDigest": "9ffc0ab6769e0b53a3071691c34710ac869b3ba8fcf78dc9c2576156d7380dd6",
+    "afterDigest": "b88874c5cbe3352bb365c922872f8e0b75590a069edd4de03f68fd22f2ac4295",
+    "samplePromptDigest": "1b53fb1e4c51bd4a750ae580f9a019ea96566de6b0143f1e43f9655d4f0d7a5a",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Конкретная праздничная подстава, смешные аргументы для суда.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 22,
+    "stableId": "ordinary:court:holiday:9ffc0ab6769e0b53a307",
+    "candidateDigest": "b88874c5cbe3352bb365c922872f8e0b75590a069edd4de03f68fd22f2ac4295",
+    "jsonOrderDigest": "b88874c5cbe3352bb365c922872f8e0b75590a069edd4de03f68fd22f2ac4295",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  },
+  {
+    "id": "ordinary:ranking:holiday:a7b6537a7918fb024d3b",
+    "inventoryId": "ordinary:ranking:holiday:a7b6537a7918fb024d3b",
+    "sampleIndex": 82,
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Любовь к мандаринам",
+    "after": "Насколько готов отдать последний мандарин человеку, который до полуночи съел половину коробки?",
+    "beforeDigest": "a7b6537a7918fb024d3bfaed9467952bdca7a3b210bd6cd824dacf573f278ef5",
+    "afterDigest": "ee9a124c56fe2d963b3f6c954d0355eff3964dce20e021edcfacb056800a038d",
+    "samplePromptDigest": "8a505ff1c1b49d338dafffaa6fa85faae4b236669fd394dbb4035d331c4498d9",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Понятная шкала с узнаваемой праздничной конфликтной ситуацией.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 23,
+    "stableId": "ordinary:ranking:holiday:a7b6537a7918fb024d3b",
+    "candidateDigest": "ee9a124c56fe2d963b3f6c954d0355eff3964dce20e021edcfacb056800a038d",
+    "jsonOrderDigest": "ee9a124c56fe2d963b3f6c954d0355eff3964dce20e021edcfacb056800a038d",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent"
+  }
+]

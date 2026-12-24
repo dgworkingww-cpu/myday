@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ordinary:lie:memes:1668a183cc2ee62dced1",
+    "inventoryId": "ordinary:lie:memes:1668a183cc2ee62dced1",
+    "sampleIndex": 11,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Когда я решил, что нахожусь в бэкрумс, хотя это обычное место.",
+    "after": "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное.",
+    "beforeDigest": "1668a183cc2ee62dced1f83836459951a5618a37e66dd733329fc230df20407f",
+    "afterDigest": "d6c3c1adab2e84e451f6abccb0567840a9ee463a9dd95a949fc70cdffd98369d",
+    "samplePromptDigest": "bdad5e36e0dfac342e5dbc0399dc593647c8e126ff64766cdfa0742d8cc74bab",
+    "source": "BACK",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://www.pravilamag.ru/news/culture-and-entertainment/14-12-2026/784141-nazvany-samye-populyarnye-memy-2026-goda/",
+      "additionalReference": "https://rb.ru/news/stali-izvestny-samye-populyarnye-memy-v-rossii-za-2026-god-siks-seven-zanyal-pervoe-mesto/",
+      "checkedDate": "2026-12-24",
+      "note": "Обе страницы открыты целиком: Правила жизни L41–47 и RB.RU L143–147. Ссылаются на исследование Медиалогии, четвёртое место по русскоязычным сообщениям за 1 янв–12 дек 2026, без отдельной атрибуции TikTok.",
+      "reviewerStatus": "independently-confirmed-exact-context"
+    },
+    "reason": "Механика два правдивых места и выдуманное ясна, свежая узнаваемость Backrooms подтверждена обоими датированными изданиями (14 Dec Правила жизни lines41–47, RB.RU lines143–147); не утверждает источник реального личного опыта.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 0,
+    "stableId": "ordinary:lie:memes:1668a183cc2ee62dced1",
+    "candidateDigest": "d6c3c1adab2e84e451f6abccb0567840a9ee463a9dd95a949fc70cdffd98369d",
+    "jsonOrderDigest": "d6c3c1adab2e84e451f6abccb0567840a9ee463a9dd95a949fc70cdffd98369d",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Accept exact payload.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "id": "ordinary:lie:holiday:37fc48fa06f5555efa25",
+    "inventoryId": "ordinary:lie:holiday:37fc48fa06f5555efa25",
+    "sampleIndex": 12,
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": "Три песни, которые ты любил в 2016-м.",
+    "after": "Два самых странных подарка, которые тебе реально дарили на Новый год, и один выдуманный.",
+    "beforeDigest": "37fc48fa06f5555efa258d91c828f58bb82829a8b8b9cd663e81454c5e126365",
+    "afterDigest": "821c6b687fffa5378c28955a814d02ae5515d7017afab4a913f942b608b7588c",
+    "samplePromptDigest": "80b0aaf25317dc13463d7bf71e654f105460dbeb3433534ce0e2ecd4281e0a89",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Самые странные реально подаренные новогодние вещи дают истории и сильную вариативность; две правды и ложь чётко заданы.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 1,
+    "stableId": "ordinary:lie:holiday:37fc48fa06f5555efa25",
+    "candidateDigest": "821c6b687fffa5378c28955a814d02ae5515d7017afab4a913f942b608b7588c",
+    "jsonOrderDigest": "821c6b687fffa5378c28955a814d02ae5515d7017afab4a913f942b608b7588c",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Accept exact payload.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "id": "b18-al-004",
+    "inventoryId": "constructor:b18-al-004",
+    "sampleIndex": 34,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": {
+      "prompt": "Ёлочная мишура",
+      "forbidden": [
+        "Гирлянда",
+        "Блестеть",
+        "Украшение"
+      ]
+    },
+    "after": {
+      "prompt": "Оливье в подарочном пакете",
+      "forbidden": [
+        "Салат",
+        "Майонез",
+        "Подарок"
+      ]
+    },
+    "beforeDigest": "d4f7003811a06d0322616eab80e07f959b14ba8f8c828009a9c4a32b12defe89",
+    "afterDigest": "db12c3adc2e00c6bc9dbd9322e6c8d91c8e8b4d31c8416e0dcff406c25987367",
+    "samplePromptDigest": "7b9f5e08a2e9940dfff4b660ad27c5c42ae6cf33376c2ad1279c076224e4b292",
+    "source": "F",
+    "sourceVerification": {
+      "status": "fictional_or_subjective",
+      "note": "Оригинальная вымышленная/субъективная вечериночная ситуация, не утверждает реальный факт или личный поступок."
+    },
+    "reason": "Оливье в подарочном пакете — визуальный абсурд, оба тега точны; три запрета оставляют простые альтернативные объяснения.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 2,
+    "stableId": "constructor:b18-al-004",
+    "candidateDigest": "db12c3adc2e00c6bc9dbd9322e6c8d91c8e8b4d31c8416e0dcff406c25987367",
+    "jsonOrderDigest": "f4392fa127615dcb9aca8c9f410e3d5ca0858a0f3d19d47964985117bebffddb",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Accept exact payload.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-final"
+  },
+  {
+    "id": "ordinary:identity:memes:fe453a194cd4f7800c88",
+    "inventoryId": "ordinary:identity:memes:fe453a194cd4f7800c88",
+    "sampleIndex": 51,
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "origin": "new100 independent weak sample",
+    "before": [
+      "Пчёлка из мема",
+      "Персонаж"
+    ],
+    "after": [
+      "Снежный барс с лапкой",
+      "Мем"
+    ],
+    "beforeDigest": "fe453a194cd4f7800c88092e4f5dea1be3aa157fd396b4039ac4300f34d69671",
+    "afterDigest": "cf8f1418668b4cb4f741d731f2751d2d2934a8a3d202898be08e3b7af72a4cb6",
+    "samplePromptDigest": "2a39b9729ab1d39a94e948b5cb28db86e2b7747e6d6e70a94a7472eabe2f4eee",
+    "source": "BAR",
+    "sourceVerification": {
+      "status": "source_context_verified",
+      "reference": "https://memepedia.world/snezhnyj-bars-trogaet-lapkoj/",
+      "checkedDate": "2026-12-24",
+      "note": "Осенний 2026 мем с отредактированным фото барса, черты Mei Mei, лапа к зрителю; конкретный узнаваемый персонаж.",
+      "reviewerStatus": "independently-confirmed-exact-context"
+    },
+    "reason": "Снежный барс с лапкой — точное описание подтверждённого осеннего мема; не ошибочное имя. Узнаваемый предмет для да/нет подсказок.",
+    "editorialStatus": "proposed-await-independent-review",
+    "reviewIndex": 3,
+    "stableId": "ordinary:identity:memes:fe453a194cd4f7800c88",
+    "candidateDigest": "cf8f1418668b4cb4f741d731f2751d2d2934a8a3d202898be08e3b7af72a4cb6",
+    "jsonOrderDigest": "cf8f1418668b4cb4f741d731f2751d2d2934a8a3d202898be08e3b7af72a4cb6",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.4,
+    "hardFailures": [],
+    "decision": "pass",
+    "direction": "Accept exact payload.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent-final"
+  }
+]

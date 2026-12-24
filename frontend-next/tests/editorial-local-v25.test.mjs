@@ -1,11 +1,19 @@
 import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
 import {reviewV32Topics} from "../src/games/editorial-topics-v32.ts";
 import {reviewV33Topics} from "../src/games/editorial-topics-v33.ts";
-const reviewThroughV33Topics=cards=>reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)));
+import {reviewV34Topics} from "../src/games/editorial-topics-v34.ts";
+import {reviewV35Topics} from "../src/games/editorial-topics-v35.ts";
+import {reviewV35bTopics} from "../src/games/editorial-topics-v35b.ts";
+import {reviewV36Topics} from "../src/games/editorial-topics-v36.ts";
+import {reviewV37Topics} from "../src/games/editorial-topics-v37.ts";
+import {reviewV37bTopics} from "../src/games/editorial-topics-v37b.ts";
+import {reviewV36bTopics} from "../src/games/editorial-topics-v36b.ts";
+import {reviewV38Topics} from "../src/games/editorial-topics-v38.ts";
+const reviewThroughV38Topics=cards=>reviewV38Topics(reviewV36bTopics(reviewV37bTopics(reviewV37Topics(reviewV36Topics(reviewV35bTopics(reviewV35Topics(reviewV34Topics(reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)))))))))));
 import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
-import {reviewLatestStock} from "../src/games/editorial-stock-v33.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v38b.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,7 +56,7 @@ test('187 reviewed constructor IDs rewrite only prompts, all real payload fields
  }
  for(const game of groups){
   const cards=await topicCatalog.load(game);
-  assert.deepEqual(cards,reviewThroughV33Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewed.filter(c=>c.game===game)))))));
+  assert.deepEqual(cards,reviewThroughV38Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewed.filter(c=>c.game===game)))))));
   const options={game,count:1,seed:'editorial-v25',topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false};
   assert.ok(eligibleCards(cards,options).every(c=>!c.adult),game);
   const adult={...options,audience:'adult',adultConsent:true,topics:['adult']};

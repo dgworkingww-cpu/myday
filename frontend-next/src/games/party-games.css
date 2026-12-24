@@ -59,7 +59,8 @@
 .pg-confirm-end{display:grid;gap:10px;padding:11px;border:1px solid #ffbd8b48;background:#40222e;border-radius:15px}
 .pg-confirm-end p{font-size:13px;color:#ffe6d2;font-weight:720;margin:0}
 .pg-confirm-end .pg-actions{grid-template-columns:1fr 1fr}
-.pg-root[data-phase="setup"] .pg-body>.pg-primary{position:sticky;bottom:max(9px,env(safe-area-inset-bottom),var(--prism-tg-bottom,0px));z-index:3;box-shadow:0 0 0 5px #2c1722,0 8px 18px #12060d5c}
+/* Setup action follows form order, so it cannot cover names, mood or time controls. Gameplay actions remain sticky. */
+.pg-root[data-phase="setup"] .pg-body>.pg-primary{position:static;box-shadow:0 8px 18px #12060d5c}
 .pg-root .pg-play-actions{position:sticky;bottom:max(9px,env(safe-area-inset-bottom),var(--prism-tg-bottom,0px));z-index:3;padding:6px;border:1px solid #ffc39c2a;border-radius:20px;background:#351c29;box-shadow:0 6px 18px #16091280}
 .pg-root .pg-lie-row textarea{min-height:74px;font-size:16px;background:#29151f;border-color:#ffc39c38;padding:12px;resize:vertical;max-height:180px}
 .pg-lie-row button{min-height:48px;font-size:14px!important}

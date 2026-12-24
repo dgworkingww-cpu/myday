@@ -1,3 +1,4 @@
+import {useRosterState,useEveningRoster} from "./EveningRosterContext";
 import TopicConstructor from "./LazyTopicConstructor";
 import {quickDeck,recordQuickSeen,neverPromptBody,quickDeckStats} from "./quick-deck-history";
 import QuickCardFeedback,{QuickDeckNotice,QuickTurnReview,useQuickFeedbackRevision} from "./QuickCardFeedback";
@@ -56,10 +57,11 @@ function useCountdown(deadline:number|null,onDone:()=>void){
 }
 function TimerBadge({seconds}:{seconds:number}){return <div className={"pg-timer"+(seconds<=10?" pg-timer-hot":"")} aria-label="Осталось времени"><Timer size={19}/>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</div>}
 function NameSetup({players,setPlayers}:{players:string[];setPlayers:(p:string[])=>void}){
+ const locked=useEveningRoster();
  return <div className="pg-panel"><div className="pg-label"><Users size={17}/> ИГРОКИ <small>{players.length}/10</small></div>
- <p className="pg-field-hint">Оставьте имена по умолчанию или введите свои. Можно играть от 3 до 10 человек.</p>
- <div className="pg-names">{players.map((n,i)=><div className="pg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={"Имя игрока "+(i+1)} autoComplete="off" enterKeyHint="next" value={n} placeholder={"Игрок "+(i+1)} maxLength={24} onChange={e=>setPlayers(players.map((v,j)=>j===i?e.target.value:v))}/>{players.length>3&&<button aria-label={"Удалить "+(n||"игрока")} onClick={()=>setPlayers(players.filter((_,j)=>i!==j))}>×</button>}</div>)}</div>
- {players.length<10&&<button className="pg-ghost" onClick={()=>setPlayers([...players,nextPlayerName(players)])}>＋ Добавить игрока</button>}
+ <p className="pg-field-hint">{locked?"Состав вечера зафиксирован.":"Оставьте имена по умолчанию или введите свои. Можно играть от 3 до 10 человек."}</p>
+ <div className="pg-names">{players.map((n,i)=><div className="pg-name" key={i}><span>{String(i+1).padStart(2,"0")}</span><input aria-label={"Имя игрока "+(i+1)} autoComplete="off" enterKeyHint="next" value={n} placeholder={"Игрок "+(i+1)} maxLength={24} readOnly={!!locked} onChange={e=>{if(!locked)setPlayers(players.map((v,j)=>j===i?e.target.value:v));}}/>{!locked&&players.length>3&&<button aria-label={"Удалить "+(n||"игрока")} onClick={()=>setPlayers(players.filter((_,j)=>i!==j))}>×</button>}</div>)}</div>
+ {!locked&&players.length<10&&<button className="pg-ghost" onClick={()=>setPlayers([...players,nextPlayerName(players)])}>＋ Добавить игрока</button>}
  </div>
 }
 function Durations({values,current,onChange}:{values:number[];current:number;onChange:(n:number)=>void}){
@@ -69,7 +71,7 @@ function Spy({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);
  type Phase="setup"|"handoff"|"role"|"discussion"|"vote-handoff"|"vote"|"result";
  const [phase,setPhase]=useState<Phase>("setup");
- const [players,setPlayers]=useState(()=>rosterForGame(3,4));
+ const [players,setPlayers]=useRosterState(()=>rosterForGame(3,4));
  const [discussion,setDiscussion]=useState(180);
  const [deal,setDeal]=useState<ReturnType<typeof spyDeal>|null>(null);
  const [topicId,setTopicId]=useState("");
@@ -95,7 +97,7 @@ function Spy({constructorMode=false}:{constructorMode?:boolean}){
 function Charades({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const prompts=moodPrompts("charades",mood),available=quickDeckStats("charades",prompts).available;
  type Phase="setup"|"ready"|"play"|"summary"|"done";
- const [phase,setPhase]=useState<Phase>("setup"),[company,setCompany]=useState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24));
+ const [phase,setPhase]=useState<Phase>("setup"),[company,setCompany]=useRosterState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24));
  const [duration,setDuration]=useState(60),[rounds,setRounds]=useState(3),[team,setTeam]=useState(0),[turn,setTurn]=useState(0);
  const [score,setScore]=useState([0,0]),[turnScore,setTurnScore]=useState(0);
  const [deck,setDeck]=useState(()=>quickDeck("charades",moodPrompts("charades",mood),s=>s)),[pos,setPos]=useState(0);
@@ -121,7 +123,7 @@ function Charades({constructorMode=false}:{constructorMode?:boolean}){
 function Who({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const prompts=moodPrompts("who",mood),available=quickDeckStats("who",prompts).available;
  type Phase="setup"|"question"|"handoff"|"vote"|"result"|"done";
- const [phase,setPhase]=useState<Phase>("setup"),[players,setPlayers]=useState(()=>rosterForGame(3,3));
+ const [phase,setPhase]=useState<Phase>("setup"),[players,setPlayers]=useRosterState(()=>rosterForGame(3,3));
  const [deck,setDeck]=useState(()=>quickDeck("who",prompts,s=>s)),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [topicIds,setTopicIds]=useState<string[]>([]);
  useEffect(()=>{if(phase==="question"){if(topicIds[pos])recordTopicSeen("who",topicIds[pos]);if(deck[pos])recordQuickSeen("who",deck[pos]);}},[phase,pos,topicIds,deck]);
@@ -149,7 +151,7 @@ function ScoreList({players,points}:{players:string[],points:number[]}){
 }
 function TruthDare({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const truthPrompts=moodPrompts("truth",mood),darePrompts=moodPrompts("dare",mood),available=quickDeckStats("truth",truthPrompts).available+quickDeckStats("dare",darePrompts).available;
- const [players,setPlayers]=useState(()=>rosterForGame(3,3));
+ const [players,setPlayers]=useRosterState(()=>rosterForGame(3,3));
  const [phase,setPhase]=useState<"setup"|"choose"|"card"|"done">("setup"),[seat,setSeat]=useState(0);
  const [truths,setTruths]=useState(()=>quickDeck("truth",truthPrompts,s=>s)),[dares,setDares]=useState(()=>quickDeck("dare",darePrompts,s=>s));
  const [ti,setTi]=useState(0),[di,setDi]=useState(0),[kind,setKind]=useState<"truth"|"dare">("truth");
@@ -176,7 +178,7 @@ function TruthDare({constructorMode=false}:{constructorMode?:boolean}){
 }
 function FiveSeconds({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const prompts=moodPrompts("five",mood),available=quickDeckStats("five",prompts).available;
- const [players,setPlayers]=useState(()=>rosterForGame(3,3)),[duration,setDuration]=useState(5),[rounds,setRounds]=useState(3);
+ const [players,setPlayers]=useRosterState(()=>rosterForGame(3,3)),[duration,setDuration]=useState(5),[rounds,setRounds]=useState(3);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"judge"|"done">("setup"),[turn,setTurn]=useState(0),[score,setScore]=useState<number[]>([]);
  const [deck,setDeck]=useState(()=>quickDeck("five",moodPrompts("five",mood),s=>s)),[deadline,setDeadline]=useState<number|null>(null);
  const [topicIds,setTopicIds]=useState<string[]>([]),[lastShown,setLastShown]=useState("");
@@ -194,7 +196,7 @@ function FiveSeconds({constructorMode=false}:{constructorMode?:boolean}){
 }
 function Alias({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const prompts=moodPrompts("alias",mood).map(c=>c.word),available=quickDeckStats("alias",prompts).available;
- const [company,setCompany]=useState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24)),[duration,setDuration]=useState(60),[rounds,setRounds]=useState(2);
+ const [company,setCompany]=useRosterState(()=>rosterForGame(2,4)),[teams,setTeams]=useState(()=>companyTeamNames(rosterForGame(2,4),2,24)),[duration,setDuration]=useState(60),[rounds,setRounds]=useState(2);
  const [phase,setPhase]=useState<"setup"|"ready"|"play"|"summary"|"done">("setup");
  const [score,setScore]=useState([0,0]),[turn,setTurn]=useState(0),[earned,setEarned]=useState(0),[pos,setPos]=useState(0),[deck,setDeck]=useState(()=>quickDeck("alias",moodPrompts("alias",mood),c=>c.word));
  const [deadline,setDeadline]=useState<number|null>(null),left=useCountdown(deadline,()=>{setDeadline(null);setPhase("summary")});
@@ -213,7 +215,7 @@ function Alias({constructorMode=false}:{constructorMode?:boolean}){
 }
 function Never({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);useQuickFeedbackRevision();const prompts=moodPrompts("never",mood),available=quickDeckStats("never",prompts).available;
- const [players,setPlayers]=useState(()=>rosterForGame(3,3));
+ const [players,setPlayers]=useRosterState(()=>rosterForGame(3,3));
  const [phase,setPhase]=useState<"setup"|"question"|"handoff"|"vote"|"result"|"done">("setup");
  const [deck,setDeck]=useState(()=>quickDeck("never",prompts,s=>s)),[pos,setPos]=useState(0),[seat,setSeat]=useState(0);
  const [topicIds,setTopicIds]=useState<string[]>([]);
@@ -235,7 +237,7 @@ function Never({constructorMode=false}:{constructorMode?:boolean}){
 function TwoTruths({constructorMode=false}:{constructorMode?:boolean}){
  const mood=useContext(MoodContext);
  type Phase="setup"|"author-handoff"|"write"|"question"|"vote-handoff"|"vote"|"result"|"done";
- const [players,setPlayers]=useState(()=>rosterForGame(3,3)),[phase,setPhase]=useState<Phase>("setup");
+ const [players,setPlayers]=useRosterState(()=>rosterForGame(3,3)),[phase,setPhase]=useState<Phase>("setup");
  const [author,setAuthor]=useState(0),[seat,setSeat]=useState(0),[statements,setStatements]=useState(["","",""]),[lie,setLie]=useState(-1);
  const [votes,setVotes]=useState<number[]>([]),[score,setScore]=useState<number[]>([]),[delta,setDelta]=useState<number[]>([]);
  const [customIdeas,setCustomIdeas]=useState<readonly TopicCard[]>([]);
