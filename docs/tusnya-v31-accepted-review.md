@@ -1,0 +1,6 @@
+# V31 strict gate: accepted-only handoff
+- Independent reviewer evaluated all 99 proposed cards by the user's weighted rubric. Exactly 55 passed (36 ordinary: 34 memes, 2 opt-in spicy; 19 safe constructor memes); 29 require revision; 15 retire candidate. Preserve V30 baseline for all 44 held proposed substitutions. No added cards, no age/intensity/topic or payload schema changes.
+- Exact accepted online subset 11 (Who 2, Spy 2, Flag 3, Sync 3, Imposter 1). Do not use prior 13-row bank. S09 and S40 revert to pre-V31 values.
+- Accepted-gate.json preserves independent scores/reference/digests; held-backlog.json records individual reasons and revision directions. Stock-overlay.json and constructor-overlay.json contain exact original→approved data.
+- Regenerator validated no new normalized duplicates and exact existing 13 overlap identities unchanged. Actual selectors, category/age isolation, stable constructor IDs, all earlier editorial regression tests: 86/86 passed. No actual user session, physical iPhone, production or online server tested here; independent content review is distinct from automated functionality. No assets fetched/generated or uploaded.
+- Integration: copy exactly three files under frontend-next/ from this package over initially integrated V31. These supersede the 99-row provisional package. Existing game wrappers unchanged.

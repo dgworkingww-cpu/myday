@@ -1,0 +1,908 @@
+[
+  {
+    "id": "b03-tr-009",
+    "game": "truth",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Какой совершенно идиотский поступок ты бы запретил упоминать на собственных похоронах?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b04-tr-016",
+    "game": "truth",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "prompt": "Какой отзыв о секс-шопе невозможно зачитать на планёрке без нервного смеха?",
+    "decision": "revised",
+    "reason": "sample: Truth should be a confession not writing fake review"
+  },
+  {
+    "id": "b09-tr-009",
+    "game": "truth",
+    "topics": [
+      "newYear",
+      "childhood"
+    ],
+    "prompt": "Какой подарок на Новый год в детстве ты хотел настолько сильно, что до сих пор помнишь упаковку?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-tr-003",
+    "game": "truth",
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "prompt": "Какой самый нелепый вопрос ты задавал на занятии, потому что прослушал объяснение?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b03-tr-022",
+    "game": "truth",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "prompt": "К чему тебя когда-либо ревновали настолько нелепо, что ты решил больше не оправдываться?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b04-da-007",
+    "game": "dare",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Разыграй призрака, которого выгнали из квартиры за неоплаченную коммуналку.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b15-da-024",
+    "game": "dare",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "prompt": "Придумай максимально подозрительное, но невинное название пакета услуг для романтического отеля.",
+    "decision": "revised",
+    "reason": "sample: doable adult improv, intimate privacy"
+  },
+  {
+    "id": "b04-da-003",
+    "game": "dare",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Сыграй мандарин, которому на ёлке никак не находится место.",
+    "decision": "revised",
+    "reason": "sample: holiday specific recognizable action instead of speaking mandarin"
+  },
+  {
+    "id": "t15-dare-001",
+    "game": "dare",
+    "topics": [
+      "absurd",
+      "nonsense"
+    ],
+    "prompt": "От лица чайника потребуй компенсацию за моральный ущерб от кипятильника.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b18-wh-009",
+    "game": "who",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Кто закажет чёрный венок на день закрытия любимой столовой?",
+    "decision": "revised",
+    "reason": "sample: dark absurd direct vote vs repetitive venue mourning"
+  },
+  {
+    "id": "b15-wh-038",
+    "game": "who",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor",
+      "whoAmong"
+    ],
+    "prompt": "Кто из нас выиграет конкурс переименования чулок в предмет высокого искусства?",
+    "decision": "revised",
+    "reason": "sample: vivid adult absurd action instead of renaming stockings"
+  },
+  {
+    "id": "b17-wh-015",
+    "game": "who",
+    "topics": [
+      "childhood",
+      "family"
+    ],
+    "prompt": "Кто на семейной прогулке первым полезет на детскую карусель?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b17-wh-009",
+    "game": "who",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Кто из нас заранее выберет самого смешного друга, чтобы тот говорил речь на его похоронах?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b19-wh-014",
+    "game": "who",
+    "topics": [
+      "reputation",
+      "opinion"
+    ],
+    "prompt": "Кто потребует внести в семейную летопись свой первый идеальный омлет?",
+    "decision": "revised",
+    "reason": "sample: reputation/opinion natural discussion"
+  },
+  {
+    "id": "b15-ne-007",
+    "game": "never",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Шутил про собственное завещание во время семейного спора из-за покупок.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b04-ne-015",
+    "game": "never",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "prompt": "Ржал над пошлыми названиями товаров, находясь в максимально серьёзной компании.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b05-ne-005",
+    "game": "never",
+    "topics": [
+      "newYear",
+      "childhood"
+    ],
+    "prompt": "Выбирал самый большой подарок под ёлкой не по имени, а на глаз.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b15-ne-011",
+    "game": "never",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "prompt": "Я никогда не начинал голосовой разговор, а потом обнаруживал, что микрофон был выключен.",
+    "decision": "revised",
+    "reason": "sample: fix duplicate UI prefix, awkward chat"
+  },
+  {
+    "id": "b17-ch-009",
+    "game": "charades",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Скелет на йоге",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b12-ch-028",
+    "game": "charades",
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "prompt": "Пеньюар на люстре",
+    "decision": "revised",
+    "reason": "sample: simpler drawable/mime adult object"
+  },
+  {
+    "id": "t15-charades-003",
+    "game": "charades",
+    "topics": [
+      "newYear",
+      "family"
+    ],
+    "prompt": "Снеговик растаял",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b12-ch-005",
+    "game": "charades",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Мишура на ботинке",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b02-ch-001",
+    "game": "charades",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "prompt": "Заглох в автошколе",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b19-fi-008",
+    "game": "five",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Три вещи, по которым бы устроил траур, если съели последние.",
+    "decision": "revised",
+    "reason": "sample: dark absurd, no repeated food funeral"
+  },
+  {
+    "id": "b03-fi-020",
+    "game": "five",
+    "topics": [
+      "adult",
+      "uncensored",
+      "dirtyHumor"
+    ],
+    "prompt": "Три вещи из спальни, о которых стыдно спрашивать продавца.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b19-fi-006",
+    "game": "five",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Назови три предмета, которые не стоит вешать на ёлку.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b17-fi-018",
+    "game": "five",
+    "topics": [
+      "cars",
+      "cringe"
+    ],
+    "prompt": "Назови три клички для автомобиля, который постоянно глохнет.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-al-019",
+    "game": "alias",
+    "topics": [
+      "darkHumor",
+      "humor"
+    ],
+    "prompt": "Некролог",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-al-026",
+    "game": "alias",
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "prompt": "Бюстгальтер с пуш-апом",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-al-001",
+    "game": "alias",
+    "topics": [
+      "childhood",
+      "humor"
+    ],
+    "prompt": "Надувной круг",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b18-al-001",
+    "game": "alias",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "prompt": "Кулер",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-li-011",
+    "game": "lie",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Два своих дурацких страха перед смертью и один придуманный.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-li-035",
+    "game": "lie",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "prompt": "Две безобидные фразы с неприличным вторым смыслом, которые тебя рассмешили, и одну сочини.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b18-li-004",
+    "game": "lie",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Три необычных способа упаковать подарок к Новому году: два ты видел, один придумай.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b18-li-018",
+    "game": "lie",
+    "topics": [
+      "newYear",
+      "cringe"
+    ],
+    "prompt": "Две действительно увиденные странные ёлочные игрушки и одна выдуманная.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-sp-011",
+    "game": "spy",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Похоронное бюро для роботов",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b16-sp-031",
+    "game": "spy",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "prompt": "Музей истории корсета для взрослых",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b11-sp-001",
+    "game": "spy",
+    "topics": [
+      "family",
+      "childhood"
+    ],
+    "prompt": "Станция детской железной дороги",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b11-sp-011",
+    "game": "spy",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Выставка шуточных надгробий для старых гаджетов",
+    "decision": "revised",
+    "reason": "sample: dark absurd venue, not another gadgets exhibit"
+  },
+  {
+    "id": "b08-fl-006",
+    "game": "flag",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Объявляет официальный день траура по разбившейся любимой кружке.",
+    "decision": "revised",
+    "reason": "sample: dark absurd social vote vs appliance funeral"
+  },
+  {
+    "id": "b15-fl-041",
+    "game": "flag",
+    "topics": [
+      "adult",
+      "midnight",
+      "uncensored"
+    ],
+    "prompt": "Считает, что после полуночи можно обсуждать чужие интимные истории без спроса.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b19-fl-017",
+    "game": "flag",
+    "topics": [
+      "newYear",
+      "cringe"
+    ],
+    "prompt": "За новогодним столом приносит дирижёрскую палочку и руководит чужими тостами.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b15-fl-012",
+    "game": "flag",
+    "topics": [
+      "absurd",
+      "nonsense"
+    ],
+    "prompt": "Пишет на коробках с домашними вещами коды, а легенду хранит на бумажке в одной из коробок.",
+    "decision": "revised",
+    "reason": "sample: concrete absurd behavior, concise"
+  },
+  {
+    "id": "b04-fl-006",
+    "game": "flag",
+    "topics": [
+      "money",
+      "ethics"
+    ],
+    "prompt": "Просит вернуть долг строго до копейки, но сам постоянно забывает про должок.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b03-sy-009",
+    "game": "sync",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Что написать на собственном шуточном надгробии?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b05-sy-037",
+    "game": "sync",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "intimateSecrets"
+    ],
+    "prompt": "Какую кнопку на витрине секс-шопа не хочется нажимать при знакомых?",
+    "decision": "revised",
+    "reason": "sample: meaningful adult choice not neutral shop buttons"
+  },
+  {
+    "id": "b15-sy-014",
+    "game": "sync",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Что из праздничного декора сможет дожить до лета?",
+    "decision": "revised",
+    "reason": "sample: relatable seasonal choice"
+  },
+  {
+    "id": "b15-sy-008",
+    "game": "sync",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "prompt": "Какой приз сильнее всего захотят выиграть гости после длинного конкурса?",
+    "decision": "revised",
+    "reason": "sample: actual funny group preference"
+  },
+  {
+    "id": "b16-id-011",
+    "game": "identity",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Призрак недоставленной пиццы",
+    "decision": "revised",
+    "reason": "sample: simpler guessable dark absurd identity"
+  },
+  {
+    "id": "b16-id-021",
+    "game": "identity",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "prompt": "Манекен в стрингах",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-id-037",
+    "game": "identity",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell",
+      "newYear"
+    ],
+    "prompt": "Продавец неприличных подарков",
+    "decision": "revised",
+    "reason": "sample: explicit holiday, adult absurd"
+  },
+  {
+    "id": "b11-id-009",
+    "game": "identity",
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "prompt": "Фотограф с кольцевой лампой",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b11-im-011",
+    "game": "imposter",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Поминальная нелепость",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b11-im-034",
+    "game": "imposter",
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "prompt": "Неловкая витрина",
+    "decision": "retained-historic-overlap",
+    "reason": "Distinct related adult venues; part of 13 explicitly audited old overlaps; preserve for compatibility."
+  },
+  {
+    "id": "b16-im-005",
+    "game": "imposter",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Ёлочные световые эффекты",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b06-im-007",
+    "game": "imposter",
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "prompt": "Кассовая история",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-ph-011",
+    "game": "phone",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Будильник лежит в крошечном гробу.",
+    "decision": "revised",
+    "reason": "sample: clear visual dark joke vs object coffin"
+  },
+  {
+    "id": "b17-ph-035",
+    "game": "phone",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "prompt": "Тапочки выталкивают коробку трусов.",
+    "decision": "revised",
+    "reason": "sample: visually drawable embarrassing adult scene"
+  },
+  {
+    "id": "b17-ph-004",
+    "game": "phone",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Ёлка примеряет коньки.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b17-ph-010",
+    "game": "phone",
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "prompt": "Диджей крутит две сковородки.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-wr-011",
+    "game": "wrong",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Куда обычно кладут цветы на кладбище?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-wr-033",
+    "game": "wrong",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets",
+      "newYear"
+    ],
+    "prompt": "Как называются высокие чулочные изделия до бедра, которые можно надеть под взрослый костюм Снегурочки?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-wr-018",
+    "game": "wrong",
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "prompt": "У какой птицы из мема про плохое предзнаменование скакалка может запутаться в гирлянде?",
+    "decision": "revised",
+    "reason": "sample: unsupported meme attribution and forced hypothetical, replace with clear festive reflex"
+  },
+  {
+    "id": "b06-wr-010",
+    "game": "wrong",
+    "topics": [
+      "absurd",
+      "nonsense"
+    ],
+    "prompt": "На какой планете оборот вокруг оси длится дольше оборота вокруг Солнца: Венере или Земле?",
+    "decision": "revised",
+    "reason": "sample: wrong-answer reflex and fictional absurd context instead of academic fact"
+  },
+  {
+    "id": "b10-au-011",
+    "game": "auction",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Сколько нелепых причин явиться на свои похороны придумаешь?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b16-au-021",
+    "game": "auction",
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "prompt": "Сколько названий элитного отряда можно придумать для команды трусов с глазами в мультфильме?",
+    "decision": "revised",
+    "reason": "sample: adult dirty quick challenge, no abstract cartoon sentence"
+  },
+  {
+    "id": "b10-au-036",
+    "game": "auction",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate",
+      "newYear"
+    ],
+    "prompt": "Сколько неловких фраз ухажёра можно произнести в новогоднем поздравлении?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b10-au-002",
+    "game": "auction",
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "prompt": "Сколько самых нелепых причин назначить совещание в лифте придумаешь?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b12-co-011",
+    "game": "court",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Подсудимый явился на корпоратив в костюме призрака и объявил, что пришёл взыскать старые премии.",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b09-co-033",
+    "game": "court",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "prompt": "Подсудимый принёс в редакцию модного журнала бельё в пластиковых контейнерах для обеда.",
+    "decision": "revised",
+    "reason": "sample: coherent adult absurd charge, no unnecessary magazine"
+  },
+  {
+    "id": "b16-co-005",
+    "game": "court",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Подсудимый снеговик обвиняется в получении мандарина за голосование за ранний снегопад.",
+    "decision": "revised",
+    "reason": "sample: arguable seasonal charge, no weird bribery by snowfall"
+  },
+  {
+    "id": "b12-co-005",
+    "game": "court",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Подсудимый повесил на ёлку сковородку и рассчитал её как главную гирлянду.",
+    "decision": "revised",
+    "reason": "sample: clear charge with conflict"
+  },
+  {
+    "id": "b18-ra-009",
+    "game": "ranking",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Оцени масштаб траура по тапку, который унесло роботом-пылесосом.",
+    "decision": "revised",
+    "reason": "sample: specific dark absurd scale instead of another lost object mourning"
+  },
+  {
+    "id": "b19-ra-035",
+    "game": "ranking",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "prompt": "Насколько смешно рекламировать трусы под торжественный гимн?",
+    "decision": "revised",
+    "reason": "sample: actual adult humorous scale, not generic ad writing"
+  },
+  {
+    "id": "b18-ra-015",
+    "game": "ranking",
+    "topics": [
+      "childhood",
+      "family"
+    ],
+    "prompt": "Насколько весело взрослому заменить офисное кресло детским троном?",
+    "decision": "revised",
+    "reason": "sample: genuine nostalgia, family"
+  },
+  {
+    "id": "b12-ra-008",
+    "game": "ranking",
+    "topics": [
+      "chats",
+      "secondhand"
+    ],
+    "prompt": "Насколько хуже станет, если после «это не тебе» отправить ещё и стикер?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b16-st-011",
+    "game": "story",
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "prompt": "Призрак приходит на вечеринку, открывает общий чат и узнаёт, что его забыли удалить из участников. Что дальше?",
+    "decision": "retained",
+    "reason": "Manual read: sufficiently clear and playable in its mechanic; not replacing to reach count."
+  },
+  {
+    "id": "b18-st-033",
+    "game": "story",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "prompt": "В магазине вывеска «Трусы с волей к победе». Что обещает их выдуманный продавец?",
+    "decision": "revised",
+    "reason": "sample: adult comedy story hook, no fictional brand advertising"
+  },
+  {
+    "id": "b16-st-005",
+    "game": "story",
+    "topics": [
+      "newYear",
+      "humor"
+    ],
+    "prompt": "Гирлянда получила право объявлять, когда наступает праздник. Как она злоупотребила полномочиями?",
+    "decision": "revised",
+    "reason": "sample: genuine holiday mystery, less personification"
+  },
+  {
+    "id": "b16-st-010",
+    "game": "story",
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "prompt": "У дачного сарая неожиданно завёлся пресс-секретарь. Как он объяснил появление двадцати одинаковых лопат?",
+    "decision": "revised",
+    "reason": "sample: parents humor and vivid mystery instead of generic shed"
+  }
+]

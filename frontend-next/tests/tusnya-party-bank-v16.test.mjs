@@ -63,10 +63,10 @@ test('Strict V15/V16 clients interoperate with pinned adult rooms; unknown revis
   for(const a of ['a','b']){assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true})).status,403);assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true,ageConfirmed:true})).status,200);await s(a,'ready',{game:'flag',ready:true,partyBankRevision:other});}
   q=await s('h','state',{game:'flag',partyBankRevision:other});q=await s('h','start',{game:'flag',rev:q.room.rev,partyBankRevision:other});assert.equal(q.status,200);
   const old=revision===15?bankV15:bankV16;assert.equal(q.room.prompt,old.flag.spicy[m.row().state.deck[0]]);
-  assert.equal((await s('a','state',{game:'flag',partyBankRevision:18})).status,409);
+  assert.equal((await s('a','state',{game:'flag',partyBankRevision:19})).status,409);
   assert.equal((await s('a','adultRevoke',{game:'flag',partyBankRevision:other})).room.phase,'closed');
  }
- assert.equal((await s('h','create',{game:'flag',partyBankRevision:18})).status,409);
+ assert.equal((await s('h','create',{game:'flag',partyBankRevision:19})).status,409);
 });
 test('bank16 historical snapshot byte identity, independent of later local overlays',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v16.ts',import.meta.url))).digest('hex'),'0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff');

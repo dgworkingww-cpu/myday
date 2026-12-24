@@ -1,6 +1,8 @@
+import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
+import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
-import {reviewCurrentStock} from "../src/games/editorial-stock-v27.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v31.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +25,7 @@ test('all 266 reviewed stock substitutions reach actual six-game mood selectors;
    const deck=actual(g,m);total+=deck.length;
    assert.equal(new Set(deck.map(norm)).size,deck.length,g+' '+m);
    const map=ORDINARY_EDITORIAL_V25[g][m]??{};
-   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewCurrentStock(g,m,[fresh]);assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
+   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewLatestStock(g,m,[fresh]);assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
   }
   const ordinary=actual(g,'mix');
   assert.ok(actual(g,'spicy').every(v=>!ordinary.includes(v)));
@@ -43,7 +45,7 @@ test('187 reviewed constructor IDs rewrite only prompts, all real payload fields
  }
  for(const game of groups){
   const cards=await topicCatalog.load(game);
-  assert.deepEqual(cards,reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewed.filter(c=>c.game===game)))));
+  assert.deepEqual(cards,reviewV31Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewed.filter(c=>c.game===game)))))));
   const options={game,count:1,seed:'editorial-v25',topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false};
   assert.ok(eligibleCards(cards,options).every(c=>!c.adult),game);
   const adult={...options,audience:'adult',adultConsent:true,topics:['adult']};

@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=drive27";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=memes28";
 export const TUSNYA_NEWS = {
- version: "Больше драйва · 27",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/db22c0cc528981622f8eb925ba902e4e4bb13c93/frontend-next/public/tusnya/news/drive-v27.jpg",
- caption: "🔥 ТУСНЯ — БОЛЬШЕ ДРАЙВА!\n\n• 120 существующих карточек конструктора переписаны: короткие ситуации, точнее темы и 4 исправленных вторичных тега. 106 взрослых — только по выбору 18+.\n• В Свояке переработаны 50 текстовых вопросов; добавлены 10 новых лицензированных видеозаданий 2026 года в двух полных темах. Теперь 932 вопроса и 485 уникальных медиа.\n• В локальном Свояке оценивайте вопросы после ответа. Новая партия реже повторяет уже виденные и скучные карточки, сохраняя темы и сложность.\n• Подключение ТВ устойчивее к одновременному входу игроков. Старые партии, таймер и очки сохранены.\n\nЗовите друзей и пробуйте новые темы!"
+ version: "Мемы без душноты · 28",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/bc06225b44973862b64e0e2c094f5b17a1b67098/frontend-next/public/tusnya/news/memes-v28.jpg",
+ caption: "🔥 ТУСНЯ — МЕМЫ БЕЗ ДУШНОТЫ!\n\n• 89 переработанных локальных карточек прошли отдельную редакторскую проверку; новые слабые варианты не попали в выпуск. Ещё 11 онлайн-карточек обновлены.\n• В Свояке 39 проверенных замен и 5 оригинальных рисованных ребусов. Мемные темы опираются на реальные источники 2026 года. Ребусы — отдельный авторский формат, не вирусные ролики. Всего 932 вопроса и 490 уникальных медиа.\n• Темы удобнее выбирать с телефона, предпочтения вопросов можно сбросить отдельно от игры.\n• Подключение ТВ по обновлённой ссылке исправлено.\n\nВремя проверить на своей тусовке!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

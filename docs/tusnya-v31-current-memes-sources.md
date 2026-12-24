@@ -1,0 +1,25 @@
+# Verified source contexts, checked 24 Dec 2026
+
+This is a research-backed fictional party prompt overlay, not a copied database or factual quiz archive. Source keys on each before/after record refer to the specific documented trend. No audio or video fetched/reproduced. Source date is publication/observed listing date, not necessarily trend origin. No claim that these are a representative TikTok or Reels platform-wide ranking.
+
+|Key|Publication / observation|Source|Supported context|
+|---|---|---|---|
+|N11|11 Nov 2026|https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/|TikTok beauty ad mime parody, two fairy expressions, idealized AI-era childhood photo reveal, November Paris interview parodies, Vertu missing proof joke, Sinyak fictional image|
+|D10|10 Dec 2026|https://www.metronews.ru/lifestyle/reviews/tiktok-otpravil-rossiyu-v-golodnye-igry-i-vspomnil-hity-nulevyh-2194530/|New Yorker birth-date cover, absurd captions around Kreed emotional reaction, regional-district map parody; no claims about real map|
+|NOV30|30 Nov 2026|https://memepedia.world/glavnye-memy-noyabrya-2026/|GTA VI everyday-life comparison, puzzled baboon reaction photograph; actual meme context not fake news|
+|NOV03|3 Nov, updated 8 Nov 2026|https://memepedia.world/oni-chto-to-dobavlyayut/|absurd fictional conspiracy phrase originated in Half-Life 2 and revived Oct/Nov; never present a real contamination allegation|
+|TREE22|22 Dec 2026|https://www.m24.ru/videos/22122026/978610|Dancing Christmas-tree performer in Khimki spread on social media, used as December exhaustion reaction|
+|DEC08|8 Dec 2026|https://memepedia.world/tupaya-frukta/|Banana hanging on special stand and mistaken automatic translation deriving meme from 6 Dec post; fictional scenes are original|
+|GUGU|20 Feb 2026 reported, still seen in Dec search-year top|https://hi-tech.mail.ru/articles/143037-gugu-gaga/ ; https://ya.ru/project/search-2026 |foil Santa visual horror meme, no protected recording. Yandex yearly search context, not current-day stream ranking|
+|O14|14 Oct 2026|https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/|actor-audition role format observed in Russian TikTok|
+|BAR30|30 Oct 2026|https://memepedia.world/snezhnyj-bars-trogaet-lapkoj/|sad snow leopard reaching paw, including gaming invitation variant; author's explanation cites named social posts|
+|DUROV04|4 Dec 2026|https://memepedia.world/durov-v-majke-prezentoval-novostnuyu-lentu-i-vse-zabyli-o-novostyax/|Durov's Dec2 shirt/presentation and internet response, includes Dec3 source post; fictional new prompt isn't asserted as a real event|
+|MLG14|14 Dec 2026, data Jan1–Dec12|https://www.mlg.ru/ratings/research/15270/|primary cross-platform Russian social mentions, recognizable Plaksik and other memes; not TikTok-only|
+|R24|24 Dec 2026 snapshot (listing says 1 day ago)|https://radarhit.com/en/trends/humor/russia ; https://www.instagram.com/reel/DhPyk0IBPcH/|public sample caption describes a pause-to-save-New-Year plug challenge; direct original inaccessible through web tool; prompt draws only from textual caption|
+|R24TAXI|24 Dec 2026 snapshot (listing says 1 day ago)|https://radarhit.com/trends/humor/russia ; https://www.instagram.com/reel/Dg_2D9UtdIM/|caption describes passenger behaving as if taxi is personal vehicle; original inaccessible; fictional new question not a claim about unseen footage|
+|R24BROW|24 Dec 2026 snapshot (listing says 2 days ago)|https://radarhit.com/en/trends/humor/russia ; https://www.instagram.com/reel/DhNsN84Rc5X/|caption joking about four eyebrows; original inaccessible, no verification of video details beyond text|
+
+Additional broader research: https://brandanalytics.ru/blog/top-memes-q3-2026 (primary Russian social mentions Jul–Sep; independent scope); https://memepedia.world/trending/ (current site list, not platform-wide leaderboard); https://www.rbc.ru/society/14/12/2026/6b1fa5fa4f4bb4518f03cd5b ; https://www.rbc.ru/society/18/12/2026/6b2557ba41c4c2b2a7b16c54 . 
+Do not imply all hundred prompts are funny to real players until actual play feedback. Most recent source contexts weighted strongly; 86 from November/December media/primary reports, 3 caption-only Dec24 and 10 older October/year-reconfirmed contexts (precise counts in overlay source keys; source ages not trend origin).
+
+Independent review: after first full 100-card pass, reviewer flagged forced/obscure memes, non-comparable pairs, awkward timed prompts, pseudo-definitions and over-specific story setups. Applied targeted revisions to the flagged groups and held out one seasonal identity rather than force another animal in a hat. Final proposed 99 replacements: 62 ordinary (59 memes, 3 explicitly opted-in adult), 37 constructor cards with existing memes tag and safe adult-friendly humor. Among ordinary rows 13 have online-bank parity: who 3 / flag 3 / sync 3 / spy 2 / imposter 2. New stock matches existing 13 historical constructor/stock overlap identities; no count inflation. Exact source data and before/after reasons in both overlay JSON files.

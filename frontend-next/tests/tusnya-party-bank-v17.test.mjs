@@ -22,8 +22,8 @@ test('V17 exact reviewed 13 changes, strict mood consistency and frozen V16',()=
  assert.equal(edited,13);assert.equal(total,446);
  for(const row of reviewed){assert.deepEqual(bankV16[row.game][row.mood][row.index],row.before);assert.deepEqual(bankV17[row.game][row.mood][row.index],row.after);}
 });
-test('all 30 effective local decks + exact V27 reviewed overlay equal bank17 (overlay idempotent)',()=>{
- for(const g of games)for(const m of moods){const rows=reviewed.filter(x=>x.game===g&&(x.mood===m||m==='mix'&&['party','memes','smart'].includes(x.mood)));const patched=actual(g,m).map(card=>rows.find(x=>key(x.before)===key(card))?.after??card);assert.deepEqual(patched,bankV17[g][m],g+'/'+m);}
+test('bank17 historical snapshot byte identity, independent of later local overlays',()=>{
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v17.ts',import.meta.url))).digest('hex'),'3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff');
 });
 test('500 real production engine sessions V17, stable old V14 seed and actor-specific private role projection',()=>{
  let rounds=0,secret=0;
@@ -66,8 +66,8 @@ test('Strict V16/V17 clients interoperate with pinned adult rooms; unknown revis
   for(const a of ['a','b']){assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true})).status,403);assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true,ageConfirmed:true})).status,200);await s(a,'ready',{game:'flag',ready:true,partyBankRevision:other});}
   q=await s('h','state',{game:'flag',partyBankRevision:other});q=await s('h','start',{game:'flag',rev:q.room.rev,partyBankRevision:other});assert.equal(q.status,200);
   const old=revision===16?bankV16:bankV17;assert.equal(q.room.prompt,old.flag.spicy[m.row().state.deck[0]]);
-  assert.equal((await s('a','state',{game:'flag',partyBankRevision:18})).status,409);
+  assert.equal((await s('a','state',{game:'flag',partyBankRevision:19})).status,409);
   assert.equal((await s('a','adultRevoke',{game:'flag',partyBankRevision:other})).room.phase,'closed');
  }
- assert.equal((await s('h','create',{game:'flag',partyBankRevision:18})).status,409);
+ assert.equal((await s('h','create',{game:'flag',partyBankRevision:19})).status,409);
 });

@@ -1,0 +1,58 @@
+/** Enumerate the ACTUAL current selectors, not a counted archive.
+ * Usage: node --experimental-strip-types scripts/quality-inventory.mjs [--catalog=35]
+ * This only records deterministic structural flags and unreviewed editorial status.
+ * No subjective scores are generated, no user/session/answer data are read. */
+import {createHash} from 'node:crypto';
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
+import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
+import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
+import {newPartyMeta,newPartyDeck} from '../src/games/new-party-data.ts';
+import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {captionPool} from '../src/games/caption-visual-model.ts';
+const moods=['party','memes','smart','spicy','holiday'];
+const groups={};
+for(const g of ['truth','dare','never','lie','who','five','charades','alias'])groups[g]=m=>moodPrompts(g,m);
+groups.spy=moodSpyPlaces;
+for(const [g,v] of Object.entries({flag:flagGroups,sync:syncGroups,identity:identityGroups}))groups[g]=m=>freshDeck(v,m,()=>.999999);
+for(const [g,v] of Object.entries({imposter:imposterGroups,phone:phoneGroups,wrong:wrongGroups}))groups[g]=m=>trendingDeck(v,m,()=>.999999);
+for(const g of Object.keys(newPartyMeta))if(g!=='caption')groups[g]=m=>newPartyDeck(g,m);
+const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const questionText=(g,c)=>g==='alias'?c.word:g==='sync'?c.prompt:g==='imposter'?c.join(' / '):['spy','identity','wrong'].includes(g)?c[0]:c;
+const rows=[];
+const add=(r)=>{
+ const flags=[];
+ if(!norm(r.prompt))flags.push('EMPTY_PROMPT');
+ if(r.game==='charades'&&String(r.prompt).trim().split(/\s+/).length>4)flags.push('REVIEW_MIME_LENGTH');
+ if(['five','wrong'].includes(r.game)&&String(r.prompt).length>140)flags.push('REVIEW_TIMED_LENGTH');
+ if(r.scope==='quiz'){
+  if(!Array.isArray(r.payload.choices)||r.payload.choices.length!==4||!Number.isInteger(r.payload.correct)||r.payload.correct<0||r.payload.correct>=4)flags.push('INVALID_QUIZ_ANSWER');
+  else{const answer=norm(r.payload.choices[r.payload.correct]);if(answer.length>=6&&norm(r.prompt).includes(answer))flags.push('REVIEW_POSSIBLE_ANSWER_ECHO');}
+  if(r.media&&!r.source)flags.push('REVIEW_MEDIA_SOURCE_MISSING');
+ }
+ rows.push({...r,promptDigest:digest([r.prompt,r.payload,r.media,r.source]),mechanicalFlags:flags,editorial:{status:'unreviewed',score:null,reviewedAt:null,reason:null}});
+};
+for(const [game,selector] of Object.entries(groups))for(const mood of moods)for(const card of selector(mood)){
+ add({id:'ordinary:'+game+':'+mood+':'+digest(card).slice(0,20),scope:'ordinary',game,mood,prompt:questionText(game,card),payload:card,adult:mood==='spicy',availability:'active'});
+}
+for(const g of Object.keys(groups)){for(const card of await topicCatalog.load(g)){
+ add({id:'constructor:'+card.id,scope:'constructor',game:g,mood:null,prompt:card.prompt,payload:card,topics:card.topics,adult:card.adult,availability:'active'});
+}}
+for(const mood of moods)for(const {scene,prompt} of captionPool(mood,[],3)){
+ add({id:'caption:'+scene.id+':'+mood,scope:'caption',game:'caption',mood,prompt,payload:{sceneId:scene.id,tag:scene.tag},adult:mood==='spicy',media:scene.file,source:scene.source,license:scene.license,availability:'active'});
+}
+let version=Number(process.argv.find(x=>x.startsWith('--catalog='))?.split('=')[1]??0);
+const bdir=new URL('../../supabase/functions/myday-svoyak/bank/',import.meta.url);
+if(!version){for(let i=100;i>=34;i--)if(existsSync(fileURLToPath(new URL('editorial-'+i+'.ts',bdir)))){version=i;break;}}
+if(!Number.isInteger(version)||version<34||version>100)throw Error('catalog revision unavailable');
+const mod=await import(new URL('editorial-'+version+'.ts',bdir));
+const pool=mod['pool'+version],contexts=mod['contextByTheme'+version],archive=new Set(mod['archiveThemes'+version]??[]);
+for(const [theme,cards] of Object.entries(pool))for(const {tier,q} of cards){
+ add({id:'svoyak:'+version+':'+theme+':'+tier+':'+digest(q.prompt).slice(0,20),scope:'quiz',game:'svoyak',catalog:version,theme,tier,mood:contexts[theme],prompt:q.prompt,payload:{choices:q.choices,correct:q.correct,explanation:q.explanation},adult:contexts[theme]==='adult',media:q.photo??q.media?.file??null,source:q.source??q.media?.source??q.reference??null,license:q.license??q.media?.license??null,availability:archive.has(theme)?'explicit-archive':'active'});
+}
+const ids=new Set(rows.map(r=>r.id));if(ids.size!==rows.length)throw Error('duplicate audit identity');
+const count=(f)=>Object.fromEntries([...new Set(rows.map(f))].map(k=>[k,rows.filter(r=>f(r)===k).length]));
+const ignoredCaption={ordinary:moods.reduce((n,m)=>n+newPartyDeck('caption',m).length,0),constructor:(await topicCatalog.load('caption')).length,reason:'Inactive local text archive: current playable Meme-battle uses visual Caption pool'};
+console.log(JSON.stringify({version,method:'Actual non-Mix selectors + actual lazy game constructor + caption photo choices + current quiz catalog with explicit archived themes marked. Each row is an audit unit; not a claim of unique simultaneous questions. Mechanical flags are review leads only.',summary:{auditRows:rows.length,active:rows.filter(r=>r.availability==='active').length,byScope:count(r=>r.scope),byGame:count(r=>r.game),byAvailability:count(r=>r.availability),ignoredCaption,unreviewed:rows.length},rows},null,2));

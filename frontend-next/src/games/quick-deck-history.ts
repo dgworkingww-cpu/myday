@@ -76,3 +76,11 @@ export function quickFeedbackStats(prompts:readonly string[],raw:QuickFeedback){
  return {total:ids.size,available:ids.size-excluded,excluded,boring,liked};
 }
 export function quickDeckStats(game:TopicGame,prompts:readonly string[]){return quickFeedbackStats(prompts,readQuickFeedback(game));}
+
+/** Clear just this game's local question ratings and seen history in the current
+ * account/preview scope. Never touches saved games, player text or other games. */
+export function resetQuickQuestionPreferences(game:TopicGame):boolean{
+ const id=scope(),seen=key(game,id),rated=ratingKey(game,id);memory.delete(seen);ratingMemory.delete(rated);
+ let persisted=true;try{const target=storage(id);target.removeItem(seen);target.removeItem(rated);}catch{persisted=false;}
+ if(typeof window!=="undefined")window.dispatchEvent(new CustomEvent(QUICK_FEEDBACK_EVENT,{detail:{game}}));return persisted;
+}
