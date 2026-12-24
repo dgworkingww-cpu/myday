@@ -1,0 +1,1182 @@
+[
+  {
+    "game": "dare",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 12,
+    "payload": "Назови три бытовые проблемы, которые не стоит решать ИИ.",
+    "id": "stock:dare:smart:ff9af1b9040c3ea08e40",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:dare:smart:ff9af1b9040c3ea08e40",
+    "promptDigest": "87aded62d1ab097785bca9a1adeaeee13110af4c2af01d3fce4d243a98820eed",
+    "availability": "active",
+    "sampleIndex": 8,
+    "before": "Назови три бытовые проблемы, которые не стоит решать ИИ.",
+    "after": "Убеди компанию, что умный дом не должен знать, во сколько ты приходишь домой.",
+    "originalGateReason": "Debatable but feels list exercise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:dare:smart:ff9af1b9040c3ea08e40",
+    "candidateDigest": "8e09c5de736be0d7c5ea224adbcb52ede938e503902837d8b6016ecf01a191f4",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Активная дискуссия вместо списка, конкретная тема приватности умного дома.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "dare",
+    "kind": "stock",
+    "mood": "spicy",
+    "row": 1,
+    "payload": "Прочти вымышленный отзыв на ужасное свидание голосом диктора.",
+    "id": "stock:dare:spicy:7cda5b39a0bc529d5607",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:dare:spicy:7cda5b39a0bc529d5607",
+    "promptDigest": "a7165ec1762f737c1b7854fe59793784023f1398567a8fb9081c96e24c55b67f",
+    "availability": "active",
+    "sampleIndex": 9,
+    "before": "Прочти вымышленный отзыв на ужасное свидание голосом диктора.",
+    "after": "Изобрази оправдания человека, который во время секса перепутал имя партнёра.",
+    "originalGateReason": "Bad date alone is not strong adult context.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:dare:spicy:7cda5b39a0bc529d5607",
+    "candidateDigest": "74d34e61362ec5710b3916e05c1b61b58425b72ea80e7e0c7387d66751d463ea",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Короткая актёрская мини-сцена, неловкий взрослый юмор, выполнимо без физического контакта.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "who",
+    "kind": "stock",
+    "mood": "party",
+    "row": 37,
+    "payload": "Кто займёт лучшее место, пока все разуваются?",
+    "id": "stock:who:party:b7f9d9b8854930642a83",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:who:party:b7f9d9b8854930642a83",
+    "promptDigest": "664e79f45240309f717c41af0efaaaecbb01b5f2e7c85e5585ef1156bf915e91",
+    "availability": "active",
+    "sampleIndex": 12,
+    "before": "Кто займёт лучшее место, пока все разуваются?",
+    "after": "Кто на общем фото попросит переснять, пока остальные выглядят как заложники?",
+    "originalGateReason": "Ordinary seat-stealing without comic payoff.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:who:party:b7f9d9b8854930642a83",
+    "candidateDigest": "cbee2e8dd495d3c860d1de7af93aa5c17a5f29ae310ed603950a05304cf84782",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Конкретная узнаваемая групповая ситуация, отлично подходит голосованию.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "who",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 10,
+    "payload": "Кто объяснит сложное, а потом споткнётся на простом?",
+    "id": "stock:who:smart:689ca1942dea798caeea",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:who:smart:689ca1942dea798caeea",
+    "promptDigest": "a1ef4882caacc4085f507143ae306094eb2bdadc6692c7dd9a56b5bf1b0cbd13",
+    "availability": "active",
+    "sampleIndex": 14,
+    "before": "Кто объяснит сложное, а потом споткнётся на простом?",
+    "after": "Кто соберёт компьютер с нуля, а потом забудет вставить вилку в розетку?",
+    "originalGateReason": "Abstract generic competence contrast.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:who:smart:689ca1942dea798caeea",
+    "candidateDigest": "44d9448113b4cfbbef7adda581789e505b62039175187685def7140f90515bdf",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Понятный даже не айтишникам контраст технической компетенции и бытовой ошибки.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "never",
+    "kind": "ctor",
+    "id": "b15-ne-019",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "intensity": 4,
+    "payload": {
+      "prompt": "Я никогда не выбирал самый безопасный заказ на свидании исключительно из страха облиться."
+    },
+    "source": "V28 actual constructor selector snapshot",
+    "inventoryId": "constructor:b15-ne-019",
+    "promptDigest": "c8fffb4a37ea473d4bf88f2fe4467891e5588dfeea592bb1f5085cb9eaab628c",
+    "availability": "active",
+    "sampleIndex": 23,
+    "before": {
+      "prompt": "Я никогда не выбирал самый безопасный заказ на свидании исключительно из страха облиться."
+    },
+    "after": {
+      "prompt": "Я никогда не уходил со свидания, придумав срочный повод, потому что человек уже строил планы на ночь."
+    },
+    "originalGateReason": "Spill anxiety is mild rather than adult confession.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "constructor",
+    "stableId": "constructor:b15-ne-019",
+    "candidateDigest": "b7be3dd6010517854dca4cf6958523ef0e966cc61aa77d7a02bbeee74be56ed3",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "П plausible оконченное признание и конкретный ночной намёк, все три тега поддержаны.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "charades",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 28,
+    "payload": "Кататься на коньках",
+    "id": "stock:charades:holiday:daea7658f7b5ed92384d",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:charades:holiday:daea7658f7b5ed92384d",
+    "promptDigest": "5bd9a176b09946b392ae2c5abb2a450f9dcdd69a39abf8cc079c07de476345b8",
+    "availability": "active",
+    "sampleIndex": 28,
+    "before": "Кататься на коньках",
+    "after": "Поймать падающую ёлку",
+    "originalGateReason": "Routine seasonal action lacks party surprise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:charades:holiday:daea7658f7b5ed92384d",
+    "candidateDigest": "d8f4d70e8fcb51ea64ea358ae7e1af7a1f751929b1cc9c1dab0b8a0e3c2e66a7",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Очень ясное немое движение, праздничный объект и комический риск.",
+    "direction": "Оставить. Только изобразить, не выполнять.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "five",
+    "kind": "stock",
+    "mood": "party",
+    "row": 40,
+    "payload": "Три дела, которыми отмазываются от уборки.",
+    "id": "stock:five:party:5d6beb5df209905b476b",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:five:party:5d6beb5df209905b476b",
+    "promptDigest": "f19bb7394a6622a2ce54af7849bc477e33dd647131d627973a747ae3cf6adb33",
+    "availability": "active",
+    "sampleIndex": 30,
+    "before": "Три дела, которыми отмазываются от уборки.",
+    "after": "Три вещи, которые друг забудет у тебя после ночной тусовки.",
+    "originalGateReason": "Easy playable but familiar formula.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:five:party:5d6beb5df209905b476b",
+    "candidateDigest": "b6dc31a0651d141fbb947161ddac5c743258cf70bb78892b2821f9fc574352df",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Короткий запрос трёх примеров, широкое поле смешных ответов после вечеринки.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "alias",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 5,
+    "payload": {
+      "word": "Сугроб",
+      "forbidden": [
+        "Снег",
+        "Куча",
+        "Зима"
+      ]
+    },
+    "id": "stock:alias:holiday:988b90fd553502801610",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:alias:holiday:ca1ab9794b206cc902cb",
+    "promptDigest": "dcfc54f700472bf49c8f4fa672c19f7d227cbd60ddf89524006e0548e8378947",
+    "availability": "active",
+    "sampleIndex": 40,
+    "before": {
+      "word": "Сугроб",
+      "forbidden": [
+        "Снег",
+        "Куча",
+        "Зима"
+      ]
+    },
+    "after": {
+      "word": "Новогодний утренник",
+      "forbidden": [
+        "дети",
+        "садик",
+        "концерт"
+      ]
+    },
+    "originalGateReason": "Elementary object and routine bans.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:alias:holiday:ca1ab9794b206cc902cb",
+    "candidateDigest": "3d3a7b8b8d263bf6569b1abe9456e61d1bf0df69ad622ee57032cb5c2fbeb38b",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.2,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Праздничная ностальгия, три адекватных запрета оставляют объяснение про сцену и костюм.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "lie",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 11,
+    "payload": "Что я однажды понял благодаря совершенно случайному эксперименту.",
+    "id": "stock:lie:smart:87e0a1d47298598a2ab2",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:lie:smart:87e0a1d47298598a2ab2",
+    "promptDigest": "faf323a576477c71b554ba124878a9bb3a79c15ee6faac2075bf1e81efd65d86",
+    "availability": "active",
+    "sampleIndex": 44,
+    "before": "Что я однажды понял благодаря совершенно случайному эксперименту.",
+    "after": "Два провальных домашних эксперимента, которые реально проводил, и один выдуманный.",
+    "originalGateReason": "Suggests one story not three explicit assertions.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:lie:smart:87e0a1d47298598a2ab2",
+    "candidateDigest": "841c9b307d135682ddac76176d302d38577d4077f11344fa079ab32221536c8e",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Ясно два настоящих и один выдуманный случай; опыт может быть смешным, не подсказывает ложь.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "lie",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 3,
+    "payload": "Три мема, которые ты пересылал в 2026-м.",
+    "id": "stock:lie:holiday:828bf93b3d57dafdb488",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:lie:holiday:828bf93b3d57dafdb488",
+    "promptDigest": "0db4d20c0b969dd4e4af015537e2310d527e01019b7ed1585ab0110dc8d34799",
+    "availability": "active",
+    "sampleIndex": 46,
+    "before": "Три мема, которые ты пересылал в 2026-м.",
+    "after": "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное.",
+    "originalGateReason": "2026 memes alone not New Year.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:lie:holiday:828bf93b3d57dafdb488",
+    "candidateDigest": "885ac348f187598514c31a4220f2fc9a6674c367386866ca5a68571679f2d47d",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Нарушенное новогоднее обещание провоцирует личные истории и смешные варианты.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "spy",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 8,
+    "payload": [
+      "Лаборатория безумного учёного",
+      "Учёный",
+      "Лаборант",
+      "Подопытный",
+      "Уборщик",
+      "Стажёр",
+      "Наблюдатель"
+    ],
+    "id": "stock:spy:smart:3d54896fa98c2fb5d7a5",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:spy:smart:3d54896fa98c2fb5d7a5",
+    "promptDigest": "fb758bf3ac9501d4fa17f53fc068435e12545b47121b066b5a891c78c54f2292",
+    "availability": "active",
+    "sampleIndex": 50,
+    "before": [
+      "Лаборатория безумного учёного",
+      "Учёный",
+      "Лаборант",
+      "Подопытный",
+      "Уборщик",
+      "Стажёр",
+      "Наблюдатель"
+    ],
+    "after": [
+      "Мастерская ремонта роботов",
+      "Инженер",
+      "Механик",
+      "Программист",
+      "Приёмщик",
+      "Клиент",
+      "Тестировщик"
+    ],
+    "originalGateReason": "Classic fantasy laboratory, role overlap.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:spy:smart:3d54896fa98c2fb5d7a5",
+    "candidateDigest": "85e07e9f2307e0ab7c156e3ef8675ab62d70331aa1e52edab986dd4ae9f60d06",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.2,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Современная локация с шестью понятными ролями, широкие косвенные подсказки.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "spy",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 10,
+    "payload": [
+      "ТЦ в новогоднюю ночь",
+      "Охранник",
+      "Уборщик",
+      "Продавец",
+      "Покупатель",
+      "Курьер",
+      "Администратор"
+    ],
+    "id": "stock:spy:holiday:cb2c955cd6f22a288763",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:spy:holiday:cb2c955cd6f22a288763",
+    "promptDigest": "68e077c005a980b63d5adb74032a6ee3b7763141a8c981048e3d88023849e3da",
+    "availability": "active",
+    "sampleIndex": 52,
+    "before": [
+      "ТЦ в новогоднюю ночь",
+      "Охранник",
+      "Уборщик",
+      "Продавец",
+      "Покупатель",
+      "Курьер",
+      "Администратор"
+    ],
+    "after": [
+      "Магазин подарков 31 декабря",
+      "Продавец",
+      "Кассир",
+      "Покупатель",
+      "Охранник",
+      "Упаковщик",
+      "Управляющий"
+    ],
+    "originalGateReason": "Night on NYE mall opening and staffing not clear.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:spy:holiday:cb2c955cd6f22a288763",
+    "candidateDigest": "78b8d1ee39b0f4b74a682fe2499de55885e6f36c90ba1dd845539295a292bc74",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.35,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Конкретная праздничная локация и естественные отличимые роли, дата уместна.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "spy",
+    "kind": "ctor",
+    "id": "b06-sp-003",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "intensity": 2,
+    "payload": {
+      "prompt": "Автомойка с самообслуживанием",
+      "roles": [
+        "Автомойщик",
+        "Кассир",
+        "Клиент",
+        "Уборщик",
+        "Техник",
+        "Владелец"
+      ]
+    },
+    "source": "V28 actual constructor selector snapshot",
+    "inventoryId": "constructor:b06-sp-003",
+    "promptDigest": "1aafa9b7132a4d1e68c299013f6ed81bfd41423fbd3e410b01ed4c66a833ebdd",
+    "availability": "active",
+    "sampleIndex": 53,
+    "before": {
+      "prompt": "Автомойка с самообслуживанием",
+      "roles": [
+        "Автомойщик",
+        "Кассир",
+        "Клиент",
+        "Уборщик",
+        "Техник",
+        "Владелец"
+      ]
+    },
+    "after": {
+      "prompt": "Автомойка, где забыли закрыть окно",
+      "roles": [
+        "Водитель",
+        "Пассажир",
+        "Администратор",
+        "Техник",
+        "Сосед по боксу",
+        "Уборщик"
+      ]
+    },
+    "originalGateReason": "Self-service but car-washer/cashier roles weak.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "constructor",
+    "stableId": "constructor:b06-sp-003",
+    "candidateDigest": "9061ec82f0c98477e6c675816593d8ed6406a9badc247c1b19e9f8e55dfdfab7",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Внятная автоситуация и абсурдный общий контекст. Сосед/пассажир/водитель дают разные перспективы.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "flag",
+    "kind": "stock",
+    "mood": "spicy",
+    "row": 3,
+    "payload": "Рассказывает общим друзьям про нюансы вашей интимной жизни без спроса.",
+    "id": "stock:flag:spicy:be2de0cf80a117e8f790",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:flag:spicy:be2de0cf80a117e8f790",
+    "promptDigest": "627dde6a55c9c2855105aad7507d6566e826f34d3669bbd827439e26de4ef4a2",
+    "availability": "active",
+    "sampleIndex": 57,
+    "before": "Рассказывает общим друзьям про нюансы вашей интимной жизни без спроса.",
+    "after": "После секса устраивает обсуждение, что получилось, как будто это разбор матча.",
+    "originalGateReason": "Consent violation is obvious, no real flag debate.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:flag:spicy:be2de0cf80a117e8f790",
+    "candidateDigest": "9164d14a2a7a1666b4b3e2b9e6647be6bd515388d2b4ae104aec4212ecad2799",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Взрослый абсурд, можно обсуждать разницу между заботой и бестактностью.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "flag",
+    "kind": "ctor",
+    "id": "b15-fl-022",
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "intensity": 4,
+    "payload": {
+      "prompt": "Не получает ответ на флирт, принимает это спокойно и не требует объяснений."
+    },
+    "source": "V28 actual constructor selector snapshot",
+    "inventoryId": "constructor:b15-fl-022",
+    "promptDigest": "1da24156e8f25fe71f800de3185adb03ef522e72484aee82998e342532173f80",
+    "availability": "active",
+    "sampleIndex": 59,
+    "before": {
+      "prompt": "Не получает ответ на флирт, принимает это спокойно и не требует объяснений."
+    },
+    "after": {
+      "prompt": "После ночёвки присылает тебе отзыв как на маркетплейсе и предлагает оставить взаимный."
+    },
+    "originalGateReason": "Obvious respectful behavior, adult tags weak.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "constructor",
+    "stableId": "constructor:b15-fl-022",
+    "candidateDigest": "4dcc3eafed6e197151d5ff2e8fdcf38deca561b481a155c18c3e830c2016e6ed",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Конкретная нелепая переписка после ночёвки, двусмысленность допускает спор, все три тега.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "sync",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 11,
+    "payload": {
+      "prompt": "На корпоративе можно заказать один хит из 2016-го. Что выбираем?",
+      "choices": [
+        "Тот, который пели все",
+        "Тот, который стыдно любить",
+        "Тот, под который танцевали"
+      ]
+    },
+    "id": "stock:sync:holiday:8a1612622be184e5abe4",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:sync:holiday:92425211282d22222cd7",
+    "promptDigest": "81be3e1719ee7f94426b9df964b4d72e163eab1098a8ac13713ebc18bfaaab41",
+    "availability": "active",
+    "sampleIndex": 64,
+    "before": {
+      "prompt": "На корпоративе можно заказать один хит из 2016-го. Что выбираем?",
+      "choices": [
+        "Тот, который пели все",
+        "Тот, который стыдно любить",
+        "Тот, под который танцевали"
+      ]
+    },
+    "after": {
+      "prompt": "Что закончится первым за новогодним столом?",
+      "choices": [
+        "Мандарины",
+        "Шутки про прошлый год",
+        "Терпение хозяина"
+      ]
+    },
+    "originalGateReason": "Generic 2016 song choices, weak NY category.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:sync:holiday:92425211282d22222cd7",
+    "candidateDigest": "7e4fb2f8e2f7a6f6f1d7eafa32811ef7c47f87ff8e43828dbc17cdb6f6451d58",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Три сравнимых по ситуации ответа, легко совпадать, неочевидный смешной вариант.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "sync",
+    "kind": "ctor",
+    "id": "b08-sy-010",
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "adult": false,
+    "intensity": 2,
+    "payload": {
+      "prompt": "Какой комплимент хочется услышать чаще?",
+      "choices": [
+        "С тобой спокойно",
+        "Ты смешно рассказываешь",
+        "У тебя уютно"
+      ]
+    },
+    "source": "V28 actual constructor selector snapshot",
+    "inventoryId": "constructor:b08-sy-010",
+    "promptDigest": "b07f80b0a3c1df1cc0113272cd6bb0379815e524f06edcfbb6a1368169f9e2bc",
+    "availability": "active",
+    "sampleIndex": 65,
+    "before": {
+      "prompt": "Какой комплимент хочется услышать чаще?",
+      "choices": [
+        "С тобой спокойно",
+        "Ты смешно рассказываешь",
+        "У тебя уютно"
+      ]
+    },
+    "after": {
+      "prompt": "Краш впервые пишет в два ночи. Что выдаст симпатию?",
+      "choices": [
+        "Отвечу за секунду",
+        "Буду печатать и стирать",
+        "Сделаю вид, что сплю"
+      ]
+    },
+    "originalGateReason": "Clear shared preference but generic flattering options.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "constructor",
+    "stableId": "constructor:b08-sy-010",
+    "candidateDigest": "a474d7d7e14009b57a9eb716da29fc75ba610109192216a7a4b57ed955d4d80a",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Три правдоподобных реакции в узнаваемой ситуации тайной симпатии, категория точная.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "identity",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 8,
+    "payload": [
+      "Интерактивная карта",
+      "Устройство"
+    ],
+    "id": "stock:identity:smart:8fe85014d8676e20a928",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:identity:smart:8fe85014d8676e20a928",
+    "promptDigest": "7a6c480ce2b069df781f1c2863c72432ffedc900f9648882744019a27911b790",
+    "availability": "active",
+    "sampleIndex": 68,
+    "before": [
+      "Интерактивная карта",
+      "Устройство"
+    ],
+    "after": [
+      "Детектор лжи",
+      "Устройство"
+    ],
+    "originalGateReason": "Interactive map is not clearly an actual device.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:identity:smart:8fe85014d8676e20a928",
+    "candidateDigest": "39b170731be38098a70c555a908b34a66f812c2543b1b31c694bca56520b926b",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.2,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Узнаваемое технологическое устройство, отличимый секретный объект с понятными да/нет подсказками.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "identity",
+    "kind": "stock",
+    "mood": "spicy",
+    "row": 6,
+    "payload": [
+      "Свадебный тамада",
+      "Профессия"
+    ],
+    "id": "stock:identity:spicy:94794c2ff0ae5b92efee",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:identity:spicy:94794c2ff0ae5b92efee",
+    "promptDigest": "ee8b001dda019beb2186be315f0623dba3a2bfc13280ec7762e60892b95fab98",
+    "availability": "active",
+    "sampleIndex": 69,
+    "before": [
+      "Свадебный тамада",
+      "Профессия"
+    ],
+    "after": [
+      "Бармен в стрип-клубе",
+      "Профессия"
+    ],
+    "originalGateReason": "Wedding host not adult-specific.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:identity:spicy:94794c2ff0ae5b92efee",
+    "candidateDigest": "27a43c17c58c3832fc88d1bc213cee8e3ef3ce30548f0238303ac8711eda9bc3",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Конкретная взрослая профессия/место, достаточные вопросы для идентификации.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "identity",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 15,
+    "payload": [
+      "Ёлочная игрушка",
+      "Предмет"
+    ],
+    "id": "stock:identity:holiday:b8fac500023707f6d1fd",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:identity:holiday:b8fac500023707f6d1fd",
+    "promptDigest": "9e5efd4d9f5f2aa8649debcf79030584a2eb119764a8afea2b4206e39fc72690",
+    "availability": "active",
+    "sampleIndex": 70,
+    "before": [
+      "Ёлочная игрушка",
+      "Предмет"
+    ],
+    "after": [
+      "Курьер с ёлкой",
+      "Человек"
+    ],
+    "originalGateReason": "Routine holiday object.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:identity:holiday:b8fac500023707f6d1fd",
+    "candidateDigest": "48bac14f7a5e24ad8cfc1d94a27d018770bcff464f92f6420852c2cec532b41c",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.2,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Новогодний предмет задаёт отличимые вопросы, роль достаточно узнаваема. Не дублировать курьера с пиццей.",
+    "direction": "Оставить только если #66 удержан.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "imposter",
+    "kind": "ctor",
+    "id": "b16-im-008",
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "intensity": 2,
+    "payload": {
+      "prompt": "Вечер дома с друзьями",
+      "pair": [
+        "Пазл",
+        "Мозаика"
+      ]
+    },
+    "source": "V28 actual constructor selector snapshot",
+    "inventoryId": "constructor:b16-im-008",
+    "promptDigest": "2e00d296c1fb0622855b788a976220dffb50328f82ba702a4054ea6df77e1898",
+    "availability": "active",
+    "sampleIndex": 77,
+    "before": {
+      "prompt": "Вечер дома с друзьями",
+      "pair": [
+        "Пазл",
+        "Мозаика"
+      ]
+    },
+    "after": {
+      "prompt": "Вечеринка друзей",
+      "pair": [
+        "Незваный гость",
+        "Друг друга"
+      ]
+    },
+    "originalGateReason": "Puzzle tokens not specifically friend humor; prompt/pair mismatch.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "constructor",
+    "stableId": "constructor:b16-im-008",
+    "candidateDigest": "4ded0b53465c5978f97bc60c940a4583f4319d598b01a4a783eb10827e04fbd0",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.2,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Два близких статуса гостя одной вечеринки, не тождественны, допускают общие косвенные подсказки.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "auction",
+    "kind": "stock",
+    "mood": "party",
+    "row": 6,
+    "payload": "Начинки для пиццы",
+    "id": "stock:auction:party:cfde5a272b52f2f5dc87",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:auction:party:cfde5a272b52f2f5dc87",
+    "promptDigest": "e725e4680f4bde3be2be49999989209732d5ca27d29756f0532b79ce210b16a3",
+    "availability": "active",
+    "sampleIndex": 90,
+    "before": "Начинки для пиццы",
+    "after": "Вещи, которые не хочется обнаружить в диване после тусовки",
+    "originalGateReason": "Generic listing topic, little party surprise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:auction:party:cfde5a272b52f2f5dc87",
+    "candidateDigest": "279a81968d322863921739ed6ae3ab5facd930c2a6580ccca2c320d2c21a42db",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Нужны реальные или абсурдные варианты, предметный контекст, игровой аукцион.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "court",
+    "kind": "stock",
+    "mood": "holiday",
+    "row": 5,
+    "payload": "Притворился Дедом Морозом ради конфеты.",
+    "id": "stock:court:holiday:0f4e94390263591b2889",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:court:holiday:0f4e94390263591b2889",
+    "promptDigest": "f3bccf02d97e940c3a750d1fea51b8ecff9a240d760351a22acefd1cb0bd50c9",
+    "availability": "active",
+    "sampleIndex": 100,
+    "before": "Притворился Дедом Морозом ради конфеты.",
+    "after": "Подсудимый на Тайном Санте подарил прошлогодний подарок тому, от кого сам его получил.",
+    "originalGateReason": "Seasonal but slightly childish premise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:court:holiday:0f4e94390263591b2889",
+    "candidateDigest": "e972f70367192f438174cec60d8004aa902ef4fe536d4b4d28b5aacb1cd66c8d",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Отличная неоднозначная новогодняя подстава; можно защищать как переработку подарка.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  },
+  {
+    "game": "story",
+    "kind": "stock",
+    "mood": "smart",
+    "row": 9,
+    "payload": "В лаборатории нашли комнату без гравитации.",
+    "id": "stock:story:smart:f96b6c9403c30ecb67f3",
+    "source": "V28 actual selector snapshot",
+    "inventoryId": "ordinary:story:smart:f96b6c9403c30ecb67f3",
+    "promptDigest": "ba7c3f5d4b7849aefd9a73af552ca08767810248acafedcaf84670d6d1944bdb",
+    "availability": "active",
+    "sampleIndex": 116,
+    "before": "В лаборатории нашли комнату без гравитации.",
+    "after": "В общаге нейросеть стала старостой и генерирует отмазки за пропуски. Заведующая просит пароль. Что дальше?",
+    "originalGateReason": "Classic speculative scenario lacks party-specific twist.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "note": "Original fictional party prompt, not asserting actual event or trend."
+    },
+    "scope": "ordinary",
+    "stableId": "ordinary:story:smart:f96b6c9403c30ecb67f3",
+    "candidateDigest": "cf06e96c77e2f6d9786f2d1cebe651a63a2dc1f8324a8bbf3c1b0e11ab26a9f4",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weightedScore": 8.6,
+    "hardFailures": [],
+    "decision": "pass",
+    "reason": "Открытая общажная история с узнаваемой ИИ-абсурдностью, конфликт в одном ходе.",
+    "direction": "Оставить.",
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1-independent",
+    "mechanicalValidation": "separate; actual author selectors & collision readouts not proof of subjective fit"
+  }
+]

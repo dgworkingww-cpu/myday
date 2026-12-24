@@ -1,0 +1,701 @@
+[
+  {
+    "game": "dare",
+    "mood": "memes",
+    "before": "Изобрази блогера, которому пришла вместо техники инструкция от неё.",
+    "after": "На актёрских пробах сыграй водителя, который услышал цену ремонта. Без слов.",
+    "source": "O14",
+    "reason": "Серьёзные актёрские пробы и короткая молчаливая реакция на цену ремонта, выполнимо без реквизита, свежий формат.",
+    "reviewRef": "S03",
+    "scope": "ordinary",
+    "stableId": "stock:dare:memes:4fdff4fb1981f4458c3c",
+    "candidateDigest": "4b19bd646de4de88081d8aba87abf549dd492531a3d55c42852a69260fd87c41",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Сыграй актёрские пробы на роль человека, который услышал сумму за ремонт машины.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "never",
+    "mood": "memes",
+    "before": "Делал вид, что понял мем, чтобы не выглядеть дедом.",
+    "after": "Показывал друзьям своё нейрофото из детства, а настоящий альбом прятал.",
+    "source": "N11",
+    "reason": "Чёткое признание с контрастом реального альбома и нейрофото, конкретный реальный тренд.",
+    "reviewRef": "S10",
+    "scope": "ordinary",
+    "stableId": "stock:never:memes:5d86aa6dce434147fe7f",
+    "candidateDigest": "3bfb91966e8d8f6089529dfe7a214f8e3cdf97c42288f1c63d1c8fd5c413f234",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "hardFailures": [],
+    "weightedScore": 8.7,
+    "decision": "pass",
+    "direction": "Оставить; ничего не просить показывать.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Сравнивал лицо на идеальном нейрофото из детства с настоящей фотографией и хотел извиниться перед всеми.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "never",
+    "mood": "memes",
+    "before": "Смотрел ролик про газяву и сначала думал, что это название бренда.",
+    "after": "Фоткал меню с переводом уровня «тупой фрукты» раньше, чем еду.",
+    "source": "DEC08",
+    "reason": "Нелепый перевод меню как конкретный жизненный опыт, узнаваемая фраза 2026, без обязательного знания происхождения.",
+    "reviewRef": "S11",
+    "scope": "ordinary",
+    "stableId": "stock:never:memes:cfcfdbbe05dcbc2516f2",
+    "candidateDigest": "f84edd41d4e889def500b0ccd89965000d3231a02b86b724295c844b97e192c4",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/tupaya-frukta/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Получал настолько нелепый автоперевод меню, что показывал его друзьям вместо еды.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "identity",
+    "mood": "memes",
+    "before": [
+      "Стримерский донат",
+      "Интернет"
+    ],
+    "after": [
+      "Банан из мема «Тупая фрукта»",
+      "Предмет из вирусной картинки"
+    ],
+    "source": "DEC08",
+    "reason": "Конкретный предмет вместо абстрактной фразы, подходящие бинарные подсказки, мемная специфика сохранена.",
+    "reviewRef": "S38",
+    "scope": "ordinary",
+    "stableId": "stock:identity:memes:c1d5970bdd44f3742b74",
+    "candidateDigest": "0d94a5592c6eb0c3b58cd88123bca4481c4ec80e18a76cdf3d8d60714ca87989",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/tupaya-frukta/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": [
+      "Тупая фрукта",
+      "Мем"
+    ],
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "phone",
+    "mood": "memes",
+    "before": "Девушка снимает эдит своего холодильника.",
+    "after": "Снежный барс тянет лапу к банковской карте в банкомате.",
+    "source": "BAR30",
+    "reason": "Барс с характерным жестом и банкомат, конкретная рисуемая сцена с бытовой неожиданностью.",
+    "reviewRef": "S43",
+    "scope": "ordinary",
+    "stableId": "stock:phone:memes:f8c2959632d3f8e25748",
+    "candidateDigest": "229d0149f57a24cf85312e3d16e18c32ba5ce638f60af0d1fddbe14d43a47d66",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить как оригинальный рисунковый сценарий, не утверждать оригинальный мем содержит банкомат.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/snezhnyj-bars-trogaet-lapkoj/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Снежный барс тянет лапу к джойстику, человек прячется под одеялом.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "wrong",
+    "mood": "memes",
+    "before": [
+      "Как называется отметка сердечком под роликом?",
+      "Лайк"
+    ],
+    "after": [
+      "Чем снимают видосы для пруфов, если у тебя не Vertu?",
+      "Телефоном, камерой"
+    ],
+    "source": "N11",
+    "reason": "Свободный ответ телефон/камера очевиден, не даёт готовой неправильной альтернативы; мемная рамка Vertu.",
+    "reviewRef": "S44",
+    "scope": "ordinary",
+    "stableId": "stock:wrong:memes:d088e525cd692e987377",
+    "candidateDigest": "90ae83c01d540d5a3eb666f24e6ab3d315b535b0abe59eefb705c8eae6b98ef2",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": [
+      "Что осталось у героя мема про Vertu: фотографии или отмазка?",
+      "Отмазка"
+    ],
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "wrong",
+    "mood": "memes",
+    "before": [
+      "Как называется картинка перед открытием ролика на YouTube?",
+      "Превью, обложка, миниатюра"
+    ],
+    "after": [
+      "Тупая фрукта дозрела. Какого цвета спелый банан?",
+      "Жёлтый"
+    ],
+    "source": "DEC08",
+    "reason": "Простой однословный рефлекс и точный новый мем; неверный ответ теперь нужно придумать.",
+    "reviewRef": "S45",
+    "scope": "ordinary",
+    "stableId": "stock:wrong:memes:f07ceb076126405ada5c",
+    "candidateDigest": "eb3a2681801b108e9e0f6039e6f1eac77cf6045358a1294671401be42d83552c",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/tupaya-frukta/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": [
+      "Тупая фрукта: банан или огурец?",
+      "Банан"
+    ],
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "wrong",
+    "mood": "memes",
+    "before": [
+      "Кто ведёт прямые эфиры на Twitch?",
+      "Стример"
+    ],
+    "after": [
+      "Крид не сдержал слёз. Что потекло из глаз?",
+      "Слёзы"
+    ],
+    "source": "D10",
+    "reason": "Рефлекторный ответ «слёзы» естественен, без подставленного неправильного ответа; правильная механика Wrong.",
+    "reviewRef": "S46",
+    "scope": "ordinary",
+    "stableId": "stock:wrong:memes:46c2ef165c26a6f57be8",
+    "candidateDigest": "c1e07221bc8b8905a8a269e68a0e5eb403fb2f52ed3cbe392d6d73e643396b4f",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/tiktok-otpravil-rossiyu-v-golodnye-igry-i-vspomnil-hity-nulevyh-2194530/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": [
+      "Что делает Крид в меме про слёзы: смеётся или плачет?",
+      "Плачет"
+    ],
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "auction",
+    "mood": "memes",
+    "before": "Блогерские форматы",
+    "after": "Что они добавляют в шаурму, раз тебя снова сюда тянет?",
+    "source": "NOV03",
+    "reason": "Абсурдная псевдопричина возвращаться за шаурмой — ясное поле для множества ставки/ответов.",
+    "reviewRef": "S49",
+    "scope": "ordinary",
+    "stableId": "stock:auction:memes:db5f039d17b30c5778d0",
+    "candidateDigest": "e942b303e82ffd7e269e8b3130a43e2a4dca18e9857aa2045320a88e5bc0549c",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить; аукционный интерфейс уже объясняет количество.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/oni-chto-to-dobavlyayut/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Абсурдные вещи, в которые они якобы что-то добавляют",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "court",
+    "mood": "memes",
+    "before": "Случайно превратил голосовое в ремикс.",
+    "after": "Подсудимый устроил презентацию в майке как Дуров и объявил новую функцию чата: перевод с мата на бухгалтерский.",
+    "source": "DUROV04",
+    "reason": "Конкретная абсурдная презентация функции, обвинение открывает богатую защиту, свежая отсылка к Дурову.",
+    "reviewRef": "S52",
+    "scope": "ordinary",
+    "stableId": "stock:court:memes:fbc47d2c88f0e483bf4c",
+    "candidateDigest": "9f9191c01a5b6eb28c7b1f1652813e8eaf8b0b6ee41e4361ed7ee6be09b5b025",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "hardFailures": [],
+    "weightedScore": 8.7,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/durov-v-majke-prezentoval-novostnuyu-lentu-i-vse-zabyli-o-novostyax/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Подсудимый пришёл на презентацию обновления в майке как Дуров, и никто так и не узнал, что он хотел сообщить.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "ranking",
+    "mood": "memes",
+    "before": "Насколько ты готов поставить мем на аватарку?",
+    "after": "Насколько кринжово выставить нейрофото детства, пока мама тегает тебя на настоящем?",
+    "source": "N11",
+    "reason": "Вымышленное идеальное фото и мама с правдой — яркая узнаваемая неловкость, естественная оценка.",
+    "reviewRef": "S54",
+    "scope": "ordinary",
+    "stableId": "stock:ranking:memes:c1b9289ed9f732dd69e4",
+    "candidateDigest": "68a707e5d5827e74a3b55f010fbff0fba943f6cd208aaceab002de7d8963e391",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 9
+    },
+    "hardFailures": [],
+    "weightedScore": 8.7,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "Насколько обидно, если твоё идеальное детское нейрофото окажется смешнее настоящего?",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "game": "never",
+    "mood": "spicy",
+    "before": "После романтического вечера возвращался за забытой вещью и краснел.",
+    "after": "После ночёвки у краша писал «кажется, я кое-что оставил», имея в виду трусы.",
+    "source": "N11",
+    "reason": "Реальный возможный взрослый неловкий случай, смешной подтекст без принуждения показывать переписку; N11 уже не нужен.",
+    "reviewRef": "S61",
+    "scope": "ordinary",
+    "stableId": "stock:never:spicy:8967766c3ff5110ea429",
+    "candidateDigest": "3183620de7266cd875198f53c6a0ef650af78c26dc57286cc167ef81374015e8",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.5,
+    "decision": "pass",
+    "direction": "Оставить только spicy 18+, не позиционировать как Vertu-мем.",
+    "sourceVerification": {
+      "status": "original adult party prompt, no current meme assertion",
+      "reference": null,
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": "После ночёвки у краша делал вид, что фото для пруфов нет, потому что у меня якобы был Vertu.",
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "id": "b03-da-005",
+    "game": "dare",
+    "topics": [
+      "socialMedia",
+      "memes"
+    ],
+    "adult": false,
+    "before": {
+      "prompt": "Озвучь рекламу нового приложения, которое автоматически уважает пчёлок, если хозяин заснул."
+    },
+    "after": {
+      "prompt": "На актёрских пробах из рилсов убеди режиссёра, почему именно ты должен сыграть лифт."
+    },
+    "source": "O14",
+    "reason": "Explicit reels audition context repairs socialMedia/memes tags; playable absurd improvisation.",
+    "reviewRef": "C03",
+    "scope": "constructor",
+    "stableId": "b03-da-005",
+    "candidateDigest": "029840f6294d8a6a4c569c8ea09e68b968d85a39253461f56299ea058618504b",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Accept exact current wording.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": {
+      "prompt": "Сыграй серьёзные актёрские пробы на роль того, кто впервые прочитал общий счёт в ресторане."
+    },
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "id": "b06-ra-006",
+    "game": "ranking",
+    "topics": [
+      "memes",
+      "absurd"
+    ],
+    "adult": false,
+    "before": {
+      "prompt": "Насколько смешно отвечать «Верните 2016» на каждое обновление приложения?"
+    },
+    "after": {
+      "prompt": "Насколько бесит друг, который на каждое обновление айфона отвечает «они что-то добавляют»?"
+    },
+    "source": "NOV03",
+    "reason": "Конспирологический мем встроен в разговор об обновлениях iPhone, разные оценки возможны.",
+    "reviewRef": "C25",
+    "scope": "constructor",
+    "stableId": "b06-ra-006",
+    "candidateDigest": "82133022220e22631c52586e2e79d965a17aa5c102ebac768b098a9053aa5873",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.4,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/oni-chto-to-dobavlyayut/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": {
+      "prompt": "Насколько смешно на любое обновление телефона отвечать «они что-то добавляют», пока сам не прочитал описание?"
+    },
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "id": "b10-sp-018",
+    "game": "spy",
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "adult": false,
+    "before": {
+      "prompt": "Новогодняя мемная фотобудка",
+      "roles": [
+        "Фотограф",
+        "Гость",
+        "Косплеер",
+        "Администратор",
+        "Печатник",
+        "Организатор"
+      ]
+    },
+    "after": {
+      "prompt": "Новогодняя студия семейных нейрофото",
+      "roles": [
+        "Фотограф",
+        "Ретушёр",
+        "Модель",
+        "Клиент",
+        "Администратор",
+        "Владелец студии"
+      ]
+    },
+    "source": "N11",
+    "reason": "New Year family AI-photo studio fits both seasonal and meme tags; same six coherent roles.",
+    "reviewRef": "C27",
+    "scope": "constructor",
+    "stableId": "b10-sp-018",
+    "candidateDigest": "4a4fe6eaea6c79ef5471129c88c1fa3ea5e47616ce55c1fcab49cf0ce785ce1d",
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Accept exact current wording.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": {
+      "prompt": "Новогодняя фотозона нейрофото из детства",
+      "roles": [
+        "Фотограф",
+        "Гость",
+        "Ретушёр",
+        "Администратор",
+        "Декоратор",
+        "Организатор"
+      ]
+    },
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "id": "b06-wr-006",
+    "game": "wrong",
+    "topics": [
+      "memes",
+      "absurd"
+    ],
+    "adult": false,
+    "before": {
+      "prompt": "Какие два числа образуют название мема «сикс-севен»?",
+      "answer": "6 и 7"
+    },
+    "after": {
+      "prompt": "Съел тупую фрукту. Что осталось от банана?",
+      "answer": "Кожура"
+    },
+    "source": "DEC08",
+    "reason": "Кожура — рефлекторная бытовая деталь, актуальный банановый мем; свободный неверный ответ.",
+    "reviewRef": "C35",
+    "scope": "constructor",
+    "stableId": "b06-wr-006",
+    "candidateDigest": "d4ac2322a5ec0694b5f73f73d20087feb9528026d293d2e436ac9930d1f39e83",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://memepedia.world/tupaya-frukta/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": {
+      "prompt": "В меме про тупую фрукту герой висит на кухне. Что это: банан или яблоко?",
+      "answer": "Банан"
+    },
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  },
+  {
+    "id": "b10-wr-016",
+    "game": "wrong",
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "adult": false,
+    "before": {
+      "prompt": "Как называется мемный гибрид льва и зайца, которого можно нарисовать в шапке Деда Мороза?",
+      "answer": "Черемша"
+    },
+    "after": {
+      "prompt": "Фольговый Дед Мороз оказался шоколадным. Что с ним будет на батарее?",
+      "answer": "Растает"
+    },
+    "source": "GUGU",
+    "reason": "Абсурдный Дед из фольги и шоколад на батарее, правильный ответ очевидный, не требует фактического знания мема.",
+    "reviewRef": "C36",
+    "scope": "constructor",
+    "stableId": "b10-wr-016",
+    "candidateDigest": "872fb426c29eeae7c544752a0b5617045eceb86b9a43a342d19002c16f0fea5c",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "hardFailures": [],
+    "weightedScore": 8.25,
+    "decision": "pass",
+    "direction": "Оставить как вымышленную ситуацию, не как действие для игрока.",
+    "sourceVerification": {
+      "status": "source context confirmed; original fictional prompt",
+      "reference": "https://hi-tech.mail.ru/articles/143037-gugu-gaga/",
+      "checkedDate": "2026-12-24",
+      "note": "No media played or rights claim; source is inspiration only."
+    },
+    "mechanicalValidation": "separate; author integration 86/86 reported, not editorial acceptance",
+    "previousRejected": {
+      "prompt": "Фольговый Дед Мороз сделан из ткани или фольги?",
+      "answer": "Фольги"
+    },
+    "note": "Original fictional party task. Source supports only referenced meme context, not depicted events."
+  }
+]

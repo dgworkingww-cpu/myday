@@ -1,0 +1,7 @@
+# ТУСНЯ 29 — Без скучных вопросов
+Candidate, not yet published until full test, production health and CDN verification.
+
+- V32 17 approved replacements, V33 24 approved replacements. Actual local selectors and constructor preserve counts and previous overlap identities. Five new open-answer Wrong Answer prompts. Bank19 has six curated replacements, frozen bank18 retained; actual selector parity all 30 modes. 500 simulations, old room/consent checks.
+- Catalog36 20/20 independently accepted exact content replacements including three complete five-tier source-backed topics around documented October/November/December 2026 meme contexts and five single-slot fixes. 932 active questions, 490 unique media unchanged. No new viral original footage or protected music imported; source references after reveal. Period filter availability now reflects actual current eligible complete themes, not general news popularity.
+- 100 additional unreviewed baseline rows editorially checked: 52 pass,39 revise,9 retire. After exact carry-forward and changed content, 326 current audit positions have independent pass, 58 revise, 11 retire, 5598 remain unreviewed (5993 total including explicit archive); 27 previous snapshots in superseded history. Review scores subjective, not measured player reaction. No duplicate approvals, context-sensitive remap across versions.
+- Six bank19 exact online updates separately. No migrations, old room revisions pinned. Release news on request only, original generated festive cover.

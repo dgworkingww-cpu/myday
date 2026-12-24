@@ -1,8 +1,11 @@
 import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
+import {reviewV32Topics} from "../src/games/editorial-topics-v32.ts";
+import {reviewV33Topics} from "../src/games/editorial-topics-v33.ts";
+const reviewThroughV33Topics=cards=>reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)));
 import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
-import {reviewLatestStock} from "../src/games/editorial-stock-v31.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v33.ts";
 import {reviewV26Topics} from "../src/games/editorial-topics-v26.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,6 +31,6 @@ test('all 182 constructor edits preserve stable IDs and adult flag, unedited car
  assert.equal(n,182);
 });
 test('actual lazy constructor exposes repaired cards only under allowed topics/context; no adult leakage in safe filters',async()=>{
- const revised=reviewV31Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewRemainingTopics(LOCAL_TOPIC_V21))))));
+ const revised=reviewThroughV33Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(reviewV26Topics(reviewRemainingTopics(LOCAL_TOPIC_V21))))));
  for(const game of Object.keys(remainingStockRevisions)){const deck=await topicCatalog.load(game),expected=revised.filter(c=>c.game===game&&(game!=='imposter'||!!c.pair)&&(game!=='wrong'||!!c.answer));assert.deepEqual(deck,expected,game);for(const card of deck.filter(c=>remainingTopicRevisions[c.id])){const sel={game,count:1,seed:'audit',mode:'selected',topics:card.topics.slice(0,1),intensity:5,audience:card.adult?'adult':'safe',adultConsent:card.adult};assert.ok(eligibleCards(deck,sel).some(x=>x.id===card.id),card.id);if(card.adult)assert.ok(!eligibleCards(deck,{...sel,audience:'safe',adultConsent:false,topics:[],mode:'random'}).some(x=>x.id===card.id));}}
 });

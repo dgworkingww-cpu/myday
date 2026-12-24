@@ -1,5 +1,11 @@
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
+import {reviewV32Stock} from "../src/games/editorial-stock-v32.ts";
+import {reviewV33Stock} from "../src/games/editorial-stock-v33.ts";
+const reviewThroughV33Stock=(game,mood,cards)=>reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards)));
 import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
+import {reviewV32Topics} from "../src/games/editorial-topics-v32.ts";
+import {reviewV33Topics} from "../src/games/editorial-topics-v33.ts";
+const reviewThroughV33Topics=cards=>reviewV33Topics(reviewV32Topics(reviewV31Topics(cards)));
 import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
@@ -27,7 +33,7 @@ test('57 precise replacements are delivered by real ordinary deck selectors acro
   const patches=stockChangesV26.filter(r=>r.game===game);assert.equal(patches.length,3);
   assert.deepEqual(patches.map(r=>r.mood),['party','memes','spicy']);
   for(const p of patches){
-   const [effective]=reviewV31Stock(game,p.mood,[p.after]);const deck=get(game,p.mood).map(key);assert.ok(deck.includes(key(effective)),game+' '+p.mood+' '+key(p.after));
+   const [effective]=reviewThroughV33Stock(game,p.mood,[p.after]);const deck=get(game,p.mood).map(key);assert.ok(deck.includes(key(effective)),game+' '+p.mood+' '+key(p.after));
    assert.ok(!deck.includes(key(p.before)),game+' obsolete');
    assert.deepEqual(reviewV26Stock(game,p.mood,[p.before]),[p.after]);assert.deepEqual(reviewV26Stock(game,'holiday',[p.before]),[p.before]);
    assert.deepEqual(reviewV26Stock(game,p.mood,[{unchanged:true}]),[{unchanged:true}]);
@@ -65,7 +71,7 @@ test('19 reviewed constructor IDs preserve metadata and validate entire catalog;
    assert.deepEqual({...fresh,...p.before},old);
   }
  }
- for(const game of games){const d=await topicCatalog.load(game);assert.deepEqual(d,reviewV31Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(patch.filter(c=>c.game===game))))));assert.ok(d.some(c=>by.has(c.id)));}
+ for(const game of games){const d=await topicCatalog.load(game);assert.deepEqual(d,reviewThroughV33Topics(reviewV30Topics(reviewV29Topics(reviewV28Topics(patch.filter(c=>c.game===game))))));assert.ok(d.some(c=>by.has(c.id)));}
 });
 
 import {captionScenes} from "../src/games/caption-visual-data.ts";

@@ -1,4 +1,7 @@
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
+import {reviewV32Stock} from "../src/games/editorial-stock-v32.ts";
+import {reviewV33Stock} from "../src/games/editorial-stock-v33.ts";
+const reviewThroughV33Stock=(game,mood,cards)=>reviewV33Stock(game,mood,reviewV32Stock(game,mood,reviewV31Stock(game,mood,cards)));
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {stockChangesV27,reviewV27Stock} from '../src/games/editorial-stock-v27.ts';
@@ -23,7 +26,7 @@ test('115 exact editorial replacements reach all nineteen actual ordinary modes 
    all.push(...deck);
    assert.equal(new Set(deck.map(key)).size,deck.length);
    for(const r of rows){
-    const [effective]=reviewV31Stock(game,mood,[r.after]);assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
+    const [effective]=reviewThroughV33Stock(game,mood,[r.after]);assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
     assert.ok(!deck.some(x=>key(x)===key(r.before)),game+' obsolete '+key(r.before));
     assert.deepEqual(reviewV27Stock(game,mood,[r.before]),[r.after]);
    }
@@ -31,7 +34,7 @@ test('115 exact editorial replacements reach all nineteen actual ordinary modes 
   assert.equal(new Set(all.map(c=>stockKey(game,c))).size,all.length,game+' cross mood');
   const mixed=get(game,'mix').map(key),clean=['party','memes','smart'].flatMap(m=>get(game,m)).map(key);
   assert.deepEqual([...mixed].sort(),clean.sort());
-  for(const r of stockChangesV27.filter(r=>r.game===game)){if(['spicy','holiday'].includes(r.mood))assert.ok(!mixed.includes(key(reviewV31Stock(game,r.mood,[r.after])[0])),game+' age or season leak '+key(r.after));}
+  for(const r of stockChangesV27.filter(r=>r.game===game)){if(['spicy','holiday'].includes(r.mood))assert.ok(!mixed.includes(key(reviewThroughV33Stock(game,r.mood,[r.after])[0])),game+' age or season leak '+key(r.after));}
  }
 });
 test('all payloads preserve mechanic and length constraints',()=>{

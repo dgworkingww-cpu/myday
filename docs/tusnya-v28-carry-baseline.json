@@ -1,0 +1,4441 @@
+[
+  {
+    "id": "ordinary:truth:party:72f01c7a076f1469c0f4",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "party",
+    "promptDigest": "316e48efce6ef9ef31f63968907b188a4c758ad921e54d9071b962da37c8e6db",
+    "sampleIndex": 0,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.25,
+    "hardFailures": [],
+    "reason": "Concrete relatable story with room for absurdity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:truth:memes:c0e774921b60761077df",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "memes",
+    "promptDigest": "1e2596bdae721d012b4c0899f380b2e76d4434e8c989901033ffe9b28f448343",
+    "sampleIndex": 1,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 7,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.75,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Generic edit reference, no recognizable meme context.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:truth:smart:60f3cbdcad0c2cf77b58",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "smart",
+    "promptDigest": "12fc332732c6780ca9a76a0414e13408b2cb661fc1999b77b108f9dab111ee44",
+    "sampleIndex": 2,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 7,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 8.0,
+    "hardFailures": [],
+    "reason": "Actual buying decision invites comparison.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:truth:spicy:6433116a2af8d1628b0b",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "spicy",
+    "promptDigest": "d5ba2a7d8fbed59920d1980b8783bb26857d35f2677ed2176d2ef59ee70faa40",
+    "sampleIndex": 3,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.5,
+    "hardFailures": [],
+    "reason": "Adult retrospective and awkward twist.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:truth:holiday:917828b07f035d3cde4c",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "holiday",
+    "promptDigest": "050e736a0b30072eef989ad8e9d523160ed4a41fcf9981bb6bc63c072bb91e63",
+    "sampleIndex": 4,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Recognizable holiday hypocrisy.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b15-tr-006",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "promptDigest": "c0a7198ae719e101c5b119d1e8841e105cb0ffd938f0c474cc328a21fa29f408",
+    "sampleIndex": 5,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Car-owner specificity and funny sales framing.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:dare:party:97f0580d1c345fe135d4",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "party",
+    "promptDigest": "a20a0a6ede3fa0d7036673b345748d8bef947c9aff1e9c0a421aa332abbe9137",
+    "sampleIndex": 6,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Performable autocorrect disaster.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:dare:memes:dd3a8364cfc3e192c016",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "memes",
+    "promptDigest": "da2716296efe81d3c141ca203e188d4593ea9bffc21402906e83f9b18f37d379",
+    "sampleIndex": 7,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.5,
+    "hardFailures": [],
+    "reason": "NPC repetition is performable and familiar.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:dare:smart:ff9af1b9040c3ea08e40",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "smart",
+    "promptDigest": "87aded62d1ab097785bca9a1adeaeee13110af4c2af01d3fce4d243a98820eed",
+    "sampleIndex": 8,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Debatable but feels list exercise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:dare:spicy:7cda5b39a0bc529d5607",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "spicy",
+    "promptDigest": "a7165ec1762f737c1b7854fe59793784023f1398567a8fb9081c96e24c55b67f",
+    "sampleIndex": 9,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Bad date alone is not strong adult context.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:dare:holiday:3232308018b84bbbb4ba",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "holiday",
+    "promptDigest": "e3fa4783c11186ec781b5ec7e9faa3586c626044d54ac97158762f97a496ebe5",
+    "sampleIndex": 10,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Short performable holiday twist.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b04-da-017",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "promptDigest": "8f82f2b7b3af9c9bbc6c61adf17c4a0a7d1a4c53a3b1e5c0301f5cb7183f4244",
+    "sampleIndex": 11,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific recognizable awkward ex behavior.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:who:party:b7f9d9b8854930642a83",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "party",
+    "promptDigest": "664e79f45240309f717c41af0efaaaecbb01b5f2e7c85e5585ef1156bf915e91",
+    "sampleIndex": 12,
+    "status": "retire",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.6,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Ordinary seat-stealing without comic payoff.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:who:memes:71ab5a79a5fc557043b7",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "memes",
+    "promptDigest": "59dbaad1db4812906ebfe6d3743a5b84e3bcf93e9b812314b0307f6a7748f637",
+    "sampleIndex": 13,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Common recognizable social-media absurdity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:who:smart:689ca1942dea798caeea",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "smart",
+    "promptDigest": "a1ef4882caacc4085f507143ae306094eb2bdadc6692c7dd9a56b5bf1b0cbd13",
+    "sampleIndex": 14,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 8,
+      "replay": 7
+    },
+    "weighted": 7.65,
+    "hardFailures": [
+      "TEMPLATE"
+    ],
+    "reason": "Abstract generic competence contrast.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:who:spicy:70866fd6456b4bc237a4",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "spicy",
+    "promptDigest": "88089223723b9501b8a32031a4868300ca2e3dacf1e378d329da8c182ae87797",
+    "sampleIndex": 15,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.45,
+    "hardFailures": [],
+    "reason": "Very relatable contradictory ex behavior.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:who:holiday:d1bb5f4d45ac51fa873d",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "holiday",
+    "promptDigest": "438c4cb1b51f873078ddf1e9e4b40f78ca53c098209c0344ba1fb80a49ca2c2d",
+    "sampleIndex": 16,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Holiday reveal produces group stories.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b07-wh-016",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "promptDigest": "faa31099083dbee964c2fe4b8888404652a2de61ac9eece7d268191d220701da",
+    "sampleIndex": 17,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Concrete gaming jealousy vote.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:never:party:687144b59626fcc88f60",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "party",
+    "promptDigest": "9bcc05594340ba91389a7a204b1d9f48646afe5a31b47efdb0590f730c9ed1f6",
+    "sampleIndex": 18,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific delivery mishap likely to elicit stories.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:never:memes:9d6aad5fd80530401d77",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "memes",
+    "promptDigest": "1abd120200f22c8a0e1ca48328ca8ccd9b68aa5b718403df22f62935e3c07e4a",
+    "sampleIndex": 19,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 8.3,
+    "hardFailures": [],
+    "reason": "Recognizable reel behavior, though modest joke.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:never:smart:96fd73268d841399e2ef",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "smart",
+    "promptDigest": "e46b124364a11dd262f16cad0556ed6efb193647f8213e527d5e0b877d3c473a",
+    "sampleIndex": 20,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Actual relatable AI misunderstanding.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "spicy",
+    "promptDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802",
+    "sampleIndex": 21,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Awkward plausible post-party admission.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:never:holiday:f06fc2b0bb5c32919d22",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "holiday",
+    "promptDigest": "2193b26d42f36a0529f9d0e9e44560a390ce15bd773680d9e65b68822d1ca9da",
+    "sampleIndex": 22,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Specific holiday messaging mishap.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b15-ne-019",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "promptDigest": "c8fffb4a37ea473d4bf88f2fe4467891e5588dfeea592bb1f5085cb9eaab628c",
+    "sampleIndex": 23,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Spill anxiety is mild rather than adult confession.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:charades:party:046508d0cedc99367e73",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "promptDigest": "2ff7afc0f58c8eb1e08ecebfb7f9af2f0b4adae0119edd9efae414f815916b76",
+    "sampleIndex": 24,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Clear physical actable frustration.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:charades:memes:48d7328d7f5becacbd2c",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "memes",
+    "promptDigest": "d9fed2ec811edc2d9d357407b481c116d5bd37d7eb96cad695a7d86227328f92",
+    "sampleIndex": 25,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 7,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.45,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Generic identity not specifically meme.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:charades:smart:2e64174ae6c73de8f478",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "smart",
+    "promptDigest": "b7032aa115005ed5cf507e2b4271d976fee486e93d8b5055a24041a7bb75597e",
+    "sampleIndex": 26,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Distinct readable AI-era gesture.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:charades:spicy:a2e156be78bce1570567",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "spicy",
+    "promptDigest": "37f81c40e2d229515ab19299a8a2fb4f7ddb4defe4220a0712e5f67792f2f468",
+    "sampleIndex": 27,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Concrete adult-ish embarrassing gesture.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:charades:holiday:daea7658f7b5ed92384d",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "holiday",
+    "promptDigest": "5bd9a176b09946b392ae2c5abb2a450f9dcdd69a39abf8cc079c07de476345b8",
+    "sampleIndex": 28,
+    "status": "retire",
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.35,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Routine seasonal action lacks party surprise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b04-ch-007",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "promptDigest": "5d3ef2ff3773da40463bf58808847cf6d81783acd743f726da61377fcc69bbf9",
+    "sampleIndex": 29,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Strong relatable gesture.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:five:party:5d6beb5df209905b476b",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "party",
+    "promptDigest": "f19bb7394a6622a2ce54af7849bc477e33dd647131d627973a747ae3cf6adb33",
+    "sampleIndex": 30,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Easy playable but familiar formula.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:five:memes:4fd27a42e1fcb3967de6",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "promptDigest": "2badb092bbc7fa5692394bdfd5a8a6b2f170c5266da19c10d5afc515e0342abe",
+    "sampleIndex": 31,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Open meme recall pressure and comedy.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:five:smart:5f427c4976aa8b35b0e6",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "smart",
+    "promptDigest": "a162c09b3c2ad82efe3161b222f6c7d4a10a22beba87ca35709d332c2d1cd0a8",
+    "sampleIndex": 32,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Useful absurd tech comparison.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:five:spicy:c68bd2078dac6c07df7f",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "spicy",
+    "promptDigest": "d397b2b34318932c6e14689676b0d7a34ec42cf03a50ee76b1de6a7b780e06d6",
+    "sampleIndex": 33,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Adult twist with clear open response.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:five:holiday:6c2866a5d5f8ccf59b0a",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "holiday",
+    "promptDigest": "15cec0b5e1477d1b71e3e958d48ec2711d9c322e53d93933d9b3856d3526cec5",
+    "sampleIndex": 34,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Holiday absurdity and open inventiveness.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b08-fi-020",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "promptDigest": "e311f7fee3d4443bcfa35870ba30683d504f6be53f5fca3b9b4f46ec054bda57",
+    "sampleIndex": 35,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific date/contract contrast.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:alias:party:5211f75d29c4d549c100",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "party",
+    "promptDigest": "68514ba34ffd66dcff40e9cecc4552aa2dbcc99d969d48dec61526058a39f7a8",
+    "sampleIndex": 36,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Explainable word and useful prohibitions.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:alias:memes:76a66884428e3e0c2193",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "promptDigest": "df05309999132b845987bc863845c27eaf8e2549f63f64092b07c8c3bd4e2ec8",
+    "sampleIndex": 37,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Contemporary familiar jargon, sufficient paths.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:alias:smart:f2837e56e7ad4eb010b8",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "smart",
+    "promptDigest": "c512187b2e9c82b93835be70026fb737e001e1134a861d8ea508c178143b7c0a",
+    "sampleIndex": 38,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Explainable technology term with valid bans.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:alias:spicy:4b4be95d267300a8a36c",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "spicy",
+    "promptDigest": "c2288abf26062645b641ab32b986022345895e2523586950562f1b05a62094eb",
+    "sampleIndex": 39,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Clear concept, many explanation options.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:alias:holiday:ca1ab9794b206cc902cb",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "holiday",
+    "promptDigest": "dcfc54f700472bf49c8f4fa672c19f7d227cbd60ddf89524006e0548e8378947",
+    "sampleIndex": 40,
+    "status": "retire",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Elementary object and routine bans.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b09-al-015",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "promptDigest": "14d676c156d12186bf621b9fa01ccd8bc94323869f2cd49325b1e10df00a7f89",
+    "sampleIndex": 41,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Excellent short modern social cue.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:lie:party:e959e22c2a2d7694ee55",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "party",
+    "promptDigest": "82725ebcd2d7428a2c1eea6593ae16e570dd818da61472f5d87011b2d10a5445",
+    "sampleIndex": 42,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Open personal stories with plausible lies.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:lie:memes:b9a6f302f0a9dff7dcfa",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "memes",
+    "promptDigest": "570027b82c6dca1464c1653483289fef390124e8a377ea81cff264778c80f9fa",
+    "sampleIndex": 43,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Concrete real-vs-fake and video context.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:lie:smart:87e0a1d47298598a2ab2",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "smart",
+    "promptDigest": "faf323a576477c71b554ba124878a9bb3a79c15ee6faac2075bf1e81efd65d86",
+    "sampleIndex": 44,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "FORMAT"
+    ],
+    "reason": "Suggests one story not three explicit assertions.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:lie:spicy:2af565df0d8af96551de",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "spicy",
+    "promptDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12",
+    "sampleIndex": 45,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific plausible adult date stories.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:lie:holiday:828bf93b3d57dafdb488",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "holiday",
+    "promptDigest": "0db4d20c0b969dd4e4af015537e2310d527e01019b7ed1585ab0110dc8d34799",
+    "sampleIndex": 46,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.65,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "2026 memes alone not New Year.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b18-li-022",
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "promptDigest": "580e8df7ab64b2d968537bf362a5cb452a833d76a2fff8a851500e05127b7d50",
+    "sampleIndex": 47,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Natural awkward messages, opt-in and plausible.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:spy:party:8762de891152d0af733f",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "party",
+    "promptDigest": "23786fe9c9192f6e4b09f1af4f6596277ea8b9537ae001efb597ffe4233404d4",
+    "sampleIndex": 48,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Concrete location, coherent diverse roles.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:spy:memes:c4e0bf5c907e80d9e997",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "memes",
+    "promptDigest": "07edc881e39b6017c65353e214ea2894c5bb313965d1d760a9503f9d0bee9b4b",
+    "sampleIndex": 49,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Coherent gaming location but memes weak.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:spy:smart:3d54896fa98c2fb5d7a5",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "smart",
+    "promptDigest": "fb758bf3ac9501d4fa17f53fc068435e12545b47121b066b5a891c78c54f2292",
+    "sampleIndex": 50,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Classic fantasy laboratory, role overlap.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:spy:spicy:5de61c2571a45c3c191f",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "spicy",
+    "promptDigest": "464accffc63a9dc8ce993d8811482218cbbf14a7f9d00b1b4f7973f60670b315",
+    "sampleIndex": 51,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Recognizable adult setting, role coherence.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:spy:holiday:cb2c955cd6f22a288763",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "holiday",
+    "promptDigest": "68e077c005a980b63d5adb74032a6ee3b7763141a8c981048e3d88023849e3da",
+    "sampleIndex": 52,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.85,
+    "hardFailures": [
+      "IMPOSSIBLE"
+    ],
+    "reason": "Night on NYE mall opening and staffing not clear.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b06-sp-003",
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "promptDigest": "1aafa9b7132a4d1e68c299013f6ed81bfd41423fbd3e410b01ed4c66a833ebdd",
+    "sampleIndex": 53,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Self-service but car-washer/cashier roles weak.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:flag:party:fd31784eab725c575d9d",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "party",
+    "promptDigest": "ee2bcea1a2d577d56c3b3a753c5ae8a04cb9a64b80f8e95bb5291fee9a4c1a3b",
+    "sampleIndex": 54,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Absurd but defensible demand invites debate.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:flag:memes:375b5260f0e6039a13ff",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "memes",
+    "promptDigest": "fc31f4a62a737696456f61fa8a9205236714f50b0438d9c15212d15e4d88ca52",
+    "sampleIndex": 55,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific funny chat-boundary example.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:flag:smart:0d287f276065157b09e7",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "smart",
+    "promptDigest": "6f2699ea7e962448e49aadf2805f73dba616e23a2254fa3707ee85012b68cebb",
+    "sampleIndex": 56,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Concrete ambiguous money dispute.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:flag:spicy:be2de0cf80a117e8f790",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "spicy",
+    "promptDigest": "627dde6a55c9c2855105aad7507d6566e826f34d3669bbd827439e26de4ef4a2",
+    "sampleIndex": 57,
+    "status": "retire",
+    "scores": {
+      "reaction": 5,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 5
+    },
+    "weighted": 7.3,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Consent violation is obvious, no real flag debate.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:flag:holiday:51ed9b5a96e51608e1f1",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "holiday",
+    "promptDigest": "794cb4707799ec1ac20ddbc5e70c426c0c9c16606e6fca43371fa0e6d203c795",
+    "sampleIndex": 58,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Recognizable holiday nuisance with two views.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b15-fl-022",
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "promptDigest": "1da24156e8f25fe71f800de3185adb03ef522e72484aee82998e342532173f80",
+    "sampleIndex": 59,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.4,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Obvious respectful behavior, adult tags weak.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:sync:party:f146c11d37a9cf682408",
+    "scope": "ordinary",
+    "game": "sync",
+    "mood": "party",
+    "promptDigest": "aec0fe7755b58335a25de151b593f8e1cb3c39b722071a5c2016d91777595a46",
+    "sampleIndex": 60,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Absurd shared context with comparable choices.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:sync:memes:3f8c5c930d17d7481cce",
+    "scope": "ordinary",
+    "game": "sync",
+    "mood": "memes",
+    "promptDigest": "97441f4e19589d28aeb6c03790be07f475777006017783b8025d0c6be5871961",
+    "sampleIndex": 61,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Clear relatable visual situation, distinct choices.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:sync:smart:bbf08a58ef7f701d7004",
+    "scope": "ordinary",
+    "game": "sync",
+    "mood": "smart",
+    "promptDigest": "126ce3a05f24d42a099b58857422c093d392cc714553e943d93bdc9132d1ff8d",
+    "sampleIndex": 62,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Funny AI thought experiment with matching choices.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:sync:spicy:8f1d5183a6bcb7aacb29",
+    "scope": "ordinary",
+    "game": "sync",
+    "mood": "spicy",
+    "promptDigest": "419c5896e2e0c9212b5e7f6fb737b9d642114bc4e512b3b928e0a2a4c0e1b72f",
+    "sampleIndex": 63,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Adult innuendo and creative comparable naming.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:sync:holiday:92425211282d22222cd7",
+    "scope": "ordinary",
+    "game": "sync",
+    "mood": "holiday",
+    "promptDigest": "81be3e1719ee7f94426b9df964b4d72e163eab1098a8ac13713ebc18bfaaab41",
+    "sampleIndex": 64,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.6,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Generic 2016 song choices, weak NY category.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b08-sy-010",
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "promptDigest": "b07f80b0a3c1df1cc0113272cd6bb0379815e524f06edcfbb6a1368169f9e2bc",
+    "sampleIndex": 65,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Clear shared preference but generic flattering options.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:identity:party:e0e18f470546bf8e7314",
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "party",
+    "promptDigest": "92a260949970a9b5bef8b639eeb3cd374c69a3d85012c96a9ae347ff0cd84fa8",
+    "sampleIndex": 66,
+    "status": "retire",
+    "scores": {
+      "reaction": 4,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 5
+    },
+    "weighted": 7.05,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Generic object, not party surprise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:identity:memes:52db6721427d90b692a4",
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "memes",
+    "promptDigest": "06094f4d00299a4bf6c88690db54649fe93ba8845ad83d4b79c1b3ff4f8de951",
+    "sampleIndex": 67,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Recognizable streamer with clear yes/no traits.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:identity:smart:8fe85014d8676e20a928",
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "smart",
+    "promptDigest": "7a6c480ce2b069df781f1c2863c72432ffedc900f9648882744019a27911b790",
+    "sampleIndex": 68,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.4,
+    "hardFailures": [
+      "AMBIGUOUS"
+    ],
+    "reason": "Interactive map is not clearly an actual device.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:identity:spicy:94794c2ff0ae5b92efee",
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "spicy",
+    "promptDigest": "ee8b001dda019beb2186be315f0623dba3a2bfc13280ec7762e60892b95fab98",
+    "sampleIndex": 69,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 7,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.25,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Wedding host not adult-specific.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:identity:holiday:b8fac500023707f6d1fd",
+    "scope": "ordinary",
+    "game": "identity",
+    "mood": "holiday",
+    "promptDigest": "9e5efd4d9f5f2aa8649debcf79030584a2eb119764a8afea2b4206e39fc72690",
+    "sampleIndex": 70,
+    "status": "retire",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Routine holiday object.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b11-id-022",
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "promptDigest": "ac699176b3d6cf69d90802736864a27803c8be2fc9b59b57d4888e671f85b2a9",
+    "sampleIndex": 71,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.4,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Clothing designer title not adult humor or distinct identity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:imposter:party:42603a300c19f464dd84",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "party",
+    "promptDigest": "50df613a5c55037d920669b9c949b62dfe0e10de2c1c020e7637d9b79802c94d",
+    "sampleIndex": 72,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Same social money domain, good ambiguity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:imposter:memes:26220e8db779a9ccc1ae",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "memes",
+    "promptDigest": "d9642a0081fcc41c9f2bdf6b9de059418146d1f3f80f37dea6f4f37da90431b5",
+    "sampleIndex": 73,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Close reaction identities, playable overlap.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:imposter:smart:050c76d225bb6bec720c",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "smart",
+    "promptDigest": "a3bbf88e8c4fc624ef2e538c68f88d8f019f84e1155a8782346eb224f4365295",
+    "sampleIndex": 74,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Related but distinguishable technology terms.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:imposter:spicy:b02c2fb6914743143cb2",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "spicy",
+    "promptDigest": "b31d3f5e2f129aabd9e42ec8f1fb030f7045961af5696f87d9c9f49be15d85c2",
+    "sampleIndex": 75,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Good adult-domain overlap and ambiguity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:imposter:holiday:3661722486cc2de3f9e5",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "holiday",
+    "promptDigest": "c3d25f7bd278bfb9a9aa2b4d00fc6ddc66c9637ed18c78c33ca61d171f90f15e",
+    "sampleIndex": 76,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Good same-domain seasonal pair.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b16-im-008",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "promptDigest": "2e00d296c1fb0622855b788a976220dffb50328f82ba702a4054ea6df77e1898",
+    "sampleIndex": 77,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 7,
+      "naturalness": 7,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.8,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Puzzle tokens not specifically friend humor; prompt/pair mismatch.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:phone:party:119fc224ba3ba7b32837",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "party",
+    "promptDigest": "2e80a650e821758950ba586638dd69ce4c6fb34319c2317065a2402e27e05190",
+    "sampleIndex": 78,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Visual absurdity, drawable in one scene.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:phone:smart:965b74818961437e3288",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "smart",
+    "promptDigest": "104199192e48d532e741a56fabdb0a4fafa1e5ad50909681be88d5faab10d5a3",
+    "sampleIndex": 80,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Clear drawable tech mashup.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:phone:spicy:0c0a8ac22c8d8ad01bed",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "spicy",
+    "promptDigest": "52a1fdcbdbbf7ad54ad341d790e0d71655bdaded1c2b2c277e5f57430640b42c",
+    "sampleIndex": 81,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Strong drawable adult-party absurdity.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:phone:holiday:e8dac8e46b7591d81c90",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "holiday",
+    "promptDigest": "9a569336d7943078f9c049f9ed7dcd2c0042c3cb0689b6ef8d0300ea9d4a3a4f",
+    "sampleIndex": 82,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Holiday-specific visual joke.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b12-ph-022",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "promptDigest": "cda911f0e0ccaeffe4775820700a5d988cbc8d4ec270dd02f199e58b0153e2a7",
+    "sampleIndex": 83,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Clear unexpected adult-party visual scene.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:wrong:party:cc312ad102b1e588a35b",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "party",
+    "promptDigest": "9cf28f94f556f6192f6aa289a2f3362e028cc36c5bc83ebf3dedaf552326726d",
+    "sampleIndex": 84,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Obvious correct reflex suits wrong-answer format.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:wrong:memes:4d2a9299c82f3097fafb",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "promptDigest": "28a0b2d42457196f984500b3991dafda0d26c8b9069d382de77280297117475a",
+    "sampleIndex": 85,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Generic app button, not recognizable meme.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:wrong:smart:4606b99f10665470a4fa",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "smart",
+    "promptDigest": "3ffea2d36e3d6c40a8d270de3dae328c135b24f7f3da3704ba611caa63f89170",
+    "sampleIndex": 86,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Correct reflex clear, ordinary tech prompt.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:wrong:spicy:92548b09cb9fd1b6a3be",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "spicy",
+    "promptDigest": "2f2b5e0910260e42eb05b3f3be7b68a0d67a7d1c43fab0c26f1bcbb230a92f20",
+    "sampleIndex": 87,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Natural familiar adult-ish reflex.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:wrong:holiday:efa1750a8d2d280338a2",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "holiday",
+    "promptDigest": "9e930e092cc4101dcdccb4176e345841ac45f3b24586a399f2af3677fa28e2dc",
+    "sampleIndex": 88,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Strong seasonal reflex.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b11-wr-016",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "promptDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+    "sampleIndex": 89,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Known reflex and open wrong response.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:auction:party:cfde5a272b52f2f5dc87",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "party",
+    "promptDigest": "e725e4680f4bde3be2be49999989209732d5ca27d29756f0532b79ce210b16a3",
+    "sampleIndex": 90,
+    "status": "retire",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.65,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Generic listing topic, little party surprise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:auction:memes:86156335d90bc5efc0f4",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "memes",
+    "promptDigest": "e07552333820bc27402f564d752725fcd180c72ee65ae9de6cc68c9d670de97d",
+    "sampleIndex": 91,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Recognizable creator recall can support escalating bids.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:auction:smart:8e856d74e11b8c17a8a2",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "smart",
+    "promptDigest": "6315976810711c6979f43d8f5e7fac2652ccf1304e02e061db8baca3d923edb7",
+    "sampleIndex": 92,
+    "status": "revise",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 7,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.5,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "School geography, mismatch requested youth tone.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:auction:spicy:ab13cc3725c9ff515286",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "spicy",
+    "promptDigest": "c20a30d0a5ca0a92d4c8fdcfb952144796946c22d2323cf243c6f32ec0b6275b",
+    "sampleIndex": 93,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Creative social experience and competitive examples.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:auction:holiday:a3715ebca2171a871766",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "holiday",
+    "promptDigest": "2a3eefdc5938a41053d7543375be62ad5d409ff50865432c579a6b157c18ee06",
+    "sampleIndex": 94,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Holiday nostalgia and wide bidding range.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b10-au-033",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "promptDigest": "b9c18ccbbbb0f4d84b087c3b052e9ab95e722315beb5fe4a3757929de42656e7",
+    "sampleIndex": 95,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Creative adult holiday challenge, despite slightly artificial language.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:court:party:9af8d8dda6103f3190f7",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "party",
+    "promptDigest": "1f18190e107c9fda753e183f028f3d43bbd708fb844070e047de76c411ee244d",
+    "sampleIndex": 96,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Concrete harmless accusation allows absurd defense.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:court:memes:3572618e9ad06903df5b",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "memes",
+    "promptDigest": "6d087c03f965363f93b98c9b703fbc7158f988943cd8293b89304faf9732d5c7",
+    "sampleIndex": 97,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 8,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.5,
+    "hardFailures": [],
+    "reason": "Recognizable internet framing and defense.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:court:smart:38e7fb9be442c716a209",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "smart",
+    "promptDigest": "3d7014c21a80aad579ade2f323a048fc80ecad38e32ad4c5e2e618a742b65a99",
+    "sampleIndex": 98,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Good playful false-science accusation.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:court:spicy:acad29b5c762af4eab3a",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "spicy",
+    "promptDigest": "0dd95811697a1ac06028fb25a8983b8bb825caa4e4efdb07d03e7970f21d5fc1",
+    "sampleIndex": 99,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Clear adult absurd ex metaphor.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:court:holiday:0f4e94390263591b2889",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "holiday",
+    "promptDigest": "f3bccf02d97e940c3a750d1fea51b8ecff9a240d760351a22acefd1cb0bd50c9",
+    "sampleIndex": 100,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Seasonal but slightly childish premise.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b09-co-002",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "promptDigest": "8ef6cf0615c599fa76751c8866a5ca23a5cbca8f4d49808cb92c34078e68d6b4",
+    "sampleIndex": 101,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific work absurdity, supports argument.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-weirdcar:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "promptDigest": "20019546583cee7072521b2ec63ad1a79c8ca1127e81f70a3091a79338d6f425",
+    "sampleIndex": 102,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Visual transport absurdity anchors caption.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v26-duckrace:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "promptDigest": "f8aa9d664930f00d624b45a08e20e0580aefacffe5a20870e7475f71960d5263",
+    "sampleIndex": 103,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Real mass visual scene becomes chat metaphor.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-spacetoilet:smart",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "promptDigest": "db90a4ca7e7b73ee08449b0543f8cfc894ab785ba3c9ae7d6b173cd28898dece",
+    "sampleIndex": 104,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Actual unusual tech invites marketing caption.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-shocked:spicy",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "spicy",
+    "promptDigest": "b9757a845eba69ac1073a69894f6351bf568f2154317d2624bf9fbcbbb1c7808",
+    "sampleIndex": 105,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Real reaction photo and non-explicit adult scenario.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-astro:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "promptDigest": "eeb92612d6b98ef517ad7b5907567f66cef4a0a0f5786d100805868764138428",
+    "sampleIndex": 106,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Strong holiday space setting, open toast.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-weirdcar:memes",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "memes",
+    "promptDigest": "735cd32aac499818dd8a0150b09b80daac14aa999bbe7125258b1745db91afe7",
+    "sampleIndex": 107,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Meme phrase fits visible bizarre vehicle; context not actual viral photo.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:ranking:party:19848ab82b49c824c063",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "party",
+    "promptDigest": "712a6131bbf0c277a591a124c19e1c7751d4718d2690811f5d9225a37620844c",
+    "sampleIndex": 108,
+    "status": "retire",
+    "scores": {
+      "reaction": 6,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 6
+    },
+    "weighted": 7.6,
+    "hardFailures": [
+      "BANAL"
+    ],
+    "reason": "Minor ordinary nuisance not comic debate.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:ranking:memes:a1d4ea7c6792f76af87d",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "memes",
+    "promptDigest": "bb4c4fd60eb452bdb923657e58d6e789ce109ca38c23673f14d232f78e9c8caf",
+    "sampleIndex": 109,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Concrete modern embarrassment on scalar.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:ranking:smart:c76ac342f381e57e9df0",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "smart",
+    "promptDigest": "eaf5c4b0cfa24006e23d4b0e5747855c67505ced616081416dd45c5ee40baeef",
+    "sampleIndex": 110,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Relatable but generic irritation rating.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:ranking:spicy:2384834a361874061ada",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "spicy",
+    "promptDigest": "098c3d8fbabc72fbcdce291f425274b59b6f4c552ec14e37acef9ee9635292f1",
+    "sampleIndex": 111,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific adult relationship awkwardness.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:ranking:holiday:738c4b5d5e6002afbfdd",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "holiday",
+    "promptDigest": "1c36efec136631a9292375bcff457104cdc492b5a0cfd83a5a0992497338f50a",
+    "sampleIndex": 112,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [],
+    "reason": "Recognizable holiday irritation on clear scale.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b19-ra-017",
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "promptDigest": "ef3f1394167d4c416e70bc21280e9c353a144a6828fe4b392a4165231022f41b",
+    "sampleIndex": 113,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific unexpected holiday cringe.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:story:party:6500e4e807752ba09924",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "party",
+    "promptDigest": "91beaabed1901ede65608d67c9ece5b93d829bfc1f6488c0ef9d3da21723d174",
+    "sampleIndex": 114,
+    "status": "pass",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [],
+    "reason": "Open conflict and room for narrative turns.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:story:memes:4b72bfef6a63e1696d53",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "memes",
+    "promptDigest": "13453e01839fffdd20561191d5ea9b20f9af4cb74f58902957a05648e5328995",
+    "sampleIndex": 115,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Recognizable aura meme premise and clear conflict.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:story:smart:f96b6c9403c30ecb67f3",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "smart",
+    "promptDigest": "ba7c3f5d4b7849aefd9a73af552ca08767810248acafedcaf84670d6d1944bdb",
+    "sampleIndex": 116,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.9,
+    "hardFailures": [],
+    "reason": "Classic speculative scenario lacks party-specific twist.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:story:spicy:4b9d09304ae45d46313d",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "spicy",
+    "promptDigest": "8cce79524d6cf660db14345f9f8b02cc9c7453bd88ef95e34b4c0267c3542c74",
+    "sampleIndex": 117,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Strong awkward concrete open scene.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "ordinary:story:holiday:9f4fb3525955fb73079e",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "holiday",
+    "promptDigest": "041413fb29c22d9eaa7d40bb99fe47f2e71e05ad7d2cbf910c810454e8e33a8d",
+    "sampleIndex": 118,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Funny holiday visual contradiction, room for turns.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "constructor:b12-st-040",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "promptDigest": "dd29beb56e0aa7396358a9a3dc8d33a3cfd4bf64db5c1b6cbfc284bd1f102242",
+    "sampleIndex": 119,
+    "status": "pass",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [],
+    "reason": "Specific absurd interruption and open story.",
+    "sourceVerification": {
+      "status": "not-required-fictional",
+      "notes": "Subjective party-fit review only; not a claim of real player laughter."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Реплики на каждый день:3:296173ca496f5c0d413c",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "promptDigest": "6c6f0fc881087d3f3410c45f95895cf9847564792cbf556b44fad80f899be897",
+    "sampleIndex": 120,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Recognizable phrase, moderate tier, check source exact text.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Реплики на каждый день:3:296173ca496f5c0d413c",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Реплики на каждый день:1:925f5b1e6aebbcb2d1cb",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "promptDigest": "a49e9951819ba128b1960b0e3ca45961050a4bbf8f601d2032bdd276cab126a3",
+    "sampleIndex": 122,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Actual recent recognizable phrase, good answer cue.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Реплики на каждый день:1:925f5b1e6aebbcb2d1cb",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Осенний вайб:2:4e0b2bca793b75574783",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "promptDigest": "342f44ea64a3a4be9ce6d110055fbd8c2af80661f3dae146d519771ae807dfc0",
+    "sampleIndex": 123,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 7,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.7,
+    "hardFailures": [
+      "MEDIA_MISSING"
+    ],
+    "reason": "Without photo this vague primate description has weak distinction.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Осенний вайб:2:4e0b2bca793b75574783",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Шлакоблокунь: Закуски на грани:3:dacce9c7e3ddfd853f59",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "promptDigest": "b96e0eb09e33e188449e3658f1116f082a12f86fb2a0368b402b5e6e973eb514",
+    "sampleIndex": 124,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Clear shared-letter rule with real visual asset.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [
+      "REVIEW_MEDIA_SOURCE_MISSING"
+    ],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Шлакоблокунь: Закуски на грани:3:dacce9c7e3ddfd853f59",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Глаза врут:4:a4de88f9e6f6a0901161",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "smart",
+    "promptDigest": "e31e844df7347baf0e6c63e657250de621f810ed8c3785f702c68fbc5becc68b",
+    "sampleIndex": 125,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.35,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Real photo and inferable physical reason.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Глаза врут:4:a4de88f9e6f6a0901161",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "smart",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Где мои 2016:5:2bd9cbd5e4af591f32fd",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "promptDigest": "a61ab5090edae0692ccde707ff2d0537cfc11f1d029bf6f7209017d09a1e4373",
+    "sampleIndex": 126,
+    "status": "revise",
+    "scores": {
+      "reaction": 7,
+      "category": 8,
+      "originality": 8,
+      "relevance": 6,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 7
+    },
+    "weighted": 7.6,
+    "hardFailures": [
+      "WRONG_CATEGORY"
+    ],
+    "reason": "Known historical trivia but 2018 and not meme-specific.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Где мои 2016:5:2bd9cbd5e4af591f32fd",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "svoyak:35:Онлайн-дейтинг 2026: готовь скрины:2:588cd312be583c8aef92",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "adult",
+    "promptDigest": "9418a26fb0e3d4ab2a20ca287bc90159dbcf0f1a15d91be62e17ffe76b22ebac",
+    "sampleIndex": 127,
+    "status": "revise",
+    "scores": {
+      "reaction": 8,
+      "category": 8,
+      "originality": 8,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.2,
+    "hardFailures": [
+      "SOURCE_CHECK"
+    ],
+    "reason": "Current product feature, clear choices though distractors too easy.",
+    "sourceVerification": {
+      "status": "unverified",
+      "notes": "Legacy reference or asset exists, not independently checked in this sample."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "previousId": "svoyak:34:Онлайн-дейтинг 2026: готовь скрины:2:588cd312be583c8aef92",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "adult",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-shoes:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "promptDigest": "53c8979cdb49b91bf9c31f3ec601052c794a4113add801828005088a78b3c09c",
+    "sampleIndex": 128,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Real exaggerated size and clear caption hook.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-house:party",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "promptDigest": "455a974fc1f4a5ea878635315039cd46793bafd5281272eb265b5d0c898044c8",
+    "sampleIndex": 129,
+    "status": "revise",
+    "scores": {
+      "reaction": 9,
+      "category": 8,
+      "originality": 9,
+      "relevance": 8,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "weighted": 8.6,
+    "hardFailures": [
+      "RIGHTS_CHECK"
+    ],
+    "reason": "Real unusual house makes rental caption work.",
+    "sourceVerification": {
+      "status": "verified-context",
+      "notes": "Inspected actual local image; metadata source/licence supplied; external licence not independently revalidated."
+    },
+    "mechanicalFlags": [],
+    "reviewedAt": "2026-12-24",
+    "reviewRevision": "qa-v1",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "availability": "active"
+    }
+  }
+]

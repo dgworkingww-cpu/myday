@@ -1,4 +1,4 @@
-import {reviewLatestStock} from "../src/games/editorial-stock-v31.ts";
+import {reviewLatestStock} from "../src/games/editorial-stock-v33.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {refineOrdinary,ordinaryRevision13Count} from '../src/games/ordinary-refine-v13.ts';
