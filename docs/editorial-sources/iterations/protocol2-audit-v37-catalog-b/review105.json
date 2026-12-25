@@ -1,0 +1,5714 @@
+[
+  {
+    "id": "ordinary:alias:holiday:08f54b4d0b0c2af78369",
+    "promptDigest": "c073ac85153a5e6b0f68f1d27f2ee60dbaf02441d75579874baa87bb32a4d3eb",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Ностальгическое письмо Деду Морозу, запреты оставляют путь через конверт и ёлку; понятно сразу.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ностальгическое письмо Деду Морозу, запреты оставляют путь через конверт и ёлку; понятно сразу."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Письмо Морозу",
+    "actualPayload": {
+      "word": "Письмо Морозу",
+      "forbidden": [
+        "желание",
+        "ребёнок",
+        "отправить"
+      ]
+    },
+    "mean10": 8.7,
+    "sampleIndex": 0
+  },
+  {
+    "id": "ordinary:alias:smart:3b9e9079fbea6a6006c6",
+    "promptDigest": "d6a65aed93f9572fe705bd1e55e14787b653c35d94c7c838160358e93d2108e4",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Короткий знакомый термин, запрет ключевых синонимов оставляет сейф и шифр для смешного объяснения.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Короткий знакомый термин, запрет ключевых синонимов оставляет сейф и шифр для смешного объяснения."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Секретный код",
+    "actualPayload": {
+      "word": "Секретный код",
+      "forbidden": [
+        "пароль",
+        "цифры",
+        "доступ"
+      ]
+    },
+    "mean10": 8.7,
+    "sampleIndex": 1
+  },
+  {
+    "id": "constructor:b09-al-016",
+    "promptDigest": "37bb988cea93d5e04009afdd47d683d6fdd1e2994889099961fac761b365f063",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Воздушный поцелуй легко описать не называя губы и ладонь; знакомая романтическая ситуация.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Воздушный поцелуй легко описать не называя губы и ладонь; знакомая романтическая ситуация."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Воздушный поцелуй",
+    "actualPayload": {
+      "id": "b09-al-016",
+      "game": "alias",
+      "prompt": "Воздушный поцелуй",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "губы",
+        "ладонь",
+        "послать"
+      ]
+    },
+    "mean10": 8.9,
+    "sampleIndex": 2
+  },
+  {
+    "id": "constructor:b18-al-014",
+    "promptDigest": "0f9a04e791c3d6f2e8fb9cd3edd326ba375290ecd5dd638395eb026de56c836a",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "reputation",
+        "opinion"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Доска почёта узнаваема по школе и фото лучших; запреты дают нормальное пространство объяснения.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Доска почёта узнаваема по школе и фото лучших; запреты дают нормальное пространство объяснения."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Доска почёта",
+    "actualPayload": {
+      "id": "b18-al-014",
+      "game": "alias",
+      "prompt": "Доска почёта",
+      "topics": [
+        "reputation",
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "портрет",
+        "награда",
+        "работа"
+      ]
+    },
+    "mean10": 8.5,
+    "sampleIndex": 3
+  },
+  {
+    "id": "constructor:b09-al-025",
+    "promptDigest": "d5eaa9894eaeb9b4218ae0e70a83e93578adc363c44b9645d7bea5520e68e132",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Тот же целевой ответ уже в обычной spicy-колоде; смена запретов не создаёт независимый новый образ.",
+    "hardFailures": [
+      "duplicate-concept"
+    ],
+    "scores10": {
+      "originality": 7,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Тот же целевой ответ уже в обычной spicy-колоде; смена запретов не создаёт независимый новый образ."
+    },
+    "semanticDuplicateIds": [
+      "ordinary:alias:spicy:3b79efb870d5d2ac1a4f"
+    ],
+    "actualPrompt": "Любовный треугольник",
+    "actualPayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Любовный треугольник",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "трое",
+        "ревность",
+        "отношения"
+      ]
+    },
+    "mean10": 8.2,
+    "sampleIndex": 4
+  },
+  {
+    "id": "ordinary:auction:holiday:c07adbd3ec6f9952c2ab",
+    "promptDigest": "49c51d51aae18b87bd8442f9f57b9467e9758b220d6d4b7c0d524d81198b9bce",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Простой перечень ёлочных украшений, нет неожиданного ограничения или смешной ситуации.",
+    "hardFailures": [
+      "banal-childish"
+    ],
+    "scores10": {
+      "originality": 4,
+      "humor": 4,
+      "clarity": 10,
+      "reaction": 5,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 5,
+      "naturalness": 10,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Простой перечень ёлочных украшений, нет неожиданного ограничения или смешной ситуации."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Украшения ёлки",
+    "actualPayload": "Украшения ёлки",
+    "mean10": 7.0,
+    "sampleIndex": 5
+  },
+  {
+    "id": "ordinary:auction:smart:ece479d7127a091f1081",
+    "promptDigest": "9ce3c145056d78dd113ecddcc5fa837c5762f3c897923aed8da77ec7b4e62655",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Колонка при гостях вызывает множество конкретных смешных поводов: история запросов, музыка, секреты; ставки проверяемы.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Колонка при гостях вызывает множество конкретных смешных поводов: история запросов, музыка, секреты; ставки проверяемы."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Поводы отключить умную колонку перед приходом гостей",
+    "actualPayload": "Поводы отключить умную колонку перед приходом гостей",
+    "mean10": 8.9,
+    "sampleIndex": 6
+  },
+  {
+    "id": "constructor:b10-au-008",
+    "promptDigest": "597fd459a68d89040c0969218d9061a78427a5672c6a67ec6ee8b290f2cff9d0",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "friendship",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Набор помощи из бесполезного — неясно, что считать отдельным товаром и зачем, слабо вызывает смех.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 7,
+      "humor": 6,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 7,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 7,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Набор помощи из бесполезного — неясно, что считать отдельным товаром и зачем, слабо вызывает смех."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Сколько бесполезных товаров можно включить в набор помощи для друга?",
+    "actualPayload": {
+      "id": "b10-au-008",
+      "game": "auction",
+      "prompt": "Сколько бесполезных товаров можно включить в набор помощи для друга?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 6.9,
+    "sampleIndex": 7
+  },
+  {
+    "id": "constructor:b16-au-015",
+    "promptDigest": "f8672dd2c35f64951ae7f490d48bad41dacc800f0e4ae33baee03bf430b7488f",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "absurd",
+        "nonsense"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Капибара в городской должности смешна, но текст задаёт собственные 20 секунд вместо игрового таймера и формата ставок.",
+    "hardFailures": [
+      "unplayable-mechanic"
+    ],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 8,
+      "reaction": 8,
+      "category": 8,
+      "mechanic": 5,
+      "relevance": 9,
+      "discussion": 7,
+      "naturalness": 8,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Капибара в городской должности смешна, но текст задаёт собственные 20 секунд вместо игрового таймера и формата ставок."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "За 20 секунд назови как можно больше городских должностей для говорящей капибары.",
+    "actualPayload": {
+      "id": "b16-au-015",
+      "game": "auction",
+      "prompt": "За 20 секунд назови как можно больше городских должностей для говорящей капибары.",
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 7.5,
+    "sampleIndex": 8
+  },
+  {
+    "id": "constructor:b11-au-034",
+    "promptDigest": "098c8c8e0a78d57eafa600c3476dcc5de44849622b1f4068fe581213fe5822d1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Вернуть интимный подарок по гарантии: один сильный взрослый абсурд, много коротких оправданий.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Вернуть интимный подарок по гарантии: один сильный взрослый абсурд, много коротких оправданий."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Сколько неловких причин вернуть вымышленный интимный подарок по гарантии придумаешь?",
+    "actualPayload": {
+      "id": "b11-au-034",
+      "game": "auction",
+      "prompt": "Сколько неловких причин вернуть вымышленный интимный подарок по гарантии придумаешь?",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.8,
+    "sampleIndex": 9
+  },
+  {
+    "id": "caption:caption-photo-v21-capy:party",
+    "promptDigest": "9eddd6c0e164b7cfea9b362007da59e6d5ba75d2a04db04bea3adf136162cb0d",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Реальная спокойная капибара лежит на солнце, выражение и поза дают смысл подписи о дедлайне.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Реальная спокойная капибара лежит на солнце, выражение и поза дают смысл подписи о дедлайне."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подпиши фото от лица того, кто вообще не переживает из-за дедлайна.",
+    "actualPayload": {
+      "sceneId": "caption-photo-v21-capy",
+      "tag": "animals"
+    },
+    "mean10": 8.6,
+    "sampleIndex": 10,
+    "media": {
+      "status": "verified-license",
+      "evidence": "Zzarrafii 17 Oct 2026, Commons own work CC0, actual resting capybara. Direct source reopened and actual local image decoded and visually inspected.",
+      "file": "media/v16/m-a70ce0f7229bae.webp",
+      "sha256": "6e7964abf56c667f426a7edc0569508221d0b011a1ce46801bb63fdda99201a4",
+      "source": "https://commons.wikimedia.org/wiki/File:Alone_Capybara_in_Surabaya_Zoo.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v26-camera:spicy",
+    "promptDigest": "2c0a6afc24ba9cee8872a5b5984713deba08fecece1feaded44bde055b1b0d38",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Множество камер в кадре превращает запрос доказать ночёвку в абсурдную слежку; это вымышленная подпись, не слежка в реальности.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Множество камер в кадре превращает запрос доказать ночёвку в абсурдную слежку; это вымышленная подпись, не слежка в реальности."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подпиши фото: когда краш потребовал доказать, что ты ночевал дома.",
+    "actualPayload": {
+      "sceneId": "caption-photo-v26-camera",
+      "tag": "tech"
+    },
+    "mean10": 8.9,
+    "sampleIndex": 11,
+    "media": {
+      "status": "verified-license",
+      "evidence": "Tessa Bury 17 Jul 2026, Commons own work CC BY4, actual camera array and lights. Direct source reopened and actual local image decoded and visually inspected.",
+      "file": "media/v16/m-27aa0df312e3d9.webp",
+      "sha256": "e8cc89c00f6f44f36954daa5cab82e166c0fbe90ab2ea759cb3e6c3480a93b56",
+      "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v21-dogball:party",
+    "promptDigest": "0483c67fe3f717b7504aa08689c0b73e14efb0298e18f38c71511bc563750be6",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Чихуахуа и крупный мяч выглядят как странный спортсмен, короткая подпись афиши требует реального кадра.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Чихуахуа и крупный мяч выглядят как странный спортсмен, короткая подпись афиши требует реального кадра."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подпиши фото как афишу соревнований, к которым никто не готов.",
+    "actualPayload": {
+      "sceneId": "caption-photo-v21-dogball",
+      "tag": "animals"
+    },
+    "mean10": 8.7,
+    "sampleIndex": 12,
+    "media": {
+      "status": "verified-license",
+      "evidence": "Nakonana 3 May 2026, Commons own work CC BY-SA4, real Chihuahua and large toy ball. Direct source reopened and actual local image decoded and visually inspected.",
+      "file": "media/v16/m-4a4819400d1436.webp",
+      "sha256": "f032fa55e452b084da28333033dd259a1d91ab76b23d97c6a8378af2f18f89e4",
+      "source": "https://commons.wikimedia.org/wiki/File:Dog_ball_and_Chihuahua_2026-05-03.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v26-christmasdiy:holiday",
+    "promptDigest": "016aa406c598cc8dd2ddae152386841b132a11e863e04e563f91f9602b6e86f0",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Авторский DIY-декор из восстановленных материалов, объяснение цены — игровая выдумка, не реальная цена. Указать авторскую форму Photo: Thomas Bresson.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Авторский DIY-декор из восстановленных материалов, объяснение цены — игровая выдумка, не реальная цена. Указать авторскую форму Photo: Thomas Bresson."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Напиши маме, почему эта ёлка стоила ровно ноль рублей.",
+    "actualPayload": {
+      "sceneId": "caption-photo-v26-christmasdiy",
+      "tag": "holiday"
+    },
+    "mean10": 8.9,
+    "sampleIndex": 13,
+    "media": {
+      "status": "verified-license",
+      "evidence": "Thomas Bresson 2 Dec 2026, Commons own work CC BY4, personal DIY decoration from reused materials. Existing visible author credit; preferred form Photo: Thomas Bresson should be exact in future UI. No claim real purchase price. Direct source reopened and actual local image decoded and visually inspected.",
+      "file": "media/v16/m-8e8fc7b16f2d1b.webp",
+      "sha256": "8e8fc7b16f2d1b2a5a6f8c5af2420456fa5edcdc9f93d7321c15c577da59816a",
+      "source": "https://commons.wikimedia.org/wiki/File:2026-12-02_09-37-54_CreationDIYNoel.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": "caption:caption-photo-v26-lemur:spicy",
+    "promptDigest": "a8854296ffc177a7c8993d4c84029cd8c330efc38906383b759c2e675b30ef65",
+    "reviewContext": {
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Взгляд лемура хорошо работает именно как реакция на оправдание о бывшей; фото реально нужно.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Взгляд лемура хорошо работает именно как реакция на оправдание о бывшей; фото реально нужно."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Реакция на «да я бывшей просто лайк поставил».",
+    "actualPayload": {
+      "sceneId": "caption-photo-v26-lemur",
+      "tag": "animals"
+    },
+    "mean10": 8.8,
+    "sampleIndex": 14,
+    "media": {
+      "status": "verified-license",
+      "evidence": "Willem327 2 Aug 2026, Commons own work CC BY4, actual lemur with conspicuous eyes. Direct source reopened and actual local image decoded and visually inspected.",
+      "file": "media/v16/m-ed78d0739c2364.webp",
+      "sha256": "ed78d0739c236423ebefbc5c6aa5304a16e80974ae466a9a1aa4dc9aaa2e7435",
+      "source": "https://commons.wikimedia.org/wiki/File:Ring-tailed_Lemur_826.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": "ordinary:charades:holiday:1d66400ce5cbebf75d17",
+    "promptDigest": "55487cd607609bd4e6572ecc81f676bad01e088bdf0585d7647aa05a546d7629",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Простой запуск салюта — стандартный новогодний жест, без юмористического поворота; не нужно исполнять реально.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 4,
+      "humor": 5,
+      "clarity": 10,
+      "reaction": 6,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 4,
+      "naturalness": 10,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Простой запуск салюта — стандартный новогодний жест, без юмористического поворота; не нужно исполнять реально."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Запускать салют",
+    "actualPayload": "Запускать салют",
+    "mean10": 7.1,
+    "sampleIndex": 15
+  },
+  {
+    "id": "ordinary:charades:smart:2685224771e96258ecd2",
+    "promptDigest": "205efff4f10e5a94586b760bb92a5d7cc7fc7d10ff0274459157fb34b97b002f",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Аквалангист выражается мимикой и воображаемым дыханием/движением в воде, короткая понятная пантомима.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 8,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Аквалангист выражается мимикой и воображаемым дыханием/движением в воде, короткая понятная пантомима."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Аквалангист",
+    "actualPayload": "Аквалангист",
+    "mean10": 8.6,
+    "sampleIndex": 16
+  },
+  {
+    "id": "constructor:b02-ch-008",
+    "promptDigest": "14fa3f6bb7a1b598258b8cfe6e98fe58b2caab6bfa32e543900960c759af7fdc",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "awkwardConfession"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Провал подката можно показать сменой уверенной и неловкой позы, никаких реальных действий с другим игроком.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Провал подката можно показать сменой уверенной и неловкой позы, никаких реальных действий с другим игроком."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подкат провалился",
+    "actualPayload": {
+      "id": "b02-ch-008",
+      "game": "charades",
+      "prompt": "Подкат провалился",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.8,
+    "sampleIndex": 17
+  },
+  {
+    "id": "constructor:b04-ch-019",
+    "promptDigest": "858bfaffd027ca5b5e09ed483a1940f700e79cbd64a4c216a0cda6be2e75ca91",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Два свидания без события или действия сложно однозначно показать одному человеку, «две встречи» тоже подходит.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 7,
+      "humor": 7,
+      "clarity": 8,
+      "reaction": 7,
+      "category": 9,
+      "mechanic": 6,
+      "relevance": 9,
+      "discussion": 6,
+      "naturalness": 8,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Два свидания без события или действия сложно однозначно показать одному человеку, «две встречи» тоже подходит."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Два свидания",
+    "actualPayload": {
+      "id": "b04-ch-019",
+      "game": "charades",
+      "prompt": "Два свидания",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 7.3,
+    "sampleIndex": 18
+  },
+  {
+    "id": "ordinary:charades:spicy:b6f2b7e425f53b6fa19e",
+    "promptDigest": "d109e11e46d0f811af035f6233b3c79db5c7a7ee1c33aabfaec2678734e71f3b",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Неловкий поцелуй легко сыграть одному мимикой, взрослое знакомое событие, consent-safe.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Неловкий поцелуй легко сыграть одному мимикой, взрослое знакомое событие, consent-safe."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Неловкий поцелуй",
+    "actualPayload": "Неловкий поцелуй",
+    "mean10": 8.8,
+    "sampleIndex": 19
+  },
+  {
+    "id": "ordinary:court:holiday:e3ccd20edef68dbe7223",
+    "promptDigest": "5de37c33628e2696a49f9121ee05c68f56011c75204198ca52c15f74a41dbf99",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Перепутанное время курантов создаёт реальное комическое обвинение, много оправданий.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Перепутанное время курантов создаёт реальное комическое обвинение, много оправданий."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Включил куранты на два часа раньше.",
+    "actualPayload": "Включил куранты на два часа раньше.",
+    "mean10": 9.0,
+    "sampleIndex": 20
+  },
+  {
+    "id": "ordinary:court:smart:f125164a58aec1562245",
+    "promptDigest": "81310dc85d82d0dcc4d8436ba805584766b98d71cb6390858927291a4b9946f4",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Колонка встречает гостей сообщением о долгах — смешная современная вымышленная ситуация, защита ясна.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Колонка встречает гостей сообщением о долгах — смешная современная вымышленная ситуация, защита ясна."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подсудимый настроил умную колонку так, что она приветствует гостей сообщением о его долгах.",
+    "actualPayload": "Подсудимый настроил умную колонку так, что она приветствует гостей сообщением о его долгах.",
+    "mean10": 8.9,
+    "sampleIndex": 21
+  },
+  {
+    "id": "constructor:b06-co-012",
+    "promptDigest": "67b1de195c17cf2725d62ad2e91b109e11f3b904e545058e40a42db357ca7d7a",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Договор с неустойкой за кружку после расставания — юридический абсурд, ясный предмет спора.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Договор с неустойкой за кружку после расставания — юридический абсурд, ясный предмет спора."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подсудимый прислал бывшему договор о возврате любимой кружки с неустойкой за каждый день.",
+    "actualPayload": {
+      "id": "b06-co-012",
+      "game": "court",
+      "prompt": "Подсудимый прислал бывшему договор о возврате любимой кружки с неустойкой за каждый день.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 22
+  },
+  {
+    "id": "constructor:b16-co-029",
+    "promptDigest": "80d4fd53b433ac2e57e0ec7ad10dc5926470b2c44347b4fa8446096a223bc993",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Ключ с тихим часом не поясняет, какое обвинение произошло и почему это adult; смысл не считывается сразу.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 7,
+      "reaction": 6,
+      "category": 6,
+      "mechanic": 7,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 7,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ключ с тихим часом не поясняет, какое обвинение произошло и почему это adult; смысл не считывается сразу."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Подсудимый выдал ключ от номера с пропуском на тихий час.",
+    "actualPayload": {
+      "id": "b16-co-029",
+      "game": "court",
+      "prompt": "Подсудимый выдал ключ от номера с пропуском на тихий час.",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "mean10": 6.5,
+    "sampleIndex": 23
+  },
+  {
+    "id": "ordinary:court:spicy:27f0a388adb69f82d0d1",
+    "promptDigest": "4bfc05a3c92780001bec59f1c5895d00fc972521c96263bb54b9cdc5d79e24c5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Флирт в рабочем чате — короткое неловкое обвинение, простая защита; только вымышленная роль.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Флирт в рабочем чате — короткое неловкое обвинение, простая защита; только вымышленная роль."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Отправил свой самый неловкий флирт в рабочий чат.",
+    "actualPayload": "Отправил свой самый неловкий флирт в рабочий чат.",
+    "mean10": 9.0,
+    "sampleIndex": 24
+  },
+  {
+    "id": "ordinary:dare:holiday:3232308018b84bbbb4ba",
+    "promptDigest": "e3fa4783c11186ec781b5ec7e9faa3586c626044d54ac97158762f97a496ebe5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Объявить посвящение песни худшей покупке можно без музыкального воспроизведения; один смешной тост.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Объявить посвящение песни худшей покупке можно без музыкального воспроизведения; один смешной тост."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Объяви, что следующая новогодняя песня посвящена твоей худшей покупке.",
+    "actualPayload": "Объяви, что следующая новогодняя песня посвящена твоей худшей покупке.",
+    "mean10": 8.5,
+    "sampleIndex": 25
+  },
+  {
+    "id": "ordinary:dare:smart:9a2adc1f74ff1c56730d",
+    "promptDigest": "a93c73916e6101c8cbb69e8eeb8be7c401118c87b4ddda01122437b1e5240bd5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Объяснение банкомата с запретными словами ближе к Alias, чем к смешному действию на вечеринке.",
+    "hardFailures": [
+      "unplayable-mechanic"
+    ],
+    "scores10": {
+      "originality": 5,
+      "humor": 4,
+      "clarity": 9,
+      "reaction": 5,
+      "category": 8,
+      "mechanic": 7,
+      "relevance": 8,
+      "discussion": 4,
+      "naturalness": 8,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Объяснение банкомата с запретными словами ближе к Alias, чем к смешному действию на вечеринке."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Объясни принцип банкомата, не используя слова «деньги» и «карта».",
+    "actualPayload": "Объясни принцип банкомата, не используя слова «деньги» и «карта».",
+    "mean10": 6.3,
+    "sampleIndex": 26
+  },
+  {
+    "id": "constructor:b04-da-027",
+    "promptDigest": "4e4fa7502bc3b1b52aac149f92e60e7404b83abf71824ecc93c64c6abe22793d",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Ревнивый персонаж драматизирует каждый лайк, ясная пародия без реальной слежки или обвинений.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ревнивый персонаж драматизирует каждый лайк, ясная пародия без реальной слежки или обвинений."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Сыграй ревнивца из комедии, которому все лайки кажутся подозрительными.",
+    "actualPayload": {
+      "id": "b04-da-027",
+      "game": "dare",
+      "prompt": "Сыграй ревнивца из комедии, которому все лайки кажутся подозрительными.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.6,
+    "sampleIndex": 27
+  },
+  {
+    "id": "constructor:t15-dare-004",
+    "promptDigest": "d185deaaf0bc5da9c50f98022bca6084a4bf461fa96b03d6958af9c5687edc81",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "work",
+        "absurd"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Начальник повышает комнатное растение — один абсурдный монолог, можно выполнить сидя.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Начальник повышает комнатное растение — один абсурдный монолог, можно выполнить сидя."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Сыграй начальника, который объявляет повышение только одному комнатному растению.",
+    "actualPayload": {
+      "id": "t15-dare-004",
+      "game": "dare",
+      "prompt": "Сыграй начальника, который объявляет повышение только одному комнатному растению.",
+      "topics": [
+        "work",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.8,
+    "sampleIndex": 28
+  },
+  {
+    "id": "constructor:b09-da-024",
+    "promptDigest": "7aece453b6855aba6567c51b5b2d3748c44b1345bf609033253422bd4780d5ed",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Флирт с автоматом талонов — нелепый одиночный актёрский номер; ничего реально не трогать.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Флирт с автоматом талонов — нелепый одиночный актёрский номер; ничего реально не трогать."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Сыграй человека, который пытается соблазнительно заигрывать с автоматом выдачи талонов.",
+    "actualPayload": {
+      "id": "b09-da-024",
+      "game": "dare",
+      "prompt": "Сыграй человека, который пытается соблазнительно заигрывать с автоматом выдачи талонов.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.8,
+    "sampleIndex": 29
+  },
+  {
+    "id": "ordinary:five:holiday:6c2866a5d5f8ccf59b0a",
+    "promptDigest": "15cec0b5e1477d1b71e3e958d48ec2711d9c322e53d93933d9b3856d3526cec5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Три подарка, от которых устал сам Мороз: короткая гибкая шутка под таймер.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Три подарка, от которых устал сам Мороз: короткая гибкая шутка под таймер."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три подарка, которые Дед Мороз забрал бы обратно.",
+    "actualPayload": "Три подарка, которые Дед Мороз забрал бы обратно.",
+    "mean10": 9.0,
+    "sampleIndex": 30
+  },
+  {
+    "id": "ordinary:five:smart:7d6f7bd6b39687765079",
+    "promptDigest": "cea5a021d86a34b59f5deac15973d258e40b74607abaf2b973712c89544af1f8",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "AI-картинки узнаваемы по глазам, пальцам и фону, три быстрых чётких признака.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "AI-картинки узнаваемы по глазам, пальцам и фону, три быстрых чётких признака."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три признака странной AI-картинки.",
+    "actualPayload": "Три признака странной AI-картинки.",
+    "mean10": 8.7,
+    "sampleIndex": 31
+  },
+  {
+    "id": "constructor:b17-fi-009",
+    "promptDigest": "ed8d38a061c37ae81348b6558ce76ba94a3e5129355500aea11271ec7fcc5d19",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Домашние вещи на пенсию через похороны: можно назвать три за секунды, неожиданные ответы смешны.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Домашние вещи на пенсию через похороны: можно назвать три за секунды, неожиданные ответы смешны."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три вещи, которым дома пора устроить похороны.",
+    "actualPayload": {
+      "id": "b17-fi-009",
+      "game": "five",
+      "prompt": "Три вещи, которым дома пора устроить похороны.",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 9.0,
+    "sampleIndex": 32
+  },
+  {
+    "id": "constructor:b03-fi-015",
+    "promptDigest": "ab0ac2e25551963f9bdce3fd071ac186ff6f5a8e666a06c9361fb6644ff784e9",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Двусмысленные надписи на подарке открывают короткие взрослые каламбуры; один считываемый стимул.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Двусмысленные надписи на подарке открывают короткие взрослые каламбуры; один считываемый стимул."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три двусмысленные надписи на коробке с подарком.",
+    "actualPayload": {
+      "id": "b03-fi-015",
+      "game": "five",
+      "prompt": "Три двусмысленные надписи на коробке с подарком.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.7,
+    "sampleIndex": 33
+  },
+  {
+    "id": "constructor:b03-fi-014",
+    "promptDigest": "e2fc852b899420009b099e75ddf1060321028176b762b5ca681e87fd89416dd4",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Длинное причинное условие про одного адресата вместо другого; за пять секунд слушать и придумать три причины тяжело.",
+    "hardFailures": [
+      "readability-compound"
+    ],
+    "scores10": {
+      "originality": 7,
+      "humor": 6,
+      "clarity": 6,
+      "reaction": 6,
+      "category": 9,
+      "mechanic": 6,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 6,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": false,
+      "reason": "Длинное причинное условие про одного адресата вместо другого; за пять секунд слушать и придумать три причины тяжело."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Назови три причины случайно отправить сообщение бывшим, когда писал совсем другому человеку.",
+    "actualPayload": {
+      "id": "b03-fi-014",
+      "game": "five",
+      "prompt": "Назови три причины случайно отправить сообщение бывшим, когда писал совсем другому человеку.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 6.6,
+    "sampleIndex": 34
+  },
+  {
+    "id": "ordinary:flag:holiday:17935becffe744f022e9",
+    "promptDigest": "4ef9197b1e5149221f2db9834d81a640601b1b3e7d1674c764ce94afddd21900",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Реальный мем 67 не спасает очевидное принуждение людей, которые уже отказались; почти автоматически красный.",
+    "hardFailures": [
+      "obvious-answer"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 9,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 7,
+      "relevance": 9,
+      "discussion": 5,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": true,
+    "readability": {
+      "oneRead": true,
+      "reason": "Реальный мем 67 не спасает очевидное принуждение людей, которые уже отказались; почти автоматически красный."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Требует всем сделать трендовый жест 67 перед ёлкой, даже тем, кто не хочет.",
+    "actualPayload": "Требует всем сделать трендовый жест 67 перед ёлкой, даже тем, кто не хочет.",
+    "mean10": 7.0,
+    "sampleIndex": 35,
+    "source": {
+      "status": "verified",
+      "url": "https://www.mlg.ru/ratings/research/15270/",
+      "date": "2026-12-14",
+      "evidence": "Annual 2026 Russian-language trend report verifies 67, but fictional compulsory gesture card is an obvious red flag."
+    }
+  },
+  {
+    "id": "ordinary:flag:smart:33250cbf696d64126218",
+    "promptDigest": "d23b727d4394f6683364be12eefd43c7c2f38d2fcbb4945fa811e98f3ed2d7f7",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Три итальянские фразы и заказ за всех: помощь или самоуверенное хамство, разные вердикты.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Три итальянские фразы и заказ за всех: помощь или самоуверенное хамство, разные вердикты."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Выучил три фразы на итальянском и заказывает всем еду в ресторане.",
+    "actualPayload": "Выучил три фразы на итальянском и заказывает всем еду в ресторане.",
+    "mean10": 8.7,
+    "sampleIndex": 36
+  },
+  {
+    "id": "constructor:b05-fl-029",
+    "promptDigest": "262567a69ef323f7707aae1ad18e38589905b52c44e9d666e09f0b4071edc456",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Счёт в баре как первая совместная ипотека — понятный актуальный флирт и дилемма между юмором и странностью.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Счёт в баре как первая совместная ипотека — понятный актуальный флирт и дилемма между юмором и странностью."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "После флирта в баре отправляет фото счёта с подписью «наша первая совместная ипотека».",
+    "actualPayload": {
+      "id": "b05-fl-029",
+      "game": "flag",
+      "prompt": "После флирта в баре отправляет фото счёта с подписью «наша первая совместная ипотека».",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 37
+  },
+  {
+    "id": "constructor:b03-fl-016",
+    "promptDigest": "c33bacd50fc11c151bd96381a5bbde0e0516846c7bea7f08effa51e458ef86ff",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Первое свидание и помощь поздравить бывших создают однозначную сцену, но спор о причинах и границах.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Первое свидание и помощь поздравить бывших создают однозначную сцену, но спор о причинах и границах."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Просит на первом свидании помочь ему придумать поздравление для бывших.",
+    "actualPayload": {
+      "id": "b03-fl-016",
+      "game": "flag",
+      "prompt": "Просит на первом свидании помочь ему придумать поздравление для бывших.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 9.0,
+    "sampleIndex": 38
+  },
+  {
+    "id": "constructor:b15-fl-037",
+    "promptDigest": "dce3eec7ada4b326969ca5e97a1a20d71f1c3b363c257dc146a2b1feec7d5b50",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Половина дня без ответа, но честное обещание связи — реальное спорное отношение, не автоматический красный зелёный.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Половина дня без ответа, но честное обещание связи — реальное спорное отношение, не автоматический красный зелёный."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Отвечает раз в полдня, но заранее честно говорит, когда будет на связи.",
+    "actualPayload": {
+      "id": "b15-fl-037",
+      "game": "flag",
+      "prompt": "Отвечает раз в полдня, но заранее честно говорит, когда будет на связи.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 4,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 4,
+        "clarity": 4,
+        "replay": 4
+      },
+      "editorialScore": 8.6
+    },
+    "mean10": 8.7,
+    "sampleIndex": 39
+  },
+  {
+    "id": "ordinary:identity:holiday:db9ad58ce6b6d295bd28",
+    "promptDigest": "b29f0736131fa8b44623ae0fcbd46e4bec57987863083f025d9655092904635e",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Предмет сезонный, можно угадывать по холодному материалу и месту, не требует точного редкого слова.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Предмет сезонный, можно угадывать по холодному материалу и месту, не требует точного редкого слова."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Ледяная скульптура",
+    "actualPayload": [
+      "Ледяная скульптура",
+      "Предмет"
+    ],
+    "mean10": 8.6,
+    "sampleIndex": 40
+  },
+  {
+    "id": "ordinary:identity:smart:dbeeab3c69048ad6345c",
+    "promptDigest": "9ed4c507d36784c8300112f8aade017829515fbae3aa17970fed2036635a176b",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Робот-курьер узнаваем в городе, категория устройства и вопросы про колёса/еду дают честный путь.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 10,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Робот-курьер узнаваем в городе, категория устройства и вопросы про колёса/еду дают честный путь."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Робот-курьер",
+    "actualPayload": [
+      "Робот-курьер",
+      "Устройство"
+    ],
+    "mean10": 9.0,
+    "sampleIndex": 41
+  },
+  {
+    "id": "constructor:b16-id-033",
+    "promptDigest": "c5d73b156be5b3632792d6cf72a8ea45266f141e4e86fcb23e885b503803a876",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Комик с дерзким монологом неотличим от обычного стендапера; точно вывести прилагательное да/нет невозможно.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 7,
+      "mechanic": 6,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 7,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Комик с дерзким монологом неотличим от обычного стендапера; точно вывести прилагательное да/нет невозможно."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Комик с дерзким монологом",
+    "actualPayload": {
+      "id": "b16-id-033",
+      "game": "identity",
+      "prompt": "Комик с дерзким монологом",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "mean10": 6.6,
+    "sampleIndex": 42
+  },
+  {
+    "id": "constructor:b16-id-012",
+    "promptDigest": "9bd904226de68d034ba1741a63dfb4a514ec5efe5ae4d6c7e2626a5846ac1973",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Диджей на дискотеке — узнаваемый персонаж, вопросы о музыке и месте позволяют угадать роль.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Диджей на дискотеке — узнаваемый персонаж, вопросы о музыке и месте позволяют угадать роль."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Диджей на дискотеке",
+    "actualPayload": {
+      "id": "b16-id-012",
+      "game": "identity",
+      "prompt": "Диджей на дискотеке",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.5,
+    "sampleIndex": 43
+  },
+  {
+    "id": "constructor:b16-id-031",
+    "promptDigest": "c742254673d1463eb842bddcaf1fade74dd119bf1fafb5166427c3132b069c47",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Очень узкий модельер именно винтажного белья, большинству не вывести два дополнительных признака честно.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 7,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 5,
+      "relevance": 7,
+      "discussion": 5,
+      "naturalness": 7,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Очень узкий модельер именно винтажного белья, большинству не вывести два дополнительных признака честно."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Модельер винтажного белья",
+    "actualPayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Модельер винтажного белья",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "mean10": 6.2,
+    "sampleIndex": 44
+  },
+  {
+    "id": "ordinary:imposter:holiday:e3c13272a47e571751fd",
+    "promptDigest": "c2dd723a0d1a804e813bb93b44bea54de5c5acb096ea9ac9c596584bbd7aa211",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Оба новогодние дарители, общие снег/подарки, разные Снегурочка/олени и шуба/сани, различимо.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Оба новогодние дарители, общие снег/подарки, разные Снегурочка/олени и шуба/сани, различимо."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Дед Мороз / Санта-Клаус",
+    "actualPayload": [
+      "Дед Мороз",
+      "Санта-Клаус"
+    ],
+    "mean10": 8.6,
+    "sampleIndex": 45
+  },
+  {
+    "id": "ordinary:imposter:smart:111afbe426a3cc2149cc",
+    "promptDigest": "fb19e01b245a04d7386c85e9eecdc02662228d5e920b0088649b75c802d847b5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Современный чат-бот может быть голосовым помощником; признаки пересекаются функционально.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 5,
+      "clarity": 10,
+      "reaction": 6,
+      "category": 9,
+      "mechanic": 5,
+      "relevance": 9,
+      "discussion": 5,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Современный чат-бот может быть голосовым помощником; признаки пересекаются функционально."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Голосовой помощник / Чат-бот",
+    "actualPayload": [
+      "Голосовой помощник",
+      "Чат-бот"
+    ],
+    "mean10": 6.9,
+    "sampleIndex": 46
+  },
+  {
+    "id": "constructor:b02-im-003",
+    "promptDigest": "97e8fd662325f182a14ec9ebe31e5315e26c04607379392468671d535470d8fc",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "jealousy",
+        "redFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Любопытство и ревность — слишком абстрактные пересекающиеся причины поведения, выдающая отличительная ассоциация не сбалансирована.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 6,
+      "relevance": 9,
+      "discussion": 6,
+      "naturalness": 8,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Любопытство и ревность — слишком абстрактные пересекающиеся причины поведения, выдающая отличительная ассоциация не сбалансирована."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Что за этим стоит?",
+    "actualPayload": {
+      "id": "b02-im-003",
+      "game": "imposter",
+      "prompt": "Что за этим стоит?",
+      "topics": [
+        "jealousy",
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Любопытство",
+        "Ревность"
+      ]
+    },
+    "mean10": 6.9,
+    "sampleIndex": 47
+  },
+  {
+    "id": "constructor:b16-im-003",
+    "promptDigest": "ca93589a81bbf64d6c63dc67d2b14de54035d85464d0fdc687b7406c7981ec67",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "cars",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Домкрат и баллонный ключ — общие багажник и колесо, отличительные подъем и откручивание, понятная пара.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Домкрат и баллонный ключ — общие багажник и колесо, отличительные подъем и откручивание, понятная пара."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "В багажнике",
+    "actualPayload": {
+      "id": "b16-im-003",
+      "game": "imposter",
+      "prompt": "В багажнике",
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "pair": [
+        "Домкрат",
+        "Баллонный ключ"
+      ]
+    },
+    "mean10": 8.7,
+    "sampleIndex": 48
+  },
+  {
+    "id": "constructor:b06-im-015",
+    "promptDigest": "9a434d26445ffb3a33dedae72975582b009f1e68ce5c8f4dc2f01e1ecbf852f2",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Ревность — чувство, слежка — действие; общая причина и следствие, одна сторона угадывается проще.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 9,
+      "mechanic": 6,
+      "relevance": 9,
+      "discussion": 6,
+      "naturalness": 8,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ревность — чувство, слежка — действие; общая причина и следствие, одна сторона угадывается проще."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Романтическая одержимость",
+    "actualPayload": {
+      "id": "b06-im-015",
+      "game": "imposter",
+      "prompt": "Романтическая одержимость",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "pair": [
+        "Ревность",
+        "Слежка"
+      ]
+    },
+    "mean10": 7.0,
+    "sampleIndex": 49
+  },
+  {
+    "id": "ordinary:lie:holiday:40741371580fe23629de",
+    "promptDigest": "33a77e11f04073ec19363df476544799340307d1769785ee9ce8e4e9f588eb7b",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Все три обещания сформулированы как реально данные; не задано, какое одно выдумано для ложного ответа.",
+    "hardFailures": [
+      "unplayable-mechanic"
+    ],
+    "scores10": {
+      "originality": 5,
+      "humor": 5,
+      "clarity": 10,
+      "reaction": 5,
+      "category": 9,
+      "mechanic": 6,
+      "relevance": 9,
+      "discussion": 5,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Все три обещания сформулированы как реально данные; не задано, какое одно выдумано для ложного ответа."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три новогодних обещания, которые ты давал.",
+    "actualPayload": "Три новогодних обещания, которые ты давал.",
+    "mean10": 6.8,
+    "sampleIndex": 50
+  },
+  {
+    "id": "ordinary:lie:smart:3ccd8895bf8961cb8bc4",
+    "promptDigest": "958164f708484c0341ac0e76e96605a76f33ed355a0702adbbe81d3bc0eeffed",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Два проверенных лично лайфхака плюс один фейк — явные правила 2+1, разнообразные истории.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Два проверенных лично лайфхака плюс один фейк — явные правила 2+1, разнообразные истории."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Два лайфхака, которые проверил лично, и один фейк.",
+    "actualPayload": "Два лайфхака, которые проверил лично, и один фейк.",
+    "mean10": 8.7,
+    "sampleIndex": 51
+  },
+  {
+    "id": "constructor:b09-li-036",
+    "promptDigest": "1a53e6cf3e1f3f9a9b58620e30fdedd178e8778d9e3f0fca0616c2966a1bef4b",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Два реально предложенных странных места свиданий и одно выдуманное; естественная неловкость, можно пропустить.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Два реально предложенных странных места свиданий и одно выдуманное; естественная неловкость, можно пропустить."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Два нелепых места для первого свидания, которые тебе действительно предлагали, и одно выдуманное.",
+    "actualPayload": {
+      "id": "b09-li-036",
+      "game": "lie",
+      "prompt": "Два нелепых места для первого свидания, которые тебе действительно предлагали, и одно выдуманное.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.8,
+    "sampleIndex": 52
+  },
+  {
+    "id": "constructor:b06-li-013",
+    "promptDigest": "e42f75b5e6d55979281f90551004dfea24652ae17db66f7a023dbcff62e4e303",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Два настоящих подката и один придуманный, ясная неловкая игра без реального контакта.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Два настоящих подката и один придуманный, ясная неловкая игра без реального контакта."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Два подката, которые ты действительно слышал, и один новый с совершенно нелепым намёком.",
+    "actualPayload": {
+      "id": "b06-li-013",
+      "game": "lie",
+      "prompt": "Два подката, которые ты действительно слышал, и один новый с совершенно нелепым намёком.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 53
+  },
+  {
+    "id": "ordinary:lie:spicy:82fbc92b3e9b1cd54969",
+    "promptDigest": "f83e9f8fc51f781ce810d14d887744bbddc04aa78aeb8251138cc2a1e6868701",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Три покупки по тексту все реально стыдные, не задано выдумать одну; формат 2+1 следует явно обозначить.",
+    "hardFailures": [
+      "unplayable-mechanic"
+    ],
+    "scores10": {
+      "originality": 5,
+      "humor": 5,
+      "clarity": 10,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 6,
+      "relevance": 9,
+      "discussion": 6,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Три покупки по тексту все реально стыдные, не задано выдумать одну; формат 2+1 следует явно обозначить."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Три покупки, которые мне было стыдно нести на кассу.",
+    "actualPayload": "Три покупки, которые мне было стыдно нести на кассу.",
+    "mean10": 6.9,
+    "sampleIndex": 54
+  },
+  {
+    "id": "ordinary:never:holiday:092f6968b7f15cbbbcc9",
+    "promptDigest": "a553216271cb80e03a80d09290f7a9d6031a61dd4ebd4a97e9649df3400ed2a2",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Сохранённый подарочный пакет — узнаваемое новогоднее признание, не нужно показывать покупки.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Сохранённый подарочный пакет — узнаваемое новогоднее признание, не нужно показывать покупки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "…сохранял пакет от подарка для следующего года.",
+    "actualPayload": "…сохранял пакет от подарка для следующего года.",
+    "mean10": 8.7,
+    "sampleIndex": 55
+  },
+  {
+    "id": "ordinary:never:smart:571baec56e5a437ad8e0",
+    "promptDigest": "5f5e120ad3ee08916baa088974b77104dea69dbd665a004b8256c76ae1627ef5",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Покупка гаджета с плохой батареей знакома, легко поделиться собственным провалом.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Покупка гаджета с плохой батареей знакома, легко поделиться собственным провалом."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Покупал гаджет, который нужно заряжать чаще телефона.",
+    "actualPayload": "Покупал гаджет, который нужно заряжать чаще телефона.",
+    "mean10": 8.7,
+    "sampleIndex": 56
+  },
+  {
+    "id": "constructor:b07-ne-011",
+    "promptDigest": "6c4676fc95cc263e0340bf6cb4a3f2bb7a810427bd98d2d57dfba9176043d8b7",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "newYear",
+        "childhood"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Чужие новогодние сладости в пакетах — понятный неловкий сюжет воспоминаний.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Чужие новогодние сладости в пакетах — понятный неловкий сюжет воспоминаний."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Искал новогодние сладости в пакетах, которые должны были достаться другим.",
+    "actualPayload": {
+      "id": "b07-ne-011",
+      "game": "never",
+      "prompt": "Искал новогодние сладости в пакетах, которые должны были достаться другим.",
+      "topics": [
+        "newYear",
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "mean10": 8.7,
+    "sampleIndex": 57
+  },
+  {
+    "id": "constructor:b05-ne-004",
+    "promptDigest": "5f49c74c6e5aeacd41d55f5c6907d634dbbfc0d0c59b5b92dd37de84d0b21c1e",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "students",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Учить не тот билет и переключать тему — живой студенческий опыт, провоцирует смешные истории.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Учить не тот билет и переключать тему — живой студенческий опыт, провоцирует смешные истории."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Учил не тот билет и всё равно пытался повернуть разговор в его сторону.",
+    "actualPayload": {
+      "id": "b05-ne-004",
+      "game": "never",
+      "prompt": "Учил не тот билет и всё равно пытался повернуть разговор в его сторону.",
+      "topics": [
+        "students",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 58
+  },
+  {
+    "id": "constructor:b04-ne-024",
+    "promptDigest": "5cf525d70509be85ab167acc06a637c1e2a9c50da269f230dc28a63bad3676c3",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultJealousy"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Ревность к автору фото, а не самой аватарке: конкретное неловкое признание, можно воздержаться.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ревность к автору фото, а не самой аватарке: конкретное неловкое признание, можно воздержаться."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Обижался на чужую аватарку, потому что узнал, кто её сфотографировал.",
+    "actualPayload": {
+      "id": "b04-ne-024",
+      "game": "never",
+      "prompt": "Обижался на чужую аватарку, потому что узнал, кто её сфотографировал.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.7,
+    "sampleIndex": 59
+  },
+  {
+    "id": "ordinary:phone:holiday:0e7769888ddeff431a1a",
+    "promptDigest": "af818f146e9092e221cf9be69b3cbdeefddb6ab3b123b31165c0e4dd0cfdd0ee",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Дед Мороз упаковывает колесо, простые формы и однозначное действие для смешной цепочки.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Дед Мороз упаковывает колесо, простые формы и однозначное действие для смешной цепочки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Дед Мороз оборачивает автомобильное колесо подарочной бумагой.",
+    "actualPayload": "Дед Мороз оборачивает автомобильное колесо подарочной бумагой.",
+    "mean10": 8.9,
+    "sampleIndex": 60
+  },
+  {
+    "id": "ordinary:phone:smart:1a3cd14aba1b16704c47",
+    "promptDigest": "243a41c56fc5e3f1523920c218292336f1a931b61a9b33cd833d5526cac9e10a",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Кусок пиццы в экране загрузки — наглядный технический абсурд, легко рисовать и искажать.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Кусок пиццы в экране загрузки — наглядный технический абсурд, легко рисовать и искажать."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "В экран загрузки упал настоящий кусок пиццы.",
+    "actualPayload": "В экран загрузки упал настоящий кусок пиццы.",
+    "mean10": 8.9,
+    "sampleIndex": 61
+  },
+  {
+    "id": "constructor:b11-ph-029",
+    "promptDigest": "6b66141a4ac21c2b24d92a90d654b58abfe952dd4022940a053f05e52c949f26",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Курьер с коробкой белья и торчащим цветком — три ясных предмета, неловкий взрослый намёк.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Курьер с коробкой белья и торчащим цветком — три ясных предмета, неловкий взрослый намёк."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Курьер несёт коробку белья, из неё торчит цветок.",
+    "actualPayload": {
+      "id": "b11-ph-029",
+      "game": "phone",
+      "prompt": "Курьер несёт коробку белья, из неё торчит цветок.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.5,
+    "sampleIndex": 62
+  },
+  {
+    "id": "constructor:b10-ph-030",
+    "promptDigest": "563f0fc9c9c256174391ff4cabd057ae3b5afac897026f5eb1c699e7ea0739c0",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Самовлюблённый романтик с зеркалом почти повторяет предыдущий прошедший сюжет про ухажёра, который принёс на свидание собственный портрет. Другой предмет, та же шутка о самолюбовании.",
+    "hardFailures": [
+      "duplicate-concept"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Самовлюблённый романтик с зеркалом почти повторяет предыдущий прошедший сюжет про ухажёра, который принёс на свидание собственный портрет. Другой предмет, та же шутка о самолюбовании."
+    },
+    "semanticDuplicateIds": [
+      "constructor:b17-ph-032"
+    ],
+    "actualPrompt": "Романтик приходит на свидание с огромным зеркалом.",
+    "actualPayload": {
+      "id": "b10-ph-030",
+      "game": "phone",
+      "prompt": "Романтик приходит на свидание с огромным зеркалом.",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.0,
+    "sampleIndex": 63
+  },
+  {
+    "id": "ordinary:phone:spicy:67ee82674e066685dd64",
+    "promptDigest": "66caf327fbfb70aa835602d456e75193baff08c80073341d73e07b717ea572ce",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "adult": true
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Тамада раскрывает гигантские трусы на свадьбе — ясная взрослым комическая сцена, можно рисовать без интимных деталей.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Тамада раскрывает гигантские трусы на свадьбе — ясная взрослым комическая сцена, можно рисовать без интимных деталей."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Тамада разворачивает перед молодожёнами гигантские кружевные трусы.",
+    "actualPayload": "Тамада разворачивает перед молодожёнами гигантские кружевные трусы.",
+    "mean10": 8.7,
+    "sampleIndex": 64
+  },
+  {
+    "id": "ordinary:ranking:holiday:c861545804aa7fb8f72a",
+    "promptDigest": "4f47ed355fadfc68828341dc35a19c640e3ec71a914ce04e3e829b65c33f679d",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Степень шанса проспать куранты у друзей различается, простое личное предсказание.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Степень шанса проспать куранты у друзей различается, простое личное предсказание."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Шанс проспать куранты",
+    "actualPayload": "Шанс проспать куранты",
+    "mean10": 8.6,
+    "sampleIndex": 65
+  },
+  {
+    "id": "ordinary:ranking:smart:bff9f0d56b1f76f75c45",
+    "promptDigest": "e93aa5678835199e727814239d5114c57c80fa54dd191beda3bf2996d20c24f7",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Excel с баллами флирта после свидания объединяет технику и неловкость, оценка кринжа не очевидна.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Excel с баллами флирта после свидания объединяет технику и неловкость, оценка кринжа не очевидна."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?",
+    "actualPayload": "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?",
+    "mean10": 8.9,
+    "sampleIndex": 66
+  },
+  {
+    "id": "constructor:b18-ra-018",
+    "promptDigest": "529afc9b6f5a3166e5e70056e8ced2fe01b679f1263bd8fb4fbd7320a265b9ad",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "newYear",
+        "cringe"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Отчёт за квартал за праздничным столом — короткая неожиданная корпоративная пародия, шкала торжественности играет.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Отчёт за квартал за праздничным столом — короткая неожиданная корпоративная пародия, шкала торжественности играет."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Насколько торжественно сказать за праздничным столом «подводим итоги квартала»?",
+    "actualPayload": {
+      "id": "b18-ra-018",
+      "game": "ranking",
+      "prompt": "Насколько торжественно сказать за праздничным столом «подводим итоги квартала»?",
+      "topics": [
+        "newYear",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.8,
+    "sampleIndex": 67
+  },
+  {
+    "id": "constructor:b18-ra-013",
+    "promptDigest": "029dbfaec9efe0f2e83aa08c7a42888b366a4a5cdc26d32e095b8de37d7f8bdb",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "nonsense",
+        "absurd"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Кот-адвокат с игрушечным портфелем: визуальный образ достаточно понятен без изображения, степень убедительности смешно обсуждать.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Кот-адвокат с игрушечным портфелем: визуальный образ достаточно понятен без изображения, степень убедительности смешно обсуждать."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Насколько убедительно будет выглядеть кот-адвокат с игрушечным портфелем?",
+    "actualPayload": {
+      "id": "b18-ra-013",
+      "game": "ranking",
+      "prompt": "Насколько убедительно будет выглядеть кот-адвокат с игрушечным портфелем?",
+      "topics": [
+        "nonsense",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.8,
+    "sampleIndex": 68
+  },
+  {
+    "id": "constructor:b19-ra-040",
+    "promptDigest": "33779f56f049bb7749d47649f1195362804e8951ccc75ae21cd1d783f7b33347",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Забыть собственный комплимент не даёт конкретного поворота; высокая взрослость и неловкость неочевидны.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 7,
+      "mechanic": 7,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 7,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Забыть собственный комплимент не даёт конкретного поворота; высокая взрослость и неловкость неочевидны."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Насколько неловко забыть, о чём был собственный комплимент?",
+    "actualPayload": {
+      "id": "b19-ra-040",
+      "game": "ranking",
+      "prompt": "Насколько неловко забыть, о чём был собственный комплимент?",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 6.7,
+    "sampleIndex": 69
+  },
+  {
+    "id": "ordinary:spy:holiday:d72c35d85e51ce6bb79a",
+    "promptDigest": "3a7e07bc192bc578e4498e3a63eb8f1daf624a166240d3bf860ca61bb740a85c",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Почта Деда Мороза — сезонное место с шестью понятными ролями, вопросы про письма, доставку и адреса.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Почта Деда Мороза — сезонное место с шестью понятными ролями, вопросы про письма, доставку и адреса."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Почта Деда Мороза",
+    "actualPayload": [
+      "Почта Деда Мороза",
+      "Почтальон",
+      "Сортировщик",
+      "Эльф",
+      "Охранник",
+      "Курьер",
+      "Писатель"
+    ],
+    "mean10": 8.7,
+    "sampleIndex": 70
+  },
+  {
+    "id": "ordinary:spy:smart:1c8adca57cdb790ef9ce",
+    "promptDigest": "6e9280d45f530c9e9ae09429ff9099a17050d4c1cd0515a819003dffad518d2d",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Ботанический сад узнаваем, роли различны, общие вопросы по растениям и посещению не выдают сразу.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ботанический сад узнаваем, роли различны, общие вопросы по растениям и посещению не выдают сразу."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Ботанический сад",
+    "actualPayload": [
+      "Ботанический сад",
+      "Садовник",
+      "Ботаник",
+      "Экскурсовод",
+      "Посетитель",
+      "Инженер теплицы",
+      "Фотограф"
+    ],
+    "mean10": 8.7,
+    "sampleIndex": 71
+  },
+  {
+    "id": "constructor:b16-sp-010",
+    "promptDigest": "0da5ca809e68db6c2f16410bbd9880500e0637c02560e2ee30f2e81cb9f171c3",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "parents",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Место и роли работают, но «parents» не обеспечено выставкой кактусов; это скорее хобби/растения, не родительская комедия.",
+    "hardFailures": [
+      "theme-mismatch"
+    ],
+    "scores10": {
+      "originality": 7,
+      "humor": 6,
+      "clarity": 10,
+      "reaction": 6,
+      "category": 6,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 9,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Место и роли работают, но «parents» не обеспечено выставкой кактусов; это скорее хобби/растения, не родительская комедия."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Выставка кактусов",
+    "actualPayload": {
+      "id": "b16-sp-010",
+      "game": "spy",
+      "prompt": "Выставка кактусов",
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Садовник",
+        "Продавец",
+        "Экскурсовод",
+        "Покупатель",
+        "Флорист",
+        "Организатор"
+      ]
+    },
+    "mean10": 7.3,
+    "sampleIndex": 72
+  },
+  {
+    "id": "constructor:b10-sp-029",
+    "promptDigest": "c8af2118eb210b3b6af6b226fcb318777c991f4be1ab22e0c67e364512f592d1",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Бар знакомств взрослый и знакомый, понятные роли и вопросы о музыке/гостях, скрытая роль работает.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Бар знакомств взрослый и знакомый, понятные роли и вопросы о музыке/гостях, скрытая роль работает."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Закрытый бар знакомств для взрослых",
+    "actualPayload": {
+      "id": "b10-sp-029",
+      "game": "spy",
+      "prompt": "Закрытый бар знакомств для взрослых",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Бармен",
+        "Гость",
+        "Официант",
+        "Ведущий",
+        "Диджей",
+        "Охранник"
+      ]
+    },
+    "mean10": 8.5,
+    "sampleIndex": 73
+  },
+  {
+    "id": "constructor:b10-sp-036",
+    "promptDigest": "859ea44467757fb7f16e667637ee37dca13a2ca44cb7b23e1434121c1d434cef",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Праздничный ресторан с вечеринкой знакомств слишком длинно, почти те же роли и ситуация как бар знакомств предыдущей карточки.",
+    "hardFailures": [
+      "readability-compound"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 6,
+      "clarity": 6,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 6,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 6,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": false,
+      "reason": "Праздничный ресторан с вечеринкой знакомств слишком длинно, почти те же роли и ситуация как бар знакомств предыдущей карточки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+    "actualPayload": {
+      "id": "b10-sp-036",
+      "game": "spy",
+      "prompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Официант",
+        "Гость",
+        "Ведущий",
+        "Бармен",
+        "Повар",
+        "Организатор"
+      ]
+    },
+    "mean10": 6.4,
+    "sampleIndex": 74
+  },
+  {
+    "id": "ordinary:story:holiday:9f4fb3525955fb73079e",
+    "promptDigest": "041413fb29c22d9eaa7d40bb99fe47f2e71e05ad7d2cbf910c810454e8e33a8d",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Мешок пельменей вместо подарков — короткая ясная неловкая завязка с множеством концовок.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 9
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Мешок пельменей вместо подарков — короткая ясная неловкая завязка с множеством концовок."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Дед Мороз перепутал мешки: в одном подарки, в другом пельмени.",
+    "actualPayload": "Дед Мороз перепутал мешки: в одном подарки, в другом пельмени.",
+    "mean10": 9.2,
+    "sampleIndex": 75
+  },
+  {
+    "id": "ordinary:story:smart:09da1844701435bbaca2",
+    "promptDigest": "6dc74138612aa1bf445af2caa866b9a86bf47a2df0bb4778cb2e60af92336ea2",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Древний пульт у археолога — сильный контраст и свободная развязка, не реальный факт.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 9
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Древний пульт у археолога — сильный контраст и свободная развязка, не реальный факт."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Археолог обнаружил древний пульт.",
+    "actualPayload": "Археолог обнаружил древний пульт.",
+    "mean10": 9.2,
+    "sampleIndex": 76
+  },
+  {
+    "id": "constructor:b16-st-007",
+    "promptDigest": "5a7cfa045e179fd218b5aecd6efc8da84675b0ade4e46811098f3c0df5aee84c",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "chats",
+        "socialMedia"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Собственный губернатор чата, одна смешная сцена и короткий запрос первого сообщения.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Собственный губернатор чата, одна смешная сцена и короткий запрос первого сообщения."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "У группового чата внезапно появился собственный губернатор. Какое первое сообщение он отправил?",
+    "actualPayload": {
+      "id": "b16-st-007",
+      "game": "story",
+      "prompt": "У группового чата внезапно появился собственный губернатор. Какое первое сообщение он отправил?",
+      "topics": [
+        "chats",
+        "socialMedia"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.9,
+    "sampleIndex": 77
+  },
+  {
+    "id": "constructor:b16-st-003",
+    "promptDigest": "ce5becca5b2cc984ef1b7028c5cde9d70b3fd1096f3e0092c91b29a6582b6231",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Машина просит оценку маршрута как сервис, понятная современная завязка с неожиданным продолжением.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Машина просит оценку маршрута как сервис, понятная современная завязка с неожиданным продолжением."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Машина отказывается ехать, пока водитель не оценит его маршрут пятью звёздами. Что происходит дальше?",
+    "actualPayload": {
+      "id": "b16-st-003",
+      "game": "story",
+      "prompt": "Машина отказывается ехать, пока водитель не оценит его маршрут пятью звёздами. Что происходит дальше?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.9,
+    "sampleIndex": 78
+  },
+  {
+    "id": "constructor:b16-st-027",
+    "promptDigest": "b382c345ebc67d103ced13ed06cd700619737da9a6aa2fe9b75015ef921872bd",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Признание через аудиогид и невычищенная фраза — взрослая неловкость и естественные разные концовки.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Признание через аудиогид и невычищенная фраза — взрослая неловкость и естественные разные концовки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Влюблённый герой решил признаться в симпатии через выставочный аудиогид. Какую фразу он забыл вырезать?",
+    "actualPayload": {
+      "id": "b16-st-027",
+      "game": "story",
+      "prompt": "Влюблённый герой решил признаться в симпатии через выставочный аудиогид. Какую фразу он забыл вырезать?",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.9,
+    "sampleIndex": 79
+  },
+  {
+    "id": "svoyak:44:Каникулы 2026: что вы искали?:1:d1090f704382cd26bcbc",
+    "promptDigest": "0e474910d95821e4a2d1ff8e782fab983f3457af3263f8a082c04e8ce734c1df",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "adult": false,
+      "theme": "Каникулы 2026: что вы искали?",
+      "tier": 1,
+      "catalog": 44
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Первичный отчёт Яндекса точен (щётки и скребки), но T1 требует запомнить произвольные 2,8 раза, это статистическая викторина без смешной ситуации.",
+    "hardFailures": [
+      "obscure-low-tier"
+    ],
+    "scores10": {
+      "originality": 5,
+      "humor": null,
+      "clarity": 8,
+      "reaction": 5,
+      "category": 8,
+      "mechanic": 5,
+      "relevance": 7,
+      "discussion": 5,
+      "naturalness": 8,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Первичный отчёт Яндекса точен (щётки и скребки), но T1 требует запомнить произвольные 2,8 раза, это статистическая викторина без смешной ситуации."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "По отчёту Яндекса за январь 2026 какой предмет для машин покупали в 2,8 раза чаще?",
+    "actualPayload": {
+      "choices": [
+        "Ароматизаторы",
+        "Щётки и скребки",
+        "Зарядки для телефона",
+        "Автоковрики"
+      ],
+      "correct": 1,
+      "explanation": "Яндекс Маркет сравнил продажи каникул 2026 с тем же периодом прошлого года."
+    },
+    "mean10": 6.222222222222222,
+    "sampleIndex": 80,
+    "humorApplicability": {
+      "status": "not-applicable-objective-fact",
+      "reason": "This objective factual quiz slot asks a verifiable statistic or customary food detail, no intended humor."
+    },
+    "fact": {
+      "status": "verified-source",
+      "evidence": "Yandex official 16 Jan 2026 press release lines31–36 precisely says car brushes and scrapers bought 2.8 times more often during same holiday period YoY. Correct fact, bad tier.",
+      "url": "https://yandex.ru/company/news/16-01-2026-01"
+    }
+  },
+  {
+    "id": "svoyak:44:Рилсы без пафоса: ноябрь и декабрь:2:e220bd783fc2a44c4318",
+    "promptDigest": "61cf6c96e476666b9afd0a809535e4a7183615a92f1758288aa836bf1dff1a02",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "adult": false,
+      "theme": "Рилсы без пафоса: ноябрь и декабрь",
+      "tier": 2,
+      "catalog": 44
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Кураторский текст 22 декабря точен: соседи просят музыкантку играть позже, чтобы слушать; узнаваемый обратный конфликт и дедуктивный T2. Это один документированный рилс, не широкий рейтинг.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 8,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": true,
+    "readability": {
+      "oneRead": true,
+      "reason": "Кураторский текст 22 декабря точен: соседи просят музыкантку играть позже, чтобы слушать; узнаваемый обратный конфликт и дедуктивный T2. Это один документированный рилс, не широкий рейтинг."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "В петербургском рилсе соседка пишет музыкантке: «Я не успеваю с работы приезжать». Какую просьбу она добавила?",
+    "actualPayload": {
+      "choices": [
+        "Играть позже, чтобы успеть с работы",
+        "Сыграть торжественно на лестнице",
+        "Вынести инструмент во двор",
+        "Перенести репетицию на утро"
+      ],
+      "correct": 0,
+      "explanation": "Декабрьский сюжет домового чата: соседи хотели слушать и обсуждали репертуар."
+    },
+    "mean10": 8.9,
+    "sampleIndex": 81,
+    "source": {
+      "status": "verified",
+      "url": "https://tvgram.ru/trendu/10834",
+      "date": "2026-12-22",
+      "evidence": "Dated curator mirror explicitly describes the exact request after 20:00; evidence one documented scene, not primary clip or platform-wide popularity."
+    },
+    "fact": {
+      "status": "verified-source",
+      "evidence": "TVGram curator mirror 22 Dec 2026 22:01 MSK lines42–45 gives the request to play after 20:00, work commute; no original clip viewed.",
+      "url": "https://tvgram.ru/trendu/10834"
+    }
+  },
+  {
+    "id": "svoyak:44:Новогодний стол: мы переборщили:3:0ecf5f375161ecb86deb",
+    "promptDigest": "56fd1965ba4c2f5e756df1e35d70a7858f47e83feac3109ea5a154959964c909",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "adult": false,
+      "theme": "Новогодний стол: мы переборщили",
+      "tier": 3,
+      "catalog": 44
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Visit Iceland подтверждает цельный миндаль, но без подсказки это случайное знание местного обычая; неюмористический T3 слаб для общей компании.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 7,
+      "humor": null,
+      "clarity": 8,
+      "reaction": 6,
+      "category": 9,
+      "mechanic": 7,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 8,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Visit Iceland подтверждает цельный миндаль, но без подсказки это случайное знание местного обычая; неюмористический T3 слаб для общей компании."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "В Исландии за ужином прячут в рисовый пудинг одну штуку. Какую?",
+    "actualPayload": {
+      "choices": [
+        "Фундук",
+        "Цельный миндаль",
+        "Сушёный инжир",
+        "Кусочек имбиря"
+      ],
+      "correct": 1,
+      "explanation": "Исландский рождественский обычай — найти единственный миндальный орех в порции."
+    },
+    "mean10": 7.222222222222222,
+    "sampleIndex": 82,
+    "humorApplicability": {
+      "status": "not-applicable-objective-fact",
+      "reason": "This objective factual quiz slot asks a verifiable statistic or customary food detail, no intended humor."
+    },
+    "fact": {
+      "status": "verified-source",
+      "evidence": "Visit Iceland official holiday food page lines39–42: whole almond deliberately placed into rice pudding and diners guess who got it.",
+      "url": "https://www.visiticeland.com/article/christmas-food/"
+    }
+  },
+  {
+    "id": "svoyak:44:Каникулы 2026: что вы искали?:4:a860847901effe8e1beb",
+    "promptDigest": "9f4c2ef7b610597bc6f68935e6659d88e9c6f2a1a59492f2fcf9b0f8eb59366a",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "adult": false,
+      "theme": "Каникулы 2026: что вы искали?",
+      "tier": 4,
+      "catalog": 44
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Яндекс подтверждает 19,5 млн, но варианты отличаются порядком величины, ответ угадывается вслепую, нет смешной развязки.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 4,
+      "humor": null,
+      "clarity": 9,
+      "reaction": 4,
+      "category": 8,
+      "mechanic": 5,
+      "relevance": 7,
+      "discussion": 4,
+      "naturalness": 9,
+      "replay": 4
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Яндекс подтверждает 19,5 млн, но варианты отличаются порядком величины, ответ угадывается вслепую, нет смешной развязки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "На цифровую ёлку Яндекса за каникулы повесили примерно сколько игрушек?",
+    "actualPayload": {
+      "choices": [
+        "195 тыс.",
+        "1,95 млн",
+        "19,5 млн",
+        "195 млн"
+      ],
+      "correct": 2,
+      "explanation": "По отчёту от 16 января 2026 было размещено 19,5 млн виртуальных украшений."
+    },
+    "mean10": 6.0,
+    "sampleIndex": 83,
+    "humorApplicability": {
+      "status": "not-applicable-objective-fact",
+      "reason": "This objective factual quiz slot asks a verifiable statistic or customary food detail, no intended humor."
+    },
+    "fact": {
+      "status": "verified-source",
+      "evidence": "Yandex official 16 Jan 2026 release line21 says 19.5 million digital tree toys; exact but arbitrary numeric distractors.",
+      "url": "https://yandex.ru/company/news/16-01-2026-01"
+    }
+  },
+  {
+    "id": "svoyak:44:Гиннесс, вы серьёзно?:5:2a3c3cd38224f3d01170",
+    "promptDigest": "50c67052d133349bf5ec54f4e6a7b0703ee110a37d6bacae49decc17b1462948",
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "adult": false,
+      "theme": "Гиннесс, вы серьёзно?",
+      "tier": 5,
+      "catalog": 44
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "GWR 11 декабря: 22 вагона по 160 кг, 55-метровый шоколадный состав. В T5 можно вывести ответ из частей, необычный интересный факт.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "GWR 11 декабря: 22 вагона по 160 кг, 55-метровый шоколадный состав. В T5 можно вывести ответ из частей, необычный интересный факт."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Самая длинная шоколадная скульптура 2026 состояла из 22 частей по 160 кг. Что изображали эти части?",
+    "actualPayload": {
+      "choices": [
+        "Вагоны поезда",
+        "Этажи небоскрёба",
+        "Брусья моста",
+        "Палубы корабля"
+      ],
+      "correct": 0,
+      "explanation": "Шоколадный состав включал 22 вагона. На такую электричку лучше не опаздывать."
+    },
+    "mean10": 8.8,
+    "sampleIndex": 84,
+    "fact": {
+      "status": "verified-source",
+      "evidence": "Guinness World Records 11 Dec 2026 lines84–95 confirms 22 chocolate train carriages 160kg each, created 26 Jan 2026 in Milan, length55.27m.",
+      "url": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair"
+    }
+  },
+  {
+    "id": "ordinary:sync:holiday:638cde64e2bf8a8b888e",
+    "promptDigest": "80b4c0a29d964bc32be15a0013c3277ca5313ddc5f5782825f0f98c9f483ad5d",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Куранты и пропавший интернет, три разные стратегии от счёта до абсурда, компания выбирает по привычке.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Куранты и пропавший интернет, три разные стратегии от счёта до абсурда, компания выбирает по привычке."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Куранты через минуту, а у нас слетел интернет.",
+    "actualPayload": {
+      "prompt": "Куранты через минуту, а у нас слетел интернет.",
+      "choices": [
+        "Считать самим",
+        "Звонить соседям",
+        "Перенести Новый год"
+      ]
+    },
+    "mean10": 9.0,
+    "sampleIndex": 85
+  },
+  {
+    "id": "ordinary:sync:smart:efde631bfbda7f049809",
+    "promptDigest": "c3fc79598fa56951d963549b89b8831d0541302d44eb357c5cdcd0c571f15b99",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "QR-билет и 1% телефона — три ясных правдоподобных решения, удобная конкретная ситуация.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "QR-билет и 1% телефона — три ясных правдоподобных решения, удобная конкретная ситуация."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Телефон на 1%, а QR-билет нужно показать через минуту. Что делаешь?",
+    "actualPayload": {
+      "prompt": "Телефон на 1%, а QR-билет нужно показать через минуту. Что делаешь?",
+      "choices": [
+        "Скриншот",
+        "Отключаю интернет",
+        "Прошу сфоткать экран"
+      ]
+    },
+    "mean10": 8.7,
+    "sampleIndex": 86
+  },
+  {
+    "id": "constructor:b05-sy-031",
+    "promptDigest": "22fc9809eb169e69cfb8b0eb969ce263c318a786c16bcbfc04b12eae5067ae97",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Багет, шланг и удлинитель как самые длинные покупки: взрослый намёк и равноправные варианты.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Багет, шланг и удлинитель как самые длинные покупки: взрослый намёк и равноправные варианты."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Что из обычных покупок опаснее заказать со словами «самый длинный»?",
+    "actualPayload": {
+      "id": "b05-sy-031",
+      "game": "sync",
+      "prompt": "Что из обычных покупок опаснее заказать со словами «самый длинный»?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Багет",
+        "Шланг",
+        "Удлинитель"
+      ]
+    },
+    "mean10": 8.8,
+    "sampleIndex": 87
+  },
+  {
+    "id": "constructor:b03-sy-017",
+    "promptDigest": "c818c7d1f45d4305250c7d525fd82bb3bd279ecceb83b851a5e4439262d378ad",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Три фразы консультанта секс-шопа различно неловки, участники прогнозируют реально, без покупки товара.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Три фразы консультанта секс-шопа различно неловки, участники прогнозируют реально, без покупки товара."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Что нелепее всего услышать от консультанта секс-шопа?",
+    "actualPayload": {
+      "id": "b03-sy-017",
+      "game": "sync",
+      "prompt": "Что нелепее всего услышать от консультанта секс-шопа?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Как вам наш пробник?",
+        "Берёте в кредит?",
+        "Может, оформить подарочно?"
+      ]
+    },
+    "mean10": 9.0,
+    "sampleIndex": 88
+  },
+  {
+    "id": "constructor:b05-sy-040",
+    "promptDigest": "f54d8413178c816bead8c38de284505dbfc0b08aa6250209090cb84ac64deb86",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultRedFlags"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Три абсурдных способа вернуть вещи бывшим, каждый из вариантов смешной и понятный, нет очевидного общего ответа.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Три абсурдных способа вернуть вещи бывшим, каждый из вариантов смешной и понятный, нет очевидного общего ответа."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Какой способ вернуть вещи бывшему выглядит хуже?",
+    "actualPayload": {
+      "id": "b05-sy-040",
+      "game": "sync",
+      "prompt": "Какой способ вернуть вещи бывшему выглядит хуже?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "С актом приёмки",
+        "Через бюро находок",
+        "С объявлением на Авито"
+      ]
+    },
+    "mean10": 9.0,
+    "sampleIndex": 89
+  },
+  {
+    "id": "ordinary:truth:holiday:176d489a1a0cf21c90c4",
+    "promptDigest": "858c6f3681d053ecbe057cd2f2ec16d80587da07ed47d253d2f55c315cd367d8",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Ненужная покупка уходящего года вместе со старой ёлкой вызывает личную историю, не требует фото.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Ненужная покупка уходящего года вместе со старой ёлкой вызывает личную историю, не требует фото."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Какую покупку этого года ты бы выкинул вместе со старой ёлкой?",
+    "actualPayload": "Какую покупку этого года ты бы выкинул вместе со старой ёлкой?",
+    "mean10": 8.7,
+    "sampleIndex": 90
+  },
+  {
+    "id": "ordinary:truth:smart:2992016f4ca8b0f642de",
+    "promptDigest": "436d95a66ad2294abfd04fb6ac8a1ee903bbb5640cde81eefad52baa5567e8eb",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Собственная ошибка доверия ИИ — актуальная и ясная конкретная история, человек выбирает, чем поделиться.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Собственная ошибка доверия ИИ — актуальная и ясная конкретная история, человек выбирает, чем поделиться."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "В чём ты доверился ИИ и моментально пожалел?",
+    "actualPayload": "В чём ты доверился ИИ и моментально пожалел?",
+    "mean10": 9.1,
+    "sampleIndex": 91
+  },
+  {
+    "id": "constructor:b19-tr-036",
+    "promptDigest": "4f6cc32b26d042ac58a93f509aee58f087f89227273a06d7e9e9a32aa43a2100",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Поступок на первом свидании для немедленного блока — спор о границах, понятное личное мнение.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Поступок на первом свидании для немедленного блока — спор о границах, понятное личное мнение."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Какой поступок на первом свидании заставил бы сразу заблокировать человека?",
+    "actualPayload": {
+      "id": "b19-tr-036",
+      "game": "truth",
+      "prompt": "Какой поступок на первом свидании заставил бы сразу заблокировать человека?",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.8,
+    "sampleIndex": 92
+  },
+  {
+    "id": "constructor:b15-tr-004",
+    "promptDigest": "7330a15c795e6734f2a68c22bd09e1b820bf8d4e1fdc3ff16bc4479b64d29f0a",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "childhood",
+        "humor"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Детское сокровище и страх одолжить вызывает ностальгию взрослых, конкретный предмет и история.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Детское сокровище и страх одолжить вызывает ностальгию взрослых, конкретный предмет и история."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Какой предмет в детстве ты считал настолько ценным, что боялся его одолжить?",
+    "actualPayload": {
+      "id": "b15-tr-004",
+      "game": "truth",
+      "prompt": "Какой предмет в детстве ты считал настолько ценным, что боялся его одолжить?",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "mean10": 8.5,
+    "sampleIndex": 93
+  },
+  {
+    "id": "constructor:b04-tr-023",
+    "promptDigest": "34ad11f908fde33b93748f0f5ee5e92d781d9269e42d9019255aeb22d4668eec",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "bawdy"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Фраза мастера маникюра как ужасный подкат — узнаваемая двусмысленность, много оригинальных ответов.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Фраза мастера маникюра как ужасный подкат — узнаваемая двусмысленность, много оригинальных ответов."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Какая фраза мастера маникюра совершенно случайно может прозвучать как ужасный подкат?",
+    "actualPayload": {
+      "id": "b04-tr-023",
+      "game": "truth",
+      "prompt": "Какая фраза мастера маникюра совершенно случайно может прозвучать как ужасный подкат?",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "bawdy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 94
+  },
+  {
+    "id": "ordinary:who:holiday:ad99d5005fc98fa3d4e8",
+    "promptDigest": "7fc770c8330cb4c9fe5bffda89dd5502c596548740a6633d7bb6c5ccebd788f7",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Встретить новый год раньше всех уснув в 22:00 — смешная номинация по реальным друзьям, актуальный 2027.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 10,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Встретить новый год раньше всех уснув в 22:00 — смешная номинация по реальным друзьям, актуальный 2027."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Кто встретит 2027-й раньше всех, потому что уснёт в 22:00?",
+    "actualPayload": "Кто встретит 2027-й раньше всех, потому что уснёт в 22:00?",
+    "mean10": 9.1,
+    "sampleIndex": 95
+  },
+  {
+    "id": "ordinary:who:smart:e051ad7053ad359ee080",
+    "promptDigest": "95161797a0a9776b02166762261d1d8d0f0358844fc9a31d43b9e732d5942c70",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Выключить и включить — слишком стандартный техсовет, нет неожиданной ситуации, слабая номинация.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 5,
+      "humor": 5,
+      "clarity": 10,
+      "reaction": 5,
+      "category": 8,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 5,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Выключить и включить — слишком стандартный техсовет, нет неожиданной ситуации, слабая номинация."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Кто решит техническую проблему методом «выключи и включи»?",
+    "actualPayload": "Кто решит техническую проблему методом «выключи и включи»?",
+    "mean10": 7.0,
+    "sampleIndex": 96
+  },
+  {
+    "id": "constructor:b17-wh-035",
+    "promptDigest": "2b4f1413e6d7694500a6e8e568f1fcb3653a45d8cf138fb60f63c22d7b6deb96",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Романтический плейлист с названием «Техническое обслуживание» — конкретная взрослая неловкая номинация, не воспроизведение музыки.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Романтический плейлист с названием «Техническое обслуживание» — конкретная взрослая неловкая номинация, не воспроизведение музыки."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Кто на романтический вечер подберёт плейлист с названием «Техническое обслуживание»?",
+    "actualPayload": {
+      "id": "b17-wh-035",
+      "game": "who",
+      "prompt": "Кто на романтический вечер подберёт плейлист с названием «Техническое обслуживание»?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "mean10": 8.9,
+    "sampleIndex": 97
+  },
+  {
+    "id": "constructor:b07-wh-029",
+    "promptDigest": "cfe0a4cd99dca637f5d7ae6b789429b08a943d237bbf4432432718f7bdc7b1ab",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush",
+        "whoAmong"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Редактировать голосовое до разрядки телефона — узнаваемая тревожная романтика, ясное обсуждение.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Редактировать голосовое до разрядки телефона — узнаваемая тревожная романтика, ясное обсуждение."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Кто из нас будет редактировать одно романтическое голосовое, пока телефон не разрядится?",
+    "actualPayload": {
+      "id": "b07-wh-029",
+      "game": "who",
+      "prompt": "Кто из нас будет редактировать одно романтическое голосовое, пока телефон не разрядится?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "mean10": 8.9,
+    "sampleIndex": 98
+  },
+  {
+    "id": "constructor:b19-wh-043",
+    "promptDigest": "86805280f99a1154700e810b1269ecd482eae88462aca4f2e8310b2609881fac",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "noBrakes",
+        "awkwardConfession"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Неловкая покупка на виду у гостей перед романтическим вечером — конкретный взрослый кринж без требования раскрыть покупку.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 9,
+      "relevance": 9,
+      "discussion": 9,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Неловкая покупка на виду у гостей перед романтическим вечером — конкретный взрослый кринж без требования раскрыть покупку."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Кто на романтический вечер оставит неловкую покупку на виду у гостей?",
+    "actualPayload": {
+      "id": "b19-wh-043",
+      "game": "who",
+      "prompt": "Кто на романтический вечер оставит неловкую покупку на виду у гостей?",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "awkwardConfession"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "mean10": 8.8,
+    "sampleIndex": 99
+  },
+  {
+    "id": "ordinary:wrong:holiday:026f4ef9be85c5343f9b",
+    "promptDigest": "16253d33b9b0519328fb4c016359f0103dae8be7ecc20432a5420d0794d837d6",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "holiday",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Дед Мороз или Санта — быстрый автоматический верный ответ, именно обратный блиц ловит на рефлексе, не обычная викторина.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Дед Мороз или Санта — быстрый автоматический верный ответ, именно обратный блиц ловит на рефлексе, не обычная викторина."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Как называют человека, который приносит подарки под ёлку?",
+    "actualPayload": [
+      "Как называют человека, который приносит подарки под ёлку?",
+      "Дед Мороз, Санта-Клаус"
+    ],
+    "mean10": 8.7,
+    "sampleIndex": 100
+  },
+  {
+    "id": "ordinary:wrong:smart:36be4040edc025db0058",
+    "promptDigest": "fc543ec5d421bb281670de48424e240ec359e80caeaf46e08b6c8aa3b3336f3c",
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "smart",
+      "adult": false
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Голосовуха — естественный быстрый рефлекс и много комичных неправильных ответов; обычное действие в чате.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "reaction": 8,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 10,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Голосовуха — естественный быстрый рефлекс и много комичных неправильных ответов; обычное действие в чате."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Что отправляет друг, если зажал микрофон в чате?",
+    "actualPayload": [
+      "Что отправляет друг, если зажал микрофон в чате?",
+      "Голосовое сообщение, голосовуха"
+    ],
+    "mean10": 8.8,
+    "sampleIndex": 101
+  },
+  {
+    "id": "constructor:b10-wr-016",
+    "promptDigest": "573358b515a6021e52269c2154f30b5691b1df65d4a28d082382200f1407be38",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "memes",
+        "newYear"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "pass",
+    "reason": "Шоколадный Дед Мороз на батарее очевидно растает, для обратного блица это сильный простой рефлекс, креативный сезонный образ, не факт о тренде.",
+    "hardFailures": [],
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "reaction": 9,
+      "category": 9,
+      "mechanic": 10,
+      "relevance": 9,
+      "discussion": 8,
+      "naturalness": 9,
+      "replay": 8
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Шоколадный Дед Мороз на батарее очевидно растает, для обратного блица это сильный простой рефлекс, креативный сезонный образ, не факт о тренде."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Фольговый Дед Мороз оказался шоколадным. Что с ним будет на батарее?",
+    "actualPayload": {
+      "id": "b10-wr-016",
+      "game": "wrong",
+      "prompt": "Фольговый Дед Мороз оказался шоколадным. Что с ним будет на батарее?",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Растает"
+    },
+    "mean10": 8.9,
+    "sampleIndex": 102
+  },
+  {
+    "id": "constructor:b11-wr-016",
+    "promptDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "adult": false,
+      "topics": [
+        "betrayal",
+        "ethics"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Предатель, перебежчик или изменник — несколько честных верных слов, в обратном блице судья рискует засчитать одно как неправильное.",
+    "hardFailures": [
+      "unfair-answer"
+    ],
+    "scores10": {
+      "originality": 6,
+      "humor": 5,
+      "clarity": 9,
+      "reaction": 6,
+      "category": 8,
+      "mechanic": 6,
+      "relevance": 8,
+      "discussion": 6,
+      "naturalness": 9,
+      "replay": 6
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Предатель, перебежчик или изменник — несколько честных верных слов, в обратном блице судья рискует засчитать одно как неправильное."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+    "actualPayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Предатель"
+    },
+    "mean10": 6.9,
+    "sampleIndex": 103
+  },
+  {
+    "id": "constructor:b11-wr-025",
+    "promptDigest": "4eb7db7ba1361c97868a2c26f33e5b7eaa2cf21a429ba15b44ba89070b8bec76",
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ]
+    },
+    "author": "existing TUSNYA source bank (not this reviewer)",
+    "reviewer": "catalog-independent-v37-b",
+    "reviewedAt": "2026-12-25",
+    "decision": "revise",
+    "reason": "Бармен — нормальный обратный вопрос, но обычная профессия не соответствует взрослой интенсивности 5 и недостаточно смешна.",
+    "hardFailures": [
+      "theme-mismatch"
+    ],
+    "scores10": {
+      "originality": 5,
+      "humor": 5,
+      "clarity": 9,
+      "reaction": 5,
+      "category": 6,
+      "mechanic": 9,
+      "relevance": 8,
+      "discussion": 5,
+      "naturalness": 9,
+      "replay": 5
+    },
+    "claimsCurrentMeme": false,
+    "readability": {
+      "oneRead": true,
+      "reason": "Бармен — нормальный обратный вопрос, но обычная профессия не соответствует взрослой интенсивности 5 и недостаточно смешна."
+    },
+    "semanticDuplicateIds": [],
+    "actualPrompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+    "actualPayload": {
+      "id": "b11-wr-025",
+      "game": "wrong",
+      "prompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Бармен"
+    },
+    "mean10": 6.6,
+    "sampleIndex": 104
+  }
+]
