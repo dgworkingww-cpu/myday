@@ -2,3 +2,9 @@
 
 /* Ready profiles: clear count, large touch targets; no new motion requirement. */
 .tc-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tc .tc-profile{display:grid;align-content:start;text-align:left;gap:4px;padding:10px;min-height:84px;overflow-wrap:anywhere;white-space:normal}.tc-profile strong{font-size:14px}.tc-profile small{font-size:11px;line-height:1.28;color:#e4bfb0}.tc-profile>span{font-size:11px;font-weight:800;color:#ffd2aa;margin-top:3px}.tc-profile[aria-pressed=true] small,.tc-profile[aria-pressed=true]>span{color:#50251f}.tc-profile:last-child:nth-child(odd){grid-column:1/-1}.tc-preview{display:grid;gap:5px;border-top:1px solid #f4cba52c;padding-top:10px;min-width:0}.tc-preview p{font-size:13px;overflow-wrap:anywhere}.tc .tc-fit-start{min-height:48px;color:#ffdcba;border-color:#ffc39c88;font-size:14px}.tc-profile:disabled{opacity:.55}
+
+/* Navigate the existing long constructor without copying settings or consent. */
+.tc-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tc .tc-jump{min-height:44px;font-size:12px;color:#ffdcba;background:#38202b;border-color:#ffc39c66}
+.tc .tc-consent-jump{background:#713543;border-color:#ffc19299}
+.tc [tabindex="-1"]:focus-visible{outline:2px solid #ffd1a5;outline-offset:3px;border-radius:4px}

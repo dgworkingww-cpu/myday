@@ -19,14 +19,17 @@ export function TeamCompany({names,onChange,count,min=2}:{names:string[];onChang
  </details>;
 }
 export default function CompanyPanel(){
- const [saved,setSaved]=useState(readCompany),[names,setNames]=useState(()=>rosterForGame(2,3)),[open,setOpen]=useState(false);
+ const [saved,setSaved]=useState(readCompany),[names,setNames]=useState(()=>rosterForGame(2,3)),[open,setOpen]=useState(false),[confirmForget,setConfirmForget]=useState(false);
+ const close=()=>{setOpen(false);setConfirmForget(false);};
+ const freshNames=()=>["Игрок 1","Игрок 2","Игрок 3"];
  const valid=normalizeCompany(names);
  return <section className="company-panel" aria-label="Моя компания">
-  <button type="button" className="company-heading" aria-expanded={open} onClick={()=>{if(!open)setNames(saved?[...saved]:rosterForGame(2,3));setOpen(!open);}}><Users size={23}/><span><strong>Моя компания</strong><small>{saved?saved.join(" · "):"Добавь игроков один раз для всех игр"}</small></span><ChevronDown size={19}/></button>
-  {open&&<div className="company-body"><p>Состав запоминается на этом устройстве. Онлайн-комнаты и сохранённые партии не меняются.</p><CompanyNames names={names} onChange={setNames}/>
+  <button type="button" className="company-heading" aria-expanded={open} onClick={()=>{if(open){close();return;}const actual=readCompany();setSaved(actual);setNames(actual?[...actual]:freshNames());setOpen(true);}}><Users size={23}/><span><strong>Моя компания</strong><small>{saved?saved.join(" · "):"Добавь игроков один раз для всех игр"}</small></span><ChevronDown size={19}/></button>
+  {open&&<div className="company-body"><p>Состав запоминается после нажатия «Сохранить компанию». Онлайн-комнаты и сохранённые партии не меняются.</p><CompanyNames names={names} onChange={setNames}/>
    {!valid&&<p role="status">Введите разные непустые имена.</p>}
-   <button type="button" className="company-save" disabled={!valid} onClick={()=>{if(valid&&saveCompany(valid)){setSaved(valid);setOpen(false);}}}><Check size={18}/>Сохранить компанию</button>
-   {saved&&<button type="button" className="company-action" onClick={()=>{clearCompany();setSaved(null);setNames(rosterForGame(2,3));}}>Новая компания</button>}
+   <button type="button" className="company-save" disabled={!valid} onClick={()=>{if(valid&&saveCompany(valid)){setSaved(valid);close();}}}><Check size={18}/>Сохранить компанию</button>
+   {saved&&<><button type="button" className="company-action" onClick={()=>{setNames(freshNames());setConfirmForget(false);}}>Новая компания</button><button type="button" className="company-action" onClick={()=>setConfirmForget(true)}>Удалить сохранённый состав</button>{confirmForget&&<div className="company-forget" role="group" aria-label="Подтверждение удаления"><p>Удалить имена с этого устройства? Сохранённые партии и комнаты не изменятся.</p><button type="button" className="company-action" onClick={()=>{clearCompany();setSaved(null);setNames(freshNames());setConfirmForget(false);}}>Да, удалить имена</button><button type="button" className="company-action" onClick={()=>setConfirmForget(false)}>Не удалять</button></div>}</>}
+   <button type="button" className="company-action" onClick={close}>Отмена</button>
   </div>}
  </section>;
 }

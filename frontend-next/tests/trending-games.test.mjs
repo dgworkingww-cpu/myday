@@ -1,4 +1,5 @@
-import {reviewLatestStock} from "../src/games/editorial-stock-v49.ts";
+import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
+import {reviewLatestStock as reviewPriorStock} from "../src/games/editorial-stock-v49.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -49,3 +50,5 @@ test("edited drawing cards describe short visible scenes, wrong-answer anchors a
  assert.ok(phoneGroups.memes.some(p=>p.includes("Пухосос")));
  assert.ok(wrongGroups.memes.some(([p])=>p.includes("6–7")));
 });
+
+function reviewLatestStock(g,m,c){return reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c));}

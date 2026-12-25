@@ -1,3 +1,4 @@
+import {reviewOrdinaryV39} from "./editorial-ordinary-v39.ts";
 import {reviewLatestStock} from "./editorial-stock-v46.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";
@@ -40,10 +41,10 @@ export function trendingDeck<T>(bank:Record<MoodGroup,readonly T[]>,mood:Trendin
  const game=bank===imposterGroups?"imposter":bank===phoneGroups?"phone":bank===wrongGroups?"wrong":"";
  if(mood==="holiday"){
  const seasonal=bank===imposterGroups?holidayDecks.imposter:bank===phoneGroups?holidayDecks.phone:bank===wrongGroups?holidayDecks.wrong:bank.party;
- return shuffled(reviewLatestStock(game,mood,reviewRemainingStock(game,seasonal as readonly T[])),random);
+ return shuffled(reviewOrdinaryV39(game,mood,reviewLatestStock(game,mood,reviewRemainingStock(game,seasonal as readonly T[]))),random);
  }
  // Mix intentionally does not opt users into adult content.
- return shuffled(reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood])),random);
+ return shuffled(reviewOrdinaryV39(game,mood,reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood]))),random);
 }
 export function dealImposter(pair:ImposterPair,players:number,random=Math.random){
  const count=Math.max(3,Math.min(10,Math.floor(players)));

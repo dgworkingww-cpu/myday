@@ -279,12 +279,8 @@
 .tusnya-home .tusnya-tile-content p{color:#ebcfc4;font-size:12px;line-height:1.45;margin:0;overflow-wrap:break-word}
 .tusnya-home .tusnya-game-tile .tusnya-local{gap:5px;min-height:25px;margin-top:auto;padding-top:7px;color:#d7ad9c;font-size:10px;line-height:1.35;align-items:flex-start}
 .tusnya-home .tusnya-local svg{width:13px;height:13px;margin-top:1px;flex:none}
-/* An editorial wide-card composition for the featured novelty and the final guessing game. */
-@media(max-width:579px){
- .tusnya-home [data-category=new] .tusnya-game-tile:first-child,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child{grid-column:1/-1;display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch;gap:0}
- .tusnya-home [data-category=new] .tusnya-game-tile:first-child .tusnya-tile-cover,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child .tusnya-tile-cover{height:100%;min-height:140px;aspect-ratio:1;align-self:stretch;border-bottom:0;border-right:1px solid #ffbd951d}
- .tusnya-home [data-category=new] .tusnya-game-tile:first-child .tusnya-tile-content,.tusnya-home [data-category=guess] .tusnya-game-tile:last-child .tusnya-tile-content{justify-content:center;padding:13px 14px}
-}
+/* The unified catalog wraps each game in a grid cell. Keep a single vertical
+   card layout for filtered categories, including a one-result search. */
 @media(min-width:580px){
  .tusnya-home .tusnya-hero{gap:28px;padding-inline:6px}
  .tusnya-home .tusnya-feature{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 24px;padding:23px}

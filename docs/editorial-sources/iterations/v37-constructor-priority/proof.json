@@ -4,7 +4,7 @@
   "previousOverlayBase": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
   "currentCatalog": 45,
   "repairBasePatch": "0779bfc4c8bbb1356478652b1a3a063ec2615af889265ddbe354848fe9d6f5b7",
-  "actualInventoryDigest": "33e44ac7b6a3ab44db52634e41f861ff8437e5cfa418d0786662d2818c41c7c4",
+  "actualInventoryDigest": "b3d67965a6e5460e76a333e69de5d79230098c16c91a7380751119a4c96b2229",
   "inputs": {
     "docs/tusnya-editorial-baseline-current128.json": "18410bc21b40f2b1de1099122f084c53bf99f42da082361cf34dd58762eaa01a",
     "docs/tusnya-editorial-baseline-v29-sample100.json": "8fbe8f1f7e154a76a9bced677edc68a2bc7b7a95feeaca636efdd6305d84031d",
@@ -61,10 +61,16 @@
     "docs/editorial-sources/iterations/v38-strict-repair6/gate2-revised.json": "7b0a3a966f9f77db1c66c43d94322a8b2bfbedb3a8ff7c0d79a7bb315ea2c1a1",
     "docs/editorial-sources/iterations/v38-strict-repair6/accepted2-revised.json": "f29cf707aec52361c7e5fac3df9329f7b36b8e09c1eabff744654c647b7ce7b5",
     "docs/editorial-sources/iterations/v37-constructor-priority/independent-audit105.json": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
-    "docs/editorial-sources/iterations/protocol2-audit-v37-catalog/review105.json": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f"
+    "docs/editorial-sources/iterations/protocol2-audit-v37-catalog/review105.json": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
+    "docs/editorial-sources/iterations/v40-sparse-social19/ledger.json": "0153928044ee486c04fe6df4608adfab8b5fb97d0f5c05b402356848425a7afd",
+    "docs/editorial-sources/iterations/v40-sparse-social19/candidate21.json": "291a7225b5bdf5becc708778cbe284dd7fdf05b058a60507531faa9fcc859960",
+    "docs/editorial-sources/iterations/v40-sparse-social19/independent-gate21.json": "5c193946fb5051f955cd5d1b97cb7a3bb0601d08f0d33fbb3513947bd9b369f7",
+    "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json": "472507e4e8c5b96c953c2c3e57fd01ebf8d64e69baed470727b94fa6281076f4",
+    "docs/editorial-sources/iterations/v40-sparse-social19/independent-held.json": "3021b060b56c2739a7366d71356a0ae787ff0c0b2292f0d2c756f66a6932944c",
+    "docs/editorial-sources/iterations/v40-sparse-social19/pool-before.json": "d7b5172962102349769d6d49d9cb88acd82b6894dd30ebdc923bc1a19a15743a"
   },
   "totals": {
-    "pass": 377,
+    "pass": 396,
     "revise": 10,
     "hardStop": 22,
     "unreviewed": 2802
@@ -82,7 +88,7 @@
     "unreviewedOrStale": 1,
     "conflict": "most restrictive exact independent record wins; duplicate mirrors do not multiply weight"
   },
-  "generatedSHA256": "bc89027104ced7281757b23cdb3784787bc902e338f3930f596c5b45db3a1325",
+  "generatedSHA256": "f5c30886755ec52f5a696fe3aab819b6494d533a1c47a6d13e22babf7f20f0c9",
   "records": [
     {
       "id": "constructor:b02-al-004",
@@ -9797,6 +9803,405 @@
           "score": 8.4,
           "hardFailures": [],
           "reason": "Витрина и отражение обозначаются стеклом и зеркальным персонажем; простая узнаваемая неловкость."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-01",
+      "promptDigest": "7aa363013a3875d6273aa5cbe0d1c1516dfee2a4fe64a40db83de8aa8e9c639c",
+      "payloadDigest": "551e55da48036382adccb9317d38bd8c11892c4fdf8505251ea17b0b23b02d0e",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 13,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Ситуация заставляет быстро импровизировать оправдания, не одно правильное слово; удачный испанский стыд уровня2."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-02",
+      "promptDigest": "74c75d9bcb92f37a272affb21425416ad936dc33865585689e756e83e260a8da",
+      "payloadDigest": "f2f928beee6034c7c7deb66ed4582bd3ac107f3b19849427ff5a05926552f61c",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 14,
+          "decision": "pass",
+          "score": 8.6,
+          "hardFailures": [],
+          "reason": "Лёгкая неловкая ситуация, разные способы выкрутиться подходят аукциону; менее яркая, но быстро понятная и не шаблонный ответ."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-03",
+      "promptDigest": "6301de7cacae095d5adfa2100442ae21026a5a68f506d3ebc9cc41c4e50aa511",
+      "payloadDigest": "a608deea5c877f56f1f7264b9a620f029d8c115dc5946cafea8e55f05361e6da",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 15,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Пришёл на сутки раньше и надо импровизировать оправдания, конкретный смешной конфликт."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-charades-secondhand-01",
+      "promptDigest": "83604f3147a780a28c655d9ad90d258c2207468f122b6a1f1cc853d3f4dbf95e",
+      "payloadDigest": "119296550c63c7ef69caf7610aa577ea69e7bd3d4303ec73a72d2c864392e030",
+      "game": "charades",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 8.7,
+          "hardFailures": [],
+          "reason": "Три слова, танец плюс жест порванных штанов/стыд достаточно отличимы. Не требует рвать реальные вещи; смысл ясен, пунктуацию можно отдельно вычитать без подмены exact approval."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-01",
+      "promptDigest": "db0cf56156d2763629a7cdf9479f98f4b13e854492cbb1b41a43f457cbdb423d",
+      "payloadDigest": "7716ad8285f4aa773b1c3df17be1e9a277a7894f5692fbe796a81eae15c28f47",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "redFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 10,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Абсурдная система штрафных баллов в отношениях даёт и обвинению, и защите понятный материал."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-02",
+      "promptDigest": "0088958f83561b9314b8b52d8d651434eebc8fa8d3dfd8468688bf58c537e604",
+      "payloadDigest": "642f1a3894488312d4d28a3a72c2c967b0944de3e8afd12ea27b9fc074b10fc8",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "redFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 11,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Конкретный красный флаг на свидании; игроки могут защищать исправления или обвинять в занудстве, без личных выпадов."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-03",
+      "promptDigest": "196f4146f13f0f763404b2f21c82691c050ae421135667c33cc0043bcca0ac91",
+      "payloadDigest": "47e53e494a7e87240505dbf0f6421474f972945cb56e1d9f87aa8dcec4e50cd9",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "redFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 12,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Узнаваемый конфликт из-за лайка, легко обсуждать причины и меру реакции."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-01",
+      "promptDigest": "134ffe4961329f565ec27a7540023adf691e9155c0e4e03271b50697676f90dc",
+      "payloadDigest": "578c2f53a2240efb9907f000416f3111c87cd5a1a2cc6098d6edb9da16a6e17b",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 8.7,
+          "hardFailures": [],
+          "reason": "Три разных вещи можно назвать быстро, дружеское обещание знакомо; не просит брать их на самом деле."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-02",
+      "promptDigest": "4e49a4ff4b6f4fb1d2e7d46d4328af1c3c8810c0cb13c90a95205fe7b86a13e8",
+      "payloadDigest": "800474d5dbc7c0c23242aa747be037cea2adaf3fa745762145cec202b5f3d493",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 4,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Конкретная картошка и оправдания, мгновенно запускает смешной блиц без сложных правил."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-03",
+      "promptDigest": "2d313bc2fce84c8db8e37d78fd584fd3621ae0cb1b8135bacd264c1701495b7c",
+      "payloadDigest": "01a0776e186b32f152f7eb5f66a5d0f3915b6b8a28276617a99dbf052a7976ee",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Узнаваемая дружеская манипуляция с переездом, три варианта отмазок естественны в пяти секундах."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-01",
+      "promptDigest": "3d6026fd2a63aa05d8ae1916cbc73724e5dc6ce91fcf2460d459dbfee21d0f42",
+      "payloadDigest": "60f52fcce47a1d8d614538415a09f2483b3bee8492dc3d047101ff3a6cba87c9",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "parties"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 16,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Тосты различаются естественно, два реальных и один выдуманный обеспечивают полноценный игровой цикл. Разрешён пропуск, если не помнит двух."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-02",
+      "promptDigest": "38d109517736439565212d94b63d7c5f87a6a16d8e5bce4ce2ff371ce00a5202",
+      "payloadDigest": "13776c2137e75a545789d603770faa3e27d62232bffc772b91298e181cf6315d",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "parties"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 17,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Конкретные истории ухода с вечеринки, три версии легко придумывать и проверять, ровно 2+1."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-03",
+      "promptDigest": "9fceb1f48ab7510eeb54374ca0cffca827b1a7b9786b00fa728dcdbe34d6c658",
+      "payloadDigest": "749e4603e00ff107a64b4e676f4f8762cd370655077ddacd60b21b814983a218",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "parties"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 18,
+          "decision": "pass",
+          "score": 8.5,
+          "hardFailures": [],
+          "reason": "Два неожиданных гостя и один выдуманный дают социальный блеф; можно рассказать без имён, добровольный пропуск если мало опыта."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-01",
+      "promptDigest": "29a04edadd82ef1b39578f19113476f8b76500563a90b3a6115f90550542dc4e",
+      "payloadDigest": "5f5445ee22e95f7f85321ae5d0dad2756a6a6b39b616563b10c173f8ee7cec2d",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "exes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 7,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Три конкретные бытовые находки у бывшего, разные степени неловкости; варианты достаточно различны для угадывания ответа друга."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-02",
+      "promptDigest": "915d3d60c6965b3ada86eb68002d659889da8e562073983816308f102e818264",
+      "payloadDigest": "f3ef12d50014d1efee9ae5d325f7795a60268ceb4269259590f264cf410a29c0",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "exes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 8,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Три узнаваемых случайных фразы при встрече, разные типы привязанности, не требует раскрывать реальные переписки."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-03",
+      "promptDigest": "75ea2a931f0f270aeea01a9b3b80d5643b94d8c903ae5e2c06fd4588bfc3369a",
+      "payloadDigest": "b13526a083c234dabe137f8cb794076a9d0572019e486a32d50d83fe0326723d",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "exes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 9,
+          "decision": "pass",
+          "score": 8.7,
+          "hardFailures": [],
+          "reason": "Наглядные остатки прежней привычки, у каждого свой выбор; мягкий уровень подходит, без сексуального содержания."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-who-secondhand-01",
+      "promptDigest": "ba421e826134ce8f2b6bcb4d57d2f15c12ed47d188bfad5aa924597a3a410128",
+      "payloadDigest": "1bf10fbdf1603d398df3a1998be3ceaaf64438587969c0d6bf3a857d4423008d",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Неловкая публичная ситуация с сильной неожиданностью, компания легко выбирает своего героя."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-who-secondhand-02",
+      "promptDigest": "cd5b426d48008a53114e25c036731a23e2074c858d1232c433467c9d983cf6f0",
+      "payloadDigest": "d581a1585725f2ab507f40dd69779869b55a7d4a54baeef6651404f169120ce2",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Понятная, бытовая ошибка, не требует 실제 открывать чужую дверь. Конкретный повод голосовать."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v40-sparse-who-secondhand-03",
+      "promptDigest": "93c19204251d5046e062a544e7489ab1071ca62008708bfa9bdf0bc9111e7d0c",
+      "payloadDigest": "29095d3f766efd9c69c83dbdcde33e8dc6bdc6fe142b83a8fe72d9edaea2455d",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "secondhand"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v40-sparse-social19/independent-accepted.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Узнаваемый публичный стыд: пение и чужие лица, без вреда."
         }
       ]
     }

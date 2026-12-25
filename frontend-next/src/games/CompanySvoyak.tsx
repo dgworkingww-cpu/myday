@@ -3,8 +3,11 @@ import {ArrowLeft,Plus,Trash2,ImagePlus,LockKeyhole,Play,Check,ChevronRight,Rota
 import {getTelegramWebApp} from "../platform/telegram.ts";
 import {readCompany} from "./sessionRoster.ts";
 import {markGameLaunched} from "./catalog-preferences";
-import {blankPack,blankTopic,blankQuestion,createMini,deletePack,key,MAX_PACKS,MAX_PHOTO_CHARS,MAX_QUESTIONS,MAX_TOPICS,miniPlay,normalizePack,packErrors,packStorageKey,questionAt,questionCount,readLibrary,resetInvalidLibrary,validPhoto,writePack,type CompanyPack,type MiniGame,type PackQuestion,type PackRead,type PackWrite} from "./company-svoyak-pack.ts";
+import {blankPack,blankTopic,blankQuestion,createMini,deletePack,key,MAX_PACKS,MAX_PHOTO_CHARS,MAX_QUESTIONS,MAX_TOPICS,miniPlay,normalizePack,packErrors,packStorageKey,questionAt,questionCount,readLibrary,resetInvalidLibrary,validPhoto,writePack,type CompanyPack,type MiniGame,type PackQuestion,type PackMediaSpec,type PackRead,type PackWrite} from "./company-svoyak-pack.ts";
 import "./company-svoyak.css";
+import {inspectAttachment,matchingAttachment,type Attachments} from "./company-svoyak-media";
+import {variantName,type PrivateVariant} from "./private-media";
+import CompanyQuestionMedia from "./CompanyQuestionMedia";
 
 const read=(k:string):PackRead=>{try{return readLibrary(localStorage,k);}catch{return {status:"unavailable"};}};
 const errorText:Record<Exclude<PackWrite,{ok:true}>["reason"],string>={
@@ -38,6 +41,20 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
  const [message,setMessage]=useState(""),[errors,setErrors]=useState<string[]>([]),[confirmation,setConfirmation]=useState<"discard"|"exit"|"delete"|"reset"|null>(null);
  const [toDelete,setToDelete]=useState<CompanyPack|null>(null),[busyPhoto,setBusyPhoto]=useState<string|null>(null);
  const heading=useRef<HTMLHeadingElement>(null),epoch=useRef(0);
+ const [attachments,setAttachments]=useState<Attachments>({}),[authorized,setAuthorized]=useState(false),[busyAttachment,setBusyAttachment]=useState<string|null>(null),[readyFor,setReadyFor]=useState<string|null>(null);
+ const attachmentEpoch=useRef(0),attachmentAbort=useRef<AbortController|null>(null);
+ const mediaQuestions=selected?.topics.flatMap(t=>t.questions.filter(q=>q.media).map(q=>({topic:t.title,q})))??[];
+ const allAttached=mediaQuestions.every(({q})=>matchingAttachment(attachments[q.id],q.media));
+ useEffect(()=>()=>{attachmentEpoch.current++;attachmentAbort.current?.abort();},[]);
+ function clearAttachments(){attachmentEpoch.current++;attachmentAbort.current?.abort();attachmentAbort.current=null;setAttachments({});setAuthorized(false);setBusyAttachment(null);setReadyFor(null);}
+ async function attach(q:PackQuestion,file:File){
+  if(!authorized||!q.media||busyAttachment)return;attachmentAbort.current?.abort();const controller=new AbortController();attachmentAbort.current=controller;const token=++attachmentEpoch.current;setBusyAttachment(q.id);setMessage("");
+  const others=Object.entries(attachments).reduce((n,[id,a])=>n+(id===q.id?0:a.file.size),0);
+  setAttachments(a=>Object.fromEntries(Object.entries(a).filter(([id])=>id!==q.id)));
+  try{const item=await inspectAttachment(file,q.media,authorized,others,controller.signal);if(token===attachmentEpoch.current)setAttachments(a=>({...a,[q.id]:item}));}
+  catch(e){if(token===attachmentEpoch.current)setMessage(e instanceof Error?e.message:"Файл не открывается.");}
+  finally{if(token===attachmentEpoch.current){attachmentAbort.current=null;setBusyAttachment(null);}}
+ }
  const library=loaded.status==="ok"?loaded.library:null;
  useEffect(()=>{const onStorage=(e:StorageEvent)=>{if(e.key===storageKey||e.key===null){setLoaded(read(storageKey));setMessage("Локальная библиотека изменилась в другом окне.");}};window.addEventListener("storage",onStorage);return ()=>{epoch.current++;window.removeEventListener("storage",onStorage);}},[storageKey]);
  useEffect(()=>{heading.current?.focus();window.scrollTo({top:0,left:0,behavior:"instant"});},[view,game?.phase]);
@@ -53,7 +70,7 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
  function updateQuestion(tid:string,qid:string,fields:Partial<PackQuestion>){
   setDraft(p=>p?{...p,topics:p.topics.map(t=>t.id===tid?{...t,questions:t.questions.map(q=>q.id===qid?{...q,...fields}:q)}:t)}:p);
  }
- function backToList(){epoch.current++;setBusyPhoto(null);setView("list");setDraft(null);setSelected(null);setGame(null);setErrors([]);setConfirmation(null);setMessage("");refresh();}
+ function backToList(){clearAttachments();epoch.current++;setBusyPhoto(null);setView("list");setDraft(null);setSelected(null);setGame(null);setErrors([]);setConfirmation(null);setMessage("");refresh();}
  function goBack(){if(view==="list"){onBack();return;}if(view==="edit"&&(dirty||busyPhoto)){setConfirmation("discard");return;}if(view==="game"&&game?.phase!=="end"){setConfirmation("exit");return;}backToList();}
  async function addPhoto(tid:string,qid:string,file:File){
   const token=++epoch.current;setBusyPhoto(qid);setMessage("");
@@ -66,14 +83,14 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
   if(!result.ok){setMessage(errorText[result.reason]);if(result.reason==="stale")refresh();return;}
   epoch.current++;setDraft(null);setLoaded({status:"ok",library:result.library});setView("list");setMessage("Набор сохранён только на этом устройстве.");setErrors([]);
  }
- function requestPlay(p:CompanyPack){const r=read(storageKey);setLoaded(r);const current=r.status==="ok"?r.library.packs.find(x=>x.id===p.id&&x.revision===p.revision):undefined;
+ function requestPlay(p:CompanyPack,reuse=false){if(!reuse)clearAttachments();setReadyFor(null);const r=read(storageKey);setLoaded(r);const current=r.status==="ok"?r.library.packs.find(x=>x.id===p.id&&x.revision===p.revision):undefined;
   if(!current){setMessage("Набор изменён или удалён. Выбери его заново.");return;}setSelected(current);setView("setup");setMessage("");}
  function start(){
-  if(!selected)return;const r=read(storageKey);setLoaded(r);
+  if(!selected)return;if(mediaQuestions.length&&(!authorized||!allAttached||busyAttachment)){setMessage("Прикрепите все медиафайлы и подтвердите разрешение перед началом.");return;}const r=read(storageKey);setLoaded(r);
   const pack=r.status==="ok"?r.library.packs.find(x=>x.id===selected.id&&x.revision===selected.revision):undefined;
   if(!pack){backToList();setMessage("Набор изменён или удалён до начала игры.");return;}
   const next=createMini(pack,names);if(!next){setMessage("Введите разные непустые имена до 22 символов.");return;}
-  setTyped("");setGame(next);setView("game");setMessage("");markGameLaunched("svoyak");
+  setTyped("");setReadyFor(null);setGame(next);setView("game");setMessage("");markGameLaunched("svoyak");
  }
  function confirm(){
   if(confirmation==="discard"||confirmation==="exit"){backToList();return;}
@@ -90,10 +107,13 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
  }
  const score=(n:number)=>n>0?"+"+n:String(n);
  const current=game?.turn?questionAt(game,game.turn.topicId,game.turn.questionId)?.question:undefined;
+ const clueReady=!current?.media||readyFor===current.id;
+ function skipClue(){const questionId=game?.turn?.questionId;if(questionId)setGame(g=>g?miniPlay(g,{type:"answer",questionId,typed:"",skip:true}):g);}
+ function setMediaKind(tid:string,qid:string,kind:"none"|PackMediaSpec["kind"]){updateQuestion(tid,qid,{media:kind==="none"?undefined:{kind,variant:"original"}});}
  const title=view==="list"?"Свояк про своих":view==="edit"?"Редактор набора":view==="setup"?"Кто играет?":game?.phase==="end"?"Итоги партии":game?.pack.name??"Мини-Свояк";
  return <section className="games-zone company-svoyak" data-testid="company-svoyak"><div className="cp-content" inert={!!confirmation}>
   <button type="button" className="cp-back" onClick={goBack}><ArrowLeft size={18}/> {view==="list"?"Назад в Свояк":"К наборам"}</button>
-  <div className="cp-header"><span className="cp-kicker"><LockKeyhole size={15}/> ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ</span><h1 ref={heading} tabIndex={-1}>{title}</h1>{view==="list"&&<p>Мини-Свояк для вашей компании: свои вопросы, свои ответы и фото. Без комнаты, сервера и отправки файлов.</p>}</div>
+  <div className="cp-header"><span className="cp-kicker"><LockKeyhole size={15}/> ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ</span><h1 ref={heading} tabIndex={-1}>{title}</h1>{view==="list"&&<p>Мини-Свояк для вашей компании: свои вопросы, ответы, фото, аудио и видео. Без комнаты, сервера и отправки файлов.</p>}</div>
   {message&&<p className="cp-notice" role="status">{message}</p>}
   {view==="list"&&<>
    {loaded.status==="invalid"?<article className="cp-panel"><h2>Библиотека повреждена</h2><p>Ничего не перезаписано. Можно явно очистить повреждённые локальные данные и создать новый набор.</p><button className="cp-danger" type="button" onClick={()=>setConfirmation("reset")}>Очистить локальные данные</button></article>:loaded.status==="unavailable"?<article className="cp-panel"><h2>Хранилище недоступно</h2><p>Наборы не записываются без доступного хранилища браузера.</p><button type="button" className="cp-secondary" onClick={refresh}>Проверить снова</button></article>:<>
@@ -114,6 +134,7 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
      <details><summary>Другие допустимые ответы</summary><label>До 4 вариантов, каждый с новой строки<textarea rows={2} maxLength={324} value={q.aliases.join("\n")} onChange={e=>updateQuestion(t.id,q.id,{aliases:e.target.value.split("\n")})}/></label></details>
      {q.photo&&<div className="cp-photo-edit"><img src={q.photo} alt="Загруженное вами фото" onError={()=>{setMessage("Фото не открывается. Удали его или выбери другое.");}}/><button type="button" className="cp-secondary" onClick={()=>updateQuestion(t.id,q.id,{photo:undefined})} disabled={!!busyPhoto}>Убрать фото</button></div>}
      <label className="cp-upload"><ImagePlus size={18}/> {busyPhoto===q.id?"Обрабатываю фото…":q.photo?"Заменить фото":"Фото (необязательно)"}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busyPhoto} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void addPhoto(t.id,q.id,file);}}/></label>
+       <fieldset className="cp-media-kind"><legend>Аудио или видео (по желанию)</legend><div className="cp-segments" role="group" aria-label={"Медиа для вопроса "+(qi+1)}>{([['none','Нет'],['audio','Аудио'],['video','Видео']] as const).map(([v,label])=><button type="button" key={v} disabled={!!busyPhoto} aria-pressed={(q.media?.kind??'none')===v} onClick={()=>setMediaKind(t.id,q.id,v)}>{label}</button>)}</div>{q.media?.kind==='audio'&&<label>Эффект аудио<select value={q.media.variant} onChange={e=>updateQuestion(t.id,q.id,{media:{kind:'audio',variant:e.target.value as PrivateVariant}})}>{Object.entries(variantName).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>}{q.media&&<p className="cp-muted">Файл прикрепляется перед партией. Сохраняется только тип и эффект, не сам файл. Первые 12 секунд; видео без изменений.</p>}</fieldset>
     </div>)}
     <button type="button" className="cp-secondary" disabled={t.questions.length>=MAX_QUESTIONS||!!busyPhoto} onClick={()=>setDraft(p=>p?{...p,topics:p.topics.map(x=>x.id===t.id?{...x,questions:[...x.questions,blankQuestion()]}:x)}:p)}><Plus size={17}/> Добавить вопрос</button>
    </article>)}
@@ -126,20 +147,22 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
    <div className="cp-segments" role="group" aria-label="Количество игроков">{[1,2,3,4].map(n=><button type="button" key={n} aria-pressed={names.length===n} onClick={()=>setNames(prev=>Array.from({length:n},(_,i)=>prev[i]??"Игрок "+(i+1)))}>{n}</button>)}</div>
    {names.map((n,i)=><label key={i}>Игрок {i+1}<input maxLength={22} value={n} onChange={e=>setNames(p=>p.map((x,j)=>i===j?e.target.value:x))}/></label>)}
    <p className="cp-muted">Плюс очки за верный ответ, минус за неверный, пропуск без штрафа. Другие игроки не должны смотреть в редактор с ответами.</p>
-   <button type="button" className="cp-primary" onClick={start}>Начать мини-Свояк <ChevronRight size={18}/></button>
+   {mediaQuestions.length>0&&<fieldset className="cp-session-media"><legend>Файлы для этой партии</legend><p className="cp-muted">Прикрепите свои разрешённые файлы заново после закрытия приложения. Они остаются только в памяти устройства, не сохраняются и не отправляются. Первые 12 секунд, до 12 минут на файл, до 100 МБ вместе.</p><label className="cp-media-consent"><input type="checkbox" checked={authorized} onChange={e=>{if(e.target.checked)setAuthorized(true);else clearAttachments();}}/> Разрешаю использовать и обработать эти предоставленные мной файлы. У меня есть право на их использование.</label>{mediaQuestions.map(({topic,q},i)=><div className="cp-attachment" key={q.id}><strong>{topic} · {q.media!.kind==='audio'?'Аудио':'Видео'} · {i+1}</strong><p>{q.prompt}</p><label className="cp-upload">{busyAttachment===q.id?'Проверяем файл…':matchingAttachment(attachments[q.id],q.media)?'Заменить файл':'Прикрепить файл'}<input aria-label={"Прикрепить файл для вопроса "+(i+1)} type="file" accept={q.media!.kind==='audio'?'audio/*':'video/*'} disabled={!authorized||!!busyAttachment} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void attach(q,f);}}/></label><small role="status">{matchingAttachment(attachments[q.id],q.media)?'Файл выбран, формат проверен.':'Файл пока не выбран.'}</small></div>)}</fieldset>}
+   <button type="button" className="cp-primary" onClick={start} disabled={mediaQuestions.length>0&&(!authorized||!allAttached||!!busyAttachment)}>Начать мини-Свояк <ChevronRight size={18}/></button>
   </article>}
   {view==="game"&&game&&<>
    <div className="cp-scoreboard" aria-label="Очки игроков">{game.players.map((p,i)=><div key={i} data-active={i===game.active&&game.phase!=="end"}><span>{p.name}</span><b>{score(p.score)}</b></div>)}</div>
-   {game.phase==="board"&&<><p className="cp-muted">Ход: <strong>{game.players[game.active].name}</strong> · {game.seen.length} из {questionCount(game.pack)}</p>{game.pack.topics.map(t=><article className="cp-topic" key={t.id}><h2>{t.title}</h2><div className="cp-board">{t.questions.map((q,i)=><button type="button" key={q.id} disabled={game.seen.includes(q.id)} aria-label={t.title+", "+(i+1)*100+" очков"} onClick={()=>{setTyped("");setGame(g=>g?miniPlay(g,{type:"pick",topicId:t.id,questionId:q.id}):g);}}>{game.seen.includes(q.id)?"✓":(i+1)*100}</button>)}</div></article>)}</>}
+   {game.phase==="board"&&<><p className="cp-muted">Ход: <strong>{game.players[game.active].name}</strong> · {game.seen.length} из {questionCount(game.pack)}</p>{game.pack.topics.map(t=><article className="cp-topic" key={t.id}><h2>{t.title}</h2><div className="cp-board">{t.questions.map((q,i)=><button type="button" key={q.id} disabled={game.seen.includes(q.id)} aria-label={t.title+", "+(i+1)*100+" очков"} onClick={()=>{setTyped("");setReadyFor(null);setGame(g=>g?miniPlay(g,{type:"pick",topicId:t.id,questionId:q.id}):g);}}>{game.seen.includes(q.id)?"✓":(i+1)*100}</button>)}</div></article>)}</>}
    {(game.phase==="clue"||game.phase==="result")&&current&&game.turn&&<article className="cp-panel cp-clue">
     <span className="cp-kicker">{game.players[game.turn.player].name} · {game.turn.stake} очков</span><h2>{current.prompt}</h2>
     {current.photo&&<img className="cp-clue-photo" src={current.photo} alt="Фото для вопроса" onError={()=>setMessage("Фото недоступно. Можно пропустить вопрос без штрафа.")}/>}
-    {game.phase==="clue"?<form onSubmit={e=>{e.preventDefault();const questionId=game.turn!.questionId;setGame(g=>g?miniPlay(g,{type:"answer",questionId,typed}):g);}}>
-     <label>Твой ответ<input maxLength={100} value={typed} onChange={e=>setTyped(e.target.value)} autoComplete="off" placeholder="Напиши ответ"/></label>
-     <button type="submit" className="cp-primary" disabled={!key(typed)}>Ответить</button><button type="button" className="cp-secondary" onClick={()=>{const questionId=game.turn!.questionId;setGame(g=>g?miniPlay(g,{type:"answer",questionId,typed:"",skip:true}):g);}}>Пропустить</button>
+    {game.phase==="clue"&&current.media&&<CompanyQuestionMedia key={current.id} attachment={attachments[current.id]} authorized={authorized} onReady={ready=>setReadyFor(old=>ready?current.id:old===current.id?null:old)} onSkip={skipClue}/>}
+    {game.phase==="clue"?<form onSubmit={e=>{e.preventDefault();if(!clueReady)return;const questionId=game.turn!.questionId;setGame(g=>g?miniPlay(g,{type:"answer",questionId,typed,mediaReady:clueReady}):g);}}>
+     <label>Твой ответ<input maxLength={100} value={typed} disabled={!clueReady} onChange={e=>setTyped(e.target.value)} autoComplete="off" placeholder={clueReady?"Напиши ответ":"Сначала фрагмент"}/></label>
+     <button type="submit" className="cp-primary" disabled={!clueReady||!key(typed)}>Ответить</button><button type="button" className="cp-secondary" onClick={()=>{const questionId=game.turn!.questionId;setGame(g=>g?miniPlay(g,{type:"answer",questionId,typed:"",skip:true}):g);}}>Пропустить</button>
     </form>:<div className="cp-result" data-result={game.turn.result}><strong>{game.turn.result==="correct"?"Верно! +"+game.turn.stake:game.turn.result==="wrong"?"Не угадал. −"+game.turn.stake:"Пропуск · 0"}</strong><p>Правильный ответ: <b>{current.answer}</b></p>{game.turn.typed&&<p>Твой ответ: {game.turn.typed}</p>}<button type="button" className="cp-primary" onClick={()=>{setTyped("");setGame(g=>g?miniPlay(g,{type:"continue"}):g);}}>Дальше <ChevronRight size={18}/></button></div>}
    </article>}
-   {game.phase==="end"&&<article className="cp-panel"><h2>{game.players.length===1?"Партия завершена":(()=>{const max=Math.max(...game.players.map(p=>p.score)),w=game.players.filter(p=>p.score===max);return w.length===1?"Победитель: "+w[0].name:"Ничья: "+w.map(p=>p.name).join(", ");})()}</h2><p>Сыграно {game.seen.length} вопросов. Набор остался в локальной библиотеке.</p><button type="button" className="cp-primary" onClick={()=>{const p=game.pack;setGame(null);requestPlay(p);}}><RotateCcw size={18}/> Реванш</button><button type="button" className="cp-secondary" onClick={backToList}>К наборам</button></article>}
+   {game.phase==="end"&&<article className="cp-panel"><h2>{game.players.length===1?"Партия завершена":(()=>{const max=Math.max(...game.players.map(p=>p.score)),w=game.players.filter(p=>p.score===max);return w.length===1?"Победитель: "+w[0].name:"Ничья: "+w.map(p=>p.name).join(", ");})()}</h2><p>Сыграно {game.seen.length} вопросов. Набор остался в локальной библиотеке.</p><button type="button" className="cp-primary" onClick={()=>{const p=game.pack;setGame(null);requestPlay(p,true);}}><RotateCcw size={18}/> Реванш</button><button type="button" className="cp-secondary" onClick={backToList}>К наборам</button></article>}
   </>}
   </div>{confirmation&&<div className="cp-confirm" role="alertdialog" aria-modal="true" aria-label="Подтверждение" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();setConfirmation(null);}if(e.key==="Tab"){const buttons=[...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===buttons.at(-1)){e.preventDefault();buttons[0]?.focus();}}}}><div><h2>{confirmation==="delete"?"Удалить набор?":confirmation==="reset"?"Очистить повреждённые данные?":confirmation==="exit"?"Выйти из партии?":"Закрыть черновик?"}</h2><p>{confirmation==="delete"?toDelete?.name:confirmation==="exit"?"Текущие игровые очки будут потеряны. Набор сохранится.":confirmation==="reset"?"Все данные этой локальной библиотеки будут удалены.":"Несохранённые изменения пропадут."}</p><button type="button" className="cp-secondary" autoFocus onClick={()=>setConfirmation(null)}>Отмена</button><button type="button" className="cp-danger" onClick={confirm}>Подтвердить</button></div></div>}
  </section>;

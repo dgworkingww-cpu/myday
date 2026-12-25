@@ -51,13 +51,26 @@ export const activeTopicCatalogV38=(()=>{
 })();
 
 // V38 strict shortage repair successor; original V37 and V38 exact views stay frozen.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV38Repair=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV38.load(game),import("./editorial-v38-strict-repair6.ts")]).then(([cards,m])=>{const next=m.reviewV38StrictRepair6(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V40 sparse selected-topic additions; pinned V38 repair view remains frozen.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV38Repair.load(game),import("./editorial-v40-sparse-social19.ts")]).then(([cards,m])=>{const next=m.addV40SparseSocial19(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

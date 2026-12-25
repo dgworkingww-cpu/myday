@@ -1,4 +1,5 @@
-import {reviewLatestStock} from "../src/games/editorial-stock-v49.ts";
+import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
+import {reviewLatestStock as reviewPriorStock} from "../src/games/editorial-stock-v49.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,3 +32,5 @@ test('Holiday actually delivers the selected decks, while ordinary mode stays di
  for(const [bank,key] of [[flagGroups,'flag'],[syncGroups,'sync'],[identityGroups,'identity']]) assert.deepEqual(freshDeck(bank,'holiday',()=>.999),reviewLatestStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
  for(const [bank,key] of [[imposterGroups,'imposter'],[phoneGroups,'phone'],[wrongGroups,'wrong']]) assert.deepEqual(trendingDeck(bank,'holiday',()=>.999),reviewLatestStock(key,'holiday',reviewRemainingStock(key,holidayDecks[key])));
 });
+
+function reviewLatestStock(g,m,c){return reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c));}
