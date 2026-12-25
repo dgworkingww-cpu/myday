@@ -314,6 +314,45 @@ for(const [i,r] of auditD.entries()){
  const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit-D row '+r.id);
  add(row,r.decision,v.mean,r.hardFailures,r.reason,auditDDir+'audit-d-review.json',i);
 }
+// Fifth disjoint audit E (150): only ten exact independently accepted local
+// replacements across three gate rounds. Ordinary Imposter is not activated.
+const auditEDir='docs/editorial-sources/iterations/v41-audit-e/';
+const auditELedger=load(auditEDir+'ledger.json'),auditEBy=new Map(auditELedger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(auditELedger.files)){load(auditEDir+file);if(inputs[auditEDir+file]!==hash)throw Error('Audit-E source mismatch '+file);}
+if(auditEBy.size!==10||auditELedger.rows.some(r=>auditDBy.has(r.id)||dRepairBy.has(r.id)||auditCBy.has(r.id)||cRepairBy.has(r.id))||auditELedger.beforeConstructor!==auditELedger.afterConstructor)throw Error('Audit-E exact counts');
+let previousHolds=null;
+for(const [kind,candidateFile,gateFile,approvedFile,count,passCount] of [['initial','catalog-candidate11.json','catalog-gate11.json','catalog-accepted3.json',11,3],['reround8','reround8-candidate.json','reround8-gate.json','reround8-accepted5.json',8,5],['reround3','reround3-candidate.json','reround3-gate.json','reround3-accepted3.json',3,3]]){
+ const candidates=load(auditEDir+candidateFile),gate=load(auditEDir+gateFile),accepted=load(auditEDir+approvedFile),cBy=new Map(candidates.map(r=>[r.id,r])),gBy=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cBy.size!==count||gBy.size!==passCount||accepted.length!==passCount||gate.candidateSha256!==inputs[auditEDir+candidateFile])throw Error('Audit-E gate linkage '+kind);
+ if(previousHolds){if(previousHolds.size!==cBy.size)throw Error('Audit-E reround count '+kind);for(const r of candidates){const old=previousHolds.get(r.id);if(!old||old.beforeDigest!==r.beforeDigest||JSON.stringify(old.beforePayload)!==JSON.stringify(r.beforePayload))throw Error('Audit-E reround preimage '+r.id);}}
+ for(const [i,r] of accepted.entries()){
+  const c=cBy.get(r.id),g=gBy.get(r.id),l=auditEBy.get(r.id),scores=Object.values(r.scores10),rated=scores.filter(x=>x!==null);
+  if(!c||!g||JSON.stringify(g)!==JSON.stringify(r)||r.decision!=='pass'||r.hardFailures.length||scores.length!==10||rated.some(x=>!Number.isFinite(x)||x<0||x>10)||r.mean<8||Math.round(rated.reduce((a,b)=>a+b,0)/rated.length*100)/100!==r.mean)throw Error('Audit-E invalid verdict '+r.id);
+  if(r.scope!=='constructor'){if(l)throw Error('Audit-E nonconstructor unexpectedly integrated');continue;}
+  if(!l||l.kind!==kind||l.score!==r.mean||rated.length!==10&&!(rated.length===9&&r.game==='wrong'&&r.scores10.humor===null))throw Error('Audit-E constructor mismatch '+r.id);
+  for(const key of ['beforePayload','beforeDigest','afterPayload','afterPayloadDigest','afterPromptDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Audit-E candidate changed '+r.id);
+  for(const key of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[key])!==JSON.stringify(r.afterPayload[key]))throw Error('Audit-E scope changed '+r.id);
+  if(digest(r.afterPayload)!==r.afterPayloadDigest||digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforeDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforeDigest)throw Error('Audit-E exact linkage '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Audit-E selector mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,auditEDir+approvedFile,i);
+ }
+ previousHolds=new Map(gate.rows.filter(r=>r.decision!=='pass').map(r=>[r.id,r]));
+}
+if(previousHolds.size!==0)throw Error('Audit-E unresolved rerounds');
+const auditE=load(auditEDir+'audit-e-review.json'),sampleE=load(auditEDir+'audit-e-sample.json'),checkE=load(auditEDir+'audit-e-check.json'),summaryE=load(auditEDir+'audit-e-summary.json');
+if(auditE.length!==150||sampleE.rows.length!==150||!checkE.ok||summaryE.ledgerSha256!==inputs[auditEDir+'audit-e-review.json']||summaryE.sampleSha256!==inputs[auditEDir+'audit-e-sample.json'])throw Error('Audit-E history linkage');
+const priorEIds=new Set([...audited,...auditB,...auditC,...auditD].map(r=>r.id)),sampleEBy=new Map(sampleE.rows.map(r=>[r.id,r]));
+if(priorEIds.size!==420||new Set(auditE.map(r=>r.id)).size!==150)throw Error('Audit-E historical disjoint count');
+for(const r of auditE){const sr=sampleEBy.get(r.id);if(priorEIds.has(r.id)||!sr||sr.promptDigest!==r.promptDigest||JSON.stringify(sr.payload)!==JSON.stringify(r.actualPayload)||sr.prompt!==r.actualPrompt)throw Error('Audit-E disjoint/sample mismatch '+r.id);}
+const origE=checkLedgerV2(sampleE,auditE);if(!origE.ok)throw Error('Audit-E original evidence invalid '+JSON.stringify(origE.issues));
+const beforeE={...inv,rows:inv.rows.map(r=>{const l=auditEBy.get(r.id);return l?{...r,prompt:l.before.prompt,payload:l.before,promptDigest:l.priorDigest}:r;})};
+const currentE=checkLedgerV2(beforeE,auditE.filter(r=>r.reviewContext.scope==='constructor'));if(!currentE.ok)throw Error('Audit-E original constructor mismatch '+JSON.stringify(currentE.issues));
+for(const [i,r] of auditE.entries()){
+ const row=exact(r.id,r.promptDigest,r.reviewContext);if(!row)continue;
+ if(JSON.stringify(r.actualPayload)!==JSON.stringify(row.payload)||r.actualPrompt!==row.prompt)throw Error('Audit-E current payload mismatch '+r.id);
+ const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit-E row '+r.id);
+ add(row,r.decision,v.mean,r.hardFailures,r.reason,auditEDir+'audit-e-review.json',i);
+}
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

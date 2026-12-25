@@ -1,4 +1,6 @@
-import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
+import {reviewOrdinaryV41} from "../src/games/editorial-ordinary-v41.ts";
+import {reviewOrdinaryV39 as priorOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
+const reviewOrdinaryV39=(g,m,c)=>reviewOrdinaryV41(g,m,priorOrdinaryV39(g,m,c));
 import {reviewLatestStock as reviewPriorStock} from "../src/games/editorial-stock-v49.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
 import test from 'node:test';

@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "baseRelease": "4f650ae703e53a3abc625a55fe48e052c8ed7522",
+  "baseCatalog": 45,
+  "beforeConstructor": 3231,
+  "afterConstructor": 3231,
+  "files": {
+    "catalog-candidate11.json": "cbd744cedaa1a2acabecf656e89ecaff5434c0992ef06f55716a47bc59233c87",
+    "catalog-gate11.json": "695ce45146966f066aca1bbfe0f431ef928f2eb542dc7575ae4e98b7d9ab4baa",
+    "catalog-accepted3.json": "4842684c6e2855490a1ca9ada7732981341ceabc3febe48f298992c8d04769db",
+    "reround8-candidate.json": "21e54889ea08c49318c22414d83162ff93125ecac6e402c401cdacf4abbac5e4",
+    "reround8-gate.json": "fe471984c9f55da4a0772d434429c258b2b22f1759a89cc4fefd2e7979de083a",
+    "reround8-accepted5.json": "2f2ad239ee48f4bbb3bd281a7c48ddbacb555b70c6b884b7cc130a5dc2aa38b5",
+    "reround3-candidate.json": "e32ac4eb114b8bf3756158ae9840ccac91e4977f33bd50905501a671310e2760",
+    "reround3-gate.json": "60c0121beb64e86a91cacb8f3e6e06388a4ae2d3f58bc99de783cec6c955d761",
+    "reround3-accepted3.json": "13d301afdf9667ce267b618a26d45d9069ca7cacdf833c44ce6dc018c76f4ecf",
+    "audit-e-review.json": "e160c64d653fe40fac26ce802d2555dd55dfb46d096efa5afd2d35fca7c17208",
+    "audit-e-sample.json": "d41972b31f5094397cb7463a18f1d8cd23d502839e11d9dcb0449b9263cda76b",
+    "audit-e-check.json": "966b148afd000b4a924b9d5c5b6824112c57d48d85e5c37c9b815d0b762bb6b4",
+    "audit-e-summary.json": "19cb9b2523091c2d18b67eae624370976513749e8273236f37625b89b7c08df9",
+    "audit-e-disjoint-proof.json": "897cf4f0eab6629733955b0c3c802b6f4293ee7d4d09686206e7d0b5484b5cfd",
+    "previous-priority-proof.json": "c68d38ee066597f4d7af946e8f701096a8d2b37e00c1de067a60b9ce89041383"
+  },
+  "counts": {
+    "replacement": 10,
+    "new": 0,
+    "heldOutsideScope": 1
+  },
+  "rows": [
+    {
+      "id": "constructor:b18-al-015",
+      "kind": "initial",
+      "score": 9,
+      "before": {
+        "id": "b18-al-015",
+        "game": "alias",
+        "prompt": "Резиновый мячик",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Игрушка",
+          "Прыгать",
+          "Круглый"
+        ]
+      },
+      "priorDigest": "db17124ef268e5bfa6464a907f0e657ef5bd40422c127d6debc7e9325ceaef32",
+      "after": {
+        "id": "b18-al-015",
+        "game": "alias",
+        "prompt": "Тамагочи",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "игрушка",
+          "питомец",
+          "кормить"
+        ]
+      },
+      "runtimeDigest": "3569da517acdca62951ab63660c8ed072672eede9816f1f83202a6e87f336c02"
+    },
+    {
+      "id": "constructor:b16-id-019",
+      "kind": "initial",
+      "score": 8.5,
+      "before": {
+        "id": "b16-id-019",
+        "game": "identity",
+        "prompt": "Официант на первом свидании",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "a71456ae530bb4aaa8b965943c34d5efe89124c86cd65df58a2d6b720e9e0004",
+      "after": {
+        "id": "b16-id-019",
+        "game": "identity",
+        "prompt": "Женатый ухажёр",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "runtimeDigest": "d18f077ff5415bc0dc08655d14570272aedbb0a9be89f0fa8fa26956cb8998e7"
+    },
+    {
+      "id": "constructor:b16-au-001",
+      "kind": "reround8",
+      "score": 9.1,
+      "before": {
+        "id": "b16-au-001",
+        "game": "auction",
+        "prompt": "Сколько придуманных прозвищ может получить плюшевый монстр за 20 секунд?",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "b4488d044f20be22c56da7ce28a6ef7cdf97b41d69c5244cbe9409c765fcb74d",
+      "after": {
+        "id": "b16-au-001",
+        "game": "auction",
+        "prompt": "Предметы, которыми в детстве заменяли микрофон",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "runtimeDigest": "4d5a4007624e5cee2f88f095715dcb61a54b45463c32f20a20770218cf27b2a6"
+    },
+    {
+      "id": "constructor:b06-im-013",
+      "kind": "reround8",
+      "score": 9.1,
+      "before": {
+        "id": "b06-im-013",
+        "game": "imposter",
+        "prompt": "Соблазнительный комплимент",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Подкат",
+          "Комплимент"
+        ]
+      },
+      "priorDigest": "c3b576b6cef3bb340c0c5426645ba010f69f655b6a5f3d4a623e54283c56ad6b",
+      "after": {
+        "id": "b06-im-013",
+        "game": "imposter",
+        "prompt": "Два пошлых сообщения",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Пошлый стикер",
+          "Пошлое голосовое"
+        ]
+      },
+      "runtimeDigest": "436983f69118418b24559c5ee1abd1035c802bad70f879d5a4b49bc7cc3804f8"
+    },
+    {
+      "id": "constructor:b18-sp-021",
+      "kind": "reround8",
+      "score": 9.3,
+      "before": {
+        "id": "b18-sp-021",
+        "game": "spy",
+        "prompt": "Магазин необычного белья",
+        "topics": [
+          "adult",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кассир",
+          "Консультант",
+          "Покупатель",
+          "Курьер",
+          "Администратор",
+          "Стилист"
+        ]
+      },
+      "priorDigest": "42e0d35731c1a5245c7d28449cc356bb7cd09b0c3b6482a6be2cc69302f122bd",
+      "after": {
+        "id": "b18-sp-021",
+        "game": "spy",
+        "prompt": "Бюро находок стриптиз-клуба",
+        "topics": [
+          "adult",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Администратор",
+          "Гость",
+          "Гардеробщик",
+          "Охранник",
+          "Уборщик",
+          "Артист"
+        ]
+      },
+      "runtimeDigest": "6cc5a745030f02f477f6472631097dea61f8b47e491ead0f5a620df6a0a3d394"
+    },
+    {
+      "id": "constructor:b11-wr-012",
+      "kind": "reround8",
+      "score": 9,
+      "before": {
+        "id": "b11-wr-012",
+        "game": "wrong",
+        "prompt": "Что делают под музыку ногами: танцуют или печатают?",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Танцуют"
+      },
+      "priorDigest": "77ba65147f60af2759198f2c53177bea217701224fcfed68a11326f521d5d90b",
+      "after": {
+        "id": "b11-wr-012",
+        "game": "wrong",
+        "prompt": "Что звучит из колонки, когда гости пляшут?",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Музыка, песня, трек"
+      },
+      "runtimeDigest": "ccea0cbe339a19a2b7956bfb3367798d91555a1edb646b1a80fa2a8f4afa9ad6"
+    },
+    {
+      "id": "constructor:b11-wr-032",
+      "kind": "reround8",
+      "score": 9.2,
+      "before": {
+        "id": "b11-wr-032",
+        "game": "wrong",
+        "prompt": "Как называется человек, которого считают соперником в любви?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Соперник"
+      },
+      "priorDigest": "50d9f42cd9c3ea6851411812c62cbd66315b9e705ef67224a4af3c21933050d0",
+      "after": {
+        "id": "b11-wr-032",
+        "game": "wrong",
+        "prompt": "Что снимают с безымянного пальца, изображая на свидании холостяка?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Обручальное кольцо, кольцо"
+      },
+      "runtimeDigest": "4ae0ba0b73261d350a43d4dd5fdd51dde1fa23149f8a3ae528e81c2d79ce5122"
+    },
+    {
+      "id": "constructor:b12-ch-030",
+      "kind": "reround3",
+      "score": 8.4,
+      "before": {
+        "id": "b12-ch-030",
+        "game": "charades",
+        "prompt": "Пижон перед зеркалом",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "861d82028e15cd935cf21106f20d4cffbd6915c93c187f2724578e533993ae43",
+      "after": {
+        "id": "b12-ch-030",
+        "game": "charades",
+        "prompt": "Женатый флиртует тайком",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "24e4d31494de92bb142028f6557a7b5da95fcdf3136138df36a499082c4d0bef"
+    },
+    {
+      "id": "constructor:b11-im-020",
+      "kind": "reround3",
+      "score": 9.4,
+      "before": {
+        "id": "b11-im-020",
+        "game": "imposter",
+        "prompt": "Неожиданная слава",
+        "topics": [
+          "reputation",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Награда",
+          "Премия"
+        ]
+      },
+      "priorDigest": "d79a0fe1a4164aab1c460c458d4f8cd62618f114f44017d020da61ae64b8cb44",
+      "after": {
+        "id": "b11-im-020",
+        "game": "imposter",
+        "prompt": "Две доски",
+        "topics": [
+          "reputation",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Доска почёта",
+          "Доска позора"
+        ]
+      },
+      "runtimeDigest": "04ef3fc6e7df83b54e06ceaf54d6449d7ab2fdcab1fce790dfaf99996cde4c50"
+    },
+    {
+      "id": "constructor:b02-ph-007",
+      "kind": "reround3",
+      "score": 9,
+      "before": {
+        "id": "b02-ph-007",
+        "game": "phone",
+        "prompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "87a5f717d93f94915b4ab31d1238d3f6409750ce0a2c5a3aedc44512e35676f7",
+      "after": {
+        "id": "b02-ph-007",
+        "game": "phone",
+        "prompt": "В рабочем чате фото кружевных трусов, коллеги закрывают лица руками.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2f6cdd19a8e34844319ac73e070a9e98e97d44864b30a49a37a306c9f601194c"
+    }
+  ]
+}

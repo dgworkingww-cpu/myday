@@ -116,13 +116,26 @@ export const activeTopicCatalogV41AuditD=(()=>{
 })();
 
 // V41 strict-topic repair. Exact independently accepted new payloads only.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV40Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV41AuditD.load(game),import("./editorial-v41-audit-d-repair2.ts")]).then(([cards,m])=>{const next=m.reviewV41AuditDRepair2(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V41 exact audit-E successor. Historical V40 final repaired selector stays frozen.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV40Final.load(game),import("./editorial-v41-audit-e.ts")]).then(([cards,m])=>{const next=m.reviewV41AuditE(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

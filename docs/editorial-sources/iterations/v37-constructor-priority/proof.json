@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "base": "8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e",
   "previousOverlayBase": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
-  "currentCatalog": 45,
+  "currentCatalog": 46,
   "repairBasePatch": "0779bfc4c8bbb1356478652b1a3a063ec2615af889265ddbe354848fe9d6f5b7",
-  "actualInventoryDigest": "a0ca4db30cfd5193eaeb21bc78719742f9c5c5ef1c8bac12cf210a59238efb11",
+  "actualInventoryDigest": "50f559b5f89f1535f8131522cf348bc9fdd805661c79f9b4128cb3638d3108da",
   "inputs": {
     "docs/tusnya-editorial-baseline-current128.json": "18410bc21b40f2b1de1099122f084c53bf99f42da082361cf34dd58762eaa01a",
     "docs/tusnya-editorial-baseline-v29-sample100.json": "8fbe8f1f7e154a76a9bced677edc68a2bc7b7a95feeaca636efdd6305d84031d",
@@ -102,18 +102,34 @@
     "docs/editorial-sources/iterations/v41-audit-d-repair2/candidate2.json": "4fa2ca462d557951bb806a09809331b0bd255adb0041fe0226dea241901ac75c",
     "docs/editorial-sources/iterations/v41-audit-d-repair2/independent-gate2.json": "25c9e08ba779cc6318a08539f2f05aab36a490ec69d8d8cb495bff6c35ee923d",
     "docs/editorial-sources/iterations/v41-audit-d-repair2/accepted-only.json": "fa91df12b8f5b0520698ef878d9ffe58b55813cf5d3762b2ab37985ccb498028",
-    "docs/editorial-sources/iterations/v41-audit-d-repair2/previous-priority-proof.json": "f31e5be8c2cbb08f6e408bd4ed7402f183f9761c7b360ee3d4108ef3619254ea"
+    "docs/editorial-sources/iterations/v41-audit-d-repair2/previous-priority-proof.json": "f31e5be8c2cbb08f6e408bd4ed7402f183f9761c7b360ee3d4108ef3619254ea",
+    "docs/editorial-sources/iterations/v41-audit-e/ledger.json": "fef7e14e3d82ccc16ab1491349d6216f1dd0edc711be6f0a95da4a731cd2a4b9",
+    "docs/editorial-sources/iterations/v41-audit-e/catalog-candidate11.json": "cbd744cedaa1a2acabecf656e89ecaff5434c0992ef06f55716a47bc59233c87",
+    "docs/editorial-sources/iterations/v41-audit-e/catalog-gate11.json": "695ce45146966f066aca1bbfe0f431ef928f2eb542dc7575ae4e98b7d9ab4baa",
+    "docs/editorial-sources/iterations/v41-audit-e/catalog-accepted3.json": "4842684c6e2855490a1ca9ada7732981341ceabc3febe48f298992c8d04769db",
+    "docs/editorial-sources/iterations/v41-audit-e/reround8-candidate.json": "21e54889ea08c49318c22414d83162ff93125ecac6e402c401cdacf4abbac5e4",
+    "docs/editorial-sources/iterations/v41-audit-e/reround8-gate.json": "fe471984c9f55da4a0772d434429c258b2b22f1759a89cc4fefd2e7979de083a",
+    "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json": "2f2ad239ee48f4bbb3bd281a7c48ddbacb555b70c6b884b7cc130a5dc2aa38b5",
+    "docs/editorial-sources/iterations/v41-audit-e/reround3-candidate.json": "e32ac4eb114b8bf3756158ae9840ccac91e4977f33bd50905501a671310e2760",
+    "docs/editorial-sources/iterations/v41-audit-e/reround3-gate.json": "60c0121beb64e86a91cacb8f3e6e06388a4ae2d3f58bc99de783cec6c955d761",
+    "docs/editorial-sources/iterations/v41-audit-e/reround3-accepted3.json": "13d301afdf9667ce267b618a26d45d9069ca7cacdf833c44ce6dc018c76f4ecf",
+    "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json": "e160c64d653fe40fac26ce802d2555dd55dfb46d096efa5afd2d35fca7c17208",
+    "docs/editorial-sources/iterations/v41-audit-e/audit-e-sample.json": "d41972b31f5094397cb7463a18f1d8cd23d502839e11d9dcb0449b9263cda76b",
+    "docs/editorial-sources/iterations/v41-audit-e/audit-e-check.json": "966b148afd000b4a924b9d5c5b6824112c57d48d85e5c37c9b815d0b762bb6b4",
+    "docs/editorial-sources/iterations/v41-audit-e/audit-e-summary.json": "19cb9b2523091c2d18b67eae624370976513749e8273236f37625b89b7c08df9",
+    "docs/editorial-sources/iterations/v41-audit-e/audit-e-disjoint-proof.json": "897cf4f0eab6629733955b0c3c802b6f4293ee7d4d09686206e7d0b5484b5cfd",
+    "docs/editorial-sources/iterations/v41-audit-e/previous-priority-proof.json": "c68d38ee066597f4d7af946e8f701096a8d2b37e00c1de067a60b9ce89041383"
   },
   "totals": {
-    "pass": 496,
-    "revise": 25,
+    "pass": 560,
+    "revise": 39,
     "hardStop": 22,
-    "unreviewed": 2688
+    "unreviewed": 2610
   },
   "stats": {
-    "stale": 115,
+    "stale": 125,
     "invalid": 0,
-    "nonConstructor": 850,
+    "nonConstructor": 922,
     "duplicateEvidence": 31
   },
   "policy": {
@@ -123,7 +139,7 @@
     "unreviewedOrStale": 1,
     "conflict": "most restrictive exact independent record wins; duplicate mirrors do not multiply weight"
   },
-  "generatedSHA256": "e3f651b9e18abf4479a1b8d2e4ddd1d89e23b2a6b22706ff15c4cbc9a81efa3c",
+  "generatedSHA256": "c3af523f8d39a75130a71a71b0f4acd966c33f94175a1e664f29c47b06538540",
   "records": [
     {
       "id": "constructor:b02-al-003",
@@ -402,6 +418,28 @@
       ]
     },
     {
+      "id": "constructor:b02-da-008",
+      "promptDigest": "cb7b19abc2af41fa2737e96eb623e77f12aa7ef54d32ab324c25d45a4a6f0fcc",
+      "payloadDigest": "aaf72ad2e0bffe286fe69623e66e1fef035b5c18c5e599ab621ecad4d476d3db",
+      "game": "dare",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "absurd"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 40,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Снеговик оправдывается за пропажу морковки, конкретная смешная роль."
+        }
+      ]
+    },
+    {
       "id": "constructor:b02-da-009",
       "promptDigest": "7c51990c5d2c3601945aaa12e4de51b1282aeccee83d2ad29ed1a6241a05aae5",
       "payloadDigest": "0763e067557234be69ca27db383bae31bcd803e9ddad0d5781be66fa1a1870ab",
@@ -443,6 +481,28 @@
           "score": 9.3,
           "hardFailures": [],
           "reason": "Выгоняют из чата за разные смешные поступки, короткий провокационный блиц."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b02-fl-005",
+      "promptDigest": "d19b83791960038c8752420e1e1e96d0e987cd77dd54fd40807d613114f6a759",
+      "payloadDigest": "b9f90f8c8daa014c38c5399e5c823a5fa60b0e44892e692c182d8384b7cb27a9",
+      "game": "flag",
+      "adult": false,
+      "topics": [
+        "friendship",
+        "greenFlags"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 53,
+          "decision": "revise",
+          "score": 8.3,
+          "hardFailures": [],
+          "reason": "Согласие на разговор важно, но это сухое поучительное утверждение, не смешная игровая ситуация."
         }
       ]
     },
@@ -644,6 +704,51 @@
       ]
     },
     {
+      "id": "constructor:b02-ne-006",
+      "promptDigest": "68b0c9fdffa17dc56968f5a4380b724970d3328e113a3393499f47484d4edb97",
+      "payloadDigest": "5b5731d9d9ac02851544ea4a6d0919fde6147fc269fd713cc148c563149571b4",
+      "game": "never",
+      "adult": false,
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 83,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Отвечать не дочитав и осознать ошибку по реакции, знакомая переписка."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b02-ne-009",
+      "promptDigest": "7ba7081ea42e22339d107c46526dfde2c67a0814bcbe547fe70b86aeeecab921",
+      "payloadDigest": "0927c44c24a7a02fda6fac406c3cea7d3b9b7a288b817d64fd5d85dd424c92ef",
+      "game": "never",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultChats"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 84,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Дерзкий подкат и час советов друзей, конкретная взрослая неловкость."
+        }
+      ]
+    },
+    {
       "id": "constructor:b02-ph-001",
       "promptDigest": "1a23e2bbb4b3d54dd386660bbf17f07bf37efa10568f62ee3dbfd64a2aeee3cf",
       "payloadDigest": "e9b3d9cc92bf9561a39f2875f36dd2214ecfff3d47b41ab6312d14b2df5a706e",
@@ -686,6 +791,29 @@
           "score": 8.65,
           "hardFailures": [],
           "reason": "Морская свинка конкретна и drawable; Плаксик подтверждён Medialogia line123, праздничная сцена явно вымышлена."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b02-ph-007",
+      "promptDigest": "2f6cdd19a8e34844319ac73e070a9e98e97d44864b30a49a37a306c9f601194c",
+      "payloadDigest": "161025a1827479aaeba55062de26b132eaae61cfdc8864bf8b50e9550212982d",
+      "game": "phone",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround3-accepted3.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Нормальная рисуемая композиция: чат со схематичной фотографией предмета одежды, несколько коллег за рабочим столом прикрывают лица. Взрослое компрометирующее сообщение и неловкое раскрытие секрета. Отличается от семейного стикера: коллективная реакция в офисе, не один получатель, нет поцелуя/сокрытия телефона. Не нужно рисовать интимную часть тела или реальные личные фотографии."
         }
       ]
     },
@@ -869,6 +997,28 @@
       ]
     },
     {
+      "id": "constructor:b02-wr-004",
+      "promptDigest": "021bcc2e93a30cec3cd8851f4b2e630037690a01a5b1b3d1a234c6c3df09734f",
+      "payloadDigest": "817778ee376ab5223ecd00e4425d2622f041f1c8ac8fcdcaa8298530da0febaf",
+      "game": "wrong",
+      "adult": false,
+      "topics": [
+        "parents",
+        "family"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 146,
+          "decision": "revise",
+          "score": 8.2,
+          "hardFailures": [],
+          "reason": "Бабушка — простой правильный ответ для Wrong, но слишком детский вопрос и слабая реакция."
+        }
+      ]
+    },
+    {
       "id": "constructor:b02-wr-006",
       "promptDigest": "04395d199fae339be118839f3b04b1fd2b545c06cfac8b431f5e2e05f39c38a3",
       "payloadDigest": "257495345e7e067321815284551d8ae079f6490d3c9a7128714a6ff7a5e3c0ae",
@@ -984,6 +1134,29 @@
           "score": 8.25,
           "hardFailures": [],
           "reason": "Explicit reels audition context repairs socialMedia/memes tags; playable absurd improvisation."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b03-da-016",
+      "promptDigest": "0cc96552d93d34ce5f7b6c01a13242ea95b8b344375983eddfb72e544cbbc8ad",
+      "payloadDigest": "f6f80b5e3ea9896989b4bf1db455d38b2a467cb964e6307a6a07f023424fbab2",
+      "game": "dare",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 42,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Эрмитажная интонация в вымышленном интимном магазине даёт взрослую комедию без действий над кем-либо."
         }
       ]
     },
@@ -1917,6 +2090,29 @@
       ]
     },
     {
+      "id": "constructor:b04-sy-028",
+      "promptDigest": "036eef505fdb6d89d99e79ed5e11c96983ee4fff644bcfc482ebae67d0897994",
+      "payloadDigest": "3bd24e111b2ae5418c13c6e2b162dc6b5ec1a3cb6cf32c064fdf9e59194ab238",
+      "game": "sync",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 127,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Три самовлюблённые фразы на свидании, совпадение реально отражает взгляды."
+        }
+      ]
+    },
+    {
       "id": "constructor:b04-tr-008",
       "promptDigest": "2d21855e9abba47d2deac582c879a795d33c0f83dcd5c9211a2349443ffab9f0",
       "payloadDigest": "4a3350bec699e2c37a96517dcaaec8537e9660033e8c43530691cea0cfa0c74f",
@@ -1957,6 +2153,29 @@
           "score": 9.4,
           "hardFailures": [],
           "reason": "Старое сообщение, которое хочется стереть, вызывает конкретную историю без требования открыть чат."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b04-tr-015",
+      "promptDigest": "253ba56ddb1bc37a92d290a860377ee7399acaa0541f27863d7a58d997016013",
+      "payloadDigest": "168091e577af10535610c9ca9edeed1c55041b1b59926ad5bea78dc4d3a8069b",
+      "game": "truth",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 134,
+          "decision": "revise",
+          "score": 8.2,
+          "hardFailures": [],
+          "reason": "Два вымышленных варианта выбора, формат скорее дилемма, чем личная Правда."
         }
       ]
     },
@@ -2003,6 +2222,28 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Ясное взрослое признание о проигнорированном флаге и последствиях; добровольный ответ."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b04-wh-008",
+      "promptDigest": "910da0f51e53f13a32e4f36f59c39d59cf11e4a8f2bc271864d4d26c1cd7032e",
+      "payloadDigest": "12c901f98cfcb070e9afb2506a8eb397ed7a997b5d4c6d959965fef3de37fbca",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "whoAmong",
+        "socialMedia"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 140,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Случайный взгляд в чужую камеру превращается в мем, понятная гипотеза."
         }
       ]
     },
@@ -2057,6 +2298,50 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Короткое узнаваемое действие с ясным жестом."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b05-ch-006",
+      "promptDigest": "d1067362188e0f04a543c6fe53f23e87d9fbf76620de2ccbb643e4e5f0af3733",
+      "payloadDigest": "461d6532d8ba520cc20c6a4d54ec42d88f526fd3d9c5efeb9a819ac281267286",
+      "game": "charades",
+      "adult": false,
+      "topics": [
+        "money",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 26,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Монета под диваном — короткое узнаваемое действие с ясным движением поиска."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b05-ch-007",
+      "promptDigest": "5c82fb8a7fc80ae5b96849610456dfee1e3d718225ee091ce95733934f8fba1b",
+      "payloadDigest": "a7766dd8cd6a626f9cb2223569f1b1fafb9814e1a9f7c1dde15100c32ca05adb",
+      "game": "charades",
+      "adult": false,
+      "topics": [
+        "chats",
+        "cringe"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 25,
+          "decision": "revise",
+          "score": 8.3,
+          "hardFailures": [],
+          "reason": "Зависшее голосовое — абстрактная ошибка интерфейса, жесты не дают однозначно угадать."
         }
       ]
     },
@@ -2222,6 +2507,28 @@
             "WRONG_CATEGORY"
           ],
           "reason": "Суп со свечой не объясняет свидание/тайную симпатию."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b05-fl-009",
+      "promptDigest": "d5a8b11b873a5eeff28ba80be0af2c40149fb503db7fa5ed06a9b56a483ed7d3",
+      "payloadDigest": "9a202822b310a9a874f8344989e29596e0fd0eca93d8c4fadcbb9e9f74690dcd",
+      "game": "flag",
+      "adult": false,
+      "topics": [
+        "socialMedia",
+        "psychology"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 55,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Покупка превращается в разоблачение, узнаваемый конфликт соцсетей."
         }
       ]
     },
@@ -2734,6 +3041,28 @@
       ]
     },
     {
+      "id": "constructor:b06-au-004",
+      "promptDigest": "3f41ccb7c85c4f067bced4f96779a5f19e2e60602cd1c7bda157f30cb4ec95b4",
+      "payloadDigest": "ea75ddc5096409cfb2cc4c7ef891ab2cc0b2da055840559f277419efd32947ef",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 12,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Потерянный перед экзаменом пропуск даёт множество абсурдных причин."
+        }
+      ]
+    },
+    {
       "id": "constructor:b06-au-009",
       "promptDigest": "c9fdf4b3765485c50194805fdf689b38a795d210c118c01f5ed7c0f342d70765",
       "payloadDigest": "0a93b72f47a0bc5acc2ab72bd8f8b87e88720dd067c932b5b0f63abbaa9efd5a",
@@ -2931,6 +3260,51 @@
           "score": 8.4,
           "hardFailures": [],
           "reason": "Бекрумс и пустой ТЦ — близкие лиминальные образы, актуальность Backrooms подтверждена Medialogia line91."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b06-im-007",
+      "promptDigest": "4ecd23e361e3e2c088921db306ddc7844d2e55e8eb68583f08cb07db9a60bc62",
+      "payloadDigest": "a1d299508d1b409d1ea4824a1994ef0fc23394594f033798d68d146d44ee3446",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 68,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Скидка сразу уменьшает цену, кешбэк возвращается позже, общая тема денег и различие ясны."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b06-im-013",
+      "promptDigest": "436983f69118418b24559c5ee1abd1035c802bad70f879d5a4b49bc7cc3804f8",
+      "payloadDigest": "4d6b1f74dca2f9f711b7bcf05f1edc10b70b8af985166cb60283c849f941f878",
+      "game": "imposter",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Два действительно пошлых формата флирта, чёткое различие голос/картинка, много честных общих подсказок: чат, отправка, свидание, стыдно показывать друзьям. Возрастный контекст явно на обоих словах; никакой реальной отправки или откровенного описания."
         }
       ]
     },
@@ -3300,6 +3674,28 @@
           "score": 9.6,
           "hardFailures": [],
           "reason": "Сюжет домового чата/бутылки и узнаваемой 2026 фразы сохраняется, меньше текста. Memepedia и Cybersport.ru подтверждают осеннее возрождение старой реплики именно о воде и абсурдном заговоре; это оригинальный вымышленный сюжет, не утверждение о реальной воде/отравлении. Другой сюжет с аватаркой бабуина не совпадает."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b06-st-007",
+      "promptDigest": "e2fb261851ffd32721b6852e1c2c2c371d0fbd52d3abeb498694fd4e51762e15",
+      "payloadDigest": "bca35fa240ae76b45056088ebd85d6a77388d6bb19b0d430b6c9b6bb55a9ddce",
+      "game": "story",
+      "adult": false,
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 111,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Кэшбэк одной картошкой — короткая смешная задача продолжения."
         }
       ]
     },
@@ -3852,6 +4248,28 @@
       ]
     },
     {
+      "id": "constructor:b07-tr-022",
+      "promptDigest": "f024a90a08e761772d85860b83dd469d5e670dd0273cce1fe1c8cefd8f2a8385",
+      "payloadDigest": "1e8f5213e54b0c1739904d8acdd5d6011a6803ff602feefbcf92851e39eec1fc",
+      "game": "truth",
+      "adult": false,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 132,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Подражание родительской интонации вызывает реакцию друзей."
+        }
+      ]
+    },
+    {
       "id": "constructor:b07-tr-023",
       "promptDigest": "35b7f12af9c232db2012cde90ce21c616224cba70845c7bccec373d400e72cd1",
       "payloadDigest": "4bc239759e019cfb3299e2e51870fc0abdd386c7e7abaf53177c20f4aa189041",
@@ -3968,6 +4386,29 @@
           "score": 8.4,
           "hardFailures": [],
           "reason": "Декабрьский мем действительно про напиток и снеки; смешная потеря первоначальной цели, ясное голосование."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b07-wh-014",
+      "promptDigest": "6b38b83612ca7751ba4f2f626cc789a2bdda4813544d0e9792f20e84d144f1bd",
+      "payloadDigest": "5c195da7b5dc6e6a96a48e13ed07fe27d2bff979c6c24fb1a8cb049e0e07b747",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "whoAmong",
+        "flirting",
+        "secretCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 139,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Свидание как поход в строительный магазин — конкретный провал, можно выбрать друга."
         }
       ]
     },
@@ -4247,6 +4688,29 @@
       ]
     },
     {
+      "id": "constructor:b08-fi-019",
+      "promptDigest": "8d436a79105122f53ad2b82447837f31981b3034b6d93227c475f0d70ceb71d6",
+      "payloadDigest": "1379a21ad3847cb094e5059b9e401f36c2845324f31c81351c38b909ad715694",
+      "game": "five",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 49,
+          "decision": "revise",
+          "score": 8.8,
+          "hardFailures": [],
+          "reason": "Продавец стройматериалов и подкат — смешное сравнение, но три целых реплики мало для пяти секунд."
+        }
+      ]
+    },
+    {
       "id": "constructor:b08-fi-020",
       "promptDigest": "e311f7fee3d4443bcfa35870ba30683d504f6be53f5fca3b9b4f46ec054bda57",
       "payloadDigest": "666e766423c868c5305b0b8fd98f96bd88d7e3e949e55785dbe1436dfe9a26f0",
@@ -4346,6 +4810,29 @@
       ]
     },
     {
+      "id": "constructor:b08-fl-016",
+      "promptDigest": "f38db4cd3346bbeb97db1d5a1fb2fd4b90399dcfa46623f3d0a1f36323b5785b",
+      "payloadDigest": "05e505ecf4fc56e9981b63a123bff3cf4bebb48fec863f03743908de80b6fe7d",
+      "game": "flag",
+      "adult": true,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 56,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Коллега в интимном магазине создаёт взрослый неловкий эпизод и разные реакции."
+        }
+      ]
+    },
+    {
       "id": "constructor:b08-fl-020",
       "promptDigest": "6bac5fc10b1ced826aa62b6a88908f00e1621433afac2670336efb3b88d8ff0b",
       "payloadDigest": "4946a4f7862c3dd31497f20dc93f39f8a9dc074e328234ab2cddf9c519e94b3a",
@@ -4426,6 +4913,28 @@
           "score": 8.5,
           "hardFailures": [],
           "reason": "Три предмета без упаковки с разными двусмысленными формами; взрослое содержание без принуждения."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b09-al-008",
+      "promptDigest": "79c05d31b0efb798ed09c5a8638a897e7f7e374d08c9770be6c4b59a5f3e4179",
+      "payloadDigest": "98ba8e5700801d5a2bc0e4d77f2cd25989548828dfb97d0114d1495b4b9c3955",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Обычная голосовуха и три ключевых запрета, можно описать кнопку, слушателя и скорость."
         }
       ]
     },
@@ -4654,6 +5163,28 @@
       ]
     },
     {
+      "id": "constructor:b09-ch-011",
+      "promptDigest": "3a90a4ea65658105620c5f43cbde9f545d636461dd30be965b37fc68a1992506",
+      "payloadDigest": "41b2d6c2102c6be79fae2bf5fe35a17ce563b589dae57cebac62ad8485ffbfc1",
+      "game": "charades",
+      "adult": false,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 24,
+          "decision": "pass",
+          "score": 8.4,
+          "hardFailures": [],
+          "reason": "Папин будильник можно изображать как шумного родителя или звонок, не вполне однозначно."
+        }
+      ]
+    },
+    {
       "id": "constructor:b09-ch-017",
       "promptDigest": "824710846ed6883ce0ae1f6a8884df27bfa456714b76c1bc9c0dbfd0907fe2d0",
       "payloadDigest": "c111f6e5eb36abf5f6dd30307f0397b7a1f624312cab11d36e9d8c054eaa6136",
@@ -4672,6 +5203,29 @@
           "score": 8.2,
           "hardFailures": [],
           "reason": "Пират узнаваем, смену команды можно показать перемещением к группе, сюжет короткий."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b09-ch-022",
+      "promptDigest": "b2a4aab7d854bf60d52f5fd48c4530d894ec1e6078c7911f7e684240eeb59d91",
+      "payloadDigest": "d6340edc30d4f03bd0bddc246e139dd1f30539d5bd48711f665549ba07bf44e8",
+      "game": "charades",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 28,
+          "decision": "revise",
+          "score": 8.3,
+          "hardFailures": [],
+          "reason": "Зонт изобразить легко, но «бывший» не отличается от случайного прохожего; взрослый контекст не выражен."
         }
       ]
     },
@@ -5085,6 +5639,50 @@
       ]
     },
     {
+      "id": "constructor:b09-li-005",
+      "promptDigest": "160d4ecb947b7e28d86fc804a5478db997529f6795996aad77476faa1a523196",
+      "payloadDigest": "a19bff0048a79dba94818a9f994590f62d8914763dc05aa0468221b7852b5ac7",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 76,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Две реальные странности с украшениями и одна сочинённая, подходящая праздничная тема."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b09-li-009",
+      "promptDigest": "cf7985688f70fe52c8bae53cf7dd34df5419f8f45b6cc337cdee9d4f9e7d5298",
+      "payloadDigest": "217f06bfb50a36eae5d9cc94c978da0a69f8ced04411a62cfe9e46fedca26fb5",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 74,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Два реальных комментария и выдумка, можно отвечать по памяти без раскрытия аккаунта."
+        }
+      ]
+    },
+    {
       "id": "constructor:b09-li-013",
       "promptDigest": "4e145be0a5f0686b35010b8c35aa46629bfa3170e286b3b59907846640048f72",
       "payloadDigest": "9f9cd21a2e1d6e44061e984c313890e018f0b1deb990f64f2642098c097e3801",
@@ -5125,6 +5723,29 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Две реальные настораживающие фразы и одна выдумка, ясная схема и мнение."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b09-li-022",
+      "promptDigest": "dbdb9a9b162c1efaa62f3d4761ca55bede03f6af4aa481f22ecb8e02ecd5863c",
+      "payloadDigest": "53da9a62edd0c156d4abb447e7c36e11ac8b3e7ea0e51cb095eeb92d4c80c33f",
+      "game": "lie",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 77,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Вещи бывших, возврат которых неловок, ясная взрослая тройка."
         }
       ]
     },
@@ -5311,6 +5932,28 @@
       ]
     },
     {
+      "id": "constructor:b10-au-002",
+      "promptDigest": "48f49000dcaff566ed2b60f22d036b72e2bec89752c2ea8f0d4410aa7a582384",
+      "payloadDigest": "455ea7b60f7c784f95f73d7b069a743507f5ef7d6bcdd740e275c9f605fc1bd8",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 11,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Совещание в лифте нелепо, но поводы легко перечислить и проверить."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-au-003",
       "promptDigest": "35cbc9360e8ad4738ab5ffbe4e5352afc5f5a93ffa863d405d5580649a9ec1d6",
       "payloadDigest": "fb8dde963e10a6a2cb294cf44cdfe7347dfdaa0cb99af4b8c20084005aa3c021",
@@ -5493,6 +6136,28 @@
       ]
     },
     {
+      "id": "constructor:b10-id-009",
+      "promptDigest": "7c50c7ee32a8c09dc638e6747c567d4a88c339f581fbc0f58f7d9714eb364db0",
+      "payloadDigest": "00d1e932de310a0e4b0fdc44d30e897164c24d377801e301b8ac83745a085697",
+      "game": "identity",
+      "adult": false,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 62,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Кулинарный блогер — современный узнаваемый образ, легко задавать отличимые вопросы."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-id-010",
       "promptDigest": "d023048b36af156d8c7012b23c586ee39de049ea10d1a0052b1b144d9d7d9541",
       "payloadDigest": "ebf90a1ff4cd20e98584e279e6a96d0435a008b691b649359b035f7ed282a456",
@@ -5511,6 +6176,28 @@
           "score": 6.5,
           "hardFailures": [],
           "reason": "Слишком общий образ папы и инструмента, угадывание точной связки будет произвольным."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b10-id-014",
+      "promptDigest": "74be070f2fedc0e7b931d759542e917258315d7ad3fe7ec3aa4785f11a40b292",
+      "payloadDigest": "6a1f473b5898e85860e2bc76f7e4ee35f8f385ccb975d433351823b76dc7fa2a",
+      "game": "identity",
+      "adult": false,
+      "topics": [
+        "exes",
+        "cringe"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 60,
+          "decision": "revise",
+          "score": 7.4,
+          "hardFailures": [],
+          "reason": "Бывший партнёр по танцам — абстрактный статус, трудно отличить от просто танцора."
         }
       ]
     },
@@ -5761,6 +6448,50 @@
       ]
     },
     {
+      "id": "constructor:b10-sp-008",
+      "promptDigest": "c2a696efbeda27fdd6cf4f5decdbbead8a8c9c26f82a9ff2c887d0080a9d6ae7",
+      "payloadDigest": "ca6422557c2a0a4ad72be7d7a58ef65c4e21899f756e8f839e274d12e2924791",
+      "game": "spy",
+      "adult": false,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 102,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Клуб настолок понятен, игрок, бариста и организатор имеют разные признаки."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b10-sp-012",
+      "promptDigest": "61247d97b90db1ccf7371bdec08bcaffc083c765ef55462957c8fb0380ab52ab",
+      "payloadDigest": "418394b8a75e6275b24c7e75bd96d94cc307373efa0dc21f5b76855d59a69c6d",
+      "game": "spy",
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 104,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Лофт для вечеринки, роли диджей, бармен и охрана естественны."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-sp-014",
       "promptDigest": "63580d83c9b333cc735bcb315811a40572ad0bea3fe76600653c18dfbc13dd7a",
       "payloadDigest": "d74d4a2b7573c597babb6a76f06ee0a5e2e92bbb14f64835500a689b72b37138",
@@ -5929,6 +6660,50 @@
       ]
     },
     {
+      "id": "constructor:b10-sy-001",
+      "promptDigest": "5f982a1ec1fce03d40bf96989f91c8d7b590cd55d5af51f9ef144f4a85641092",
+      "payloadDigest": "e0d4a56291e1f40e4fa001d4e3c350aaab3c2ab5036b0a1d0cad2870b2706432",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 126,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Картонная коробка или палка вместо игрушек, узнаваемая семейная ностальгия."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b10-sy-005",
+      "promptDigest": "e15ea4959debfcca1a84621a536d39fedde53aecb3dd034cef5ac6b0d8550e6d",
+      "payloadDigest": "ae81c25c5b545849cc5a5ded5f23645f4897995b991e88261bdc7188c243cb87",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 124,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Три ёлочных предмета против тяжёлых праздников, понятная ассоциация."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-sy-013",
       "promptDigest": "d681a5ee76f4ac21a2e38f882bd17ee886b1ce15f4572b65ec2a7f9634a056fd",
       "payloadDigest": "9e4d3cb38b5a6cb53769a33bf77ab72bfbcb9e18a3fdb54df606e57d1b76a72c",
@@ -6079,6 +6854,28 @@
           "score": 8.78,
           "hardFailures": [],
           "reason": "Мгновенный узнаваемый рефлекс для family/childhood: одна героиня, без встроенного правильного или неправильного варианта. Ответ подтверждён первичным текстом Перро 1900 (книга в Project Gutenberg, строки 483–487) и каталогом РГБ (содержание, строки 211–212 и 304–305), без копирования текста. Юмор N/A: неправильный ответ создаёт игрок. Нет целевого совпадения по словам Золушка/туфелька в текущей активной Wrong-колоде."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b10-wr-003",
+      "promptDigest": "120ca4ff7b30a08c0482dadb1e19ad6e3d00a49423c03ee583fbb5fe0100bce0",
+      "payloadDigest": "091e46157fb997f743c388c684628ae1431b00f5acab92f88026f24e03254fd7",
+      "game": "wrong",
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 147,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Зеркало заднего вида однозначно смотрит назад, ясная основа для смешного неверного ответа."
         }
       ]
     },
@@ -6325,6 +7122,29 @@
       ]
     },
     {
+      "id": "constructor:b11-au-030",
+      "promptDigest": "93adcb920d7a842ca5563afa9a050df1ddd0d04a20c228589efd43db56cd51fa",
+      "payloadDigest": "b5e18cfc4652718e50027052e2ca5b1d756e63713a29a43dcc9d570c31e3fe28",
+      "game": "auction",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 13,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Свидание как поддержка — удачное сравнение, вызывает разные ответы."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-au-032",
       "promptDigest": "931c226bfbf5cf9abef61031eb20ef352c93e51c974614c4e8aab16dc6503068",
       "payloadDigest": "56ca164aba2402b5a5ab6cbffa89c182200e541d73d06d836781c70e5fb70cf9",
@@ -6389,6 +7209,28 @@
           "score": 9.2,
           "hardFailures": [],
           "reason": "Преподаватель с красной ручкой — конкретный студенческий образ, легко угадывать."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-id-005",
+      "promptDigest": "f501c2ad26b53fecf658b20879d22ad793b5057a27ee838be3832daed68fdde3",
+      "payloadDigest": "ea602819e28ec97f01920fdef504e50cce38c9c260f01f7d0a6b20e9eddaae08",
+      "game": "identity",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "humor"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 61,
+          "decision": "revise",
+          "score": 8,
+          "hardFailures": [],
+          "reason": "Стеклодув достаточно конкретен, но название профессии непонятно части аудитории и реакция слабая."
         }
       ]
     },
@@ -6589,6 +7431,28 @@
       ]
     },
     {
+      "id": "constructor:b11-im-020",
+      "promptDigest": "04ef3fc6e7df83b54e06ceaf54d6449d7ab2fdcab1fce790dfaf99996cde4c50",
+      "payloadDigest": "af9c14c37cb9bea5d8b2ea16bfebe0018e6a84b1cc0228168a43757038e58a3b",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround3-accepted3.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Одна физическая и социальная форма, противоположная репутация; одинаково честные подсказки: стена, фотография, подпись, работники, школа. Почёт и позор различимы, вторая доска — вымышленная ироничная идея, а не обычная премия. Нет перевёрнутого дубля в Imposter."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-im-022",
       "promptDigest": "c3b34dfe929a0591d63ad5e2a2d6b8f1723123ea3e2f97334576498fbca8bfa8",
       "payloadDigest": "419b96c2e118dd8832865e9e15484d71d8dd7d2552295aeefa19c393ec08e41a",
@@ -6752,6 +7616,50 @@
       ]
     },
     {
+      "id": "constructor:b11-ph-010",
+      "promptDigest": "a8db9403b3aea648fe9fb4dc84df9f28cdb76ad60443e36c4ad4379bfdbb413c",
+      "payloadDigest": "70b47d2e419f277e38a8c23b5c9e0c4aec860804122ac3f96957ddfcd5167591",
+      "game": "phone",
+      "adult": false,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 88,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Перфоратор сверлит сыр, визуально ясно и смешно."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-ph-015",
+      "promptDigest": "4dffa2ce376dd8e43fd870cb73ccc38d8cc79a0e759e0b1c5ed0e75b4388d256",
+      "payloadDigest": "8e284e9855acbe5a58e5e981bf97471770fa194aa1b7581e274337777559c2ae",
+      "game": "phone",
+      "adult": false,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 90,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Серенада телефонной будке — простой абсурдный рисунок, не нужна музыкальная запись."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-ph-016",
       "promptDigest": "ce0570f424a4c5566c4524b3ed38c86003bbc52b04660a725cbaee724dd8ede4",
       "payloadDigest": "70cdb2f71b6cd62144b761754356ae4e43935f40da064077e09231d56369625c",
@@ -6770,6 +7678,28 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Previously independently accepted exact local runtime payload with frozen linked gate social46-49"
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-ph-017",
+      "promptDigest": "cd965776b4da1ec029549c87d8c7ab3e30ddd959dd7acf4563dc9ff94e3d759b",
+      "payloadDigest": "2ec657d87a091637c1e0a4e2cb6d1d4e637c1ec5f46dd346fcd378e621b18014",
+      "game": "phone",
+      "adult": false,
+      "topics": [
+        "nonsense",
+        "absurd"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 89,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Кофемолка на скейтборде — два узнаваемых объекта и действие."
         }
       ]
     },
@@ -7044,6 +7974,28 @@
       ]
     },
     {
+      "id": "constructor:b11-wr-012",
+      "promptDigest": "ccea0cbe339a19a2b7956bfb3367798d91555a1edb646b1a80fa2a8f4afa9ad6",
+      "payloadDigest": "6893c0ec9570101fafe80d8853328d865757c48dea921678d7fa2cb46e3b6502",
+      "game": "wrong",
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Коротко, конкретно, видимая вечеринка; музыка/песня/трек — один смысл, без корня ответа или готового неверного ответа. Ручной судья в Wrong принимает смысловые синонимы. Humor N/A: шутка рождается из неверного ответа, тусовочный контекст виден."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-wr-016",
       "promptDigest": "5790342447c262c614c44356ca542e39f62ecb235f6f01304560da4cbbf1af3b",
       "payloadDigest": "126e41b5b60bfc7ba4b39a29fe9018ba798ba12f23f3f2b99708a1558511a324",
@@ -7131,6 +8083,29 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Понятный взрослый рефлекс алиби/отмазки, допускает оба эквивалента, открытая неверная реплика."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-wr-032",
+      "promptDigest": "4ae0ba0b73261d350a43d4dd5fdd51dde1fa23149f8a3ae528e81c2d79ce5122",
+      "payloadDigest": "ac49e0d7856d4f7c828057b7e005ea127e736d5f6ea52aaa4203b263de1653b4",
+      "game": "wrong",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json",
+          "index": 4,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Явное сокрытие брака на свидании, взрослый красный флаг и ревность, ответ кольцо/обручальное кольцо однозначен, нужное слово не встроено в вопрос. Короткий естественный рефлекс; ручной судья принимает смысл."
         }
       ]
     },
@@ -7276,6 +8251,29 @@
       ]
     },
     {
+      "id": "constructor:b12-ch-030",
+      "promptDigest": "24e4d31494de92bb142028f6557a7b5da95fcdf3136138df36a499082c4d0bef",
+      "payloadDigest": "a2a327cb31b299688965673a2d1d3240b8fffb752b17805f7a65bf0a437d873e",
+      "game": "charades",
+      "adult": true,
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround3-accepted3.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 8.4,
+          "hardFailures": [],
+          "reason": "Три слова: брак явно обозначен (указать на безымянный палец/кольцо), тайный флирт — оглянуться, затем подмигнуть/послать воздушный поцелуй воображаемому собеседнику. Взрослый романтический красный флаг и плохое свидание с женатым. Отличается от действующего «Прятать обручальное кольцо» (другое ключевое действие) и ошибки во флирте. Не требует касаний."
+        }
+      ]
+    },
+    {
       "id": "constructor:b12-co-009",
       "promptDigest": "7468675f2ec096cddf0139ba6752782b01a6c3105c5d7b655c1cd4ce85f65e06",
       "payloadDigest": "4d690608e45aea8a8f25c3e991fe605eec64a27ac541e1a982049f5987109510",
@@ -7316,6 +8314,28 @@
           "score": 9.5,
           "hardFailures": [],
           "reason": "Самозваная VIP-зона и запрещённые подушки дают конкретный конфликт."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b12-co-015",
+      "promptDigest": "c40f37662f0ab0d15a0c957e648a16a94a4a7726a27b5e9f87223066942d2c3d",
+      "payloadDigest": "685e8fd60f470a0ce6895e774db198c1a54eae453ac9e085575b9d895b6de803",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 32,
+          "decision": "revise",
+          "score": 7.1,
+          "hardFailures": [],
+          "reason": "Инструкция к цветку неясна: кого обвинить, в чём вина, почему это флирт."
         }
       ]
     },
@@ -7793,6 +8813,51 @@
       ]
     },
     {
+      "id": "constructor:b12-ra-040",
+      "promptDigest": "d38e018fd91fb237e91543c490bd466376171e4e5b91c20b03800e31f052a950",
+      "payloadDigest": "1a122494190a86b703c32c34fcc37cd09055f86c2f34f321dd50c9638ebff689",
+      "game": "ranking",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 98,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Имя собеседника приходится смотреть в телефоне прямо на свидании, взрослый стыд."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b12-st-003",
+      "promptDigest": "ef747fe0c46787e41618e81682eff83b93465de5e1032c894483ade213a9abd9",
+      "payloadDigest": "6c477fea1c94d9c068d9648ba995bfef840f0d5834c9f19cf751a41a567c1134",
+      "game": "story",
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 110,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Навигатор дал машине выходной посреди маршрута, простая абсурдная завязка."
+        }
+      ]
+    },
+    {
       "id": "constructor:b12-st-005",
       "promptDigest": "d6d88add8c13d0d2f1820969d3cf1de5a05c5f61a8c03d5beff41b856462b112",
       "payloadDigest": "4931b4457f8672153c9d9734144555b11d187ad13883050b09f757b35ec3898f",
@@ -8049,6 +9114,28 @@
       ]
     },
     {
+      "id": "constructor:b15-fl-014",
+      "promptDigest": "0c29ae527389c5f357029143292b6910e895b55c767f92ebdf3af8735580e222",
+      "payloadDigest": "bcc24aba41d173b5b06072346dcd80dfec7888d5b16775e8fedf0f9af2b220e1",
+      "game": "flag",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "greenFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 54,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Пропуск конкурсов без объяснений — ясный зелёный флаг новогодней тусовки, ведёт к обсуждению."
+        }
+      ]
+    },
+    {
       "id": "constructor:b15-fl-020",
       "promptDigest": "c456901a5cd0bdc28e6e94e689383d9e2649f860bbb3a3fb3d0638556b22dfa6",
       "payloadDigest": "c9583e999a3fc8152bbd2a88cec598d04a694bdbe4cb5560f433f1f3dcd1c440",
@@ -8184,6 +9271,28 @@
           "score": 8.7,
           "hardFailures": [],
           "reason": "Половина дня без ответа, но честное обещание связи — реальное спорное отношение, не автоматический красный зелёный."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b15-ne-002",
+      "promptDigest": "dfa17550dc36dc0c41e1ad819543bc81182b34f4e0c79760d19d9258505cd819",
+      "payloadDigest": "36a3aca0f7b5d88aef7789341a0d0f370f60d9b083fd294d68cb8f9d8013e6c4",
+      "game": "never",
+      "adult": false,
+      "topics": [
+        "money",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 82,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Купить лишнего ради бесплатной доставки, узнаваемый экономический абсурд."
         }
       ]
     },
@@ -8595,6 +9704,28 @@
       ]
     },
     {
+      "id": "constructor:b15-tr-012",
+      "promptDigest": "8abf412e3f51bc6e7b5fb4101d44a1fe3467ffc0ba91ac1819d840f50b33d9b6",
+      "payloadDigest": "e331f4ef641b6c91c35ec4a4ef147f6c0495fb30808c4a861772c61a5253741f",
+      "game": "truth",
+      "adult": false,
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 131,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Мэр собственной квартиры — короткий абсурдный вопрос и смешные ответы."
+        }
+      ]
+    },
+    {
       "id": "constructor:b15-tr-024",
       "promptDigest": "81e133f28196cefc0d946f04645127b89dbfd17e2ee0a94f2d1d53d8a53e57d5",
       "payloadDigest": "0865163cc12557571e5f19187c24e4d2c7a1f2e86d4b5bf38534738cb5c1ef9b",
@@ -8758,6 +9889,28 @@
       ]
     },
     {
+      "id": "constructor:b16-au-001",
+      "promptDigest": "4d5a4007624e5cee2f88f095715dcb61a54b45463c32f20a20770218cf27b2a6",
+      "payloadDigest": "7960b3c7b9d9e39b4c5e0c091ad987dea35b4e2b83907c15fa5cd9b80f4834be",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Знакомое детское воображение, расчёска/пульт/банан/бутылка — физически разные ограниченные правдоподобные ответы; компания может оценить факт, нет встроенного таймера. Старая замена меча отличается целью игры и множеством подсказок: предмет пригодный как микрофон не обязательно годится как меч."
+        }
+      ]
+    },
+    {
       "id": "constructor:b16-au-008",
       "promptDigest": "74feabdf36d0c46dcaead28a1b2900417d74edc7f92872cf465c3757826a0f68",
       "payloadDigest": "7c8a5bf1e7b90d11c63202af1566beed8bf1ce1dd2266c5f136e49f81d9740b1",
@@ -8893,6 +10046,28 @@
       ]
     },
     {
+      "id": "constructor:b16-co-003",
+      "promptDigest": "7822411ae9388c05e58bc03ea9331b74ad6c7cb2e5f69ba00f4616d38f04e04e",
+      "payloadDigest": "a0f82e3e69e732b2787cbeda993a741846b14a3e3b2bd4a3189281b50ae2481f",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 34,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Коврик с садом грязи — визуально ясный абсурд с обвинением и защитой."
+        }
+      ]
+    },
+    {
       "id": "constructor:b16-co-004",
       "promptDigest": "55ee855322b5ea324bbb21a9ffcf47c9afca63e13a3b75ef3a3be6f1b751307b",
       "payloadDigest": "54c001f45acd752ef38389826d82ff8d34483c1701c46869fef42a52cd8f069c",
@@ -8945,6 +10120,28 @@
       ]
     },
     {
+      "id": "constructor:b16-co-008",
+      "promptDigest": "38527fa7977c232a4570097bb1c254e74227b8b788b42ff76391e39e7e8f4af2",
+      "payloadDigest": "f8bd6223ebb090d91d78e7dfc0fe9f4304d70828998269d309cda823c69fc070",
+      "game": "court",
+      "adult": false,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 33,
+          "decision": "revise",
+          "score": 8,
+          "hardFailures": [],
+          "reason": "Водонагреватель как подсудимый абсурден, но друзья у крана плохо объясняют его виновность и роли."
+        }
+      ]
+    },
+    {
       "id": "constructor:b16-co-012",
       "promptDigest": "7a6d99bcd8cccf6d371916367664e628d4e9f890989d4c47de285162bb5977fe",
       "payloadDigest": "c5f44c97dba7bbc80b06b53d011f5e724406081fff617093a741e54a7cddbaca",
@@ -8985,6 +10182,29 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Абсурдная репутационная демонстрация диплома и спор о месте, есть обвинение и защита."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b16-co-019",
+      "promptDigest": "5b928c578bafa2bfff9c651bf8c11838981f8da8c3b0b59387c45e7a66cb5bc2",
+      "payloadDigest": "b79d24bd5ed25be73f5976524705567921dff14cff59d51ec70fec1fe5383d6e",
+      "game": "court",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 35,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Анкета свидания в отделе кадров — знакомый неловкий контраст, судебный сюжет понятен."
         }
       ]
     },
@@ -9086,6 +10306,29 @@
           "score": 8.5,
           "hardFailures": [],
           "reason": "Диджей на дискотеке — узнаваемый персонаж, вопросы о музыке и месте позволяют угадать роль."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b16-id-019",
+      "promptDigest": "d18f077ff5415bc0dc08655d14570272aedbb0a9be89f0fa8fa26956cb8998e7",
+      "payloadDigest": "09df718c6170ab2e04acae20daef7846361d2193073fc6204a0b7ce06f40c625",
+      "game": "identity",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/catalog-accepted3.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 8.5,
+          "hardFailures": [],
+          "reason": "Понятная взрослая роль: семейный статус и ухаживание создают у друзей вопросы да/нет о браке, свидании, романтических намерениях. «Ревнивый ухажёр» отличается центральным признаком; женатый — про семейную верность, не про эмоцию ревности. Не нужно раскрывать реальные отношения."
         }
       ]
     },
@@ -9301,6 +10544,28 @@
       ]
     },
     {
+      "id": "constructor:b16-im-012",
+      "promptDigest": "7203fae39b8c55a296123c2cc277cc900e1ef33d04e39f16e7afad1695ff8bb0",
+      "payloadDigest": "d959781c48400170e179274f21f3f57d87868e9056f93a57da5e09e5ac3430a3",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 69,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Конфетти и серпантин похожи по празднику, различимы формой и движением."
+        }
+      ]
+    },
+    {
       "id": "constructor:b16-im-019",
       "promptDigest": "0299d38216bade0d0971f9fcba9909a3db1d4627f067db8a0a2ef57772639b39",
       "payloadDigest": "9d4c0fa2fe1406bafa5e423dcb966942d0d3aacd292a59f6c99f09d25de3da8f",
@@ -9389,6 +10654,28 @@
           "score": 8.45,
           "hardFailures": [],
           "reason": "Previously independently accepted exact local runtime payload with frozen linked gate social52-53"
+        }
+      ]
+    },
+    {
+      "id": "constructor:b16-sp-006",
+      "promptDigest": "28decc278ca60d31b8eb91da5888376e11295d02d4f6d8ce0b71645d1a0f93af",
+      "payloadDigest": "57ab5eb723d9f23aec4174655e34caabb4a4d241f0f76de95b29b66f83a6fffa",
+      "game": "spy",
+      "adult": false,
+      "topics": [
+        "money",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 103,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Блошиный рынок с продавцом и оценщиком даёт разнообразные вопросы о товарах и цене."
         }
       ]
     },
@@ -9840,6 +11127,28 @@
       ]
     },
     {
+      "id": "constructor:b17-fi-008",
+      "promptDigest": "4f51963495c50cb64c39b40a5cd3f0aa2eb03ed4e55c3fdfefe4f2e992fc2320",
+      "payloadDigest": "7b9bcf2164459649e619613a0c4defdcbda17c04004ba54329195fe26f8c0138",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 48,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Мамины слова при виде бардака узнаваемы и естественны."
+        }
+      ]
+    },
+    {
       "id": "constructor:b17-fi-009",
       "promptDigest": "ed8d38a061c37ae81348b6558ce76ba94a3e5129355500aea11271ec7fcc5d19",
       "payloadDigest": "63b15fd54d8f3db0da1fec99fe4fb06dd163b6ee3d01acb50a9f1dd5cee692fa",
@@ -9880,6 +11189,50 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Три смешных импровизированных микрофона, понятное вечериночное применение."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b17-fi-015",
+      "promptDigest": "3c50e19896ec0c03a732c09aed26fe8ee02aa471fc7ba03b6d0eaca6d16fe4bb",
+      "payloadDigest": "bf6125c367e55cf134e109a00b857dea4427694cb1372eb678e6fc291d6fc9ce",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 46,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Запрещённые игрушки в ванной — конкретная ностальгия, легко назвать."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b17-fi-021",
+      "promptDigest": "c0f6c28c6d6167036580d64cc57114a45497626fd3d127c7c5721b2e696b2e3e",
+      "payloadDigest": "ef5ecc580690d6becfa36db2a9d74294342808872a28103ad1ef4b3d415f0e4b",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 47,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Нелепые украшения двери к Новому году дают необычные быстрые ответы."
         }
       ]
     },
@@ -10306,6 +11659,28 @@
       ]
     },
     {
+      "id": "constructor:b18-al-003",
+      "promptDigest": "6a15186b322ecf2f087ca700eb717f9d39c0bdc9383d014f79a4d59dc34263be",
+      "payloadDigest": "5e18bbaf0d3b77f40c2d10a7586e63fc629b63510dcc9bfd5dbe6d68db4f9b0c",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Пустой зачётный лист узнаваем у студентов, запреты создают смешные обходы."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-al-004",
       "promptDigest": "540cb1f534be67910d70598164a2fcccd185d834493f08d3a7261ec30eeb216e",
       "payloadDigest": "e9d853ccb5bfbf03ab0a9d047c2bc064d29170a96928cbbfd81133c2ac17687e",
@@ -10402,6 +11777,28 @@
       ]
     },
     {
+      "id": "constructor:b18-al-015",
+      "promptDigest": "3569da517acdca62951ab63660c8ed072672eede9816f1f83202a6e87f336c02",
+      "payloadDigest": "6253b74a04b75b1d4130ebd8a01c04f792e1023757a9cd841741ee016956c598",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/catalog-accepted3.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Знакомый ностальгический объект, простые признаки: карманный экран, кнопки, уход и необходимость реагировать на сигналы. Три табу осмысленные, не слишком простые; соответствует childhood/family. Название не требует дополнительного фактического утверждения."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-al-022",
       "promptDigest": "22a538b1db523886eec56fbaba4a5b665834e660946a24aaffbc759bc568927d",
       "payloadDigest": "5cce74ea230e66aee3152196996271cea40571b9b2eec2809fba936490e66e0c",
@@ -10421,6 +11818,29 @@
           "score": 8.5,
           "hardFailures": [],
           "reason": "Конкретное узнаваемое взрослое селфи, три запрета оставляют много объяснений через позу/одежду; не просит присылать фото."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b18-al-023",
+      "promptDigest": "b38ae5b72d1e0fd04fca6c6c96d82bc4824d1cf1a70bdc5f22c883e9eda35f5f",
+      "payloadDigest": "fa931813c75be897b263ba7d34ed169ab13aebe34a46e5147e76fdc7396d4e9d",
+      "game": "alias",
+      "adult": true,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Взаимное недоверие и проверка телефона — конкретный взрослый красный флаг, не реальное нарушение приватности."
         }
       ]
     },
@@ -10466,6 +11886,28 @@
           "score": 9.2,
           "hardFailures": [],
           "reason": "Траур по интернету — короткое абсурдное чёрное переосмысление, безопасный вымышленный объект."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b18-da-015",
+      "promptDigest": "689ea7e1b1aee110e162425ad2acf0f80e0cc19f32abab3b1926a01b0c43285c",
+      "payloadDigest": "6c85756001fb6cd3aacbcbca91823a6467253b3e407f617545cb9192a0f29219",
+      "game": "dare",
+      "adult": false,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 41,
+          "decision": "revise",
+          "score": 7.7,
+          "hardFailures": [],
+          "reason": "Две игрушки разговаривают без причины, выглядит как детский театральный этюд."
         }
       ]
     },
@@ -10695,6 +12137,28 @@
           "score": 9.3,
           "hardFailures": [],
           "reason": "Видео о прохождении собеседования во время него — ясный и смешной кринж."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b18-ra-003",
+      "promptDigest": "233be1ec0692cff2657e71fd8ec172de1d32e2bc280ab23f84bc4a58c7e1c010",
+      "payloadDigest": "75b9dc1d0d5d3fc0bab9ccc85ec92f30d38edc92b0886e1e560043925233d19a",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 96,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Поднять руку на защите как школьник — конкретный студенческий кринж."
         }
       ]
     },
@@ -10932,6 +12396,28 @@
       ]
     },
     {
+      "id": "constructor:b18-sp-021",
+      "promptDigest": "6cc5a745030f02f477f6472631097dea61f8b47e491ead0f5a620df6a0a3d394",
+      "payloadDigest": "1b060df2ce90f29d97258ea1876d865465951a253134801f6553e590a66bba36",
+      "game": "spy",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/reround8-accepted5.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Это конкретное бюро потерянных вещей внутри взрослого заведения, не обычный стриптиз-клуб: ключевые вопросы кто забыл/что найдено/как забрать, роли охраны и уборщика имеют различные основания знать о потерях. Шесть ролей естественны в месте, без действий или личных признаний. Отличается от действующего обычного клуба самой механикой сцены, не прилагательным."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-sp-029",
       "promptDigest": "f9a8eb3ab0af7ea15225e795c64278528d52ce037d4f34bccd70e99c244bf5cb",
       "payloadDigest": "21993c8079fe5ad88b8bfedad7b8aad622a6deaa34134edd23a8ee5f00314c50",
@@ -11024,6 +12510,28 @@
       ]
     },
     {
+      "id": "constructor:b18-st-010",
+      "promptDigest": "c70850965d120347e7e1a1da2e7d14ae065477a21d5d2115b87a0a6c633f35ac",
+      "payloadDigest": "6bd58ce3cbd242fb143a30449d5a85d6ac1ed81eefb369944351cb07c445c2a0",
+      "game": "story",
+      "adult": false,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 109,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Ремонт стиралки вместо музыки на тусовке создаёт сильный комический конфликт."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-st-014",
       "promptDigest": "13c32adc4ed772a77e6cff66fdabf80f6cad85f3a19e3af5c85ef154a43bc0fe",
       "payloadDigest": "856fa52c582a7672240b6e908b0c00b123e5f8cfb1a615c02f7f5ec82860771d",
@@ -11069,6 +12577,29 @@
       ]
     },
     {
+      "id": "constructor:b18-st-031",
+      "promptDigest": "ef36ef2f6037fb5a9363119ce29b689bae6e2181332882a1903b006a0d45b6f1",
+      "payloadDigest": "8d8166b4c7ff3e8e1599d1e618694c0e9ec250be2b143266b4c8b56d030c54e3",
+      "game": "story",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 112,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Перепутанные инструкции в интимном заказе, взрослая бытовая неловкость."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-wh-025",
       "promptDigest": "a29ff1f0f9f93812ac864bb5a4634dd82d5055c3816cad075bfa9d83f746a08e",
       "payloadDigest": "ad170e45e150830b8f86f015bade97740d2e9fb786457c8e9f9ca168163a0266",
@@ -11088,6 +12619,29 @@
           "score": 8.7,
           "hardFailures": [],
           "reason": "Простой узнаваемый сценарий скрытой измены, вызывает обсуждение."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b18-wh-026",
+      "promptDigest": "7d53fd40f992b03db65a6d4eda902e484f92e2348ded62acd4e5fcc1a4252127",
+      "payloadDigest": "82fa15d5efcd4ab1ba53f64dfc44fa527decc1ccff4f024d0e83e7cc6c07bdb7",
+      "game": "who",
+      "adult": true,
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 142,
+          "decision": "revise",
+          "score": 8,
+          "hardFailures": [],
+          "reason": "Длинная заранее готовая шутка про гарантию трусов не оставляет игрокам собственного смешного хода."
         }
       ]
     },
@@ -11332,6 +12886,28 @@
       ]
     },
     {
+      "id": "constructor:b19-ne-007",
+      "promptDigest": "83df00bb5efd3ebcc2e1f6268b0ea45c65b1d71fe083fe34e6603b54d460de8d",
+      "payloadDigest": "d38c0d254ce8c37544e3b37f7818bcf6f91b2ba4a8c4254e6c53ec45f3db333e",
+      "game": "never",
+      "adult": false,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 81,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Поиск своей машины по фото чужой — точный автомобильный кринж."
+        }
+      ]
+    },
+    {
       "id": "constructor:b19-ne-026",
       "promptDigest": "605eaa804bfb05659160868c52a3de0bdb9f3cd448969d0f4d495e023baaa2cc",
       "payloadDigest": "3c7de4c3f86c277346814e8b938036582ec3c9b7e1327f4b36ad7dcbfc531225",
@@ -11454,6 +13030,28 @@
       ]
     },
     {
+      "id": "constructor:b19-ra-004",
+      "promptDigest": "5112ea4aea6215424b3ec3245de133ac4878865481dc632504bc4f7e275e18a0",
+      "payloadDigest": "fa3c56c5fa871d8c9b7d29072857145bb6828093407dbcbe579a72475a2798c7",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 97,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Два узнаваемых блогерских провала, шкала имеет ясные полюса."
+        }
+      ]
+    },
+    {
       "id": "constructor:b19-ra-012",
       "promptDigest": "e6f73d3dc8167f23bf416d653ef3912f4fc693b19f2ac75815d49674ee7ce17f",
       "payloadDigest": "96cd71b24ff513e633f0c8e7bd3a7d0d1cf2901b776056f002b5f3ccbbbe68ca",
@@ -11472,6 +13070,28 @@
           "score": 9,
           "hardFailures": [],
           "reason": "Детское фото и публичный рассказ родителей — сравнимый стыд; понятные полюса."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b19-ra-014",
+      "promptDigest": "5e2f87d686ce5e9e351482c17b73e4ba0333f6c45d71ae23b32d8d3a48122e1e",
+      "payloadDigest": "dd6ac3fb905da1d7d1fd1c248d77712b299b626d8b3b3916d20a57ac782760c0",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "reputation",
+        "opinion"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 95,
+          "decision": "revise",
+          "score": 7,
+          "hardFailures": [],
+          "reason": "Звания мастер закрытых вкладок и академик чистых кружек абстрактны, непонятно как сравнивать шкалу."
         }
       ]
     },
@@ -11705,6 +13325,28 @@
       ]
     },
     {
+      "id": "constructor:b19-wh-003",
+      "promptDigest": "65021d9c29a25be2d15e6c67d94500a0322c207c892832acf7665063e6ff15bd",
+      "payloadDigest": "de9122b9cce2077588af1fac0f46cb0a18a1ed8d1a021260b26e8125c86779eb",
+      "game": "who",
+      "adult": false,
+      "topics": [
+        "money",
+        "stupid"
+      ],
+      "weight": 0.55,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 138,
+          "decision": "revise",
+          "score": 8.1,
+          "hardFailures": [],
+          "reason": "Кошелёк ради бонусных карт — обычная практичная покупка, шутка слабая."
+        }
+      ]
+    },
+    {
       "id": "constructor:b19-wh-017",
       "promptDigest": "79bde2eedfcebde88ba6ed2b72c5705ceb9ae2738f66dcddcbb8463e07cb41c9",
       "payloadDigest": "402454895c5d8342351fa697639386777661b565acd41013408535ed90ad2ac1",
@@ -11723,6 +13365,29 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Праздничный абсурд и узнаваемые роли компании."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b19-wh-033",
+      "promptDigest": "a5e175ee208d077e9a96f86a6ba6b24e63354aa0334309cb92ea97995e3db7ae",
+      "payloadDigest": "cae56807302924397974ef203a043da68e2823572552ca6b4ef7f1a658c7bb42",
+      "game": "who",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 141,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Отмазка за странный интимный заказ, неловкий взрослый типаж без реального разоблачения."
         }
       ]
     },
@@ -11813,6 +13478,28 @@
           "score": 8.8,
           "hardFailures": [],
           "reason": "Начальник повышает комнатное растение — один абсурдный монолог, можно выполнить сидя."
+        }
+      ]
+    },
+    {
+      "id": "constructor:t15-dare-008",
+      "promptDigest": "5f7808f7bdcf68ca0a80d97784aa0f686e570982e0c283a75e7d8d797949fe8b",
+      "payloadDigest": "f54a321b1f542edadb4c6482f399a296c3ebbcb44c086b4441b6e841e42f143c",
+      "game": "dare",
+      "adult": false,
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 39,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Родитель ждёт уборки комнаты со вчера — понятная голосовая и мимическая сценка."
         }
       ]
     },
@@ -11927,6 +13614,28 @@
           "score": 8.65,
           "hardFailures": [],
           "reason": "Узнаваемый 67/аура контекст и конкретное отсутствие согласия; допускает обсуждение границы юмора."
+        }
+      ]
+    },
+    {
+      "id": "constructor:t15-lie-001",
+      "promptDigest": "14b9827d981962b4f69e2e429386f5dea543a70fc2f05a370aeb51998d70d7da",
+      "payloadDigest": "8bf9044a5b52f64461cb5c2b294772537183d97544fb13dc396eae99bf2964d1",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 75,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Детские отмазки за сломанную вещь, сравнимые и смешные истории."
         }
       ]
     },
@@ -12138,6 +13847,28 @@
       ]
     },
     {
+      "id": "constructor:t15-sync-004",
+      "promptDigest": "061490b553924c955c7d65c26e67558ecd56adad1a83213b8e2239242ef556be",
+      "payloadDigest": "0a52558ef194b17cc5825be588a3cc97f7d5ece1f6fd32677f8a5e723e0632ca",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "students",
+        "money"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 125,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Скидки, отсутствие опечаток и телепорт на пары, три конкретные студенческие мечты."
+        }
+      ]
+    },
+    {
       "id": "constructor:t15-sync-008",
       "promptDigest": "06700312b38172322e7ac25accf06efcaa88a0a2f6cf589f77b4a20d0870917f",
       "payloadDigest": "74f2de69decd03ecdcfc36c226640eaba8ce728e3b35b53e82c1d07a5ddfefca",
@@ -12157,6 +13888,28 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Конкретное разоблачение тайной симпатии, сопоставимые естественные реакции."
+        }
+      ]
+    },
+    {
+      "id": "constructor:t15-truth-001",
+      "promptDigest": "ac5fe9130243c4db166ff65f68513939846075c50c020f6656eb07904509f2b0",
+      "payloadDigest": "c795aea4ee8f2036e2bf8b5232054d789e6ecde98d26fa004da60b6d1849ee1f",
+      "game": "truth",
+      "adult": false,
+      "topics": [
+        "humor",
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v41-audit-e/audit-e-review.json",
+          "index": 133,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Внутренний прикол компании, непонятный извне, вызывает личную историю."
         }
       ]
     },

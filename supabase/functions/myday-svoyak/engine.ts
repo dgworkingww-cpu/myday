@@ -1,8 +1,9 @@
+import {predictionReveal,type RevealMedia} from "./reveal-media.ts";
 import type { ArenaRules,Rules } from "./rules.ts";
 import { partyModifierAt,partyModifiers,settlePartyModifier } from "./party-modifiers.ts";
 const partyById=new Map(partyModifiers.map(m=>[m.id,m]));
 const targeted=new Set(["pick-pocket","gift-pick","gift-from-me","dividend","debt-relief","swap-close"]);
-export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};djUrl?:string;alt?:string;credit?:string;source?:string;license?:string};
+export type Question={prompt:string;choices:string[];correct:number;explanation:string;reference?:string;visual?:string;typed?:boolean;aliases?:string[];photo?:string;media?:{kind:"audio"|"video";file:string;variant?:"original"|"8bit"|"reverse"|"slow"|"fast"};revealMedia?:RevealMedia;djUrl?:string;alt?:string;credit?:string;source?:string;license?:string};
 export type Deck={rounds:{name:string;cells:Question[]}[];final:Question;finalTheme?:string};
 type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};
@@ -50,10 +51,10 @@ function finishBids(s:Room,now:number){
  else{c.twist=undefined;shared(s,now,true);}
 }
 const canPick=(s:Room,seat:number)=>seat===s.picker||(!s.arena&&seat===0);
-function reveal(s:Room,now:number,outcome:"right"|"missed"|"timeout") {s.phase="reveal";s.deadline=s.rules?.review==="host"?0:now+(s.rules?10000:6500);s.openAt=0;s.clue!.outcome=outcome;}
-function retry(s:Room,now:number) {
+function reveal(s:Room,d:Deck,now:number,outcome:"right"|"missed"|"timeout") {s.phase="reveal";s.deadline=s.rules?.review==="host"||predictionReveal(getQuestion(s,d,s.clue!.cell))?0:now+(s.rules?10000:6500);s.openAt=0;s.clue!.outcome=outcome;}
+function retry(s:Room,d:Deck,now:number) {
  const c=s.clue!;
- if(c.tried.length===s.players.length){reveal(s,now,"missed");return;}
+ if(c.tried.length===s.players.length){reveal(s,d,now,"missed");return;}
  c.window++;c.winner=null;c.selection=null;c.written=null;
  s.phase="buzz";s.openAt=now+2400;s.deadline=s.openAt+(s.rules?s.rules.buzz*1000:8000);
 }
@@ -80,11 +81,11 @@ export function normalize(s:Room,d:Deck,now:number):boolean{
   case "gift": exclusive(s,(s.picker+1)%s.players.length,when,true);break;
   case "bid": finishBids(s,when);break;
   case "race":
-  case "buzz": reveal(s,when,"timeout"); break;
+  case "buzz": reveal(s,d,when,"timeout"); break;
   case "answer": {
    const c=s.clue!;const w=c.winner!;
    c.tried.push(w);c.lastName=s.players[w].name;s.players[w].streak=0;if(penalty(s))points(s,w,-c.value);
-   if(soloTwist(s))reveal(s,when,"timeout");else retry(s,when);break;
+   if(soloTwist(s))reveal(s,d,when,"timeout");else retry(s,d,when);break;
   }
   case "reveal": next(s,d,when);break;
   case "wager": finalStart(s,when);break;
@@ -111,8 +112,8 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
  if(a.type==="close"&&seat===0){s.phase="closed";s.deadline=0;s.openAt=0;s.reading=undefined;changed=true;return out();}
  if(a.type==="start"&&seat===0&&s.phase==="lobby"&&s.players.length>=2){s.phase="board";if(s.arena)s.arena.roundBaseline=s.players.map(p=>p.points);changed=true;return out();}
  if(s.arena&&["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip"].includes(a.type)&&a.round!==s.arena.round)return out("Раунд уже сменился. Смотри актуальное табло.");
- if(a.type==="media-skip"&&seat===0&&(modOptions(s)?.catalog===25||modOptions(s)?.catalog===26||modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45)&&s.clue&&a.cell===s.clue.cell&&["buzz","answer","race"].includes(s.phase)){
-  const q=getQuestion(s,d,s.clue.cell);if((q.photo??q.media?.file)?.startsWith("media/v16/")){s.reading=undefined;reveal(s,now,"missed");changed=true;return out();}
+ if(a.type==="media-skip"&&seat===0&&(modOptions(s)?.catalog===25||modOptions(s)?.catalog===26||modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46)&&s.clue&&a.cell===s.clue.cell&&["buzz","answer","race"].includes(s.phase)){
+  const q=getQuestion(s,d,s.clue.cell);if((q.photo??q.media?.file)?.startsWith("media/v16/")){s.reading=undefined;reveal(s,d,now,"missed");changed=true;return out();}
  }
  if(s.reading){
   if(a.type==="read-done"&&seat===0&&(s.clue?s.clue.cell===a.cell:s.phase==="final")){
@@ -162,7 +163,7 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
  const c=s.clue;
  if(c?.dj&&s.phase==="buzz"&&seat===0&&a.cell===c.cell){
   if(a.type==="dj-start"&&!s.openAt){shared(s,now);changed=true;return out();}
-  if(a.type==="dj-skip"){reveal(s,now,"missed");changed=true;return out();}
+  if(a.type==="dj-skip"){reveal(s,d,now,"missed");changed=true;return out();}
  }
  if(a.type==="gift"&&s.phase==="gift"&&c&&seat===s.picker&&Number.isInteger(a.target)&&a.target!>=0&&a.target!<s.players.length&&a.target!==seat){
   exclusive(s,a.target!,now,true);changed=true;return out();
@@ -199,8 +200,8 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
   }
   if(right){
    const p=s.players[seat];p.correct=(p.correct??0)+1;p.streak=(p.streak??0)+1;p.best=Math.max(p.best??0,p.streak);
-   s.picker=seat;c.winner=seat;reveal(s,now,"right");
-  } else{s.players[seat].streak=0;if(s.phase==="race"){if(c.tried.length===s.players.length)reveal(s,now,"missed");}else if(soloTwist(s))reveal(s,now,"missed");else retry(s,now);}
+   s.picker=seat;c.winner=seat;reveal(s,d,now,"right");
+  } else{s.players[seat].streak=0;if(s.phase==="race"){if(c.tried.length===s.players.length)reveal(s,d,now,"missed");}else if(soloTwist(s))reveal(s,d,now,"missed");else retry(s,d,now);}
   return out();
  }
  if(a.type==="next"&&s.phase==="reveal"&&(seat===0||seat===s.picker)){next(s,d,now);changed=true;return out();}
@@ -220,6 +221,7 @@ export function view(s:Room,d:Deck,actor:string,code:string,rev:number,now:numbe
  const c=s.clue;
  const q=finalPhase?d.final:c&&s.phase!=="gift"&&s.phase!=="bid"?getQuestion(s,d,c.cell):null;
  const revealed=s.phase==="end"||s.phase==="reveal";
+ const resultMedia=predictionReveal(q);
  const partyMod=c?.partyMod?partyById.get(c.partyMod):undefined;
  return {code,rev,now,phase:s.phase,me,host:me===0,max:s.max,picker:s.picker,seen:s.seen,
   players:s.players.map((p,i)=>({name:p.name,points:p.points,correct:p.correct??0,streak:p.streak??0,best:p.best??0,roundPoints:s.arena?p.points-(s.arena.roundBaseline[i]??p.points):undefined,ready:s.phase==="wager"?p.wager!==null:s.phase==="final"?p.final!==null:false,own:i===me,stake:s.phase==="end"?p.wager:undefined})),
@@ -227,7 +229,7 @@ export function view(s:Room,d:Deck,actor:string,code:string,rev:number,now:numbe
   themes:d.rounds.map(r=>r.name),finalTheme:d.finalTheme??"Умом дурь не понять",rules:s.rules,reading:s.reading,openAt:s.openAt,deadline:s.reading?0:s.deadline,
   ownWager:s.players[me]?.wager??null,ownFinal:s.players[me]?.final!==null&&s.players[me]?.final!==undefined,
   clue:c?{partyMod:partyMod?{title:partyMod.title,description:partyMod.description,targeted:targeted.has(partyMod.id),spent:!!c.partySettled}:undefined,partyEffects:c.partyEffects,cell:c.cell,window:c.window,winner:c.winner,tried:c.tried,lastName:c.lastName,value:c.value,rawPrice:c.rawPrice,big:c.doubled??(c.cell===s.bonus),selection:revealed?c.selection:undefined,outcome:revealed?c.outcome:undefined,twist:c.twist,typed:c.typed,written:revealed?c.written:undefined,ownBid:c.bids?.[me],offered:c.bids?.filter(x=>x!==null).length,bidMax:s.phase==="bid"&&me>=0?bidMax(s,me):undefined}:null,
-  question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,media:q.media,dj:!!c?.dj||undefined,djUrl:c?.dj&&me===0&&!revealed?q.djUrl:undefined,alt:(modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45)&&!revealed&&((q.photo??q.media?.file)?.startsWith("media/v16/")||(modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45)&&!!q.photo)?undefined:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
+  question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,media:q.media,...(revealed&&resultMedia?{revealMedia:resultMedia}:{}),dj:!!c?.dj||undefined,djUrl:c?.dj&&me===0&&!revealed?q.djUrl:undefined,alt:resultMedia&&!revealed?undefined:(modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46)&&!revealed&&((q.photo??q.media?.file)?.startsWith("media/v16/")||(modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46)&&!!q.photo)?undefined:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
     choices:!(c?.dj&&!s.openAt&&s.phase==="buzz")&&!c?.typed&&(revealed||s.phase==="final"||(s.arena&&(s.phase==="buzz"||s.phase==="answer"||s.phase==="race"))||(s.phase==="answer"&&c?.winner===me))?q.choices:undefined,
     correct:revealed&&!c?.typed?q.correct:undefined,answer:revealed&&c?.typed?q.choices[q.correct]:undefined,explanation:revealed?q.explanation:undefined}:null};
 }

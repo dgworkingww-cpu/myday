@@ -20,3 +20,9 @@
 .tusnya-shell .sv-media-progress input[type=range]{width:100%;min-width:0;margin:0;height:24px;accent-color:#ffb47c;touch-action:pan-x}
 .tusnya-shell .sv-media-progress span{white-space:nowrap;flex:none}
 .tusnya-shell .sv-media-panel[data-compact=true] .sv-clue-player-actions button{min-height:44px;padding:8px 11px;margin:0}
+
+/* Shared TV keeps media and long prompts inside their own grid column. */
+.hub-tv .hub-card:has(.sv-media-panel){grid-template-columns:minmax(0,1fr)}
+.hub-tv .sv-media-panel{margin:0;min-width:0;max-width:100%}
+.hub-tv .sv-media-panel video{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain}
+.hub-tv .sv-media-panel>small{display:block;overflow-wrap:anywhere}

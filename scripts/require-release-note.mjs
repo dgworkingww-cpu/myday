@@ -89,12 +89,23 @@ const tusnyaRuntime = file => file.startsWith("frontend-next/src/games/")
   || file.startsWith("supabase/functions/tusnya-hub/");
 const tusnyaRelated = file => tusnyaRuntime(file)
   || file.startsWith("supabase/functions/myday-svoyak/")
+  || ["frontend-next/public/svoyak/media/v16/m-0f04348f100d59.webp",
+      "frontend-next/public/svoyak/media/v16/m-1116a56b2cf007.mp4",
+      "frontend-next/public/svoyak/media/v16/m-458142c0dccca0.webp",
+      "frontend-next/public/svoyak/media/v16/m-689bc3ac6615b7.webp",
+      "frontend-next/public/svoyak/media/v16/m-9acc950fcce435.webp",
+      "frontend-next/public/svoyak/media/v16/m-d502ad43d51907.webp",
+      "frontend-next/public/svoyak/media/v16/m-d6bc964d345f42.mp4",
+      "frontend-next/public/svoyak/media/v16/m-e113588bd7d3b0.webp",
+      "frontend-next/public/svoyak/media/v16/m-e73a4e3f40de39.webp",
+      "frontend-next/public/svoyak/media/v16/m-eeb066e6510c1f.webp",
+      "frontend-next/public/svoyak/media/v16/m-fc5d809f89e6da.webp"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
     "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs",
     "frontend-next/scripts/generate-constructor-editorial-priority.mjs",
-    "frontend-next/scripts/v38-strict-pool-compare.mjs", "frontend-next/scripts/v40-audit-c-pool-compare.mjs", "frontend-next/scripts/v41-audit-d-pool-compare.mjs"].includes(file)
+    "frontend-next/scripts/v38-strict-pool-compare.mjs", "frontend-next/scripts/v40-audit-c-pool-compare.mjs", "frontend-next/scripts/v41-audit-d-pool-compare.mjs", "frontend-next/scripts/v41-audit-e-pool-compare.mjs"].includes(file)
   || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
   || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
   || /^tests\/test_tusnya_/.test(file)

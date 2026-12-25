@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {bankV21} from '../../supabase/functions/tusnya-party/bank-v21.ts';
+import {ordinaryChangesV41} from '../src/games/editorial-ordinary-v41.ts';
 import {bankV22} from '../../supabase/functions/tusnya-party/bank-v22.ts';
 import {currentPartyBankRevision,readCreate,createParty,applyParty,partyView,games,moods} from '../../supabase/functions/tusnya-party/engine.ts';
 import {createPartyHandler} from '../../supabase/functions/tusnya-party/api.ts';
@@ -20,13 +21,13 @@ const online=ordinaryChangesV39.filter(x=>['who','imposter','flag'].includes(x.g
 test('exact seven approved slots: four Party + three local cards, bank21 immutable, all 30 local/server selector decks equal',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v21.ts',import.meta.url))).digest('hex'),'8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2');
  assert.equal(ordinaryChangesV39.length,7);assert.equal(online.length,4);let changed=0,mix=0,total=0;
- for(const g of games)for(const m of moods){const old=bankV21[g][m],now=bankV22[g][m];assert.equal(old.length,now.length);assert.equal(partyMoodCount(g,m),now.length);assert.deepEqual(actual(g,m),now);assert.equal(new Set(now.map(key)).size,now.length);if(m==='mix')assert.deepEqual(now,['party','memes','smart'].flatMap(x=>bankV22[g][x]));else total+=now.length;
+ for(const g of games)for(const m of moods){const old=bankV21[g][m],now=bankV22[g][m];assert.equal(old.length,now.length);assert.equal(partyMoodCount(g,m),now.length);assert.deepEqual(actual(g,m).map(c=>ordinaryChangesV41.find(x=>x.game===g&&(x.mood===m||m==='mix')&&key(x.afterPayload)===key(c))?.beforePayload??c),now);assert.equal(new Set(now.map(key)).size,now.length);if(m==='mix')assert.deepEqual(now,['party','memes','smart'].flatMap(x=>bankV22[g][x]));else total+=now.length;
   for(let i=0;i<now.length;i++) if(key(old[i])!==key(now[i])){const accepted=online.find(x=>x.game===g&&(x.mood===m||m==='mix'&&['party','memes','smart'].includes(x.mood))&&key(x.beforePayload)===key(old[i]));assert.ok(accepted,g+'/'+m+'/'+i);assert.deepEqual(now[i],accepted.afterPayload);m==='mix'?mix++:changed++;}
  }
  assert.equal(total,446);assert.equal(changed,4);assert.equal(mix,4);
  for(const x of ordinaryChangesV39.filter(x=>!online.includes(x))){const cards=x.game==='ranking'?newPartyDeck('ranking',x.mood):moodPrompts(x.game,x.mood);assert.equal(cards.filter(c=>key(c)===key(x.afterPayload)).length,1);assert.ok(!cards.some(c=>key(c)===key(x.beforePayload)));}
  assert.deepEqual(bankV22.flag.spicy,bankV21.flag.spicy);
- assert.equal(currentPartyBankRevision,22);
+ assert.ok(currentPartyBankRevision>=22);
 });
 test('500 real production engine sessions, all new safe and spicy pinned21, roles private and 21 old indices unchanged',()=>{
  let rounds=0;for(const game of games)for(let k=1;k<=100;k++){const R=rnd(k*123),mood=moods[k%moods.length],n=3+Math.floor(R()*8),actors=Array.from({length:n},(_,i)=>'private-'+i);let now=1000;
