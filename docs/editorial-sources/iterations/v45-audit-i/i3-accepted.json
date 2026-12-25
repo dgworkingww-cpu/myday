@@ -1,0 +1,575 @@
+[
+  {
+    "index": 109,
+    "inventoryId": "ordinary:story:spicy:b48f44d68112323ac596",
+    "id": "ordinary:story:spicy:b48f44d68112323ac596",
+    "scope": "ordinary",
+    "game": "story",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Ты написал «скучаю», но случайно отправил доставщику.",
+    "beforePayload": "Ты написал «скучаю», но случайно отправил доставщику.",
+    "beforeDigest": "bbc86c8e0d96fb1a49cfe50957309617501a131c2f3bc28541f37a7bd6c7f511",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "bbc86c8e0d96fb1a49cfe50957309617501a131c2f3bc28541f37a7bd6c7f511"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?",
+    "afterPayload": "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?",
+    "afterPayloadDigest": "18551aba2d7b6e0ec079758ec0da4fb992704f7cdafa792c82f402846c1f1df7",
+    "afterPromptDigest": "a24a32ee048e359d9834aa6783aa9bbbe98662f8c8334dadfc69f60d6bf910a0",
+    "reason": "Explicit fictional adult chat mishap, open continuation, no sending actual messages.",
+    "nearestSameGame": [
+      [
+        0.2,
+        "constructor:t15-story-001",
+        "Ты вернулся в свою детскую комнату, а все игрушки собрались на родительское собрание. Что было дальше?"
+      ],
+      [
+        0.167,
+        "constructor:b18-st-038",
+        "На свидании герой пошутил про секс, а официант добавил в счёт «откровенность». Что дальше?"
+      ],
+      [
+        0.154,
+        "constructor:b02-st-006",
+        "Утром чужой носок нашёлся в рюкзаке, а дома пришлось объяснять, почему он подписан именем. Что дальше?"
+      ],
+      [
+        0.143,
+        "constructor:b16-st-032",
+        "Ты увидел бывшего на свидании с твоим двойником. Что дальше?"
+      ],
+      [
+        0.136,
+        "constructor:b16-st-030",
+        "Бот перевёл признание в любви как инструкцию к стиралке. Что дальше?"
+      ],
+      [
+        0.13,
+        "constructor:b16-st-034",
+        "Краш пришёл на свидание с чемоданом: «После секса переезжаю». Что герой ответил?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "reviewer": "independent I tranche3",
+    "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная вымышленная взрослая ошибка адресата, ответ доставщика «В меню нет» задаёт неожиданный комический тон, но оставляет открытое продолжение истории. Никаких реальных сообщений. b02-st-005 о курьере-посреднике, который передаёт чужой подкат начальству; здесь адресат сам ответил и шутка о меню, не повтор того же сюжета.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": [],
+    "crossTrancheExactDuplicate": [],
+    "humorNotApplicableReason": null
+  },
+  {
+    "index": 125,
+    "inventoryId": "constructor:b03-sy-015",
+    "id": "b03-sy-015",
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Бывшие встретились в магазине и оба делают вид, что кого-то ждут. Самая нелепая отмазка?",
+    "beforePayload": {
+      "id": "b03-sy-015",
+      "game": "sync",
+      "prompt": "Бывшие встретились в магазине и оба делают вид, что кого-то ждут. Самая нелепая отмазка?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Жду сантехника",
+        "Жду автобуса в магазин",
+        "Жду открытия кассы"
+      ]
+    },
+    "beforeDigest": "b82f40859e4a104ccd39fba2595eb272ba5a683b2534bc1706be3115d005fe50",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "b82f40859e4a104ccd39fba2595eb272ba5a683b2534bc1706be3115d005fe50"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Бывший на свидании обещает подарок из секс-шопа. Как отшутиться?",
+    "afterPayload": {
+      "id": "b03-sy-015",
+      "game": "sync",
+      "prompt": "Бывший на свидании обещает подарок из секс-шопа. Как отшутиться?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "У нас гарантия закончилась",
+        "Оставь на следующий сезон",
+        "Сначала покажи чек"
+      ]
+    },
+    "afterPayloadDigest": "a48e5813feb3ac407cafbd794a14af13b6b67b66eb789fd0438d72ee92130bff",
+    "afterPromptDigest": "322b934a6f5352b30cdd8ba56a5fa559eb0a4a74014d8db0d7a2e3cd457ffd5b",
+    "reason": "Explicit fictional adult bad date with ex, three distinguishable joking replies.",
+    "nearestSameGame": [
+      [
+        0.222,
+        "constructor:b02-sy-010",
+        "На коробке из секс-шопа крупно напечатали твоё имя. Что смешнее всего?"
+      ],
+      [
+        0.211,
+        "constructor:b10-sy-030",
+        "Какую надпись на новогоднем подарке из секс-шопа смешнее всего прочитать при бабушке?"
+      ],
+      [
+        0.188,
+        "constructor:b15-sy-036",
+        "Как называется сервис, который чинит неудачную фразу на свидании?"
+      ],
+      [
+        0.154,
+        "constructor:v42-a-sync-redflags-01",
+        "Что хуже на первом свидании?"
+      ],
+      [
+        0.154,
+        "constructor:b05-sy-014",
+        "Как проще намекнуть на симпатию?"
+      ],
+      [
+        0.143,
+        "constructor:b08-sy-011",
+        "Что разрушит уверенный взгляд на свидании?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "reviewer": "independent I tranche3",
+    "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Ясная гипотетическая неловкая встреча с бывшим и конкретный взрослый подарок. Три отличимых по позиции реплики: закончить тему гарантийной шуткой, отложить на следующий сезон, спросить чек. Уместная короткая дискуссия о том, что ответили бы друзья; реального контакта не просит.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": [],
+    "crossTrancheExactDuplicate": [],
+    "humorNotApplicableReason": null
+  },
+  {
+    "index": 130,
+    "inventoryId": "ordinary:truth:memes:9d9f7251dc3673215daf",
+    "id": "ordinary:truth:memes:9d9f7251dc3673215daf",
+    "scope": "ordinary",
+    "game": "truth",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какую свою фразу друзья превратили в мем, хотя ты был серьёзен?",
+    "beforePayload": "Какую свою фразу друзья превратили в мем, хотя ты был серьёзен?",
+    "beforeDigest": "3239e40732784cae6190478266f3138bedeb63cddd9fcbc1bf11766488234767",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "3239e40732784cae6190478266f3138bedeb63cddd9fcbc1bf11766488234767"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "verified 2026 meme text, no original media fetched",
+      "claimsCurrentMeme": true,
+      "factSource": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "sources": [
+        {
+          "url": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+          "date": "2026-10-20",
+          "evidence": "Quarterly item15 confirms dictator Mbappe fan caricature."
+        }
+      ]
+    },
+    "afterPrompt": "Какой свой бытовой каприз ты бы превратил в указ «диктатора Мбаппе»?",
+    "afterPayload": "Какой свой бытовой каприз ты бы превратил в указ «диктатора Мбаппе»?",
+    "afterPayloadDigest": "b4c011f430d3e05a919daec7016f943561e0675519798df09fe9b25f1920fbfc",
+    "afterPromptDigest": "4d514db16bd9c65b0a5064ac9a2fc4d85cee50b14389b3d638b1780e067b2064",
+    "reason": "Actual 2026 football ruler caricature, hypothetical self-mockery rather than actual private anecdote.",
+    "nearestSameGame": [
+      [
+        0.312,
+        "ordinary:truth:party:78ccd1828f631e606d6c",
+        "Какой свой навык ты бы не стал указывать в резюме?"
+      ],
+      [
+        0.238,
+        "constructor:b07-tr-009",
+        "Какой свой старый комментарий в интернете ты мог бы подписать «не спрашивайте, кем я был»?"
+      ],
+      [
+        0.235,
+        "ordinary:truth:holiday:1eff8e766fd4f4d82a23",
+        "Какой провал этого года ты рассказал бы в новогоднем обращении?"
+      ],
+      [
+        0.222,
+        "constructor:b15-tr-006",
+        "Какой предмет в своей машине ты бы выдал за премиальную опцию?"
+      ],
+      [
+        0.2,
+        "constructor:t15-truth-002",
+        "За какой свой публичный фейл ты бы попросил удалить видеозапись из архива человечества?"
+      ],
+      [
+        0.2,
+        "constructor:b15-tr-024",
+        "Какой свой фейл в постели ты до сих пор рассказываешь только лучшему другу?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "reviewer": "independent I tranche3",
+    "sourceVerification": "Direct opened Brand Analytics rating III quarter, dated 20.10.2026, lines204–212: actual fan-caricature of Mbappe authority with dissatisfaction as decree. New hypothetical personal adaptation; not December/platform-wide rank, no media.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Узнаваемая невыдуманная мемная механика «Диктатор Мбаппе»: Brand Analytics 20.10.2026 описывает фанатскую карикатуру, где недовольство превращается в указ. Свой бытовой каприз — оригинальная вымышленная адаптация, игрок придумывает личную смешную «директиву», не утверждается реальная власть футболиста. Не выдавать Q3 за декабрьский рейтинг.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": [],
+    "crossTrancheExactDuplicate": [],
+    "humorNotApplicableReason": null
+  },
+  {
+    "index": 132,
+    "inventoryId": "constructor:b07-tr-030",
+    "id": "b07-tr-030",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "О какой абсурдной ревности ты бы без имён написал колонку в дешёвой газете?",
+    "beforePayload": {
+      "id": "b07-tr-030",
+      "game": "truth",
+      "prompt": "О какой абсурдной ревности ты бы без имён написал колонку в дешёвой газете?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0eae6d6a76642fe29b52032bdff98865d46a6945544c9dfc8eb0976ccf9690c4",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "0eae6d6a76642fe29b52032bdff98865d46a6945544c9dfc8eb0976ccf9690c4"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Какой ревнивый вопрос о твоём прошлом сексуальном опыте показался бы тебе контролем?",
+    "afterPayload": {
+      "id": "b07-tr-030",
+      "game": "truth",
+      "prompt": "Какой ревнивый вопрос о твоём прошлом сексуальном опыте показался бы тебе контролем?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "2bf005616f5f7057875b08670009627df76996c72c9d86c388db50f8b69cfd1a",
+    "afterPromptDigest": "d1efdd6a53de8f19cd7f47142d37359eb063f29838b858f5cb99495f001e88d0",
+    "reason": "Adult jealousy and specific red flag, voluntary hypothetical answer without naming or sharing private past.",
+    "nearestSameGame": [
+      [
+        0.167,
+        "ordinary:truth:memes:2cb5418c577fa4a6d522",
+        "За какой рилс тебе было бы неловко получить премию?"
+      ],
+      [
+        0.15,
+        "constructor:t15-truth-011",
+        "Какой самый нелепый флирт всё-таки мог бы сработать на тебе?"
+      ],
+      [
+        0.143,
+        "constructor:b09-tr-023",
+        "Какой неприличный вопрос телефонной техподдержке ты никогда не решился бы произнести вслух?"
+      ],
+      [
+        0.136,
+        "constructor:b07-tr-044",
+        "Какой ночной вопрос консьержу точно звучал бы хуже, если произнести его очень тихо?"
+      ],
+      [
+        0.136,
+        "constructor:b03-tr-007",
+        "О какой своей безобидной привычке было бы странно узнать случайно из чужой презентации?"
+      ],
+      [
+        0.12,
+        "ordinary:truth:spicy:8d7a2d672819e95af09a",
+        "О ком из бывших тебе было бы неловко признаться новому партнёру, что вы всё ещё переписываетесь?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "reviewer": "independent I tranche3",
+    "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 10,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.11,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Серьёзный добровольный вопрос о личной границе: какой гипотетический вопрос о сексуальном прошлом выглядел бы контролем. Нет требования сообщать реальный опыт/имена/переписку или отвечать о конкретном партнёре. Соответствует взрослой ревности и red flags, обсуждение уместно даже без шутки; свободный пропуск сохраняется.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": [],
+    "crossTrancheExactDuplicate": [],
+    "humorNotApplicableReason": "Serious consent/relationship boundaries, not a dirty-humor target."
+  },
+  {
+    "index": 144,
+    "inventoryId": "ordinary:wrong:party:791b9ddb06ba42c9094b",
+    "id": "ordinary:wrong:party:791b9ddb06ba42c9094b",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "party",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что просит таксист назвать в начале поездки?",
+    "beforePayload": [
+      "Что просит таксист назвать в начале поездки?",
+      "Адрес, пункт назначения"
+    ],
+    "beforeDigest": "46717f419774e969026e1fbeb79721b94f50a358e3f0cba378928188827ef652",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "reviewDigest": "46717f419774e969026e1fbeb79721b94f50a358e3f0cba378928188827ef652"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Что на машине такси ищут по буквам и цифрам из приложения?",
+    "afterPayload": [
+      "Что на машине такси ищут по буквам и цифрам из приложения?",
+      "Госномер, государственный номер, номер машины"
+    ],
+    "afterPayloadDigest": "6f14b91e999068d69dbb178755370f1fc9d0cd160c21ef164570462f3dbbaa30",
+    "afterPromptDigest": "71b0d3ea96025f2e8a2a086085b5dd5e0f5cb763bd67272b57c98197a4864c1e",
+    "reason": "Unambiguous real plate number, fair deliberately wrong-answer game.",
+    "nearestSameGame": [
+      [
+        0.176,
+        "constructor:b11-wr-022",
+        "Что из секс-шопа защёлкивается сразу на обоих запястьях?"
+      ],
+      [
+        0.158,
+        "constructor:b10-wr-039",
+        "Что в кабаре носят на плечах как декоративный аксессуар из перьев?"
+      ],
+      [
+        0.154,
+        "ordinary:wrong:party:1db43093b43ead4ea1c2",
+        "Что ждут на остановке?"
+      ],
+      [
+        0.136,
+        "constructor:b11-wr-038",
+        "Герой спрятал от гостей шарик для рта на ремешке из секс-шопа. Что это?"
+      ],
+      [
+        0.133,
+        "ordinary:wrong:smart:572ccc8bd036de64088d",
+        "Что отправляют другу по номеру карты?"
+      ],
+      [
+        0.133,
+        "ordinary:wrong:smart:24aca7fce151adb5b151",
+        "Что показывает значок батареи на телефоне?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "reviewer": "independent I tranche3",
+    "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.67,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Из букв и цифр в приложении пассажир узнаёт госномер автомобиля, короткий однозначный правильный ориентир для намеренно неверного ответа; не подсказывает ответ и допускает обычные синонимы номера. Такси и номера встречаются отдельно, но такого действия нет. Юмор возникает от неправильного ответа, а не от самой подсказки.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": [],
+    "crossTrancheExactDuplicate": [],
+    "humorNotApplicableReason": "Wrong-answer reflex mechanics supply humor via the player’s deliberately incorrect reply."
+  }
+]

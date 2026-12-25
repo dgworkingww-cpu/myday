@@ -1,3 +1,4 @@
+import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {ordinaryChangesV43} from "../src/games/editorial-ordinary-v43.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +18,7 @@ import {ordinaryChangesV41} from '../src/games/editorial-ordinary-v41.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const actual=(g,m)=>(g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV43.find(x=>x.game===g&&(x.mood===m||m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
+const actual=(g,m)=>((g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV43.find(x=>x.game===g&&(x.mood===m||m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card)).map(card=>ordinaryChangesV45.find(x=>x.game===g&&(x.mood===m||!x.adult&&m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const online=ordinaryChangesV41.filter(x=>['who','imposter','flag'].includes(x.game));
 test('exact two approved Imposter slots, bank22 immutable, all 30 local/server selector decks equal',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v22.ts',import.meta.url))).digest('hex'),'a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc');
@@ -28,7 +29,7 @@ test('exact two approved Imposter slots, bank22 immutable, all 30 local/server s
  assert.equal(total,446);assert.equal(changed,2);assert.equal(mix,2);
  for(const x of ordinaryChangesV41.filter(x=>!online.includes(x))){const cards=x.game==='ranking'?newPartyDeck('ranking',x.mood):moodPrompts(x.game,x.mood);assert.equal(cards.filter(c=>key(c)===key(x.afterPayload)).length,1);assert.ok(!cards.some(c=>key(c)===key(x.beforePayload)));}
  for(const g of games)assert.deepEqual(bankV22[g].spicy,bankV21[g].spicy);
- assert.equal(currentPartyBankRevision,24);
+ assert.equal(currentPartyBankRevision,25);
 });
 test('500 real production engine sessions, all new safe and spicy pinned21, roles private and 22 old indices unchanged',()=>{
  let rounds=0;for(const game of games)for(let k=1;k<=100;k++){const R=rnd(k*123),mood=moods[k%moods.length],n=3+Math.floor(R()*8),actors=Array.from({length:n},(_,i)=>'private-'+i);let now=1000;
@@ -67,6 +68,6 @@ test('Party23 immutable historical byte hashes and exact independent gate preima
  for(const [name,sha] of Object.entries(ledger.acceptedSourceFiles))assert.equal(createHash('sha256').update(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-party23/'+name,import.meta.url))).digest('hex'),sha);
  for(const r of ledger.sources){assert.equal(r.decision,'pass');assert.equal(r.adult,false);assert.equal(digest([r.beforePrompt,r.beforePayload,undefined,undefined]),r.beforeDigest);assert.equal(r.beforePrompt,r.beforePayload.join(' / '));assert.equal(digest([r.afterPrompt,r.afterPayload,undefined,undefined]),r.afterPromptDigest);assert.equal(digest(r.afterPayload),r.afterPayloadDigest);assert.equal(actual('imposter',r.mood).filter(x=>key(x)===key(r.afterPayload)).length,1);assert.equal(actual('imposter',r.mood).filter(x=>key(x)===key(r.beforePayload)).length,0);}
  assert.equal(ledger.actualInventory.before,6054);assert.equal(ledger.actualInventory.after,6054);assert.equal(ledger.actualInventory.commonChanged,0);
- assert.throws(()=>readCreate({game:'imposter',mood:'party',partyBankRevision:25}),{code:'UPDATE_REQUIRED'});
+ assert.throws(()=>readCreate({game:'imposter',mood:'party',partyBankRevision:26}),{code:'UPDATE_REQUIRED'});
  assert.equal(readCreate({game:'imposter',mood:'spicy',partyBankRevision:23,acceptedSpicy:true,ageConfirmed:true}).bankRevision,21);
 });

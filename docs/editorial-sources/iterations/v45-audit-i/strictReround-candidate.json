@@ -1,0 +1,441 @@
+[
+  {
+    "index": 25,
+    "inventoryId": "constructor:t15-charades-007",
+    "id": "t15-charades-007",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Скрипучая кровать",
+    "beforePayload": {
+      "id": "t15-charades-007",
+      "game": "charades",
+      "prompt": "Скрипучая кровать",
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "reviewDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "Author hold: no distinctive fair, short adult mechanic with exact topic/age; do not restore by filler."
+  },
+  {
+    "index": 33,
+    "inventoryId": "constructor:b12-co-024",
+    "id": "b12-co-024",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подсудимый отправил сообщение крашу и через секунду попросил оформить возврат как на маркетплейсе.",
+    "beforePayload": {
+      "id": "b12-co-024",
+      "game": "court",
+      "prompt": "Подсудимый отправил сообщение крашу и через секунду попросил оформить возврат как на маркетплейсе.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "39b1435e8c5d603a6eb231b1ef9c5e8676b1c565daa446652a9531786c598e20",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "39b1435e8c5d603a6eb231b1ef9c5e8676b1c565daa446652a9531786c598e20"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик.",
+    "afterPayload": {
+      "id": "b12-co-024",
+      "game": "court",
+      "prompt": "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0d00b5aa9ab84905936348433c1b71916eacc87bac4386f485ceec9196b77fec",
+    "afterPromptDigest": "3c1edfae363ef9566ce1289ac241f0e398e1ef54ee72e6bb41fe008987c1fbfd",
+    "reason": "Short single fictional charge with clear audio intended recipient and public work greeting; no real contact, recording or disclosure.",
+    "nearestSameGame": [
+      [
+        0.176,
+        "ordinary:court:smart:7a4fdbac141e6f4fed0e",
+        "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск."
+      ],
+      [
+        0.167,
+        "ordinary:court:spicy:802ebf61949a5488cfd1",
+        "Подсудимый поставил голосовое бывшей после секса на будильник, который услышал новый партнёр."
+      ],
+      [
+        0.167,
+        "constructor:b09-co-021",
+        "Подсудимый пришёл на свидание с цветами, а на них оставил ценник «для коллег»."
+      ],
+      [
+        0.143,
+        "ordinary:court:spicy:2b86d152150fda6ae50c",
+        "Подсудимый открыл дейтинг-приложение прямо на свидании."
+      ],
+      [
+        0.143,
+        "constructor:b16-co-028",
+        "Подсудимый на свидании обсуждал цену доставки цветов."
+      ],
+      [
+        0.143,
+        "constructor:b02-co-001",
+        "Подсудимый вынес чужой секрет на слайд корпоратива."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 61,
+    "inventoryId": "constructor:b06-id-017",
+    "id": "b06-id-017",
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Автор неловких любовных писем",
+    "beforePayload": {
+      "id": "b06-id-017",
+      "game": "identity",
+      "prompt": "Автор неловких любовных писем",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "78d79273b955c6b4fca04761480ba4fa3ed894db343a026b9043847ad8220def",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "78d79273b955c6b4fca04761480ba4fa3ed894db343a026b9043847ad8220def"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Ведущий шоу о провальном секстинге",
+    "afterPayload": {
+      "id": "b06-id-017",
+      "game": "identity",
+      "prompt": "Ведущий шоу о провальном секстинге",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "77aca4672849df0ebb279a93d76bd25edd90f11e35a592ebd339b4f2dbee2e50",
+    "afterPromptDigest": "e69d34272fc84d53e1feff3f45ef834842476c912eae2f88862a113cccaaf84f",
+    "reason": "Recognizable fictional TV host about embarrassing erotic messages; yes/no categories profession/host/show/digital chat/adult awkwardness. No personal content.",
+    "nearestSameGame": [
+      [
+        0.333,
+        "ordinary:identity:spicy:9a1535c6c11373a6782f",
+        "Ведущий стрип-шоу"
+      ],
+      [
+        0.286,
+        "constructor:b16-id-038",
+        "Ведущий позднего ток-шоу"
+      ],
+      [
+        0.167,
+        "ordinary:identity:holiday:1bd34c934b194ab2e0f4",
+        "Новогодний ведущий"
+      ],
+      [
+        0.167,
+        "constructor:b11-id-019",
+        "Ведущий дебатов"
+      ],
+      [
+        0.143,
+        "constructor:b16-id-033",
+        "Ведущий секс-подкаста"
+      ],
+      [
+        0.143,
+        "constructor:b11-id-040",
+        "Конферансье взрослого шоу"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 75,
+    "inventoryId": "constructor:b09-li-021",
+    "id": "b09-li-021",
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+    "beforePayload": {
+      "id": "b09-li-021",
+      "game": "lie",
+      "prompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Две сцены из фильмов, где намёк на секс испортил свидание, и одну выдумай.",
+    "afterPayload": {
+      "id": "b09-li-021",
+      "game": "lie",
+      "prompt": "Две сцены из фильмов, где намёк на секс испортил свидание, и одну выдумай.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "beff5959f7b0d39cdd2fc99a0f99a8e5b5b18522e40437d82bd644a67c78614f",
+    "afterPromptDigest": "94089de2802526d5431b8ea4a1afce8a8111cba7dcc513aea7fe4cd5135edad1",
+    "reason": "Two genuinely observed screen moments and one invented, explicit fictional adult date fail, not a quotation and no footage or personal disclosure.",
+    "nearestSameGame": [
+      [
+        0.3,
+        "constructor:b18-li-038",
+        "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай."
+      ],
+      [
+        0.227,
+        "constructor:b18-li-023",
+        "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+      ],
+      [
+        0.222,
+        "constructor:b09-li-028",
+        "Две случайно пошлые фразы из жизни и одну выдуманную."
+      ],
+      [
+        0.211,
+        "constructor:b18-li-027",
+        "Две реальные попытки намекнуть крашу на ночёвку и одну выдуманную."
+      ],
+      [
+        0.208,
+        "constructor:b09-li-027",
+        "Две отмазки за переписку на стороне, которые ты слышал или видел в кино, и одну выдумай."
+      ],
+      [
+        0.2,
+        "constructor:v42-b-lie-exes-02",
+        "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 147,
+    "inventoryId": "constructor:b10-wr-028",
+    "id": "b10-wr-028",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "uncensored",
+      "noBrakes"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют просторные мужские трусы, которые в быту шутливо зовут семейными?",
+    "beforePayload": {
+      "id": "b10-wr-028",
+      "game": "wrong",
+      "prompt": "Как называют просторные мужские трусы, которые в быту шутливо зовут семейными?",
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Семейники"
+    },
+    "beforeDigest": "c93117fb92b29c99a595e3176aa0599a5add4d97cff421f2dfca85007119e9b3",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ],
+      "reviewDigest": "c93117fb92b29c99a595e3176aa0599a5add4d97cff421f2dfca85007119e9b3"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "Author hold: no distinctive fair, short adult mechanic with exact topic/age; do not restore by filler."
+  }
+]

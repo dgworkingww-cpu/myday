@@ -1,0 +1,339 @@
+[
+  {
+    "index": 31,
+    "inventoryId": "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+    "id": "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+    "scope": "ordinary",
+    "game": "court",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подсудимый устроил презентацию в майке как Дуров и объявил новую функцию чата: перевод с мата на бухгалтерский.",
+    "beforePayload": "Подсудимый устроил презентацию в майке как Дуров и объявил новую функцию чата: перевод с мата на бухгалтерский.",
+    "beforeDigest": "9b7e123b23fd1bbcc43e8610f8ccf4937589acb791e3d155e478d8b65e1a00ec",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "9b7e123b23fd1bbcc43e8610f8ccf4937589acb791e3d155e478d8b65e1a00ec"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "verified 2026 meme textual context; no fetched media",
+      "claimsCurrentMeme": true,
+      "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "sources": [
+        {
+          "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+          "date": "2026-07-23",
+          "evidence": "Item16 comment surpasses original post in likes, fictional action."
+        }
+      ]
+    },
+    "afterPrompt": "Подсудимый выпрашивал лайки на комментарий «мышь позора» под своим же постом, чтобы обогнать сам пост.",
+    "afterPayload": "Подсудимый выпрашивал лайки на комментарий «мышь позора» под своим же постом, чтобы обогнать сам пост.",
+    "afterPayloadDigest": "624ad8270777029afa764c65b2575e65adb48e3a19212cc250466bfc0446ee98",
+    "afterPromptDigest": "1f79158c5ff13ccfcd1f4ed1ad6a9db4f172d02b326e4686e0280b7ffacb1797",
+    "reason": "Concrete fictional charge: comment aims to outrank own post by likes; actual meme context from Brand Analytics.",
+    "nearestSameGame": [
+      [
+        0.125,
+        "constructor:b12-co-006",
+        "Подсудимый напечатал личный купон на скидку в магазине, который сам не посещал."
+      ],
+      [
+        0.12,
+        "ordinary:court:holiday:e972f70367192f438174",
+        "Подсудимый на Тайном Санте подарил прошлогодний подарок тому, от кого сам его получил."
+      ],
+      [
+        0.12,
+        "constructor:b16-co-004",
+        "Подсудимый положил телефон на чужую парту, чтобы препод решил, что шпаргалка не его."
+      ],
+      [
+        0.1,
+        "ordinary:court:spicy:2b86d152150fda6ae50c",
+        "Подсудимый открыл дейтинг-приложение прямо на свидании."
+      ],
+      [
+        0.1,
+        "constructor:b16-co-028",
+        "Подсудимый на свидании обсуждал цену доставки цветов."
+      ],
+      [
+        0.1,
+        "constructor:b02-co-001",
+        "Подсудимый вынес чужой секрет на слайд корпоратива."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Весёлое обвинение теперь ясно: автор выпрашивает лайки своему же комментарию, чтобы его собственный пост проиграл. Это точное использование подтверждённой мемной конструкции, не непонятный бизнес-анонс. Можно защищаться «внутренней конкуренцией»/экспериментом, никто реально не лайкает и не спамит. Источник квартальный, не актуальность недели.",
+    "sourceVerification": [
+      {
+        "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "observed": "July 2026 text lines110–111, #16 commentary surpasses original post; fictional self-sabotage charge.",
+        "checked": "2026-12-25",
+        "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 45,
+    "inventoryId": "ordinary:five:memes:82131070771fb1368b4e",
+    "id": "ordinary:five:memes:82131070771fb1368b4e",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Три подписи к мему с неудачной стрижкой.",
+    "beforePayload": "Три подписи к мему с неудачной стрижкой.",
+    "beforeDigest": "563b1499509ddc4cd9a8e2b73e969c6683a8e45280b1ab70cff9063dc6c893bc",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "563b1499509ddc4cd9a8e2b73e969c6683a8e45280b1ab70cff9063dc6c893bc"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "verified 2026 meme textual context; no fetched media",
+      "claimsCurrentMeme": true,
+      "factSource": "https://lifehacker.ru/mem-tupaya-frukta/",
+      "sources": [
+        {
+          "url": "https://lifehacker.ru/mem-tupaya-frukta/",
+          "date": "2026-12-07",
+          "evidence": "Banana hanging and fooled into thinking still on tree, text context."
+        }
+      ]
+    },
+    "afterPrompt": "Назови три места, где «тупая фрукта» могла бы висеть, притворяясь, что ещё на пальме.",
+    "afterPayload": "Назови три места, где «тупая фрукта» могла бы висеть, притворяясь, что ещё на пальме.",
+    "afterPayloadDigest": "d0b64c5bd070c0fd798fc22e5c957d4b33035e86876152ca9e5f739657e24986",
+    "afterPromptDigest": "3595307df747897257d6f2769c4d9591d1edde68c7d007e3f73c10d6f1614892",
+    "reason": "Actual December banana meme, quick bounded list of distinct places, no asset needed.",
+    "nearestSameGame": [
+      [
+        0.294,
+        "constructor:v42-a-five-couples-03",
+        "Назови три места, где целоваться было бы неловко."
+      ],
+      [
+        0.263,
+        "constructor:b19-fi-031",
+        "Назови три ночных места, где романтический ужин выглядел бы смешно."
+      ],
+      [
+        0.263,
+        "constructor:b19-fi-013",
+        "Назови три места, где было бы странно встретить говорящего гуся."
+      ],
+      [
+        0.25,
+        "constructor:b17-fi-042",
+        "Назови три места, где на свидании неловко найти чужое нижнее бельё."
+      ],
+      [
+        0.235,
+        "constructor:v42-c-five-secrets-03",
+        "Назови три места, где могут подслушать секрет."
+      ],
+      [
+        0.235,
+        "constructor:b17-fi-006",
+        "Назови три места, где стрёмно записывать сторис."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Простой открытый блиц: назвать три неожиданных места подвесить фантастический банан (под люстрой, за холодильником, на дверной ручке), а не назвать фрукт или пересказать факт. Текстовый датированный источник подтверждает именно мем о подвешенных бананах; «на пальме» здесь вымышленное разговорное представление, не цитата и не ботаническое утверждение оригинала (источник говорит о дереве). Отличная короткая механика и реальный свежий контекст; текущие Wrong/Svoyak спрашивают идентификацию банана, здесь три творческих места, не дубль.",
+    "sourceVerification": [
+      {
+        "url": "https://lifehacker.ru/mem-tupaya-frukta/",
+        "observed": "Dec7 text lines59–80: meme originated 3 Dec X post, bananas hanging in unusual places and imaginary belief still on tree; dated coverage in Russian-language X.",
+        "checked": "2026-12-25",
+        "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 74,
+    "inventoryId": "ordinary:lie:spicy:2af565df0d8af96551de",
+    "id": "ordinary:lie:spicy:2af565df0d8af96551de",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Три нелепых повода сбежать со свидания.",
+    "beforePayload": "Три нелепых повода сбежать со свидания.",
+    "beforeDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай.",
+    "afterPayload": "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай.",
+    "afterPayloadDigest": "8e7aa439632f5bb4fb6d5f1a5022cba642dc07cadd7a7358bbe9b0cf62df908b",
+    "afterPromptDigest": "1dbd388ab785be2dc8bfadb4a24c9cedd6bb1917b0f94af3baaa0c38343d4640",
+    "reason": "Voluntary adult social embarrassment in a concrete setting, no quotation of intimate talk, no pressure or mocked boundaries.",
+    "nearestSameGame": [
+      [
+        0.4,
+        "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+        "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+      ],
+      [
+        0.333,
+        "constructor:t15-lie-003",
+        "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+      ],
+      [
+        0.3,
+        "constructor:v42-b-lie-exes-03",
+        "Два места, где ты случайно встречал бывших, и одно выдуманное."
+      ],
+      [
+        0.238,
+        "ordinary:lie:holiday:885ac348f187598514c3",
+        "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+      ],
+      [
+        0.238,
+        "constructor:v44-a-lie-students-02",
+        "Два прозвища преподавателей, которые ты реально слышал, и одно придумай."
+      ],
+      [
+        0.227,
+        "ordinary:lie:spicy:b6d7591dc4dd301df965",
+        "Два сообщения не в тот чат и одно выдуманное. Без имён."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Чёткая личная неловкость, которая не требует пересказывать сам разговор или раскрывать чужие интимные привычки: только два реально посещённых места, где случайно услышал пошлость, третье выдумать. Не смеётся над отказом от секса, никакого давления. Отличается от b18-li-033 (две пошлые реплики на тусовке): здесь угадывают место, не эротическую фразу, разные бытовые контексты.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

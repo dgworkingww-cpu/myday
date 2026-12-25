@@ -1,0 +1,284 @@
+[
+  {
+    "index": 33,
+    "inventoryId": "constructor:b12-co-024",
+    "id": "b12-co-024",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подсудимый отправил сообщение крашу и через секунду попросил оформить возврат как на маркетплейсе.",
+    "beforePayload": {
+      "id": "b12-co-024",
+      "game": "court",
+      "prompt": "Подсудимый отправил сообщение крашу и через секунду попросил оформить возврат как на маркетплейсе.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "39b1435e8c5d603a6eb231b1ef9c5e8676b1c565daa446652a9531786c598e20",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "39b1435e8c5d603a6eb231b1ef9c5e8676b1c565daa446652a9531786c598e20"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик.",
+    "afterPayload": {
+      "id": "b12-co-024",
+      "game": "court",
+      "prompt": "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0d00b5aa9ab84905936348433c1b71916eacc87bac4386f485ceec9196b77fec",
+    "afterPromptDigest": "3c1edfae363ef9566ce1289ac241f0e398e1ef54ee72e6bb41fe008987c1fbfd",
+    "reason": "Short single fictional charge with clear audio intended recipient and public work greeting; no real contact, recording or disclosure.",
+    "nearestSameGame": [
+      [
+        0.176,
+        "ordinary:court:smart:7a4fdbac141e6f4fed0e",
+        "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск."
+      ],
+      [
+        0.167,
+        "ordinary:court:spicy:802ebf61949a5488cfd1",
+        "Подсудимый поставил голосовое бывшей после секса на будильник, который услышал новый партнёр."
+      ],
+      [
+        0.167,
+        "constructor:b09-co-021",
+        "Подсудимый пришёл на свидание с цветами, а на них оставил ценник «для коллег»."
+      ],
+      [
+        0.143,
+        "ordinary:court:spicy:2b86d152150fda6ae50c",
+        "Подсудимый открыл дейтинг-приложение прямо на свидании."
+      ],
+      [
+        0.143,
+        "constructor:b16-co-028",
+        "Подсудимый на свидании обсуждал цену доставки цветов."
+      ],
+      [
+        0.143,
+        "constructor:b02-co-001",
+        "Подсудимый вынес чужой секрет на слайд корпоратива."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "priorIndependentHold": {
+      "gateSHA256": "b46a3a5059eabba2de1fab3a1b6492725563c15fd3676d613aa413bb52918ef0",
+      "afterPayloadDigest": "c94fc0e51c33c2251f03662a0eb49c1a181e3cc83ae62f42095c9a3bff04abaf",
+      "hardFailures": [
+        "unnatural-wording",
+        "first-hearing-ambiguous"
+      ],
+      "independentReason": "REVISE. Absurd adult work-chat setup is promising but «поставил приглашение крашу на секс вместо приветствия рабочего автоответчика» is a clunky chain of nouns and awkward collocation. Clarify who recorded/sent what; one simple sentence such as a fictional intimate voice message accidentally made into the office voicemail greeting. Do not copy this example as accepted payload; separate author/review."
+    },
+    "sourceVerification": "Original fictional/hypothetical text; no factual/trend source, actual media, personal disclosure or real contact.",
+    "reviewer": "independent I strict reround5",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Чёткое смешное вымышленное обвинение: адресованная крашу пошлая голосовуха стала рабочим автоответчиком. Здесь иной риск и аргументы защиты, чем у обычного court:spicy 802eb… (личный будильник и новый партнёр): рабочая линия отвечает всем звонящим, слушатель неизвестен, можно спорить об ошибке настройки и служебной ответственности. Никаких реальных сообщений, отправок или доступа к рабочим данным. Убрана канцелярская конструкция предыдущей попытки.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": []
+  },
+  {
+    "index": 75,
+    "inventoryId": "constructor:b09-li-021",
+    "id": "b09-li-021",
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+    "beforePayload": {
+      "id": "b09-li-021",
+      "game": "lie",
+      "prompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Две сцены из фильмов, где намёк на секс испортил свидание, и одну выдумай.",
+    "afterPayload": {
+      "id": "b09-li-021",
+      "game": "lie",
+      "prompt": "Две сцены из фильмов, где намёк на секс испортил свидание, и одну выдумай.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "beff5959f7b0d39cdd2fc99a0f99a8e5b5b18522e40437d82bd644a67c78614f",
+    "afterPromptDigest": "94089de2802526d5431b8ea4a1afce8a8111cba7dcc513aea7fe4cd5135edad1",
+    "reason": "Two genuinely observed screen moments and one invented, explicit fictional adult date fail, not a quotation and no footage or personal disclosure.",
+    "nearestSameGame": [
+      [
+        0.3,
+        "constructor:b18-li-038",
+        "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай."
+      ],
+      [
+        0.227,
+        "constructor:b18-li-023",
+        "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+      ],
+      [
+        0.222,
+        "constructor:b09-li-028",
+        "Две случайно пошлые фразы из жизни и одну выдуманную."
+      ],
+      [
+        0.211,
+        "constructor:b18-li-027",
+        "Две реальные попытки намекнуть крашу на ночёвку и одну выдуманную."
+      ],
+      [
+        0.208,
+        "constructor:b09-li-027",
+        "Две отмазки за переписку на стороне, которые ты слышал или видел в кино, и одну выдумай."
+      ],
+      [
+        0.2,
+        "constructor:v42-b-lie-exes-02",
+        "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "exactBeforeVerified": true,
+    "priorIndependentHold": {
+      "gateSHA256": "b46a3a5059eabba2de1fab3a1b6492725563c15fd3676d613aa413bb52918ef0",
+      "afterPayloadDigest": "2fe4d5fc175fc9f67bd73306ba30ad48d72b80beec1f39f7b712a990c83eac3e",
+      "hardFailures": [
+        "first-hearing-length",
+        "awkward-instruction"
+      ],
+      "independentReason": "REVISE. «Две провальные попытки создать атмосферу для секса на свидании из кино или жизни и одну выдумай» is long and grammatically ambiguous: film situations can already be fictional, so criterion two truths vs one lie unclear. Ask for two known screen/observed moments and one invented, explicitly brief and no personal disclosure. Current exact row not accepted."
+    },
+    "sourceVerification": "Original fictional/hypothetical text; no factual/trend source, actual media, personal disclosure or real contact.",
+    "reviewer": "independent I strict reround5",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Теперь две настоящие сцены именно из существующих фильмов и одна выдуманная игроком составляют ясную механику двух правд о просмотренном кино и одной лжи. Не нужно цитировать фильм или раскрывать личные отношения. Сексуальный намёк, который испортил свидание, конкретнее общих неловкостей и отмазок, соответствует adultFlirt/badDate; описывать можно кратко своими словами, без защищённых реплик. Возможен свободный пропуск, если не помнит двух примеров.",
+    "exactAfterVerified": true,
+    "exactPromptDuplicate": []
+  }
+]

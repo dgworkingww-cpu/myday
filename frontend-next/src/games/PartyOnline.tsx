@@ -23,7 +23,7 @@ function store(key:string,value:string){try{if(value)localStorage.setItem(key,va
 async function request(action:string,data:Record<string,unknown>,signal:AbortSignal){
  const p=window.MYDAY_CONFIG;
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн пока недоступен.");
- const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-party",{method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),partyBankRevision:24}),signal,cache:"no-store"});
+ const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-party",{method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),partyBankRevision:25}),signal,cache:"no-store"});
  const reply=await res.json().catch(()=>({})) as PartyReply;
  if(reply.code==="AUTH_REQUIRED")reply.error="Открой ТУСНЮ через Telegram, чтобы играть онлайн.";
  if(!res.ok&&!reply.error)reply.error="Не удалось связаться с комнатой. Попробуй ещё раз.";
@@ -110,7 +110,7 @@ export default function PartyOnline({game,onBack,mood,inviteCode}:{game:PartyOnl
     <button className="po-primary" disabled={pending||!name.trim()||roundLimit<3||theme==="spicy"&&!adult} onClick={create}>{pending?"Создаём…":"Создать комнату"}</button></>}
   </div>:closed?<div className="po-stage"><h2>Комната закрыта</h2><button className="po-primary" onClick={()=>reset()}>В меню комнаты</button></div>:<>
    <div className="po-room-bar"><span><Users size={15}/> {room.players.length}/{room.max}</span><button type="button" onClick={share} aria-label="Поделиться кодом комнаты"><Copy size={15}/><strong>{room.code}</strong></button><span>{roomMood[room.mood]}</span></div>
-   {(room.bankRevision===15||room.bankRevision===16||room.bankRevision===17||room.bankRevision===18||room.bankRevision===19||room.bankRevision===20||room.bankRevision===21||room.bankRevision===22||room.bankRevision===23||room.bankRevision===24)&&room.mood==="spicy"&&<button type="button" className="po-secondary" disabled={pending} onClick={()=>{if(window.confirm("Отозвать согласие и остановить взрослую игру для всех?"))void act("adultRevoke");}}>Отозвать согласие 18+</button>}<div className="po-stage" key={room.phase+":"+room.round}>
+   {(room.bankRevision===15||room.bankRevision===16||room.bankRevision===17||room.bankRevision===18||room.bankRevision===19||room.bankRevision===20||room.bankRevision===21||room.bankRevision===22||room.bankRevision===23||room.bankRevision===24||room.bankRevision===25)&&room.mood==="spicy"&&<button type="button" className="po-secondary" disabled={pending} onClick={()=>{if(window.confirm("Отозвать согласие и остановить взрослую игру для всех?"))void act("adultRevoke");}}>Отозвать согласие 18+</button>}<div className="po-stage" key={room.phase+":"+room.round}>
     {room.phase==="lobby"?<>
      <h2>{room.mood==="holiday"?"Собираем новогоднюю тусу":"Собираем компанию"}</h2><p>Друзья открывают «{title}» → Онлайн → По коду. Начинаем, когда все готовы.</p>
      <LobbyInvite game={game} code={room.code}/>

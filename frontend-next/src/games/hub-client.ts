@@ -10,7 +10,7 @@ export type HubView={code:string;rev:number;phase:"lobby"|"vote"|"selected"|"pla
  selected?:{game:HubGame;counts:Partial<Record<HubGame,number>>};
  svoyak?:(Omit<OnlineState,"ownWager"|"ownFinal"> & {ownWager?:number|null;ownFinal?:boolean;match:number});
  history:{game:HubGame;awards:Record<string,number>}[];
- match?:{match?:number;bankRevision?:15|16|17|18|19|20|21|22|23|24;game:HubGame;mood:HubMood;phase:"discuss"|"vote"|"reveal";round:number;total:number;deadline:number|null;prompt:string;choices?:string[];role?:{kind:"spy"|"word"|"civilian";word?:string;detail?:string};voted:number;ownVote?:number|null;finished:boolean;result?:{counts:number[];winner:number|null;secret?:string;otherSecret?:string;caught?:boolean;roleSeat?:string};scores:{seat:string;points:number}[]};
+ match?:{match?:number;bankRevision?:15|16|17|18|19|20|21|22|23|24|25;game:HubGame;mood:HubMood;phase:"discuss"|"vote"|"reveal";round:number;total:number;deadline:number|null;prompt:string;choices?:string[];role?:{kind:"spy"|"word"|"civilian";word?:string;detail?:string};voted:number;ownVote?:number|null;finished:boolean;result?:{counts:number[];winner:number|null;secret?:string;otherSecret?:string;caught?:boolean;roleSeat?:string};scores:{seat:string;points:number}[]};
 };
 export type CaptionVisualView={photo:{id:string;file:string;alt:string;source:string;author:string;credit:string;license:string;licenseName:string;date:string;edit:string;context?:{note:string;reference:string;verifiedOn:string}};ready:number;failed:number;loadDeadline:number|null;ownReady?:boolean;skipped?:boolean};
 export type CaptionView={visual?:CaptionVisualView;match:number;game:"caption";mood:HubMood;round:number;total:number;phase:"submit"|"vote"|"reveal";deadline:number|null;prompt:string;submitted:number;voted:number;ownSubmitted?:boolean;ownText?:string|null;ownVoted?:boolean;entries?:{id:string;text:string;own?:boolean;votes?:number;winner?:boolean}[];scores?:{seat:string;points:number}[];finished:boolean};
@@ -26,7 +26,7 @@ export function writeHubCache(key:string,code:string){try{if(code)localStorage.s
 export function acceptHubRoom(previous:HubView|null,next:HubView,expected?:string){if(expected&&next.code!==expected||previous&&previous.code===next.code&&previous.rev>next.rev)return previous;return next;}
 export const requestHub:HubTransport=async(action,data,signal)=>{
  const config=window.MYDAY_CONFIG;if(!config?.supabaseUrl||!config.supabaseAnonKey)throw Error("Сервер лобби пока недоступен.");
- const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,captionRevision:6,phoneProtocol:1,lieProtocol:1,partyBankRevision:24,svoyakCatalog:49}),signal,cache:"no-store"});
+ const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,captionRevision:6,phoneProtocol:1,lieProtocol:1,partyBankRevision:25,svoyakCatalog:49}),signal,cache:"no-store"});
  const reply=await res.json().catch(()=>({})) as HubReply;
  if(!res.ok&&!reply.error)reply.error="Не удалось связаться с лобби.";
  if(!reply.room&&!reply.left&&!reply.error)throw Error("Сервер не ответил.");return reply;

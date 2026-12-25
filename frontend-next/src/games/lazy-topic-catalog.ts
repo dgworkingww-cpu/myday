@@ -207,13 +207,26 @@ export const activeTopicCatalogV44Sparse=(()=>{
 })();
 
 // V44 audit-H exact local replacements; historical V44 sparse selector stays fixed.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV44Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV44Sparse.load(game),import("./editorial-v44-audit-h.ts")]).then(([cards,m])=>{const next=m.reviewV44AuditH(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V45 audit-I exact local replacements; historical V44 final selector stays fixed.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV44Final.load(game),import("./editorial-v45-audit-i.ts")]).then(([cards,m])=>{const next=m.reviewV45AuditI(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

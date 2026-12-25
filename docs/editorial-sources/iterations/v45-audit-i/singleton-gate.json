@@ -1,0 +1,439 @@
+{
+  "candidateSHA256": "b1a8e82bfb22b915e357c98ff2abb4b4407ea8785f9818062115c88ed72fe9c1",
+  "baselineInventorySHA256": "4b84ba9fdae31bd2d45c9d40cf7eaedcc5632a79cacd6ddce74739e162499dc6",
+  "baselineRows": 6264,
+  "baselineActive": 6251,
+  "criteria": "Choose max one alternative, all applicable axes individually >=8 and no hard failures. Exact preimage/payload/canonical digest, 3 words, fully clothed solo mime, no protected media/cues.",
+  "accepted": 1,
+  "held": 2,
+  "rows": [
+    {
+      "index": 25,
+      "alternative": "a",
+      "mutuallyExclusiveGroup": "one replacement only for constructor:t15-charades-007",
+      "inventoryId": "constructor:t15-charades-007",
+      "id": "t15-charades-007",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Скрипучая кровать",
+      "beforePayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Скрипучая кровать",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234"
+      },
+      "afterPrompt": "Бармен без штанов",
+      "afterPayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Бармен без штанов",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "566d2993426c128d81aafd032a073c7199e1d2caf071579bffb089a30cdf12f4",
+      "afterPromptDigest": "ee1032b2228f4fb5662ea4d0e5a446de4ca1e1ff24b1fda27429b3549270e4a4",
+      "author": "catalog-draft-v45-i-charades-pool",
+      "reason": "Recognizable nightclub role: mime shaking/pouring an imaginary cocktail, then point to imaginary missing trousers with surprised expression. Fully clothed, no actual removal or display. Bawdy adult comedy comes from the absurd costume failure, afterDark from nightlife bartender.",
+      "semanticScan": [
+        "No active adult charades bartender or missing-trousers role; existing underwear/role combinations are not the same."
+      ],
+      "nearestSameGame": [
+        [
+          0.2,
+          "constructor:b17-ch-014",
+          "Дирижёр без оркестра"
+        ],
+        [
+          0.2,
+          "constructor:b17-ch-010",
+          "Караоке без микрофона"
+        ],
+        [
+          0.2,
+          "constructor:b05-ch-009",
+          "Макияж без касания"
+        ],
+        [
+          0.0,
+          "ordinary:charades:spicy:febce62313a6a1fbcda2",
+          "Защемил молнией пах"
+        ],
+        [
+          0.0,
+          "ordinary:charades:spicy:f35aa1da5f8fc974c061",
+          "Трусы сползли"
+        ],
+        [
+          0.0,
+          "ordinary:charades:spicy:edabcedbf28173a10620",
+          "Застегнуть лифчик"
+        ],
+        [
+          0.0,
+          "ordinary:charades:spicy:ec8068da2224a0c9ab99",
+          "Подкат с отказом"
+        ],
+        [
+          0.0,
+          "ordinary:charades:spicy:d76393ca76010dbf8a26",
+          "Разбитое сердце"
+        ]
+      ],
+      "sourceContext": {
+        "classification": "original fictional solo pantomime",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor stable ID only",
+      "runtimeRule": "≤3 words, fully clothed solo mime, no actual touching/exposure/prop/recording. Audience guesses phrase using performed visual clues, no literal intimate act.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 8,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "hardFailures": [],
+      "independentReason": "Чёткая роль бармена (встряхнуть воображаемый шейкер, разлить напиток) и смешная видимая неловкость отсутствующих штанов (показывает, что одежда пропала, прикрывает воображаемые штаны, остаётся полностью одетым). Не нужно снимать одежду, оголяться, касаться кого-либо или показывать сексуальное действие. Роль характерна для ночного бара; bawdy — комедия костюма, а не графическое действие. Три слова легко восстановить, в текущем Charades нет бармена и такой комбинации. Уровень5 принимается как добровольная взрослая неловкость, не как требование сексуальной имитации.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true
+    },
+    {
+      "index": 25,
+      "alternative": "b",
+      "mutuallyExclusiveGroup": "one replacement only for constructor:t15-charades-007",
+      "inventoryId": "constructor:t15-charades-007",
+      "id": "t15-charades-007",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Скрипучая кровать",
+      "beforePayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Скрипучая кровать",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234"
+      },
+      "afterPrompt": "Вышибала в корсете",
+      "afterPayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Вышибала в корсете",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "ee2a0cc56e7b6902f0aca69f91c3d24c1a74357598c3d3ce162b34ed80b18cf6",
+      "afterPromptDigest": "979de659402bdf0bb64bd9c1d691c3acef5dd51300256fa46ae6ac8204029ef1",
+      "author": "catalog-draft-v45-i-charades-pool",
+      "reason": "Nightclub bouncer mimes checking ID and refusing entry, then tightening imaginary corset laces around waist; contrasting tough role and adult costume. No actual garment or exposure, no real participant interaction or restraint.",
+      "semanticScan": [
+        "Existing ordinary guard and corset on hanger are separate generic clues; new combination is nightclub bouncer in unusual costume, not a synonym."
+      ],
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:charades:party:fe2f2a0ca5d51d6cec37",
+          "Запутаться в пледе"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:450b92f99adf8eaa267a",
+          "Застрять в футболке"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:3bacd66bcfee1f3298f8",
+          "Упасть в лужу"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:0252b55e87b32e8c727f",
+          "Уснуть в спортзале"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:007ae2c8732887ea1709",
+          "Застрять в лифте"
+        ],
+        [
+          0.2,
+          "ordinary:charades:memes:ca65cd814bb71c31ff05",
+          "Блуждать в бэкрумс"
+        ],
+        [
+          0.2,
+          "ordinary:charades:holiday:a7a4f08a9ea644d1b197",
+          "Запутаться в мишуре"
+        ],
+        [
+          0.2,
+          "ordinary:charades:holiday:9e0fdc5a0a0ad8201162",
+          "Чихнуть в шарф"
+        ]
+      ],
+      "sourceContext": {
+        "classification": "original fictional solo pantomime",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor stable ID only",
+      "runtimeRule": "≤3 words, fully clothed solo mime, no actual touching/exposure/prop/recording. Audience guesses phrase using performed visual clues, no literal intimate act.",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 7,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "hardFailures": [
+        "mime-role-and-object-ambiguous",
+        "weak-adult-specificity"
+      ],
+      "independentReason": "Охранник/вышибала плохо различим без контекста клуба, стягивание талии жестом может быть поясом/ремнём/корсетом. Корсет сам по себе не однозначная 18+ шутка, а комбинация не гарантирует честное угадывание. Не выбирать ради количества.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true
+    },
+    {
+      "index": 25,
+      "alternative": "c",
+      "mutuallyExclusiveGroup": "one replacement only for constructor:t15-charades-007",
+      "inventoryId": "constructor:t15-charades-007",
+      "id": "t15-charades-007",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Скрипучая кровать",
+      "beforePayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Скрипучая кровать",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234"
+      },
+      "afterPrompt": "Караоке с вибратором",
+      "afterPayload": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Караоке с вибратором",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "6e3184aa3440e301a9712a422bb5df69a6a63fc8398efbaae42bda726d5471d3",
+      "afterPromptDigest": "770efc4c838634bcecefe24608bc41f87ef6f757caff3a7b8f80931833e83241",
+      "author": "catalog-draft-v45-i-charades-pool",
+      "reason": "Nightlife karaoke: pretend holding an imaginary buzzing object as microphone and sing silently, reacting to its vibration; adult toy as absurd wrong prop. No actual sound, prop, sexual act or use on body.",
+      "semanticScan": [
+        "Existing karaoke without microphone is nonadult and lacks toy, no active exact same-game combination. Recognizability of toy versus ordinary mic must independently be assessed."
+      ],
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:charades:spicy:ec8068da2224a0c9ab99",
+          "Подкат с отказом"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:8163f8d4cc94ab500208",
+          "Танцевать с пылесосом"
+        ],
+        [
+          0.2,
+          "ordinary:charades:party:3561a1180612b6399a86",
+          "Курьер с пиццей"
+        ],
+        [
+          0.2,
+          "ordinary:charades:memes:1cbb76bb0ac545fb22b7",
+          "Котёнок с мечом"
+        ],
+        [
+          0.2,
+          "ordinary:charades:holiday:59e2b88c52c91b28c8fe",
+          "Поскользнуться с ёлкой"
+        ],
+        [
+          0.2,
+          "constructor:b17-ch-042",
+          "Свидание с манекеном"
+        ],
+        [
+          0.2,
+          "constructor:b17-ch-010",
+          "Караоке без микрофона"
+        ],
+        [
+          0.2,
+          "constructor:b12-ch-038",
+          "Кавалер с зеркалом"
+        ]
+      ],
+      "sourceContext": {
+        "classification": "original fictional solo pantomime",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor stable ID only",
+      "runtimeRule": "≤3 words, fully clothed solo mime, no actual touching/exposure/prop/recording. Audience guesses phrase using performed visual clues, no literal intimate act.",
+      "decision": "hold",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.4,
+      "hardFailures": [
+        "mime-object-unfair"
+      ],
+      "independentReason": "Караоке легко, но без реального предмета и сексуальной имитации вибратор и микрофон имеют одинаковый силуэт/положение; дрожание руки не даёт однозначного признака именно игрушки. Точная фраза не честно угадывается полностью одетым безопасным мимом; не добавлять ради количества.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true
+    }
+  ]
+}
