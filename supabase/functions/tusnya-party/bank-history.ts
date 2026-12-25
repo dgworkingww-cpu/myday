@@ -77,3 +77,4 @@ export const bankV23=get<FullBank>(23);
 export const bankV24=get<FullBank>(24);
 export const bankV25=get<FullBank>(25);
 export const bankV26=get<FullBank>(26);
+export const bankV27=get<FullBank>(27);
