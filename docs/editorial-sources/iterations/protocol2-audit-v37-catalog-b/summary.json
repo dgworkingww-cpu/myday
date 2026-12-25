@@ -1,0 +1,105 @@
+{
+  "base": "8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e",
+  "catalog": 44,
+  "sampleSha256": "91446f0acd245b8fe8ac8d540050f93e71a51f844aa80d6608dc80ada6115c81",
+  "ledgerSha256": "639e44df06954ce617c932f958a59ee0c0a8d3e8c0c71dfc36dcd65e6eafb26c",
+  "counts": {
+    "pass": 78,
+    "revise": 27
+  },
+  "byGame": {
+    "alias": {
+      "pass": 4,
+      "revise": 1
+    },
+    "auction": {
+      "revise": 3,
+      "pass": 2
+    },
+    "caption": {
+      "pass": 5
+    },
+    "charades": {
+      "revise": 2,
+      "pass": 3
+    },
+    "court": {
+      "pass": 4,
+      "revise": 1
+    },
+    "dare": {
+      "pass": 4,
+      "revise": 1
+    },
+    "five": {
+      "pass": 4,
+      "revise": 1
+    },
+    "flag": {
+      "revise": 1,
+      "pass": 4
+    },
+    "identity": {
+      "pass": 3,
+      "revise": 2
+    },
+    "imposter": {
+      "pass": 2,
+      "revise": 3
+    },
+    "lie": {
+      "revise": 2,
+      "pass": 3
+    },
+    "never": {
+      "pass": 5
+    },
+    "phone": {
+      "pass": 4,
+      "revise": 1
+    },
+    "ranking": {
+      "pass": 4,
+      "revise": 1
+    },
+    "spy": {
+      "pass": 3,
+      "revise": 2
+    },
+    "story": {
+      "pass": 5
+    },
+    "svoyak": {
+      "revise": 3,
+      "pass": 2
+    },
+    "sync": {
+      "pass": 5
+    },
+    "truth": {
+      "pass": 5
+    },
+    "who": {
+      "pass": 4,
+      "revise": 1
+    },
+    "wrong": {
+      "pass": 3,
+      "revise": 2
+    }
+  },
+  "hardStops": {
+    "duplicate-concept": 2,
+    "banal-childish": 1,
+    "unplayable-mechanic": 4,
+    "unfair-answer": 6,
+    "readability-compound": 2,
+    "obvious-answer": 1,
+    "theme-mismatch": 2,
+    "obscure-low-tier": 1
+  },
+  "mediaDistinct": 5,
+  "factSourcesChecked": 5,
+  "protocol2PriorExclusion": "Committed accepted-all70/local29, V56 hold supersession, prior105, accepted14, draft20, refill12. Exclude both IDs and actual digests plus prior quiz theme+tier despite revision. Seed deterministic per game; five strata, holiday/smart ordinary and two constructor + adult where feasible, all active only.",
+  "limits": "Judgment only; does not establish physical-device playback or whole bank. All scores independently authored; no automated quality inference. Current verified meme evidence sourced for two rows. All factual answers verified with sources, three held for playability; no clip or music downloaded."
+}
