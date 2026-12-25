@@ -1,3 +1,4 @@
+import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
 import {reviewV54Local} from "../src/games/editorial-stock-v54-local.ts";
 import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
 import {reviewV32Topics} from "../src/games/editorial-topics-v32.ts";
@@ -51,7 +52,7 @@ test('all 266 reviewed stock substitutions reach actual six-game mood selectors;
    const deck=actual(g,m);total+=deck.length;
    assert.equal(new Set(deck.map(norm)).size,deck.length,g+' '+m);
    const map=ORDINARY_EDITORIAL_V25[g][m]??{};
-   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewV54Local(g,m,reviewLatestStock(g,m,[fresh]));assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
+   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewOrdinaryV39(g,m,reviewV54Local(g,m,reviewLatestStock(g,m,[fresh])));assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
   }
   const ordinary=actual(g,'mix');
   assert.ok(actual(g,'spicy').every(v=>!ordinary.includes(v)));

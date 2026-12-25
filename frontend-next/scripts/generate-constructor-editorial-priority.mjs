@@ -183,6 +183,24 @@ for(const [i,r] of auditB.entries()){
  if(JSON.stringify(r.actualPayload)!==JSON.stringify(row.payload)||r.actualPrompt!==row.prompt)throw Error('V38 audit B exact payload mismatch '+r.id);
  const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit B row '+r.id);add(row,r.decision,v.mean,r.hardFailures,r.reason,v38Dir+'audit-b-review.json',i);
 }
+// V40 adds only nineteen independently accepted exact, safe sparse-topic cards.
+const sparseDir='docs/editorial-sources/iterations/v40-sparse-social19/';
+const sparse=load(sparseDir+'ledger.json'),sparseBy=new Map(sparse.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(sparse.files)){load(sparseDir+file);if(inputs[sparseDir+file]!==hash)throw Error('Sparse source hash mismatch '+file);}
+const sparseC=load(sparseDir+'candidate21.json'),sparseG=load(sparseDir+'independent-gate21.json'),sparseA=load(sparseDir+'independent-accepted.json'),sparseH=load(sparseDir+'independent-held.json');
+const scBy=new Map(sparseC.map(r=>[r.id,r])),sgBy=new Map(sparseG.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+if(scBy.size!==21||sgBy.size!==19||sparseBy.size!==19||sparseA.length!==19||sparseH.length!==2||sparseG.candidateSha256!==inputs[sparseDir+'candidate21.json']||sparse.afterConstructor-sparse.beforeConstructor!==19)throw Error('Sparse source gate linkage/count');
+for(const r of sparseH)if(sparseBy.has(r.id)||by.has(r.id)||!sparseG.rows.some(g=>g.id===r.id&&g.decision!=='pass'&&JSON.stringify(g)===JSON.stringify(r)))throw Error('Held sparse row integrated or altered '+r.id);
+for(const [i,r] of sparseA.entries()){
+ const c=scBy.get(r.id),g=sgBy.get(r.id),l=sparseBy.get(r.id);
+ if(!c||!g||!l||JSON.stringify(g)!==JSON.stringify(r)||r.scope!=='constructor'||r.adult!==false||r.topics.length!==1||r.decision!=='pass'||r.hardStop!==null||Object.keys(r.scores10).length!==10||r.scoreMean<8||Math.abs(Object.values(r.scores10).reduce((a,b)=>a+b,0)/10-r.scoreMean)>.0001||l.score!==r.scoreMean)throw Error('Sparse independent gate mismatch '+r.id);
+ for(const key of ['payloadProposal','payloadProposalDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Sparse candidate mismatch '+r.id);
+ const {quality,...draft}=l.after,s=r.scores10,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5)));
+ const expected={interest:half((s.mechanicFit+s.replayDesire)/4),originality:half(s.originality/2),emotionalReaction:half(s.emotionalReaction/2),relevance:half((s.categoryFit+s.relevance)/4),naturalness:half(s.naturalness/2)};
+ if(digest(r.payloadProposal)!==r.payloadProposalDigest||JSON.stringify(draft)!==JSON.stringify(r.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Sparse payload mismatch '+r.id);
+ const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Sparse runtime mismatch '+r.id);
+ add(row,'pass',r.scoreMean,[],r.independentReason,sparseDir+'independent-accepted.json',i);
+}
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

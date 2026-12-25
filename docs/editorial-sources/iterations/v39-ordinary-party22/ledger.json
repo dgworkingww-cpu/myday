@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "iteration": "v39-ordinary-party22",
+  "sourceAcceptedSHA256": [
+    "4f977c99807199858a0d3c9bf568f2b672da055060c9d0e40d85bfbb8aa1ff40",
+    "cbc8378cee8e8000e6b9509b32c6018cc560d0281138a1548af80417254aba89"
+  ],
+  "baseCommit": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
+  "inventoryBeforeSHA256": "f794cced8a33107956d7d2c82ab601d55575e18bce35456b65406359d9e3c39a",
+  "inventoryAfterSHA256": "8a7a7ca8ca9906efb1e797ac8495aa4145f5cee5f8ff5e91e073b0ab7b5f91d4",
+  "bank21SHA256": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+  "bank22SHA256": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+  "counts": {
+    "before": 6040,
+    "after": 6040,
+    "unchanged": 6033,
+    "replaced": 7,
+    "partyBankSlots": 8
+  },
+  "rows": [
+    {
+      "candidateId": "ordinary:charades:party:a03ef2d54a4c0a5da125",
+      "newRuntimeId": "ordinary:charades:party:113b18dc23a385d769e1",
+      "beforeDigest": "db6bf477c579bc1a7ba284d37c1a137474cd27e00d6e2528872d7479e2caea1a",
+      "afterPromptDigest": "8c336dc2864dd9b4d46c412ffbd1512a35d3225a0703a628d117266c63874378",
+      "game": "charades",
+      "mood": "party",
+      "adult": false,
+      "scoreMean": 8.8,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentReason": "Два простых узнаваемых элемента, смешно показывать ходьбу пингвина и скейт; обычная тусовка, не заявлен мем.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "local-only",
+      "partySlots": []
+    },
+    {
+      "candidateId": "ordinary:flag:memes:8e19c9be266893b66b02",
+      "newRuntimeId": "ordinary:flag:memes:17f0d4c3cd95c78c54f4",
+      "beforeDigest": "068b567af246ca1bee03d8f68943765c20d2a406c0ccf6277a5518df63a851ce",
+      "afterPromptDigest": "1bf695f0274320f70ccaafb9921050d81a3e9ef8be6c69a3aa47ca9e7b936492",
+      "game": "flag",
+      "mood": "memes",
+      "adult": false,
+      "scoreMean": 8.9,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentReason": "Настоящий спор о границах в мемном чате: сделал стикер без согласия, но не публиковал; обе позиции возможны. Не требует реального фото.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "party22",
+      "partySlots": [
+        {
+          "mood": "memes",
+          "index": 12
+        },
+        {
+          "mood": "mix",
+          "index": 27
+        }
+      ]
+    },
+    {
+      "candidateId": "ordinary:imposter:memes:a0196844023a7731b539",
+      "newRuntimeId": "ordinary:imposter:memes:05ed606e1d45d7ded538",
+      "beforeDigest": "0b9665fb869170a5b24b74c42dd3835d18d0ec989f40fd5a6673803eaf47034b",
+      "afterPromptDigest": "0da0aab4610d40c33271e48cc2b0f8306c43b823d88ce8ed146b666372f08237",
+      "game": "imposter",
+      "mood": "memes",
+      "adult": false,
+      "scoreMean": 8.3,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "independentReason": "Два близких интернет-комментария с общей аудиторией и различиями синхронности; можно давать невыдающие подсказки. Связь со стрим-культурой, не claim конкретного тренда.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "party22",
+      "partySlots": [
+        {
+          "mood": "memes",
+          "index": 9
+        },
+        {
+          "mood": "mix",
+          "index": 22
+        }
+      ]
+    },
+    {
+      "candidateId": "ordinary:ranking:memes:149c563c2022bf772c35",
+      "newRuntimeId": "ordinary:ranking:memes:5c0701a55938ed34b9f3",
+      "beforeDigest": "d49e381d695ce0d95a04e9c344030d93deb803acf5c39438036305be8809cb8c",
+      "afterPromptDigest": "edc36a186de3e1ba70dab9975cd23efb831b48c99df6a7322a1d839b61662ebb",
+      "game": "ranking",
+      "mood": "memes",
+      "adult": false,
+      "scoreMean": 8.4,
+      "scores10": {
+        "originality": 8,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentReason": "Понятный текущий интернет-формат видеоаватарок с ИИ, спор об испанском стыде; не утверждает конкретный вирусный тренд.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "local-only",
+      "partySlots": []
+    },
+    {
+      "candidateId": "ordinary:who:party:c85b51c17f782d743f1a",
+      "newRuntimeId": "ordinary:who:party:8755532fa767c1e44ba1",
+      "beforeDigest": "7295016e4f2c5f495ce2d652ce91e45edacadb4599adb2b36b814f64e65f1c94",
+      "afterPromptDigest": "f633b9aac569573b0a9825b5aeee803c5c2772675436f8574b8818939fe6c57a",
+      "game": "who",
+      "mood": "party",
+      "adult": false,
+      "scoreMean": 9.0,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentReason": "Узнаваемая мелочная логика друга, шутка сразу работает; отличное групповое голосование.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "party22",
+      "partySlots": [
+        {
+          "mood": "party",
+          "index": 31
+        },
+        {
+          "mood": "mix",
+          "index": 31
+        }
+      ]
+    },
+    {
+      "candidateId": "ordinary:imposter:smart:111afbe426a3cc2149cc",
+      "newRuntimeId": "ordinary:imposter:smart:74c5e78b48c3cbd8b862",
+      "beforeDigest": "fb19e01b245a04d7386c85e9eecdc02662228d5e920b0088649b75c802d847b5",
+      "afterPromptDigest": "7bf42fd3906970a0c41976b38da79ef9758d00e67db3dffcaef193424a6983fe",
+      "game": "imposter",
+      "mood": "smart",
+      "adult": false,
+      "scoreMean": 8.5,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentReason": "Два знакомых автоматических собеседника с общими ассоциациями и отличиями; легко блефовать, не нужно знать технические детали. Online: новый согласованный банк до выпуска.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "party22",
+      "partySlots": [
+        {
+          "mood": "smart",
+          "index": 7
+        },
+        {
+          "mood": "mix",
+          "index": 33
+        }
+      ]
+    },
+    {
+      "candidateId": "ordinary:lie:holiday:40741371580fe23629de",
+      "newRuntimeId": "ordinary:lie:holiday:21f73bd474ce11853e81",
+      "beforeDigest": "33a77e11f04073ec19363df476544799340307d1769785ee9ce8e4e9f588eb7b",
+      "afterPromptDigest": "1b8ccdc8bad061a89789a21b24cf50923cae37c7d27ee1a16abd1ae1cea5e128",
+      "game": "lie",
+      "mood": "holiday",
+      "adult": false,
+      "scoreMean": 8.7,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentReason": "Новогодние мечты и один вымысел — ровно 2+1, просто начать игру и обсуждать неожиданное; обычная online-sensitive строка отдельно.",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "onlineScope": "local-optional-idea-only",
+      "partySlots": []
+    }
+  ]
+}

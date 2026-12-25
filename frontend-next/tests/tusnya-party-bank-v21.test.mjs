@@ -1,3 +1,4 @@
+import {ordinaryChangesV39} from "../src/games/editorial-ordinary-v39.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,8 @@ import {trendingDeck,imposterGroups} from '../src/games/trending-data.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const actual=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const currentV22=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const actual=(g,m)=>currentV22(g,m).map(card=>ordinaryChangesV39.find(x=>x.game===g&&(x.mood===m||m==='mix'&&['party','memes','smart'].includes(x.mood))&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const reviewed=[{"game":"spy","mood":"memes","index":7,"before":["Студия записи смешных голосов","Диктор","Звукорежиссёр","Сценарист","Режиссёр","Монтажёр","Гость"],"after":["Павильон пародии на «Баронессу де Синяк»","Ведущий интервью","Гость в образе","Гримёр","Оператор","Редактор реплик","Фотограф"]},{"game":"who","mood":"memes","index":6,"before":"Кто купит огромные очки ради одного мемного фото?","after":"Кто подпишет фото ржавого чайника «Муся, это ты?» и будет доказывать, что похож?"}];
 test('V21 exact two independent gate-approved ordinary changes; immutable V20',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v20.ts',import.meta.url))).digest('hex'),'c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54');
@@ -71,8 +73,8 @@ test('Strict V20/V21 clients interoperate with pinned adult rooms; unknown revis
   for(const a of ['a','b']){assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true})).status,403);assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true,ageConfirmed:true})).status,200);await s(a,'ready',{game:'flag',ready:true,partyBankRevision:other});}
   q=await s('h','state',{game:'flag',partyBankRevision:other});q=await s('h','start',{game:'flag',rev:q.room.rev,partyBankRevision:other});assert.equal(q.status,200);
   const old=revision===20?bankV20:bankV21;assert.equal(q.room.prompt,old.flag.spicy[m.row().state.deck[0]]);
-  assert.equal((await s('a','state',{game:'flag',partyBankRevision:22})).status,409);
+  assert.equal((await s('a','state',{game:'flag',partyBankRevision:999})).status,409);
   assert.equal((await s('a','adultRevoke',{game:'flag',partyBankRevision:other})).room.phase,'closed');
  }
- assert.equal((await s('h','create',{game:'flag',partyBankRevision:22})).status,409);
+ assert.equal((await s('h','create',{game:'flag',partyBankRevision:999})).status,409);
 });

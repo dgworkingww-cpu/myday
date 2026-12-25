@@ -1,0 +1,373 @@
+[
+  {
+    "index": 15,
+    "inventoryId": "ordinary:charades:party:a03ef2d54a4c0a5da125",
+    "id": "ordinary:charades:party:a03ef2d54a4c0a5da125",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "party",
+    "topics": [],
+    "adult": false,
+    "beforePrompt": "Пингвин",
+    "beforePayload": "Пингвин",
+    "beforeDigest": "db6bf477c579bc1a7ba284d37c1a137474cd27e00d6e2528872d7479e2caea1a",
+    "afterPrompt": "Пингвин на скейте",
+    "afterPayload": "Пингвин на скейте",
+    "afterPayloadDigest": "113b18dc23a385d769e1eaf759c7ac1d7c4aab6481813a2ad6a6321e9ad43b89",
+    "afterPromptDigest": "8c336dc2864dd9b4d46c412ffbd1512a35d3225a0703a628d117266c63874378",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Three very recognizable words; penguin walk and board balance as two funny visible actions.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v37",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "banal-childish"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate local/online revision required if applicable, no implementation",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 8.8,
+    "hardStop": null,
+    "independentReason": "Два простых узнаваемых элемента, смешно показывать ходьбу пингвина и скейт; обычная тусовка, не заявлен мем.",
+    "independentEvidence": null
+  },
+  {
+    "index": 36,
+    "inventoryId": "ordinary:flag:memes:8e19c9be266893b66b02",
+    "id": "ordinary:flag:memes:8e19c9be266893b66b02",
+    "scope": "ordinary",
+    "game": "flag",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "beforePrompt": "Сделал из твоего неловкого фото стикер, спросив разрешение.",
+    "beforePayload": "Сделал из твоего неловкого фото стикер, спросив разрешение.",
+    "beforeDigest": "068b567af246ca1bee03d8f68943765c20d2a406c0ccf6277a5518df63a851ce",
+    "afterPrompt": "Сделал из твоей фотки стикер без спроса, но никому его не отправил.",
+    "afterPayload": "Сделал из твоей фотки стикер без спроса, но никому его не отправил.",
+    "afterPayloadDigest": "17f0d4c3cd95c78c54f42d3943a5bafd676015605ed8590fbcf251616527aec3",
+    "afterPromptDigest": "1bf695f0274320f70ccaafb9921050d81a3e9ef8be6c69a3aa47ca9e7b936492",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Consent vs private creative use makes red/green debatable.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v37",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate local/online revision required if applicable, no implementation",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 8.9,
+    "hardStop": null,
+    "independentReason": "Настоящий спор о границах в мемном чате: сделал стикер без согласия, но не публиковал; обе позиции возможны. Не требует реального фото.",
+    "independentEvidence": null
+  },
+  {
+    "index": 46,
+    "inventoryId": "ordinary:imposter:memes:a0196844023a7731b539",
+    "id": "ordinary:imposter:memes:a0196844023a7731b539",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "beforePrompt": "Игровой стрим / Летсплей",
+    "beforePayload": [
+      "Игровой стрим",
+      "Летсплей"
+    ],
+    "beforeDigest": "0b9665fb869170a5b24b74c42dd3835d18d0ec989f40fd5a6673803eaf47034b",
+    "afterPrompt": "Чат стрима / Комментарии под шортсом",
+    "afterPayload": [
+      "Чат стрима",
+      "Комментарии под шортсом"
+    ],
+    "afterPayloadDigest": "05ed606e1d45d7ded5383b75eb50f876656e19fa7633c5ba7567a1c9dabf7c94",
+    "afterPromptDigest": "0da0aab4610d40c33271e48cc2b0f8306c43b823d88ce8ed146b666372f08237",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Both text reactions, users, emojis; live vs saved comments provides distinct clue without synonymous pairs.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v37",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate local/online revision required if applicable, no implementation",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 8,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.3,
+    "hardStop": null,
+    "independentReason": "Два близких интернет-комментария с общей аудиторией и различиями синхронности; можно давать невыдающие подсказки. Связь со стрим-культурой, не claim конкретного тренда.",
+    "independentEvidence": null
+  },
+  {
+    "index": 66,
+    "inventoryId": "ordinary:ranking:memes:149c563c2022bf772c35",
+    "id": "ordinary:ranking:memes:149c563c2022bf772c35",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "beforePrompt": "Любовь к абсурдным AI-клипам",
+    "beforePayload": "Любовь к абсурдным AI-клипам",
+    "beforeDigest": "d49e381d695ce0d95a04e9c344030d93deb803acf5c39438036305be8809cb8c",
+    "afterPrompt": "Насколько кринжово поставить AI-ролик с собой на аватарку?",
+    "afterPayload": "Насколько кринжово поставить AI-ролик с собой на аватарку?",
+    "afterPayloadDigest": "5c0701a55938ed34b9f34d74e08c95a92e1d1ad8a3982a99b7c0788e589cf1e9",
+    "afterPromptDigest": "edc36a186de3e1ba70dab9975cd23efb831b48c99df6a7322a1d839b61662ebb",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "One recognizable internet-format decision instead of abstract love for AI clips; no factual trend claim.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v37",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate local/online revision required if applicable, no implementation",
+    "scores10": {
+      "originality": 8,
+      "humor": 7,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 8,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.4,
+    "hardStop": null,
+    "independentReason": "Понятный текущий интернет-формат видеоаватарок с ИИ, спор об испанском стыде; не утверждает конкретный вирусный тренд.",
+    "independentEvidence": null
+  },
+  {
+    "index": 95,
+    "inventoryId": "ordinary:who:party:c85b51c17f782d743f1a",
+    "id": "ordinary:who:party:c85b51c17f782d743f1a",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "party",
+    "topics": [],
+    "adult": false,
+    "beforePrompt": "Кто уверен, что найдёт парковку возле входа?",
+    "beforePayload": "Кто уверен, что найдёт парковку возле входа?",
+    "beforeDigest": "7295016e4f2c5f495ce2d652ce91e45edacadb4599adb2b36b814f64e65f1c94",
+    "afterPrompt": "Кто из нас будет полчаса искать парковку, лишь бы не пройти 50 метров?",
+    "afterPayload": "Кто из нас будет полчаса искать парковку, лишь бы не пройти 50 метров?",
+    "afterPayloadDigest": "8755532fa767c1e44ba15ad58cf480fd6379b8df6473421f374ba02047f047c0",
+    "afterPromptDigest": "f633b9aac569573b0a9825b5aeee803c5c2772675436f8574b8818939fe6c57a",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "One specific funny contradiction; different from an ordinary parking question.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v37",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate local/online revision required if applicable, no implementation",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 9.0,
+    "hardStop": null,
+    "independentReason": "Узнаваемая мелочная логика друга, шутка сразу работает; отличное групповое голосование.",
+    "independentEvidence": null
+  },
+  {
+    "index": 46,
+    "inventoryId": "ordinary:imposter:smart:111afbe426a3cc2149cc",
+    "id": "ordinary:imposter:smart:111afbe426a3cc2149cc",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "smart",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Голосовой помощник / Чат-бот",
+    "beforePayload": [
+      "Голосовой помощник",
+      "Чат-бот"
+    ],
+    "beforeDigest": "fb19e01b245a04d7386c85e9eecdc02662228d5e920b0088649b75c802d847b5",
+    "afterPrompt": "Чат-бот / Автоответчик",
+    "afterPayload": [
+      "Чат-бот",
+      "Автоответчик"
+    ],
+    "afterPayloadDigest": "74c5e78b48c3cbd8b8621b6e81b82a9eb119a819ab0ff6699d6c0b002ab093d5",
+    "afterPromptDigest": "7bf42fd3906970a0c41976b38da79ef9758d00e67db3dffcaef193424a6983fe",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Both automatic responses, one text and one call; shared clues and distinctive features.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.5,
+    "hardStop": null,
+    "independentReason": "Два знакомых автоматических собеседника с общими ассоциациями и отличиями; легко блефовать, не нужно знать технические детали. Online: новый согласованный банк до выпуска.",
+    "independentEvidence": null
+  },
+  {
+    "index": 50,
+    "inventoryId": "ordinary:lie:holiday:40741371580fe23629de",
+    "id": "ordinary:lie:holiday:40741371580fe23629de",
+    "scope": "ordinary",
+    "game": "lie",
+    "mood": "holiday",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Три новогодних обещания, которые ты давал.",
+    "beforePayload": "Три новогодних обещания, которые ты давал.",
+    "beforeDigest": "33a77e11f04073ec19363df476544799340307d1769785ee9ce8e4e9f588eb7b",
+    "afterPrompt": "Два новогодних подарка, о которых ты мечтал, и один выдуманный.",
+    "afterPayload": "Два новогодних подарка, о которых ты мечтал, и один выдуманный.",
+    "afterPayloadDigest": "21f73bd474ce11853e8107847e2db9aa7a9ddecbf74bd24a5fe4032beb0695ee",
+    "afterPromptDigest": "1b8ccdc8bad061a89789a21b24cf50923cae37c7d27ee1a16abd1ae1cea5e128",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Exact two realities plus one false gift; simple holiday reminiscence.",
+    "nearestSameGame": [
+      {
+        "id": "ordinary:lie:holiday:885ac348f187598514c3",
+        "prompt": "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное.",
+        "ratio": 0.719
+      },
+      {
+        "id": "ordinary:lie:party:eb2181e8a32ba64fb59c",
+        "prompt": "Два странных предмета, которые тебе подарили, и один выдуманный.",
+        "ratio": 0.678
+      }
+    ],
+    "decision": "pass",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.7,
+    "hardStop": null,
+    "independentReason": "Новогодние мечты и один вымысел — ровно 2+1, просто начать игру и обсуждать неожиданное; обычная online-sensitive строка отдельно.",
+    "independentEvidence": null
+  }
+]

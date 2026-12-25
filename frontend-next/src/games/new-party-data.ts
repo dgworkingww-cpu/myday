@@ -1,3 +1,4 @@
+import {reviewOrdinaryV39} from "./editorial-ordinary-v39.ts";
 import {reviewLatestStock} from "./editorial-stock-v49.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import type {Mood} from "./MoodCards";
@@ -38,7 +39,7 @@ story:{
  spicy:rows("После красивого подката тебе ответили «спасибо, коллега».|Ты хотел эффектно снять куртку на свидании, но застрял в рукаве.|Вместо романтичной песни внезапно заиграл голосовой будильник.|Ты написал «скучаю», но случайно отправил доставщику.|На первом свидании из сумки выпала старая школьная грамота.|Ты репетировал уверенный взгляд, а лифт открылся.|Курьер сказал, что букет уже кем-то подписан.|Слишком уверенный ухажёр забыл, куда пришёл.|Бывший предложил вместе выбрать фильм.|Ты позвал человека на свидание и забыл название ресторана.|Твой самый смелый флирт случайно появился на экране телевизора.|Человек пытался сделать комплимент, но получилась загадка."),
  holiday:rows("В 23:59 Дед Мороз попросил зарядку.|Кот заперся внутри коробки от подарка.|Ёлка оказалась антенной и поймала сигнал.|В сугробе нашли календарь 2016 года.|Куранты показали 67.|Пчёлы прилетели за новогодним мёдом.|Мандарин заговорил голосом ведущего.|Снег прекратился ровно на словах тоста.|Черемша пришла к нам на корпоратив.|Плаксик подарил кому-то полотенце.|У оливье появились защитники.|Гирлянда зажглась в такт странной песне.")}
 };
-export function newPartyDeck(game:NewPartySection,mood:Mood){return reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...cards[game].party,...cards[game].memes,...cards[game].smart]:cards[game][mood]));}
+export function newPartyDeck(game:NewPartySection,mood:Mood){return reviewOrdinaryV39(game,mood,reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...cards[game].party,...cards[game].memes,...cards[game].smart]:cards[game][mood])));}
 export function shuffled<T>(a:readonly T[],rng=Math.random):T[]{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 export function maxVotes(votes:number[],count:number){const totals=Array.from({length:count},(_,i)=>votes.filter(v=>v===i).length);const best=Math.max(...totals,0);return {totals,winners:best>0?totals.flatMap((n,i)=>n===best?[i]:[]):[]};}
 export function normalizeAuctionWords(s:string){return [...new Set(s.split(/[,;\n]+/).map(x=>x.trim().toLocaleLowerCase("ru")).filter(Boolean))];}

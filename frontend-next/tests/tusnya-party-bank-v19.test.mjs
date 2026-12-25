@@ -1,3 +1,4 @@
+import {ordinaryChangesV39} from "../src/games/editorial-ordinary-v39.ts";
 import {partyChangesV21} from "../src/games/editorial-party-v21.ts";
 import {partyChangesV20} from "../src/games/editorial-party-v20.ts";
 import {test} from 'node:test';
@@ -15,7 +16,8 @@ import {trendingDeck,imposterGroups} from '../src/games/trending-data.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const current21=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const currentV22=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const current21=(g,m)=>currentV22(g,m).map(card=>ordinaryChangesV39.find(x=>x.game===g&&(x.mood===m||m==='mix'&&['party','memes','smart'].includes(x.mood))&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const current20=(g,m)=>current21(g,m).map(card=>partyChangesV21.find(r=>r.game===g&&(r.mood===m||m==='mix'&&['party','memes','smart'].includes(r.mood))&&key(r.after)===key(card))?.before??card);
 const actual=(g,m)=>current20(g,m).map(card=>partyChangesV20.find(r=>r.game===g&&(r.mood===m||m==='mix'&&['party','memes','smart'].includes(r.mood))&&key(r.after)===key(card))?.before??card);
 const reviewed=[{"game": "who", "mood": "party", "before": "Кто займёт лучшее место, пока все разуваются?", "after": "Кто на общем фото попросит переснять, пока остальные выглядят как заложники?", "index": 37}, {"game": "who", "mood": "smart", "before": "Кто объяснит сложное, а потом споткнётся на простом?", "after": "Кто соберёт компьютер с нуля, а потом забудет вставить вилку в розетку?", "index": 10}, {"game": "spy", "mood": "smart", "before": ["Лаборатория безумного учёного", "Учёный", "Лаборант", "Подопытный", "Уборщик", "Стажёр", "Наблюдатель"], "after": ["Мастерская ремонта роботов", "Инженер", "Механик", "Программист", "Приёмщик", "Клиент", "Тестировщик"], "index": 8}, {"game": "spy", "mood": "holiday", "before": ["ТЦ в новогоднюю ночь", "Охранник", "Уборщик", "Продавец", "Покупатель", "Курьер", "Администратор"], "after": ["Магазин подарков 31 декабря", "Продавец", "Кассир", "Покупатель", "Охранник", "Упаковщик", "Управляющий"], "index": 10}, {"game": "flag", "mood": "spicy", "before": "Рассказывает общим друзьям про нюансы вашей интимной жизни без спроса.", "after": "После секса устраивает обсуждение, что получилось, как будто это разбор матча.", "index": 3}, {"game": "sync", "mood": "holiday", "before": {"prompt": "На корпоративе можно заказать один хит из 2016-го. Что выбираем?", "choices": ["Тот, который пели все", "Тот, который стыдно любить", "Тот, под который танцевали"]}, "after": {"prompt": "Что закончится первым за новогодним столом?", "choices": ["Мандарины", "Шутки про прошлый год", "Терпение хозяина"]}, "index": 11}];
@@ -75,8 +77,8 @@ test('Strict V18/V19 clients interoperate with pinned adult rooms; unknown revis
   for(const a of ['a','b']){assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true})).status,403);assert.equal((await s(a,'join',{game:'flag',partyBankRevision:other,acceptedSpicy:true,ageConfirmed:true})).status,200);await s(a,'ready',{game:'flag',ready:true,partyBankRevision:other});}
   q=await s('h','state',{game:'flag',partyBankRevision:other});q=await s('h','start',{game:'flag',rev:q.room.rev,partyBankRevision:other});assert.equal(q.status,200);
   const old=revision===18?bankV18:bankV19;assert.equal(q.room.prompt,old.flag.spicy[m.row().state.deck[0]]);
-  assert.equal((await s('a','state',{game:'flag',partyBankRevision:22})).status,409);
+  assert.equal((await s('a','state',{game:'flag',partyBankRevision:999})).status,409);
   assert.equal((await s('a','adultRevoke',{game:'flag',partyBankRevision:other})).room.phase,'closed');
  }
- assert.equal((await s('h','create',{game:'flag',partyBankRevision:22})).status,409);
+ assert.equal((await s('h','create',{game:'flag',partyBankRevision:999})).status,409);
 });

@@ -1,3 +1,4 @@
+import {reviewOrdinaryV39} from "./editorial-ordinary-v39.ts";
 import {reviewLatestStock} from "./editorial-stock-v45.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineOrdinaryV25} from "./editorial-local-v25.ts";
@@ -40,9 +41,9 @@ export function freshDeck<T>(bank:Bank<T>,mood:TrendingMood,random=Math.random):
  const game=bank===syncGroups?"sync":bank===identityGroups?"identity":bank===flagGroups?"flag":"";
  if(mood==="holiday"){
  const seasonal=bank===flagGroups?refineOrdinaryV25("flag","holiday",holidayDecks.flag):bank===syncGroups?holidayDecks.sync:bank===identityGroups?holidayDecks.identity:bank.party;
- return shuffled(reviewLatestStock(game,mood,reviewRemainingStock(game,seasonal as readonly T[])),random);
+ return shuffled(reviewOrdinaryV39(game,mood,reviewLatestStock(game,mood,reviewRemainingStock(game,seasonal as readonly T[]))),random);
  }
- return shuffled(reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood])),random);
+ return shuffled(reviewOrdinaryV39(game,mood,reviewLatestStock(game,mood,reviewRemainingStock(game,mood==="mix"?[...bank.party,...bank.memes,...bank.smart]:bank[mood]))),random);
 }
 export function flagVotes(votes:readonly number[]){
  return {red:votes.filter(v=>v===0).length,green:votes.filter(v=>v===1).length,beige:votes.filter(v=>v===2).length,skip:votes.filter(v=>v<0).length};

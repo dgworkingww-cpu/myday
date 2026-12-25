@@ -1,0 +1,1903 @@
+{
+  "version": "V40-sparse-social-candidate21-independent-gate",
+  "date": "2026-12-25",
+  "candidateSha256": "291a7225b5bdf5becc708778cbe284dd7fdf05b058a60507531faa9fcc859960",
+  "policy": "10 equal subjective axes, mean≥8 plus clarity/category/mechanic≥8 and no hard stop. Exact new-only candidates, no runtime modifications. Actual V38 current inventory verified 6034/6021 active, pool counts match all seven. All candidates use exactly one safe topic with intensity1/2, no unverified factual or media claim. Runtime validator metadata to be supplied by implementation using independent scores; not counted as live. Projected pool counts assume accepted-only additions and no other changes; still small, no claim of full round availability.",
+  "summary": {
+    "pass": 19,
+    "hold": 2
+  },
+  "pools": [
+    {
+      "game": "who",
+      "topic": "secondhand",
+      "beforeCounts": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "existingCards": [
+        [
+          "b07-wh-020",
+          "Кто из нас отправит в чат картинку с такой скоростью, что сам не успеет прочитать подпись?"
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4
+      }
+    },
+    {
+      "game": "five",
+      "topic": "friendship",
+      "beforeCounts": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "existingCards": [
+        [
+          "b08-fi-009",
+          "Назови три смешных должности, которые могла бы учредить ваша компания."
+        ],
+        [
+          "b19-fi-005",
+          "Три причины прийти к другу с пустыми руками."
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 3,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5
+      }
+    },
+    {
+      "game": "charades",
+      "topic": "secondhand",
+      "beforeCounts": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "existingCards": [
+        [
+          "b02-ch-002",
+          "Помахал незнакомцу"
+        ],
+        [
+          "b03-ch-003",
+          "Стикер не туда"
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 1,
+      "afterCountsProjected": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3
+      }
+    },
+    {
+      "game": "sync",
+      "topic": "exes",
+      "beforeCounts": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "existingCards": [
+        [
+          "b05-sy-013",
+          "Что неловче забрать после расставания?"
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 1,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4
+      }
+    },
+    {
+      "game": "court",
+      "topic": "redFlags",
+      "beforeCounts": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "existingCards": [
+        [
+          "b09-co-017",
+          "Подсудимый называет каждое чужое хобби бессмысленным, пока сам сортирует крышки от бутылок."
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 1,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4
+      }
+    },
+    {
+      "game": "auction",
+      "topic": "secondhand",
+      "beforeCounts": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "existingCards": [
+        [
+          "b11-au-008",
+          "Сколько коротких сообщений делают обычную переписку подозрительной?"
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 1,
+        "2": 3,
+        "3": 4,
+        "4": 4,
+        "5": 4
+      }
+    },
+    {
+      "game": "lie",
+      "topic": "parties",
+      "beforeCounts": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "existingCards": [
+        [
+          "b09-li-012",
+          "Два настоящих случая, когда вечеринка пошла не по плану, и один выдуманный."
+        ],
+        [
+          "b18-li-010",
+          "Два предмета, которые реально забыли на тусовке, и один придуманный."
+        ]
+      ],
+      "draftCount": 3,
+      "accepted": 3,
+      "afterCountsProjected": {
+        "1": 3,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5
+      }
+    }
+  ],
+  "rows": [
+    {
+      "inventoryId": "constructor:v40-sparse-who-secondhand-01",
+      "id": "constructor:v40-sparse-who-secondhand-01",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас начнёт позировать, хотя фотограф снимает человека за ним?",
+      "payloadProposal": {
+        "id": "v40-sparse-who-secondhand-01",
+        "game": "who",
+        "prompt": "Кто из нас начнёт позировать, хотя фотограф снимает человека за ним?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "f82e88b2795c71af2caefd2ebc985ff30ece8ae47dae68c48ff278a268ddcafd",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; vote for a relatable public embarrassment",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5263157894736842,
+          "constructor:b07-wh-029",
+          "Кто из нас будет редактировать одно романтическое голосовое, пока телефон не разрядится?"
+        ],
+        [
+          0.5238095238095238,
+          "constructor:b17-wh-010",
+          "Кто назначит себя фотографом тусовки и снимет только тарелки?"
+        ],
+        [
+          0.5039370078740157,
+          "constructor:b17-wh-028",
+          "Кто из нас назовёт интимное фото в галерее «показания счётчика»?"
+        ],
+        [
+          0.5,
+          "constructor:b04-wh-013",
+          "Кто из нас придумает подкат, от которого даже автозамена покраснеет?"
+        ],
+        [
+          0.4864864864864865,
+          "constructor:b15-wh-027",
+          "Кто из нас сможет флиртовать с вымышленным роботом так, что тот запустит обновление?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 1,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Неловкая публичная ситуация с сильной неожиданностью, компания легко выбирает своего героя.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-who-secondhand-02",
+      "id": "constructor:v40-sparse-who-secondhand-02",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас будет ругать замок, пока пытается открыть чужую дверь?",
+      "payloadProposal": {
+        "id": "v40-sparse-who-secondhand-02",
+        "game": "who",
+        "prompt": "Кто из нас будет ругать замок, пока пытается открыть чужую дверь?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "64d065f3d55f1ffd528d70ba10a54ab1e5ada62cc970f409d855a60a49119d7b",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; vote for a relatable public embarrassment",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5396825396825397,
+          "constructor:b19-wh-044",
+          "Кто на свидании попытается галантно открыть дверь, а она на себя?"
+        ],
+        [
+          0.5076923076923077,
+          "constructor:b05-wh-003",
+          "Кто из нас покупает тетрадь для каждой пары, а пишет в итоге на чеке?"
+        ],
+        [
+          0.5039370078740157,
+          "constructor:b04-wh-008",
+          "Кто из нас станет мемом, просто неудачно посмотрев в чужую камеру?"
+        ],
+        [
+          0.48148148148148145,
+          "ordinary:who:party:a923b8adbc4a538e1ba0",
+          "Кто придёт забирать друга и останется гостить?"
+        ],
+        [
+          0.47540983606557374,
+          "ordinary:who:holiday:02e848ed813245cf18f1",
+          "Кто из всех пойдёт на кухню «за водичкой» и вернётся с оливье?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 2,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.9,
+      "hardStop": null,
+      "independentReason": "Понятная, бытовая ошибка, не требует 실제 открывать чужую дверь. Конкретный повод голосовать.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-who-secondhand-03",
+      "id": "constructor:v40-sparse-who-secondhand-03",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?",
+      "payloadProposal": {
+        "id": "v40-sparse-who-secondhand-03",
+        "game": "who",
+        "prompt": "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "b99a45598a2513c4ff8a83fbb14f63d039b395cbea5eecc808864255a9c835e7",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; vote for a relatable public embarrassment",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5352112676056338,
+          "constructor:b05-wh-038",
+          "Кто из нас наденет свитер задом наперёд и назовёт это способом привлечь внимание?"
+        ],
+        [
+          0.5230769230769231,
+          "constructor:b04-wh-020",
+          "Кто из нас первым увидит пошлый смысл в названии новой модели дивана?"
+        ],
+        [
+          0.5196850393700787,
+          "constructor:b05-wh-015",
+          "Кто из нас в настолке продаст союзника за один дополнительный ход?"
+        ],
+        [
+          0.49230769230769234,
+          "constructor:b04-wh-002",
+          "Кто из нас будет извиняться перед навигатором, если пропустит поворот?"
+        ],
+        [
+          0.48951048951048953,
+          "constructor:b05-wh-014",
+          "Кто из нас в процессе знакомства выдаст скидочный промокод вместо номера телефона?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 3,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.1,
+      "hardStop": null,
+      "independentReason": "Узнаваемый публичный стыд: пение и чужие лица, без вреда.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-five-friendship-01",
+      "id": "constructor:v40-sparse-five-friendship-01",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "friendship"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три вещи, которые друг берёт со словами «верну завтра».",
+      "payloadProposal": {
+        "id": "v40-sparse-five-friendship-01",
+        "game": "five",
+        "prompt": "Три вещи, которые друг берёт со словами «верну завтра».",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "b1bd76d79dfd809333e7d0d6a15abfabb0c5e789242702577ec822a697f8b7b2",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; 3 easy distinct friendship examples before timer",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.6170212765957447,
+          "ordinary:five:memes:f3df7a131c370502d34b",
+          "Три вещи, которым друг сделает пафосный эдит."
+        ],
+        [
+          0.5714285714285714,
+          "ordinary:five:party:26dbb60c49f97a0d55ca",
+          "Назови три вещи, которые не надо брать в караоке"
+        ],
+        [
+          0.5652173913043478,
+          "ordinary:five:holiday:829315964172d2a7910f",
+          "Три вещи, которые кот может уронить с ёлки"
+        ],
+        [
+          0.5555555555555556,
+          "ordinary:five:party:b6dc31a0651d141fbb94",
+          "Три вещи, которые друг забудет у тебя после ночной тусовки."
+        ],
+        [
+          0.5454545454545454,
+          "constructor:b19-fi-023",
+          "Три вещи, которые неловко увидеть на чужих трусах."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 4,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.7,
+      "hardStop": null,
+      "independentReason": "Три разных вещи можно назвать быстро, дружеское обещание знакомо; не просит брать их на самом деле.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-five-friendship-02",
+      "id": "constructor:v40-sparse-five-friendship-02",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "friendship"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три фразы друга, который уже съел твою картошку.",
+      "payloadProposal": {
+        "id": "v40-sparse-five-friendship-02",
+        "game": "five",
+        "prompt": "Три фразы друга, который уже съел твою картошку.",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "748692a0854b3379901587b49ed39e02fcc6a7fabe3465ff2b6eecfd90bd9789",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; 3 easy distinct friendship examples before timer",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.6444444444444445,
+          "ordinary:five:party:eabb041b62de6a92e2de",
+          "Три фразы, за которые тебя выгонят из караоке."
+        ],
+        [
+          0.5681818181818182,
+          "constructor:b17-fi-011",
+          "Три прозвища другу, который всё время лежит."
+        ],
+        [
+          0.5647058823529412,
+          "ordinary:five:spicy:3a473f811cfdaec8da3e",
+          "Три звука, которые убивают всю романтику."
+        ],
+        [
+          0.5526315789473685,
+          "ordinary:five:holiday:c149df45f12919b4ee78",
+          "Три фразы, которыми портят тост."
+        ],
+        [
+          0.5263157894736842,
+          "constructor:b19-fi-009",
+          "Три ответа другу, который пишет «выручай» в три утра."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 5,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.4,
+      "hardStop": null,
+      "independentReason": "Конкретная картошка и оправдания, мгновенно запускает смешной блиц без сложных правил.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-five-friendship-03",
+      "id": "constructor:v40-sparse-five-friendship-03",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "friendship"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три фразы, которыми друг заманит тебя помогать с переездом.",
+      "payloadProposal": {
+        "id": "v40-sparse-five-friendship-03",
+        "game": "five",
+        "prompt": "Три фразы, которыми друг заманит тебя помогать с переездом.",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "4d3fcbe7435839140c54497604c7027ce0b1edf8f7b22b7ce7514f81a0b116bf",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; 3 easy distinct friendship examples before timer",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5747126436781609,
+          "ordinary:five:holiday:c149df45f12919b4ee78",
+          "Три фразы, которыми портят тост."
+        ],
+        [
+          0.5714285714285714,
+          "constructor:t15-five-008",
+          "Три фразы, которые нельзя говорить у гроба."
+        ],
+        [
+          0.5631067961165048,
+          "constructor:b19-fi-019",
+          "Три фразы, от которых студенту становится плохо."
+        ],
+        [
+          0.5614035087719298,
+          "ordinary:five:party:b6dc31a0651d141fbb94",
+          "Три вещи, которые друг забудет у тебя после ночной тусовки."
+        ],
+        [
+          0.5535714285714286,
+          "constructor:b03-fi-017",
+          "Три фразы, которыми можно угробить флирт прямо в постели."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 6,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Узнаваемая дружеская манипуляция с переездом, три варианта отмазок естественны в пяти секундах.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-charades-secondhand-01",
+      "id": "constructor:v40-sparse-charades-secondhand-01",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Порвал штаны танцуя",
+      "payloadProposal": {
+        "id": "v40-sparse-charades-secondhand-01",
+        "game": "charades",
+        "prompt": "Порвал штаны танцуя",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "df69d97bfbb2a5341ebeda508b6d95877a06e2ee8d963b5b8a37543e354cb463",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; short visible mime with mimable action",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5405405405405406,
+          "constructor:b05-ch-039",
+          "Подкат на танцполе"
+        ],
+        [
+          0.5161290322580645,
+          "ordinary:charades:party:531f2f5704b1c2553a08",
+          "Живая статуя"
+        ],
+        [
+          0.5142857142857142,
+          "ordinary:charades:party:cc06e16581b02c111606",
+          "Поднимать штангу"
+        ],
+        [
+          0.48484848484848486,
+          "constructor:b17-ch-011",
+          "Опоздал на час"
+        ],
+        [
+          0.4444444444444444,
+          "ordinary:charades:holiday:52058574b7a7c4f56fc5",
+          "Дед Мороз танцует"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 7,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.7,
+      "hardStop": null,
+      "independentReason": "Три слова, танец плюс жест порванных штанов/стыд достаточно отличимы. Не требует рвать реальные вещи; смысл ясен, пунктуацию можно отдельно вычитать без подмены exact approval.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-charades-secondhand-02",
+      "id": "constructor:v40-sparse-charades-secondhand-02",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Обнял манекен",
+      "payloadProposal": {
+        "id": "v40-sparse-charades-secondhand-02",
+        "game": "charades",
+        "prompt": "Обнял манекен",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "6e44fde216673198ac0819a3e811b1bc3af3f73fc7bce90f4fa95e0fa4a5ea80",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; short visible mime with mimable action",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5625,
+          "constructor:b09-ch-025",
+          "Ревность к манекену"
+        ],
+        [
+          0.5454545454545454,
+          "constructor:b17-ch-042",
+          "Свидание с манекеном"
+        ],
+        [
+          0.5384615384615384,
+          "ordinary:charades:holiday:b1001b635e272a441e67",
+          "Обнимать ёлку"
+        ],
+        [
+          0.5294117647058824,
+          "constructor:b12-ch-035",
+          "Семейники на манекене"
+        ],
+        [
+          0.46153846153846156,
+          "ordinary:charades:holiday:668815cff7272fbe57ac",
+          "Кот сбил ёлку"
+        ]
+      ],
+      "decision": "hold",
+      "reviewIndex": 8,
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 7,
+        "emotionalReaction": 7,
+        "categoryFit": 8,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "scoreMean": 7.3,
+      "hardStop": "unfair-mime/near-concept",
+      "independentReason": "В жестах обнять воображаемого манекена неотличимо от объятия человека, в текущем пуле уже Свидание с манекеном и Ревность к манекену. Не добавлять ещё слабый вариант ради количества.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-charades-secondhand-03",
+      "id": "constructor:v40-sparse-charades-secondhand-03",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Застрял в свитере",
+      "payloadProposal": {
+        "id": "v40-sparse-charades-secondhand-03",
+        "game": "charades",
+        "prompt": "Застрял в свитере",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "1633f6c836a2fa8916a40d4799a677826e87448b75a10f8addb7f597e4402f79",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; short visible mime with mimable action",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.8125,
+          "constructor:t15-charades-001",
+          "Застрял в лифте"
+        ],
+        [
+          0.7272727272727273,
+          "ordinary:charades:party:007ae2c8732887ea1709",
+          "Застрять в лифте"
+        ],
+        [
+          0.6285714285714286,
+          "constructor:b17-ch-001",
+          "Застрявший принтер"
+        ],
+        [
+          0.6111111111111112,
+          "ordinary:charades:party:450b92f99adf8eaa267a",
+          "Застрять в футболке"
+        ],
+        [
+          0.6111111111111112,
+          "constructor:b05-ch-035",
+          "Застукали в постели"
+        ]
+      ],
+      "decision": "hold",
+      "reviewIndex": 9,
+      "scores10": {
+        "originality": 6,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "scoreMean": 7.4,
+      "hardStop": "semantic-duplicate",
+      "independentReason": "В текущем активном ordinary:charades:party:450b92f99adf8eaa267a уже «Застрять в футболке». Свитер/футболка имитируются теми же движениями, повтор не добавляет иной игровой опыт.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-sync-exes-01",
+      "id": "constructor:v40-sparse-sync-exes-01",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Что неловче увидеть у бывших?",
+      "payloadProposal": {
+        "id": "v40-sparse-sync-exes-01",
+        "game": "sync",
+        "prompt": "Что неловче увидеть у бывших?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Свои тапки на новом партнёре",
+          "Кактус в своей кружке",
+          "Ваше совместное фото на заставке"
+        ]
+      },
+      "payloadProposalDigest": "e7689b208992c5b45ff3337e261a14f4c9cf3ce031b0993fc70d36733796a387",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; three distinct options about post-breakup awkwardness",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.676923076923077,
+          "constructor:b04-sy-026",
+          "Что нелепее сравнивать у своих бывших?"
+        ],
+        [
+          0.5753424657534246,
+          "constructor:b10-sy-017",
+          "Что неловче предъявлять бывшему как претензию?"
+        ],
+        [
+          0.5538461538461539,
+          "constructor:b05-sy-013",
+          "Что неловче забрать после расставания?"
+        ],
+        [
+          0.5263157894736842,
+          "constructor:b05-sy-006",
+          "Что сложнее делить с друзьями?"
+        ],
+        [
+          0.5230769230769231,
+          "ordinary:sync:spicy:050ac7afae21c8c1d363",
+          "Что в отеле убивает романтику быстрее?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 10,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.1,
+      "hardStop": null,
+      "independentReason": "Три конкретные бытовые находки у бывшего, разные степени неловкости; варианты достаточно различны для угадывания ответа друга.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-sync-exes-02",
+      "id": "constructor:v40-sparse-sync-exes-02",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Что неловче случайно ляпнуть при встрече с бывшими?",
+      "payloadProposal": {
+        "id": "v40-sparse-sync-exes-02",
+        "game": "sync",
+        "prompt": "Что неловче случайно ляпнуть при встрече с бывшими?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Моя радость",
+          "Скучал по тебе",
+          "Заберёшь меня после работы?"
+        ]
+      },
+      "payloadProposalDigest": "28c3047bc6796d1ea76bd3206f70a41c72f34e4c6677baf21161a4d59fbc2422",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; three distinct options about post-breakup awkwardness",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5625,
+          "constructor:b05-sy-028",
+          "Что неприятнее случайно обнаружить на свидании?"
+        ],
+        [
+          0.5287356321839081,
+          "constructor:b04-sy-026",
+          "Что нелепее сравнивать у своих бывших?"
+        ],
+        [
+          0.5102040816326531,
+          "constructor:b15-sy-024",
+          "Что хуже случайно достать при родителях партнёра?"
+        ],
+        [
+          0.5057471264367817,
+          "constructor:b05-sy-013",
+          "Что неловче забрать после расставания?"
+        ],
+        [
+          0.4631578947368421,
+          "constructor:b10-sy-017",
+          "Что неловче предъявлять бывшему как претензию?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 11,
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9,
+      "hardStop": null,
+      "independentReason": "Три узнаваемых случайных фразы при встрече, разные типы привязанности, не требует раскрывать реальные переписки.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-sync-exes-03",
+      "id": "constructor:v40-sparse-sync-exes-03",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Что выдаёт, что ты ещё не привык к расставанию?",
+      "payloadProposal": {
+        "id": "v40-sparse-sync-exes-03",
+        "game": "sync",
+        "prompt": "Что выдаёт, что ты ещё не привык к расставанию?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "choices": [
+          "Заказываешь еду на двоих",
+          "Покупаешь любимый йогурт бывших",
+          "Ищешь второй билет в кино"
+        ]
+      },
+      "payloadProposalDigest": "79a4902f2d89ce4d62fbfb6465f3d7113b479b08a8d7239ed62e7cc9ee1aa4e7",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; three distinct options about post-breakup awkwardness",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5121951219512195,
+          "constructor:b05-sy-013",
+          "Что неловче забрать после расставания?"
+        ],
+        [
+          0.4810126582278481,
+          "constructor:b05-sy-004",
+          "Что быстрее спалит, что ты не готов?"
+        ],
+        [
+          0.45977011494252873,
+          "constructor:b03-sy-012",
+          "Кто виноват, что презентация не открывается?"
+        ],
+        [
+          0.45,
+          "ordinary:sync:holiday:d9ea9340d9847f274262",
+          "Что будет главным трофеем праздника?"
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b08-sy-012",
+          "Какой предмет смешнее всего требовать обратно после расставания?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 12,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.7,
+      "hardStop": null,
+      "independentReason": "Наглядные остатки прежней привычки, у каждого свой выбор; мягкий уровень подходит, без сексуального содержания.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-court-redflags-01",
+      "id": "constructor:v40-sparse-court-redflags-01",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый выдаёт партнёру штрафные баллы за долгие ответы в чате.",
+      "payloadProposal": {
+        "id": "v40-sparse-court-redflags-01",
+        "game": "court",
+        "prompt": "Подсудимый выдаёт партнёру штрафные баллы за долгие ответы в чате.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "6e8d0182cfbbe0efe36c16e1b3e0b4bc64440eadf052aa6c5f4af95963695ce1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; fictional actionable accusation invites absurd defense",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5285714285714286,
+          "constructor:b12-co-003",
+          "Подсудимый пытался дать навигатору один балл за то, что тот не понял сарказм."
+        ],
+        [
+          0.5,
+          "ordinary:court:smart:99ae1581da94f3b5e1e2",
+          "Подсудимый заменил домашнее задание ответом чат-бота, а бот сдал его."
+        ],
+        [
+          0.49635036496350365,
+          "constructor:b06-co-002",
+          "Подсудимый ввёл в офисе штраф за плохие шутки и сам остался без зарплаты."
+        ],
+        [
+          0.49557522123893805,
+          "constructor:b16-co-027",
+          "Подсудимый требует деньги за каждое чужое «скучаю»."
+        ],
+        [
+          0.4915254237288136,
+          "constructor:b16-co-021",
+          "Подсудимый выдал кружевное бельё за офисный дресс-код."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 13,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 10,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.4,
+      "hardStop": null,
+      "independentReason": "Абсурдная система штрафных баллов в отношениях даёт и обвинению, и защите понятный материал.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-court-redflags-02",
+      "id": "constructor:v40-sparse-court-redflags-02",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый на свидании поправляет каждое твоё слово, как учитель русского.",
+      "payloadProposal": {
+        "id": "v40-sparse-court-redflags-02",
+        "game": "court",
+        "prompt": "Подсудимый на свидании поправляет каждое твоё слово, как учитель русского.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "ebddbecfa9fac5acafcd992fa9f4409d1ea73c54561f7fd8015d4c253f9ca9ce",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; fictional actionable accusation invites absurd defense",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5679012345679012,
+          "constructor:b09-co-030",
+          "Подсудимый на первом свидании предъявил бюджет знакомства с отдельной строкой «аплодисменты»."
+        ],
+        [
+          0.55,
+          "constructor:b12-co-036",
+          "Подсудимый на свидании произносил комплименты как ведущий распродажи с обратным отсчётом."
+        ],
+        [
+          0.5203252032520326,
+          "constructor:b16-co-036",
+          "Подсудимый оценивал свидания по шкале хруста шаурмы."
+        ],
+        [
+          0.5035971223021583,
+          "ordinary:court:smart:99ae1581da94f3b5e1e2",
+          "Подсудимый заменил домашнее задание ответом чат-бота, а бот сдал его."
+        ],
+        [
+          0.5,
+          "constructor:b16-co-027",
+          "Подсудимый требует деньги за каждое чужое «скучаю»."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 14,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Конкретный красный флаг на свидании; игроки могут защищать исправления или обвинять в занудстве, без личных выпадов.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-court-redflags-03",
+      "id": "constructor:v40-sparse-court-redflags-03",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый заблокировал друга за то, что тот не лайкнул его фото.",
+      "payloadProposal": {
+        "id": "v40-sparse-court-redflags-03",
+        "game": "court",
+        "prompt": "Подсудимый заблокировал друга за то, что тот не лайкнул его фото.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "38556b61f431f561e7c7ca4c66f3cb26c942245e96ab9e143486fa3b3832b8ec",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; fictional actionable accusation invites absurd defense",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5846153846153846,
+          "ordinary:court:smart:99ae1581da94f3b5e1e2",
+          "Подсудимый заменил домашнее задание ответом чат-бота, а бот сдал его."
+        ],
+        [
+          0.5652173913043478,
+          "constructor:b12-co-003",
+          "Подсудимый пытался дать навигатору один балл за то, что тот не понял сарказм."
+        ],
+        [
+          0.5454545454545454,
+          "constructor:b09-co-025",
+          "Подсудимый устроил ревнивую сцену из-за того, что партнёр во сне назвал чужое имя."
+        ],
+        [
+          0.53125,
+          "constructor:b09-co-006",
+          "Подсудимый потребовал чаевые за то, что выбрал самое дешёвое такси."
+        ],
+        [
+          0.5294117647058824,
+          "constructor:b09-co-020",
+          "Подсудимый подал иск к двери за то, что она открывается неудобной стороной."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 15,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 10,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Узнаваемый конфликт из-за лайка, легко обсуждать причины и меру реакции.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-auction-secondhand-01",
+      "id": "constructor:v40-sparse-auction-secondhand-01",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Сколько отмазок придумаешь, если на собеседовании назвал начальника папой?",
+      "payloadProposal": {
+        "id": "v40-sparse-auction-secondhand-01",
+        "game": "auction",
+        "prompt": "Сколько отмазок придумаешь, если на собеседовании назвал начальника папой?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "efc38486ca75698b8aa048e9a699d3c960d98eb958b3ef15ec7bf9b923b0763b",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; products are distinct explanations, bid in points only",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.54421768707483,
+          "constructor:b11-au-029",
+          "Сколько оправданий придумаешь, если курьер вслух прочитал заказ из секс-шопа?"
+        ],
+        [
+          0.49673202614379086,
+          "constructor:b06-au-008",
+          "Сколько милых поводов пригласить симпатию на прогулку без слова «свидание» назовёшь?"
+        ],
+        [
+          0.4722222222222222,
+          "constructor:b16-au-008",
+          "Сколько шуточных должностей можно придумать для команды, идущей за пиццей?"
+        ],
+        [
+          0.45112781954887216,
+          "constructor:b02-au-004",
+          "Сколько смешных причин сбежать со свидания с бывшими назовёшь?"
+        ],
+        [
+          0.44755244755244755,
+          "constructor:b10-au-021",
+          "Сколько забавных способов провалить эффектный вход на свидание назовёшь?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 16,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.2,
+      "hardStop": null,
+      "independentReason": "Ситуация заставляет быстро импровизировать оправдания, не одно правильное слово; удачный испанский стыд уровня2.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-auction-secondhand-02",
+      "id": "constructor:v40-sparse-auction-secondhand-02",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Сколько способов выкрутиться, если забыл имя собеседника?",
+      "payloadProposal": {
+        "id": "v40-sparse-auction-secondhand-02",
+        "game": "auction",
+        "prompt": "Сколько способов выкрутиться, если забыл имя собеседника?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "8d57dd0a285f050c2c4a4470dac62041b74958d8603d70a307d4322ae59aa628",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; products are distinct explanations, bid in points only",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5546218487394958,
+          "constructor:b11-au-013",
+          "Сколько способов встретить гостей без обычного «привет» придумаешь?"
+        ],
+        [
+          0.49206349206349204,
+          "constructor:b10-au-021",
+          "Сколько забавных способов провалить эффектный вход на свидание назовёшь?"
+        ],
+        [
+          0.4793388429752066,
+          "constructor:b11-au-014",
+          "Сколько нелепых способов заслужить премию «главный опоздун» назовёшь?"
+        ],
+        [
+          0.46153846153846156,
+          "constructor:b02-au-002",
+          "Сколько неисправностей, которые пугают водителя, сможешь назвать?"
+        ],
+        [
+          0.4462809917355372,
+          "constructor:b11-au-007",
+          "Сколько вариантов «вложить деньги в воздух» сможешь смешно объяснить?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 17,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.6,
+      "hardStop": null,
+      "independentReason": "Лёгкая неловкая ситуация, разные способы выкрутиться подходят аукциону; менее яркая, но быстро понятная и не шаблонный ответ.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-auction-secondhand-03",
+      "id": "constructor:v40-sparse-auction-secondhand-03",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secondhand"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Сколько отмазок придумаешь, если пришёл на праздник на сутки раньше?",
+      "payloadProposal": {
+        "id": "v40-sparse-auction-secondhand-03",
+        "game": "auction",
+        "prompt": "Сколько отмазок придумаешь, если пришёл на праздник на сутки раньше?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "827543dd96d9448dfafb731b24457ab76dad9ce3e0806e7e37af1414bc8fe22d",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "reason": "Strict underfilled selected category; products are distinct explanations, bid in points only",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5815602836879432,
+          "constructor:b11-au-029",
+          "Сколько оправданий придумаешь, если курьер вслух прочитал заказ из секс-шопа?"
+        ],
+        [
+          0.47619047619047616,
+          "constructor:b06-au-008",
+          "Сколько милых поводов пригласить симпатию на прогулку без слова «свидание» назовёшь?"
+        ],
+        [
+          0.45569620253164556,
+          "constructor:b06-au-014",
+          "Сколько нелепых причин герой дешёвой мелодрамы предъявит спутнику на свидании из-за ревности?"
+        ],
+        [
+          0.453125,
+          "constructor:b10-au-008",
+          "Сколько бесполезных вещей привезёшь другу на помощь с ремонтом?"
+        ],
+        [
+          0.44776119402985076,
+          "constructor:b11-au-020",
+          "Сколько аргументов в пользу сна в одежде придумаешь в шуточном споре?"
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 18,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Пришёл на сутки раньше и надо импровизировать оправдания, конкретный смешной конфликт.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-lie-parties-01",
+      "id": "constructor:v40-sparse-lie-parties-01",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Два реальных странных тоста и один выдуманный.",
+      "payloadProposal": {
+        "id": "v40-sparse-lie-parties-01",
+        "game": "lie",
+        "prompt": "Два реальных странных тоста и один выдуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "788fa64f4216990259526d62cc0bb427da82b990539a8dffa4f074b85ce5ab46",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; exact two truthful examples and one invented",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.7522935779816514,
+          "constructor:b06-li-003",
+          "Расскажи два реальных странных случая в дороге и один выдуманный."
+        ],
+        [
+          0.7102803738317757,
+          "ordinary:lie:smart:4150c20835e84a97aa57",
+          "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+        ],
+        [
+          0.6785714285714286,
+          "constructor:b09-li-014",
+          "Два безобидных урока, полученных после расставания, и один выдуманный."
+        ],
+        [
+          0.673469387755102,
+          "constructor:b09-li-039",
+          "Два реальных пошлых подарка на тусовку и один выдумай."
+        ],
+        [
+          0.6666666666666666,
+          "constructor:t15-lie-006",
+          "Два кринжовых подката, которые ты слышал, и один выдуманный."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 19,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.3,
+      "hardStop": null,
+      "independentReason": "Тосты различаются естественно, два реальных и один выдуманный обеспечивают полноценный игровой цикл. Разрешён пропуск, если не помнит двух.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-lie-parties-02",
+      "id": "constructor:v40-sparse-lie-parties-02",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Два настоящих повода уйти с тусовки пораньше и один придуманный.",
+      "payloadProposal": {
+        "id": "v40-sparse-lie-parties-02",
+        "game": "lie",
+        "prompt": "Два настоящих повода уйти с тусовки пораньше и один придуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "2df8d27a3e6d5ab58955d5a356482738b971d41587e51fbfbb130b0e1988ac40",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; exact two truthful examples and one invented",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.7,
+          "constructor:b06-li-005",
+          "Два настоящих нелепых новогодних подарка, один придуманный."
+        ],
+        [
+          0.6153846153846154,
+          "constructor:b18-li-035",
+          "Два странных подката после полуночи и один придуманный."
+        ],
+        [
+          0.6074074074074074,
+          "constructor:b09-li-012",
+          "Два настоящих случая, когда вечеринка пошла не по плану, и один выдуманный."
+        ],
+        [
+          0.5882352941176471,
+          "ordinary:lie:party:ede54487b4dc13644c64",
+          "Два заказа, которыми ты удивил курьера, и один придуманный."
+        ],
+        [
+          0.5797101449275363,
+          "constructor:t15-lie-005",
+          "Два настоящих секрета, которые хранил ради друга, и один придуманный. Без имён."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 20,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.2,
+      "hardStop": null,
+      "independentReason": "Конкретные истории ухода с вечеринки, три версии легко придумывать и проверять, ровно 2+1.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    },
+    {
+      "inventoryId": "constructor:v40-sparse-lie-parties-03",
+      "id": "constructor:v40-sparse-lie-parties-03",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Два неожиданных гостя, которых видел на тусовке, и один выдуманный.",
+      "payloadProposal": {
+        "id": "v40-sparse-lie-parties-03",
+        "game": "lie",
+        "prompt": "Два неожиданных гостя, которых видел на тусовке, и один выдуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "94251f2df3ff2db9fa645a5ee2d7027b9df31469af8ebea9d9930c19f0df7b07",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "reason": "Strict underfilled selected category; exact two truthful examples and one invented",
+      "author": "v40-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.6837606837606838,
+          "constructor:b09-li-039",
+          "Два реальных пошлых подарка на тусовку и один выдумай."
+        ],
+        [
+          0.6821705426356589,
+          "constructor:b18-li-031",
+          "Два необычных товара для взрослых, которые видел, и один выдуманный."
+        ],
+        [
+          0.6666666666666666,
+          "constructor:b18-li-010",
+          "Два предмета, которые реально забыли на тусовке, и один придуманный."
+        ],
+        [
+          0.6666666666666666,
+          "constructor:b09-li-009",
+          "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+        ],
+        [
+          0.6611570247933884,
+          "constructor:t15-lie-006",
+          "Два кринжовых подката, которые ты слышал, и один выдуманный."
+        ]
+      ],
+      "decision": "pass",
+      "reviewIndex": 21,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.5,
+      "hardStop": null,
+      "independentReason": "Два неожиданных гостя и один выдуманный дают социальный блеф; можно рассказать без имён, добровольный пропуск если мало опыта.",
+      "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+    }
+  ]
+}

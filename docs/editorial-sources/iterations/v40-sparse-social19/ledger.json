@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "baseCatalog": 45,
+  "beforeConstructor": 3211,
+  "afterConstructor": 3230,
+  "files": {
+    "candidate21.json": "291a7225b5bdf5becc708778cbe284dd7fdf05b058a60507531faa9fcc859960",
+    "independent-gate21.json": "5c193946fb5051f955cd5d1b97cb7a3bb0601d08f0d33fbb3513947bd9b369f7",
+    "independent-accepted.json": "472507e4e8c5b96c953c2c3e57fd01ebf8d64e69baed470727b94fa6281076f4",
+    "independent-held.json": "3021b060b56c2739a7366d71356a0ae787ff0c0b2292f0d2c756f66a6932944c",
+    "pool-before.json": "d7b5172962102349769d6d49d9cb88acd82b6894dd30ebdc923bc1a19a15743a"
+  },
+  "counts": {
+    "new": 19,
+    "held": 2
+  },
+  "qualityMapping": "Legacy metadata rounded half-up, interest=(mechanicFit+replayDesire)/4, originality=originality/2, emotionalReaction=emotionalReaction/2, relevance=(categoryFit+relevance)/4, naturalness=naturalness/2. Independent ten-axis proof unchanged.",
+  "rows": [
+    {
+      "id": "constructor:v40-sparse-who-secondhand-01",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-who-secondhand-01",
+        "game": "who",
+        "prompt": "Кто из нас начнёт позировать, хотя фотограф снимает человека за ним?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ba421e826134ce8f2b6bcb4d57d2f15c12ed47d188bfad5aa924597a3a410128"
+    },
+    {
+      "id": "constructor:v40-sparse-who-secondhand-02",
+      "kind": "new",
+      "score": 8.9,
+      "after": {
+        "id": "v40-sparse-who-secondhand-02",
+        "game": "who",
+        "prompt": "Кто из нас будет ругать замок, пока пытается открыть чужую дверь?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "cd5b426d48008a53114e25c036731a23e2074c858d1232c433467c9d983cf6f0"
+    },
+    {
+      "id": "constructor:v40-sparse-who-secondhand-03",
+      "kind": "new",
+      "score": 9.1,
+      "after": {
+        "id": "v40-sparse-who-secondhand-03",
+        "game": "who",
+        "prompt": "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "93c19204251d5046e062a544e7489ab1071ca62008708bfa9bdf0bc9111e7d0c"
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-01",
+      "kind": "new",
+      "score": 8.7,
+      "after": {
+        "id": "v40-sparse-five-friendship-01",
+        "game": "five",
+        "prompt": "Три вещи, которые друг берёт со словами «верну завтра».",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "134ffe4961329f565ec27a7540023adf691e9155c0e4e03271b50697676f90dc"
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-02",
+      "kind": "new",
+      "score": 9.4,
+      "after": {
+        "id": "v40-sparse-five-friendship-02",
+        "game": "five",
+        "prompt": "Три фразы друга, который уже съел твою картошку.",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4e49a4ff4b6f4fb1d2e7d46d4328af1c3c8810c0cb13c90a95205fe7b86a13e8"
+    },
+    {
+      "id": "constructor:v40-sparse-five-friendship-03",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-five-friendship-03",
+        "game": "five",
+        "prompt": "Три фразы, которыми друг заманит тебя помогать с переездом.",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2d313bc2fce84c8db8e37d78fd584fd3621ae0cb1b8135bacd264c1701495b7c"
+    },
+    {
+      "id": "constructor:v40-sparse-charades-secondhand-01",
+      "kind": "new",
+      "score": 8.7,
+      "after": {
+        "id": "v40-sparse-charades-secondhand-01",
+        "game": "charades",
+        "prompt": "Порвал штаны танцуя",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "83604f3147a780a28c655d9ad90d258c2207468f122b6a1f1cc853d3f4dbf95e"
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-01",
+      "kind": "new",
+      "score": 9.1,
+      "after": {
+        "id": "v40-sparse-sync-exes-01",
+        "game": "sync",
+        "prompt": "Что неловче увидеть у бывших?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Свои тапки на новом партнёре",
+          "Кактус в своей кружке",
+          "Ваше совместное фото на заставке"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "29a04edadd82ef1b39578f19113476f8b76500563a90b3a6115f90550542dc4e"
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-02",
+      "kind": "new",
+      "score": 9,
+      "after": {
+        "id": "v40-sparse-sync-exes-02",
+        "game": "sync",
+        "prompt": "Что неловче случайно ляпнуть при встрече с бывшими?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Моя радость",
+          "Скучал по тебе",
+          "Заберёшь меня после работы?"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "915d3d60c6965b3ada86eb68002d659889da8e562073983816308f102e818264"
+    },
+    {
+      "id": "constructor:v40-sparse-sync-exes-03",
+      "kind": "new",
+      "score": 8.7,
+      "after": {
+        "id": "v40-sparse-sync-exes-03",
+        "game": "sync",
+        "prompt": "Что выдаёт, что ты ещё не привык к расставанию?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "choices": [
+          "Заказываешь еду на двоих",
+          "Покупаешь любимый йогурт бывших",
+          "Ищешь второй билет в кино"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "75ea2a931f0f270aeea01a9b3b80d5643b94d8c903ae5e2c06fd4588bfc3369a"
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-01",
+      "kind": "new",
+      "score": 9.4,
+      "after": {
+        "id": "v40-sparse-court-redflags-01",
+        "game": "court",
+        "prompt": "Подсудимый выдаёт партнёру штрафные баллы за долгие ответы в чате.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "db0cf56156d2763629a7cdf9479f98f4b13e854492cbb1b41a43f457cbdb423d"
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-02",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-court-redflags-02",
+        "game": "court",
+        "prompt": "Подсудимый на свидании поправляет каждое твоё слово, как учитель русского.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0088958f83561b9314b8b52d8d651434eebc8fa8d3dfd8468688bf58c537e604"
+    },
+    {
+      "id": "constructor:v40-sparse-court-redflags-03",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-court-redflags-03",
+        "game": "court",
+        "prompt": "Подсудимый заблокировал друга за то, что тот не лайкнул его фото.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "196f4146f13f0f763404b2f21c82691c050ae421135667c33cc0043bcca0ac91"
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-01",
+      "kind": "new",
+      "score": 9.2,
+      "after": {
+        "id": "v40-sparse-auction-secondhand-01",
+        "game": "auction",
+        "prompt": "Сколько отмазок придумаешь, если на собеседовании назвал начальника папой?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7aa363013a3875d6273aa5cbe0d1c1516dfee2a4fe64a40db83de8aa8e9c639c"
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-02",
+      "kind": "new",
+      "score": 8.6,
+      "after": {
+        "id": "v40-sparse-auction-secondhand-02",
+        "game": "auction",
+        "prompt": "Сколько способов выкрутиться, если забыл имя собеседника?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "74c75d9bcb92f37a272affb21425416ad936dc33865585689e756e83e260a8da"
+    },
+    {
+      "id": "constructor:v40-sparse-auction-secondhand-03",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-auction-secondhand-03",
+        "game": "auction",
+        "prompt": "Сколько отмазок придумаешь, если пришёл на праздник на сутки раньше?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6301de7cacae095d5adfa2100442ae21026a5a68f506d3ebc9cc41c4e50aa511"
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-01",
+      "kind": "new",
+      "score": 9.3,
+      "after": {
+        "id": "v40-sparse-lie-parties-01",
+        "game": "lie",
+        "prompt": "Два реальных странных тоста и один выдуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "3d6026fd2a63aa05d8ae1916cbc73724e5dc6ce91fcf2460d459dbfee21d0f42"
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-02",
+      "kind": "new",
+      "score": 9.2,
+      "after": {
+        "id": "v40-sparse-lie-parties-02",
+        "game": "lie",
+        "prompt": "Два настоящих повода уйти с тусовки пораньше и один придуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "38d109517736439565212d94b63d7c5f87a6a16d8e5bce4ce2ff371ce00a5202"
+    },
+    {
+      "id": "constructor:v40-sparse-lie-parties-03",
+      "kind": "new",
+      "score": 8.5,
+      "after": {
+        "id": "v40-sparse-lie-parties-03",
+        "game": "lie",
+        "prompt": "Два неожиданных гостя, которых видел на тусовке, и один выдуманный.",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9fceb1f48ab7510eeb54374ca0cffca827b1a7b9786b00fa728dcdbe34d6c658"
+    }
+  ]
+}

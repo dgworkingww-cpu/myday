@@ -1,7 +1,8 @@
+import {reviewOrdinaryV39} from "./editorial-ordinary-v39.ts";
 import {reviewLatestStock as reviewPriorStock} from "./editorial-stock-v49.ts";
 import {reviewPartyV21} from "./editorial-party-v21.ts";
 import {reviewV54Local} from "./editorial-stock-v54-local.ts";
-const reviewLatestStock=<T>(game:string,mood:string,cards:readonly T[]):T[]=>reviewV54Local(game,mood,reviewPartyV21(game,mood,reviewPriorStock(game,mood,cards)));
+const reviewLatestStock=<T>(game:string,mood:string,cards:readonly T[]):T[]=>reviewOrdinaryV39(game,mood,reviewV54Local(game,mood,reviewPartyV21(game,mood,reviewPriorStock(game,mood,cards))));
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineOrdinaryV25} from "./editorial-local-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";

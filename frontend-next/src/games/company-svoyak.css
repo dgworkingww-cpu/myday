@@ -46,3 +46,14 @@
 .company-svoyak .cp-confirm .cp-danger{width:100%}
 @media (max-width:350px){.company-svoyak .cp-panel,.company-svoyak .cp-topic,.company-svoyak .cp-header{padding:12px}.company-svoyak .cp-board{gap:4px}.company-svoyak .cp-actions{gap:5px}.company-svoyak .cp-actions button{padding-inline:7px}.company-svoyak .cp-question-editor{padding:9px}}
 @media (prefers-reduced-motion:no-preference){.company-svoyak button{transition:transform .14s,filter .14s}.company-svoyak button:active:not(:disabled){transform:scale(.97);filter:brightness(.93)}}
+.company-svoyak .cp-media-kind,.company-svoyak .cp-session-media{min-width:0;display:grid;gap:12px;padding:12px;border:1px solid var(--cp-line);border-radius:16px;margin:10px 0;background:#2c1420;color:inherit}
+.company-svoyak .cp-media-kind legend,.company-svoyak .cp-session-media legend{font-weight:700;font-size:15px;padding:0 6px}
+.company-svoyak .cp-media-kind select{min-height:44px;width:100%;border-radius:12px;border:1px solid var(--cp-line);padding:10px;background:#3a1d27;color:#fff;font:inherit}
+.company-svoyak label.cp-media-consent:not(.cp-upload){display:flex;align-items:flex-start;gap:10px;line-height:1.35;min-height:44px}
+.company-svoyak .cp-media-consent input{width:24px;height:24px;min-height:24px;flex:none;margin-top:3px;accent-color:#ffb36b}
+.company-svoyak .cp-attachment{min-width:0;display:grid;gap:7px;padding:10px;border:1px solid var(--cp-line);border-radius:12px;overflow-wrap:anywhere}
+.company-svoyak .cp-attachment p,.company-svoyak .cp-session-media p{margin:0}
+.company-svoyak .cp-clue .mm16-clue{min-width:0;width:100%;margin:12px 0}
+
+.company-svoyak .cp-clue .mm16-actions button{font-size:13px;overflow-wrap:normal;line-height:1.2}
+@media(max-width:350px){.company-svoyak .cp-clue .mm16-actions{grid-template-columns:1fr}}

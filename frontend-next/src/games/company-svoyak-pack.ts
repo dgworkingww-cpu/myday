@@ -1,8 +1,11 @@
 import {cellValue,typedLocalCorrect} from "./svoyak.ts";
+import {MAX_FILES,type PrivateVariant} from "./private-media.ts";
 
 export const PACK_VERSION=1;
 export const MAX_PACKS=8, MAX_TOPICS=6, MAX_QUESTIONS=5, MAX_PHOTO_CHARS=160_000, MAX_STORAGE_CHARS=2_400_000;
-export type PackQuestion={id:string;prompt:string;answer:string;aliases:string[];photo?:string};
+export type PackMediaSpec={kind:"audio"|"video";variant:PrivateVariant};
+export type PackQuestion={id:string;prompt:string;answer:string;aliases:string[];photo?:string;media?:PackMediaSpec};
+export function validPackMedia(m:unknown):m is PackMediaSpec{if(!m||typeof m!=="object")return false;const v=m as PackMediaSpec;return (v.kind==="video"&&v.variant==="original")||(v.kind==="audio"&&["original","reverse","8bit","fast","slow"].includes(v.variant));}
 export type PackTopic={id:string;title:string;questions:PackQuestion[]};
 export type CompanyPack={id:string;name:string;revision:number;topics:PackTopic[]};
 export type PackLibrary={version:1;revision:number;packs:CompanyPack[]};
@@ -26,7 +29,7 @@ export function validPhoto(value:unknown):value is string{
 }
 export function questionCount(pack:CompanyPack){return pack.topics.reduce((n,t)=>n+t.questions.length,0);}
 export function normalizePack(pack:CompanyPack):CompanyPack{
- return {id:pack.id,revision:pack.revision,name:pack.name.trim(),topics:pack.topics.map(t=>({id:t.id,title:t.title.trim(),questions:t.questions.map(q=>({id:q.id,prompt:q.prompt.trim(),answer:q.answer.trim(),aliases:q.aliases.map(a=>a.trim()).filter(Boolean),...(q.photo?{photo:q.photo}:{})}))}))};
+ return {id:pack.id,revision:pack.revision,name:pack.name.trim(),topics:pack.topics.map(t=>({id:t.id,title:t.title.trim(),questions:t.questions.map(q=>({id:q.id,prompt:q.prompt.trim(),answer:q.answer.trim(),aliases:q.aliases.map(a=>a.trim()).filter(Boolean),...(q.photo?{photo:q.photo}:{}),...(q.media?{media:{kind:q.media.kind,variant:q.media.variant}}:{})}))}))};
 }
 export function packErrors(raw:unknown):string[]{
  if(!raw||typeof raw!=="object")return ["Некорректный набор."];
@@ -34,7 +37,7 @@ export function packErrors(raw:unknown):string[]{
  if(!id(p.id)||!integer(p.revision,0,Number.MAX_SAFE_INTEGER-1))errors.push("Некорректный идентификатор набора.");
  if(!text(p.name,50)||!key(p.name))errors.push("Название набора: от 1 до 50 символов.");
  if(!Array.isArray(p.topics)||p.topics.length<1||p.topics.length>MAX_TOPICS)return [...errors,"Добавь от 1 до 6 тем."];
- const ids=new Set<string>(),titles=new Set<string>(),prompts=new Set<string>();
+ const ids=new Set<string>(),titles=new Set<string>(),prompts=new Set<string>();let mediaCount=0;
  for(const [ti,t] of p.topics.entries()){
   const label="Тема "+(ti+1);
   if(!t||!id(t.id)||ids.has(t.id)){errors.push(label+": некорректный идентификатор.");continue;}
@@ -49,8 +52,10 @@ export function packErrors(raw:unknown):string[]{
    if(!text(q.answer,80)||!answerKey(q.answer))errors.push(ql+": введи ответ до 80 символов.");
    if(!Array.isArray(q.aliases)||q.aliases.length>4||q.aliases.some(a=>!text(a,80)||!answerKey(a))||new Set([q.answer,...(Array.isArray(q.aliases)?q.aliases:[])].filter(a=>typeof a==="string").map(answerKey)).size!==(Array.isArray(q.aliases)?q.aliases.length+1:1))errors.push(ql+": допустимо до 4 уникальных дополнительных ответов.");
    if(q.photo!==undefined&&!validPhoto(q.photo))errors.push(ql+": некорректное фото.");
+   if(q.media!==undefined){mediaCount++;if(!validPackMedia(q.media))errors.push(ql+": некорректный медиаформат.");}
   }
  }
+ if(mediaCount>MAX_FILES)errors.push("Не больше 24 аудио- и видеовопросов в наборе.");
  return errors;
 }
 export function parseLibrary(raw:string|null):PackRead{
@@ -110,7 +115,7 @@ export function createMini(pack:CompanyPack,names:string[]):MiniGame|null{
  return {pack:normalizePack(pack),players:clean.map(name=>({name,score:0})),seen:[],active:0,phase:"board"};
 }
 export function questionAt(g:MiniGame,topicId:string,questionId:string){const t=g.pack.topics.find(t=>t.id===topicId);const i=t?.questions.findIndex(q=>q.id===questionId)??-1;return t&&i>=0?{question:t.questions[i],index:i}:null;}
-export type MiniAction={type:"pick";topicId:string;questionId:string}|{type:"answer";questionId:string;typed:string;skip?:boolean}|{type:"continue"};
+export type MiniAction={type:"pick";topicId:string;questionId:string}|{type:"answer";questionId:string;typed:string;skip?:boolean;mediaReady?:boolean}|{type:"continue"};
 export function miniPlay(g:MiniGame,a:MiniAction):MiniGame{
  if(a.type==="pick"){
   if(g.phase!=="board"||g.seen.includes(a.questionId))return g;
@@ -121,6 +126,7 @@ export function miniPlay(g:MiniGame,a:MiniAction):MiniGame{
   const t=g.turn;if(g.phase!=="clue"||!t||t.questionId!==a.questionId||typeof a.typed!=="string"||a.typed.length>100||(!a.skip&&!answerKey(a.typed)))return g;
   const cell=questionAt(g,t.topicId,t.questionId);if(!cell)return g;
   const q=cell.question,correct=!a.skip&&typedLocalCorrect({prompt:q.prompt,choices:[q.answer],answer:0,explanation:"",aliases:q.aliases},a.typed);
+  if(q.media&&!a.skip&&!a.mediaReady)return g;
   const delta=a.skip?0:correct?t.stake:-t.stake;
   return {...g,phase:"result",seen:[...g.seen,t.questionId],players:g.players.map((p,i)=>i===t.player?{...p,score:p.score+delta}:p),turn:{...t,result:a.skip?"skip":correct?"correct":"wrong",typed:a.skip?"":a.typed}};
  }

@@ -1,0 +1,162 @@
+[
+  {
+    "inventoryId": "constructor:v40-sparse-charades-secondhand-02",
+    "id": "constructor:v40-sparse-charades-secondhand-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Обнял манекен",
+    "payloadProposal": {
+      "id": "v40-sparse-charades-secondhand-02",
+      "game": "charades",
+      "prompt": "Обнял манекен",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "6e44fde216673198ac0819a3e811b1bc3af3f73fc7bce90f4fa95e0fa4a5ea80",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "reason": "Strict underfilled selected category; short visible mime with mimable action",
+    "author": "v40-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5625,
+        "constructor:b09-ch-025",
+        "Ревность к манекену"
+      ],
+      [
+        0.5454545454545454,
+        "constructor:b17-ch-042",
+        "Свидание с манекеном"
+      ],
+      [
+        0.5384615384615384,
+        "ordinary:charades:holiday:b1001b635e272a441e67",
+        "Обнимать ёлку"
+      ],
+      [
+        0.5294117647058824,
+        "constructor:b12-ch-035",
+        "Семейники на манекене"
+      ],
+      [
+        0.46153846153846156,
+        "ordinary:charades:holiday:668815cff7272fbe57ac",
+        "Кот сбил ёлку"
+      ]
+    ],
+    "decision": "hold",
+    "reviewIndex": 8,
+    "scores10": {
+      "originality": 7,
+      "humor": 7,
+      "clarity": 7,
+      "emotionalReaction": 7,
+      "categoryFit": 8,
+      "mechanicFit": 6,
+      "relevance": 8,
+      "discussionPotential": 7,
+      "naturalness": 9,
+      "replayDesire": 7
+    },
+    "scoreMean": 7.3,
+    "hardStop": "unfair-mime/near-concept",
+    "independentReason": "В жестах обнять воображаемого манекена неотличимо от объятия человека, в текущем пуле уже Свидание с манекеном и Ревность к манекену. Не добавлять ещё слабый вариант ради количества.",
+    "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:v40-sparse-charades-secondhand-03",
+    "id": "constructor:v40-sparse-charades-secondhand-03",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Застрял в свитере",
+    "payloadProposal": {
+      "id": "v40-sparse-charades-secondhand-03",
+      "game": "charades",
+      "prompt": "Застрял в свитере",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "1633f6c836a2fa8916a40d4799a677826e87448b75a10f8addb7f597e4402f79",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "reason": "Strict underfilled selected category; short visible mime with mimable action",
+    "author": "v40-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.8125,
+        "constructor:t15-charades-001",
+        "Застрял в лифте"
+      ],
+      [
+        0.7272727272727273,
+        "ordinary:charades:party:007ae2c8732887ea1709",
+        "Застрять в лифте"
+      ],
+      [
+        0.6285714285714286,
+        "constructor:b17-ch-001",
+        "Застрявший принтер"
+      ],
+      [
+        0.6111111111111112,
+        "ordinary:charades:party:450b92f99adf8eaa267a",
+        "Застрять в футболке"
+      ],
+      [
+        0.6111111111111112,
+        "constructor:b05-ch-035",
+        "Застукали в постели"
+      ]
+    ],
+    "decision": "hold",
+    "reviewIndex": 9,
+    "scores10": {
+      "originality": 6,
+      "humor": 7,
+      "clarity": 9,
+      "emotionalReaction": 7,
+      "categoryFit": 9,
+      "mechanicFit": 6,
+      "relevance": 8,
+      "discussionPotential": 7,
+      "naturalness": 9,
+      "replayDesire": 6
+    },
+    "scoreMean": 7.4,
+    "hardStop": "semantic-duplicate",
+    "independentReason": "В текущем активном ordinary:charades:party:450b92f99adf8eaa267a уже «Застрять в футболке». Свитер/футболка имитируются теми же движениями, повтор не добавляет иной игровой опыт.",
+    "independentEvidence": "Actual V38 runtime inventory catalog45: 6034 total/6021 active; proposal payload SHA verified; no normalized exact duplicate/stable ID; nearest semantic concepts manually reviewed; all fictional/voluntary prompts, no factual/media claim"
+  }
+]
