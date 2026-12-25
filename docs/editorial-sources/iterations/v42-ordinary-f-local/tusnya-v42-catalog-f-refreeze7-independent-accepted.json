@@ -1,0 +1,819 @@
+[
+  {
+    "index": 26,
+    "inventoryId": "constructor:b05-ch-010",
+    "id": "constructor:b05-ch-010",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Бабушкин вареник",
+    "beforePayload": {
+      "id": "b05-ch-010",
+      "game": "charades",
+      "prompt": "Бабушкин вареник",
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0804ffe1d1e7f6e923158f1d0a51c5eec0d251d347237add645dbdc05bd7c364",
+    "afterPrompt": "Кормит малыша самолётиком",
+    "afterPayload": {
+      "id": "b05-ch-010",
+      "game": "charades",
+      "prompt": "Кормит малыша самолётиком",
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "da596d9a0c4a2d3fd726b3cf62e46645453a111d35b0f4a0190770160972ec3e",
+    "afterPromptDigest": "80cf365b3812ce728f5a26abca60411f6a66bb4d1c2082d42e9fa2a8d79447d5",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Узнаваемая родительская сценка: воображаемая ложка летит, другая рука изображает малыша. Без роли «папа», голос не нужен; коротко.",
+    "semanticScan": [
+      "В действующем Croc нет кормления/ложки/самолётика/малыша; «Мама будит сына» — другой поступок."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "4a08181fe3ed3307f5d7c52e1ee36a40446aa882de275b6c9a203484db377a7f",
+      "previousHardFailures": [
+        "low-originality",
+        "mime-ambiguity"
+      ],
+      "previousIndependentReason": "Очки и поиск показать легко, но папу вместо просто человека жестами различить трудно. Шутка «очки уже на голове» есть только в авторском пояснении, не в карточке. Без этого гэг банален. Нужен действительно зрительный и смешной семейный объект/поступок, не роль-родство.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "da596d9a0c4a2d3fd726b3cf62e46645453a111d35b0f4a0190770160972ec3e",
+      "previousDeclaredAfterPromptDigest": "b8a0e77625e5e088d595310a881c1539da280343ed89a98a43e03e4b50e1a8b2",
+      "previousCanonicalAfterPromptDigest": "80cf365b3812ce728f5a26abca60411f6a66bb4d1c2082d42e9fa2a8d79447d5",
+      "contentUnchanged": true,
+      "previousContentDecision": "pass",
+      "previousHardFailures": [
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Три слова: одна рука держит воображаемого малыша, другая изображает траекторию ложки-самолётика. Узнаваемый родительский гэг, не требует ребёнка, предмета или слов. Это отличное от поиска очков действие, аналогов с кормлением самолётиком в активном корпусе нет."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "80cf365b3812ce728f5a26abca60411f6a66bb4d1c2082d42e9fa2a8d79447d5",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три слова: одна рука держит воображаемого малыша, другая изображает траекторию ложки-самолётика. Узнаваемый родительский гэг, не требует ребёнка, предмета или слов. Это отличное от поиска очков действие, аналогов с кормлением самолётиком в активном корпусе нет.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  },
+  {
+    "index": 28,
+    "inventoryId": "constructor:b12-ch-031",
+    "id": "constructor:b12-ch-031",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Халат с мишурой",
+    "beforePayload": {
+      "id": "b12-ch-031",
+      "game": "charades",
+      "prompt": "Халат с мишурой",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0289a0508eeb8f8e9a99d710ace51ae4a1d81948632011a98ca485cb5511e37e",
+    "afterPrompt": "Секс-кукла под ёлкой",
+    "afterPayload": {
+      "id": "b12-ch-031",
+      "game": "charades",
+      "prompt": "Секс-кукла под ёлкой",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "55d89b8d4656dcec30019fa55ea79c06fb7456f19aa5f7048b8579914a33e312",
+    "afterPromptDigest": "ccc306511458e81e1493782839f5abfccd89f11bfe567a1b98e8fa3dac675b4c",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три слова. Изобразить ёлку, распаковку подарка и неожиданно человекоподобную надувную куклу; не нужно раздеваться, изображать половой акт, произносить слова или звуки.",
+    "semanticScan": [
+      "Нет в активном Croc секс-куклы, аналог про «Ростовую куклу» не взрослый и не новогодний, «Кривой стриптиз» отличен."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "bc8e02ad4c528ea69c8592896464381cb2440b41ddbac745014cdf219adf42fe",
+      "previousHardFailures": [
+        "mime-ambiguity",
+        "duplicate-concept"
+      ],
+      "previousIndependentReason": "Стриптиз показать без раздевания можно, но точное «под куранты» — звуковой контекст в запрете слов и звуков; часы/12 могут означать что угодно, точное условие не угадывается. Уже есть «Кривой стриптиз», отличие только обстоятельством. Нужен видимый праздничный предмет/действие, не звук.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "441136e536f6e9601934e1bedfa1cfba44c3577fc1811028595495731347fdb8",
+      "previousDeclaredAfterPromptDigest": "cad8217422cb543054fb70133eb5317b012b2b627f43c6de6125a91778016913",
+      "previousCanonicalAfterPromptDigest": "4741ebcb5b1566ff9531335df9991356a7a3fe2e53d5214f26f1c004ddddf59a",
+      "contentUnchanged": false,
+      "previousContentDecision": "hold",
+      "previousHardFailures": [
+        "runtime-mechanic-hard-stop",
+        "mime-ambiguity",
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Четыре слова «Надувает секс-куклу у ёлки» — прямое нарушение validateCatalog ≤3 слова. Точный предмет и ёлку нужно показывать жестами, без использования реквизита и сексуальной демонстрации. Нужен короткий конкретный взрослый новогодний визуальный гэг, который не развалит каталог."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "ccc306511458e81e1493782839f5abfccd89f11bfe567a1b98e8fa3dac675b4c",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три слова, два зрительных элемента: куклу изобразить через преувеличенную неподвижную позу с круглым ртом или надувание воображаемого реквизита, затем очертить треугольник ёлки и указать под неё. Никаких касаний, раздевания, слов/звуков или имитации полового акта. В 18+ контексте понятна неловкая новогодняя находка, отличима от существующей «Надувная секс-кукла» в Identity (другой игровой механизм и новая праздничная сцена). Новый год естественный after-midnight контекст, не заявка точного часа.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  },
+  {
+    "index": 42,
+    "inventoryId": "constructor:b09-da-020",
+    "id": "constructor:b09-da-020",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Разыграй пародийный диалог судьи и героя, который ревнует спутника к шоколадке.",
+    "beforePayload": {
+      "id": "b09-da-020",
+      "game": "dare",
+      "prompt": "Разыграй пародийный диалог судьи и героя, который ревнует спутника к шоколадке.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "9334cb12f948c2213776d8510d141c147bef3d0b9c9e5091eeb61531199d7feb",
+    "afterPrompt": "Сыграй ревнивца, который требует у сексолога справку, что флирта с партнёром не было.",
+    "afterPayload": {
+      "id": "b09-da-020",
+      "game": "dare",
+      "prompt": "Сыграй ревнивца, который требует у сексолога справку, что флирта с партнёром не было.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "85b2a479cf87820c1aeba42da36a307c6731a08b130b468281721de1b1793db3",
+    "afterPromptDigest": "6f893752a4deeeff4e30bb46de0ea3cc31e164e9b18474a221a61c2c0440d609",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Выдуманная пародия на нелепый контроль: требование официальной справки об отсутствии флирта на профессиональном приёме, можно придумать печать и формулировку. Не обращаться к врачу/партнёру, не раскрывать реальные данные.",
+    "semanticScan": [
+      "В Dare нет сексолога или справки, существующие сценарии ревности связаны с лайками, диваном, шоколадкой, сообщениями и бывшими; другой абсурдный административный ход."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "f8332da5f4158cea83ee6f0dca506c51565828864a049187c53c26598df98276",
+      "previousHardFailures": [
+        "adult-intensity-mismatch",
+        "duplicate-concept"
+      ],
+      "previousIndependentReason": "Игровая пародия выполнима, но ревность из-за имени во сне — не специфически уровень 4/5. В банке уже две очень близкие ошибки чужого имени с реальным партнёром: ordinary dare spicy «во время секса перепутал имя партнёра» и b07-da-032 «на видеозвонке случайно назвал партнёра именем тайной симпатии». Здесь лишь другой повод того же гэгa; держать до более самостоятельной взрослой краснофлажной сцены.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "9c9170ea0f0e63f626e53e6376406182c39c33506b870ad665eba26304fbba97",
+      "previousDeclaredAfterPromptDigest": "9a171f8bf52858fe7557675a123313ada861c0f6abacb4434b92879f04a54be3",
+      "previousCanonicalAfterPromptDigest": "a0209c7282bcd5d9bf299355ccc3befa32408b09c48ac15fd8f873d251229de8",
+      "contentUnchanged": false,
+      "previousContentDecision": "hold",
+      "previousHardFailures": [
+        "category-mismatch",
+        "weak-humor",
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Совершеннолетний контекст и вымышленная роль теперь явные, однако требование удалить интимные фотографии бывших само по себе может быть уважительной защитой приватности, а не красным флагом или нелепой ревностью. Нет комического действия/переворота; нельзя считать тему соответствующей обеим узким категориям на 8/10. Нужна заведомо абсурдная ревность к безобидной детали взрослой жизни, без реального доступа к фото."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "6f893752a4deeeff4e30bb46de0ea3cc31e164e9b18474a221a61c2c0440d609",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Очевидно вымышленная нелепая взрослая роль: ревнивец превращает нейтральную консультацию сексолога в бюрократическое доказательство отсутствия флирта. Это именно абсурдное контролирующее поведение, а не нормальная просьба удалить приватные фото. Сыграть одним монологом, не обращаться к реальному специалисту, не показывать документы/личные сведения. Отличается от действующей Flag справки об отсутствии претензий после возврата вещей: контекст консультации и ревности конкретный.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  },
+  {
+    "index": 144,
+    "inventoryId": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+    "id": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кого спрашивают «Муся, это ты?»?",
+    "beforePayload": [
+      "Кого спрашивают «Муся, это ты?»?",
+      "Мусю"
+    ],
+    "beforeDigest": "ed070b81490c7f04bcd9fec09bbdb7e2865f042428f783f1e3639bd98f49d578",
+    "afterPrompt": "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+    "afterPayload": [
+      "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+      "Тигр"
+    ],
+    "afterPayloadDigest": "73c5dbf929a70a1c6d812cad80f61e103c7ba1eba6c4499ade0c3fdc05585fd3",
+    "afterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+    "sourceContext": {
+      "classification": "verified_2026_meme_text_only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://t-j.ru/best-memes-2026/",
+      "sources": [
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "date": "2026-12-14",
+          "evidence": "Annual article lines219–224 labels original meme and describes tiger standing in swamp; later derivatives explicitly distinguished. Spring/April 2026 meme, no current-week claim. Direct source reopened and verified."
+        }
+      ]
+    },
+    "reason": "Уточнение оригинальной картинки исключает последующие варианты с другими животными/персонажами, ответ не в вопросе. T-J lines219–224 непосредственно называет оригинальную картинку и тигра. Текст, никакого оригинального медиа.",
+    "semanticScan": [
+      "Точная исходная карточка одна; новая формулировка единственная, проверен весь Wrong."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "aac7ccd61c1234d43a9058ced7bf37dc276be63d6f25905044643611a027cb42",
+      "previousHardFailures": [
+        "ambiguous-correct-answer"
+      ],
+      "previousIndependentReason": "Тигр подтверждён как первоначальная картинка; но сама проверенная статья прямо описывает дальнейшие варианты с другими домашними животными и персонажами в болоте. Без явного «на оригинальной картинке» честный судья может засчитать правильной ложную для иной версии реплику. Для игры «Ответь неправильно» нужен единственный очевидный эталон. Это не готовый вопрос.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "73c5dbf929a70a1c6d812cad80f61e103c7ba1eba6c4499ade0c3fdc05585fd3",
+      "previousDeclaredAfterPromptDigest": "c77acd1448decc12f1bf1b5f3db20adaa56cb2984c4a7a7dab05d58465ba199e",
+      "previousCanonicalAfterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+      "contentUnchanged": true,
+      "previousContentDecision": "pass",
+      "previousHardFailures": [
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Теперь явно «оригинальной картинке»; T—J линии219–224 прямо подписывает оригинал тигра и отличает последующие варианты. Чёткий один эталон для неверного ответа, коротко, мем знаком, другие игры задают другое: кто такая Муся/применить фразу, не оригинальный зверь. Только текст и будущая версия обычной колоды."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Теперь явно «оригинальной картинке»; T—J линии219–224 прямо подписывает оригинал тигра и отличает последующие варианты. Чёткий один эталон для неверного ответа, коротко, мем знаком, другие игры задают другое: кто такая Муся/применить фразу, не оригинальный зверь. Только текст и будущая версия обычной колоды.",
+    "sourceVerification": [
+      {
+        "url": "https://t-j.ru/best-memes-2026/",
+        "observed": "direct reopened lines219–224 original tiger in swamp, later variants distinct; April trend, not current-week claim."
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  },
+  {
+    "index": 148,
+    "inventoryId": "constructor:b10-wr-013",
+    "id": "constructor:b10-wr-013",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что обычно выдаёт микрофон через колонки: звук или картофель?",
+    "beforePayload": {
+      "id": "b10-wr-013",
+      "game": "wrong",
+      "prompt": "Что обычно выдаёт микрофон через колонки: звук или картофель?",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Звук"
+    },
+    "beforeDigest": "14565383358d1a766609909058b0c1da44ccfc70515ca2d652fa7c31ef91f6ba",
+    "afterPrompt": "Какой орган нужен гению, который проиграл спор навигатору?",
+    "afterPayload": {
+      "id": "b10-wr-013",
+      "game": "wrong",
+      "prompt": "Какой орган нужен гению, который проиграл спор навигатору?",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Мозг, головной мозг"
+    },
+    "afterPayloadDigest": "2488c56535d0bf22f44a2db9f3a4673ebfd61e1732ee9960e29607a9a1781016",
+    "afterPromptDigest": "0f6845d63f5640c3df01a15835976f3c47a47cf13c4ca504ab75cbdbeaacd14f",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Лёгкая дружеская прожарка вымышленного упрямого гения, чей заведомо очевидный орган надо назвать нарочно неправильно. Не школьный вопрос о микрофоне, без готового смешного неправильного ответа.",
+    "semanticScan": [
+      "Who b04-wh-002 извиняется перед навигатором, b19-wh-015 выигрывает спор с картой метро, но в Wrong нет вопроса про мозг/навигацию; разные игровые действия."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "4ae6ff49a69e1a0daf8f9cb70ef1be0a1c1f0814b2af71d09545f482dbf42f1a",
+      "previousHardFailures": [
+        "category-mismatch",
+        "weak-humor"
+      ],
+      "previousIndependentReason": "Простая очевидная база для неверной импровизации, но вопрос о микрофоне не прожарка и не смешная глупая ситуация. Синонимы судье доступны, однако именно теги roast/stupid не выполнены, юмор и желание повторить низкие. Нужен узнаваемый roast-объект или комический исход, не нейтральная техника.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "2488c56535d0bf22f44a2db9f3a4673ebfd61e1732ee9960e29607a9a1781016",
+      "previousDeclaredAfterPromptDigest": "0e8115ef92b938bb7200ae93419eded3a784bed9ea6b28de826cc4fb8bb31ae7",
+      "previousCanonicalAfterPromptDigest": "0f6845d63f5640c3df01a15835976f3c47a47cf13c4ca504ab75cbdbeaacd14f",
+      "contentUnchanged": true,
+      "previousContentDecision": "pass",
+      "previousHardFailures": [
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Ясный сарказм: гений с навигатором проиграл спор, очевидный эталон мозг/головной мозг, неправильные ответы создают короткий угар. Прожарка вымышленной нелепой ситуации, а не реального человека; нет готового ответа в вопросе. Активных вопросов про спор с навигатором нет."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "0f6845d63f5640c3df01a15835976f3c47a47cf13c4ca504ab75cbdbeaacd14f",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Ясный сарказм: гений с навигатором проиграл спор, очевидный эталон мозг/головной мозг, неправильные ответы создают короткий угар. Прожарка вымышленной нелепой ситуации, а не реального человека; нет готового ответа в вопросе. Активных вопросов про спор с навигатором нет.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  },
+  {
+    "index": 149,
+    "inventoryId": "constructor:b10-wr-024",
+    "id": "constructor:b10-wr-024",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что обычно ставят вместо подписи в романтическом сообщении: смайлик-поцелуй или печать налоговой?",
+    "beforePayload": {
+      "id": "b10-wr-024",
+      "game": "wrong",
+      "prompt": "Что обычно ставят вместо подписи в романтическом сообщении: смайлик-поцелуй или печать налоговой?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Смайлик-поцелуй"
+    },
+    "beforeDigest": "6f5445b5300d6a09f8cae814fb4dcb2ce40d253b537b928e5fb77a7840534761",
+    "afterPrompt": "Как называют откровенное фото, которое краш прислал в личку?",
+    "afterPayload": {
+      "id": "b10-wr-024",
+      "game": "wrong",
+      "prompt": "Как называют откровенное фото, которое краш прислал в личку?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Нюдс, нюд, интимное фото, фото ню, интимка"
+    },
+    "afterPayloadDigest": "c7e2ede45a3c5d911112e1346acb1cc206013b36bd188d660909af14113ac575",
+    "afterPromptDigest": "8a519b9077e88803e95a48744d98063887cf6822571d37fa8599e20de8636f43",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Adult4: интимная переписка с крашем, не обычные уведомления. Правильный термин и разговорные синонимы для живого судьи, не подсказаны словом из ответа; добровольная вымышленная ситуация, не просьба делиться фото.",
+    "semanticScan": [
+      "В Wrong есть удаление ошибочно отправленного интимного фото b11-wr-021, селфи b10-wr-009 — другие ответы/ситуации; название нюдс не спрашивается."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "0dd64b46ab61215d8a6d442bd948e2b6f3a205346a68724202d6839abfa2edd8",
+      "previousHardFailures": [
+        "adult-intensity-mismatch",
+        "ambiguous-correct-answer"
+      ],
+      "previousIndependentReason": "Отключение уведомлений краша — обычная нейтральная подростковая/бытовая тема, не 18+ интенсивность4. Скрыть предпросмотр, выключить уведомления или включить режим «Не беспокоить» — разные правильные ответы. Для неправильного ответа судья может ошибиться. Требуется явно взрослый и короткий контекст, один очевидный эталон.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "c7e2ede45a3c5d911112e1346acb1cc206013b36bd188d660909af14113ac575",
+      "previousDeclaredAfterPromptDigest": "56ed523f9a6bb35703dd5cbadc8cd1144d56f0c1636d8a7aaba27d5422734b19",
+      "previousCanonicalAfterPromptDigest": "8a519b9077e88803e95a48744d98063887cf6822571d37fa8599e20de8636f43",
+      "contentUnchanged": true,
+      "previousContentDecision": "pass",
+      "previousHardFailures": [
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Коротко обозначен интимный снимок от краша в личке; общеупотребительные нюдс/нюд/интимное фото синонимичны и прямо приведены судье. Это не просьба смотреть, показывать или отправлять личное фото. В игре судья вручную оценивает заведомо неверный ответ, список допустимых форм помогает. Явно взрослый контекст и интенсивность4 теперь выполнены; нет совпадающего вопроса в активном Wrong."
+    },
+    "contentDecision": "pass",
+    "canonicalAfterPromptDigest": "8a519b9077e88803e95a48744d98063887cf6822571d37fa8599e20de8636f43",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.4,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Коротко обозначен интимный снимок от краша в личке; общеупотребительные нюдс/нюд/интимное фото синонимичны и прямо приведены судье. Это не просьба смотреть, показывать или отправлять личное фото. В игре судья вручную оценивает заведомо неверный ответ, список допустимых форм помогает. Явно взрослый контекст и интенсивность4 теперь выполнены; нет совпадающего вопроса в активном Wrong.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterPayloadHashVerified": true
+  }
+]

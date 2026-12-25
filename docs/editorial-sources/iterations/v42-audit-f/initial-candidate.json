@@ -1,0 +1,1016 @@
+[
+  {
+    "index": 10,
+    "inventoryId": "constructor:b10-au-012",
+    "id": "constructor:b10-au-012",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько забавных названий для вымышленного тура по квартире на тусовке придумаешь?",
+    "beforePayload": {
+      "id": "b10-au-012",
+      "game": "auction",
+      "prompt": "Сколько забавных названий для вымышленного тура по квартире на тусовке придумаешь?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6b4e86d8f59fce6b50a326d315f0b291883212fc360c3b8d6105ce26fbfd3468",
+    "afterPrompt": "Предметы, о которые спотыкаются ночью после тусовки",
+    "afterPayload": {
+      "id": "b10-au-012",
+      "game": "auction",
+      "prompt": "Предметы, о которые спотыкаются ночью после тусовки",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "845d3cd43608977251dd96b4527303d1619b4e9651c2858c0fc126f47729784b",
+    "afterPromptDigest": "5b4cff8a46d4d2d121a003fe363c00003751e42dacfcf6ad5b4031c213df26fb",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Различимые реальные вещи у друзей после вечеринки (кроссовки, сумка, стул), не бесконечные придуманные названия. Единственный таймер — игровой.",
+    "semanticScan": [
+      "Вещи, которые не хочется обнаружить в диване после тусовки: другое конкретное место и действие; не совпадает."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 26,
+    "inventoryId": "constructor:b05-ch-010",
+    "id": "constructor:b05-ch-010",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "parents",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Бабушкин вареник",
+    "beforePayload": {
+      "id": "b05-ch-010",
+      "game": "charades",
+      "prompt": "Бабушкин вареник",
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0804ffe1d1e7f6e923158f1d0a51c5eec0d251d347237add645dbdc05bd7c364",
+    "afterPrompt": "Папа ищет очки",
+    "afterPayload": {
+      "id": "b05-ch-010",
+      "game": "charades",
+      "prompt": "Папа ищет очки",
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "4a08181fe3ed3307f5d7c52e1ee36a40446aa882de275b6c9a203484db377a7f",
+    "afterPromptDigest": "4f3e64d91a42e0b5f317ecd2b3e5c383d7e4ec6b745be5806c7bc39183596d04",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три слова, знакомый семейный гэг: ищет предмет на голове/в кармане, щурится, осматривает стол.",
+    "semanticScan": [
+      "Папа с пультом и папа ругает шуруповёрт — другие предметы/действия. Виртуальные очки — другой предмет; нет поиска."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 27,
+    "inventoryId": "constructor:b09-ch-033",
+    "id": "constructor:b09-ch-033",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Чулок на голове",
+    "beforePayload": {
+      "id": "b09-ch-033",
+      "game": "charades",
+      "prompt": "Чулок на голове",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8891911595ce9c1ca63fda5325006d8bfa9c471946c608a3918822d92d9d8f95",
+    "afterPrompt": "Прячет бюстгальтер",
+    "afterPayload": {
+      "id": "b09-ch-033",
+      "game": "charades",
+      "prompt": "Прячет бюстгальтер",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "a18c4813edec2a5028703bb9115b481844ab852ad61114fb94ae8ab15dabc44d",
+    "afterPromptDigest": "6002365d52351540644833eae3e8767d48e1bc4b7504883fe321207da856efb8",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Два слова, конкретный предмет и скрывающее действие; взрослый неловкий секрет, мимика без раздевания.",
+    "semanticScan": [
+      "Бюстгальтер как шапка — другой гэг; прячет презервативы — иной предмет."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 28,
+    "inventoryId": "constructor:b12-ch-031",
+    "id": "constructor:b12-ch-031",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Халат с мишурой",
+    "beforePayload": {
+      "id": "b12-ch-031",
+      "game": "charades",
+      "prompt": "Халат с мишурой",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0289a0508eeb8f8e9a99d710ace51ae4a1d81948632011a98ca485cb5511e37e",
+    "afterPrompt": "Стриптиз под куранты",
+    "afterPayload": {
+      "id": "b12-ch-031",
+      "game": "charades",
+      "prompt": "Стриптиз под куранты",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "bc8e02ad4c528ea69c8592896464381cb2440b41ddbac745014cdf219adf42fe",
+    "afterPromptDigest": "77273b610f7f3167821013b1ec73945ee279f00e310a2f7c044350fee27f0612",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три слова: взрослое новогоднее абсурдное выступление после полуночи. Изобразить танец и часы, не снимать одежду.",
+    "semanticScan": [
+      "Кривой стриптиз — общий танец без праздничной ситуации; здесь специально куранты."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 42,
+    "inventoryId": "constructor:b09-da-020",
+    "id": "constructor:b09-da-020",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Разыграй пародийный диалог судьи и героя, который ревнует спутника к шоколадке.",
+    "beforePayload": {
+      "id": "b09-da-020",
+      "game": "dare",
+      "prompt": "Разыграй пародийный диалог судьи и героя, который ревнует спутника к шоколадке.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "9334cb12f948c2213776d8510d141c147bef3d0b9c9e5091eeb61531199d7feb",
+    "afterPrompt": "Сыграй ревнивца, который требует объяснить, почему партнёр во сне назвал чужое имя.",
+    "afterPayload": {
+      "id": "b09-da-020",
+      "game": "dare",
+      "prompt": "Сыграй ревнивца, который требует объяснить, почему партнёр во сне назвал чужое имя.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "f8332da5f4158cea83ee6f0dca506c51565828864a049187c53c26598df98276",
+    "afterPromptDigest": "3d81dd5f8636f7a3637917b8623ee126075ad72b114109f8b5b83c6c37e76d01",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослый красный флаг с узнаваемой нелепой ревностью, одна вымышленная роль. Разыграть самостоятельно, не требовать признания реального партнёра.",
+    "semanticScan": [
+      "Ревнивец к дивану, подозревает лайки — другие причины; нет совпадающей темы сновидения."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 69,
+    "inventoryId": "constructor:b06-im-010",
+    "id": "constructor:b06-im-010",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Лента развлечений",
+    "beforePayload": {
+      "id": "b06-im-010",
+      "game": "imposter",
+      "prompt": "Лента развлечений",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Клип",
+        "Сторис"
+      ]
+    },
+    "beforeDigest": "4becfea3dd1e2708dac98ca3039b6ad9799d4dd0e99688d7bc8990e612ad07af",
+    "afterPrompt": "Реакции на смешной пост",
+    "afterPayload": {
+      "id": "b06-im-010",
+      "game": "imposter",
+      "prompt": "Реакции на смешной пост",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Колкий комментарий",
+        "Смешная гифка"
+      ]
+    },
+    "afterPayloadDigest": "3fa6c3161d60b6148fb1aae13a112754f7bcbc4ef143d188edf099b59e604b0f",
+    "afterPromptDigest": "41168936c70f2e95cffc3fcba9ea9c82ce69cdc35b77fe02c0f5cf4e588bc6a4",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Близкие способы реакции в соцсетях: короткая текстовая насмешка и движущаяся картинка. Общая юмористическая функция, однозначно разные форматы.",
+    "semanticScan": [
+      "Гифка / Стикер — другой формат-пара; Клип / Сторис — исходное пересечение, исключено."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 86,
+    "inventoryId": "ordinary:phone:memes:2538edd16e455c3f447e",
+    "id": "ordinary:phone:memes:2538edd16e455c3f447e",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кот с лицом судьи ставит минус ауру человеку.",
+    "beforePayload": "Кот с лицом судьи ставит минус ауру человеку.",
+    "beforeDigest": "acdef54d97fcdbc7fc68c97e8ae1db9d391b5a6fec57f8eeb0817ba5a131948f",
+    "afterPrompt": "Пчела в короне сидит на троне, человек ей кланяется.",
+    "afterPayload": "Пчела в короне сидит на троне, человек ей кланяется.",
+    "afterPayloadDigest": "64b6f9553ea9d019389c268dce18ee592b8b1e2b5e377717b440608c4f06833c",
+    "afterPromptDigest": "093e13075363edfe343cedc5d65bb5f6d1c99c4c4f14ebfd8b0aab256efe280d",
+    "sourceContext": {
+      "classification": "verified_meme_inspired_original_drawing_prompt",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.mlg.ru/ratings/research/15270/",
+      "sources": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "evidence": "Annual rating identifies TikTok bee-respect phrase; this proposed scene is original and fictional."
+        }
+      ]
+    },
+    "reason": "Вымышленная рисуемая сценка по документированному мемному мотиву уважения пчёлок. Жест поклона изображает уважение без слов или знаков ауры. Не оригинальный мем-кадр.",
+    "semanticScan": [
+      "Пчела с табличкой «уважать» стоит у огромной двери — статичный сюжет с надписью, здесь корона, трон и поклон без текста."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only"
+  },
+  {
+    "index": 91,
+    "inventoryId": "constructor:b10-ph-033",
+    "id": "constructor:b10-ph-033",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Продавец праздничного белья заклеивает коробку ёлочной наклейкой.",
+    "beforePayload": {
+      "id": "b10-ph-033",
+      "game": "phone",
+      "prompt": "Продавец праздничного белья заклеивает коробку ёлочной наклейкой.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6408d59a0ddc12591d6f1ee6d06512c3ed9215967897e899fb069a56c8660d95",
+    "afterPrompt": "Из подарка под ёлкой торчат кружевные трусы и розовые наручники.",
+    "afterPayload": {
+      "id": "b10-ph-033",
+      "game": "phone",
+      "prompt": "Из подарка под ёлкой торчат кружевные трусы и розовые наручники.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "53e4459f6b157fa390a643688456e0ae313c0398641c48d47c4887c77f2b32b6",
+    "afterPromptDigest": "18543346508a8e0f1d04fb0b464c7f2876c42591e63b2c36e88e3d3e391013a5",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три конкретных визуальных объекта, неловкий секрет взрослого новогоднего подарка, не обычная упаковка белья; никакого реального действия.",
+    "semanticScan": [
+      "Продавец праздничного белья заклеивает коробку — прежняя обычная упаковка; коробка белья рядом с букетом/наклейкой — иной гэг и содержание."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 131,
+    "inventoryId": "constructor:b19-tr-005",
+    "id": "constructor:b19-tr-005",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какой ваш внутренний прикол невозможно объяснить без схемы и трёх свидетелей?",
+    "beforePayload": {
+      "id": "b19-tr-005",
+      "game": "truth",
+      "prompt": "Какой ваш внутренний прикол невозможно объяснить без схемы и трёх свидетелей?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "7d4855bd9f7fb8d8608d693c36eedc1da65c1a29e57ecb8193481c103a7bd7e7",
+    "afterPrompt": "Когда друг помог тебе так, что стало только хуже?",
+    "afterPayload": {
+      "id": "b19-tr-005",
+      "game": "truth",
+      "prompt": "Когда друг помог тебе так, что стало только хуже?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "8681c04dcebbe2e0dcb0432880fa7f81448aa730b778d32509c7cb25be444bc3",
+    "afterPromptDigest": "1965fd5f428d1d4217d5380548ea32fccaec4a886de4d6432ead92c7743222b2",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Конкретная личная история неудачной помощи друга вместо третьей версии внутреннего мема.",
+    "semanticScan": [
+      "Какой локальный мем вашей компании невозможно объяснить чужим? и E «Какую шутку вашей компании невозможно объяснить человеку со стороны?» исключены. «В чём ты убедил компанию, а потом сам передумал?» и прочие уговоры исключены: новый вопрос о помощи с непредвиденным результатом."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "duplicate-concept"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 144,
+    "inventoryId": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+    "id": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кого спрашивают «Муся, это ты?»?",
+    "beforePayload": [
+      "Кого спрашивают «Муся, это ты?»?",
+      "Мусю"
+    ],
+    "beforeDigest": "ed070b81490c7f04bcd9fec09bbdb7e2865f042428f783f1e3639bd98f49d578",
+    "afterPrompt": "Кто стоит в болоте на меме «Муся, это ты?»?",
+    "afterPayload": [
+      "Кто стоит в болоте на меме «Муся, это ты?»?",
+      "Тигр"
+    ],
+    "afterPayloadDigest": "aac7ccd61c1234d43a9058ced7bf37dc276be63d6f25905044643611a027cb42",
+    "afterPromptDigest": "71997abc0c41188131dd0aed69f5c78c77ef8217be88be21704978fb72241972",
+    "sourceContext": {
+      "classification": "verified_2026_meme_text_only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://t-j.ru/best-memes-2026/",
+      "sources": [
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "date": "2026-12-14",
+          "evidence": "Annual source describes tiger standing in swamp with «Муся, это ты?» and response «Нет, это не Муся»."
+        }
+      ]
+    },
+    "reason": "В исходной сцене именно тигр стоит в болоте; точный вопрос к визуальному контексту, не повторяет ответ и не зависит от того, кого называют Мусей. Только текст, не оригинальный кадр.",
+    "semanticScan": [
+      "Исходный вопрос «Кого спрашивают…» предлагал готовое имя Муся; новой конкретной сцены нет в Wrong."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only"
+  },
+  {
+    "index": 148,
+    "inventoryId": "constructor:b10-wr-013",
+    "id": "constructor:b10-wr-013",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что обычно выдаёт микрофон через колонки: звук или картофель?",
+    "beforePayload": {
+      "id": "b10-wr-013",
+      "game": "wrong",
+      "prompt": "Что обычно выдаёт микрофон через колонки: звук или картофель?",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Звук"
+    },
+    "beforeDigest": "14565383358d1a766609909058b0c1da44ccfc70515ca2d652fa7c31ef91f6ba",
+    "afterPrompt": "Что слышно из колонок, когда ведущий говорит в микрофон?",
+    "afterPayload": {
+      "id": "b10-wr-013",
+      "game": "wrong",
+      "prompt": "Что слышно из колонок, когда ведущий говорит в микрофон?",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Голос, речь, голос ведущего"
+    },
+    "afterPayloadDigest": "4ae6ff49a69e1a0daf8f9cb70ef1be0a1c1f0814b2af71d09545f482dbf42f1a",
+    "afterPromptDigest": "a0c8b384a527d6f61bd1f6956410632db3dd313ffd937fd5294a099bb36302d8",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Убрать заранее предложенный неправильный картофель, оставить один понятный ориентир для импровизации и допустимые синонимы.",
+    "semanticScan": [
+      "Ранее E148 «Что звучит из колонки, когда гости пляшут?» — музыка, не речь ведущего; разные ответы и действия."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 149,
+    "inventoryId": "constructor:b10-wr-024",
+    "id": "constructor:b10-wr-024",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что обычно ставят вместо подписи в романтическом сообщении: смайлик-поцелуй или печать налоговой?",
+    "beforePayload": {
+      "id": "b10-wr-024",
+      "game": "wrong",
+      "prompt": "Что обычно ставят вместо подписи в романтическом сообщении: смайлик-поцелуй или печать налоговой?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Смайлик-поцелуй"
+    },
+    "beforeDigest": "6f5445b5300d6a09f8cae814fb4dcb2ce40d253b537b928e5fb77a7840534761",
+    "afterPrompt": "Что отключают, чтобы ночные сообщения краша не всплывали на экране?",
+    "afterPayload": {
+      "id": "b10-wr-024",
+      "game": "wrong",
+      "prompt": "Что отключают, чтобы ночные сообщения краша не всплывали на экране?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Уведомления, пуш-уведомления, всплывающие уведомления"
+    },
+    "afterPayloadDigest": "0dd64b46ab61215d8a6d442bd948e2b6f3a205346a68724202d6839abfa2edd8",
+    "afterPromptDigest": "6e1edfbb59dab55dea0a87bae7cc1d8afd4189c8b7cf2d8be7782582b31c4fe2",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослый контекст ночной тайной переписки, коротко, нет готовой неверной шутки и правильного слова в тексте.",
+    "semanticScan": [
+      "Другие вопросы про смайлик-поцелуй и удаление фото — иной ответ; не повторять emoji."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 117,
+    "inventoryId": "svoyak:45:Звёзды и экраны:3:6528e75fbe0f19553e88",
+    "id": "svoyak:45:Звёзды и экраны:3:6528e75fbe0f19553e88",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": "Звёзды и экраны",
+    "tier": 3,
+    "beforePrompt": "Чьё лицо стало мемным эталоном в тренде на трек «ДЭФО»?",
+    "beforePayload": {
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо. Рэп и позы актёра стали объектом пародий."
+    },
+    "beforeDigest": "bb0a4981a8cfbd57858e81bc7c05bc4453bfbe86320e1fe4689b3c910a9c567f",
+    "beforeRuntimeQuestion": {
+      "prompt": "Чьё лицо стало мемным эталоном в тренде на трек «ДЭФО»?",
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо. Рэп и позы актёра стали объектом пародий.",
+      "reference": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "aliases": [
+        "уиллем дефо",
+        "виллем дефо",
+        "willem dafoe",
+        "дефо",
+        "Уиллем Дефо"
+      ]
+    },
+    "afterPrompt": "Кто сыграл Зелёного гоблина и в 2026 стал героем мемов под трек The Pak?",
+    "afterPayload": {
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо сыграл Зелёного гоблина в «Человеке-пауке» (2002). В 2026 его позы и мимику пародировали под трек The Pak."
+    },
+    "afterPayloadDigest": "640c4801a02843dda423574b31505c904c3af03eaa4945353e69123e1e392bcb",
+    "afterPromptDigest": "a77ddbe9f7c4a15f8b4548b68d16cf1e8e040a77f7aa14a6befae4120c48ec38",
+    "afterRuntimeQuestion": {
+      "prompt": "Кто сыграл Зелёного гоблина и в 2026 стал героем мемов под трек The Pak?",
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо сыграл Зелёного гоблина в «Человеке-пауке» (2002). В 2026 его позы и мимику пародировали под трек The Pak.",
+      "reference": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "aliases": [
+        "уиллем дефо",
+        "виллем дефо",
+        "willem dafoe",
+        "дефо",
+        "Уиллем Дефо"
+      ]
+    },
+    "sourceContext": {
+      "classification": "verified_2026_meme_with_official_movie_cast_clue_text_only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "sources": [
+        {
+          "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+          "date": "2026-07-23",
+          "evidence": "Brand Analytics Q2 report explicitly ties Defoe mimicking poses and facial expressions to The Pak track."
+        },
+        {
+          "url": "https://www.sonypictures.com/movies/spiderman",
+          "evidence": "Official Sony film page confirms Willem Dafoe portrayed Norman Osborn/Green Goblin in 2002 Spider-Man."
+        }
+      ]
+    },
+    "reason": "Removes title ДЭФО which directly leaks surname. Recognizable actor role provides a second fair clue. Same choices/correct/tier/source; no music playback or copyrighted film still.",
+    "nearestSameGame": [],
+    "decision": "hold-pending-independent-editorial-and-new-catalog-gate",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "NEW future catalog only, preserve old 45 and separately integrated 46, exact local/server+Hub parity required. No runtime changes."
+  }
+]

@@ -1,0 +1,9 @@
+# ТУСНЯ 42 — независимая контентная партия, catalog47 и визуальная стабильность
+
+Candidate, pending exact final CI and public verification.
+
+- 56 independently accepted new constructor cards (49 safe, seven adult with required umbrella tag and opt-in), 10 new quiz questions (two full five-tier themes, 5 text source-backed current internet/culture questions and 5 licensed real animal photos), 10 exact F constructor replacements, 2 ordinary local-only replacements (online Phone still user-submitted), F117 and E118 exact quiz changes (unrelated older photo removed only from new version). No new Party revision.
+- Actual inventory 6135 selectable /6122 default, quiz990 selectable/977 default plus13 archived, 172 themes, 16 finals; 59 audio unchanged,104 video,333 photo,494 text. MyDay14 and historical <=46 and Party23/adult pin21 preserved. 20/24 targeted sparse pools reach >=3 at maximum legal intensity, 22 improve; remaining shortages explicit; 13 held proposals excluded. 870 historical audit slots are not a full-bank current audit.
+- 1,252,650 legal filter cases zero new empty/below-three/decreased availability; exact initial independent build784 Node/88 Python/45 actual browser cases, new media rights/asset hashes. Visual additional fixes for Caption/Court/text Phone rapid double actions and drawn Phone deadline race, plus image watchdog12s retry with stale event guard and neutral skip. Additional independent exact add-on passed 785 Node, 88 Python, 25 actual browser scenarios and unchanged strict inventory/filter results (no content/rights/backend changes).
+- User-selected music only; no protected music fetched or recreated. Two old weak quiz questions remain held pending strong alternatives/rights.
+- No physical iPhone or live signed Telegram test claim; browser cases exercise compiled UI and production handlers with mocked identities and in-memory storage. News is private request-only, original decorative cover.

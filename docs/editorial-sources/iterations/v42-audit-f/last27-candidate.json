@@ -1,0 +1,120 @@
+[
+  {
+    "index": 27,
+    "inventoryId": "constructor:b09-ch-033",
+    "id": "constructor:b09-ch-033",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Чулок на голове",
+    "beforePayload": {
+      "id": "b09-ch-033",
+      "game": "charades",
+      "prompt": "Чулок на голове",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8891911595ce9c1ca63fda5325006d8bfa9c471946c608a3918822d92d9d8f95",
+    "afterPrompt": "Селфи голой задницы",
+    "afterPayload": {
+      "id": "b09-ch-033",
+      "game": "charades",
+      "prompt": "Селфи голой задницы",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "e39341d7322dfb739abec6815876b0ffa95dc52e0ad0d23b0e3f5f14d775a9e3",
+    "afterPromptDigest": "c8ae82547fe2129adb9c78c2d1b1a6d093da0199d61e309fff0f6f70e424e120",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три коротких слова. Сцена узнаваема: воображаемый телефон направить на собственную заднюю часть тела, показать попытку принять смешную позу и жестом обозначить, что снимается голая кожа; всё только мимикой и жестами, оставаться одетым, ничего реально не фотографировать и не отправлять. Не нужно имитировать звук или угадывать неопределённый интимный предмет. Взрослый личный снимок, не безобидное портретное селфи.",
+    "semanticScan": [
+      "Активные Croc «Селфи на паспорт», «Селфи снизу», «Групповое фото» — другой объект/не интимная сцена; нет фотографии задницы и нет действия с игрушкой. Wrong F149 вопрос о термине интимного снимка краша — другая механика и предмет, не мимическая пародия собственного нелепого селфи."
+    ],
+    "nearestSameGame": [],
+    "decision": "author-proposed-awaiting-independent-gate",
+    "author": "catalog-draft-v42-f-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA",
+    "reroundOf": {
+      "previousAfterDigest": "a18c4813edec2a5028703bb9115b481844ab852ad61114fb94ae8ab15dabc44d",
+      "previousHardFailures": [
+        "adult-intensity-mismatch",
+        "duplicate-concept"
+      ],
+      "previousIndependentReason": "Скрывать собственный бюстгальтер можно по обыкновенным бытовым причинам. Нет явной интимной тайны для 5/5, и конкурирует с действующими «Прячет засос», «Прячет презервативы», «Бюстгальтер как шапка»: предмет заменён, скрытие оставлено. Жестами угадывается, но недостаточно сильная взрослая карточка.",
+      "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+    },
+    "refreezeOf": {
+      "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+      "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+      "previousAfterPayloadDigest": "935fb1d2b6f0b5055187476f7750468416b9d64f9309d3bd087ceb402520652b",
+      "previousDeclaredAfterPromptDigest": "b3c2a2194a4b27437ceaa5638c753f3422f0d75106869e619a66cc098ea12649",
+      "previousCanonicalAfterPromptDigest": "6ca1380bbc6d9000b86b8abe29d2dfdad8bc5078c0a9b7b50f0f66ada665cfda",
+      "contentUnchanged": false,
+      "previousContentDecision": "hold",
+      "previousHardFailures": [
+        "runtime-mechanic-hard-stop",
+        "mime-ambiguity",
+        "noncanonical-after-prompt-digest"
+      ],
+      "previousIndependentReason": "Четыре слова «Вибратор выпал из сумки» нарушают реальный validateCatalog (charades requires at most 3 words). Нельзя интегрировать таким payload: весь каталог отклоняется. Предмет также надо отличать от телефона/массажёра без звука. Явно взрослый гэг сильнее прежнего, но нужен максимум 3 слова и конкретно изображаемый объект. Не выдавать как готовый."
+    },
+    "lastReroundOf": {
+      "previousCandidateSHA256": "fefb15e15fc8bc400e2101726f6fb117e88af703256ce117dcc219df7ea80a37",
+      "previousIndependentGateSHA256": "1cb781d9c92ed1d1dba2d7ebc6655dda03ec43fa3d63c9eb49a21b1bd1e49b41",
+      "previousAfterPayloadDigest": "e12a3fd5c9349383dd4b74a932eae57d2c587b770a9d99b9fedaf314406d77d0",
+      "previousCanonicalAfterPromptDigest": "75c2f87109a4c01451f3fab491352579ce7e3534531cae87f6b6b9f85195ee02",
+      "previousHardFailures": [
+        "mime-ambiguity",
+        "weak-naturalness"
+      ],
+      "previousIndependentReason": "Три слова теперь валидны, взрослая находка смешнее. Но словосочетание «выпал спрятанный» неестественно и не уточняет видимое место скрытия. При жестах цилиндрическая дрожащая вещь может быть массажёром или телефоном; уже есть межигровой близкий вибрирующий предмет в рюкзаке. Нужен действительно различимый жестами взрослый предмет или поступок, а не только сокращение до трёх слов."
+    }
+  }
+]

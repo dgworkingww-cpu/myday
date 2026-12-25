@@ -1,0 +1,1721 @@
+{
+  "schemaVersion": 1,
+  "authorBaselineInventorySHA256": "a1f2a8142b77d5e50a3155ce162d31f4e3459714f76b37ed9561f1a77b5f514e",
+  "currentBaselineInventorySHA256": "493515ae38deaf10d3b70b975169c54b281e570e8f81d3fd1fed68b7d71cc6c7",
+  "beforeConstructor": 3231,
+  "afterConstructor": 3287,
+  "batches": [
+    {
+      "batch": "a",
+      "candidate": "candidate-a.json",
+      "gate": "independent-gate-a.json",
+      "accepted": "accepted-a.json",
+      "candidateCount": 24,
+      "acceptedCount": 16
+    },
+    {
+      "batch": "b",
+      "candidate": "candidate-b.json",
+      "gate": "independent-gate-b.json",
+      "accepted": "accepted-b.json",
+      "candidateCount": 24,
+      "acceptedCount": 14
+    },
+    {
+      "batch": "c",
+      "candidate": "candidate-c.json",
+      "gate": "independent-gate-c.json",
+      "accepted": "accepted-c.json",
+      "candidateCount": 21,
+      "acceptedCount": 12
+    },
+    {
+      "batch": "a-reround8",
+      "candidate": "candidate-a-reround8.json",
+      "gate": "independent-gate-a-reround8.json",
+      "accepted": "accepted-a-reround8.json",
+      "candidateCount": 8,
+      "acceptedCount": 7
+    },
+    {
+      "batch": "b-reround7",
+      "candidate": "candidate-b-reround7.json",
+      "gate": "independent-gate-b-reround7.json",
+      "accepted": "accepted-b-reround7.json",
+      "candidateCount": 7,
+      "acceptedCount": 6
+    },
+    {
+      "batch": "a23-final",
+      "candidate": "candidate-a23-final.json",
+      "gate": "independent-gate-a23-final.json",
+      "accepted": "accepted-a23-final.json",
+      "candidateCount": 1,
+      "acceptedCount": 1
+    },
+    {
+      "batch": "adult-tag-metadata7",
+      "candidate": "candidate-adult-tag-metadata7.json",
+      "gate": "independent-gate-adult-tag-metadata7.json",
+      "accepted": "accepted-adult-tag-metadata7.json",
+      "candidateCount": 7,
+      "acceptedCount": 7
+    }
+  ],
+  "files": {
+    "candidate-a.json": "4cc5dd8dc54f676f3970480b21119407d8fc7d7b8a4196fd5b0725ba976eb001",
+    "independent-gate-a.json": "f365bd1508e444b4487b532329d254ee65cc6adf121f9a3a6f3e117c8a973184",
+    "accepted-a.json": "0b4cfa7035a634ae83c939a949457fe849e30bf63d7e67d439d5336cadc880ae",
+    "candidate-b.json": "364ab1ced77c51974be9a7a868f99966d3d541c7986d366df0d8c9bc7b8e90a4",
+    "independent-gate-b.json": "44fc97a6fa2dda08a3bfdb04f0d43891ed91cea1db0a0842beaa59197e76f2e5",
+    "accepted-b.json": "d5621467e1834d7f9059e44dec77a54c25f6178228c2cab0197019f8b90c2725",
+    "candidate-c.json": "d70bb8944e49a0d37734a3d9203dbca036f3b79a0f637adec476fb6ae94a644a",
+    "independent-gate-c.json": "6ca9267e320428c22e5e6fa06931abd0730e101987881103f07aeebbcb4c27ec",
+    "accepted-c.json": "791c714bf9226800483a6d6db103dcd539e8765920fc45bf727432dab5835bc6",
+    "candidate-a-reround8.json": "2170d8d71b6b81e926f74ad12f5fef8a5600ddd75512c8ffecd453fdce738409",
+    "independent-gate-a-reround8.json": "7ae114c1d89553cee4ece50743182b5ea8582189b1143aed6aa3d468cbece1a9",
+    "accepted-a-reround8.json": "bbfbe53443031cf4908f230a734fb6abe0f933b9b4ea29c87d377140916238e0",
+    "candidate-b-reround7.json": "b70772383065204e9a958459376820f5953b3b4eea632ba5123c29795c0e1067",
+    "independent-gate-b-reround7.json": "1a101569fa4a9331a1874abcbdbbef6a72be77e2ead551c55d421bb609e43574",
+    "accepted-b-reround7.json": "6feb233b86bf5e3571f45efdb08bafe86754433b573dba380164f982f624192a",
+    "candidate-a23-final.json": "9c9ded3c8ff78ae9cb41cfcc4ceea8196b053d1cd0f62c6c484e6974b55a77ee",
+    "independent-gate-a23-final.json": "08468a7292fcb18949bca3ef81ab97aff66d83c39e79c62e092dde3b4e9d0c51",
+    "accepted-a23-final.json": "5f8d706dc0c908563ad82e4f03afb37dc7539f3b74d86426d4f836892be8b23e",
+    "candidate-adult-tag-metadata7.json": "69e010c496a47723fd34d4da2b11a8dcd97288c007082427106c81eba113bb73",
+    "independent-gate-adult-tag-metadata7.json": "186564ea7b6e961dbc5bd60d068ef2946f66702115067117d2beecbd28be0ce9",
+    "accepted-adult-tag-metadata7.json": "82ac961f9cc78c1a34206df5b33ef17ce2f81f79138932e536db65762f283cbe",
+    "pools-before.json": "5e3cae374f473f73acb8cbc039249f44ee3479bc5862bca081299f9a14fb8464",
+    "previous-priority-proof.json": "d9c1745fa1e1ba53090281079daa325203dd5c813c0d07b4c5d6c82be556fb7a"
+  },
+  "rows": [
+    {
+      "id": "constructor:v42-a-truth-jealousy-02",
+      "batch": "a",
+      "acceptedIndex": 0,
+      "proposalDigest": "0fa15d3878f4bac05549806178667c850d2c41a5de5c3c9a3a6f4c4dda9a3724",
+      "score": 9.1,
+      "after": {
+        "id": "v42-a-truth-jealousy-02",
+        "game": "truth",
+        "prompt": "Из-за чьего лайка ты однажды накрутил себя на пустом месте?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "dded9391f49791e9dd37896fa5391ae1c6c1edea8c825997956121fd69cb9268"
+    },
+    {
+      "id": "constructor:v42-a-truth-redflags-01",
+      "batch": "a",
+      "acceptedIndex": 1,
+      "proposalDigest": "85c2878d270d19bd1de7e5b811ea6a4d6fbed32f2a8a4eb2b41c029ae85c20f9",
+      "score": 8.8,
+      "after": {
+        "id": "v42-a-truth-redflags-01",
+        "game": "truth",
+        "prompt": "Какой красный флаг ты поначалу принимал за харизму?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4e076fd5d62519e9af4e6926b7ace74c5b87fd804b27fb9b4b78b7341e9bda01"
+    },
+    {
+      "id": "constructor:v42-a-truth-redflags-03",
+      "batch": "a",
+      "acceptedIndex": 2,
+      "proposalDigest": "16d1f19c90db7a5d15d6aebc0a036f22c85ba33595e480410e29097a48ffa3cd",
+      "score": 8.9,
+      "after": {
+        "id": "v42-a-truth-redflags-03",
+        "game": "truth",
+        "prompt": "Какой пункт анкеты для знакомств ты бы добавил после своего худшего свидания?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "ea06ee92288e994d7143b11e00efcfe755a186c3569a2e45700c95ecf3bc6c78"
+    },
+    {
+      "id": "constructor:v42-a-who-couples-01",
+      "batch": "a",
+      "acceptedIndex": 3,
+      "proposalDigest": "77976032e29b3af0957e37919bde5364744838e5c3d558e619285e819e2065b2",
+      "score": 9.3,
+      "after": {
+        "id": "v42-a-who-couples-01",
+        "game": "who",
+        "prompt": "Кто из нас спорит с партнёром, а потом пересылает ему мем как мирное предложение?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "fed76e5f35612d5b6a587ef9a52f9c51bcd3b3449a398034440a98c67e76c5e5"
+    },
+    {
+      "id": "constructor:v42-a-who-couples-02",
+      "batch": "a",
+      "acceptedIndex": 4,
+      "proposalDigest": "c9e614b48d755ac096d69e3c5442c707d6965b8140218f528ac8eea4f90ba0e1",
+      "score": 8.5,
+      "after": {
+        "id": "v42-a-who-couples-02",
+        "game": "who",
+        "prompt": "Кто из нас купит две пиццы, лишь бы не делиться последним куском со своим человеком?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "be971b824819d9544058fe77d220456c3f9fa98eba119b5d6b0367d82bee8ddb"
+    },
+    {
+      "id": "constructor:v42-a-who-redflags-02",
+      "batch": "a",
+      "acceptedIndex": 5,
+      "proposalDigest": "ffdeaa48e9318ecb425a943f17b93eb679d5201f306f0dbebc97ea45c0c2b7a3",
+      "score": 8.7,
+      "after": {
+        "id": "v42-a-who-redflags-02",
+        "game": "who",
+        "prompt": "Кто из нас на первом свидании услышит «ты теперь моя собственность» и начнёт торговаться?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "049e690b19aadcf98804c2529d019f5a7f09c09d4e9e28de5ab1faa0642b89fa"
+    },
+    {
+      "id": "constructor:v42-a-who-redflags-03",
+      "batch": "a",
+      "acceptedIndex": 6,
+      "proposalDigest": "299ff4bbcd70917a591c55a095134345feb9fae221f699558d1901d569694232",
+      "score": 8.7,
+      "after": {
+        "id": "v42-a-who-redflags-03",
+        "game": "who",
+        "prompt": "Кто из нас поверит, что «я не ревнивый» и 28 пропущенных звонков — совпадение?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "930d26c4d9d782cc0aabd649c2dad3f5d931ef417fd14216d1f652eeeac248db"
+    },
+    {
+      "id": "constructor:v42-a-flag-secrets-03",
+      "batch": "a",
+      "acceptedIndex": 7,
+      "proposalDigest": "48ff38ae31b96e2d95c19d34f9a6a62a90bf1586cace1426c93f20c8a16487e5",
+      "score": 9.3,
+      "after": {
+        "id": "v42-a-flag-secrets-03",
+        "game": "flag",
+        "prompt": "Говорит «я могила», но через минуту пересказывает секрет без имён.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a8e3326fbe046a0db169c6a0fccd2b114fd45a903c6d4e9383ea3df04cfc31e7"
+    },
+    {
+      "id": "constructor:v42-a-flag-exes-01",
+      "batch": "a",
+      "acceptedIndex": 8,
+      "proposalDigest": "49aff511b4296e939da9998d69d4438a2721fcbaff94536134a8a229bfc75940",
+      "score": 8.9,
+      "after": {
+        "id": "v42-a-flag-exes-01",
+        "game": "flag",
+        "prompt": "Хранит смешную фотку бывших на холодильнике: говорит, что жалко магнит.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "2cd32cd7599fe183930e295e04c1650cf98632821c158032643d4c0557f0fb81"
+    },
+    {
+      "id": "constructor:v42-a-flag-exes-02",
+      "batch": "a",
+      "acceptedIndex": 9,
+      "proposalDigest": "d2d42ff08026701b8f1260ae266e8b9b14bf3efd1ccf5e5fa87c623e51453dae",
+      "score": 9.0,
+      "after": {
+        "id": "v42-a-flag-exes-02",
+        "game": "flag",
+        "prompt": "Ведёт тебя на свидание в кафе, где официант зовёт тебя именем бывших.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "ed9233a1d06bd1f11deba11052a1f29c42971db01276276fd014f0ef65e9ac1b"
+    },
+    {
+      "id": "constructor:v42-a-flag-exes-03",
+      "batch": "a",
+      "acceptedIndex": 10,
+      "proposalDigest": "ca31783057490433ec70ad7dbc54c6e413342232a7a448d6525d173153128066",
+      "score": 8.7,
+      "after": {
+        "id": "v42-a-flag-exes-03",
+        "game": "flag",
+        "prompt": "С бывшими делит подписку на кино, но фильмы смотрят строго по отдельности.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "62f3372e1ced11261b2527ffa0cff6a8dba9bb3bc27049210932266e4c1e519f"
+    },
+    {
+      "id": "constructor:v42-a-five-couples-01",
+      "batch": "a",
+      "acceptedIndex": 11,
+      "proposalDigest": "d9b5313a6df68e845f931d0fc4b95ed3cffc1d628fb4bf621864b262449642e6",
+      "score": 8.6,
+      "after": {
+        "id": "v42-a-five-couples-01",
+        "game": "five",
+        "prompt": "Назови три повода поссориться при выборе фильма вдвоём.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "1b573f383161976fab022bc5dab5c89906c4bf102daf22cb6880fbfbdae91969"
+    },
+    {
+      "id": "constructor:v42-a-five-couples-02",
+      "batch": "a",
+      "acceptedIndex": 12,
+      "proposalDigest": "efb611dd72118b217ace0f2a48ba5d7318e02faae6a307dfc1910c6816053ce0",
+      "score": 8.6,
+      "after": {
+        "id": "v42-a-five-couples-02",
+        "game": "five",
+        "prompt": "Назови три вещи, которыми пары делятся неохотно.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "627384319a4f87772642ec3903ab62de6dc0d066927118818a7cbe48dd783351"
+    },
+    {
+      "id": "constructor:v42-a-five-couples-03",
+      "batch": "a",
+      "acceptedIndex": 13,
+      "proposalDigest": "211600df22dfa5953c27876258368428b41a9406e37318d126f90d60f9d15d6b",
+      "score": 9.1,
+      "after": {
+        "id": "v42-a-five-couples-03",
+        "game": "five",
+        "prompt": "Назови три места, где целоваться было бы неловко.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b4103de852f64e613920a7d614e2c337dcea9dc73ab80c244f54b6bc6d368408"
+    },
+    {
+      "id": "constructor:v42-a-sync-redflags-01",
+      "batch": "a",
+      "acceptedIndex": 14,
+      "proposalDigest": "365743e5b94e28d092c0eb8e413bf28a3bd24e700aee24df06c8aaad4667407b",
+      "score": 9.11,
+      "after": {
+        "id": "v42-a-sync-redflags-01",
+        "game": "sync",
+        "prompt": "Что хуже на первом свидании?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Хамит таксисту",
+          "Врёт о возрасте",
+          "Весь вечер говорит о себе"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d34fbfdad67ef90fdffba7cbe1a32899e8d2276bc0d4c00255d84e9bbae0043d"
+    },
+    {
+      "id": "constructor:v42-a-sync-redflags-03",
+      "batch": "a",
+      "acceptedIndex": 15,
+      "proposalDigest": "58d8f12d14fa39497ce0b99a43f51eca52a7dc3038952e169a079fb7653a41a3",
+      "score": 8.89,
+      "after": {
+        "id": "v42-a-sync-redflags-03",
+        "game": "sync",
+        "prompt": "Какая фраза насторожит быстрее?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Все бывшие психи",
+          "Ты без меня никто",
+          "Не дружи с ним"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "393aaa8bcdf1bdd370a91d2f91eefa27a883ffcf4c278f3fffffd6820111858e"
+    },
+    {
+      "id": "constructor:v42-b-alias-parties-01",
+      "batch": "b",
+      "acceptedIndex": 3,
+      "proposalDigest": "920511db4a9d5b51f2ea4fec6bf6a3bcd893ff5786f3af9af66c7c0eceb67742",
+      "score": 8.6,
+      "after": {
+        "id": "v42-b-alias-parties-01",
+        "game": "alias",
+        "prompt": "Пробка от шампанского",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "бутылка",
+          "открыть",
+          "хлопок"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ff297e0609d4491cfeac6aa959d6d8d7896c87b6158a7c64613b6ac68b783b6c"
+    },
+    {
+      "id": "constructor:v42-b-alias-parties-02",
+      "batch": "b",
+      "acceptedIndex": 4,
+      "proposalDigest": "3c88f6b9fbda8b3a11bb8729a30fb43321b9d16238b94abc0782256b9f9ac461",
+      "score": 8.4,
+      "after": {
+        "id": "v42-b-alias-parties-02",
+        "game": "alias",
+        "prompt": "Штрафная рюмка",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "выпить",
+          "наказание",
+          "алкоголь"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5b05350766136581cbf39a9437e2d459354b4270f6f182a8fe4169cba43e9c55"
+    },
+    {
+      "id": "constructor:v42-b-alias-parties-03",
+      "batch": "b",
+      "acceptedIndex": 5,
+      "proposalDigest": "71026c6217c296dc662d5330bcea21fdba371d92bf81ea4a0a41d6a370d1deea",
+      "score": 8.7,
+      "after": {
+        "id": "v42-b-alias-parties-03",
+        "game": "alias",
+        "prompt": "Пустой танцпол",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "танцевать",
+          "музыка",
+          "никого"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c643a919768f076e6b4571caa992159b9023fd3866d4501287d3f2de21d2d2e0"
+    },
+    {
+      "id": "constructor:v42-b-charades-reputation-02",
+      "batch": "b",
+      "acceptedIndex": 6,
+      "proposalDigest": "ad1ccf692045781c0cd8cc500c755dd9bed477dc4bc0faffbfe41bcb22391769",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-charades-reputation-02",
+        "game": "charades",
+        "prompt": "Упал на сцене",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d3e86fb11c9c1356941d7f6d1860290b463e5a06e56a004dba3e84c964a4d833"
+    },
+    {
+      "id": "constructor:v42-b-charades-reputation-03",
+      "batch": "b",
+      "acceptedIndex": 7,
+      "proposalDigest": "b9e9245193187c94f16effb767efbf54dbbbcd65b3030009c1b89105bdf2b885",
+      "score": 8.3,
+      "after": {
+        "id": "v42-b-charades-reputation-03",
+        "game": "charades",
+        "prompt": "Забыл текст выступления",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a3ef1240a9b931149c57e110eefb9bd6b580ed9565ae880347e0abe3dab99219"
+    },
+    {
+      "id": "constructor:v42-b-lie-exes-01",
+      "batch": "b",
+      "acceptedIndex": 8,
+      "proposalDigest": "926e82379e5f90f4e05c891d101bd0aa89616417c9b99787b89fb3350cabf7d4",
+      "score": 9.0,
+      "after": {
+        "id": "v42-b-lie-exes-01",
+        "game": "lie",
+        "prompt": "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "76610dbb2774e7ee874b33bf0f92893875eb33cf4aa4faef55f9ee523ee6e16c"
+    },
+    {
+      "id": "constructor:v42-b-lie-exes-02",
+      "batch": "b",
+      "acceptedIndex": 9,
+      "proposalDigest": "e35ef679161d574260347160694e64d3e0fc27d6d5c62069ae38e9b0f5a96fd2",
+      "score": 8.8,
+      "after": {
+        "id": "v42-b-lie-exes-02",
+        "game": "lie",
+        "prompt": "Две реальные причины, по которым бывшие снова написали, и одну выдумай.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ad8a6d566f645447f6a72a427021f52e19b186b750bbad2e16fab0d5d9529ca4"
+    },
+    {
+      "id": "constructor:v42-b-lie-exes-03",
+      "batch": "b",
+      "acceptedIndex": 10,
+      "proposalDigest": "355401798cf2a476766711341eb14d188bde02ce183ac9f962c9f5e4f1c5f0da",
+      "score": 8.7,
+      "after": {
+        "id": "v42-b-lie-exes-03",
+        "game": "lie",
+        "prompt": "Два места, где ты случайно встречал бывших, и одно выдуманное.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "da554b0454ecd79bae06cebe6942790c43eedd4d933fc9920d4eb5db6ca24065"
+    },
+    {
+      "id": "constructor:v42-b-story-secondhand-01",
+      "batch": "b",
+      "acceptedIndex": 11,
+      "proposalDigest": "9b87ef64a9e7643b3f3df7b2b3fce5690a5ca1fec21330f3e10d041d6ea3581d",
+      "score": 9.3,
+      "after": {
+        "id": "v42-b-story-secondhand-01",
+        "game": "story",
+        "prompt": "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "da9bdae46f79298c85cab6ee53d0d33b6ccddd7f456b0fcc4905ad8823057e78"
+    },
+    {
+      "id": "constructor:v42-b-story-secondhand-02",
+      "batch": "b",
+      "acceptedIndex": 12,
+      "proposalDigest": "e56a9a51363ed6ff279bd4eb9b400bfb56ec6ef3b44e123e11cceb1c22765f89",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-story-secondhand-02",
+        "game": "story",
+        "prompt": "Герой громко рассказал анекдот про начальника. Начальник стоял за спиной. Что дальше?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "73b852ac54c99a546dcae32301e2c46ef8765cb487e7aebae1bca3be11dfbbbc"
+    },
+    {
+      "id": "constructor:v42-b-story-secondhand-03",
+      "batch": "b",
+      "acceptedIndex": 13,
+      "proposalDigest": "95222e7915241b8655d55ca2bcfee0cefe993a8312b3c303740c2296e3748fee",
+      "score": 9.0,
+      "after": {
+        "id": "v42-b-story-secondhand-03",
+        "game": "story",
+        "prompt": "Герой выступает с тостом. Из кармана вываливается инструкция «как общаться с людьми». Как он продолжит?",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "d4352c22faf75f561c7b2d9ad2dfe3bd79ff68e98fdb3570eaf02794f193ac0e"
+    },
+    {
+      "id": "constructor:v42-c-who-jealousy-03",
+      "batch": "c",
+      "acceptedIndex": 1,
+      "proposalDigest": "a21a1e5b5fc07dcb0008241af62fb7a8a99b2f51514e940d966a8ef9a5277bf9",
+      "score": 9.1,
+      "after": {
+        "id": "v42-c-who-jealousy-03",
+        "game": "who",
+        "prompt": "Кто из нас приревнует к тренеру за комплимент технике приседа?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0e27ef93a8f3408ead80dd8dad542b8f5f7a5d5fd70d7556bce1bcec5cd945f2"
+    },
+    {
+      "id": "constructor:v42-c-flag-couples-01",
+      "batch": "c",
+      "acceptedIndex": 2,
+      "proposalDigest": "b38b920d2b83ebada328ff213ba8744ab6a49c7a59887d87921494f9464f3f81",
+      "score": 9.1,
+      "after": {
+        "id": "v42-c-flag-couples-01",
+        "game": "flag",
+        "prompt": "Договорились не смотреть сериал друг без друга, но смотрит тайком и изображает удивление.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "8588600d7a0a70a907652d1d5fb5d4869a8b9a6c1faa4b8341b8ccbdd1aa4177"
+    },
+    {
+      "id": "constructor:v42-c-flag-couples-03",
+      "batch": "c",
+      "acceptedIndex": 3,
+      "proposalDigest": "bd54ddaa6ca9dce93b6db78f953c21404223c461c9133abcbbb09016bd014c83",
+      "score": 9.4,
+      "after": {
+        "id": "v42-c-flag-couples-03",
+        "game": "flag",
+        "prompt": "В общем календаре пары ставит «поругаться» с 19:00 до 19:30.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "eea99bac6c7f794b2f402e3d723ccafc6308d2546cc6b47d3494109f3bc9d85e"
+    },
+    {
+      "id": "constructor:v42-c-five-secrets-01",
+      "batch": "c",
+      "acceptedIndex": 4,
+      "proposalDigest": "d79dbbfc1b42431765cc931204c3c7f2001440097c0f0f79acd2aec229479627",
+      "score": 9.2,
+      "after": {
+        "id": "v42-c-five-secrets-01",
+        "game": "five",
+        "prompt": "Назови три фразы, которыми спалившийся сплетник оправдывает себя.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bc9c1593bf7af3c02f00b13ff365f0e7f8aa6e9eb37fb609b9a9feef64144194"
+    },
+    {
+      "id": "constructor:v42-c-five-secrets-03",
+      "batch": "c",
+      "acceptedIndex": 5,
+      "proposalDigest": "532309586e8cd0c475e56d8a56666319146f1f90f641498d2276ffddb8bc5d35",
+      "score": 8.6,
+      "after": {
+        "id": "v42-c-five-secrets-03",
+        "game": "five",
+        "prompt": "Назови три места, где могут подслушать секрет.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "db0869535167bfaf3401b5ff9e1c3b0247791c6181dad17a6312f1ad34c9202c"
+    },
+    {
+      "id": "constructor:v42-c-sync-greenflags-01",
+      "batch": "c",
+      "acceptedIndex": 6,
+      "proposalDigest": "0a0e537a7d3244cc0bbba7b7d77be590a8635f82bb7c5d71c20d7922c31df30e",
+      "score": 9.11,
+      "after": {
+        "id": "v42-c-sync-greenflags-01",
+        "game": "sync",
+        "prompt": "Какой поступок партнёра важнее, когда ты заболел?",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Привёз лекарства",
+          "Взял на себя дела",
+          "Оставил спокойно спать"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "72287fc515f140a9fb50a1ae620fbcc6eb289c70a7e6fe2e0de5119c091e68c8"
+    },
+    {
+      "id": "constructor:v42-c-sync-greenflags-03",
+      "batch": "c",
+      "acceptedIndex": 7,
+      "proposalDigest": "a64af9e4d3538e34084b412eafce720efdf25235d14588ff4dde11b1fdf5648d",
+      "score": 8.89,
+      "after": {
+        "id": "v42-c-sync-greenflags-03",
+        "game": "sync",
+        "prompt": "Какой поступок друга ты ценишь больше?",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Спросил, как ты",
+          "Признал свою ошибку",
+          "Не выдал секрет"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bfae26efc19a1bf8c2295a9b7eba8771ff67d75de92f1f845d4ae31d9a2408c0"
+    },
+    {
+      "id": "constructor:v42-c-story-exes-01",
+      "batch": "c",
+      "acceptedIndex": 8,
+      "proposalDigest": "fc961c627619bf44576bf7d51be619212c6fc183ba477d6fb1a8681ed3882a4f",
+      "score": 9.3,
+      "after": {
+        "id": "v42-c-story-exes-01",
+        "game": "story",
+        "prompt": "Бывшие оказались соседями в самолёте. Оба притворились, что не знакомы. Что спросила стюардесса?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b44e1f916caeb3f177ad9cf863035f01e5e83cfee2c33c8d0b0dddfeb4674ffe"
+    },
+    {
+      "id": "constructor:v42-c-story-exes-02",
+      "batch": "c",
+      "acceptedIndex": 9,
+      "proposalDigest": "72fd10c1ef6c40b2517fce1d29b015f81d7ce50fa1a92d8dac386052fe60057c",
+      "score": 8.5,
+      "after": {
+        "id": "v42-c-story-exes-02",
+        "game": "story",
+        "prompt": "Бывший устроился курьером и первым заказом привёз тебе огромный букет. Что написано на открытке?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e0bff9df0829807aade07425b81d78c118ca920cb0ee4cf0bec94c4ac755f208"
+    },
+    {
+      "id": "constructor:v42-c-story-exes-03",
+      "batch": "c",
+      "acceptedIndex": 10,
+      "proposalDigest": "63dcf69261348c09f8de531d8dacc0e3860df628255483b232fe3533b0fd5943",
+      "score": 9.3,
+      "after": {
+        "id": "v42-c-story-exes-03",
+        "game": "story",
+        "prompt": "Бывшие пришли на собеседование на одну должность. Как один представит другого рекрутеру?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b14d23bd0ccdefb7917d2ae3097c9654cd20d600476e59c49360a1b1b391d05d"
+    },
+    {
+      "id": "constructor:v42-c-charades-redflags-01",
+      "batch": "c",
+      "acceptedIndex": 11,
+      "proposalDigest": "45560e1c9810dab336e5ed87a567bfa49b6404f05d4d01c8c72c519d653c9cc4",
+      "score": 8.4,
+      "after": {
+        "id": "v42-c-charades-redflags-01",
+        "game": "charades",
+        "prompt": "Подслушивает звонок",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e332652b70703a66cf877bea7a060d3cfc9e71494853df961289bb511e18621f"
+    },
+    {
+      "id": "constructor:v42-a-truth-jealousy-01",
+      "batch": "a-reround8",
+      "acceptedIndex": 0,
+      "proposalDigest": "e3f4a66c59e2c12a39ad80fced4176ed133c228bdb40d39e8cd6feb36df4b457",
+      "score": 8.8,
+      "after": {
+        "id": "v42-a-truth-jealousy-01",
+        "game": "truth",
+        "prompt": "Как ты проверил ревнивую догадку и понял, что сам всё придумал?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "24cc129770f95f1c395717ba5368b6ef7352cc6914734676ccb8858b543aedf5"
+    },
+    {
+      "id": "constructor:v42-a-truth-jealousy-03",
+      "batch": "a-reround8",
+      "acceptedIndex": 1,
+      "proposalDigest": "5a956d1cb2d4340e946532edf172e5e777236a227f18f10569c5abba811b46b6",
+      "score": 9.0,
+      "after": {
+        "id": "v42-a-truth-jealousy-03",
+        "game": "truth",
+        "prompt": "Какое сообщение ты отправил от ревности, а потом пожалел?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4df788a639ad6053e305b906ff8f2655ebe2d10cb092be71e1354f06d86ebdee"
+    },
+    {
+      "id": "constructor:v42-a-truth-redflags-02",
+      "batch": "a-reround8",
+      "acceptedIndex": 2,
+      "proposalDigest": "1c6e64a667f2c7569be3db325de05bb1ffea3683a970095b7634b5f4c61e11db",
+      "score": 8.7,
+      "after": {
+        "id": "v42-a-truth-redflags-02",
+        "game": "truth",
+        "prompt": "Какой странный запрет тебе предложили, ещё не начав встречаться?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "6c611ab2580b9fd1800430edb68bc77975ba2350b1d0a758b36c6c9e5cfcc030"
+    },
+    {
+      "id": "constructor:v42-a-who-couples-03",
+      "batch": "a-reround8",
+      "acceptedIndex": 3,
+      "proposalDigest": "0bc3db609e2bbda6175196b8769762c8455cfc1d51b93ada61eb61cda5da85a4",
+      "score": 9.2,
+      "after": {
+        "id": "v42-a-who-couples-03",
+        "game": "who",
+        "prompt": "Кто из нас подарит партнёру билет на футбол, зная, что тот терпеть его не может?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bf643347db84d67c15060effb63e834a6301a2ae8b678a7e924cc08ddaa471ae"
+    },
+    {
+      "id": "constructor:v42-a-who-redflags-01",
+      "batch": "a-reround8",
+      "acceptedIndex": 4,
+      "proposalDigest": "153fc2e87704565149a98c0203f26f649397d37f3e959c10bbfe5104f7208ae5",
+      "score": 9.5,
+      "after": {
+        "id": "v42-a-who-redflags-01",
+        "game": "who",
+        "prompt": "Кто из нас неделю не ответит, но ни одной твоей сторис не пропустит?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "891cab9fcae764eda89ea27ca0f0ead7589f5c9384a29e00bfa2a5e0a2bb985e"
+    },
+    {
+      "id": "constructor:v42-a-flag-secrets-01",
+      "batch": "a-reround8",
+      "acceptedIndex": 5,
+      "proposalDigest": "3f82f35dbe9f498d0c218ce0e319958b3e46a87f5d8d8fcb843d801e94740b7d",
+      "score": 9.2,
+      "after": {
+        "id": "v42-a-flag-secrets-01",
+        "game": "flag",
+        "prompt": "Ведёт список чужих секретов в заметках под названием «на всякий случай».",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "837c011292914b6a3404db69b88b6481faae404d523bb52c849b1cd548b5c2c9"
+    },
+    {
+      "id": "constructor:v42-a-flag-secrets-02",
+      "batch": "a-reround8",
+      "acceptedIndex": 6,
+      "proposalDigest": "e326f02f83376c92904262fbd572340f1f9f8352f0542d1856d64c311d8b8130",
+      "score": 9.0,
+      "after": {
+        "id": "v42-a-flag-secrets-02",
+        "game": "flag",
+        "prompt": "В тосте на день рождения намекает на секрет именинника, который гости знать не должны.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b481b0049bab3da1032fda1e409253b5ee1d3a8a342e45d0e4a5205b499fff1e"
+    },
+    {
+      "id": "constructor:v42-b-spy-couples-01",
+      "batch": "b-reround7",
+      "acceptedIndex": 3,
+      "proposalDigest": "3abc24c7aa1b71173659296a6f854e6baa78b561bfa9b2ddd16243b9382580eb",
+      "score": 8.89,
+      "after": {
+        "id": "v42-b-spy-couples-01",
+        "game": "spy",
+        "prompt": "ЗАГС на регистрации пары",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Жених",
+          "Невеста",
+          "Регистратор",
+          "Свидетель",
+          "Фотограф",
+          "Музыкант"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4dd49086df81d17cea9a1c9dc9d0ea927ac3051f14db534153d09135eb75a0c2"
+    },
+    {
+      "id": "constructor:v42-b-spy-couples-02",
+      "batch": "b-reround7",
+      "acceptedIndex": 4,
+      "proposalDigest": "7284abddfc1958edff1193eed59ec7ab7451e35ab5e673a88fa6afe3c7cb71bb",
+      "score": 9.11,
+      "after": {
+        "id": "v42-b-spy-couples-02",
+        "game": "spy",
+        "prompt": "Дегустация свадебного торта",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Жених",
+          "Невеста",
+          "Кондитер",
+          "Организатор свадьбы",
+          "Официант",
+          "Декоратор"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "511989ffc55a139fbb827cc0a4b14e48a63344f7c32e99ed3adb5e3b461d8f0f"
+    },
+    {
+      "id": "constructor:v42-b-spy-couples-03",
+      "batch": "b-reround7",
+      "acceptedIndex": 5,
+      "proposalDigest": "092e275a95500001acecc750f36a11c9a2a0a9ffbea53904b054f7dcbcb52047",
+      "score": 9.11,
+      "after": {
+        "id": "v42-b-spy-couples-03",
+        "game": "spy",
+        "prompt": "Репетиция первого свадебного танца",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Жених",
+          "Невеста",
+          "Хореограф",
+          "Диджей",
+          "Фотограф",
+          "Ведущий свадьбы"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ebe89b6dc6feacab26de4197c4f098ded28fc8336ac1969c38b3a1c0bd187831"
+    },
+    {
+      "id": "constructor:v42-a-sync-redflags-02",
+      "batch": "a23-final",
+      "acceptedIndex": 0,
+      "proposalDigest": "6e88a20ada7feb4fba23f6da354859489f7b000ecf096cdf9df0eb1e0308403a",
+      "score": 8.78,
+      "after": {
+        "id": "v42-a-sync-redflags-02",
+        "game": "sync",
+        "prompt": "Партнёр устроил аудит. Что насторожит сильнее?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Требует фото, что ты дома",
+          "Проверяет чеки за кофе",
+          "Требует согласовать с ним гостей на твоём дне рождения"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "4ca4c07d1214e776bb8e36957f010d14f772dc9a883b988c63e1a50c528c889f"
+    },
+    {
+      "id": "constructor:v42-b-alias-adultcheating-01",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 0,
+      "proposalDigest": "845cda49d945fc7b0ce5d47e0580a2d8b035ee97e3c07ea75f499245c22a4ad3",
+      "score": 9,
+      "after": {
+        "id": "v42-b-alias-adultcheating-01",
+        "game": "alias",
+        "prompt": "Алиби изменщика",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "forbidden": [
+          "оправдание",
+          "ложь",
+          "любовник"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "637ea0589e01d474cf3c105e000d66c83a67d1ee615ccc42d333a37ce4d3f185"
+    },
+    {
+      "id": "constructor:v42-b-alias-adultcheating-02",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 1,
+      "proposalDigest": "6566ba5e71a3c8a157d1cb0b51802e10acd2af73b68bd51d748ecb8c27274a63",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-alias-adultcheating-02",
+        "game": "alias",
+        "prompt": "Любовник в шкафу",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "forbidden": [
+          "прятаться",
+          "муж",
+          "одежда"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "36ca9f5f1f7762eff7e4075c64b9a72829e4e8a097501f65cbe47aa28f68ef8c"
+    },
+    {
+      "id": "constructor:v42-b-story-donottell-03",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 2,
+      "proposalDigest": "b82bfe796ab6615f46b42b8022c02ee910bdecdeab0568f0a94bbba74da38ac9",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-story-donottell-03",
+        "game": "story",
+        "prompt": "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4db62bc3bf402e3e2132d83846f470d57fe0557914976a7775a8c9b798fafddb"
+    },
+    {
+      "id": "constructor:v42-c-alias-donottell-02",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 3,
+      "proposalDigest": "927728674b4422cebfac642efeb6e6659fb250f8e2be24f348678a49d114d010",
+      "score": 9,
+      "after": {
+        "id": "v42-c-alias-donottell-02",
+        "game": "alias",
+        "prompt": "Чек из секс-шопа",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "forbidden": [
+          "магазин",
+          "покупка",
+          "бумажка"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d8302c0c1276322eafbc0a17224158ea07e834bc050309ce74727b259449edd3"
+    },
+    {
+      "id": "constructor:v42-b-alias-adultcheating-03",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 4,
+      "proposalDigest": "d1a2ffabcf5030129c476dff1afa075e36fb36b6e0497527ef3303a775f90a2e",
+      "score": 9.1,
+      "after": {
+        "id": "v42-b-alias-adultcheating-03",
+        "game": "alias",
+        "prompt": "Пятно помады на воротнике",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "forbidden": [
+          "губы",
+          "рубашка",
+          "след"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a150050ab2d8d35797150dfa8e6222010d9d9f044e574da04792bb31a3eac715"
+    },
+    {
+      "id": "constructor:v42-b-story-donottell-01",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 5,
+      "proposalDigest": "2ac837350631587e6cc696ee5870708e3735982fc183823cfbeddd6ab35eb7c3",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-story-donottell-01",
+        "game": "story",
+        "prompt": "В отеле администратор узнал героя по нику с сайта знакомств 18+. Какой ник он выкрикнул?",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bfbcbf5f23bed4f587a4234a25d988025e8c09afd2655fa59a32eb58d2976ac3"
+    },
+    {
+      "id": "constructor:v42-b-story-donottell-02",
+      "batch": "adult-tag-metadata7",
+      "acceptedIndex": 6,
+      "proposalDigest": "e02565b9e18750e5c662b2735223f8c9eb88e13cc57f95150a3fc34b8493ddfc",
+      "score": 9.2,
+      "after": {
+        "id": "v42-b-story-donottell-02",
+        "game": "story",
+        "prompt": "На корпоративе героя наградили за самый смешной отзыв года. Отзыв был на секс-игрушку. Что в нём?",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "79d92e6ab6501fbf8845d706c5d1d60a4ef940975b584b1e35e5a5ef93b20198"
+    }
+  ],
+  "uniqueHeld": [
+    {
+      "id": "constructor:v42-b-lie-adultcheating-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "b14234e9ed17ae2a34863fe37a46d86a24e61b0ccc6a434157feec52de7e758b",
+          "decision": "revise"
+        },
+        {
+          "batch": "b-reround7",
+          "digest": "355a9d1ee89c98dc79b7e21bf581f067e1d54452d20e5bd90f2a3d607bfd25f7",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-b-lie-adultcheating-02",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "5d03bcbebc015f5783f7583c142bfc7830e41d85ec3900d1500c614b9657be2d",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-b-lie-adultcheating-03",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "8ce1a34608006c8fa7e21515b73b82b5e639c9015116ee5fbf09edb15eaa85f1",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-b-charades-reputation-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "314c57ad545898e0b01866feadafe1cf83140f57c0b2687079ca99d6c0580f98",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-alias-donottell-01",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "131c78f4575edc92755fd880b8c63da2f4a6a0128b2bbc4d3cff51f2aeb15fc8",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-lie-midnight-01",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "dd87aa0aca504189bfe4cf437fb086753a75efaccf02fc7f19b6a22f80008af7",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-lie-midnight-02",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "34ec85fa871b77d21f10859e4a46302d2bb70c92f158f294c59ab010c3611280",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-lie-midnight-03",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "20210030cc0864ee8f273e47f9ade3bdb6708709f82e6e29c9630bef6e4ee36c",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-who-jealousy-01",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "a2f86e8738b7c33b19807a2d4740faa2f6add7d60c0b419dfa64b32c0365d10c",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-who-jealousy-02",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "632cc8add4352de57cdd1c52044e2cbc81e4ed878076624ca748bece24923479",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-flag-couples-02",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "f823a2a10e8e156d107d3c613523b83bfadb1e0379ecbf83b21650ce57ccb042",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-five-secrets-02",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "84fb963021c7c914f7c7dcfa0698223ab190f7d02e0c1cbd99c46aef67db32b4",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v42-c-sync-greenflags-02",
+      "versions": [
+        {
+          "batch": "c",
+          "digest": "24477476536071046ffed85f199a7cb64dfc6554b01f42189ec92c806c0fc5b6",
+          "decision": "revise"
+        }
+      ]
+    }
+  ],
+  "qualityMapping": "Independent protocol10 scores, legacy 5-axis mapped half-up per approved criteria; no author rating. All actual weights only exact runtime payloads."
+}

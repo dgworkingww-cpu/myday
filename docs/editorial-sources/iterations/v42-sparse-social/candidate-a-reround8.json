@@ -1,0 +1,624 @@
+[
+  {
+    "inventoryId": "constructor:v42-a-truth-jealousy-01",
+    "id": "constructor:v42-a-truth-jealousy-01",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Как ты проверил ревнивую догадку и понял, что сам всё придумал?",
+    "payloadProposal": {
+      "id": "v42-a-truth-jealousy-01",
+      "game": "truth",
+      "prompt": "Как ты проверил ревнивую догадку и понял, что сам всё придумал?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "e3f4a66c59e2c12a39ad80fced4176ed133c228bdb40d39e8cd6feb36df4b457",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific action and mistaken conclusion rather than general object of jealousy",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5607476635514018,
+        "ordinary:truth:party:ebb53eded00c75430293",
+        "В чём ты убедил компанию, а потом сам передумал?"
+      ],
+      [
+        0.5,
+        "constructor:b04-tr-004",
+        "Как ты делал умное лицо, когда вообще не понимал, о чём говорит преподаватель?"
+      ],
+      [
+        0.44642857142857145,
+        "ordinary:truth:memes:624e7fe917d9b5612c4c",
+        "Какой тикток ты хотел повторить, но вовремя одумался?"
+      ],
+      [
+        0.44642857142857145,
+        "constructor:b03-tr-008",
+        "Когда ты понял, что с человеком приятно даже молчать?"
+      ],
+      [
+        0.4375,
+        "ordinary:truth:spicy:4f849337c273afdbab5e",
+        "Какую фразу ты говорил перед сексом, а потом хотел удалить из памяти?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 1,
+      "originalPayloadDigest": "1b62fa82a8781abe34910b2e3abf635a097b47965fea78add4ccde7f1f4a37c0",
+      "independentReason": "Практически тот же ответ, что b07-tr-016 «Какая твоя нелепая ревность заставляла тебя потом смеяться над собой?» и b15-tr-023. Новый предмет ревности не создаёт новую игру; предложить конкретный эпизод с проверкой подозрения.",
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-truth-jealousy-03",
+    "id": "constructor:v42-a-truth-jealousy-03",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Какое сообщение ты отправил от ревности, а потом пожалел?",
+    "payloadProposal": {
+      "id": "v42-a-truth-jealousy-03",
+      "game": "truth",
+      "prompt": "Какое сообщение ты отправил от ревности, а потом пожалел?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "5a956d1cb2d4340e946532edf172e5e777236a227f18f10569c5abba811b46b6",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific voluntary moment, text not required verbatim",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6306306306306306,
+        "ordinary:truth:memes:625e5a9a65fea68929ae",
+        "Какой ролик ты отправил человеку без контекста и пожалел?"
+      ],
+      [
+        0.6238532110091743,
+        "ordinary:truth:holiday:cd0ffd2fcb82fd519bfc",
+        "Какое сообщение ты жалеешь, что отправил после курантов?"
+      ],
+      [
+        0.5641025641025641,
+        "constructor:b04-tr-011",
+        "Какое сообщение ты удалил бы из общего чата даже через полгода?"
+      ],
+      [
+        0.5606060606060606,
+        "constructor:b04-tr-030",
+        "Какой красный флаг на свидании ты проигнорировал ради ночёвки, а потом пожалел?"
+      ],
+      [
+        0.549618320610687,
+        "constructor:b09-tr-019",
+        "Какое фото ты отправил крашу, пытаясь быть сексуальным, и потом хотел отозвать?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 3,
+      "originalPayloadDigest": "b9e80ac5d4d28bc5f9b1d6f58f5a2a0c1f534592ab651ee4f3450ab4493797e5",
+      "independentReason": "«Как тебя смешно выдал приступ» звучит вымученно и повторяет историю нелепой ревности b07-tr-016; лучше прямо спросить о конкретной ошибке, например случайно отправленном сообщении при ревности.",
+      "hardFailures": [
+        "semantic-overlap-and-vague-wording"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-truth-redflags-02",
+    "id": "constructor:v42-a-truth-redflags-02",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Какой странный запрет тебе предложили, ещё не начав встречаться?",
+    "payloadProposal": {
+      "id": "v42-a-truth-redflags-02",
+      "game": "truth",
+      "prompt": "Какой странный запрет тебе предложили, ещё не начав встречаться?",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "1c6e64a667f2c7569be3db325de05bb1ffea3683a970095b7634b5f4c61e11db",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific controlling behavior instead of general signal",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5166666666666667,
+        "constructor:b04-tr-010",
+        "Какой родительский запрет ты сам незаметно начал соблюдать?"
+      ],
+      [
+        0.47058823529411764,
+        "constructor:b15-tr-011",
+        "Какой простой жест друга заставляет тебя мгновенно понять, что вечер удался?"
+      ],
+      [
+        0.4657534246575342,
+        "constructor:b15-tr-021",
+        "Какой самый нелепый двусмысленный комплимент тебе запомнился, если хочется рассказать?"
+      ],
+      [
+        0.4626865671641791,
+        "constructor:t15-truth-015",
+        "Какую фразу можно принять и за флирт, и за предложение вызвать сантехника?"
+      ],
+      [
+        0.45045045045045046,
+        "ordinary:truth:holiday:e8c1412ecde31172a1ea",
+        "Какой Новый год ты бы запретил друзьям вспоминать?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 5,
+      "originalPayloadDigest": "72da68baabccfd9cf58f917778d0a4dd1d5dfca3499a6c7f665b996c2af9d96f",
+      "independentReason": "Почти тот же ответ, что b09-tr-013 о фразе-красном флаге при знакомстве и b19-tr-030 о мгновенном желании уйти. Не нужен третий общий стоп-сигнал.",
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-who-couples-03",
+    "id": "constructor:v42-a-who-couples-03",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "couples"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас подарит партнёру билет на футбол, зная, что тот терпеть его не может?",
+    "payloadProposal": {
+      "id": "v42-a-who-couples-03",
+      "game": "who",
+      "prompt": "Кто из нас подарит партнёру билет на футбол, зная, что тот терпеть его не может?",
+      "topics": [
+        "couples"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "0bc3db609e2bbda6175196b8769762c8455cfc1d51b93ada61eb61cda5da85a4",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "explicit mismatch in self-serving gift",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.512,
+        "ordinary:who:party:56e474f5d85f875a3a2a",
+        "Кто покупает билеты на концерт, не посмотрев дату?"
+      ],
+      [
+        0.5072463768115942,
+        "constructor:v42-c-who-jealousy-03",
+        "Кто из нас приревнует к тренеру за комплимент технике приседа?"
+      ],
+      [
+        0.5032258064516129,
+        "constructor:b04-wh-003",
+        "Кто из нас принесёт на работу зарядку для абсолютно всех, кроме своего телефона?"
+      ],
+      [
+        0.4931506849315068,
+        "constructor:b15-wh-017",
+        "Кто из нас сможет убедить робот-пылесос, что тот работает без выходных?"
+      ],
+      [
+        0.48175182481751827,
+        "constructor:b07-wh-011",
+        "Кто из нас оставит новый год на экране телефона ещё до марта?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 9,
+      "originalPayloadDigest": "f508eb7011af7e47fb78ec8f3ea253b20eef3a468aa57634e4b8f53c7b0a6320",
+      "independentReason": "Билеты на футбол могут быть честным подарком для двух фанатов. Без указания, что футбол любит только даритель, нет смешного эгоистичного жеста; предложить такой явный контраст.",
+      "hardFailures": [
+        "punchline-not-established"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-who-redflags-01",
+    "id": "constructor:v42-a-who-redflags-01",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас неделю не ответит, но ни одной твоей сторис не пропустит?",
+    "payloadProposal": {
+      "id": "v42-a-who-redflags-01",
+      "game": "who",
+      "prompt": "Кто из нас неделю не ответит, но ни одной твоей сторис не пропустит?",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "153fc2e87704565149a98c0203f26f649397d37f3e959c10bbfe5104f7208ae5",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "clear social ghosting contrast",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5142857142857142,
+        "constructor:b15-wh-006",
+        "Кто из нас назовёт каждую кочку на дороге отдельной достопримечательностью?"
+      ],
+      [
+        0.5066666666666667,
+        "constructor:b15-wh-011",
+        "Кто из нас сможет объяснить три потерянных сообщения одной фотографией пустой кружки?"
+      ],
+      [
+        0.5039370078740157,
+        "constructor:b17-wh-028",
+        "Кто из нас назовёт интимное фото в галерее «показания счётчика»?"
+      ],
+      [
+        0.4931506849315068,
+        "constructor:b15-wh-003",
+        "Кто из нас первым заметит, что смотрит собственный старый сторис как документалку?"
+      ],
+      [
+        0.4794520547945205,
+        "constructor:b15-wh-015",
+        "Кто из нас лучше всего напишет добрый смешной комплимент вымышленному супергерою?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 10,
+      "originalPayloadDigest": "9368e3996ba027b904c23f030411e56a7a10cb9b12fffd18069f06fe8f3e82fe",
+      "independentReason": "«Назовёт ... поводом» звучит канцелярски, обычный ghosting без выраженного нового комического поворота. Переписать коротко с контрастом: неделю не отвечает, но каждую твою историю посмотрел первым.",
+      "hardFailures": [
+        "unnatural-construction"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-flag-secrets-01",
+    "id": "constructor:v42-a-flag-secrets-01",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "secrets"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Ведёт список чужих секретов в заметках под названием «на всякий случай».",
+    "payloadProposal": {
+      "id": "v42-a-flag-secrets-01",
+      "game": "flag",
+      "prompt": "Ведёт список чужих секретов в заметках под названием «на всякий случай».",
+      "topics": [
+        "secrets"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "3f82f35dbe9f498d0c218ce0e319958b3e46a87f5d8d8fcb843d801e94740b7d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "distinct behavior, literal private notes; no real collection",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.42758620689655175,
+        "constructor:b19-fl-001",
+        "Коллега в каждом письме ставит подпись «С уважением, легенда отдела». Какой флаг?"
+      ],
+      [
+        0.4186046511627907,
+        "constructor:b05-fl-020",
+        "На компьютере хранит папку с бывшими под названием «портфолио»."
+      ],
+      [
+        0.4,
+        "ordinary:flag:memes:3f342cdd068271b377ce",
+        "Ведёт общий счёт ауры, но сам назначает баллы за поступки."
+      ],
+      [
+        0.4,
+        "constructor:v42-a-flag-secrets-02",
+        "Хранит чужой секрет, но при каждом знакомстве загадочно намекает на него."
+      ],
+      [
+        0.3971631205673759,
+        "constructor:b19-fl-009",
+        "Человек ставит «спасибо» в автоподпись даже под сообщением «опять сломалось»."
+      ]
+    ],
+    "reroundOf": {
+      "index": 13,
+      "originalPayloadDigest": "d4ac35f4bd80134863092b34274af5f92c90839f8182bac0ee6e79866256bcf1",
+      "independentReason": "Та же дилемма, что более сильный #15: пересказ без имени. Здесь не ясно, была ли «история» секретом или разрешённым рассказом. Оставить #15, придумать другой способ обращения с секретом.",
+      "hardFailures": [
+        "semantic-overlap-intra-batch",
+        "secret-not-explicit"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-flag-secrets-02",
+    "id": "constructor:v42-a-flag-secrets-02",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "secrets"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "В тосте на день рождения намекает на секрет именинника, который гости знать не должны.",
+    "payloadProposal": {
+      "id": "v42-a-flag-secrets-02",
+      "game": "flag",
+      "prompt": "В тосте на день рождения намекает на секрет именинника, который гости знать не должны.",
+      "topics": [
+        "secrets"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "e326f02f83376c92904262fbd572340f1f9f8352f0542d1856d64c311d8b8130",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific private secret public event",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5063291139240507,
+        "constructor:t15-flag-007",
+        "Зовёт гостей на свой день рождения, а потом выставляет счёт за аренду стула."
+      ],
+      [
+        0.4745762711864407,
+        "constructor:b03-fl-017",
+        "Дарит другу двусмысленный сувенир на дне рождения, но забывает предупредить, что гости — родители."
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b05-fl-017",
+        "Зовёт друга на день рождения словами «приходи, там будет кому опаздывать с тобой»."
+      ],
+      [
+        0.39215686274509803,
+        "constructor:b05-fl-012",
+        "Каждый спор о деньгах начинает с теории «они что-то добавляют в скидки»."
+      ],
+      [
+        0.3841059602649007,
+        "constructor:b19-fl-036",
+        "На первом свидании диктует тебе список шуток, которые можно говорить."
+      ]
+    ],
+    "reroundOf": {
+      "index": 14,
+      "originalPayloadDigest": "9a85532befefbe8cbac8f18fda3e9af22a0eb4bdbc94c228283f84afeaa2a13f",
+      "independentReason": "При каждом знакомстве с кем и почему намекает? Нет яркого поступка, который можно быстро представить; превратить в одну конкретную встречу/тост/подпись, которую узнают только присутствующие.",
+      "hardFailures": [
+        "vague-scene"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v42-a-sync-redflags-02",
+    "id": "constructor:v42-a-sync-redflags-02",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Партнёр устроил аудит. Что насторожит сильнее?",
+    "payloadProposal": {
+      "id": "v42-a-sync-redflags-02",
+      "game": "sync",
+      "prompt": "Партнёр устроил аудит. Что насторожит сильнее?",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Требует фото, что ты дома",
+        "Проверяет чеки за кофе",
+        "Согласует список гостей без тебя"
+      ]
+    },
+    "payloadProposalDigest": "c52df534e5312f7d58e7f55f3f2723ac9aa70cd726530168ea3752f602d6398f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "three concrete everyday control scenes, no real disclosure",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4864864864864865,
+        "constructor:v42-a-sync-redflags-03",
+        "Какая фраза насторожит быстрее?"
+      ],
+      [
+        0.4731182795698925,
+        "constructor:b04-sy-009",
+        "Аэрогрильный блогер завирусился. Что снимет дальше?"
+      ],
+      [
+        0.4423076923076923,
+        "constructor:b04-sy-023",
+        "Какое послание из ночного чата утром выглядит подозрительнее?"
+      ],
+      [
+        0.44155844155844154,
+        "constructor:b05-sy-017",
+        "Что раздражает на встрече сильнее?"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:sync:smart:62c2e3866c10d4f847ce",
+        "Умный дом взбунтовался. Что бесит сильнее?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 23,
+      "originalPayloadDigest": "44171c2715af958b5770c407c7af8ba16b76cabda1fdc56b9e6981a53d8b2054",
+      "independentReason": "Варианты три стандартных пункта о контроле, звучит как анкета психолога без свежей ситуации; два пересекаются с #24. Лучше дать три конкретных неожиданных проявления контроля с различными границами.",
+      "hardFailures": [
+        "generic-relationship-checklist"
+      ]
+    }
+  }
+]

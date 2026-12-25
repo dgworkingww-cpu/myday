@@ -1,0 +1,709 @@
+[
+  {
+    "index": 10,
+    "inventoryId": "constructor:b10-au-012",
+    "id": "constructor:b10-au-012",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько забавных названий для вымышленного тура по квартире на тусовке придумаешь?",
+    "beforePayload": {
+      "id": "b10-au-012",
+      "game": "auction",
+      "prompt": "Сколько забавных названий для вымышленного тура по квартире на тусовке придумаешь?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6b4e86d8f59fce6b50a326d315f0b291883212fc360c3b8d6105ce26fbfd3468",
+    "afterPrompt": "Предметы, о которые спотыкаются ночью после тусовки",
+    "afterPayload": {
+      "id": "b10-au-012",
+      "game": "auction",
+      "prompt": "Предметы, о которые спотыкаются ночью после тусовки",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "845d3cd43608977251dd96b4527303d1619b4e9651c2858c0fc126f47729784b",
+    "afterPromptDigest": "5b4cff8a46d4d2d121a003fe363c00003751e42dacfcf6ad5b4031c213df26fb",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Различимые реальные вещи у друзей после вечеринки (кроссовки, сумка, стул), не бесконечные придуманные названия. Единственный таймер — игровой.",
+    "semanticScan": [
+      "Вещи, которые не хочется обнаружить в диване после тусовки: другое конкретное место и действие; не совпадает."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Таймер и ставки теперь честны: реальные разные предметы после тусовки (кроссовок, рюкзак, удлинитель, табурет, пустая бутылка). Быстрые варианты, шумное узнавание собственного бардака. Диванная находка это другой набор и ситуация.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 69,
+    "inventoryId": "constructor:b06-im-010",
+    "id": "constructor:b06-im-010",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Лента развлечений",
+    "beforePayload": {
+      "id": "b06-im-010",
+      "game": "imposter",
+      "prompt": "Лента развлечений",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Клип",
+        "Сторис"
+      ]
+    },
+    "beforeDigest": "4becfea3dd1e2708dac98ca3039b6ad9799d4dd0e99688d7bc8990e612ad07af",
+    "afterPrompt": "Реакции на смешной пост",
+    "afterPayload": {
+      "id": "b06-im-010",
+      "game": "imposter",
+      "prompt": "Реакции на смешной пост",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Колкий комментарий",
+        "Смешная гифка"
+      ]
+    },
+    "afterPayloadDigest": "3fa6c3161d60b6148fb1aae13a112754f7bcbc4ef143d188edf099b59e604b0f",
+    "afterPromptDigest": "41168936c70f2e95cffc3fcba9ea9c82ce69cdc35b77fe02c0f5cf4e588bc6a4",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Близкие способы реакции в соцсетях: короткая текстовая насмешка и движущаяся картинка. Общая юмористическая функция, однозначно разные форматы.",
+    "semanticScan": [
+      "Гифка / Стикер — другой формат-пара; Клип / Сторис — исходное пересечение, исключено."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.4,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Два разных способа ответить на смешной пост, достаточно общих честных подсказок (комментарии, реакция, эмоция, сообщение под постом). Точный различитель текст/движущаяся картинка. Не перевёрнутая пара «Гифка / Стикер» и не «Клип / Сторис».",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 86,
+    "inventoryId": "ordinary:phone:memes:2538edd16e455c3f447e",
+    "id": "ordinary:phone:memes:2538edd16e455c3f447e",
+    "scope": "ordinary",
+    "game": "phone",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кот с лицом судьи ставит минус ауру человеку.",
+    "beforePayload": "Кот с лицом судьи ставит минус ауру человеку.",
+    "beforeDigest": "acdef54d97fcdbc7fc68c97e8ae1db9d391b5a6fec57f8eeb0817ba5a131948f",
+    "afterPrompt": "Пчела в короне сидит на троне, человек ей кланяется.",
+    "afterPayload": "Пчела в короне сидит на троне, человек ей кланяется.",
+    "afterPayloadDigest": "64b6f9553ea9d019389c268dce18ee592b8b1e2b5e377717b440608c4f06833c",
+    "afterPromptDigest": "093e13075363edfe343cedc5d65bb5f6d1c99c4c4f14ebfd8b0aab256efe280d",
+    "sourceContext": {
+      "classification": "verified_meme_inspired_original_drawing_prompt",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.mlg.ru/ratings/research/15270/",
+      "sources": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "evidence": "Annual rating identifies TikTok bee-respect phrase; this proposed scene is original and fictional."
+        }
+      ]
+    },
+    "reason": "Вымышленная рисуемая сценка по документированному мемному мотиву уважения пчёлок. Жест поклона изображает уважение без слов или знаков ауры. Не оригинальный мем-кадр.",
+    "semanticScan": [
+      "Пчела с табличкой «уважать» стоит у огромной двери — статичный сюжет с надписью, здесь корона, трон и поклон без текста."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Уважение к пчёлам показано буквальным поклоном перед коронованной пчелой на троне: сцена без надписи, доступна для рисунка пальцем и смешно искажается цепочкой. Действующая пчела с табличкой у двери другой визуальный сюжет с текстом. Гэг оригинальный, а не утверждение о реальном кадре. Медиалогия строка109 подтверждает тренд, не требуем оригинального клипа.",
+    "sourceVerification": [
+      {
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "observed": "стр. lines79–109: рейтинг 2026, #13 тренд TikTok отношения к пчёлам; это годовой рейтинг, не неделя; сцена оригинальная."
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 91,
+    "inventoryId": "constructor:b10-ph-033",
+    "id": "constructor:b10-ph-033",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Продавец праздничного белья заклеивает коробку ёлочной наклейкой.",
+    "beforePayload": {
+      "id": "b10-ph-033",
+      "game": "phone",
+      "prompt": "Продавец праздничного белья заклеивает коробку ёлочной наклейкой.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6408d59a0ddc12591d6f1ee6d06512c3ed9215967897e899fb069a56c8660d95",
+    "afterPrompt": "Из подарка под ёлкой торчат кружевные трусы и розовые наручники.",
+    "afterPayload": {
+      "id": "b10-ph-033",
+      "game": "phone",
+      "prompt": "Из подарка под ёлкой торчат кружевные трусы и розовые наручники.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "53e4459f6b157fa390a643688456e0ae313c0398641c48d47c4887c77f2b32b6",
+    "afterPromptDigest": "18543346508a8e0f1d04fb0b464c7f2876c42591e63b2c36e88e3d3e391013a5",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три конкретных визуальных объекта, неловкий секрет взрослого новогоднего подарка, не обычная упаковка белья; никакого реального действия.",
+    "semanticScan": [
+      "Продавец праздничного белья заклеивает коробку — прежняя обычная упаковка; коробка белья рядом с букетом/наклейкой — иной гэг и содержание."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Одна чёткая визуальная завязка: подарочная коробка под ёлкой, трусы и наручники как неожиданный взрослый подарок. Рисуем предметы, не тело; цвет/кружево детали могут смешно потеряться в цепочке. Близкие действующие коробки белья не содержат наручников и раскрытого новогоднего подарка, другие гэги — прячут или продают. Не реальные действия/раздевание.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 131,
+    "inventoryId": "constructor:b19-tr-005",
+    "id": "constructor:b19-tr-005",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какой ваш внутренний прикол невозможно объяснить без схемы и трёх свидетелей?",
+    "beforePayload": {
+      "id": "b19-tr-005",
+      "game": "truth",
+      "prompt": "Какой ваш внутренний прикол невозможно объяснить без схемы и трёх свидетелей?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "7d4855bd9f7fb8d8608d693c36eedc1da65c1a29e57ecb8193481c103a7bd7e7",
+    "afterPrompt": "Когда друг помог тебе так, что стало только хуже?",
+    "afterPayload": {
+      "id": "b19-tr-005",
+      "game": "truth",
+      "prompt": "Когда друг помог тебе так, что стало только хуже?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "8681c04dcebbe2e0dcb0432880fa7f81448aa730b778d32509c7cb25be444bc3",
+    "afterPromptDigest": "1965fd5f428d1d4217d5380548ea32fccaec4a886de4d6432ead92c7743222b2",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Конкретная личная история неудачной помощи друга вместо третьей версии внутреннего мема.",
+    "semanticScan": [
+      "Какой локальный мем вашей компании невозможно объяснить чужим? и E «Какую шутку вашей компании невозможно объяснить человеку со стороны?» исключены. «В чём ты убедил компанию, а потом сам передумал?» и прочие уговоры исключены: новый вопрос о помощи с непредвиденным результатом."
+    ],
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "duplicate-concept"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Короткая личная история про друга с неудачной помощью (ремонт, совет, переписка, поездка): узнаваемый конфликт, разные смешные истории, один естественный вопрос. Нет обязательного раскрытия личного, нет совпадения с внутренней шуткой или советами на свидании.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 117,
+    "inventoryId": "svoyak:45:Звёзды и экраны:3:6528e75fbe0f19553e88",
+    "id": "svoyak:45:Звёзды и экраны:3:6528e75fbe0f19553e88",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": "Звёзды и экраны",
+    "tier": 3,
+    "beforePrompt": "Чьё лицо стало мемным эталоном в тренде на трек «ДЭФО»?",
+    "beforePayload": {
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо. Рэп и позы актёра стали объектом пародий."
+    },
+    "beforeDigest": "bb0a4981a8cfbd57858e81bc7c05bc4453bfbe86320e1fe4689b3c910a9c567f",
+    "beforeRuntimeQuestion": {
+      "prompt": "Чьё лицо стало мемным эталоном в тренде на трек «ДЭФО»?",
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо. Рэп и позы актёра стали объектом пародий.",
+      "reference": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "aliases": [
+        "уиллем дефо",
+        "виллем дефо",
+        "willem dafoe",
+        "дефо",
+        "Уиллем Дефо"
+      ]
+    },
+    "afterPrompt": "Кто сыграл Зелёного гоблина и в 2026 стал героем мемов под трек The Pak?",
+    "afterPayload": {
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо сыграл Зелёного гоблина в «Человеке-пауке» (2002). В 2026 его позы и мимику пародировали под трек The Pak."
+    },
+    "afterPayloadDigest": "640c4801a02843dda423574b31505c904c3af03eaa4945353e69123e1e392bcb",
+    "afterPromptDigest": "a77ddbe9f7c4a15f8b4548b68d16cf1e8e040a77f7aa14a6befae4120c48ec38",
+    "afterRuntimeQuestion": {
+      "prompt": "Кто сыграл Зелёного гоблина и в 2026 стал героем мемов под трек The Pak?",
+      "choices": [
+        "Роберт Паттинсон",
+        "Элайджа Вуд",
+        "Райан Гослинг",
+        "Уиллем Дефо"
+      ],
+      "correct": 3,
+      "explanation": "Уиллем Дефо сыграл Зелёного гоблина в «Человеке-пауке» (2002). В 2026 его позы и мимику пародировали под трек The Pak.",
+      "reference": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "aliases": [
+        "уиллем дефо",
+        "виллем дефо",
+        "willem dafoe",
+        "дефо",
+        "Уиллем Дефо"
+      ]
+    },
+    "sourceContext": {
+      "classification": "verified_2026_meme_with_official_movie_cast_clue_text_only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "sources": [
+        {
+          "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+          "date": "2026-07-23",
+          "evidence": "Brand Analytics Q2 report explicitly ties Defoe mimicking poses and facial expressions to The Pak track."
+        },
+        {
+          "url": "https://www.sonypictures.com/movies/spiderman",
+          "evidence": "Official Sony film page confirms Willem Dafoe portrayed Norman Osborn/Green Goblin in 2002 Spider-Man."
+        }
+      ]
+    },
+    "reason": "Removes title ДЭФО which directly leaks surname. Recognizable actor role provides a second fair clue. Same choices/correct/tier/source; no music playback or copyrighted film still.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v42-f",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "NEW future catalog only, preserve old 45 and separately integrated 46, exact local/server+Hub parity required. No runtime changes.",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.56,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Фактическая викторина: имя исполнителя не содержит фамилию ответа, узнаваемая роль — дополнительная подсказка. Brand Analytics прямо подтверждает роль The Pak и пародии Дефо; официальный Sony подтверждает Norman Osborn/Green Goblin (Willem Dafoe) в фильме 2002. Средняя сложность, исходные варианты сохранены. Юмор N/A только для фактической викторины, мем сам по себе культурный контекст, не написанная шутка. Только будущий immutable catalog, не правка 45/46.",
+    "sourceVerification": [
+      {
+        "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "observed": "lines106–107 Q2 trend and The Pak, Defoe poses and facial expressions."
+      },
+      {
+        "url": "https://www.sonypictures.com/movies/spiderman",
+        "observed": "lines20,83–95 2002 movie; Willem Dafoe Green Goblin/Norman Osborn."
+      }
+    ],
+    "reviewContext": {
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": 45,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  }
+]

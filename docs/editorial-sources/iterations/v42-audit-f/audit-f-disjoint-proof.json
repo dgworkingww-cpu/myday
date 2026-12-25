@@ -1,0 +1,112 @@
+{
+  "distinctIds": 720,
+  "distinctStableSlots": 720,
+  "distinctPromptDigests": 720,
+  "historicalCounts": {
+    "pass": 517,
+    "revise": 203
+  },
+  "exactCurrentActiveStableSlotAndDigest": {
+    "pass": 517,
+    "changed-or-inactive": 56,
+    "revise": 147
+  },
+  "audits": [
+    {
+      "sampleSha256": "9a1b863f69f35e9c034c8e812828b6a4fc8087702ea2e54199f488e1bf30fa25",
+      "reviewSha256": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 71,
+        "revise": 34
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "pass": 71,
+        "changed-or-inactive": 15,
+        "revise": 19
+      }
+    },
+    {
+      "sampleSha256": "91446f0acd245b8fe8ac8d540050f93e71a51f844aa80d6608dc80ada6115c81",
+      "reviewSha256": "639e44df06954ce617c932f958a59ee0c0a8d3e8c0c71dfc36dcd65e6eafb26c",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 78,
+        "revise": 27
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "pass": 78,
+        "changed-or-inactive": 13,
+        "revise": 14
+      }
+    },
+    {
+      "sampleSha256": "99d6156152352818a889ae29b27392772a5e69fcf31c727daac8b22e798d6296",
+      "reviewSha256": "0be348328087b95b5a966505889d244dda16aa525edac7fd4163700ee5484163",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 74,
+        "revise": 31
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "pass": 74,
+        "revise": 21,
+        "changed-or-inactive": 10
+      }
+    },
+    {
+      "sampleSha256": "ebbae50d3305f415df0c9cf5435f41bc0ad40af0616bb3510971bcdf9c513209",
+      "reviewSha256": "7e005a8b21150577437d83d069ca57802e3f8abd692cb3734d2917409207ee35",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 80,
+        "revise": 25
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "pass": 80,
+        "changed-or-inactive": 8,
+        "revise": 17
+      }
+    },
+    {
+      "sampleSha256": "d41972b31f5094397cb7463a18f1d8cd23d502839e11d9dcb0449b9263cda76b",
+      "reviewSha256": "e160c64d653fe40fac26ce802d2555dd55dfb46d096efa5afd2d35fca7c17208",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 106,
+        "revise": 44
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "pass": 106,
+        "revise": 34,
+        "changed-or-inactive": 10
+      }
+    },
+    {
+      "sampleSha256": "233e67ba0cc06ba06650b51da3e1f4152170ef10253b99aee5be8da599b0c22f",
+      "reviewSha256": "ef040f2afbd1788c9986eb98b8846dbdcaf8397e245a1790e35d748d87bad404",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "revise": 42,
+        "pass": 108
+      },
+      "exactCurrentStableSlotAndDigest": {
+        "revise": 42,
+        "pass": 108
+      }
+    }
+  ],
+  "warning": "Historical sample decisions not all currently unchanged; E/F stricter each-axis minimum vs A–D mean; exact current matched counts apply only to these sampled slots, not whole bank or activation policy. Quiz theme+tier may contain multiple exact rows; require digest membership in active slot, not arbitrary single row."
+}
