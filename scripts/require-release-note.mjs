@@ -77,6 +77,39 @@ if (frontendOnly || isolatedRoomRelease) {
   }
 }
 
+// TUSNYA is a separate Mini App, with its own in-app release feed. Do not
+// enqueue an unrelated MYDAY broadcast for an isolated TUSNYA release.
+// Keep any MYDAY app-shell, productivity backend or schema change subject
+// to the original policy. Shared Svoyak gateway changes must also carry a
+// TUSNYA runtime change, and the historical MYDAY catalogue is regression tested.
+const tusnyaNote = /^docs\/releases\/tusnya-\d{4}-\d{2}-\d{2}-[a-z0-9-]+-notice\.md$/;
+const tusnyaRuntime = file => file.startsWith("frontend-next/src/games/")
+  || file.startsWith("frontend-next/public/tusnya/")
+  || file.startsWith("supabase/functions/tusnya-party/")
+  || file.startsWith("supabase/functions/tusnya-hub/");
+const tusnyaRelated = file => tusnyaRuntime(file)
+  || file.startsWith("supabase/functions/myday-svoyak/")
+  || file.startsWith("frontend-next/tests/")
+  || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
+    "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs"].includes(file)
+  || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
+  || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
+  || /^tests\/test_tusnya_/.test(file)
+  || file === "scripts/require-release-note.mjs";
+const isIsolatedTusnya = changed.some(tusnyaRuntime) && changed.every(tusnyaRelated);
+if (isIsolatedTusnya) {
+  const newFiles = execFileSync("git", ["diff", "--name-only", "--diff-filter=A", base, head, "--", "docs/releases"], { encoding: "utf8" })
+    .split(/\r?\n/).filter(Boolean);
+  const notices = newFiles.filter(file => tusnyaNote.test(file));
+  if (notices.length === 1) {
+    const note = fs.readFileSync(notices[0], "utf8").trim();
+    if (/^# .+\r?\n/.test(note) && note.split(/\r?\n/).some(line => /^- .{10,}/.test(line)) && note.length <= 1350) {
+      console.log("User-facing TUSNYA release notes found; no MYDAY broadcast is queued.");
+      process.exit(0);
+    }
+  }
+}
+
 const addedMigrations = execFileSync("git", ["diff", "--name-only", "--diff-filter=A", base, head, "--", "supabase/migrations/*.sql"], { encoding: "utf8" })
   .split(/\r?\n/).filter(Boolean);
 const releaseInsert = /insert\s+into\s+public\.myday_release_updates\s*\(\s*release_id\s*,\s*title\s*,\s*message\s*\)\s*values\s*\(\s*'[^']+'\s*,\s*'((?:''|[^'])*)'\s*,\s*'((?:''|[^'])*)'/is;

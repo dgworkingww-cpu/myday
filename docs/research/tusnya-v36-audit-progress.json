@@ -1,0 +1,406 @@
+{
+  "status": "staged; no user-visible V36 release claim",
+  "catalog": 44,
+  "totalActiveSelectorRows": 6018,
+  "protocol10NewApprovals": 70,
+  "priorAuditsHistorical": {
+    "V35totalNewReview": 475,
+    "next315": {
+      "pass": 159,
+      "revise": 155,
+      "retire": 1
+    }
+  },
+  "games": [
+    {
+      "id": "flag",
+      "name": "Красный флаг",
+      "activeSelectorRows": 326,
+      "uniqueNormalizedPrompts": 326,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 2,
+      "constructorTopics": 54,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 33
+    },
+    {
+      "id": "sync",
+      "name": "На одной волне",
+      "activeSelectorRows": 274,
+      "uniqueNormalizedPrompts": 274,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 2,
+      "constructorTopics": 55,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 3
+    },
+    {
+      "id": "identity",
+      "name": "Кто я?",
+      "activeSelectorRows": 193,
+      "uniqueNormalizedPrompts": 191,
+      "mechanicExactRepeatExcess": 2,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 0,
+      "constructorTopics": 49,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 0
+    },
+    {
+      "id": "spy",
+      "name": "Шпион",
+      "activeSelectorRows": 247,
+      "uniqueNormalizedPrompts": 246,
+      "mechanicExactRepeatExcess": 1,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 3,
+      "constructorTopics": 49,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": {
+        "scenes": 5,
+        "roles": 50,
+        "cues": 15
+      },
+      "readabilityLeadsNotVerdicts": 0
+    },
+    {
+      "id": "charades",
+      "name": "Крокодил",
+      "activeSelectorRows": 373,
+      "uniqueNormalizedPrompts": 373,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 4,
+      "constructorTopics": 52,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 0
+    },
+    {
+      "id": "who",
+      "name": "Кто из нас?",
+      "activeSelectorRows": 451,
+      "uniqueNormalizedPrompts": 451,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 5,
+      "constructorTopics": 57,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 51
+    },
+    {
+      "id": "truth",
+      "name": "Правда или действие",
+      "activeSelectorRows": 694,
+      "uniqueNormalizedPrompts": 694,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 5,
+      "constructorTopics": 56,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 87
+    },
+    {
+      "id": "five",
+      "name": "Пять секунд",
+      "activeSelectorRows": 256,
+      "uniqueNormalizedPrompts": 256,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 2,
+      "approvedRewritesThisCandidate": 2,
+      "constructorTopics": 50,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 7
+    },
+    {
+      "id": "alias",
+      "name": "Скажи иначе",
+      "activeSelectorRows": 241,
+      "uniqueNormalizedPrompts": 236,
+      "mechanicExactRepeatExcess": 5,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 0,
+      "constructorTopics": 49,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 0
+    },
+    {
+      "id": "never",
+      "name": "Я никогда не",
+      "activeSelectorRows": 357,
+      "uniqueNormalizedPrompts": 357,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 4,
+      "constructorTopics": 56,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 32
+    },
+    {
+      "id": "lie",
+      "name": "Две правды, одна ложь",
+      "activeSelectorRows": 212,
+      "uniqueNormalizedPrompts": 212,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 1,
+      "approvedRewritesThisCandidate": 5,
+      "constructorTopics": 52,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 11
+    },
+    {
+      "id": "imposter",
+      "name": "Самозванец",
+      "activeSelectorRows": 169,
+      "uniqueNormalizedPrompts": 169,
+      "mechanicExactRepeatExcess": 2,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 0,
+      "constructorTopics": 52,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 0
+    },
+    {
+      "id": "phone",
+      "name": "Испорченный телефон",
+      "activeSelectorRows": 267,
+      "uniqueNormalizedPrompts": 267,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 2,
+      "constructorTopics": 52,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 8
+    },
+    {
+      "id": "wrong",
+      "name": "Ответь неправильно",
+      "activeSelectorRows": 155,
+      "uniqueNormalizedPrompts": 155,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 0,
+      "constructorTopics": 47,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 11
+    },
+    {
+      "id": "svoyak",
+      "name": "Свояк",
+      "activeSelectorRows": 958,
+      "uniqueNormalizedPrompts": 958,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 7,
+      "approvedRewritesThisCandidate": 14,
+      "constructorTopics": 0,
+      "quizThemes": 166,
+      "mediaPaths": {
+        "image": 322,
+        "video": 106,
+        "audio": 59,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 86
+    },
+    {
+      "id": "auction",
+      "name": "Аукцион",
+      "activeSelectorRows": 192,
+      "uniqueNormalizedPrompts": 192,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 0,
+      "constructorTopics": 50,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 27
+    },
+    {
+      "id": "court",
+      "name": "Суд компании",
+      "activeSelectorRows": 197,
+      "uniqueNormalizedPrompts": 197,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 9,
+      "constructorTopics": 51,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 2
+    },
+    {
+      "id": "caption",
+      "name": "Мем-баттл",
+      "activeSelectorRows": 76,
+      "uniqueNormalizedPrompts": 76,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 1,
+      "constructorTopics": 0,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 30,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 1
+    },
+    {
+      "id": "ranking",
+      "name": "Угадай рейтинг",
+      "activeSelectorRows": 189,
+      "uniqueNormalizedPrompts": 189,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 3,
+      "constructorTopics": 53,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 19
+    },
+    {
+      "id": "story",
+      "name": "Что было дальше?",
+      "activeSelectorRows": 191,
+      "uniqueNormalizedPrompts": 191,
+      "mechanicExactRepeatExcess": 0,
+      "nearDuplicateLeadsNotVerified": 0,
+      "approvedRewritesThisCandidate": 9,
+      "constructorTopics": 48,
+      "quizThemes": 0,
+      "mediaPaths": {
+        "image": 0,
+        "video": 0,
+        "audio": 0,
+        "other": 0
+      },
+      "roleMode": null,
+      "readabilityLeadsNotVerdicts": 8
+    }
+  ],
+  "topics": {
+    "actualPresent": 57,
+    "minimum50Global": 45,
+    "minimum100Global": 28
+  },
+  "note": "Prompt counts are normalized textual keys within actual active selectors, not semantic uniqueness proof; near duplicates are review leads. Media file paths are not unique meme events. No artificial growth in this candidate; Spy photo modes counted separately. V2 ledger70 approvals only; historic 7-axis scores do not count as V2."
+}

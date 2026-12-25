@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "iteration": "social50-constructor",
+  "checkedOn": "2026-12-24",
+  "sourcePolicy": "All eight local rows are original party situations, no factual trend claims or assets. Other five independent approvals remain in frozen gate but are explicitly not integrated: separate versioned parity required. No online/quiz/caption change.",
+  "linked": {
+    "gate13.json": {
+      "path": "gate13.json",
+      "sha256": "8a2934f09108437a9f04d0415f741dcb1eefb1850a1a4000b4e74fb10749d796"
+    },
+    "candidate20.json": {
+      "path": "candidate20.json",
+      "sha256": "32bcae4b69ce7b874d60764f5e356ee79ee7bf82fecd35c07b9bae51aac11618"
+    },
+    "runtime8.json": {
+      "path": "runtime8.json",
+      "sha256": "cf267e1fdcdbea57005366d8af4a6b672d84828c6fd54aa4f3c6376e2097e637"
+    },
+    "selectorTest": {
+      "path": "frontend-next/tests/editorial-v50.test.mjs",
+      "sha256": "b8c1ef844138d0849bfde57cf6cadbf71a42cef3d842192b494a1d2b5c341559"
+    }
+  },
+  "rows": [
+    {
+      "inventoryId": "constructor:b09-li-027",
+      "runtimePromptDigest": "5c9b20b8f5434a5a269bf8b065d34fe4244b0dd35c1cde78069faab263f6a6bc",
+      "beforeDigest": "edb3186befbdd6da524a239c8dfad673aecca7a2fadb80daa0c3c52f4f77d56e",
+      "afterDigest": "5c9b20b8f5434a5a269bf8b065d34fe4244b0dd35c1cde78069faab263f6a6bc",
+      "game": "lie",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b16-st-029",
+      "runtimePromptDigest": "5af2db2ef9ac50df2a4fb61fcac99049527238df4bad6d3c7aa82cc7967b12a5",
+      "beforeDigest": "3860eb0be02bf0f56177c6d848e8c17cc3e855dde1cf65890108ca9dc95f42cf",
+      "afterDigest": "5af2db2ef9ac50df2a4fb61fcac99049527238df4bad6d3c7aa82cc7967b12a5",
+      "game": "story",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b05-ch-035",
+      "runtimePromptDigest": "7ac55f46032f350c5878de9deeaed9bcf0a9497ba7fe7e9e4838f065e549d0f6",
+      "beforeDigest": "a866ccf0d3d754e0c0cba88b632dd62a94597328ae6265ac17efdfa02a51d893",
+      "afterDigest": "7ac55f46032f350c5878de9deeaed9bcf0a9497ba7fe7e9e4838f065e549d0f6",
+      "game": "charades",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "afterDark"
+      ],
+      "adult": true,
+      "score": 8.65,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b06-ra-007",
+      "runtimePromptDigest": "2c661db30b2787782b9f2412e65e0d26879162a84a9e0a2a2ac72f91153d9d17",
+      "beforeDigest": "10342d7cfb35bf0717af95797734054647a9c9a6bd4925e3001d8fc79bc7a193",
+      "afterDigest": "2c661db30b2787782b9f2412e65e0d26879162a84a9e0a2a2ac72f91153d9d17",
+      "game": "ranking",
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "adult": false,
+      "score": 8.5,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b08-fl-015",
+      "runtimePromptDigest": "6fbb97c60b54ec35fb2479f555488c29cde35bfb90bf1f98a2d34b2cbb91ad23",
+      "beforeDigest": "6a539201e54c0aca1dc2afbdc10ecf1367dc17d9c0931de9b3b01f03387d505f",
+      "afterDigest": "6fbb97c60b54ec35fb2479f555488c29cde35bfb90bf1f98a2d34b2cbb91ad23",
+      "game": "flag",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b16-co-004",
+      "runtimePromptDigest": "55ee855322b5ea324bbb21a9ffcf47c9afca63e13a3b75ef3a3be6f1b751307b",
+      "beforeDigest": "db43bfb7f215934ecd9c8a9e1610e148b42e17b3f0147b35bbf8e5f67fe22739",
+      "afterDigest": "55ee855322b5ea324bbb21a9ffcf47c9afca63e13a3b75ef3a3be6f1b751307b",
+      "game": "court",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "adult": false,
+      "score": 8.95,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b12-co-021",
+      "runtimePromptDigest": "311d1b53a213c582c586f149ce95775dd89160474192445f2b57b088a7b36ed7",
+      "beforeDigest": "ff600218e55101600b788f4aff16a67f8e1efeec1d7f6f1d80806532acbe6ab8",
+      "afterDigest": "311d1b53a213c582c586f149ce95775dd89160474192445f2b57b088a7b36ed7",
+      "game": "court",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "score": 8.85,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    },
+    {
+      "inventoryId": "constructor:b03-fi-005",
+      "runtimePromptDigest": "f0036495af13d4962ff0ada6ea21ae8c0a20bd604e11dc85d8bd8b5f945c8591",
+      "beforeDigest": "042c5f71133b7f302b12c4c035de31bde9f27c0534beddaf44a29215e931a90f",
+      "afterDigest": "f0036495af13d4962ff0ada6ea21ae8c0a20bd604e11dc85d8bd8b5f945c8591",
+      "game": "five",
+      "topics": [
+        "couples",
+        "greenFlags"
+      ],
+      "adult": false,
+      "score": 8.55,
+      "sourceStatus": "no-factual-claim",
+      "mediaRights": "none_claimed",
+      "disposition": "integrated_exact"
+    }
+  ],
+  "notIntegrated": [
+    {
+      "id": "svoyak:42:Геймеры 2026: CS, Fortnite и инди:3:f3e16f5102705a6893b9",
+      "scope": "quiz",
+      "disposition": "approved_not_integrated",
+      "reason": "Requires exact new catalog revision local+server, same tier/theme, old boards untouched, explicit sources.",
+      "afterDigest": "000d975dc6692718a91b59b6fd3f53a422c3dfd3520e58582e28070cbf528b53"
+    },
+    {
+      "id": "ordinary:spy:memes:35eb8fd697c134d2bd70",
+      "scope": "ordinary",
+      "disposition": "approved_not_integrated",
+      "reason": "Ordinary local stock; if online equivalent exists require explicit new pinned bank parity review.",
+      "afterDigest": "7796cd057759fc5b1b2ffa3ab72bb495b90b4473baa259d59749de8d55d5e993"
+    },
+    {
+      "id": "caption:caption-photo-v21-mayonnaise:smart",
+      "scope": "caption",
+      "disposition": "approved_not_integrated",
+      "reason": "Same actual image/scene; approved prompt only in new local+online compatible revision, do not claim original meme.",
+      "afterDigest": "3a5c5238f97421c6629a7b627e7693d915c909018c98021633e0c738f86845cd"
+    },
+    {
+      "id": "svoyak:42:Рождество в кино пошло не так:3:06b6a6ea99ec9b370eb2",
+      "scope": "quiz",
+      "disposition": "approved_not_integrated",
+      "reason": "Requires exact new catalog revision local+server, same tier/theme, old boards untouched, explicit sources.",
+      "afterDigest": "5c026191afa97c1ff8f4c343addc337697531b34ee93964e9e9152d90d7635de"
+    },
+    {
+      "id": "ordinary:who:memes:5df8ab97d2d8b803f82a",
+      "scope": "ordinary",
+      "disposition": "approved_not_integrated",
+      "reason": "Ordinary local stock; if online equivalent exists require explicit new pinned bank parity review.",
+      "afterDigest": "398ce931a02af1e1b0d97019c1201dfe3d52993586d619609173bed1bf0cb54a"
+    }
+  ],
+  "inventoryHash": "a211ec756a4172a363f749c34697e1857072bc22c1084a1c82ebcead7320c07e",
+  "oldCrossOverlap": [
+    "alias|бенгальский огонь",
+    "alias|караоке",
+    "alias|любовный треугольник",
+    "alias|презерватив",
+    "alias|хлопушка",
+    "identity|плаксик",
+    "identity|черемша",
+    "imposter|апельсин | мандарин",
+    "imposter|бекрумс | пустой тц",
+    "spy|елочный базар"
+  ],
+  "counts": {
+    "integrated": 8,
+    "approvedNotIntegrated": 5,
+    "newMedia": 0,
+    "onlineChanges": 0
+  }
+}

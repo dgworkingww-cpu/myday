@@ -1,0 +1,1455 @@
+[
+  {
+    "id": "constructor:b15-tr-007",
+    "inventoryId": "constructor:b15-tr-007",
+    "sampleIndex": 4,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "adult": false,
+    "scoreBefore": 5.65,
+    "beforePrompt": "Если бы твой неудачный режим сна объявили древней цивилизацией, как бы она погибла?",
+    "afterPrompt": "Какой твой провал заслуживает траурной таблички «Здесь похоронена моя уверенность»?",
+    "beforePayload": {
+      "id": "b15-tr-007",
+      "game": "truth",
+      "prompt": "Если бы твой неудачный режим сна объявили древней цивилизацией, как бы она погибла?",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b15-tr-007",
+      "game": "truth",
+      "prompt": "Какой твой провал заслуживает траурной таблички «Здесь похоронена моя уверенность»?",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "c7a822ed81d626df0bcd7b0c1d19ee7571ef42e6f3b53cd646039587e1ad994b",
+    "sourceEvidence": [],
+    "reason": "Чёрная комедия самоиронии и реальная личная история вместо искусственной цивилизации.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b07-da-026",
+    "inventoryId": "constructor:b07-da-026",
+    "sampleIndex": 7,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "scoreBefore": 7.2,
+    "beforePrompt": "Объяви начало романтического ужина голосом контролёра на железной дороге.",
+    "afterPrompt": "Сыграй экскурсовода, который показывает самое провальное свидание как место преступления против флирта.",
+    "beforePayload": {
+      "id": "b07-da-026",
+      "game": "dare",
+      "prompt": "Объяви начало романтического ужина голосом контролёра на железной дороге.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b07-da-026",
+      "game": "dare",
+      "prompt": "Сыграй экскурсовода, который показывает самое провальное свидание как место преступления против флирта.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ba8e9b43d6e9ffd0788ed48b96f53d3e098c9193dc01c62ae68d9d246580eb07",
+    "sourceEvidence": [],
+    "reason": "Взрослое свидание, играем репликами, не требуется контакт.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b19-ne-026",
+    "inventoryId": "constructor:b19-ne-026",
+    "sampleIndex": 12,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "adult": true,
+    "scoreBefore": 5.9,
+    "beforePrompt": "Я никогда не прятал безобидный романтический сюрприз так хорошо, что забыл место.",
+    "afterPrompt": "Я никогда не убирал из постели чужую вещь перед приходом нового партнёра.",
+    "beforePayload": {
+      "id": "b19-ne-026",
+      "game": "never",
+      "prompt": "Я никогда не прятал безобидный романтический сюрприз так хорошо, что забыл место.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayload": {
+      "id": "b19-ne-026",
+      "game": "never",
+      "prompt": "Я никогда не убирал из постели чужую вещь перед приходом нового партнёра.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "8fdcdbc46764db5c500d6f4934ea38a1a4ebc3a14c62d088bf6327e1d9d3a2e6",
+    "sourceEvidence": [],
+    "reason": "Интимный секрет, конкретное неловкое признание, добровольно; не требуется показывать личное.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:t15-lie-009",
+    "inventoryId": "constructor:t15-lie-009",
+    "sampleIndex": 17,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "doNotTell",
+      "uncensored"
+    ],
+    "adult": true,
+    "scoreBefore": 6.7,
+    "beforePrompt": "Три пошлых названия вымышленного ночного кафе; одно якобы существует.",
+    "afterPrompt": "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён.",
+    "beforePayload": {
+      "id": "t15-lie-009",
+      "game": "lie",
+      "prompt": "Три пошлых названия вымышленного ночного кафе; одно якобы существует.",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "t15-lie-009",
+      "game": "lie",
+      "prompt": "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён.",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "40021b9c8d05cf296e57f118411d1678599a4802b1015d458025e1af3700e78e",
+    "sourceEvidence": [],
+    "reason": "Две правды и ложь, взрослая тема, участник вправе пропустить, без графики.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:t15-lie-004",
+    "inventoryId": "constructor:t15-lie-004",
+    "sampleIndex": 19,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "scoreBefore": 7.6,
+    "beforePrompt": "Три истории, как я якобы перепутал чужую машину со своей.",
+    "afterPrompt": "Два реальных случая, когда ты опозорился из-за машины, и один придуманный.",
+    "beforePayload": {
+      "id": "t15-lie-004",
+      "game": "lie",
+      "prompt": "Три истории, как я якобы перепутал чужую машину со своей.",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "t15-lie-004",
+      "game": "lie",
+      "prompt": "Два реальных случая, когда ты опозорился из-за машины, и один придуманный.",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "e9342d5430103da86e93d01626243e9f738ae7bc5c3ba63b0245b4a7d0aef68e",
+    "sourceEvidence": [],
+    "reason": "Две настоящие истории и ложь, автомобильный кринж без опасных заданий.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b05-wh-023",
+    "inventoryId": "constructor:b05-wh-023",
+    "sampleIndex": 22,
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags",
+      "whoAmong"
+    ],
+    "adult": true,
+    "scoreBefore": 5.05,
+    "beforePrompt": "Кто из нас пошутит, что проиграл соревнование за внимание подушки с принтом?",
+    "afterPrompt": "Кто из нас спросит пароль от телефона на первом свидании и назовёт это заботой?",
+    "beforePayload": {
+      "id": "b05-wh-023",
+      "game": "who",
+      "prompt": "Кто из нас пошутит, что проиграл соревнование за внимание подушки с принтом?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b05-wh-023",
+      "game": "who",
+      "prompt": "Кто из нас спросит пароль от телефона на первом свидании и назовёт это заботой?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8a6df5c87442cf26d79ddce4fac88adace923f13c54042b1ac95b2c087f8cb30",
+    "sourceEvidence": [],
+    "reason": "Узнаваемая ревность и красный флаг, голосование за друга.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b15-wh-011",
+    "inventoryId": "constructor:b15-wh-011",
+    "sampleIndex": 23,
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "topics": [
+      "whoAmong",
+      "chats",
+      "stupid"
+    ],
+    "adult": false,
+    "scoreBefore": 5.3,
+    "beforePrompt": "Кто из нас сможет объяснить три потерянных сообщения одной фотографией пустой кружки?",
+    "afterPrompt": "Кто из нас напишет «Удалю через секунду» в общий чат вместо лички?",
+    "beforePayload": {
+      "id": "b15-wh-011",
+      "game": "who",
+      "prompt": "Кто из нас сможет объяснить три потерянных сообщения одной фотографией пустой кружки?",
+      "topics": [
+        "whoAmong",
+        "chats",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b15-wh-011",
+      "game": "who",
+      "prompt": "Кто из нас напишет «Удалю через секунду» в общий чат вместо лички?",
+      "topics": [
+        "whoAmong",
+        "chats",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "9153f4a34a6cf7aa1f5685b06ca81bf162a78bf24158409861ea2bbc5f096cc3",
+    "sourceEvidence": [],
+    "reason": "Конкретный чатовый фейл, легко выбрать человека.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b04-ch-020",
+    "inventoryId": "constructor:b04-ch-020",
+    "sampleIndex": 32,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "adult": true,
+    "scoreBefore": 7.75,
+    "beforePrompt": "Продавец секс-шопа",
+    "afterPrompt": "Распаковать вибратор",
+    "beforePayload": {
+      "id": "b04-ch-020",
+      "game": "charades",
+      "prompt": "Продавец секс-шопа",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b04-ch-020",
+      "game": "charades",
+      "prompt": "Распаковать вибратор",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "48670040ba0f077b6a62bdb83e8400eb9d1e0bdf0fcec2d6eff483c1ae2786dd",
+    "sourceEvidence": [],
+    "reason": "Два слова, открыть воображаемую коробку, включить предмет и показать вибрацию; без контакта.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b12-ch-007",
+    "inventoryId": "constructor:b12-ch-007",
+    "sampleIndex": 33,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "chats",
+      "stupid"
+    ],
+    "adult": false,
+    "scoreBefore": 6.4,
+    "beforePrompt": "Разбитый экран",
+    "afterPrompt": "Печатать носом",
+    "beforePayload": {
+      "id": "b12-ch-007",
+      "game": "charades",
+      "prompt": "Разбитый экран",
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b12-ch-007",
+      "game": "charades",
+      "prompt": "Печатать носом",
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "0c0add7f1348dd066bdfabf05192402666445b55f2ed4e4be775e67edcace550",
+    "sourceEvidence": [],
+    "reason": "Два слова, чатовая нелепость однозначно показывается.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b18-al-016",
+    "inventoryId": "constructor:b18-al-016",
+    "sampleIndex": 38,
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "chats",
+      "humor"
+    ],
+    "adult": false,
+    "scoreBefore": 6.3,
+    "beforePrompt": "Чат поддержки",
+    "afterPrompt": "Битва с ботом",
+    "beforePayload": {
+      "id": "b18-al-016",
+      "game": "alias",
+      "prompt": "Чат поддержки",
+      "topics": [
+        "chats",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "Помощь",
+        "Сообщение",
+        "Оператор"
+      ]
+    },
+    "afterPayload": {
+      "id": "b18-al-016",
+      "game": "alias",
+      "prompt": "Битва с ботом",
+      "topics": [
+        "chats",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "поддержка",
+        "чат",
+        "оператор"
+      ]
+    },
+    "beforeDigest": "232e0f0205acfa5d652556b5e15bcb085976bacf493381836c35e9e90c55f11d",
+    "sourceEvidence": [],
+    "reason": "Понятный конфликт автоматической поддержки, полезные запретные слова.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b18-sp-014",
+    "inventoryId": "constructor:b18-sp-014",
+    "sampleIndex": 43,
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "reputation",
+      "opinion"
+    ],
+    "adult": false,
+    "scoreBefore": 5.4,
+    "beforePrompt": "Печатня именных дипломов",
+    "afterPrompt": "Церемония вручения антипремии",
+    "beforePayload": {
+      "id": "b18-sp-014",
+      "game": "spy",
+      "prompt": "Печатня именных дипломов",
+      "topics": [
+        "reputation",
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Печатник",
+        "Верстальщик",
+        "Заказчик",
+        "Корректор",
+        "Упаковщик",
+        "Кассир"
+      ]
+    },
+    "afterPayload": {
+      "id": "b18-sp-014",
+      "game": "spy",
+      "prompt": "Церемония вручения антипремии",
+      "topics": [
+        "reputation",
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Ведущий",
+        "Номинант",
+        "Журналист",
+        "Член жюри",
+        "Зритель",
+        "Организатор"
+      ]
+    },
+    "beforeDigest": "46eab07234759215177ecbac0245f49b53f0bd20a09849570b37e07b7c338e44",
+    "sourceEvidence": [],
+    "reason": "Репутационное неловкое мероприятие, шесть естественных ролей.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b16-sp-004",
+    "inventoryId": "constructor:b16-sp-004",
+    "sampleIndex": 44,
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "adult": false,
+    "scoreBefore": 7.7,
+    "beforePrompt": "Университетская лаборатория роботов",
+    "afterPrompt": "Защита диплома без презентации",
+    "beforePayload": {
+      "id": "b16-sp-004",
+      "game": "spy",
+      "prompt": "Университетская лаборатория роботов",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Инженер",
+        "Студент",
+        "Преподаватель",
+        "Лаборант",
+        "Техник",
+        "Программист"
+      ]
+    },
+    "afterPayload": {
+      "id": "b16-sp-004",
+      "game": "spy",
+      "prompt": "Защита диплома без презентации",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Дипломник",
+        "Председатель комиссии",
+        "Научрук",
+        "Секретарь",
+        "Одногруппник",
+        "Техник"
+      ]
+    },
+    "beforeDigest": "05658532d3c95a6b45231aca3a9405ebfe485189b23a80825ce68f2aaf50389f",
+    "sourceEvidence": [],
+    "reason": "Узнаваемый студенческий кринж, роли реально отличаются.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b05-sy-038",
+    "inventoryId": "constructor:b05-sy-038",
+    "sampleIndex": 52,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "adultCrush"
+    ],
+    "adult": true,
+    "scoreBefore": 6.3,
+    "beforePrompt": "Что смешнее опрокинуть, пытаясь выглядеть эффектно?",
+    "afterPrompt": "На свидании при тебе зачитали старый подкат. Что хуже?",
+    "beforePayload": {
+      "id": "b05-sy-038",
+      "game": "sync",
+      "prompt": "Что смешнее опрокинуть, пытаясь выглядеть эффектно?",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Свечку",
+        "Пустую тарелку",
+        "Подставку для меню"
+      ]
+    },
+    "afterPayload": {
+      "id": "b05-sy-038",
+      "game": "sync",
+      "prompt": "На свидании при тебе зачитали старый подкат. Что хуже?",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Это твой подкат",
+        "Его прислал бывший",
+        "Оказалось, это цитата мамы"
+      ]
+    },
+    "beforeDigest": "5478a57f52bb9d6def9319b16a73e2d25899e3a2026e24afb3f9b3026111eb17",
+    "sourceEvidence": [],
+    "reason": "Ситуация провального свидания, три сопоставимых неловких реакции.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b15-sy-015",
+    "inventoryId": "constructor:b15-sy-015",
+    "sampleIndex": 53,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "flirting",
+      "secretCrush"
+    ],
+    "adult": false,
+    "scoreBefore": 7.1,
+    "beforePrompt": "Какое небольшое приглашение самое ненавязчивое?",
+    "afterPrompt": "Как ненавязчиво намекнуть, что друг тебе нравится?",
+    "beforePayload": {
+      "id": "b15-sy-015",
+      "game": "sync",
+      "prompt": "Какое небольшое приглашение самое ненавязчивое?",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Прогуляться",
+        "Выпить кофе",
+        "Выбрать кино вместе"
+      ]
+    },
+    "afterPayload": {
+      "id": "b15-sy-015",
+      "game": "sync",
+      "prompt": "Как ненавязчиво намекнуть, что друг тебе нравится?",
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "choices": [
+        "Запомнить любимый кофе",
+        "Скинуть мем про свидание",
+        "Позвать вдвоём выбирать подарок"
+      ]
+    },
+    "beforeDigest": "88a8ef98a4f7da6d739dd5644f6b6e0f685ab81319b42608f1c522629d21a37e",
+    "sourceEvidence": [],
+    "reason": "Тайная симпатия и флирт, не требуется действовать в реальности.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b10-id-035",
+    "inventoryId": "constructor:b10-id-035",
+    "sampleIndex": 57,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "adult": true,
+    "scoreBefore": 5.75,
+    "beforePrompt": "Комик с двусмысленными каламбурами",
+    "afterPrompt": "Продавец эротических костюмов",
+    "beforePayload": {
+      "id": "b10-id-035",
+      "game": "identity",
+      "prompt": "Комик с двусмысленными каламбурами",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b10-id-035",
+      "game": "identity",
+      "prompt": "Продавец эротических костюмов",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "4f5e300be5daba3b631c076f192332197bfb10320824edc5485f0dda70cf8c69",
+    "sourceEvidence": [],
+    "reason": "Роль узнаваема по вопросам о магазине и одежде, взрослый контекст без графики.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b11-id-009",
+    "inventoryId": "constructor:b11-id-009",
+    "sampleIndex": 58,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "cringe"
+    ],
+    "adult": false,
+    "scoreBefore": 6.65,
+    "beforePrompt": "Фотограф с кольцевой лампой",
+    "afterPrompt": "Блогер с купленными лайками",
+    "beforePayload": {
+      "id": "b11-id-009",
+      "game": "identity",
+      "prompt": "Фотограф с кольцевой лампой",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b11-id-009",
+      "game": "identity",
+      "prompt": "Блогер с купленными лайками",
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "3bb488a8df48454c81c745f0eb43a25943b41fe9b7a55dd925a460ed435f79f8",
+    "sourceEvidence": [],
+    "reason": "Узнаваемый социальный кринж и специфические подсказки для угадывания.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b17-ph-016",
+    "inventoryId": "constructor:b17-ph-016",
+    "sampleIndex": 68,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "chats",
+      "humor"
+    ],
+    "adult": false,
+    "scoreBefore": 7.05,
+    "beforePrompt": "Сова пишет письмо на длинном чеке.",
+    "afterPrompt": "Кот печатает лапой в семейном чате",
+    "beforePayload": {
+      "id": "b17-ph-016",
+      "game": "phone",
+      "prompt": "Сова пишет письмо на длинном чеке.",
+      "topics": [
+        "chats",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b17-ph-016",
+      "game": "phone",
+      "prompt": "Кот печатает лапой в семейном чате",
+      "topics": [
+        "chats",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "cf7ddec961973209baf847bc5d2d46e68f7174e3b5a546aa08ca669f686db0c2",
+    "sourceEvidence": [],
+    "reason": "Видимые элементы: кот, телефон, группа сообщений; вместо случайного письма.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b10-ph-003",
+    "inventoryId": "constructor:b10-ph-003",
+    "sampleIndex": 69,
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "scoreBefore": 6.6,
+    "beforePrompt": "Автомобиль прикрывает глаза двумя ковриками.",
+    "afterPrompt": "Машина на автомойке под зонтом",
+    "beforePayload": {
+      "id": "b10-ph-003",
+      "game": "phone",
+      "prompt": "Автомобиль прикрывает глаза двумя ковриками.",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b10-ph-003",
+      "game": "phone",
+      "prompt": "Машина на автомойке под зонтом",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "4942f7f7dc4e499c86001782e953487c4939d27623a14e30016a8a2225f62aec",
+    "sourceEvidence": [],
+    "reason": "Три ясных визуальных объекта и простой абсурд.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b11-wr-017",
+    "inventoryId": "constructor:b11-wr-017",
+    "sampleIndex": 73,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "nonsense",
+      "absurd"
+    ],
+    "adult": false,
+    "scoreBefore": 4.9,
+    "beforePrompt": "Каким животным считается крокодил: рептилией или птицей?",
+    "afterPrompt": "Чем расчёсывают волосы у лысого парикмахера?",
+    "beforePayload": {
+      "id": "b11-wr-017",
+      "game": "wrong",
+      "prompt": "Каким животным считается крокодил: рептилией или птицей?",
+      "topics": [
+        "nonsense",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Рептилией"
+    },
+    "afterPayload": {
+      "id": "b11-wr-017",
+      "game": "wrong",
+      "prompt": "Чем расчёсывают волосы у лысого парикмахера?",
+      "topics": [
+        "nonsense",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Расчёской"
+    },
+    "beforeDigest": "af7be906d4bba1391039c7ee075d9f28888c9d11372903425cc29c13b5d89081",
+    "sourceEvidence": [],
+    "reason": "Открытый мгновенный правильный ответ, абсурдный контекст, нет подсказанной неправильной реакции.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b10-wr-012",
+    "inventoryId": "constructor:b10-wr-012",
+    "sampleIndex": 74,
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "adult": false,
+    "scoreBefore": 6.75,
+    "beforePrompt": "В чём обычно держат напиток на тусовке: стакане или дырявом тапке?",
+    "afterPrompt": "Что держит человек, который произносит тост стоя на стуле?",
+    "beforePayload": {
+      "id": "b10-wr-012",
+      "game": "wrong",
+      "prompt": "В чём обычно держат напиток на тусовке: стакане или дырявом тапке?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "В стакане"
+    },
+    "afterPayload": {
+      "id": "b10-wr-012",
+      "game": "wrong",
+      "prompt": "Что держит человек, который произносит тост стоя на стуле?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Стакан, бокал, рюмку"
+    },
+    "beforeDigest": "c64cbe7777397764de285b53da657f8aca93b20cab34c417ec065f9685dc6dfd",
+    "sourceEvidence": [],
+    "reason": "Открытый нормальный рефлекс, смешной контекст тусовки, без готовой неправильной альтернативы.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  }
+]

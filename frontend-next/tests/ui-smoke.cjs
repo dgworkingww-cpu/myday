@@ -749,9 +749,13 @@ async function waitForServer(child) {
     await page.locator(".studio-select select").selectOption("dark");
     await page.getByText("Темы: случайные",{exact:true}).click();
     await page.getByRole("button",{name:"Выбрать всё",exact:true}).click();
-    const sports=page.getByRole("button",{name:"Спорт",exact:true});
-    await sports.click();
-    if(await sports.getAttribute("aria-pressed")!=="false")throw Error("Sports filter did not disable");
+    // Curated party topics no longer contain the old general-bank Sports category.
+    const topics=page.getByRole("group",{name:"Какие темы включить"});
+    const darkHumor=topics.getByRole("button",{name:"Чёрный юмор",exact:true});
+    if(await darkHumor.getAttribute("aria-pressed")!=="true")throw Error("Select all did not select the curated topic");
+    const selectedCount=await topics.locator('button[aria-pressed="true"]').count();
+    await darkHumor.click();
+    if(await darkHumor.getAttribute("aria-pressed")!=="false" || await topics.locator('button[aria-pressed="true"]').count()!==selectedCount-1)throw Error("Dark humor topic did not disable");
     await page.getByText("Дополнительные правила",{exact:true}).click();
     await page.getByRole("checkbox",{name:/Снимать баллы/}).uncheck();
     if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Studio settings overflow at 320px");
@@ -764,20 +768,26 @@ async function waitForServer(child) {
     await page.getByRole("button",{name:"К «Свояку»",exact:true}).click();
     await page.getByRole("button",{name:"Играть",exact:true}).click();
     await page.getByRole("checkbox",{name:"Вопросы на время"}).uncheck();
-    await page.getByRole("button",{name:"Открыть табло"}).click();
+    // Fix the seed only while launching the legacy MyDay board; restore randomness afterwards.
+    await page.evaluate(()=>{window.__mydaySmokeRandom=Math.random;Math.random=()=>123/4294967296;});
+    try {
+      await page.getByRole("button",{name:"Открыть табло"}).click();
+    } finally {
+      await page.evaluate(()=>{Math.random=window.__mydaySmokeRandom;delete window.__mydaySmokeRandom;});
+    }
     await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
     if(await page.locator(".game-values button").count()!==30)throw Error("Game board does not have 30 cells");
     if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Game board overflows at 320px");
-    await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков",exact:true}).click();
-    await page.getByRole("button",{name:"Рататуй",exact:true}).click();
+    await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков",exact:true}).click();
+    await page.getByRole("button",{name:"DeLorean",exact:true}).click();
     await page.getByText("Верно · +100",{exact:true}).waitFor();
     await page.getByRole("button",{name:"К табло",exact:true}).click();
-    if(!await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Played cell can be replayed");
+    if(!await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Played cell can be replayed");
     await page.locator('[data-prism-tab="today"]').click();
     await gamesTab.click();
     await page.getByRole("button",{name:"Продолжить",exact:true}).click();
     await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
-    if(!await page.getByRole("button",{name:"Кино в пиктограммах, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Game progress was not restored");
+    if(!await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Game progress was not restored");
     if(cloudActions.filter(a=>a==="save").length!==savesBeforeGame)throw Error("Game changed the profile");
 
     if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));

@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=memes35";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=simpler36";
 export const TUSNYA_NEWS = {
- version: "Мемы без подмен · 35",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/bf7acc882af3ea8041f76c2fb221215fe22b7fe6/frontend-next/public/tusnya/news/memes-v35.jpg",
- caption: "🔥 ТУСНЯ 35 — МЕМЫ БЕЗ ПОДМЕН\n\n• В «Свояке» случайные фотки больше не выдаются за мемы: перенесли 25 фотозаданий в подходящие темы. Добавили 10 новых вопросов и два проверенных видеозадания, 971 активный вопрос.\n• В Мем-баттле отдельно настоящие оригиналы и свои подписи. Первый оригинал — вирусный кадр NASA, без выдуманной картинки.\n• В «Пяти секундах» необязательный аудиоблиц с авторским исполнением 6–7; в «Свояке» фото загружается до отсчёта, а сломанный файл можно пропустить.\n• Новые совместимые онлайн-комнаты «Свояка» используют актуальную базу. В пяти других онлайн-играх заменены 20 слабых вопросов.\n• В «Крокодиле» и «Скажи иначе» показанная карточка не повторяется после завершения хода. Редактура всех 20 игр продолжается.\n\nПопробуйте обновлённые темы и оцените карточки после ответа."
+ version: "Проще и веселее · 36",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/08ea4f8a9be558d65fb3444fcc35652c4bb3b7aa/frontend-next/public/tusnya/news/simpler-v36.jpg",
+ caption: "🔥 ТУСНЯ 36 — ПРОЩЕ И ВЕСЕЛЕЕ\n\n• Вопросы теперь короче и понятнее с первого раза: упрощены 29 карточек обычных игр и 12 вопросов Свояка. Номиналы и правильные ответы сохранены.\n• В «Шпионе» новый отдельный режим «Фотолокации»: 5 настоящих фотографий, 50 ролей и подсказки по видимым деталям. Шпион изображение не видит.\n• В новой версии онлайн-каталога актуальные вопросы, старые комнаты продолжают игру по прежним правилам.\n• Продолжаем редактуру всех 20 игр: смотрим на понятность, юмор и реакцию компании, а не количество ради количества.\n\nСоберите друзей, попробуйте короткие вопросы и оцените карточки!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
