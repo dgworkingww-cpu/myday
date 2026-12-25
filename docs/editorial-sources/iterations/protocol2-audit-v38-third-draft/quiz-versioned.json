@@ -1,0 +1,114 @@
+[
+  {
+    "index": 80,
+    "inventoryId": "svoyak:44:Каникулы 2026: что вы искали?:1:d1090f704382cd26bcbc",
+    "id": "svoyak:44:Каникулы 2026: что вы искали?:1:d1090f704382cd26bcbc",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": [],
+    "adult": false,
+    "theme": "Каникулы 2026: что вы искали?",
+    "tier": 1,
+    "beforePrompt": "По отчёту Яндекса за январь 2026 какой предмет для машин покупали в 2,8 раза чаще?",
+    "beforePayload": {
+      "choices": [
+        "Ароматизаторы",
+        "Щётки и скребки",
+        "Зарядки для телефона",
+        "Автоковрики"
+      ],
+      "correct": 1,
+      "explanation": "Яндекс Маркет сравнил продажи каникул 2026 с тем же периодом прошлого года."
+    },
+    "beforeDigest": "0e474910d95821e4a2d1ff8e782fab983f3457af3263f8a082c04e8ce734c1df",
+    "afterPrompt": "Что водители стали чаще покупать после январских снегопадов 2026?",
+    "afterPayload": {
+      "choices": [
+        "Ароматизаторы",
+        "Щётки и скребки",
+        "Зарядки для телефона",
+        "Автоковрики"
+      ],
+      "correct": 1,
+      "explanation": "Яндекс Маркет сравнил продажи каникул 2026 с тем же периодом прошлого года."
+    },
+    "afterPayloadDigest": "7f31b3c01fb9f77fbc434eafbeb3a281e1b6373c057f865462c0b89a8e435be5",
+    "afterPromptDigest": "79300a550ab7d64232a8c8cd50cb21b44a1e8fffe445590182ca5fd83fcf1f61",
+    "sourceContext": {
+      "classification": "verified_objective_fact_not_current_meme",
+      "claimsCurrentMeme": false,
+      "source": "https://yandex.ru/company/news/16-01-2026-01",
+      "date": "2026-01-16",
+      "evidence": "Yandex official report: lines32–36 snowfalls and car brushes/scrapers; lines21 permits animating digital tree ornaments. Same primary source, no clip/audio."
+    },
+    "reason": "Retain exact answer, same original Yandex 16 Jan report; give weather deduction clue rather than arbitrary multiplier.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obscure-low-tier"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only"
+  },
+  {
+    "index": 83,
+    "inventoryId": "svoyak:44:Каникулы 2026: что вы искали?:4:a860847901effe8e1beb",
+    "id": "svoyak:44:Каникулы 2026: что вы искали?:4:a860847901effe8e1beb",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": [],
+    "adult": false,
+    "theme": "Каникулы 2026: что вы искали?",
+    "tier": 4,
+    "beforePrompt": "На цифровую ёлку Яндекса за каникулы повесили примерно сколько игрушек?",
+    "beforePayload": {
+      "choices": [
+        "195 тыс.",
+        "1,95 млн",
+        "19,5 млн",
+        "195 млн"
+      ],
+      "correct": 2,
+      "explanation": "По отчёту от 16 января 2026 было размещено 19,5 млн виртуальных украшений."
+    },
+    "beforeDigest": "9f4c2ef7b610597bc6f68935e6659d88e9c6f2a1a59492f2fcf9b0f8eb59366a",
+    "afterPrompt": "Что ИИ Яндекса делал с игрушками на онлайн-ёлке в каникулы 2026?",
+    "afterPayload": {
+      "choices": [
+        "Оживлял их",
+        "Озвучивал их",
+        "Делал из них открытки",
+        "Создавал подарочные коды"
+      ],
+      "correct": 0,
+      "explanation": "В отчёте Яндекса за январские каникулы сказано, что пользователи могли оживлять и фото, и украшения цифровой ёлки."
+    },
+    "afterPayloadDigest": "f25f050c1aa8647a74c7e125d83121d913250c1b0639a6b015b6a347dd82e984",
+    "afterPromptDigest": "e4e1802513cc2246824ff924111d82fa6601cc8f6856244105810589b5833c12",
+    "sourceContext": {
+      "classification": "verified_objective_fact_not_current_meme",
+      "claimsCurrentMeme": false,
+      "source": "https://yandex.ru/company/news/16-01-2026-01",
+      "date": "2026-01-16",
+      "evidence": "Yandex official report: lines32–36 snowfalls and car brushes/scrapers; lines21 permits animating digital tree ornaments. Same primary source, no clip/audio."
+    },
+    "reason": "Replace arbitrary numeric items with source-backed concrete feature in same theme/tier. Same source, qualitatively different answer flagged for independent tier review.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only"
+  }
+]
