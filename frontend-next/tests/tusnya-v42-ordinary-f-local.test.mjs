@@ -1,3 +1,4 @@
+import {partyEnginePreimageSHA} from './party-bank-history-preimage.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,6 +26,6 @@ test('F two exact safe ordinary replacements, strict mood and Mix, independent s
 test('F local ordinary change never alters backend bank/controller closure or pinned consent',()=>{
  const K=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v47-k-ordinary/ledger.json",import.meta.url)));const I=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v45-ordinary-i/ledger.json",import.meta.url)));
  const G=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v43-ordinary-g/ledger.json",import.meta.url)));
- for(const [path,hash] of Object.entries(ledger.backendClosureHashes).filter(([p])=>p.startsWith('supabase/functions/tusnya-party/')||p.endsWith('/tusnya-hub/phone-engine.ts'))){if(path===G.engineVersionTransition.path){assert.equal(hash,G.engineVersionTransition.before);assert.equal(G.engineVersionTransition.after,I.engineVersionTransition.before);assert.equal(I.engineVersionTransition.after,K.engineVersionTransition.before);assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),K.engineVersionTransition.after,path);}else assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),hash,path);}
+ for(const [path,hash] of Object.entries(ledger.backendClosureHashes).filter(([p])=>p.startsWith('supabase/functions/tusnya-party/')||p.endsWith('/tusnya-hub/phone-engine.ts'))){if(path===G.engineVersionTransition.path){assert.equal(hash,G.engineVersionTransition.before);assert.equal(G.engineVersionTransition.after,I.engineVersionTransition.before);assert.equal(I.engineVersionTransition.after,K.engineVersionTransition.before);assert.equal(partyEnginePreimageSHA(readFileSync(new URL('../../'+path,import.meta.url))),K.engineVersionTransition.after,path);}else assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),hash,path);}
  assert.equal(ledger.actualInventory.before,6125);assert.equal(ledger.actualInventory.after,6125);assert.equal(ledger.actualInventory.removed.length,2);assert.equal(ledger.actualInventory.added.length,2);assert.equal(ledger.actualInventory.commonChanged,0);
 });

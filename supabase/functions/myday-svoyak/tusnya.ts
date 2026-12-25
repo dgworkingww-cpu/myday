@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=company48";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=scale49";
 export const TUSNYA_NEWS = {
- version: "Больше заданий для компании · 48",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/c8f9eb7f6cabb0ae9b4221ac6003a48d79cb2ddd/frontend-next/public/tusnya/news/company-v48.jpg",
- caption: "🔥 ТУСНЯ 48 — БОЛЬШЕ ЗАДАНИЙ ДЛЯ КОМПАНИИ\n\n• 43 новых коротких задания для 19 локальных игровых механик, из них 5 для добровольного взрослого режима.\n• Пополнены 24 редкие тематические подборки, 23 из них теперь содержат не меньше трёх заданий при проверенных настройках. Старые вопросы не дублировались.\n• Исправлена замена своих аудио и видео в локальной викторине: повреждённый новый файл больше не удалит уже работающий. Личные файлы остаются на устройстве.\n\nСобирай компанию и выбирай новые темы!"
+ version: "Запас для новых игр · 49",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/fb33114afec7037d8a632c09c349bf3da2d805b8/frontend-next/public/tusnya/news/scale-v49.jpg",
+ caption: "🔥 ТУСНЯ 49 — ЗАПАС ДЛЯ НОВЫХ ИГР\n\n• Серверный пакет общих комнат уменьшен с 4,94 до 3,16 МБ, примерно на 36%. Это даёт запас для новых вопросов и функций.\n• Содержимое всех 18 исторических наборов сохранено в точности. Прежние игровые комнаты и правила не изменились.\n• Проверены новые и старые клиенты, включая игры с нескольких телефонов. Вопросы в этой версии не добавлялись и не удалялись.\n\nПродолжаем развивать ТУСНЮ!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
