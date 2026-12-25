@@ -1,0 +1,1776 @@
+{
+  "baseInventorySHA256": "04e75eeab12048414bb61e6072766c1195be3b398b45b877a93765389e9a0f9f",
+  "beforeConstructor": 3459,
+  "afterConstructor": 3501,
+  "batches": [
+    {
+      "batch": "first",
+      "candidate": "candidate-first.json",
+      "gate": "independent-gate-first.json",
+      "accepted": "accepted-first.json",
+      "candidateCount": 48,
+      "gateCount": 24,
+      "acceptedCount": 19
+    },
+    {
+      "batch": "second",
+      "candidate": "candidate-second.json",
+      "gate": "independent-gate-second.json",
+      "accepted": "accepted-second.json",
+      "candidateCount": 48,
+      "gateCount": 24,
+      "acceptedCount": 12
+    },
+    {
+      "batch": "reround",
+      "candidate": "candidate-reround.json",
+      "gate": "independent-gate-reround.json",
+      "accepted": "accepted-reround.json",
+      "candidateCount": 13,
+      "gateCount": 13,
+      "acceptedCount": 11
+    }
+  ],
+  "rows": [
+    {
+      "id": "constructor:v50-growth-a-alias-jealousy-01",
+      "batch": "first",
+      "acceptedIndex": 0,
+      "proposalDigest": "27909a993f6217f7f6975f6ef19beb2cdc368891babd0448c3681169c0cd2be6",
+      "score": 8.444444444444445,
+      "after": {
+        "id": "v50-growth-a-alias-jealousy-01",
+        "game": "alias",
+        "prompt": "Соперник в любви",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Ревность",
+          "Конкурент",
+          "Пара"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "56ea9051f62493053701b4d4c43d1588a41a641ccbc7a152ac72db196d180960",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-jealousy-02",
+      "batch": "first",
+      "acceptedIndex": 1,
+      "proposalDigest": "e63b2493544e802f1763798823cb5752cecbc7088fe70354f1a513292f24740a",
+      "score": 8.666666666666666,
+      "after": {
+        "id": "v50-growth-a-alias-jealousy-02",
+        "game": "alias",
+        "prompt": "Подозрение в измене",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Ревность",
+          "Проверять",
+          "Партнёр"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4085d74856127e60b77781ab8e80172d1310798f6a75fc499f43aa6beb0fdebc",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-reputation-02",
+      "batch": "first",
+      "acceptedIndex": 2,
+      "proposalDigest": "ae71b93f2d3eb0566718fd6ca48674fe5129bdd753b902302440f67158fbe619",
+      "score": 8.666666666666666,
+      "after": {
+        "id": "v50-growth-a-alias-reputation-02",
+        "game": "alias",
+        "prompt": "Позорный слух",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Сплетня",
+          "Стыд",
+          "Рассказывать"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "76ba83430efa39693b9fe8fed45d2da4785b7344861d5cc8283f926f6d667a43",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-exes-01",
+      "batch": "first",
+      "acceptedIndex": 3,
+      "proposalDigest": "e38fdb79e330c67b96c7ba884d00811381c6bec996d3776e64cb554bf16da894",
+      "score": 8.444444444444445,
+      "after": {
+        "id": "v50-growth-a-imposter-exes-01",
+        "game": "imposter",
+        "prompt": "Память о бывших",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Фото с бывшим",
+          "Подарок от бывшего"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0fc8b0a0cefbe86c5ba0b80dcdb7a8b0e43fe0cd23e78cb8a17a4882dec2f79a",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-exes-02",
+      "batch": "first",
+      "acceptedIndex": 4,
+      "proposalDigest": "91f744a0bf00c54ee038b0b4dfb271ed6c31a7524fa1d38337eb8c96eb724a7c",
+      "score": 9.11111111111111,
+      "after": {
+        "id": "v50-growth-a-imposter-exes-02",
+        "game": "imposter",
+        "prompt": "Разрыв контакта",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Блокировка бывшего",
+          "Отписка от бывшего"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "37f0b155eab663fa465f7a8f0a1fff4f54c1b6417ca969065eefacf0f953d857",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-friendship-01",
+      "batch": "first",
+      "acceptedIndex": 5,
+      "proposalDigest": "46364802c865619f269b3dba30e2714951fb8140be2ae0d858a4af175ad9f5da",
+      "score": 8.555555555555555,
+      "after": {
+        "id": "v50-growth-a-imposter-friendship-01",
+        "game": "imposter",
+        "prompt": "Где познакомились",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "pair": [
+          "Друг детства",
+          "Друг с работы"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b5c56a1eebd6ab753d2e03fc0b5c451f79247f825c3792610c75a08cdbd63021",
+      "poolBefore": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-friendship-02",
+      "batch": "first",
+      "acceptedIndex": 6,
+      "proposalDigest": "1c62b11192b5d54f09f8a54876b5d3617b577d2aba2a1a175deda088818d9b0d",
+      "score": 8.555555555555555,
+      "after": {
+        "id": "v50-growth-a-imposter-friendship-02",
+        "game": "imposter",
+        "prompt": "Помощь другу",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Одолжить другу",
+          "Подарить другу"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "74e0e0dc411cdcf0375f6cdaf7a421d168e3f7d8d36b709e768b92366f431674",
+      "poolBefore": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-opinion-02",
+      "batch": "first",
+      "acceptedIndex": 7,
+      "proposalDigest": "d4bb0a8adf0426fb5e90e00200492e48fe22c2419dded4481c60b3309a2cd05f",
+      "score": 8.444444444444445,
+      "after": {
+        "id": "v50-growth-a-imposter-opinion-02",
+        "game": "imposter",
+        "prompt": "Мнение о творчестве",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "pair": [
+          "Кинокритик",
+          "Музыкальный критик"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "875e149a587a1ed05cec69fd69b11785f26da06b705122e458679bbd40589bf4",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-cheating-01",
+      "batch": "first",
+      "acceptedIndex": 8,
+      "proposalDigest": "bad15b77862b343121773749d0dbb877ea416c812b04147d466bf1b6a23b3e01",
+      "score": 9.0,
+      "after": {
+        "id": "v50-growth-a-sync-cheating-01",
+        "game": "sync",
+        "prompt": "Партнёр признался в поцелуе с другим. Что важнее выяснить?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Когда это было",
+          "Чего он хочет дальше",
+          "Знал ли другой об отношениях"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5b8bccbb291405b5ecea1323917b6b082b655435ee5ac26b30682cb462a14ead",
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-cheating-02",
+      "batch": "first",
+      "acceptedIndex": 9,
+      "proposalDigest": "ee92a16ebe92029a10bd368fd4f5761c9fca0c84b56caf4faaee5914f91e8a39",
+      "score": 9.0,
+      "after": {
+        "id": "v50-growth-a-sync-cheating-02",
+        "game": "sync",
+        "prompt": "Подруга узнала об измене из чужого сторис. Что ей сейчас нужнее?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Близкий человек рядом",
+          "Время побыть одной",
+          "Разговор с партнёром"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9ae60742bebe46063ec3242f688332476c3649e495d6d4eb81c8a846ac57754f",
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-ethics-01",
+      "batch": "first",
+      "acceptedIndex": 10,
+      "proposalDigest": "184f02cac472361c61718969941960f7c33cb6777351c431bc1a2db4196ff99d",
+      "score": 8.88888888888889,
+      "after": {
+        "id": "v50-growth-a-sync-ethics-01",
+        "game": "sync",
+        "prompt": "Друг соврал партнёру о сексуальном опыте. О чём с ним поговорить?",
+        "topics": [
+          "adult",
+          "ethics"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "choices": [
+          "Про честность",
+          "Про личные границы",
+          "Про страх осуждения"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4d283f43db15657422e0574a078801b4911cd49053e32211359203f8ffde750f",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-ethics-02",
+      "batch": "first",
+      "acceptedIndex": 11,
+      "proposalDigest": "e2c3548b456d3a9808b5c7acc80932bd2a2b18cdca02d523c37c1b48c2b24f51",
+      "score": 9.11111111111111,
+      "after": {
+        "id": "v50-growth-a-sync-ethics-02",
+        "game": "sync",
+        "prompt": "На взрослой вечеринке знакомый хвастается чужими нюдсами. Что сделаешь первым?",
+        "topics": [
+          "adult",
+          "ethics"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "choices": [
+          "Остановлю показ",
+          "Попрошу удалить фото",
+          "Предупрежу человека на фото"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "555d760d19363d351b5f8330147535c988b520883c791d017f675f4e7baa4307",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-chats-01",
+      "batch": "first",
+      "acceptedIndex": 12,
+      "proposalDigest": "675bf32e08fc803ff5ca72fb414e43db84211eb62b321e18d12bea3a188e751b",
+      "score": 9.0,
+      "after": {
+        "id": "v50-growth-a-lie-chats-01",
+        "game": "lie",
+        "prompt": "Две реальные причины, по которым ты выходил из группового чата, и одна выдуманная.",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "203e45bf350e1d9928801d15d7902d82a59a22c2c568e21899e913b564aa0427",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-chats-02",
+      "batch": "first",
+      "acceptedIndex": 13,
+      "proposalDigest": "d7ef1e5e5e94e84c5e8b252c76178460c8f486d050d5cd073e2b1645eb81fbd2",
+      "score": 9.1,
+      "after": {
+        "id": "v50-growth-a-lie-chats-02",
+        "game": "lie",
+        "prompt": "Два случая, когда ты отправил не тот стикер, и один выдуманный.",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d9b66001df7951f6a8b53462999871784816ca113b08f392593e61869fc74db8",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-love-02",
+      "batch": "first",
+      "acceptedIndex": 14,
+      "proposalDigest": "e6e06f4a18a6c8a60cf0e181edc140039b1e61e5a957576b1077231f4512a652",
+      "score": 8.555555555555555,
+      "after": {
+        "id": "v50-growth-a-lie-love-02",
+        "game": "lie",
+        "prompt": "Два признания в любви, которые помнишь из кино, и одно выдуманное.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "838d37b4a8bcf9a33f0d8d3a6d83b64ab9fd97e56a02deb01db3266c75ec2a2d",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-opinion-01",
+      "batch": "first",
+      "acceptedIndex": 15,
+      "proposalDigest": "f76f55c96cb192e24e5d181e945739d58d21240746010285bf5a3ee826b3fb40",
+      "score": 9.11111111111111,
+      "after": {
+        "id": "v50-growth-a-lie-opinion-01",
+        "game": "lie",
+        "prompt": "Две вещи, которые ты сначала считал модными, а потом передумал, и одна выдуманная.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2febbd837a394a6833f7587b2c8ca0a8fd9c0017dc44ed9975f1a47d71e14c4b",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-opinion-02",
+      "batch": "first",
+      "acceptedIndex": 16,
+      "proposalDigest": "202db0e357f512bcefee5fc75ed4234917f11f96f08ad6481b929caa141c6988",
+      "score": 8.777777777777779,
+      "after": {
+        "id": "v50-growth-a-lie-opinion-02",
+        "game": "lie",
+        "prompt": "Два блюда, которые все хвалили, а тебе не понравились, и одно выдуманное.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "8771721cca7f48ef2bddc207289c19c012632c3e0df8615116c943d8e3769e5b",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-secrets-01",
+      "batch": "first",
+      "acceptedIndex": 17,
+      "proposalDigest": "99d63e694195552cd3e2b08d5100ec820c6c321875a654292d1b1787b7900f9d",
+      "score": 8.666666666666666,
+      "after": {
+        "id": "v50-growth-a-lie-secrets-01",
+        "game": "lie",
+        "prompt": "Два места, где ты прятал сюрприз от близких, и одно выдуманное.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c6d55d08a8fd200912f7fd81fde7d5c313c959fb66139cb6fe0650fabeb0cad3",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-secrets-02",
+      "batch": "first",
+      "acceptedIndex": 18,
+      "proposalDigest": "1c7acadacb0170fe69110c2b6c7ab1f644928e848a5441c2c99522f3dfd020cb",
+      "score": 8.88888888888889,
+      "after": {
+        "id": "v50-growth-a-lie-secrets-02",
+        "game": "lie",
+        "prompt": "Два безобидных секрета из детства, которыми готов поделиться, и один выдуманный.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5fe5a5a8ff8e5e947762182e34baf84babb042172dfc9ebfa26f86e05ae7585d",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-flirting-01",
+      "batch": "second",
+      "acceptedIndex": 0,
+      "proposalDigest": "5fce1ff551ae1a9c6c031069aea1eee8802fff5b95d737416d1382b551c079ce",
+      "score": 9.0,
+      "after": {
+        "id": "v50-growth-a-five-flirting-01",
+        "game": "five",
+        "prompt": "Три способа флиртовать молча.",
+        "topics": [
+          "flirting"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7528372762fe04ee54f325e9f39ed318e93874eb404be22efbe234dc175517b3",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-flirting-02",
+      "batch": "second",
+      "acceptedIndex": 1,
+      "proposalDigest": "eb1e9726bc03a8a9cb4236ecd746f0aa295d6b5a894ae34da427babba91aeb74",
+      "score": 9.1,
+      "after": {
+        "id": "v50-growth-a-five-flirting-02",
+        "game": "five",
+        "prompt": "Три фразы для флирта в пробке.",
+        "topics": [
+          "flirting"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "820fd364d2052cf1d99bc55fbdf3e9ca4ce5a4d822f28b58b84b3b2bfb74fc24",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-reputation-01",
+      "batch": "second",
+      "acceptedIndex": 2,
+      "proposalDigest": "42bf9f7bdf2d783be63b94dc7a397a6b0f0ac8bdce9cb659404a9ac1ba81c118",
+      "score": 9.2,
+      "after": {
+        "id": "v50-growth-a-five-reputation-01",
+        "game": "five",
+        "prompt": "Три фразы, которые лучше убрать из своего резюме.",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "df12b05a782dec700205c19038cd0644df9d31aa006a5c8c93351d5e41c9b026",
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-reputation-02",
+      "batch": "second",
+      "acceptedIndex": 3,
+      "proposalDigest": "b2e1fc18002157cf8aedda7441d2f4a4ce210b80c88bf26ace3742bcdefc5fa6",
+      "score": 9.3,
+      "after": {
+        "id": "v50-growth-a-five-reputation-02",
+        "game": "five",
+        "prompt": "Три прозвища, после которых захочется сменить ник.",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "cb2faa10c73fb5c403e24f68fc46cb4c9f5f1128e26073984d040ff0d1324ce1",
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-secretcrush-02",
+      "batch": "second",
+      "acceptedIndex": 4,
+      "proposalDigest": "0b41e19d225380142a4a54c1767f7dc34417c1aecf85b326208359b2242901d3",
+      "score": 9.4,
+      "after": {
+        "id": "v50-growth-a-five-secretcrush-02",
+        "game": "five",
+        "prompt": "Три отмазки, если краш застал тебя за просмотром его профиля.",
+        "topics": [
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "db9d45215cb4852c5c64adc96cca8062ad65b94d44a04fbb79fc26b03d78d827",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-redflags-01",
+      "batch": "second",
+      "acceptedIndex": 5,
+      "proposalDigest": "4c53d497f1aabd7d2b0385c8374000832a45ac07c8703f9e5b87d4b324efe019",
+      "score": 9.1,
+      "after": {
+        "id": "v50-growth-a-five-redflags-01",
+        "game": "five",
+        "prompt": "Три фразы, которыми оправдывают хамство на свидании.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "43245ddfa04b3d97fcd77a4fd6c40ec1eb0726de82b00b8b0f6ff4c8a4b13db1",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-court-newyear-02",
+      "batch": "second",
+      "acceptedIndex": 6,
+      "proposalDigest": "a15d3bb00a1cd51811a15dd19c15d70ce296bf57619ef71d7385395840cbdab1",
+      "score": 9.5,
+      "after": {
+        "id": "v50-growth-a-court-newyear-02",
+        "game": "court",
+        "prompt": "Подсудимый обещал взрослой компании номер Деда Мороза, а устроил стриптиз-шоу.",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "304a1230c6f664d450e4b98b54de8fa6dc0296760aeed7dd21ca6a513abdde0e",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-story-newyear-01",
+      "batch": "second",
+      "acceptedIndex": 7,
+      "proposalDigest": "d7fa60d414b8eb5e0f1ff9efe6d5b4c45f51c0bdb6d9c1c0ae3a34982a2253c0",
+      "score": 9.4,
+      "after": {
+        "id": "v50-growth-a-story-newyear-01",
+        "game": "story",
+        "prompt": "После курантов герой нашёл в шапке Деда Мороза чужой презерватив. Что он сказал?",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7cc4627d97b33da92fcab27094c02dc2c0c270e3c0d730167fc3293fdbb3de78",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-newyear-01",
+      "batch": "second",
+      "acceptedIndex": 8,
+      "proposalDigest": "8e182aff224242f6fd3f0cfea888a5243fdaa53a17f7c2253e27ab2cb0fb9d50",
+      "score": 9.5,
+      "after": {
+        "id": "v50-growth-a-ranking-newyear-01",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если Тайный Санта подарил секс-игрушку с подписью «от коллег»?",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "f88a6c16fce35d3f16c15710115f4b4451edba1ae3605bdc78a2fc366ba04752",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-cheating-02",
+      "batch": "second",
+      "acceptedIndex": 9,
+      "proposalDigest": "23797b71362c3de718b382fe832abcd5ffef23f443931fc49a4e4180608e3556",
+      "score": 9.2,
+      "after": {
+        "id": "v50-growth-a-ranking-cheating-02",
+        "game": "ranking",
+        "prompt": "Насколько честно не считать поцелуй на вечеринке изменой, если границы никто не обсуждал?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bfad0cba58c0a1bf68143f3f88ebc9af602920bb4933bcf8fcabf9b32f32be05",
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-family-01",
+      "batch": "second",
+      "acceptedIndex": 10,
+      "proposalDigest": "935027ba53ec18e285cb60fac0e0bbc06a4df64cdbc1a94ec772e1bd78935cb6",
+      "score": 8.89,
+      "after": {
+        "id": "v50-growth-a-ranking-family-01",
+        "game": "ranking",
+        "prompt": "Насколько трогательно, когда бабушка хранит твою старую поделку, а ты уже окончил учёбу?",
+        "topics": [
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "04ea5de63d6ea1d1a6fcdc72a441ba35f2fe48f2ab0bc8bee89701e70d067092",
+      "poolBefore": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-family-02",
+      "batch": "second",
+      "acceptedIndex": 11,
+      "proposalDigest": "53674e64ce4ba5f1ff283274c9106afa6a18473aeb0b63e637330b7b9fbdbd4c",
+      "score": 9.4,
+      "after": {
+        "id": "v50-growth-a-ranking-family-02",
+        "game": "ranking",
+        "prompt": "Насколько смешно, что домашний кот на голос мамы реагирует быстрее всех родственников?",
+        "topics": [
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5b05479b93ac8fdd94064dd701e19ff72425f680fd7e6fa78f9c35a62ad2d889",
+      "poolBefore": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-chats-02",
+      "batch": "reround",
+      "acceptedIndex": 0,
+      "proposalDigest": "9eb39c4afeebdc1323cf3f24dce5153baddc559f5bf7a9253b3ef6e21fea578f",
+      "score": 9.1,
+      "after": {
+        "id": "v50-growth-a-alias-chats-02",
+        "game": "alias",
+        "prompt": "Позорная автозамена",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Слово",
+          "Клавиатура",
+          "Исправление"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6a069be51576f9338db14d8911ee99da7dd205343fa95dac5d2e5cdcb5bd8bd5",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-reputation-01",
+      "batch": "reround",
+      "acceptedIndex": 1,
+      "proposalDigest": "0b23f393febdad740f32c9e2748e3c9f566d855bc5bd13855dbe09015bab7c60",
+      "score": 9.2,
+      "after": {
+        "id": "v50-growth-a-alias-reputation-01",
+        "game": "alias",
+        "prompt": "Видеоизвинение блогера",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Камера",
+          "Простите",
+          "Скандал"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c88a25468ba6cf5be646eaa8ce118c52c32ca6ffecc576501ca317062d73d775",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-opinion-01",
+      "batch": "reround",
+      "acceptedIndex": 2,
+      "proposalDigest": "050d0c9b4574dd7f2fd3a0319095d6ec2f7c736de9ee8f01deb4035ac09b9cee",
+      "score": 8.6,
+      "after": {
+        "id": "v50-growth-a-imposter-opinion-01",
+        "game": "imposter",
+        "prompt": "Разбор чужого поступка",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "pair": [
+          "Публичный разнос",
+          "Личная претензия"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a8cddd08ab1939d3964e4be157a6eba004563911623f4fafb702136bbb45d334",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-love-01",
+      "batch": "reround",
+      "acceptedIndex": 3,
+      "proposalDigest": "a89c492e833ba46bee0224f5b2554ffbfc1c0dc1c0a020540b14a08cf9c885fa",
+      "score": 8.8,
+      "after": {
+        "id": "v50-growth-a-lie-love-01",
+        "game": "lie",
+        "prompt": "Два романтических сюрприза, которые реально пошли не по плану, и один выдуманный.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0cf0612078bd660f23515da8589045bac0bcc3765ef5905c12ab8c83e0ce409e",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-secretcrush-01",
+      "batch": "reround",
+      "acceptedIndex": 4,
+      "proposalDigest": "e4d9652ea33f196197360d13f11716e3c00d07dc69117e94576c1504790219d6",
+      "score": 9.5,
+      "after": {
+        "id": "v50-growth-a-five-secretcrush-01",
+        "game": "five",
+        "prompt": "Три способа спалиться, что тайно влюблён.",
+        "topics": [
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "da0e27114cb52306084df861b96c7df12607eea7f6dc9e845adf83bb062d4fd7",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-redflags-02",
+      "batch": "reround",
+      "acceptedIndex": 5,
+      "proposalDigest": "ac54d31e3fac610447af6b389c72d617e314f145834cdd24fa8efd8ebee6cb83",
+      "score": 9.2,
+      "after": {
+        "id": "v50-growth-a-five-redflags-02",
+        "game": "five",
+        "prompt": "Три фразы человека, который запрещает тебе встречаться с друзьями.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "1d0d75a33ce8d4cc44f0f70d264c3c977224c0f492c4cbb564743d58a378230e",
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-wrong-parents-01",
+      "batch": "reround",
+      "acceptedIndex": 6,
+      "proposalDigest": "b03be6ee2421f779032cde296ea61dbccf1a28c190a7317d874fe637f091c83c",
+      "score": 9.5,
+      "after": {
+        "id": "v50-growth-a-wrong-parents-01",
+        "game": "wrong",
+        "prompt": "Папа с дивана кричит «переключи канал!». Что обычно ищет под подушкой?",
+        "topics": [
+          "parents"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "answer": "Пульт, пульт от телевизора",
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6ee9634901ea3e5a7329f8a529ca1180bad91eda15b001e6d1013983c7d8c3b1",
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-wrong-socialmedia-01",
+      "batch": "reround",
+      "acceptedIndex": 7,
+      "proposalDigest": "965d27408d1beb9f0720383113143e51cad90126fe9868fe0e57919d50147dbb",
+      "score": 9.4,
+      "after": {
+        "id": "v50-growth-a-wrong-socialmedia-01",
+        "game": "wrong",
+        "prompt": "Выложил позорный танец в соцсети на 24 часа. Что это за формат?",
+        "topics": [
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "answer": "Сторис, история",
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e3f1b16f1aa0e1204b72f65b5e4e83b799a9d0c4f39cb0d1076944df5fd1cd37",
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-court-newyear-01",
+      "batch": "reround",
+      "acceptedIndex": 8,
+      "proposalDigest": "159c587563b1a7f31ede3c4cab417d0fe4c9d01424227b959c4c0ba02bda095d",
+      "score": 9.3,
+      "after": {
+        "id": "v50-growth-a-court-newyear-01",
+        "game": "court",
+        "prompt": "Подсудимый предложил на новогодней тусовке игру на раздевание, а сам поставил на кон только шапку Деда Мороза.",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "98aceb17dcdb7c092c11da956332db03838f9bfe1248de4072f457097936cee6",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-story-newyear-02",
+      "batch": "reround",
+      "acceptedIndex": 9,
+      "proposalDigest": "5ca46fada7110bffd3a2068d3cfb2e451c3eaa0d0dbafa1c449d72d03248b5e5",
+      "score": 9.5,
+      "after": {
+        "id": "v50-growth-a-story-newyear-02",
+        "game": "story",
+        "prompt": "На Новый год герой подарил крашу шуточный купон на секс. Тот попросил чек. Что дальше?",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b05564f918e6b575425bd9238a36456aabb78cc72296a5450d1d612c77ac9afe",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-newyear-02",
+      "batch": "reround",
+      "acceptedIndex": 10,
+      "proposalDigest": "490bebd4ccfc715c3a40f4b0c88e65f5f5c15a3d924d9f0b9f36ac382b42e3d1",
+      "score": 9.7,
+      "after": {
+        "id": "v50-growth-a-ranking-newyear-02",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если твой нюдс случайно вывели на новогодний экран под куранты?",
+        "topics": [
+          "adult",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6fc8ed660ba1821c21597931c065c41e2ae2a8ea3ec49a3a2fb98b054e604e5b",
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "held": {
+    "constructor:v50-growth-a-alias-chats-01": "17b4a1cfe036b5b850168fa17fbda0dd3cc80b149ea4fbacf9fee322723a85df",
+    "constructor:v50-growth-a-wrong-students-01": "e0d7c7cb52207d93978f3a84fc6322e644cc199eb7e26dffeebfc780bc9b6ead",
+    "constructor:v50-growth-a-wrong-students-02": "abb0b3512c281c868599991dd41c520099b97c8f2a028f5d2f51401d074726b1",
+    "constructor:v50-growth-a-wrong-parents-02": "f60631944a31e83ce4e505e6f23fcd337811db625cb4344301bc913c56679e63",
+    "constructor:v50-growth-a-wrong-socialmedia-02": "56d9056e79b228da2be1107c5450af75105606530e5f20cbd64f67cff335cf9e",
+    "constructor:v50-growth-a-ranking-cheating-01": "25768490176466abc2bc536b6913c938ecb4e9b8d0621928e76583359d18f876"
+  },
+  "files": {
+    "candidate-first.json": "9ba3027bae893fab3be2a0383779efbbfcb9ec8bdb195beb9fd588062e8d892f",
+    "independent-gate-first.json": "e5127be0aa47fed9c89e20c80261b83388aaa0e7b666e3894cc08e5846a39791",
+    "accepted-first.json": "a62ba88034ac84696ab3081997857445e75ac1ae6050ae37b21836d82a339e3a",
+    "candidate-second.json": "9ba3027bae893fab3be2a0383779efbbfcb9ec8bdb195beb9fd588062e8d892f",
+    "independent-gate-second.json": "6bd4de6340986ec2ce18890fb768544ffa1a6d2d7c0b85da89b9e8693a4ec6ea",
+    "accepted-second.json": "4eae7d43b522ef475bbc6c3f83a1849a7ca203cd6367b19d1aa64268e5974d85",
+    "candidate-reround.json": "c1eb1a10ec1da1eb373278ecadf1ce74ed3f7dfbea152fbdbc65a747bebd732c",
+    "independent-gate-reround.json": "4f29d4a77f7a917928fc2e7c041da35b22a5528a8538fccaeeb43205e22f0a12",
+    "accepted-reround.json": "b45a3dbf4c430f145e5b118dc2e92d495a09be547f061ddcc57a3e193ce5e1cb",
+    "prior-author-held.json": "bb771fbd9f98926a782157b1a99b3d21abe3e1349aee77f46241e10d17c2494c",
+    "pools-before-and-prospective.json": "97ce48202b1993c266f4a918fa1ff8e63ba420674a6ab1c7ed4d140f77610a47",
+    "previous-priority-proof.json": "8468f09a51dc45d80d1f55698eccfceaa1ed455fd2c3a7732a00e441c16a0844"
+  },
+  "qualityMapping": "Exact independent protocol10 scores, 5-axis half-up mapping; first gate axis aliases reaction/category/mechanic/discussion/replay retained and explicitly normalized; no self-rating."
+}
