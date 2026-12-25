@@ -1,0 +1,2310 @@
+{
+  "candidateSHA256": "4cc5dd8dc54f676f3970480b21119407d8fc7d7b8a4196fd5b0725ba976eb001",
+  "baselineInventorySHA256": "a1f2a8142b77d5e50a3155ce162d31f4e3459714f76b37ed9561f1a77b5f514e",
+  "baselineRows": 6054,
+  "criteria": "Every applicable axis >=8 and no hard stop; proposed payloads verified exactly, current strict pool counts independently recomputed; same-game semantic overlaps examined. No quota pressure.",
+  "summary": {
+    "reviewed": 24,
+    "accepted": 16,
+    "held": 8
+  },
+  "rows": [
+    {
+      "inventoryId": "constructor:v42-a-truth-jealousy-01",
+      "id": "constructor:v42-a-truth-jealousy-01",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "К чему самому нелепому ты ревновал человека?",
+      "payloadProposal": {
+        "id": "v42-a-truth-jealousy-01",
+        "game": "truth",
+        "prompt": "К чему самому нелепому ты ревновал человека?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "1b62fa82a8781abe34910b2e3abf635a097b47965fea78add4ccde7f1f4a37c0",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Voluntary self-aware jealousy confession, no identifying details",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5098039215686274,
+          "constructor:b02-tr-011",
+          "К кому ты ревновал человека, хотя вы ещё даже не встречались?"
+        ],
+        [
+          0.4791666666666667,
+          "ordinary:truth:holiday:3fb17ee77c2bd8031d00",
+          "Какой самый нелепый подарок ты притворился, что любишь?"
+        ],
+        [
+          0.4782608695652174,
+          "constructor:b15-tr-027",
+          "Что самое тупое ты сделал, чтобы понравиться крашу?"
+        ],
+        [
+          0.45528455284552843,
+          "constructor:b15-tr-032",
+          "К какому человеку из жизни бывших ты ревновал так глупо, что теперь самому смешно?"
+        ],
+        [
+          0.4536082474226804,
+          "constructor:b03-tr-023",
+          "Какую самую нелепую отмазку за скрип кровати ты слышал?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 5,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 6
+      },
+      "mean": 8.0,
+      "minApplicable": 5,
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ],
+      "independentReason": "Практически тот же ответ, что b07-tr-016 «Какая твоя нелепая ревность заставляла тебя потом смеяться над собой?» и b15-tr-023. Новый предмет ревности не создаёт новую игру; предложить конкретный эпизод с проверкой подозрения.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-tr-003",
+        "constructor:b07-tr-016"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-truth-jealousy-02",
+      "id": "constructor:v42-a-truth-jealousy-02",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Из-за чьего лайка ты однажды накрутил себя на пустом месте?",
+      "payloadProposal": {
+        "id": "v42-a-truth-jealousy-02",
+        "game": "truth",
+        "prompt": "Из-за чьего лайка ты однажды накрутил себя на пустом месте?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "0fa15d3878f4bac05549806178667c850d2c41a5de5c3c9a3a6f4c4dda9a3724",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Concrete social reaction rather than moral instruction",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.46601941747572817,
+          "ordinary:truth:party:d47705cd5092ebc2d3d6",
+          "Что ты однажды испортил, пытаясь сделать лучше?"
+        ],
+        [
+          0.45925925925925926,
+          "constructor:b04-tr-012",
+          "За какую смешную вещь тебя однажды приняли совсем не за того, кем ты являешься?"
+        ],
+        [
+          0.453781512605042,
+          "constructor:b15-tr-013",
+          "Какую нелепую отговорку ты почти написал, а потом вовремя стёр?"
+        ],
+        [
+          0.43548387096774194,
+          "constructor:b15-tr-023",
+          "Что из того, из-за чего ты когда-то ревновал, сейчас кажется смешным?"
+        ],
+        [
+          0.4230769230769231,
+          "ordinary:truth:party:ebb53eded00c75430293",
+          "В чём ты убедил компанию, а потом сам передумал?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Лайк, накручивание и последующее саморазоблачение дают конкретную историю, не просто вопрос о нелепой ревности. Современное узнаваемое поведение; можно ответить без имени.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-tr-003",
+        "constructor:b07-tr-016"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-truth-jealousy-03",
+      "id": "constructor:v42-a-truth-jealousy-03",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Как тебя смешно выдал приступ ревности?",
+      "payloadProposal": {
+        "id": "v42-a-truth-jealousy-03",
+        "game": "truth",
+        "prompt": "Как тебя смешно выдал приступ ревности?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "b9e80ac5d4d28bc5f9b1d6f58f5a2a0c1f534592ab651ee4f3450ab4493797e5",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Mutual embarrassment and story potential",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.49411764705882355,
+          "constructor:b19-tr-032",
+          "Какая твоя опечатка в переписке убила романтику?"
+        ],
+        [
+          0.49382716049382713,
+          "ordinary:truth:party:3d4d90d4160b8d1b55d7",
+          "Какое самое смешное прозвище тебе придумали?"
+        ],
+        [
+          0.4666666666666667,
+          "ordinary:truth:spicy:52fe31391ed0ca42a3a8",
+          "Какую фразу после секса лучше никогда не произносить?"
+        ],
+        [
+          0.43564356435643564,
+          "constructor:b09-tr-001",
+          "Что у тебя на тусовке вызывает самый необъяснимый приступ смеха?"
+        ],
+        [
+          0.4166666666666667,
+          "ordinary:truth:party:51819dc2a006dd036e27",
+          "Какой комплимент тебя не обрадовал, а заставил переспросить?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "minApplicable": 7,
+      "hardFailures": [
+        "semantic-overlap-and-vague-wording"
+      ],
+      "independentReason": "«Как тебя смешно выдал приступ» звучит вымученно и повторяет историю нелепой ревности b07-tr-016; лучше прямо спросить о конкретной ошибке, например случайно отправленном сообщении при ревности.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-tr-003",
+        "constructor:b07-tr-016"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-truth-redflags-01",
+      "id": "constructor:v42-a-truth-redflags-01",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Какой красный флаг ты поначалу принимал за харизму?",
+      "payloadProposal": {
+        "id": "v42-a-truth-redflags-01",
+        "game": "truth",
+        "prompt": "Какой красный флаг ты поначалу принимал за харизму?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "85c2878d270d19bd1de7e5b811ea6a4d6fbed32f2a8a4eb2b41c029ae85c20f9",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Self-aware dating experience",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5283018867924528,
+          "ordinary:truth:smart:1f35a8fabf48f2fc8cc7",
+          "Какой очевидный факт ты проигнорировал и дорого заплатил?"
+        ],
+        [
+          0.5196850393700787,
+          "constructor:b04-tr-030",
+          "Какой красный флаг на свидании ты проигнорировал ради ночёвки, а потом пожалел?"
+        ],
+        [
+          0.5185185185185185,
+          "ordinary:truth:smart:e8b4b68db3389a9e73da",
+          "Какой научный факт ты годами пересказывал, а потом погуглил?"
+        ],
+        [
+          0.5050505050505051,
+          "ordinary:truth:party:78ccd1828f631e606d6c",
+          "Какой свой навык ты бы не стал указывать в резюме?"
+        ],
+        [
+          0.4881889763779528,
+          "constructor:b07-tr-019",
+          "Какой безобидный на первый взгляд красный флаг ты теперь замечаешь за секунду?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Принимал за харизму — конкретный механизм самообмана, отличается от b07-tr-019 о нынешнем распознавании красных флагов. Лаконично, даёт истории и разногласия.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-tr-019",
+        "constructor:b09-tr-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-truth-redflags-02",
+      "id": "constructor:v42-a-truth-redflags-02",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Какая фраза на свидании моментально убивает твою симпатию?",
+      "payloadProposal": {
+        "id": "v42-a-truth-redflags-02",
+        "game": "truth",
+        "prompt": "Какая фраза на свидании моментально убивает твою симпатию?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "72da68baabccfd9cf58f917778d0a4dd1d5dfca3499a6c7f665b996c2af9d96f",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Subjective answers make discussion",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5663716814159292,
+          "constructor:b19-tr-030",
+          "Что на свидании моментально заставит тебя захотеть домой?"
+        ],
+        [
+          0.4925373134328358,
+          "constructor:b04-tr-021",
+          "Какую фразу о бывшей на первом свидании можно считать уже заказом такси домой?"
+        ],
+        [
+          0.47297297297297297,
+          "constructor:b09-tr-016",
+          "Что хуже на свидании: выдать комплимент манекену или перепутать официанта со своей симпатией?"
+        ],
+        [
+          0.4566929133858268,
+          "constructor:b07-tr-004",
+          "Какую сложную работу за тебя на самом деле делает одна огромная кнопка?"
+        ],
+        [
+          0.4424778761061947,
+          "ordinary:truth:party:e83f12d0966603805fdc",
+          "Какая фраза продавца заставила тебя купить ненужную вещь?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 6,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.2,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ],
+      "independentReason": "Почти тот же ответ, что b09-tr-013 о фразе-красном флаге при знакомстве и b19-tr-030 о мгновенном желании уйти. Не нужен третий общий стоп-сигнал.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-tr-019",
+        "constructor:b09-tr-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-truth-redflags-03",
+      "id": "constructor:v42-a-truth-redflags-03",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Какой пункт анкеты для знакомств ты бы добавил после своего худшего свидания?",
+      "payloadProposal": {
+        "id": "v42-a-truth-redflags-03",
+        "game": "truth",
+        "prompt": "Какой пункт анкеты для знакомств ты бы добавил после своего худшего свидания?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "16d1f19c90db7a5d15d6aebc0a036f22c85ba33595e480410e29097a48ffa3cd",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Concrete attraction versus judgment",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4968152866242038,
+          "constructor:b07-tr-036",
+          "Какой самый нелепый фейл с бельём мог бы случиться в лифте после ночного свидания?"
+        ],
+        [
+          0.46987951807228917,
+          "constructor:b19-tr-017",
+          "Какой новогодний костюм ты согласился бы надеть только после внезапного повышения зарплаты?"
+        ],
+        [
+          0.4563758389261745,
+          "constructor:b07-tr-005",
+          "Какой купленный тобой «гениальный» лайфхак оказался дороже обычного решения?"
+        ],
+        [
+          0.43410852713178294,
+          "ordinary:truth:holiday:4aab5fc32f881ac2c388",
+          "Какой подарок из детства до сих пор обидно вспоминать?"
+        ],
+        [
+          0.43243243243243246,
+          "constructor:b07-tr-043",
+          "Какой красный флаг в ночном флирте ты бы изобразил на наклейке для такси?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Из конкретного провального свидания рождается смешной чужой фильтр/пункт анкеты; есть открытая возможность личной истории. Не дубликат общего запроса о красном флаге, поскольку нужно придумать публичный превентивный критерий.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-tr-019",
+        "constructor:b09-tr-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-couples-01",
+      "id": "constructor:v42-a-who-couples-01",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас спорит с партнёром, а потом пересылает ему мем как мирное предложение?",
+      "payloadProposal": {
+        "id": "v42-a-who-couples-01",
+        "game": "who",
+        "prompt": "Кто из нас спорит с партнёром, а потом пересылает ему мем как мирное предложение?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "77976032e29b3af0957e37919bde5364744838e5c3d558e619285e819e2065b2",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Recognizable couple interaction",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5416666666666666,
+          "constructor:b19-wh-015",
+          "Кто выиграет спор с картой метро, а потом выйдет не на той станции?"
+        ],
+        [
+          0.4875,
+          "constructor:b07-wh-012",
+          "Кто из нас придёт к другу с огромным пакетом помощи, не уточнив, какая помощь нужна?"
+        ],
+        [
+          0.4864864864864865,
+          "constructor:b15-wh-001",
+          "Кто из нас сможет продать закладку в браузере как новую бизнес-модель?"
+        ],
+        [
+          0.48484848484848486,
+          "constructor:b07-wh-043",
+          "Кто из нас распознает самовлюблённого кавалера по тому, как он выбирает место в зеркале?"
+        ],
+        [
+          0.47560975609756095,
+          "constructor:b07-wh-021",
+          "Кто из нас начнёт спорить, что суп можно пить через трубочку, и потребует доказательств?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Мем как извинение после ссоры — узнаваемый способ примирения, а не случайная ситуация. Есть конкретный тип друга и основания для голосования.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-wh-006"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-couples-02",
+      "id": "constructor:v42-a-who-couples-02",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас купит две пиццы, лишь бы не делиться последним куском со своим человеком?",
+      "payloadProposal": {
+        "id": "v42-a-who-couples-02",
+        "game": "who",
+        "prompt": "Кто из нас купит две пиццы, лишь бы не делиться последним куском со своим человеком?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "c9e614b48d755ac096d69e3c5442c707d6965b8140218f528ac8eea4f90ba0e1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Funny ordinary relationship conflict",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.48,
+          "constructor:b04-wh-002",
+          "Кто из нас будет извиняться перед навигатором, если пропустит поворот?"
+        ],
+        [
+          0.4755244755244755,
+          "constructor:b02-wh-006",
+          "Кто произнесёт «коллеги» даже в споре о последнем кусочке пиццы?"
+        ],
+        [
+          0.45454545454545453,
+          "constructor:b07-wh-008",
+          "Кто из нас произнесёт траурную речь над последней целой ёлочной игрушкой?"
+        ],
+        [
+          0.45161290322580644,
+          "constructor:b18-wh-025",
+          "Кто из нас выключит уведомления на свидании, чтобы не спалить второй роман?"
+        ],
+        [
+          0.44594594594594594,
+          "constructor:b04-wh-007",
+          "Кто из нас первым возьмёт домой бездомного кота, не спросив у своих?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Две пиццы вместо спора за последний кусок дают конкретную смешную гиперболу в паре. b02-wh-006 про «коллеги» имеет другой комический механизм; не просто замена предмета.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-wh-006"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-couples-03",
+      "id": "constructor:v42-a-who-couples-03",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас подарит партнёру два билета на футбол и скажет «это нам»?",
+      "payloadProposal": {
+        "id": "v42-a-who-couples-03",
+        "game": "who",
+        "prompt": "Кто из нас подарит партнёру два билета на футбол и скажет «это нам»?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "f508eb7011af7e47fb78ec8f3ea253b20eef3a468aa57634e4b8f53c7b0a6320",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Comic couple outing",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5734265734265734,
+          "constructor:b05-wh-023",
+          "Кто из нас спросит пароль от телефона на первом свидании и назовёт это заботой?"
+        ],
+        [
+          0.5230769230769231,
+          "constructor:b17-wh-037",
+          "Кто из нас составит резюме для Tinder и укажет опыт работы языком?"
+        ],
+        [
+          0.5230769230769231,
+          "constructor:b07-wh-003",
+          "Кто из нас принесёт на экзамен бутерброд и случайно забудет ручку?"
+        ],
+        [
+          0.5039370078740157,
+          "constructor:v40-sparse-who-secondhand-03",
+          "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?"
+        ],
+        [
+          0.5037037037037037,
+          "constructor:b04-wh-016",
+          "Кто из нас репетирует первое сообщение, будто сдаёт экзамен по подкатам?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 8,
+        "emotionalReaction": 7,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.7,
+      "minApplicable": 7,
+      "hardFailures": [
+        "punchline-not-established"
+      ],
+      "independentReason": "Билеты на футбол могут быть честным подарком для двух фанатов. Без указания, что футбол любит только даритель, нет смешного эгоистичного жеста; предложить такой явный контраст.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-wh-006"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-redflags-01",
+      "id": "constructor:v42-a-who-redflags-01",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас назовёт «не люблю переписки» поводом пропадать на неделю?",
+      "payloadProposal": {
+        "id": "v42-a-who-redflags-01",
+        "game": "who",
+        "prompt": "Кто из нас назовёт «не люблю переписки» поводом пропадать на неделю?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "9368e3996ba027b904c23f030411e56a7a10cb9b12fffd18069f06fe8f3e82fe",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Concrete inconsistent dating excuse",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5352112676056338,
+          "constructor:b07-wh-028",
+          "Кто из нас придумает неприличную надпись для вывески обычного магазина мебели?"
+        ],
+        [
+          0.5190839694656488,
+          "constructor:b15-wh-014",
+          "Кому из нас поручат провести перепись мандаринов после Нового года?"
+        ],
+        [
+          0.5087719298245614,
+          "constructor:b05-wh-022",
+          "Кто из нас скинет переписку с крашем самому крашу?"
+        ],
+        [
+          0.49333333333333335,
+          "constructor:b07-wh-007",
+          "Кто из нас назовёт машину человеческим именем и первым делом познакомит её с друзьями?"
+        ],
+        [
+          0.49206349206349204,
+          "constructor:b17-wh-028",
+          "Кто из нас назовёт интимное фото в галерее «показания счётчика»?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "minApplicable": 7,
+      "hardFailures": [
+        "unnatural-construction"
+      ],
+      "independentReason": "«Назовёт ... поводом» звучит канцелярски, обычный ghosting без выраженного нового комического поворота. Переписать коротко с контрастом: неделю не отвечает, но каждую твою историю посмотрел первым.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-wh-019"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-redflags-02",
+      "id": "constructor:v42-a-who-redflags-02",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас на первом свидании услышит «ты теперь моя собственность» и начнёт торговаться?",
+      "payloadProposal": {
+        "id": "v42-a-who-redflags-02",
+        "game": "who",
+        "prompt": "Кто из нас на первом свидании услышит «ты теперь моя собственность» и начнёт торговаться?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "ffdeaa48e9318ecb425a943f17b93eb679d5201f306f0dbebc97ea45c0c2b7a3",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Debate and knowing friends",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5217391304347826,
+          "constructor:b18-wh-034",
+          "Кто на свидании начнёт демонстрацию собственной таблицы идеальных партнёров?"
+        ],
+        [
+          0.5180722891566265,
+          "constructor:b15-wh-003",
+          "Кто из нас первым заметит, что смотрит собственный старый сторис как документалку?"
+        ],
+        [
+          0.5131578947368421,
+          "constructor:b07-wh-019",
+          "Кто из нас услышит «ты красивый, когда молчишь» и назовёт это заботой?"
+        ],
+        [
+          0.5,
+          "constructor:b05-wh-023",
+          "Кто из нас спросит пароль от телефона на первом свидании и назовёт это заботой?"
+        ],
+        [
+          0.4883720930232558,
+          "constructor:b07-wh-036",
+          "Кто из нас в ночном баре сравнит собственную сексуальность с запахом нового автомобиля?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Абсурдное буквальное торгование на реплику о собственности; конкретная странная реакция близкого друга, а контроль явно маркирован как red flag. Не задание и не требование раскрытия личного.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-wh-019"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-who-redflags-03",
+      "id": "constructor:v42-a-who-redflags-03",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас поверит, что «я не ревнивый» и 28 пропущенных звонков — совпадение?",
+      "payloadProposal": {
+        "id": "v42-a-who-redflags-03",
+        "game": "who",
+        "prompt": "Кто из нас поверит, что «я не ревнивый» и 28 пропущенных звонков — совпадение?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "299ff4bbcd70917a591c55a095134345feb9fae221f699558d1901d569694232",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Specific red flag; no actual disclosure",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4900662251655629,
+          "constructor:b05-wh-026",
+          "Кто из нас добьётся, чтобы в объявлении о пропаже халата нашли два пошлых смысла?"
+        ],
+        [
+          0.48175182481751827,
+          "constructor:v42-a-who-redflags-01",
+          "Кто из нас назовёт «не люблю переписки» поводом пропадать на неделю?"
+        ],
+        [
+          0.4782608695652174,
+          "constructor:b07-wh-030",
+          "Кто из нас в шутку предъявит претензию к любимой подушке соперника?"
+        ],
+        [
+          0.4722222222222222,
+          "constructor:b05-wh-012",
+          "Кто из нас спрячет подарки так хорошо, что искать их придётся всей семьёй?"
+        ],
+        [
+          0.4696969696969697,
+          "constructor:b07-wh-011",
+          "Кто из нас оставит новый год на экране телефона ещё до марта?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "28 пропущенных звонков — яркое количественное преувеличение и шутка о доверчивости вопреки очевидному предупреждению, отлична от b07-wh-019 и обычной проверки лайков.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-wh-019"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-secrets-01",
+      "id": "constructor:v42-a-flag-secrets-01",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Рассказал твою историю другу, но поменял только твоё имя.",
+      "payloadProposal": {
+        "id": "v42-a-flag-secrets-01",
+        "game": "flag",
+        "prompt": "Рассказал твою историю другу, но поменял только твоё имя.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "d4ac35f4bd80134863092b34274af5f92c90839f8182bac0ee6e79866256bcf1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Confidentiality gray zone",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5087719298245614,
+          "constructor:b02-fl-006",
+          "Раскрывает историю друга, чтобы выиграть спор с посторонними."
+        ],
+        [
+          0.45255474452554745,
+          "constructor:b04-fl-008",
+          "В компании рассказывает смешную историю про себя, чтобы новичок перестал стесняться."
+        ],
+        [
+          0.423728813559322,
+          "ordinary:flag:holiday:c41baf8202bd0e30168a",
+          "Заказывает общее такси после курантов только до своего подъезда."
+        ],
+        [
+          0.4098360655737705,
+          "constructor:b05-fl-015",
+          "Обижается, что у тебя с другим другом появились свои локальные шутки."
+        ],
+        [
+          0.40350877192982454,
+          "ordinary:flag:party:227eb47f97d5a28dba2c",
+          "Устраивает сюрприз другу, хотя тот терпеть не может сюрпризы."
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 6,
+        "humor": 7,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.8,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-overlap-intra-batch",
+        "secret-not-explicit"
+      ],
+      "independentReason": "Та же дилемма, что более сильный #15: пересказ без имени. Здесь не ясно, была ли «история» секретом или разрешённым рассказом. Оставить #15, придумать другой способ обращения с секретом.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fl-008"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-secrets-02",
+      "id": "constructor:v42-a-flag-secrets-02",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Хранит чужой секрет, но при каждом знакомстве загадочно намекает на него.",
+      "payloadProposal": {
+        "id": "v42-a-flag-secrets-02",
+        "game": "flag",
+        "prompt": "Хранит чужой секрет, но при каждом знакомстве загадочно намекает на него.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "9a85532befefbe8cbac8f18fda3e9af22a0eb4bdbc94c228283f84afeaa2a13f",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Social bargain about secrecy",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.43870967741935485,
+          "constructor:b08-fl-010",
+          "Помнит одну невероятно странную шутку с начала знакомства и неожиданно продолжает её."
+        ],
+        [
+          0.4172661870503597,
+          "constructor:b17-fl-038",
+          "На первом свидании просит удалить приложение знакомств прямо при нём."
+        ],
+        [
+          0.4161073825503356,
+          "constructor:b17-fl-042",
+          "На свидании человек честно признаётся, что выучил три шутки специально для него."
+        ],
+        [
+          0.4142857142857143,
+          "constructor:b03-fl-001",
+          "Просит списать конспект, а потом говорит остальным, что написал его сам."
+        ],
+        [
+          0.4094488188976378,
+          "ordinary:flag:memes:3f342cdd068271b377ce",
+          "Ведёт общий счёт ауры, но сам назначает баллы за поступки."
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": 7,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "minApplicable": 7,
+      "hardFailures": [
+        "vague-scene"
+      ],
+      "independentReason": "При каждом знакомстве с кем и почему намекает? Нет яркого поступка, который можно быстро представить; превратить в одну конкретную встречу/тост/подпись, которую узнают только присутствующие.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fl-008"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-secrets-03",
+      "id": "constructor:v42-a-flag-secrets-03",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Говорит «я могила», но через минуту пересказывает секрет без имён.",
+      "payloadProposal": {
+        "id": "v42-a-flag-secrets-03",
+        "game": "flag",
+        "prompt": "Говорит «я могила», но через минуту пересказывает секрет без имён.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "48ff38ae31b96e2d95c19d34f9a6a62a90bf1586cace1426c93f20c8a16487e5",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Debatable confidentiality",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4424778761061947,
+          "ordinary:flag:party:b7e9bdd53e6696b0b5f5",
+          "Зовёт гулять до утра, но через полчаса тайно уезжает."
+        ],
+        [
+          0.43356643356643354,
+          "constructor:b04-fl-016",
+          "Присылает подкат, а потом просит вернуться через пять минут: дорабатывает редактуру."
+        ],
+        [
+          0.42016806722689076,
+          "ordinary:flag:holiday:383fc40aa73cdc0be90e",
+          "Зовёт на Новый год и выставляет счёт за каждую мандаринку."
+        ],
+        [
+          0.4155844155844156,
+          "constructor:b17-fl-029",
+          "Герой выдуманного сериала ведёт двойную любовную переписку и забывает собственные псевдонимы."
+        ],
+        [
+          0.4094488188976378,
+          "ordinary:flag:smart:33250cbf696d64126218",
+          "Выучил три фразы на итальянском и заказывает всем еду в ресторане."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Резкий контраст «я могила» и мгновенного обезличенного пересказа — понятный секрет и реальная спорная граница приватности. Сильнее #13.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fl-008"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-exes-01",
+      "id": "constructor:v42-a-flag-exes-01",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Хранит смешную фотку бывших на холодильнике: говорит, что жалко магнит.",
+      "payloadProposal": {
+        "id": "v42-a-flag-exes-01",
+        "game": "flag",
+        "prompt": "Хранит смешную фотку бывших на холодильнике: говорит, что жалко магнит.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "49aff511b4296e939da9998d69d4438a2721fcbaff94536134a8a229bfc75940",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Ambiguous ex relationship artifact",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4732824427480916,
+          "ordinary:flag:spicy:c8d52c57c5320c16c22f",
+          "Называет тебя именем бывших, а потом уверяет, что это случайность."
+        ],
+        [
+          0.4603174603174603,
+          "constructor:b17-fl-016",
+          "Друг ставит реакцию «огонь» на сообщение, что сломался чайник."
+        ],
+        [
+          0.416,
+          "constructor:b05-fl-018",
+          "Предлагает тихую комнату на шумной тусовке тому, кто устал."
+        ],
+        [
+          0.40875912408759124,
+          "constructor:b03-fl-001",
+          "Просит списать конспект, а потом говорит остальным, что написал его сам."
+        ],
+        [
+          0.40816326530612246,
+          "constructor:b17-fl-023",
+          "Взрослый хранит у себя расписание бывшего, потому что на обратной стороне рецепт."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Магнит как нелепая отговорка хранения фотографии бывших; конкретный бытовой объект, аргументы с обеих сторон. Имена не нужны.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-fl-001",
+        "constructor:b05-fl-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-exes-02",
+      "id": "constructor:v42-a-flag-exes-02",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Ведёт тебя на свидание в кафе, где официант зовёт тебя именем бывших.",
+      "payloadProposal": {
+        "id": "v42-a-flag-exes-02",
+        "game": "flag",
+        "prompt": "Ведёт тебя на свидание в кафе, где официант зовёт тебя именем бывших.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "d2d42ff08026701b8f1260ae266e8b9b14bf3efd1ccf5e5fa87c623e51453dae",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Mild awkward ex link; no factual assertion",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.47058823529411764,
+          "constructor:b05-fl-026",
+          "Заказывает коктейль с двусмысленным названием и не даёт официанту произнести его вслух."
+        ],
+        [
+          0.43609022556390975,
+          "constructor:b02-fl-009",
+          "На свидании предлагает сравнить тебя с бывшими в таблице с баллами."
+        ],
+        [
+          0.43478260869565216,
+          "ordinary:flag:smart:d28a1f21412c7f98fec3",
+          "Покупает по скидке вещь, которую вообще не хотел, и зовёт это инвестицией."
+        ],
+        [
+          0.417910447761194,
+          "ordinary:flag:spicy:d927c234d7851ae692b8",
+          "На первом свидании честно предупреждает, что ещё не съехал от бывших."
+        ],
+        [
+          0.4153846153846154,
+          "constructor:b19-fl-042",
+          "Бывший зовёт на свидание, но предлагает оставить всё «без статуса»."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Официант, который помнит имя бывших, а не партнёр, создаёт отдельную смешную улику частых свиданий; не повтор обычного оговорившегося партнёра. Можно спорить, виноват ли вообще человек.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-fl-001",
+        "constructor:b05-fl-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-flag-exes-03",
+      "id": "constructor:v42-a-flag-exes-03",
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "С бывшими делит подписку на кино, но фильмы смотрят строго по отдельности.",
+      "payloadProposal": {
+        "id": "v42-a-flag-exes-03",
+        "game": "flag",
+        "prompt": "С бывшими делит подписку на кино, но фильмы смотрят строго по отдельности.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "ca31783057490433ec70ad7dbc54c6e413342232a7a448d6525d173153128066",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Debatable practical tie to ex",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4177215189873418,
+          "ordinary:flag:memes:f97700572e88aae6cdb4",
+          "Выкладывает рилс с четырьмя бровями после неудачного фильтра и требует от друзей лайки."
+        ],
+        [
+          0.4117647058823529,
+          "ordinary:flag:smart:8861805fc76fce85906c",
+          "Знает ответ на квизе, но молчит: ему смешно смотреть, как вы тупите."
+        ],
+        [
+          0.4,
+          "constructor:b19-fl-042",
+          "Бывший зовёт на свидание, но предлагает оставить всё «без статуса»."
+        ],
+        [
+          0.38620689655172413,
+          "constructor:b17-fl-021",
+          "Под ёлку кладёт пустую коробку и обещает, что это «пространство для желаний»."
+        ],
+        [
+          0.38571428571428573,
+          "constructor:v42-a-flag-exes-01",
+          "Хранит смешную фотку бывших на холодильнике: говорит, что жалко магнит."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Подписку продолжают делить после расставания, но не проводят время вместе — спорная финансово-бытовая связь; конкретный и современный сценарий.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-fl-001",
+        "constructor:b05-fl-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-five-couples-01",
+      "id": "constructor:v42-a-five-couples-01",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Назови три повода поссориться при выборе фильма вдвоём.",
+      "payloadProposal": {
+        "id": "v42-a-five-couples-01",
+        "game": "five",
+        "prompt": "Назови три повода поссориться при выборе фильма вдвоём.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "d9b5313a6df68e845f931d0fc4b95ed3cffc1d628fb4bf621864b262449642e6",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Three obvious distinct examples in five seconds",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.7291666666666666,
+          "ordinary:five:party:bc52280837b5c125d8dc",
+          "Назови три повода поссориться из-за шаурмы."
+        ],
+        [
+          0.5979381443298969,
+          "ordinary:five:party:be9f985390cfbe5452a1",
+          "Назови три повода отменить поход в спортзал"
+        ],
+        [
+          0.5283018867924528,
+          "constructor:b17-fi-027",
+          "Назови три смешных повода ревновать к домашнему коту."
+        ],
+        [
+          0.5272727272727272,
+          "constructor:b17-fi-008",
+          "Назови три слова, которые мама скажет при виде беспорядка."
+        ],
+        [
+          0.5142857142857142,
+          "constructor:b19-fi-006",
+          "Назови три предмета, которые не стоит вешать на ёлку."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Быстрые три разных повода: жанр, субтитры, длительность/актёры; семейный конфликт выбора фильма, не повтор шаурмы по ответам. Лёгкий 1 уровень.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fi-005"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-five-couples-02",
+      "id": "constructor:v42-a-five-couples-02",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Назови три вещи, которыми пары делятся неохотно.",
+      "payloadProposal": {
+        "id": "v42-a-five-couples-02",
+        "game": "five",
+        "prompt": "Назови три вещи, которыми пары делятся неохотно.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "efb611dd72118b217ace0f2a48ba5d7318e02faae6a307dfc1910c6816053ce0",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Short playable; food blanket charger",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.7157894736842105,
+          "constructor:b17-fi-001",
+          "Назови три вещи, которыми прикрывают сон на работе."
+        ],
+        [
+          0.6923076923076923,
+          "constructor:b19-fi-012",
+          "Назови три вещи, которыми папа пытается заменить инструкцию."
+        ],
+        [
+          0.6595744680851063,
+          "ordinary:five:party:b45735dda8964e92b541",
+          "Назови три вещи, которыми нельзя заменять подушку"
+        ],
+        [
+          0.6534653465346535,
+          "ordinary:five:party:97fa86360c638107fdcb",
+          "Назови три вещи, которыми странно хвастаться на свидании"
+        ],
+        [
+          0.6526315789473685,
+          "ordinary:five:party:02d7238e712f7ac96b54",
+          "Назови три вещи, которые улетят с тебя на танцполе."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Быстро называются зарядка, одеяло, последний кусок еды, не требует приватных признаний. Отличается от #8 и открывает разные ответы, а не одно голосование.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fi-005"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-five-couples-03",
+      "id": "constructor:v42-a-five-couples-03",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Назови три места, где целоваться было бы неловко.",
+      "payloadProposal": {
+        "id": "v42-a-five-couples-03",
+        "game": "five",
+        "prompt": "Назови три места, где целоваться было бы неловко.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 1,
+        "adult": false
+      },
+      "payloadProposalDigest": "211600df22dfa5953c27876258368428b41a9406e37318d126f90d60f9d15d6b",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Fast familiar social examples",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.78,
+          "ordinary:five:party:1bd8eac95f2d1adeb437",
+          "Назови три места, где танцевать будет особенно неловко"
+        ],
+        [
+          0.7157894736842105,
+          "ordinary:five:party:3f1030e61f5fd7b18878",
+          "Назови три места, где стрёмно остаться без штанов."
+        ],
+        [
+          0.6238532110091743,
+          "constructor:b19-fi-013",
+          "Назови три места, где было бы странно встретить говорящего гуся."
+        ],
+        [
+          0.6236559139784946,
+          "constructor:b17-fi-006",
+          "Назови три места, где стрёмно записывать сторис."
+        ],
+        [
+          0.5918367346938775,
+          "constructor:b19-fi-006",
+          "Назови три предмета, которые не стоит вешать на ёлку."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Места с явным социальным табу: похороны, собеседование, родительское собрание. Поцелуй — безопасная романтическая тема без сексуальной детализации. Отличается от танцев/штанов по ответам.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-fi-005"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-sync-redflags-01",
+      "id": "constructor:v42-a-sync-redflags-01",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Что хуже на первом свидании?",
+      "payloadProposal": {
+        "id": "v42-a-sync-redflags-01",
+        "game": "sync",
+        "prompt": "Что хуже на первом свидании?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Хамит таксисту",
+          "Врёт о возрасте",
+          "Весь вечер говорит о себе"
+        ]
+      },
+      "payloadProposalDigest": "365743e5b94e28d092c0eb8e413bf28a3bd24e700aee24df06c8aaad4667407b",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Three comparable relationship warning signs",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.6461538461538462,
+          "constructor:b08-sy-020",
+          "Что хуже услышать сразу после свидания?"
+        ],
+        [
+          0.5428571428571428,
+          "constructor:b10-sy-004",
+          "Что хуже неожиданно обнаружить перед сдачей?"
+        ],
+        [
+          0.5357142857142857,
+          "constructor:b05-sy-007",
+          "Что хуже найти в отправленных?"
+        ],
+        [
+          0.5294117647058824,
+          "constructor:b08-sy-011",
+          "Что разрушит уверенный взгляд на свидании?"
+        ],
+        [
+          0.5283018867924528,
+          "ordinary:sync:holiday:63d520bc6383c2937cf2",
+          "Что на первом фото 2027-го?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 10,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 9.11,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три разных сравнимых предупреждения: грубость с посторонними, ложь, эгоцентризм. Это серьёзная синхронизация ценностей, не шутка; возможны разные аргументы, не один объективный ответ.",
+      "humorNotApplicableReason": "provocative serious values-comparison, not intended joke",
+      "baselineExactIDs": [
+        "constructor:b05-sy-017"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-sync-redflags-02",
+      "id": "constructor:v42-a-sync-redflags-02",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Какой контроль бесит сильнее?",
+      "payloadProposal": {
+        "id": "v42-a-sync-redflags-02",
+        "game": "sync",
+        "prompt": "Какой контроль бесит сильнее?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Отчёт о каждом шаге",
+          "Проверка телефона",
+          "Запрет на друзей"
+        ]
+      },
+      "payloadProposalDigest": "44171c2715af958b5770c407c7af8ba16b76cabda1fdc56b9e6981a53d8b2054",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Three clear independent boundaries",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.6176470588235294,
+          "ordinary:sync:smart:62c2e3866c10d4f847ce",
+          "Умный дом взбунтовался. Что бесит сильнее?"
+        ],
+        [
+          0.49230769230769234,
+          "constructor:b15-sy-022",
+          "Как сухо закончить любовное признание?"
+        ],
+        [
+          0.4878048780487805,
+          "constructor:b08-sy-013",
+          "Какой слоган для штор звучит максимально подозрительно?"
+        ],
+        [
+          0.4864864864864865,
+          "constructor:b15-sy-038",
+          "Какая надпись на трусах у краша смешит сильнее?"
+        ],
+        [
+          0.47058823529411764,
+          "constructor:b05-sy-026",
+          "Какое меню выглядит подозрительнее всего?"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.44,
+      "minApplicable": 7,
+      "hardFailures": [
+        "generic-relationship-checklist"
+      ],
+      "independentReason": "Варианты три стандартных пункта о контроле, звучит как анкета психолога без свежей ситуации; два пересекаются с #24. Лучше дать три конкретных неожиданных проявления контроля с различными границами.",
+      "humorNotApplicableReason": "provocative serious values-comparison, not intended joke",
+      "baselineExactIDs": [
+        "constructor:b05-sy-017"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v42-a-sync-redflags-03",
+      "id": "constructor:v42-a-sync-redflags-03",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Какая фраза насторожит быстрее?",
+      "payloadProposal": {
+        "id": "v42-a-sync-redflags-03",
+        "game": "sync",
+        "prompt": "Какая фраза насторожит быстрее?",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Все бывшие психи",
+          "Ты без меня никто",
+          "Не дружи с ним"
+        ]
+      },
+      "payloadProposalDigest": "58d8f12d14fa39497ce0b99a43f51eca52a7dc3038952e169a079fb7653a41a3",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Three recognizable dating flags",
+      "author": "v42-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4827586206896552,
+          "constructor:v42-a-sync-redflags-02",
+          "Какой контроль бесит сильнее?"
+        ],
+        [
+          0.47368421052631576,
+          "constructor:b15-sy-038",
+          "Какая надпись на трусах у краша смешит сильнее?"
+        ],
+        [
+          0.46153846153846156,
+          "constructor:b15-sy-006",
+          "Какой голос для навигатора быстрее всего надоест?"
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b05-sy-017",
+          "Что раздражает на встрече сильнее?"
+        ],
+        [
+          0.44155844155844154,
+          "constructor:b08-sy-017",
+          "Какая отмазка за сообщение от любовника нелепее?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.89,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три конкретные токсичные реплики, разные красные флаги: обвинение всех бывших, унижение, запрет контакта. Серьёзный выбор, а не шутка; отличен от #22 поведения на свидании. Не требует реальных признаний.",
+      "humorNotApplicableReason": "provocative serious values-comparison, not intended joke",
+      "baselineExactIDs": [
+        "constructor:b05-sy-017"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    }
+  ]
+}

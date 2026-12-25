@@ -1,0 +1,104 @@
+[
+  {
+    "index": 118,
+    "inventoryId": "svoyak:47:Декабрь: реальность и лента:3:ee7a47e550049a50a609",
+    "priorCatalog45Id": "svoyak:45:Декабрь: реальность и лента:3:ee7a47e550049a50a609",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "theme": "Декабрь: реальность и лента",
+    "tier": 3,
+    "adult": false,
+    "beforePrompt": "Какую невозможную «дату» Рождества форсили в международных мемах декабря 2026?",
+    "beforeDigest": "81dd8ddf4ca7fd6bf115a50a06f5ca6029e14078e6166ed7d16eeecb03b5f9f1",
+    "beforeRuntimeQuestion": {
+      "prompt": "Какую невозможную «дату» Рождества форсили в международных мемах декабря 2026?",
+      "choices": [
+        "24/25/26",
+        "26/26/26",
+        "25/25/25",
+        "31/31/26"
+      ],
+      "correct": 0,
+      "explanation": "Это шутка: 24 и 25 — числа декабря, 26 — конец года. Фото улицы 2013 служит иллюстрацией, не оригинальный мем.",
+      "alt": "Зимняя улица в праздничных огнях.",
+      "credit": "A Christmas Eve on Milwaukee Street.jpg — Chuck Hinrichs Jr | CC BY-SA 4.0 | resized and converted to WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Christmas_Eve_on_Milwaukee_Street.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "reference": "https://memestand.com/meme/24-25-26-christmas-eve/",
+      "photo": "media/v16/m-80ea55137def33.webp"
+    },
+    "beforePayload": {
+      "choices": [
+        "24/25/26",
+        "26/26/26",
+        "25/25/25",
+        "31/31/26"
+      ],
+      "correct": 0,
+      "explanation": "Это шутка: 24 и 25 — числа декабря, 26 — конец года. Фото улицы 2013 служит иллюстрацией, не оригинальный мем."
+    },
+    "afterPrompt": "Какая невозможная дата сочельника разошлась по X в декабре 2026?",
+    "afterPayload": {
+      "choices": [
+        "24/25/26",
+        "26/26/26",
+        "25/25/25",
+        "31/31/26"
+      ],
+      "correct": 0,
+      "explanation": "В меме склеили 24 и 25 декабря с 2026 годом: 24/25/26 — не календарная дата."
+    },
+    "afterPayloadDigest": "a95b69e92299af4df82d84bed2ab42f23662dad2cffbf826d08eae6a260bf09a",
+    "afterPromptDigest": "88e4cf906d87afd36df5e62de600db12fa593083261ecf2c4b9accac41a61c4a",
+    "afterRuntimeQuestion": {
+      "prompt": "Какая невозможная дата сочельника разошлась по X в декабре 2026?",
+      "choices": [
+        "24/25/26",
+        "26/26/26",
+        "25/25/25",
+        "31/31/26"
+      ],
+      "correct": 0,
+      "explanation": "В меме склеили 24 и 25 декабря с 2026 годом: 24/25/26 — не календарная дата.",
+      "reference": "https://memestand.com/meme/24-25-26-christmas-eve/"
+    },
+    "sourceContext": {
+      "classification": "actual dated meme fact, text-only; archival street photograph removed, never claim original meme image",
+      "source": "https://memestand.com/meme/24-25-26-christmas-eve/",
+      "sourceDate": "2026-12-19",
+      "sourceEvidence": "MemeStand lines16–22 documents 24/25/26 fake date, X reposts December14–17, origin unconfirmed. Lines39–53 identify date and credited post. No original protected image fetched, no copied visual."
+    },
+    "reason": "Short source-verified text-only question; removes unrelated 2013 Christmas street image and its attribution from new clue while preserving old catalog47 and asset.",
+    "decision": "pass",
+    "onlineParity": "Future new catalog only; old 47 immutable.",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "humorExcluded": null,
+    "hardFailures": [],
+    "independentReason": "Прямой MemeStand документирует именно 24/25/26 и массовые варианты в X в середине декабря: 14–17 декабря реальные ссылки постов; автор происхождения не установлен, материал написан 19 декабря. Вопрос не утверждает дату дебюта, авторство или мировой рейтинг, объяснение ровно соответствует шутке о соединении 24 декабря, 25 декабря и года 2026. Четыре коротких отличимых цифровых варианта, один ответ, подсказок к нему в формулировке нет. Для T3 знание конкретного декабрьского прикола или рассуждение о двух датах Рождества умеренно сложно. Улучшение содержательное: нерелевантное фото 2013 полностью убрано, старый каталог остаётся неизменным, текстовая ссылка на источник сохранена. Заголовок темы допускает актуальные мировые тренды, не утверждается российская массовость. Никаких внешних изображений/медиа не получено.",
+    "sourceVerification": [
+      {
+        "url": "https://memestand.com/meme/24-25-26-christmas-eve/",
+        "status": "direct source reopened, lines 15–24 and 39–53 support date/joke and X context; no original author claim; text only"
+      }
+    ],
+    "canonicalAfterPromptDigest": "88e4cf906d87afd36df5e62de600db12fa593083261ecf2c4b9accac41a61c4a",
+    "exactRuntimePreimageVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

@@ -1,0 +1,8 @@
+# Catalog 47: independently approved exact scope
+
+Catalog46 remains frozen. New catalog47: ten questions in two complete five-tier themes, five genuine licensed photographs, two count-neutral F117 and E118 question replacements (text only). The original candidate and independent gate are preserved in this directory.
+
+- `tusnya-catalog47-accepted.json`: SHA-256 88002896fe8092be85acdce8e911aff0cc2a2c3de6bd81673e6eb3c8fbfd583b; exact two themes only. The December mixed-year cohort contains September and December trends, so it is labelled “Итоги 2026 · разные месяцы” and does not increase strict recent-period quotas.
+- `tusnya-catalog47-f-accepted.json`: SHA-256 f379021e47643bea0755a588e191717366722940352b6d974c5fa17dec0dcffe; full independent accepted record set retained as provenance. Only quiz index117 in this file is applied by catalog47. Constructor/ordinary records in that source are not included by this change.
+- E118 has separately passed independent exact review (accepted SHA-256 88aa92e36e22803db1fbed852fc0eba26b196f456411f2f51c557d9d2def7a9c; text-only). The unrelated 2013 photo is excluded from the new question, but its file and all previously released catalog≤46 entries remain immutable. Catalog47 is still unpublished; this exact edit is included before launch. E116 and E120 remain held and unchanged.
+- 990 total selectable questions in 172 themes (977 default-active questions and 13 opt-in archive questions); 59 existing audio, 104 video, 333 photo, 494 text. The existing active catalog46 egg video resolution is preserved. No new audio, copyrighted music, or protected clips were downloaded or embedded.

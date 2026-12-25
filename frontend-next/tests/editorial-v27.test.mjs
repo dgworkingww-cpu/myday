@@ -1,3 +1,4 @@
+import {reviewOrdinaryV42} from "../src/games/editorial-ordinary-v42.ts";
 import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
 import {reviewV32Stock} from "../src/games/editorial-stock-v32.ts";
@@ -44,7 +45,7 @@ test('115 exact editorial replacements reach all nineteen actual ordinary modes 
    all.push(...deck);
    assert.equal(new Set(deck.map(key)).size,deck.length);
    for(const r of rows){
-    const [effective]=reviewThroughV37bStock(game,mood,[r.after]);assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
+    const [effective]=reviewOrdinaryV42(game,mood,reviewThroughV37bStock(game,mood,[r.after]));assert.equal(deck.filter(x=>key(x)===key(effective)).length,1,game+' '+mood+' '+key(r.after));
     assert.ok(!deck.some(x=>key(x)===key(r.before)),game+' obsolete '+key(r.before));
     assert.deepEqual(reviewV27Stock(game,mood,[r.before]),[r.after]);
    }

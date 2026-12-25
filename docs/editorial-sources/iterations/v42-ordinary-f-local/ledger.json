@@ -1,0 +1,478 @@
+{
+  "beforeCount": 6125,
+  "afterCount": 6125,
+  "sourceFiles": {
+    "tusnya-v42-catalog-f-independent-accepted.json": "f379021e47643bea0755a588e191717366722940352b6d974c5fa17dec0dcffe",
+    "tusnya-v42-catalog-f-refreeze7-independent-accepted.json": "aabea8b587a10ee0232aee91f8516c80807306f9d4bfb9d2e3156203b78947f3"
+  },
+  "sources": [
+    {
+      "index": 86,
+      "inventoryId": "ordinary:phone:memes:2538edd16e455c3f447e",
+      "id": "ordinary:phone:memes:2538edd16e455c3f447e",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кот с лицом судьи ставит минус ауру человеку.",
+      "beforePayload": "Кот с лицом судьи ставит минус ауру человеку.",
+      "beforeDigest": "acdef54d97fcdbc7fc68c97e8ae1db9d391b5a6fec57f8eeb0817ba5a131948f",
+      "afterPrompt": "Пчела в короне сидит на троне, человек ей кланяется.",
+      "afterPayload": "Пчела в короне сидит на троне, человек ей кланяется.",
+      "afterPayloadDigest": "64b6f9553ea9d019389c268dce18ee592b8b1e2b5e377717b440608c4f06833c",
+      "afterPromptDigest": "093e13075363edfe343cedc5d65bb5f6d1c99c4c4f14ebfd8b0aab256efe280d",
+      "sourceContext": {
+        "classification": "verified_meme_inspired_original_drawing_prompt",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Annual rating identifies TikTok bee-respect phrase; this proposed scene is original and fictional."
+          }
+        ]
+      },
+      "reason": "Вымышленная рисуемая сценка по документированному мемному мотиву уважения пчёлок. Жест поклона изображает уважение без слов или знаков ауры. Не оригинальный мем-кадр.",
+      "semanticScan": [
+        "Пчела с табличкой «уважать» стоит у огромной двери — статичный сюжет с надписью, здесь корона, трон и поклон без текста."
+      ],
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v42-f",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Уважение к пчёлам показано буквальным поклоном перед коронованной пчелой на троне: сцена без надписи, доступна для рисунка пальцем и смешно искажается цепочкой. Действующая пчела с табличкой у двери другой визуальный сюжет с текстом. Гэг оригинальный, а не утверждение о реальном кадре. Медиалогия строка109 подтверждает тренд, не требуем оригинального клипа.",
+      "sourceVerification": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "observed": "стр. lines79–109: рейтинг 2026, #13 тренд TikTok отношения к пчёлам; это годовой рейтинг, не неделя; сцена оригинальная."
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "phone",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 144,
+      "inventoryId": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+      "id": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кого спрашивают «Муся, это ты?»?",
+      "beforePayload": [
+        "Кого спрашивают «Муся, это ты?»?",
+        "Мусю"
+      ],
+      "beforeDigest": "ed070b81490c7f04bcd9fec09bbdb7e2865f042428f783f1e3639bd98f49d578",
+      "afterPrompt": "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+      "afterPayload": [
+        "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+        "Тигр"
+      ],
+      "afterPayloadDigest": "73c5dbf929a70a1c6d812cad80f61e103c7ba1eba6c4499ade0c3fdc05585fd3",
+      "afterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_only",
+        "claimsCurrentMeme": true,
+        "factSource": "https://t-j.ru/best-memes-2026/",
+        "sources": [
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Annual article lines219–224 labels original meme and describes tiger standing in swamp; later derivatives explicitly distinguished. Spring/April 2026 meme, no current-week claim. Direct source reopened and verified."
+          }
+        ]
+      },
+      "reason": "Уточнение оригинальной картинки исключает последующие варианты с другими животными/персонажами, ответ не в вопросе. T-J lines219–224 непосредственно называет оригинальную картинку и тигра. Текст, никакого оригинального медиа.",
+      "semanticScan": [
+        "Точная исходная карточка одна; новая формулировка единственная, проверен весь Wrong."
+      ],
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v42-f-reround",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obvious-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA",
+      "reroundOf": {
+        "previousAfterDigest": "aac7ccd61c1234d43a9058ced7bf37dc276be63d6f25905044643611a027cb42",
+        "previousHardFailures": [
+          "ambiguous-correct-answer"
+        ],
+        "previousIndependentReason": "Тигр подтверждён как первоначальная картинка; но сама проверенная статья прямо описывает дальнейшие варианты с другими домашними животными и персонажами в болоте. Без явного «на оригинальной картинке» честный судья может засчитать правильной ложную для иной версии реплику. Для игры «Ответь неправильно» нужен единственный очевидный эталон. Это не готовый вопрос.",
+        "independentGateSHA256": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26"
+      },
+      "refreezeOf": {
+        "previousCandidateSHA256": "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+        "previousIndependentGateSHA256": "44d30d691ccb592aee3eb481c01d180fa4451df3d6807aa53e2f3d4271391049",
+        "previousAfterPayloadDigest": "73c5dbf929a70a1c6d812cad80f61e103c7ba1eba6c4499ade0c3fdc05585fd3",
+        "previousDeclaredAfterPromptDigest": "c77acd1448decc12f1bf1b5f3db20adaa56cb2984c4a7a7dab05d58465ba199e",
+        "previousCanonicalAfterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+        "contentUnchanged": true,
+        "previousContentDecision": "pass",
+        "previousHardFailures": [
+          "noncanonical-after-prompt-digest"
+        ],
+        "previousIndependentReason": "Теперь явно «оригинальной картинке»; T—J линии219–224 прямо подписывает оригинал тигра и отличает последующие варианты. Чёткий один эталон для неверного ответа, коротко, мем знаком, другие игры задают другое: кто такая Муся/применить фразу, не оригинальный зверь. Только текст и будущая версия обычной колоды."
+      },
+      "contentDecision": "pass",
+      "canonicalAfterPromptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Теперь явно «оригинальной картинке»; T—J линии219–224 прямо подписывает оригинал тигра и отличает последующие варианты. Чёткий один эталон для неверного ответа, коротко, мем знаком, другие игры задают другое: кто такая Муся/применить фразу, не оригинальный зверь. Только текст и будущая версия обычной колоды.",
+      "sourceVerification": [
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "observed": "direct reopened lines219–224 original tiger in swamp, later variants distinct; April trend, not current-week claim."
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "wrong",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterPayloadHashVerified": true
+    }
+  ],
+  "scope": "Local ordinary Phone and Wrong only, same Mix projection. No backend version increment: Party23 does not implement either. Hub Phone chains start from player-entered text, not this ordinary deck. Wrong local only.",
+  "partyRevision": 23,
+  "adultPin": 21,
+  "actualInventory": {
+    "before": 6125,
+    "after": 6125,
+    "removed": [
+      {
+        "id": "ordinary:phone:memes:2538edd16e455c3f447e",
+        "scope": "ordinary",
+        "game": "phone",
+        "mood": "memes",
+        "prompt": "Кот с лицом судьи ставит минус ауру человеку.",
+        "payload": "Кот с лицом судьи ставит минус ауру человеку.",
+        "adult": false,
+        "availability": "active",
+        "promptDigest": "acdef54d97fcdbc7fc68c97e8ae1db9d391b5a6fec57f8eeb0817ba5a131948f",
+        "mechanicalFlags": [],
+        "editorial": {
+          "status": "unreviewed",
+          "score": null,
+          "reviewedAt": null,
+          "reason": null
+        }
+      },
+      {
+        "id": "ordinary:wrong:memes:d8e3a0efc5667ff4886e",
+        "scope": "ordinary",
+        "game": "wrong",
+        "mood": "memes",
+        "prompt": "Кого спрашивают «Муся, это ты?»?",
+        "payload": [
+          "Кого спрашивают «Муся, это ты?»?",
+          "Мусю"
+        ],
+        "adult": false,
+        "availability": "active",
+        "promptDigest": "ed070b81490c7f04bcd9fec09bbdb7e2865f042428f783f1e3639bd98f49d578",
+        "mechanicalFlags": [
+          "REVIEW_MULTIPLE_QUESTIONS"
+        ],
+        "editorial": {
+          "status": "unreviewed",
+          "score": null,
+          "reviewedAt": null,
+          "reason": null
+        }
+      }
+    ],
+    "added": [
+      {
+        "id": "ordinary:phone:memes:64b6f9553ea9d019389c",
+        "scope": "ordinary",
+        "game": "phone",
+        "mood": "memes",
+        "prompt": "Пчела в короне сидит на троне, человек ей кланяется.",
+        "payload": "Пчела в короне сидит на троне, человек ей кланяется.",
+        "adult": false,
+        "availability": "active",
+        "promptDigest": "093e13075363edfe343cedc5d65bb5f6d1c99c4c4f14ebfd8b0aab256efe280d",
+        "mechanicalFlags": [],
+        "editorial": {
+          "status": "unreviewed",
+          "score": null,
+          "reviewedAt": null,
+          "reason": null
+        }
+      },
+      {
+        "id": "ordinary:wrong:memes:73c5dbf929a70a1c6d81",
+        "scope": "ordinary",
+        "game": "wrong",
+        "mood": "memes",
+        "prompt": "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+        "payload": [
+          "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?",
+          "Тигр"
+        ],
+        "adult": false,
+        "availability": "active",
+        "promptDigest": "39d5e824981bb01d3cc942a1437819eade1c926cbd1fb55ab346013a15f10f04",
+        "mechanicalFlags": [
+          "REVIEW_MULTIPLE_QUESTIONS"
+        ],
+        "editorial": {
+          "status": "unreviewed",
+          "score": null,
+          "reviewedAt": null,
+          "reason": null
+        }
+      }
+    ],
+    "commonChanged": 0
+  },
+  "backendClosureHashes": {
+    "supabase/functions/tusnya-party/bank-v14.ts": "d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40",
+    "supabase/functions/tusnya-party/bank-v11.ts": "aad5b12f5ea43654f95d7a007148e82e786a427dc8b8c268ffbf2b326de6282b",
+    "supabase/functions/tusnya-party/bank-v12.ts": "1e6306dd81fe3e072f9382c6591f74a1c8eae3e9ca18cfafe4dfb590873dee9d",
+    "supabase/functions/tusnya-party/bank-v18.ts": "daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e",
+    "supabase/functions/tusnya-party/engine.ts": "372cb56c67b3b0a520427f5ff1931fcad4968e04d1fe419e8174d2617d8fb1a7",
+    "supabase/functions/tusnya-party/bank-v21.ts": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+    "supabase/functions/tusnya-party/telegram-auth.ts": "d09fc32a0cd95056064da213299c2f39af338c4cd60e3f34ba3252fabc83c485",
+    "supabase/functions/tusnya-party/api.ts": "7df732ded9c083269cd18594f54c1f05781b49be1fd4634cab540d6f678705a0",
+    "supabase/functions/tusnya-party/bank.ts": "3fa5a911220c300865092a8ef45723aa48e078291d6e0ada51c4223b2a1e3b7e",
+    "supabase/functions/tusnya-party/index.ts": "7641db1fb2042dac614212fa85bd9fe37d5ad8a31c697590377fc09c96973639",
+    "supabase/functions/tusnya-party/bank-v19.ts": "4011751db8aca0a58f5556a37b8530d9d9fccad7f02f18807281e4632d58d833",
+    "supabase/functions/tusnya-party/bank-v15.ts": "1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4",
+    "supabase/functions/tusnya-party/bank-v20.ts": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+    "supabase/functions/tusnya-party/bank-v13.ts": "75516bc543b44f443a2c71538189946e2ca5cdf13d7787c9291e0fa91c352c7f",
+    "supabase/functions/tusnya-party/bank-v22.ts": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+    "supabase/functions/tusnya-party/bank-v9.ts": "cab5c1436893b7935e1bc69878a0d58fb7d838131aeacf666dbb7c245513fa97",
+    "supabase/functions/tusnya-party/bank-v16.ts": "0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff",
+    "supabase/functions/tusnya-party/bank-v17.ts": "3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff",
+    "supabase/functions/tusnya-party/bank-v23.ts": "3248b8dcfb394677ca1007167326f70cd7f3d753fc8cd4dc30886e27c0c4869b",
+    "supabase/functions/myday-svoyak/packs.ts": "a5ea77ee19b83f056bd262b3f038653c3d42dbee3f6e3f11976fb6dde5ff1b5b",
+    "supabase/functions/myday-svoyak/tusnya.ts": "abef7c0c831261335ac42074311904f8aad2c895242fc4b347c3e10a808481fb",
+    "supabase/functions/myday-svoyak/engine.ts": "953dbb4018fd3f7ef7da73598b8e4aebefdcb41972d982e71b86b220f2bb52e4",
+    "supabase/functions/myday-svoyak/deck.ts": "9fd716cc2162230de6c740603ec373a60e6dd2eb60d49d25cddeb57f2cc1ce08",
+    "supabase/functions/myday-svoyak/telegram-auth.ts": "b1c119cd3f0f74843a6a216c953aba24ef98f63e0d4dd55da8c447eec80d0f48",
+    "supabase/functions/myday-svoyak/party-modifiers.ts": "05bca5b7709fbfee84324769133ab48ebaf2792dfb204ae95afdcb6f0f8b50de",
+    "supabase/functions/myday-svoyak/index.ts": "7b243660eb120ed0b4452cc8d95af5f2c9a1d30a9e99664e6e368790473c5aa0",
+    "supabase/functions/myday-svoyak/invite.ts": "ca64313394bbd14e5a03ea0cbc71e3dd7e41e648f3a3bb1c63787d26b96c6eb3",
+    "supabase/functions/myday-svoyak/reveal-media.ts": "bf890a646dbb4a5879e5f7043bc0864ea208b34c69dc9c0965632ee20c7b2eed",
+    "supabase/functions/myday-svoyak/arena.ts": "a8197d33d13d2a84de5492c2c19353e197f9ee5de3278b1529ab0c1d72606ea9",
+    "supabase/functions/myday-svoyak/rules.ts": "ec8300641bd92c3291fbfe43c5e83497cf3a4356aed973c44796ad0a1cf73b45",
+    "supabase/functions/myday-bot/language.ts": "b8a7c109513e83699647a165f5adae9de9c1ce397d2039141d21f0646b0e4c41",
+    "supabase/functions/myday-bot/timetable.ts": "40c3feb902c212d971a16fef0c3c2e54bd823382a0822e66da871e7f17f71b4a",
+    "supabase/functions/myday-bot/website-research.ts": "602009239a2a0be5f30a459f155844b8a494af87996ac84c14346b9ba2ecd126",
+    "supabase/functions/myday-bot/onboarding.ts": "d9e13ce01fda985ce58d0a9bcfb27a0ecdcc9201d90b5cd5d0acd41c3363e882",
+    "supabase/functions/myday-bot/schedule-parser.ts": "161aa101fcf4b11105d0612a1e1089aca05906a6b9aeee4f96da28c75eadc766",
+    "supabase/functions/myday-bot/index.ts": "345d16034c0c31ddbcb9c46ffcfed4930b40b1f066a83d7576fd04f4ce3eeaae",
+    "supabase/functions/myday-bot/review.ts": "66d3a50cf21c35b0b075b9cacbd1d0b5458649f6eda91e5b8f997ebbdf7ada83",
+    "supabase/functions/myday-bot/profile-merge.ts": "b8b7150a85887133c8aed36f995a1f2fcf4ae3bcc9f1962a84ff7cc56edcc982",
+    "supabase/functions/myday-bot/event-helpers.ts": "a020c81a825cbccd3b83566f3ba7b51c6e6f82ca636c82b6241f7a0b9f406148",
+    "supabase/functions/myday-bot/document-parser.ts": "e64d644326b49df5f022fcd13a1625f30b0184387ea30947b74e18bd614c72f4",
+    "supabase/functions/myday-bot/assistant-intents.ts": "a25a24dc4cc6afeeccc810dc1969f62b156a8e6abde5ade065530f6228b791ee",
+    "supabase/functions/_shared/ai-gateway.ts": "fc4f513c928a471cce7b6041d81db49d6617d787d5f4a0f7259296c6a4cc7b89",
+    "supabase/functions/_shared/profile-timezone.ts": "98900f5d9b782a0f02b2e0b2a08e316acd01b2f24392b0aace2004b6ed15ecff",
+    "supabase/functions/_shared/user-memory.ts": "4093f965c100ebef6f0be4cbdf0fb1e59b64292878a754e8bee63313a9fafdc6",
+    "supabase/functions/_shared/knowledge-retrieval.ts": "7989c7d0c6e8e2abec8031000b3fef6beadd11ca534a3d3f2222feb31ea5d47c",
+    "supabase/functions/_shared/unknown-signal.ts": "01249cd94dd39c294a990bafa894ddf97e5acd3a0bdf388cd95726a2192985a0",
+    "supabase/functions/myday-sync/telegram-auth.ts": "b1c119cd3f0f74843a6a216c953aba24ef98f63e0d4dd55da8c447eec80d0f48",
+    "supabase/functions/myday-sync/index.ts": "9d5b2b8f8b54c65da42ebcb1c35c2ff5f0c78939ac3886838d54b786c77bfa0a",
+    "supabase/functions/myday-pdf-parser/index.ts": "6be74fbe12bf956f5d6c31f33c06bdc8754ddb2084667c7cb9c9b755d349b966",
+    "supabase/functions/tusnya-hub/caption-visual-data.ts": "c1e1db74331d08fb5aa600ca52d30f5f788a31c0aefe790ffabce5f7a9b53cb8",
+    "supabase/functions/tusnya-hub/adapter.ts": "68ce3483ad91ffc4da68c0ceac6e276f02f8763688fc8133b381e5e6e11f7efb",
+    "supabase/functions/tusnya-hub/engine.ts": "2c1c14edb93f809e98004fb5a6c56cfeb72c6dfbd740db961de69a28a5c4deaf",
+    "supabase/functions/tusnya-hub/telegram-auth.ts": "d09fc32a0cd95056064da213299c2f39af338c4cd60e3f34ba3252fabc83c485",
+    "supabase/functions/tusnya-hub/caption-engine.ts": "f6038ac1e4d79a2f4faa8be3249435e8c3e4fe30c61b26637fa12a4718a58c48",
+    "supabase/functions/tusnya-hub/api.ts": "7155abffd1b567f2e864c860cf7322b9c5cc08f7a4e95f4d37a3894eebeb2e4e",
+    "supabase/functions/tusnya-hub/index.ts": "afefb6e2e85ce586b0621a84bd1b5cfc74bb8550eda5c97e3e8e88719ce43259",
+    "supabase/functions/tusnya-hub/caption-visual-editorial.ts": "16d6f794ac4c0c3794ce2a5a41adf101683a1dced042f2dcc9c757ab00829ee7",
+    "supabase/functions/tusnya-hub/phone-engine.ts": "4f30e39d567bf28aecaff09e39361429b938f67a4dd9526975b2a7eefa16522f",
+    "supabase/functions/tusnya-hub/svoyak-adapter.ts": "0da879e8aaf8c30bb5de69899fdbbf85dac6b9ff005334a2b0be23dc97424bb2",
+    "supabase/functions/tusnya-hub/caption-visual-extra-v26.ts": "cbbc6f5ac1700475acdd4ea96a90559ad439de7556e66240605402e7e63836c5",
+    "supabase/functions/tusnya-hub/caption-bank.ts": "d2274354bfb26c96b5322f3a208f1165e53fe49746e78c796cf407ae69837b43",
+    "supabase/functions/tusnya-hub/caption-visual-model.ts": "0e7d3c7ac416a54297990f02dea1176522d1bdeae57d00e4e1693234cd572cc4",
+    "supabase/functions/tusnya-hub/lie-engine.ts": "aad4d2a279755246c246dfcf6ffd1e843c0d305e68b2f3169012c28175dbfae7",
+    "supabase/functions/tusnya-hub/caption-visual-engine.ts": "a801260d8ea4646d1803650fb9be1bef1a7e655e2ce26492e0b8e5c4fbe61e8c",
+    "supabase/functions/myday-reminders/release-dispatch.ts": "34f277cedf2ce52c3d4a4edea037a993492a6ba64bdd2a0e1927e8f1a383499f",
+    "supabase/functions/myday-reminders/schedule-digests.ts": "5d09f3c6ac41ce0b71919c21e707fd25884ca7ed09bf82284519d64893480d55",
+    "supabase/functions/myday-reminders/index.ts": "2c326a0525bd9047dd399a496cf05449dd4df0d81ca7a423c8d839c059dceffd",
+    "supabase/functions/myday-reminders/planning-intelligence.ts": "95a22fef080f7354364946d7f08184dba99bbc9580e7b1afc23c6beaea28f31c",
+    "supabase/functions/myday-reminders/release-notifications.ts": "54fef9f56612213f0713a5011e8ff9042720a0d99664609944e960d4038bd269",
+    "supabase/functions/myday-document-analyze/index.ts": "cc587bffb4512ab6e2519e760e83cc48824423b81422eaa69ecdfc0af70b612d",
+    "supabase/functions/myday-svoyak/bank/party-finals-22.ts": "d138c7d60389062235f49417fbe8df5de034b7c7aefcf87c9ea8212ee4416534",
+    "supabase/functions/myday-svoyak/bank/editorial-41.ts": "61e632299f9b4346160b322ee0fbdb47d0b132828183442e7c44472b998d910a",
+    "supabase/functions/myday-svoyak/bank/factual-a.ts": "4ee6f625bd684600b2a2e50dc5716bae5a2505f5dd1a1813eaf78fc9fff906e9",
+    "supabase/functions/myday-svoyak/bank/party-editorial-14.ts": "4409eb22e10b9331f2b9f99b29db01b0c56639bc2882db6d8a1d04c5671f05bd",
+    "supabase/functions/myday-svoyak/bank/factual-cohorts-28.ts": "ac731622ee218d035aca32561cbd5c9965d0f827c793d6c8860b668b9f8e9a8f",
+    "supabase/functions/myday-svoyak/bank/quality-40.ts": "cd60d6e599dd429ea09eebb6cb45de3e8d5048f86ce7de94650511b8aaa31f2a",
+    "supabase/functions/myday-svoyak/bank/studio-shorts.ts": "8d1a0fc1fd337ccdf358b8e5fa8772eb6837888e251abafdcd6642516889fb3c",
+    "supabase/functions/myday-svoyak/bank/quality-37.ts": "1b85c183b481a7ff8fa4e494de4f8d60f9e57f82813854b06973938c7b46168c",
+    "supabase/functions/myday-svoyak/bank/factual-c.ts": "13b331ffe78eef9d89d59eb543fe6180a88e5263707e4ab80e797847803c5778",
+    "supabase/functions/myday-svoyak/bank/chaos.ts": "b7f54d9c85264db83f76add98bf1ea1856926470b1ce172c787338455ec4e50a",
+    "supabase/functions/myday-svoyak/bank/party-extra-themes.ts": "b814123bbde8a2d838270cc3c2ddb132563d88c6f0fed6b865b6d4e139385940",
+    "supabase/functions/myday-svoyak/bank/media-32-batch7.ts": "6e24863d729290c211d486221a8a2c81d759c2f626fcbe13774203d1e2c5676f",
+    "supabase/functions/myday-svoyak/bank/quality-31.ts": "e2280c6af8266bdc1a3f8b6d5f101bc15b24ddabb18c908cbd239993a3a43257",
+    "supabase/functions/myday-svoyak/bank/import-chart.ts": "b82bb7e03dfc256b92d788f882e88a7e54f5d296f58592ccd365aa4467e94c10",
+    "supabase/functions/myday-svoyak/bank/media-27-batch2.ts": "2f17767d1a80bed8ffe13af56928f67ad5acdba1adfd181e47d3b715b19afb69",
+    "supabase/functions/myday-svoyak/bank/editorial-27.ts": "ba86e7a7435c842ae3dd34ac4a34b22e6e12ad3281d0d2bf0c3f76e1f5c9835c",
+    "supabase/functions/myday-svoyak/bank/meme-registry-extension02.ts": "ce16ae50e93c32b2c4959be22a4e1f3b5529f75182c23b494876fb9eac7cbd4f",
+    "supabase/functions/myday-svoyak/bank/party-editorial-20.ts": "e8172457fc3981bda97ed16fa253df1ff80dec229c0c9f60dc80fb75d316fc2f",
+    "supabase/functions/myday-svoyak/bank/media.ts": "7eb0ababbd00cc2cbd9697ea7cb276fa74105550d6c1adc8eea1d15d44ea18f7",
+    "supabase/functions/myday-svoyak/bank/party-editorial-17.ts": "6259e9ec6df1191003a413c9a63e11084ac52e2fd91e84b8786f7860c3522428",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-b-tail.ts": "4de408eab699cf9e4c7c465cf4f1c2a352f2638dea7b03a47cff922a40337ba8",
+    "supabase/functions/myday-svoyak/bank/quality-39.ts": "a17ad52c6a5a341795d61dae6863524c3aaaa386e27fec1828bf1ea7969c6ce2",
+    "supabase/functions/myday-svoyak/bank/rewrite22-records.ts": "001d6aefcd16775de87280642a0a3e0cedf18c3784d9431b29ba4d7845d1f2b3",
+    "supabase/functions/myday-svoyak/bank/editorial-44.ts": "1a4a232a957a3426bd58da569e7827d1a3b603a5a27d017d5c65c205bcef61af",
+    "supabase/functions/myday-svoyak/bank/editorial-29.ts": "cac9bd1638bb4d685975a1922a0b2764f87c2778b9e04f52cde8826b55774d57",
+    "supabase/functions/myday-svoyak/bank/editorial-37.ts": "2c04f1dae40550dfa39d6fb7ce48340edd20e2aad7d52d8b29d24292e2347c08",
+    "supabase/functions/myday-svoyak/bank/editorial-40.ts": "f114a66ff6ae7f18f6046c79a58f8e7b8548c422bbeb838aaab0f33700e441a2",
+    "supabase/functions/myday-svoyak/bank/renew-hooks.ts": "314d69c7d0e3496300999d2291d39660bbdb08cf13665a50e4d8add1172d4b94",
+    "supabase/functions/myday-svoyak/bank/editorial-45.ts": "6ffac4563a63e62cb27b6c4adb2adad609123945ee988c2c5a04ed08f576df0c",
+    "supabase/functions/myday-svoyak/bank/editorial-24.ts": "defcd02b120a1010bb4d82aec7c6480fdbc1ebcf427be875c190dce96132025d",
+    "supabase/functions/myday-svoyak/bank/quality-38.ts": "eabf4548cd77cfc0601ad56cb4170d99f3c92ed45b92150876ca36dcb6e888a4",
+    "supabase/functions/myday-svoyak/bank/quality-33.ts": "a07a11f5195e83b8ada6ed7ede7877dbe669797820b22480c426be8646f89f4f",
+    "supabase/functions/myday-svoyak/bank/chart-2026.ts": "5cce2bc22633769a3e5f6882c6f57396b88abdb1200d7c35ac6a7ba895ef2acb",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-29.ts": "ecc0a8520e22bb7e6489892bbc1a24fbed5854e3000dbf0d5119ef7699da0e40",
+    "supabase/functions/myday-svoyak/bank/editorial-36.ts": "1f741b5875bb2bdb748475316c2d790d3176040f3149df17551615f4bc1789a5",
+    "supabase/functions/myday-svoyak/bank/holiday-23.ts": "ce9f6ded27dfc9180520f465446e2d08f9ed91fd6fbaf13d01dbf2b8b4726577",
+    "supabase/functions/myday-svoyak/bank/editorial-30.ts": "72ab391a60103a7a8378bdff421fa3f215535a596277cd623a9f7fc03939b7d2",
+    "supabase/functions/myday-svoyak/bank/quality-35.ts": "cb62cc4816295fc00e221693104e2d9371012efc357089a8aa4e26ef66b8076a",
+    "supabase/functions/myday-svoyak/bank/editorial-28.ts": "4f53e2b8861923b5139ca7e130a44f6484f816afd8b5bfce2b5c3df9c59428e3",
+    "supabase/functions/myday-svoyak/bank/visual-volume.ts": "281fc2a329991d38cd2272e471e0cdf01ceb5b6e7bc5539e1e39d11e4428f7b7",
+    "supabase/functions/myday-svoyak/bank/quality-34.ts": "a6741518fb011b5e3223662f28aaa88369c84c26bde553638a20ca5e08caf5d1",
+    "supabase/functions/myday-svoyak/bank/editorial-33.ts": "04f4fa245fbc9529812aec9cec1063dc0a105d85805138a9c9dd154da69bc5f2",
+    "supabase/functions/myday-svoyak/bank/quality-41.ts": "6ef05de9f571833308822f3b3a76217c67e2faad38b18be9d6d9ac5448624224",
+    "supabase/functions/myday-svoyak/bank/inline-videos-14.ts": "5458f284bf523501fac7c8ffb51532217403abaeb9b72e70001027e612b69b79",
+    "supabase/functions/myday-svoyak/bank/media-29-batch4.ts": "fe6c22940b51f2ce1a1e46464e0b91851b0e9c20af9426f50594cb41d31fa29e",
+    "supabase/functions/myday-svoyak/bank/dec23-chart.ts": "8cfea1e23f4ad1a8b8b52cd5792127dad1463b0e7e72ff4ba2cc50dedeaa3c6b",
+    "supabase/functions/myday-svoyak/bank/media-34-v27.ts": "c69cfd92b76ba7962bc454a23a3617e93fdde3c4d8e3ec67ef4e11d5685e7bec",
+    "supabase/functions/myday-svoyak/bank/editorial-38.ts": "ae998e2dee7fe561a15c496a3755ba5fa5496f59301895d8ef10bfb47790af16",
+    "supabase/functions/myday-svoyak/bank/party-editorial-18.ts": "0d6f1a27797b2b53d32eaaa12361b851a2f0ea4cf320b11cf8056bdf38d0e1dd",
+    "supabase/functions/myday-svoyak/bank/party-editorial-16.ts": "c2ec1876390064d1e68e274349389d71dfed53755ed829bcb80133bfb0f73a3a",
+    "supabase/functions/myday-svoyak/bank/editorial-34.ts": "81b119f0743b6cc38af3fb2fbc7d65074eaea6d4d37525a0908b59290f2b3f38",
+    "supabase/functions/myday-svoyak/bank/party-dj.ts": "c86b493d20386067426c880312386414b208d46b81734a45fd0d8333bd514fd3",
+    "supabase/functions/myday-svoyak/bank/editorial-46.ts": "92855d0285b2e237925b3f293dd6c1c0a29cf5abce741c1ce6d654834d02a19b",
+    "supabase/functions/myday-svoyak/bank/media-31-batch6.ts": "666506158d291a0777f36a305be93e4775bf1a9e8ad47bd5a4e5dc274a8cc337",
+    "supabase/functions/myday-svoyak/bank/december.ts": "9e24ff7d73faec2c3e47cf8eec296f95feec9eb179d447def60061b713623f29",
+    "supabase/functions/myday-svoyak/bank/editorial-43.ts": "d5a3dd646277d830e33f82e0f37274ecbaa5c6b8e7d31388b1b8096dba00805d",
+    "supabase/functions/myday-svoyak/bank/youth-media.ts": "2dba293f3ad485d7c44063cdcd9a4d3ca9b617bdc590507e9a199d2d0c09095f",
+    "supabase/functions/myday-svoyak/bank/editorial-39.ts": "a2e354d53e843727ca012fc56159bcbd736edcd5ee13aa6edcc99f27b65de5f4",
+    "supabase/functions/myday-svoyak/bank/party-fresh.ts": "53a31cbbde5320dba0836f0b67a61fc07aee0f4abc99b80fc3d8473e615486ee",
+    "supabase/functions/myday-svoyak/bank/late-trends-15.ts": "311af96843906600531f041deb6f9331d44c3bfc1917ab3608330185a34a518b",
+    "supabase/functions/myday-svoyak/bank/late-b.ts": "21dd96bf53d54838a8ce078e18bd6def4486f941bd89e8440f185f87471874a9",
+    "supabase/functions/myday-svoyak/bank/party-loop-02.ts": "37ad7c748c4c12d9a93a3bdb9c53a6a4d1546ac3985c7f429ebe99289a371482",
+    "supabase/functions/myday-svoyak/bank/editorial-35.ts": "7453671cdc9836f57f37a0a425d4ff71f9e5734c9a298e17f7cb3bcd77481472",
+    "supabase/functions/myday-svoyak/bank/hybrids.ts": "7c4b926f2c66fcc09b1d5c7f977a2b239af09ecf09bab1d12f28fef86dd81cf2",
+    "supabase/functions/myday-svoyak/bank/quality-42.ts": "eb5cec3dbf3b433e6f109722c30bda7cabf2477c0b7bc33ff6cbae76402d7444",
+    "supabase/functions/myday-svoyak/bank/party-editorial-19.ts": "86050464cd7325e9effd43ee567743698a4b6532eee47598316456c4addc8762",
+    "supabase/functions/myday-svoyak/bank/quality-36.ts": "8517f7c73e3c6a403803bc781d9da78920006a09a20b46ee690e5d40ee9db2a2",
+    "supabase/functions/myday-svoyak/bank/additional-photos.ts": "db9e19a1e816c3a0f1d95e565d34a7ff5c1438cb6fb01612cb6b4cf7b6a65a23",
+    "supabase/functions/myday-svoyak/bank/editorial-31.ts": "9842226ca686da0b68d36c0e5f195de776f839678f21e154d67603b6c61c2c4b",
+    "supabase/functions/myday-svoyak/bank/current-chart-extra.ts": "94349c1b606703fbc098dd34b66ad9c2d8d58cd754f9285a5b64c9ef90e761af",
+    "supabase/functions/myday-svoyak/bank/party-editorial-21.ts": "648502c4b185eac2ac304faef124266c5120ee99c8d1e73b8c8e5a92542e1f2e",
+    "supabase/functions/myday-svoyak/bank/short.ts": "1dcec341f082c8b9b7abe0b7110299e24a0656c3d6d1a8826870e4380ce5c2fe",
+    "supabase/functions/myday-svoyak/bank/inline-trends-15.ts": "22bb76cf344a0d50baa3b229c6ff8d125b43db771d24eb57b5ace2d6e5154dd0",
+    "supabase/functions/myday-svoyak/bank/youth.ts": "57b204b28eb9098e0b084f7608e042b94355eb17952b7076fc791752e19cb039",
+    "supabase/functions/myday-svoyak/bank/quality-32.ts": "3a94a6d0ed0a887440cbbdcde3384e2631028eedba50abc9b30edbdf1313ee4a",
+    "supabase/functions/myday-svoyak/bank/party-editorial-13.ts": "2071f2e4cbbbd6bea45ceb1f5a63946b2b5e525bb5f83c3caf2188b6d93a4724",
+    "supabase/functions/myday-svoyak/bank/film-credits.ts": "85ea8dee946acfc52101e1b9732c8781e99b7039fe233817d4147ab081334d6a",
+    "supabase/functions/myday-svoyak/bank/party-editorial-22.ts": "f4aa1455e4e25533ce2afb907d5a7811483106c8f417ae3e119ec70162814c1c",
+    "supabase/functions/myday-svoyak/bank/after-hours.ts": "167e140392883dbfa74daba3c2de058058b5c6ed2ff67ae85ca4149633abb496",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-b.ts": "945447590b3a8ba7d7c5f896c7fd72037f9ae5c86281c1f61d726c2f38c1e9b1",
+    "supabase/functions/myday-svoyak/bank/editorial-25.ts": "1954def80f2ed4edbb2f0b3bb843a78dd284df34c95ddd5271bef5dee257e336",
+    "supabase/functions/myday-svoyak/bank/inline-clips-14.ts": "9fd5a8385e4f7352eeec7c50d4df20ace68b27a1e9dfca578017b35b910e8e4d",
+    "supabase/functions/myday-svoyak/bank/party-loop-01.ts": "6a92d789491f7cf758159d7172d6e939bfb68b942219183941c92c6848caa232",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-27.ts": "050e53b73605ac23e54aef0c1eb73a7f1bdf6fe59a44ae0aa41b7db918a83a2c",
+    "supabase/functions/myday-svoyak/bank/editorial-26.ts": "4b97c2a71b82ce256e925c68b4bfac968ced13c4be2237dc069b1c858467ee1c",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-30.ts": "37cb9e9d1cb8fe17b5c07adf66991cb2e786bf6eca1126014ad035a6390d6247",
+    "supabase/functions/myday-svoyak/bank/editorial.ts": "6a8dbc29eaf3e38a7d618d6a55a6932d710719ce8768274547f780281e1f7c19",
+    "supabase/functions/myday-svoyak/bank/inline-clips.ts": "823d814acd9fc384fa0eeb026aa1d08729d753b369ad7d215df86a138d3c201a",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-a.ts": "eeadb2324b050da3d461a7c7f95d0b0d3387e0603b8841e25adbbbedaa28b779",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-28.ts": "5a66acf3f38987487b0007569188cbb6072cc55d45a2e22d8da05a9258cd4a86",
+    "supabase/functions/myday-svoyak/bank/real-party.ts": "c35c7e119adbe0561c8a577cb205eb4ba5286165be959d8944eb08f95923ad56",
+    "supabase/functions/myday-svoyak/bank/editorial-42.ts": "fcc0254c433eb9115b6f880ba25d3917ea0e6857c67feac7485e0476eb79502d",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-a-dark.ts": "f1f8947580736762e769e72f9b864b946e2be797b5beb5b7f6c554fe883eafdb",
+    "supabase/functions/myday-svoyak/bank/meme-registry-bank.ts": "145704573f837a674254ca006cd04c864d5db7adbc9643bf9cb3c3c2eeee13ac",
+    "supabase/functions/myday-svoyak/bank/media-28-batch3.ts": "6697c47aed234ae63db604f5698400f5dd4c97970427bda29f25142331fb7ebd",
+    "supabase/functions/myday-svoyak/bank/easy.ts": "fe249ef471badb5acc5d2fe13547b1cc5bdb3d844f7bdc5e147d9264ae913b27",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-35-v28.ts": "57ba484e156307aff1275649544693b859459d3fc10403b7534daed5839c91a3",
+    "supabase/functions/myday-svoyak/bank/factual-b.ts": "f5991097e43e7c23c31d757c5efd43b3174e3d281eae0027c5df3eafd9d732b9",
+    "supabase/functions/myday-svoyak/bank/editorial-32.ts": "a097d0bbd6a3ef1af92d7ccf33e9f17c323a26f939f706b97f24c54f376fcd16",
+    "supabase/functions/myday-svoyak/bank/renew-photo.ts": "07dfd370ceba54bbd17eea79578fbf9077dfcdbccf815785028e3a15d08bcd3b",
+    "supabase/functions/myday-svoyak/bank/media-26.ts": "a24254cac0c1e243b345f814b487433785862aa48a463f12784f1a7a8b12c94d",
+    "supabase/functions/myday-svoyak/bank/late-a.ts": "edbe56eaa6bf590eff001495ec42aec669cafdd45338348f0e8b9027cd7862c8",
+    "supabase/functions/myday-svoyak/bank/media-30-batch5.ts": "0515ebeaa0f4d6e9c016a102722ae99becd942a98f82fa98a9966e19ed5ae0b4",
+    "supabase/functions/myday-svoyak/bank/late-december.ts": "e6e09bfe1b61c2de60c143e824d80d997ace40ad2b36e9e182e3791f2528c4d5",
+    "supabase/functions/myday-svoyak/bank/studio-photos.ts": "b6b819750d6093e5bb594a0ca208579022fe503194e4723bbd675a1a6c18354b",
+    "supabase/functions/myday-svoyak/bank/renew.ts": "8b5a458673709f6242551a6dd6caa5b64d60947bb626c94e0f166d6eedfc71b5"
+  }
+}

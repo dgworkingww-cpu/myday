@@ -1,0 +1,527 @@
+{
+  "beforeConstructor": 3287,
+  "afterConstructor": 3287,
+  "batches": [
+    {
+      "kind": "initial",
+      "candidate": "initial-candidate.json",
+      "gate": "initial-gate.json",
+      "accepted": "initial-accepted.json",
+      "candidateCount": 13,
+      "acceptedCount": 6
+    },
+    {
+      "kind": "refreeze7",
+      "candidate": "refreeze7-candidate.json",
+      "gate": "refreeze7-gate.json",
+      "accepted": "refreeze7-accepted.json",
+      "candidateCount": 7,
+      "acceptedCount": 6
+    },
+    {
+      "kind": "last27",
+      "candidate": "last27-candidate.json",
+      "gate": "last27-gate.json",
+      "accepted": "last27-accepted.json",
+      "candidateCount": 1,
+      "acceptedCount": 1
+    }
+  ],
+  "files": {
+    "initial-candidate.json": "cfdacc4608fe9842a96e0e69f044868a8d32abc20a6258f8bf09722a459e61a0",
+    "initial-gate.json": "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26",
+    "initial-accepted.json": "f379021e47643bea0755a588e191717366722940352b6d974c5fa17dec0dcffe",
+    "refreeze7-candidate.json": "fefb15e15fc8bc400e2101726f6fb117e88af703256ce117dcc219df7ea80a37",
+    "refreeze7-gate.json": "1cb781d9c92ed1d1dba2d7ebc6655dda03ec43fa3d63c9eb49a21b1bd1e49b41",
+    "refreeze7-accepted.json": "aabea8b587a10ee0232aee91f8516c80807306f9d4bfb9d2e3156203b78947f3",
+    "last27-candidate.json": "3909d5d8d88fd0848af64f718d61b186fd57419a5fad367a8c4993c1f5008dbe",
+    "last27-gate.json": "245db1e7db6706b5d6f21f6ad2f073621139314007aff95623a31df437f8de40",
+    "last27-accepted.json": "63b066ca7ecd7d7f38cb19ce54a86a472d8aeb5ead9e796f3a1f9463d22d9da6",
+    "audit-f-review.json": "ef040f2afbd1788c9986eb98b8846dbdcaf8397e245a1790e35d748d87bad404",
+    "audit-f-sample.json": "233e67ba0cc06ba06650b51da3e1f4152170ef10253b99aee5be8da599b0c22f",
+    "audit-f-check.json": "c0483ba1c2eb911d05794a7f2b99cc52bfb5c3636506db1bc618519a0bd9863d",
+    "audit-f-summary.json": "8eedfc14c227ad23c5b0d8cdc83886fb6c8bab04b65ba4f44e9757f7e4549dcf",
+    "audit-f-disjoint-proof.json": "9cce2a6f96b5278f6343d7d4fd25d37cee136c69be6b97cf22eea9c511c3d809",
+    "previous-priority-proof.json": "9870f95e64842f43d853656e222168725113b18770f7e0ab3ea0404caf41d375"
+  },
+  "rows": [
+    {
+      "id": "constructor:b10-au-012",
+      "kind": "initial",
+      "score": 8.6,
+      "priorDigest": "6b4e86d8f59fce6b50a326d315f0b291883212fc360c3b8d6105ce26fbfd3468",
+      "runtimeDigest": "5b4cff8a46d4d2d121a003fe363c00003751e42dacfcf6ad5b4031c213df26fb",
+      "before": {
+        "id": "b10-au-012",
+        "game": "auction",
+        "prompt": "Сколько забавных названий для вымышленного тура по квартире на тусовке придумаешь?",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-au-012",
+        "game": "auction",
+        "prompt": "Предметы, о которые спотыкаются ночью после тусовки",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b06-im-010",
+      "kind": "initial",
+      "score": 8.4,
+      "priorDigest": "4becfea3dd1e2708dac98ca3039b6ad9799d4dd0e99688d7bc8990e612ad07af",
+      "runtimeDigest": "41168936c70f2e95cffc3fcba9ea9c82ce69cdc35b77fe02c0f5cf4e588bc6a4",
+      "before": {
+        "id": "b06-im-010",
+        "game": "imposter",
+        "prompt": "Лента развлечений",
+        "topics": [
+          "socialMedia",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Клип",
+          "Сторис"
+        ]
+      },
+      "after": {
+        "id": "b06-im-010",
+        "game": "imposter",
+        "prompt": "Реакции на смешной пост",
+        "topics": [
+          "socialMedia",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Колкий комментарий",
+          "Смешная гифка"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b10-ph-033",
+      "kind": "initial",
+      "score": 9,
+      "priorDigest": "6408d59a0ddc12591d6f1ee6d06512c3ed9215967897e899fb069a56c8660d95",
+      "runtimeDigest": "18543346508a8e0f1d04fb0b464c7f2876c42591e63b2c36e88e3d3e391013a5",
+      "before": {
+        "id": "b10-ph-033",
+        "game": "phone",
+        "prompt": "Продавец праздничного белья заклеивает коробку ёлочной наклейкой.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-ph-033",
+        "game": "phone",
+        "prompt": "Из подарка под ёлкой торчат кружевные трусы и розовые наручники.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b19-tr-005",
+      "kind": "initial",
+      "score": 9.3,
+      "priorDigest": "7d4855bd9f7fb8d8608d693c36eedc1da65c1a29e57ecb8193481c103a7bd7e7",
+      "runtimeDigest": "1965fd5f428d1d4217d5380548ea32fccaec4a886de4d6432ead92c7743222b2",
+      "before": {
+        "id": "b19-tr-005",
+        "game": "truth",
+        "prompt": "Какой ваш внутренний прикол невозможно объяснить без схемы и трёх свидетелей?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b19-tr-005",
+        "game": "truth",
+        "prompt": "Когда друг помог тебе так, что стало только хуже?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b05-ch-010",
+      "kind": "refreeze7",
+      "score": 8.6,
+      "priorDigest": "0804ffe1d1e7f6e923158f1d0a51c5eec0d251d347237add645dbdc05bd7c364",
+      "runtimeDigest": "80cf365b3812ce728f5a26abca60411f6a66bb4d1c2082d42e9fa2a8d79447d5",
+      "before": {
+        "id": "b05-ch-010",
+        "game": "charades",
+        "prompt": "Бабушкин вареник",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b05-ch-010",
+        "game": "charades",
+        "prompt": "Кормит малыша самолётиком",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b12-ch-031",
+      "kind": "refreeze7",
+      "score": 8.6,
+      "priorDigest": "0289a0508eeb8f8e9a99d710ace51ae4a1d81948632011a98ca485cb5511e37e",
+      "runtimeDigest": "ccc306511458e81e1493782839f5abfccd89f11bfe567a1b98e8fa3dac675b4c",
+      "before": {
+        "id": "b12-ch-031",
+        "game": "charades",
+        "prompt": "Халат с мишурой",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-ch-031",
+        "game": "charades",
+        "prompt": "Секс-кукла под ёлкой",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b09-da-020",
+      "kind": "refreeze7",
+      "score": 9.1,
+      "priorDigest": "9334cb12f948c2213776d8510d141c147bef3d0b9c9e5091eeb61531199d7feb",
+      "runtimeDigest": "6f893752a4deeeff4e30bb46de0ea3cc31e164e9b18474a221a61c2c0440d609",
+      "before": {
+        "id": "b09-da-020",
+        "game": "dare",
+        "prompt": "Разыграй пародийный диалог судьи и героя, который ревнует спутника к шоколадке.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-da-020",
+        "game": "dare",
+        "prompt": "Сыграй ревнивца, который требует у сексолога справку, что флирта с партнёром не было.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b10-wr-013",
+      "kind": "refreeze7",
+      "score": 8.7,
+      "priorDigest": "14565383358d1a766609909058b0c1da44ccfc70515ca2d652fa7c31ef91f6ba",
+      "runtimeDigest": "0f6845d63f5640c3df01a15835976f3c47a47cf13c4ca504ab75cbdbeaacd14f",
+      "before": {
+        "id": "b10-wr-013",
+        "game": "wrong",
+        "prompt": "Что обычно выдаёт микрофон через колонки: звук или картофель?",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Звук"
+      },
+      "after": {
+        "id": "b10-wr-013",
+        "game": "wrong",
+        "prompt": "Какой орган нужен гению, который проиграл спор навигатору?",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Мозг, головной мозг"
+      }
+    },
+    {
+      "id": "constructor:b10-wr-024",
+      "kind": "refreeze7",
+      "score": 8.4,
+      "priorDigest": "6f5445b5300d6a09f8cae814fb4dcb2ce40d253b537b928e5fb77a7840534761",
+      "runtimeDigest": "8a519b9077e88803e95a48744d98063887cf6822571d37fa8599e20de8636f43",
+      "before": {
+        "id": "b10-wr-024",
+        "game": "wrong",
+        "prompt": "Что обычно ставят вместо подписи в романтическом сообщении: смайлик-поцелуй или печать налоговой?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Смайлик-поцелуй"
+      },
+      "after": {
+        "id": "b10-wr-024",
+        "game": "wrong",
+        "prompt": "Как называют откровенное фото, которое краш прислал в личку?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Нюдс, нюд, интимное фото, фото ню, интимка"
+      }
+    },
+    {
+      "id": "constructor:b09-ch-033",
+      "kind": "last27",
+      "score": 8.4,
+      "priorDigest": "8891911595ce9c1ca63fda5325006d8bfa9c471946c608a3918822d92d9d8f95",
+      "runtimeDigest": "c8ae82547fe2129adb9c78c2d1b1a6d093da0199d61e309fff0f6f70e424e120",
+      "before": {
+        "id": "b09-ch-033",
+        "game": "charades",
+        "prompt": "Чулок на голове",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-ch-033",
+        "game": "charades",
+        "prompt": "Селфи голой задницы",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    }
+  ],
+  "heldFinalIDs": [],
+  "scope": "local ctor only; accepted ordinary/quiz excluded here, preserved source proof"
+}

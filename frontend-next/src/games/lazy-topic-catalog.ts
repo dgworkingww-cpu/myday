@@ -129,13 +129,39 @@ export const activeTopicCatalogV40Final=(()=>{
 })();
 
 // V41 exact audit-E successor. Historical V40 final repaired selector stays frozen.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV41Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV40Final.load(game),import("./editorial-v41-audit-e.ts")]).then(([cards,m])=>{const next=m.reviewV41AuditE(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V42 independently approved new strict single-topic cards. Historical V41 fixed.
+export const activeTopicCatalogV42Sparse=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV41Final.load(game),import("./editorial-v42-sparse-social.ts")]).then(([cards,m])=>{const next=m.addV42SparseSocial(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V42 audit-F exact local replacements; historical sparse selector stays fixed.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV42Sparse.load(game),import("./editorial-v42-audit-f.ts")]).then(([cards,m])=>{const next=m.reviewV42AuditF(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

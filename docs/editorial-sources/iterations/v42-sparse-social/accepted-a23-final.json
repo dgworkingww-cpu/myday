@@ -1,0 +1,119 @@
+[
+  {
+    "inventoryId": "constructor:v42-a-sync-redflags-02",
+    "id": "constructor:v42-a-sync-redflags-02",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Партнёр устроил аудит. Что насторожит сильнее?",
+    "payloadProposal": {
+      "id": "v42-a-sync-redflags-02",
+      "game": "sync",
+      "prompt": "Партнёр устроил аудит. Что насторожит сильнее?",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Требует фото, что ты дома",
+        "Проверяет чеки за кофе",
+        "Требует согласовать с ним гостей на твоём дне рождения"
+      ]
+    },
+    "payloadProposalDigest": "6e88a20ada7feb4fba23f6da354859489f7b000ecf096cdf9df0eb1e0308403a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "three concrete everyday control scenes, no real disclosure",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4864864864864865,
+        "constructor:v42-a-sync-redflags-03",
+        "Какая фраза насторожит быстрее?"
+      ],
+      [
+        0.4731182795698925,
+        "constructor:b04-sy-009",
+        "Аэрогрильный блогер завирусился. Что снимет дальше?"
+      ],
+      [
+        0.4423076923076923,
+        "constructor:b04-sy-023",
+        "Какое послание из ночного чата утром выглядит подозрительнее?"
+      ],
+      [
+        0.44155844155844154,
+        "constructor:b05-sy-017",
+        "Что раздражает на встрече сильнее?"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:sync:smart:62c2e3866c10d4f847ce",
+        "Умный дом взбунтовался. Что бесит сильнее?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 23,
+      "originalPayloadDigest": "44171c2715af958b5770c407c7af8ba16b76cabda1fdc56b9e6981a53d8b2054",
+      "independentReason": "Варианты три стандартных пункта о контроле, звучит как анкета психолога без свежей ситуации; два пересекаются с #24. Лучше дать три конкретных неожиданных проявления контроля с различными границами.",
+      "hardFailures": [
+        "generic-relationship-checklist"
+      ]
+    },
+    "reround2": {
+      "priorPayloadDigest": "c52df534e5312f7d58e7f55f3f2723ac9aa70cd726530168ea3752f602d6398f",
+      "independentReason": "Первые два варианта конкретно нарушают личные границы; «согласует список гостей без тебя» не объясняет с кем и почему, может быть нормальным планированием собственной встречи и не проявлением контроля. Как для Sync три равноправных red flags должны быть однозначно сравнимы; заменить, например, на «Требует согласовать с ним гостей на твоём дне рождения». Сохранить конкретные поступки вместо чеклиста.",
+      "hardFailures": [
+        "unbalanced-choice-ambiguity"
+      ],
+      "changedField": "choices[2]"
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "mean": 8.78,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три конкретные формы навязчивого контроля: требование доказать местоположение, проверка расходов и право вето на гостей собственного праздника. Третий теперь однозначен, а не нормальная организация общего события. Выбор зависит от личных границ, все варианты правдоподобны; можно обсуждать без признаний. Отличается от A1 (хамство/ложь/эгоцентризм на первом свидании) и A3 (три токсичные реплики), а также отдельной взрослой карточки b15-sy-034 с пародийным офисным аудитом. Нет фактических или трендовых утверждений.",
+    "humorNotApplicableReason": "серьёзное сравнение личных границ в Sync, шутка не обязательна",
+    "baselineExactIDs": [
+      "constructor:b05-sy-017"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "exactPriorHoldReasonsVerified": true,
+    "onlyChoicesIndex2Changed": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  }
+]

@@ -1,0 +1,517 @@
+{
+  "catalogBase": 46,
+  "draftCatalog": 47,
+  "checkedAt": "2026-12-25",
+  "authorStatus": "independently accepted exact complete themes; not integrated or published",
+  "historicalScan": {
+    "active45": 965,
+    "distinctHistoricalBodies24to45": 1452,
+    "immutableAccepted46CandidateSHA256": "28cfadf93a82b9daf62a41f998949b43ecddc97993b0062b2b6c51fb5155a156",
+    "accepted46NewRows": 15,
+    "noExactPromptDuplicate": true,
+    "noExactSourceOrOpaquePhotoDuplicate": true,
+    "semanticReviewNotes": "Common memes 67, bee, Cheremsha, banana fruit soap, Pibbl, Punch, Rumpel, Durov, Khimki dancing tree, December calendar gag, Evloev gesture, and original direction variant already present; not repeated. Secret Third Option specific call action distinct from prior direction. No separate finals drafted to avoid weak filler."
+  },
+  "themes": [
+    {
+      "name": "Декабрь 2026: лента опять чудит",
+      "context": "memes",
+      "description": "Actual late-year Russian network memes and reported international TikTok food trend covered in Russian media. No claim of live TikTok top, original media rights not established; no unlicensed asset fetched.",
+      "rows": [
+        {
+          "id": "v47-draft-1-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Какую привычную нам крупу западные фуд-блогеры в декабре превратили в тренд TikTok?",
+            "choices": [
+              "Пшено",
+              "Гречку",
+              "Перловку",
+              "Манку"
+            ],
+            "correct": 1,
+            "explanation": "В конце декабря западные фуд-блогеры продвигали гречневые боулы; появилось сообщество buckwheat girls. Для нас это давно привычная еда.",
+            "reference": "https://1prime.ru/20261224/grechka-876343182.html"
+          },
+          "sourceEvidence": {
+            "reference": "https://1prime.ru/20261224/grechka-876343182.html",
+            "fact": "Prime 24 Dec 2026 describes buckwheat girls and references Western trend; Harper’s Bazaar direct published 22 Dec 2026, lines225–232, explicitly describes TikTok buckwheat influencers. https://www.harpersbazaar.com/beauty/diet-fitness/a74762745/buckwheat-wellness-food-trend/. The ingredient is a reported food-content trend, not a medical claim or assertion TikTok itself declared it.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Everyday pantry item, unexpected overseas trend; distinct from fictional banana memes.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "5357352443dbb244d2280657bc214c85cd9aa2194e4c20f6192b033d9cee2714",
+          "promptSHA256": "431e1f6be64334303c829e62d50452cdc418e8f4b9ee04a2ecc3c5c081140dbe"
+        },
+        {
+          "id": "v47-draft-1-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Из декабрьских скетчей «Как бы я поступил» в обычную речь перешло что?",
+            "choices": [
+              "Английские словечки",
+              "Фраза в конце каждого ролика",
+              "Манера говорить",
+              "Длинная пауза перед ответом"
+            ],
+            "correct": 2,
+            "explanation": "Люди стали повторять узнаваемую смешную интонацию этих скетчей даже в бытовых разговорах.",
+            "reference": "https://tvgram.ru/proektshmel/17531"
+          },
+          "sourceEvidence": {
+            "reference": "https://tvgram.ru/proektshmel/17531",
+            "fact": "Dated Dec20 post by Project Shmel and actual comment discussion; other independent curator https://telemetr.io/ru/channels/2505589892-trendi/posts reports same trend. No original audio retrieved; the exact origin/voice is not claimed.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Recognizable meme format, answer is the performative delivery not a generic term.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "89283466587b8e09401ed671379fa20ec2ce876df0cfff059dc3d877e6424371",
+          "promptSHA256": "adf53a58b4452b1ea770813ee7b2615852efcfd1edfb3a163bae47da4ca10a3b"
+        },
+        {
+          "id": "v47-draft-1-3",
+          "tier": 3,
+          "q": {
+            "prompt": "«Мытая Эфиопия — немытая…» Какой город подставили в декабрьском меме про кофе?",
+            "choices": [
+              "Тула",
+              "Рязань",
+              "Калуга",
+              "Тверь"
+            ],
+            "correct": 3,
+            "explanation": "Вирусный обзор кофе Ивана Герасименко в Твери обсуждали уже 21 декабря. В комментариях шутили о контрасте изысканной дегустации и луж под ногами.",
+            "reference": "https://kz.kursiv.media/en/2026-12-25/engk-yeri-coffee-reviews-become-protest-trend-in-russia-as-users-spotlight-urban-decay/"
+          },
+          "sourceEvidence": {
+            "reference": "https://kz.kursiv.media/en/2026-12-25/engk-yeri-coffee-reviews-become-protest-trend-in-russia-as-users-spotlight-urban-decay/",
+            "fact": "Kursiv 25 Dec 2026 lines59,64–66 explicitly confirms the Tver review and real comment contrasting washed Ethiopian coffee with unwashed Tver. Russian-language https://activatica.org/content/3a27dc29-e2c9-4521-82f0-c5379d90cb0b/degustatsii-kofe-na-fone-svalok-i-razbitogo-asfalta-snimayut-blogery also documents this joke. Dated 21 Dec coverage https://tvgram.ru/trendu/10775 confirms viral context and actual city. Date of original upload not asserted, no engagement count, quote is documented short joke and not an insult authored by the game.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Specific dated real viral clip, nearby cities plausible, no unnecessary statistics.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "f53d5709f569dd703254b988b75e784923a1046862bb7203c516b3446c4a41de",
+          "promptSHA256": "e72fa39ed58908a3c853937977e47634473e965273f48c32c2222493276069e0"
+        },
+        {
+          "id": "v47-draft-1-4",
+          "tier": 4,
+          "q": {
+            "prompt": "В меме про третий вариант появилась кнопка «Сикнорп». Где?",
+            "choices": [
+              "На лифте",
+              "В такси",
+              "При входящем звонке",
+              "На домофоне"
+            ],
+            "correct": 2,
+            "explanation": "Декабрьский мем добавлял к настоящим вариантам выдуманный третий: вместо «принять» или «отклонить» появился Сикнорп.",
+            "reference": "https://tvgram.ru/rentv_news/231728"
+          },
+          "sourceEvidence": {
+            "reference": "https://tvgram.ru/rentv_news/231728",
+            "fact": "REN TV Dec13 and independent Ostorozhno Novosti Dec13 https://tvgram.ru/ostorozhno_novosti/58174 identify Sicnorp as fictional incoming-call action. Historical bank has separate direction variant (left/right) but no phone variant or this answer.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Specific widely reported absurd variant; all choices possible button interfaces.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "f2d4d332cf232ab38b1b1b2d966ad4940d17fce0bb4cfc4cc19a97548c541c1a",
+          "promptSHA256": "b4d807dbcb276899f70c4e8eb8e7f428fc14d53d17120ee0ed59e5cd3e5ad0d1"
+        },
+        {
+          "id": "v47-draft-1-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Из какого английского слова получился мемный неудачный перевод «грязнулька»?",
+            "choices": [
+              "Baddie",
+              "Bestie",
+              "Softie",
+              "Newbie"
+            ],
+            "correct": 0,
+            "explanation": "В адаптации ролика слово baddie неудачно перевели как «грязнулька». Так родилось прозвище, которое позже обыгрывали и высмеивали в соцсетях.",
+            "reference": "https://t-j.ru/gryaznylki-meme/"
+          },
+          "sourceEvidence": {
+            "reference": "https://t-j.ru/gryaznylki-meme/",
+            "fact": "T—J direct 2 Dec 2026 lines28,59–60 identifies the September adaptation and describes baddie as a compliment mistranslated into this Russian nickname; independent Russian source RIAMO Dec14 https://riamo.ru/articles/istorii/grjaznulki-i-serezki-chto-znachat-novye-prozvischa-otkuda-oni-vzjalis-i-pochemu-ih-kritikujut/ confirms same. Not a literal translation. Do not equate any aesthetic, clothing or gender with actual behavior, no sexual claims or name-calling.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Specific meme-origin translation, neighboring English colloquial words are plausible.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "05680c118781abf2768368aa60f147027774c9f40766651fbcfd26abf558bbea",
+          "promptSHA256": "a1ac12c6edef1bc9f340bc661636874268c3a8b91861d2fc3ceba5a657d4334c"
+        }
+      ]
+    },
+    {
+      "name": "Природа, что ты творишь?",
+      "context": "party",
+      "description": "Actual source-cleared animal photographs illustrating surprising anatomy and behaviour; NOT new viral memes or AI. No touching/handling prompts.",
+      "rows": [
+        {
+          "id": "v47-draft-2-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Кто притворяется листом на этом фото?",
+            "choices": [
+              "Паук",
+              "Ящерица",
+              "Насекомое",
+              "Лягушка"
+            ],
+            "correct": 2,
+            "explanation": "Это листотел: насекомое маскируется под лист, чтобы не попасться хищникам.",
+            "reference": "https://australian.museum/learn/animals/insects/leaf-and-stick-insects-order-phasmatodea/",
+            "credit": "Fungus Guy / Wikimedia Commons, CC BY-SA 4.0; 2022-12-16; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Leaf_insect_%28Phyllium_sp.%29%2C_Entomica_1.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "photo": "media/v16/m-46cca584f1e842.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://australian.museum/learn/animals/insects/leaf-and-stick-insects-order-phasmatodea/",
+            "fact": "Source identifies Phyllium; museum confirms leaf-shaped insect camouflage. Actual photo shows leaflike lobes, six legs, antennae.",
+            "mediaKey": "leaf",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Easy recognition; photo is required.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "81f68b1eae2cbd663896d917befe2a8460c6bb679585c8dd8d6b834fd16097d2",
+          "promptSHA256": "e9af6a46eb9540c569e55922a9683be7bfb96bfc07e87d45a2c89a0056555e53"
+        },
+        {
+          "id": "v47-draft-2-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Зачем кроту этот нос, похожий на маленького осьминога?",
+            "choices": [
+              "Лучше чувствовать запахи",
+              "Отпугивать других кротов",
+              "Ощупывать окружающее",
+              "Хранить еду"
+            ],
+            "correct": 2,
+            "explanation": "У звездоноса 22 чувствительных отростка вокруг носа. Они помогают быстро ощупывать предметы и находить пищу.",
+            "reference": "https://animaldiversity.org/accounts/Condylura_cristata/",
+            "credit": "US National Park Service / Wikimedia Commons, PD-USGov-NPS; 2005-01; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Condylura.jpg",
+            "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS",
+            "photo": "media/v16/m-ff9b889c838e9e.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://animaldiversity.org/accounts/Condylura_cristata/",
+            "fact": "NPS source photo clearly identifies species, Animal Diversity Web confirms tactile star of 22 tentacles and foraging by touch. Original resolution 603x383, no upscale; visible snout.",
+            "mediaKey": "mole",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Familiar species and visible unusual feature; function can be inferred.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "207c0b67a778f2d1b59f5740dcf89a3c7ae8e62d6e52c3a8bf09746c630710b7",
+          "promptSHA256": "61c3ca23813749b0598d53a81c8c24a50f4bc41cabcec11863108cfa5ba2739f"
+        },
+        {
+          "id": "v47-draft-2-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Ноги от зебры, а сам чей ближайший живой родственник?",
+            "choices": [
+              "Антилопы",
+              "Зебры",
+              "Жирафа",
+              "Лошади"
+            ],
+            "correct": 2,
+            "explanation": "Окапи — единственный близкий живой родственник жирафов, хотя ноги полосатые, как у зебры.",
+            "reference": "https://sdzwildlifeexplorers.org/animals/okapi",
+            "credit": "Eric Kilby / Wikimedia Commons, CC BY-SA 2.0; 2013-01-12; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Okapi_in_florida.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "photo": "media/v16/m-904dc7b4a5abc4.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://sdzwildlifeexplorers.org/animals/okapi",
+            "fact": "San Diego Zoo confirms the only living giraffe relative and misleading zebra-like stripes. Real photo shows full animal; no hybrid claim.",
+            "mediaKey": "okapifull",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Tricky but visible shape clues and familiar animal names.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "45fe091f561b940f5c9f19471f77ae2d4f8972b4bf13e5580ef3d3e3a4b21c97",
+          "promptSHA256": "23c2838b02fee92de1af8eb10657bf55208e623b467a99bc0575bacca3eea5be"
+        },
+        {
+          "id": "v47-draft-2-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Зачем морской огурец выпустил этот пучок белых нитей?",
+            "choices": [
+              "Собрать икру",
+              "Отпугнуть хищника",
+              "Ухватиться за коралл",
+              "Поймать мелких рыб"
+            ],
+            "correct": 1,
+            "explanation": "Некоторые морские огурцы выбрасывают липкие нити, которые помогают запутать нападающего.",
+            "reference": "https://www.nhm.ac.uk/discover/what-is-a-sea-cucumber.html",
+            "credit": "Brocken Inaglory / Wikimedia Commons, CC BY-SA 3.0; 2004; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Sea_cucumber_defence.JPG",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-e2d7956cfe336b.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.nhm.ac.uk/discover/what-is-a-sea-cucumber.html",
+            "fact": "Own-work 2004 original actual sticky filament defence; NHM explains Cuvierian tubules trapping predators. No fish anatomy or handling instructions; image shows threads not injury.",
+            "mediaKey": "cuke",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Visible unusual behaviour with plausible alternatives; higher tier.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "168dd434826165cd0b685a06905c532586964821df67930736c2d34164574237",
+          "promptSHA256": "84d142bda3bc354bdb51bd5791fc479df63bd1fadbfc5a7ba2fa1326377d32c8"
+        },
+        {
+          "id": "v47-draft-2-5",
+          "tier": 5,
+          "q": {
+            "prompt": "У кого этот морской «дракон» ворует жалящие клетки?",
+            "choices": [
+              "У медуз и их родни",
+              "У раков-отшельников",
+              "У рыб-прилипал",
+              "У морских ежей"
+            ],
+            "correct": 0,
+            "explanation": "Голубой дракон ест стрекучих животных, например португальских корабликов, и сохраняет их жалящие клетки для собственной защиты.",
+            "reference": "https://www.nhm.ac.uk/discover/nudibranchs-psychedelic-thieves-of-the-sea.html",
+            "credit": "Poyt448, Peter Woodard / Wikimedia Commons, CC BY-SA 4.0; 2018-03-07; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Glaucus_atlanticus_Long_reef.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "photo": "media/v16/m-702c69b1213b71.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.nhm.ac.uk/discover/nudibranchs-psychedelic-thieves-of-the-sea.html",
+            "fact": "NHM confirms species Glaucus atlanticus floating at sea surface and eating Portuguese man-of-war, retaining prey stinging cells; Australian Museum independently https://australian.museum/learn/animals/plankton/holoplankton/. Actual living animal photo; do not touch.",
+            "mediaKey": "dragon2",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Unfamiliar remarkable species, playful harder fact; answer explains visible body appendages.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "2d6e458f10cbbb87497123a68e58ff8e61d108b5efee0f14615c36468734a0ff",
+          "promptSHA256": "433cb9c2444a843b63affc2e19fa762428b5ecc36200ca243d93e8b8ec8cdc40"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "leaf": {
+      "key": "leaf",
+      "title": "Leaf insect (Phyllium sp.), Entomica 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Leaf_insect_%28Phyllium_sp.%29%2C_Entomica_1.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Leaf_insect_%28Phyllium_sp.%29%2C_Entomica_1.jpg",
+      "sourcePath": "leaf.jpg",
+      "sourceSha256": "2015a30758cc82c883194c81d976d0e2ed9d0265533266b2ff48d4468adcecad",
+      "bytes": 3833938,
+      "metadata": [
+        "DescriptionLeaf insect (Phyllium sp.), Entomica 1.jpg English: Leaf insect (Phyllium sp.), Entomica",
+        "Date 16 December 2022, 12:40:57",
+        "Source Own work",
+        "Author Fungus Guy"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(3,024 × 4,032 pixels, file size: 3.66 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Fungus Guy",
+      "date": "2022-12-16",
+      "licenseText": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "image",
+      "file": "media/v16/m-46cca584f1e842.webp",
+      "localPath": "media/m-46cca584f1e842.webp",
+      "sha256": "46cca584f1e842423ed21c46bab5117e26b8b70fda471ea9e29dd58e716e63a0",
+      "outputBytes": 92524,
+      "width": 720,
+      "height": 960,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Fungus Guy / Wikimedia Commons, CC BY-SA 4.0; 2022-12-16; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "mole": {
+      "key": "mole",
+      "title": "Condylura.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Condylura.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Condylura.jpg",
+      "sourcePath": "mole.jpg",
+      "sourceSha256": "c7ebaed47343a3a7abd56f5cb508ea47a6012aa66ece5f3e2f149d0c4bf9c5a9",
+      "bytes": 174672,
+      "metadata": [
+        "DescriptionCondylura.jpg Star-nosed Mole from US NPS",
+        "Date January 2005",
+        "Source http://www.nps.gov/acad/flow/pix/starnosedmole.jpg (archived URL; December 1, 2005) which was linked on http://www.nps.gov/acad/flow/mammals.html (archived URL; December 22, 2005); English WP: uploaded by en:User:Big iron",
+        "Author US National Parks Service"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(603 × 383 pixels, file size: 171 KB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "US National Park Service",
+      "date": "2005-01",
+      "licenseText": "PD-USGov-NPS",
+      "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS",
+      "kind": "image",
+      "file": "media/v16/m-ff9b889c838e9e.webp",
+      "localPath": "media/m-ff9b889c838e9e.webp",
+      "sha256": "ff9b889c838e9e7380297a12558c9fe461930b6c461a3c6db5a6a9aab3394ac3",
+      "outputBytes": 33248,
+      "width": 603,
+      "height": 383,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "US National Park Service / Wikimedia Commons, PD-USGov-NPS; 2005-01; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "okapifull": {
+      "key": "okapifull",
+      "title": "Okapi in florida.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Okapi_in_florida.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Okapi_in_florida.jpg",
+      "sourcePath": "okapifull.jpg",
+      "sourceSha256": "83f28e0510b22cefa45ef0f945e171be81744d6fdcac40360c31b2346cd7e600",
+      "bytes": 15797781,
+      "metadata": [
+        "DescriptionOkapi in florida.jpg Stripey legs, dark body, who came up with this thing?",
+        "Date 12 January 2013, 16:31:58",
+        "Source Flickr: Okapi",
+        "Author Eric Kilby"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/2.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(7,224 × 4,820 pixels, file size: 15.07 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Eric Kilby",
+      "date": "2013-01-12",
+      "licenseText": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "kind": "image",
+      "file": "media/v16/m-904dc7b4a5abc4.webp",
+      "localPath": "media/m-904dc7b4a5abc4.webp",
+      "sha256": "904dc7b4a5abc4f042593b6a5f2d201fd8234906f306a3bf1120c3e0db9d0cca",
+      "outputBytes": 93914,
+      "width": 960,
+      "height": 641,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Eric Kilby / Wikimedia Commons, CC BY-SA 2.0; 2013-01-12; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "cuke": {
+      "key": "cuke",
+      "title": "Sea cucumber defence.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Sea_cucumber_defence.JPG",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Sea_cucumber_defence.JPG",
+      "sourcePath": "cuke.jpg",
+      "sourceSha256": "040180f89fe12c20e1d1fcfefd84e8555282044502fc75fa009cbda92e1fda30",
+      "bytes": 136194,
+      "metadata": [
+        "DescriptionSea cucumber defence.JPG English: en:Sea cucumber in en:Mahé, Seychelles ejects sticky filaments from the anus in self-defence. en:Category:marine biology",
+        "Date 20 October 2007 (original upload date) (Original text : 2004)",
+        "Source Transfered from en.wikipedia (Original text : self-made)",
+        "Author Brocken Inaglory"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/1.0/deed.en",
+        "//creativecommons.org/licenses/by-sa/2.0/deed.en",
+        "//creativecommons.org/licenses/by-sa/2.5/deed.en",
+        "//creativecommons.org/licenses/by-sa/3.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(588 × 522 pixels, file size: 133 KB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Brocken Inaglory",
+      "date": "2004",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "image",
+      "file": "media/v16/m-e2d7956cfe336b.webp",
+      "localPath": "media/m-e2d7956cfe336b.webp",
+      "sha256": "e2d7956cfe336b80b1fc1132ab9fa69415f82720fddd75c17be5f35036f0b7d6",
+      "outputBytes": 70642,
+      "width": 588,
+      "height": 522,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Brocken Inaglory / Wikimedia Commons, CC BY-SA 3.0; 2004; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "dragon2": {
+      "key": "dragon2",
+      "title": "Glaucus atlanticus Long reef.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Glaucus_atlanticus_Long_reef.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Glaucus_atlanticus_Long_reef.jpg",
+      "sourcePath": "dragon2.jpg",
+      "sourceSha256": "e5a189144e69ccb44823c12db55d9f4704de6c53e5e54dc6ed010ac9b22ff5ec",
+      "bytes": 2672884,
+      "metadata": [
+        "DescriptionGlaucus atlanticus Long reef.jpg English: Long Reef Blue dragon (Glaucus atlanticus). Just south of the headland. Rock is Bald Hill Claystone.",
+        "Date 7 March 2018, 09:30:52",
+        "Source Own work",
+        "Author Poyt448, Peter Woodard"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(3,183 × 2,387 pixels, file size: 2.55 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Poyt448, Peter Woodard",
+      "date": "2018-03-07",
+      "licenseText": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "image",
+      "file": "media/v16/m-702c69b1213b71.webp",
+      "localPath": "media/m-702c69b1213b71.webp",
+      "sha256": "702c69b1213b71b0dc5e6ae5c0ac60936b454dbfabd1f3a966a2e447d65fc3f8",
+      "outputBytes": 74582,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Poyt448, Peter Woodard / Wikimedia Commons, CC BY-SA 4.0; 2018-03-07; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    }
+  },
+  "heldSourceNotes": [
+    "No music, soundtrack, viral clip or copyrighted meme screenshot retrieved; original sources only read as text. Five stills illustrate nature, not viral memes.",
+    "Okapi initial portrait held because legs not visible; replaced with verified full-body image. Pearlfish museum photo held because label and unclear preserved subject would spoil question; frog photos did not show intended transparent underside; bunny too small; second mole side view unclear; frogfish lure unclear/watermark; shoebill exact topic already present. No held asset included in manifest.",
+    "Actual current December source verification: 23–24 December buckwheat trend, Dec20 voice-format, Dec20–25 Tver coffee, Dec13 third option, late-Nov/Dec baddie memes. This is coverage/curation, not direct platform metrics. No obscene or gender-shaming interpretation added."
+  ],
+  "revisionOf": "d08cec1d2cd2567e3641c6c8d7bce97a017d4bb58acd68bfe40c7b933424f2e1",
+  "acceptedFromCandidateSha256": "7996eb8a8c18fa4422e7c10c88ac0571b6fa9f5ce60b82f698466a7b731fb774"
+}

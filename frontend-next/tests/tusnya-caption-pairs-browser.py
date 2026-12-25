@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2];DIST=Path(os.environ['TUSNYA_DIST']).resolve();OUT=Path(os.environ['TUSNYA_SCREENSHOTS']);OUT.mkdir(exist_ok=True,parents=True)
 URL='https://tusnya.test/myday/next/tusnya.html'
 def route(r):
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     if rnd==0 and turn==0:p.screenshot(path=str(OUT/f'compose-{w}.png'),full_page=True)
     p.get_by_role('button',name='Скрыть и передать').click();assert 'ПРИВАТНО-' not in p.locator('.caption-root').inner_text();assert p.locator('textarea').count()==0
    for voter in range(3):
-    p.get_by_role('button',name='Телефон у меня',exact=True).click();loaded(p);assert p.locator('.np-vote').count()==3;assert p.locator('.np-vote:disabled').count()==1;assert p.locator('.caption-pair-line').count()==6;assert p.locator('.caption-pair-result').count()==0
+    p.get_by_role('button',name='Телефон у меня',exact=True).click();loaded(p);assert p.locator('.np-vote').count()==3;expect(p.locator('.np-vote:disabled')).to_have_count(1);assert p.locator('.caption-pair-line').count()==6;assert p.locator('.caption-pair-result').count()==0
     if rnd==0 and voter==0:p.screenshot(path=str(OUT/f'vote-{w}.png'),full_page=True)
     if rnd==0: target=(2 if voter!=2 else 1);p.locator('.np-vote').filter(has_text=f'ПРИВАТНО-{rnd}-{target} обычная').click()
     elif rnd==1: p.locator('.np-vote').filter(has_text=f'ПРИВАТНО-{rnd}-{(voter+1)%3} обычная').click()

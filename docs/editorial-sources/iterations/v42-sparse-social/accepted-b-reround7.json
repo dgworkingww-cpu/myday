@@ -1,0 +1,646 @@
+[
+  {
+    "inventoryId": "constructor:v42-b-alias-adultcheating-03",
+    "id": "constructor:v42-b-alias-adultcheating-03",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Пятно помады на воротнике",
+    "payloadProposal": {
+      "id": "v42-b-alias-adultcheating-03",
+      "game": "alias",
+      "prompt": "Пятно помады на воротнике",
+      "topics": [
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "forbidden": [
+        "губы",
+        "рубашка",
+        "след"
+      ]
+    },
+    "payloadProposalDigest": "8fd3a9ff70ecb11e50576e37088f2dea0973806d72382b0394923d7f41ddd7bb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 0
+    },
+    "reason": "Concrete classic fictional clue of secret affair, explain via evidence and clothing without taboo cues",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5714285714285714,
+        "constructor:b06-al-003",
+        "Поворотник"
+      ],
+      [
+        0.45454545454545453,
+        "constructor:b18-al-027",
+        "Серенада на балконе"
+      ],
+      [
+        0.42105263157894735,
+        "ordinary:alias:smart:ceba1e81afeb2394c093",
+        "Умная колонка"
+      ],
+      [
+        0.4186046511627907,
+        "ordinary:alias:spicy:b00919f2460816105d2e",
+        "Номер на одну ночь"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b18-al-019",
+        "Прощальная открытка"
+      ]
+    ],
+    "reroundOf": {
+      "index": 3,
+      "originalPayloadDigest": "78a8a3ae481fb56d8a8a3232fa1a5212ad91a91473254c63a83ba54c57be31e1",
+      "independentReason": "Двойная жизнь изменщика — общий абстрактный ярлык, близкий к алиби и уже имеющемуся тайному любовнику. Для игры лучше конкретный след двойной жизни, который нельзя объяснить тремя словами из ответа.",
+      "hardFailures": [
+        "weak-abstract-near-batch"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Конкретная улика на одежде, остальные слова доступны: красный отпечаток, шея, ткань. Не тот же «Тайный любовник» или «Алиби изменщика».",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-027",
+      "constructor:b18-al-025"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-donottell-01",
+    "id": "constructor:v42-b-story-donottell-01",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "В отеле администратор узнал героя по нику с сайта знакомств 18+. Какой ник он выкрикнул?",
+    "payloadProposal": {
+      "id": "v42-b-story-donottell-01",
+      "game": "story",
+      "prompt": "В отеле администратор узнал героя по нику с сайта знакомств 18+. Какой ник он выкрикнул?",
+      "topics": [
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "a31370fa6d39bc085b76a60cabe633dd5f733b6db7d2e2d73e264bfdeb47625b",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "reason": "Embarrassing username punchline, no device or private story disclosure",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.44025157232704404,
+        "ordinary:story:spicy:4e19f7298096272fda34",
+        "В отеле встретил своего бывшего, а администратор выдал вам одинаковые ключи."
+      ],
+      [
+        0.42780748663101603,
+        "constructor:b16-st-015",
+        "Кит подал заявку в службу такси, а диспетчер назначил ему поездку по кольцевой дороге. Как он выкрутился?"
+      ],
+      [
+        0.4129032258064516,
+        "constructor:b18-st-001",
+        "Стажёр принял звонок от директора и назвал его «папой». Как он выкрутится?"
+      ],
+      [
+        0.4065040650406504,
+        "constructor:b18-st-029",
+        "В отеле паре дали пульт с кнопкой «Тише»."
+      ],
+      [
+        0.3950617283950617,
+        "constructor:b12-st-007",
+        "В рабочем чате всю ночь писал загадочный робот с твоим именем. Что он придумал?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 7,
+      "originalPayloadDigest": "d00fbe23b2b922da3b6f984c77d060c0990610ad3afbb0f981bcbc6d21928204",
+      "independentReason": "b18-st-033 уже раскрывает коробку 18+ на семейном ужине; практически та же ситуация теперь юбилей и кладовка. «Вместо кладовки распаковали» неестественно. Нужен другой вид разоблачения.",
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Чёткая вымышленная неловкость: ник с взрослого сайта громко озвучен в отеле. Ответ свободный, не требует действительного опыта и не направлен на реального человека; отличен от случайного будильника A/B.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-026",
+      "constructor:b16-st-035"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-donottell-02",
+    "id": "constructor:v42-b-story-donottell-02",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "На корпоративе героя наградили за самый смешной отзыв года. Отзыв был на секс-игрушку. Что в нём?",
+    "payloadProposal": {
+      "id": "v42-b-story-donottell-02",
+      "game": "story",
+      "prompt": "На корпоративе героя наградили за самый смешной отзыв года. Отзыв был на секс-игрушку. Что в нём?",
+      "topics": [
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "2f5ae574268fe1554a1e1ec523285d507426247908c3276af5b3cdd544bebc57",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "reason": "Specific fictional open comedy; no real media or private history",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4020618556701031,
+        "constructor:b02-st-004",
+        "На новогоднем корпоративе ожила танцующая ёлка и вдруг потребовала отпуск за весь декабрь. Что дальше?"
+      ],
+      [
+        0.4,
+        "constructor:b18-st-004",
+        "На подарочном мешке надпись «Не открывать до июля». Что там?"
+      ],
+      [
+        0.37714285714285717,
+        "constructor:b16-st-016",
+        "Объявили награду за самое нелепое достижение года. Какой номинант разволновал жюри?"
+      ],
+      [
+        0.3668639053254438,
+        "constructor:b16-st-026",
+        "Наутро после секса герой вышел к гостям в чужих кружевных трусах. Что сказал?"
+      ],
+      [
+        0.3592814371257485,
+        "constructor:b06-st-003",
+        "Навигатор попросил водителя отвезти его домой. Что было в точке назначения?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 8,
+      "originalPayloadDigest": "d7aeaad2abfd5e430d6ad66b0b03426dd4fe3e8c9d3cc49a84b3c22a1f5528c1",
+      "independentReason": "ordinary:story:spicy:bc2507f04bb34efdb171 уже содержит личный флирт, случайно открытый на телевизоре. Список желаний вместо флирта не меняет механизм публичного раскрытия и выкручивания.",
+      "hardFailures": [
+        "semantic-duplicate-existing"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Контраст официального награждения и интимного отзыва, задание придумать текст, а не пересказать свой опыт. Нет повторения коробки/доставки интимных покупок или случайного будильника.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-026",
+      "constructor:b16-st-035"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-spy-couples-01",
+    "id": "constructor:v42-b-spy-couples-01",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "couples"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "ЗАГС на регистрации пары",
+    "payloadProposal": {
+      "id": "v42-b-spy-couples-01",
+      "game": "spy",
+      "prompt": "ЗАГС на регистрации пары",
+      "topics": [
+        "couples"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Жених",
+        "Невеста",
+        "Регистратор",
+        "Свидетель",
+        "Фотограф",
+        "Музыкант"
+      ]
+    },
+    "payloadProposalDigest": "3abc24c7aa1b71173659296a6f854e6baa78b561bfa9b2ddd16243b9382580eb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Actual paired ceremonial action, different roles plausible and specific",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4186046511627907,
+        "ordinary:spy:holiday:f45cd71e3635b26b0f08",
+        "Новогодний ресторан"
+      ],
+      [
+        0.41379310344827586,
+        "constructor:b16-sp-031",
+        "Музей истории корсета для взрослых"
+      ],
+      [
+        0.4074074074074074,
+        "constructor:b16-sp-004",
+        "Защита диплома без презентации"
+      ],
+      [
+        0.4,
+        "constructor:b11-sp-032",
+        "Телевизионная дискуссия о ревности в паре"
+      ],
+      [
+        0.4,
+        "constructor:b10-sp-019",
+        "Праздничная мастерская пряников"
+      ]
+    ],
+    "reroundOf": {
+      "index": 16,
+      "originalPayloadDigest": "c5deba7889fac864bb2f6f4ba51d660b2ba563ce6ab58f39a181c96ee4c65096",
+      "independentReason": "Роли Бариста/Ученик/Дегустатор общие для любого кофейного класса, ни один не задаёт взаимодействие пар; близко к старому мастер-классу и парной гончарной. Нужна локация со специфическим парным действием и двумя понятными ролями партнёров.",
+      "hardFailures": [
+        "generic-location-with-couples-label"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.89,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Специфичная локация регистрации брака, шесть естественных ролей, можно обсуждать подписи, речь, кольца, фотографии не выдавая место. Не салон платьев.",
+    "humorNotApplicableReason": "дедуктивная локация, не шутка",
+    "baselineExactIDs": [
+      "constructor:b16-sp-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-spy-couples-02",
+    "id": "constructor:v42-b-spy-couples-02",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "couples"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Дегустация свадебного торта",
+    "payloadProposal": {
+      "id": "v42-b-spy-couples-02",
+      "game": "spy",
+      "prompt": "Дегустация свадебного торта",
+      "topics": [
+        "couples"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Жених",
+        "Невеста",
+        "Кондитер",
+        "Организатор свадьбы",
+        "Официант",
+        "Декоратор"
+      ]
+    },
+    "payloadProposalDigest": "7284abddfc1958edff1193eed59ec7ab7451e35ab5e673a88fa6afe3c7cb71bb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Paired wedding decision, six coherent roles rather than generic spa",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5882352941176471,
+        "ordinary:spy:spicy:d986b3998f23649a1877",
+        "Магазин свадебного белья"
+      ],
+      [
+        0.49122807017543857,
+        "constructor:b16-sp-035",
+        "Кондитерская с пошлыми тортами"
+      ],
+      [
+        0.49056603773584906,
+        "constructor:b10-sp-010",
+        "Магазин садового инвентаря"
+      ],
+      [
+        0.4827586206896552,
+        "constructor:b11-sp-001",
+        "Станция детской железной дороги"
+      ],
+      [
+        0.48148148148148145,
+        "ordinary:spy:memes:d214d282951585d053c7",
+        "Студия смешного YouTube-шоу"
+      ]
+    ],
+    "reroundOf": {
+      "index": 17,
+      "originalPayloadDigest": "69ed8bb7c04af7c1009df03ef29e296c484a5e37ff8263211dfd4cb0366380cc",
+      "independentReason": "Обычный SPA с добавленным «для пар»: роли гость, банщик, уборщик, инструктор не различают парную процедуру. Лучше конкретная совместная процедура/парная комната и роли, связанные с ней.",
+      "hardFailures": [
+        "generic-location-with-couples-label"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.11,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Конкретная совместная свадебная дегустация, отличимые роли и предметы для дедукции: вкус, кусочки, заказ, украшение. Не обычная кондитерская и не сама церемония в B5.",
+    "humorNotApplicableReason": "дедуктивная локация, не шутка",
+    "baselineExactIDs": [
+      "constructor:b16-sp-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-spy-couples-03",
+    "id": "constructor:v42-b-spy-couples-03",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "couples"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Репетиция первого свадебного танца",
+    "payloadProposal": {
+      "id": "v42-b-spy-couples-03",
+      "game": "spy",
+      "prompt": "Репетиция первого свадебного танца",
+      "topics": [
+        "couples"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Жених",
+        "Невеста",
+        "Хореограф",
+        "Диджей",
+        "Фотограф",
+        "Ведущий свадьбы"
+      ]
+    },
+    "payloadProposalDigest": "092e275a95500001acecc750f36a11c9a2a0a9ffbea53904b054f7dcbcb52047",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Specific one-time partner ceremony, distinguishable role functions from ordinary dance club",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5915492957746479,
+        "constructor:b16-sp-019",
+        "Репетиция шоу «Первое свидание вслепую»"
+      ],
+      [
+        0.547945205479452,
+        "constructor:b18-sp-028",
+        "Репетиция комедии о провальном свидании"
+      ],
+      [
+        0.4642857142857143,
+        "ordinary:spy:party:dbb11d140bc8c2deff0d",
+        "Репетиция кавер-группы"
+      ],
+      [
+        0.4482758620689655,
+        "ordinary:spy:spicy:d986b3998f23649a1877",
+        "Магазин свадебного белья"
+      ],
+      [
+        0.4411764705882353,
+        "constructor:b11-sp-012",
+        "Репетиционная база гаражной группы"
+      ]
+    ],
+    "reroundOf": {
+      "index": 18,
+      "originalPayloadDigest": "b5ac944aef273875a8b1d69d87270bc28ff186cbc1b6989925a62787bcf942c7",
+      "independentReason": "Квест для двух любых людей не обязательно романтический, все шесть ролей от общего квеста. Лучше конкретная романтическая локация (свидание-квест/парная церемония) и роли, различающие режим.",
+      "hardFailures": [
+        "generic-location-with-couples-label"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.11,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Другая парная задача — репетиция танца, роли функционально уместны; можно спрашивать про движения/музыку/ошибки. Не свадебная церемония и не дегустация; никакая музыка не загружается.",
+    "humorNotApplicableReason": "дедуктивная локация, не шутка",
+    "baselineExactIDs": [
+      "constructor:b16-sp-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  }
+]

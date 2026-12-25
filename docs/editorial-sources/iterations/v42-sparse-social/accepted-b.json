@@ -1,0 +1,1354 @@
+[
+  {
+    "inventoryId": "constructor:v42-b-alias-adultcheating-01",
+    "id": "constructor:v42-b-alias-adultcheating-01",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Алиби изменщика",
+    "payloadProposal": {
+      "id": "v42-b-alias-adultcheating-01",
+      "game": "alias",
+      "prompt": "Алиби изменщика",
+      "topics": [
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "forbidden": [
+        "оправдание",
+        "ложь",
+        "любовник"
+      ]
+    },
+    "payloadProposalDigest": "f9a924149c9ecff95d6924f88bc97f6c8f81bebee127e961d15d002452777862",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 0
+    },
+    "reason": "Specific adult infidelity concept, three useful taboo cues",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.56,
+        "constructor:b06-al-008",
+        "Валентинка"
+      ],
+      [
+        0.43478260869565216,
+        "constructor:b09-al-009",
+        "Халявщик"
+      ],
+      [
+        0.4166666666666667,
+        "constructor:b18-al-026",
+        "Семейники"
+      ],
+      [
+        0.4,
+        "ordinary:alias:spicy:3b79efb870d5d2ac1a4f",
+        "Любовный треугольник"
+      ],
+      [
+        0.4,
+        "ordinary:alias:memes:7d1017a5dad30016ec20",
+        "Аниме-эдит"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Алиби узнаётся через доказательство, что человек якобы был в другом месте; три табу запрещают лёгкие ходы, но остаются «свидетель», «где был», «время». Конкретное взрослое изменническое алиби, не тайная переписка.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-027",
+      "constructor:b18-al-025"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-alias-adultcheating-02",
+    "id": "constructor:v42-b-alias-adultcheating-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Любовник в шкафу",
+    "payloadProposal": {
+      "id": "v42-b-alias-adultcheating-02",
+      "game": "alias",
+      "prompt": "Любовник в шкафу",
+      "topics": [
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "forbidden": [
+        "прятаться",
+        "муж",
+        "одежда"
+      ]
+    },
+    "payloadProposalDigest": "07b4e539e9b8a8840197b79ca385cd4d23941e20c2daedf80a5ecf14c99df3bb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 0
+    },
+    "reason": "Classic fictional farce, clear explainable object/event",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5161290322580645,
+        "constructor:b09-al-038",
+        "Тайный любовник"
+      ],
+      [
+        0.5,
+        "constructor:b09-al-002",
+        "Половник"
+      ],
+      [
+        0.45161290322580644,
+        "constructor:b09-al-032",
+        "Любовное письмо"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:alias:spicy:3b79efb870d5d2ac1a4f",
+        "Любовный треугольник"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b18-al-002",
+        "Подголовник"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная комическая сцена с любовником в шкафу; можно объяснить через «дверца», «внутри мебели», «кто-то вернулся». Отличается от простого «Тайный любовник» действием и объектом.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-027",
+      "constructor:b18-al-025"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-donottell-03",
+    "id": "constructor:v42-b-story-donottell-03",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?",
+    "payloadProposal": {
+      "id": "v42-b-story-donottell-03",
+      "game": "story",
+      "prompt": "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?",
+      "topics": [
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "60ad9df8d1cf8269e5e6374be4e65ccaf2cd5fabbf71083306267a8147a5c52f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "reason": "Embarrassing fictional scenario, no actual act",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.410958904109589,
+        "ordinary:story:smart:f45b2af9d50a9e73988f",
+        "Умный холодильник не открывается без оплаты подписки. Как компания достанет еду?"
+      ],
+      [
+        0.40540540540540543,
+        "ordinary:story:party:3f548ab28a67e9f569cd",
+        "На вписке кто-то принёс один бокал на десять человек. Как он объяснил это решение?"
+      ],
+      [
+        0.3972602739726027,
+        "constructor:t15-story-004",
+        "На похоронах сломанного смартфона внезапно включился будильник. Что было дальше?"
+      ],
+      [
+        0.39215686274509803,
+        "constructor:b16-st-028",
+        "Персонаж на свидании попытался шутить голосом лифта. Какую фразу он произнёс на выходе?"
+      ],
+      [
+        0.3902439024390244,
+        "constructor:b12-st-028",
+        "На витрину бельевого магазина попала реклама парикмахерской. Как продавцы объяснили новые правила?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретное столкновение официального собеседования с неловким названием личного напоминания. Не повторяет звонок у романтической песни или похорон; придумать оригинальную отмазку легко. Фикциональный взрослый сценарий.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-026",
+      "constructor:b16-st-035"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-alias-parties-01",
+    "id": "constructor:v42-b-alias-parties-01",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Пробка от шампанского",
+    "payloadProposal": {
+      "id": "v42-b-alias-parties-01",
+      "game": "alias",
+      "prompt": "Пробка от шампанского",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "бутылка",
+        "открыть",
+        "хлопок"
+      ]
+    },
+    "payloadProposalDigest": "920511db4a9d5b51f2ea4fec6bf6a3bcd893ff5786f3af9af66c7c0eceb67742",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Memorable party object with distinct clues",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4666666666666667,
+        "ordinary:alias:smart:9fdd8854a5ae434f0346",
+        "Роботакси"
+      ],
+      [
+        0.42424242424242425,
+        "constructor:b18-al-014",
+        "Доска почёта"
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b18-al-023",
+        "Проверка телефона"
+      ],
+      [
+        0.41379310344827586,
+        "ordinary:alias:party:356ee657267abcbb9ca4",
+        "Промокод"
+      ],
+      [
+        0.41379310344827586,
+        "constructor:b18-al-015",
+        "Тамагочи"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Знакомый предмет вечеринки, три табу уместны; остаются «летит», «горлышко», «пузырьки». Только словесное объяснение, нет задания выпивать.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-013",
+      "constructor:b18-al-010"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-alias-parties-02",
+    "id": "constructor:v42-b-alias-parties-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Штрафная рюмка",
+    "payloadProposal": {
+      "id": "v42-b-alias-parties-02",
+      "game": "alias",
+      "prompt": "Штрафная рюмка",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "выпить",
+        "наказание",
+        "алкоголь"
+      ]
+    },
+    "payloadProposalDigest": "3c88f6b9fbda8b3a11bb8729a30fb43321b9d16238b94abc0782256b9f9ac461",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable party phrase; purely word explanation, no drinking task",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6,
+        "constructor:b09-al-027",
+        "Тайная переписка"
+      ],
+      [
+        0.5454545454545454,
+        "constructor:b18-al-019",
+        "Прощальная открытка"
+      ],
+      [
+        0.5384615384615384,
+        "ordinary:alias:memes:e79ad78906935c0bf249",
+        "Тупая фрукта"
+      ],
+      [
+        0.5161290322580645,
+        "constructor:b18-al-021",
+        "Кружевная сорочка"
+      ],
+      [
+        0.47058823529411764,
+        "ordinary:alias:smart:50a44322119242d03387",
+        "Беспроводная зарядка"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.4,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Узнаваемая фраза застолья и необычный словесный вызов при запрете «выпить/наказание/алкоголь». Это лишь карточка Alias, не указание пить или назначить штраф.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-013",
+      "constructor:b18-al-010"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-alias-parties-03",
+    "id": "constructor:v42-b-alias-parties-03",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Пустой танцпол",
+    "payloadProposal": {
+      "id": "v42-b-alias-parties-03",
+      "game": "alias",
+      "prompt": "Пустой танцпол",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "танцевать",
+        "музыка",
+        "никого"
+      ]
+    },
+    "payloadProposalDigest": "71026c6217c296dc662d5330bcea21fdba371d92bf81ea4a0a41d6a370d1deea",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable party setting; descriptive clues available",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5882352941176471,
+        "constructor:b18-al-003",
+        "Пустой зачётный лист"
+      ],
+      [
+        0.4827586206896552,
+        "ordinary:alias:party:73c62a56af4bca5d29d7",
+        "Гостевой список"
+      ],
+      [
+        0.48,
+        "constructor:b18-al-033",
+        "Пошлый тост"
+      ],
+      [
+        0.45161290322580644,
+        "ordinary:alias:party:5378eca286657a68308a",
+        "Парковочный талон"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b02-al-008",
+        "Пошлый подкат"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Понятный контраст ожидаемой вечеринки с пустым залом; табу оставляют «диджей», «площадка», «гости ещё не пришли». Не повторяет дискошар или баттл.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b09-al-013",
+      "constructor:b18-al-010"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-charades-reputation-02",
+    "id": "constructor:v42-b-charades-reputation-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "reputation"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Упал на сцене",
+    "payloadProposal": {
+      "id": "v42-b-charades-reputation-02",
+      "game": "charades",
+      "prompt": "Упал на сцене",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "ad1ccf692045781c0cd8cc500c755dd9bed477dc4bc0faffbfe41bcb22391769",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Simple pretend stumble, safe mime",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7142857142857143,
+        "constructor:b12-ch-020",
+        "Зевает на сцене"
+      ],
+      [
+        0.5925925925925926,
+        "constructor:b17-ch-011",
+        "Опоздал на час"
+      ],
+      [
+        0.5714285714285714,
+        "constructor:b09-ch-025",
+        "Ловит на измене"
+      ],
+      [
+        0.5517241379310345,
+        "ordinary:charades:party:0a9fa52306d1b04cb62f",
+        "Бабушка на рейве"
+      ],
+      [
+        0.5333333333333333,
+        "ordinary:charades:party:113b18dc23a385d769e1",
+        "Пингвин на скейте"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Публичный выход и безопасная имитация спотыкания/падения, в отличие от зевоты на сцене. Чёткий физический жест, стыдно и смешно; нет требования действительно падать.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-ch-020",
+      "constructor:b17-ch-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-charades-reputation-03",
+    "id": "constructor:v42-b-charades-reputation-03",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "reputation"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Забыл текст выступления",
+    "payloadProposal": {
+      "id": "v42-b-charades-reputation-03",
+      "game": "charades",
+      "prompt": "Забыл текст выступления",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "b9e9245193187c94f16effb767efbf54dbbbcd65b3030009c1b89105bdf2b885",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Visible freeze, mouth gesture, stage context",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5,
+        "constructor:b03-ch-001",
+        "Забыл зачётку"
+      ],
+      [
+        0.47368421052631576,
+        "ordinary:charades:party:e6b98e2d3c6e3cafd8d1",
+        "Застряла молния"
+      ],
+      [
+        0.43902439024390244,
+        "ordinary:charades:party:fe2f2a0ca5d51d6cec37",
+        "Запутаться в пледе"
+      ],
+      [
+        0.43243243243243246,
+        "constructor:b04-ch-002",
+        "Забытый ручник"
+      ],
+      [
+        0.43243243243243246,
+        "constructor:b03-ch-008",
+        "Папа спит сидя"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.3,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Можно мимикой и воображаемым микрофоном показать выступление, затем пустую голову/поиск подсказки; принимается «забыл слова». Публичный провал, а не обычная забытая вещь.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-ch-020",
+      "constructor:b17-ch-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-lie-exes-01",
+    "id": "constructor:v42-b-lie-exes-01",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "exes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный.",
+    "payloadProposal": {
+      "id": "v42-b-lie-exes-01",
+      "game": "lie",
+      "prompt": "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный.",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "926e82379e5f90f4e05c891d101bd0aa89616417c9b99787b89fb3350cabf7d4",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Specific personal examples, optional participation",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6933333333333334,
+        "constructor:b09-li-003",
+        "Два звука машины, которые ты реально принял за поломку, и один выдуманный."
+      ],
+      [
+        0.6829268292682927,
+        "ordinary:lie:holiday:821c6b687fffa5378c28",
+        "Два самых странных подарка, которые тебе реально дарили на Новый год, и один выдуманный."
+      ],
+      [
+        0.6618705035971223,
+        "ordinary:lie:holiday:21f73bd474ce11853e81",
+        "Два новогодних подарка, о которых ты мечтал, и один выдуманный."
+      ],
+      [
+        0.6530612244897959,
+        "ordinary:lie:holiday:885ac348f187598514c3",
+        "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+      ],
+      [
+        0.6493506493506493,
+        "constructor:b18-li-022",
+        "Два неловких сообщения, которые ты реально отправлял крашу, и одно выдуманное."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Два личных реальных подарка и один придуманный, собственная история выбора оставить/выбросить. Отлично отличается от обычных новогодних подарков или забытых у бывших вещей.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-li-001",
+      "constructor:b09-li-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-lie-exes-02",
+    "id": "constructor:v42-b-lie-exes-02",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "exes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Две реальные причины, по которым бывшие снова написали, и одну выдумай.",
+    "payloadProposal": {
+      "id": "v42-b-lie-exes-02",
+      "game": "lie",
+      "prompt": "Две реальные причины, по которым бывшие снова написали, и одну выдумай.",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "e35ef679161d574260347160694e64d3e0fc27d6d5c62069ae38e9b0f5a96fd2",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Actual observed reasons permitted, conversational",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7402597402597403,
+        "constructor:b18-li-032",
+        "Две реальные причины, по которым ты ревновал бывших после расставания, и одна выдуманная."
+      ],
+      [
+        0.6938775510204082,
+        "constructor:b18-li-023",
+        "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+      ],
+      [
+        0.6266666666666667,
+        "constructor:b09-li-025",
+        "Две нелепые причины ревности, над которыми ты действительно смеялся, и одна выдумана."
+      ],
+      [
+        0.609375,
+        "ordinary:lie:smart:7c99acc309c1ec376ea3",
+        "Две глупые ошибки с техникой, которые совершал, и одна выдумка."
+      ],
+      [
+        0.609375,
+        "constructor:b18-li-021",
+        "Две странные покупки, которые неловко показать, и одна выдумка."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Предмет угадывания — реальные названные поводы повторного контакта, не внутренние недоступные мотивы и не причины ревности. Можно рассказать без имён, придумать одну ложь.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-li-001",
+      "constructor:b09-li-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-lie-exes-03",
+    "id": "constructor:v42-b-lie-exes-03",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "exes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Два места, где ты случайно встречал бывших, и одно выдуманное.",
+    "payloadProposal": {
+      "id": "v42-b-lie-exes-03",
+      "game": "lie",
+      "prompt": "Два места, где ты случайно встречал бывших, и одно выдуманное.",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "355401798cf2a476766711341eb14d188bde02ce183ac9f962c9f5e4f1c5f0da",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Simple accessible true observations and lie",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7107438016528925,
+        "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+        "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+      ],
+      [
+        0.6929133858267716,
+        "constructor:t15-lie-003",
+        "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+      ],
+      [
+        0.6185567010309279,
+        "ordinary:lie:spicy:dc02c30dd521d0c48945",
+        "Два нелепых свидания и одно выдуманное."
+      ],
+      [
+        0.6016260162601627,
+        "constructor:b09-li-034",
+        "Две вещи, из-за которых ты реально ревновал бывших, и одна выдумка."
+      ],
+      [
+        0.5874125874125874,
+        "constructor:b02-li-001",
+        "Две фразы, которые ты реально ляпнул при встрече с бывшими на людях, и одну выдуманную."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Два личных места случайных встреч и одна выдумка, достаточно конкретно для блефа. Не повторяет фразы при встрече, разные истории и контекст. Не требует идентифицировать бывших.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-li-001",
+      "constructor:b09-li-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-secondhand-01",
+    "id": "constructor:v42-b-story-secondhand-01",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?",
+    "payloadProposal": {
+      "id": "v42-b-story-secondhand-01",
+      "game": "story",
+      "prompt": "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "9b87ef64a9e7643b3f3df7b2b3fce5690a5ca1fec21330f3e10d041d6ea3581d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Clear cringe scene with open response",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.49673202614379086,
+        "constructor:b18-st-001",
+        "Стажёр принял звонок от директора и назвал его «папой». Как он выкрутится?"
+      ],
+      [
+        0.43373493975903615,
+        "constructor:b12-st-013",
+        "Человек выиграл премию за лучший способ ничего не делать. Что стало его выступлением?"
+      ],
+      [
+        0.42391304347826086,
+        "constructor:b16-st-027",
+        "Влюблённый герой решил признаться в симпатии через выставочный аудиогид. Какую фразу он забыл вырезать?"
+      ],
+      [
+        0.4022346368715084,
+        "constructor:b16-st-006",
+        "Очередной бизнесмен решил сдавать в аренду места на подоконнике. Кто оказался его первым клиентом?"
+      ],
+      [
+        0.39473684210526316,
+        "ordinary:story:party:88a5516d87eeac881615",
+        "В общий чат пришло фото вашей кухни, но никто из компании его не делал."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Узнаваемая публичная ошибка с тёзкой, момент яркого испанского стыда и достаточно неожиданных способов выкрутиться. Другой сценарий, чем награда за ничегонеделание.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-007"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-secondhand-02",
+    "id": "constructor:v42-b-story-secondhand-02",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Герой громко рассказал анекдот про начальника. Начальник стоял за спиной. Что дальше?",
+    "payloadProposal": {
+      "id": "v42-b-story-secondhand-02",
+      "game": "story",
+      "prompt": "Герой громко рассказал анекдот про начальника. Начальник стоял за спиной. Что дальше?",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "e56a9a51363ed6ff279bd4eb9b400bfb56ec6ef3b44e123e11cceb1c22765f89",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Absurd social embarrassment, simple visual",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.425,
+        "constructor:t15-story-004",
+        "На похоронах сломанного смартфона внезапно включился будильник. Что было дальше?"
+      ],
+      [
+        0.41935483870967744,
+        "constructor:b18-st-033",
+        "На семейном ужине кто-то раскрывает коробку с пометкой «18+», которую все приняли за подарок маме. Что дальше?"
+      ],
+      [
+        0.4189189189189189,
+        "constructor:b16-st-030",
+        "Бот перевёл признание в любви как инструкцию к стиралке. Что дальше?"
+      ],
+      [
+        0.4186046511627907,
+        "constructor:t15-story-003",
+        "На новогодней тусовке вместо курантов прозвучал голос таксиста: «Ожидание платное». Что дальше?"
+      ],
+      [
+        0.4134078212290503,
+        "constructor:b02-st-005",
+        "Курьер по ошибке передал записку с пошлым подкатом начальству тайной симпатии. Что сделал её автор?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Начальник за спиной — мгновенно понятная неловкость, всё внимание на том, как спасти ситуацию. Фикциональная сцена и простая цель продолжения.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-007"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v42-b-story-secondhand-03",
+    "id": "constructor:v42-b-story-secondhand-03",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Герой выступает с тостом. Из кармана вываливается инструкция «как общаться с людьми». Как он продолжит?",
+    "payloadProposal": {
+      "id": "v42-b-story-secondhand-03",
+      "game": "story",
+      "prompt": "Герой выступает с тостом. Из кармана вываливается инструкция «как общаться с людьми». Как он продолжит?",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "95222e7915241b8655d55ca2bcfee0cefe993a8312b3c303740c2296e3748fee",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Crisp public awkwardness and open punchline",
+    "author": "v42-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4025974025974026,
+        "constructor:b18-st-031",
+        "В коробке с интимным товаром лежала инструкция к тостеру."
+      ],
+      [
+        0.3870967741935484,
+        "constructor:b18-st-018",
+        "В новогоднем конкурсе ведущий достал из шляпы собственную квитанцию ЖКХ. Как он продолжит?"
+      ],
+      [
+        0.3867403314917127,
+        "constructor:v42-b-story-secondhand-01",
+        "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?"
+      ],
+      [
+        0.3522727272727273,
+        "constructor:b12-st-009",
+        "Блогер случайно стал популярным из-за обзора одной спички. Как он удержал славу?"
+      ],
+      [
+        0.3492063492063492,
+        "constructor:b18-st-003",
+        "В презентации вместо выводов двадцать фотографий домашнего пса. Как студент продолжит защиту?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Абсурдная инструкция к общению вываливается на глазах гостей перед публичным тостом. Конкретный визуальный кринж и творческое спасение, не пересказ старого признания.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-007"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  }
+]

@@ -12,7 +12,7 @@ const weights=editorialPriorityFor(all),by=new Map(all.map(c=>[c.id,c]));
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const spec=(game,more={})=>({game,count:1,topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false,seed:'v37',...more});
 test('exact source ledger and generated weights, stale payloads neutral and all unreviewed content intact',()=>{
- assert.equal(all.length,3231);assert.equal(Object.keys(weights).length,proof.records.length);
+ assert.equal(all.length,3287);assert.equal(Object.keys(weights).length,proof.records.length);
  assert.equal(sha(readFileSync(new URL('../src/games/editorial-priority-data-v37.ts',import.meta.url))),proof.generatedSHA256);
  for(const [path,digest] of Object.entries(proof.inputs))assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),digest,path);
  for(const r of proof.records){
@@ -207,7 +207,7 @@ test('final exact two approved D repairs restore held slots with unchanged tags/
 });
 
 test('audit E exact ten constructor-only independently approved replacements, 68 current review rows and 570 historical distinct IDs',async()=>{
- const {activeTopicCatalogV40Final}=await import('../src/games/lazy-topic-catalog.ts');const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40Final.load(g)))).flat();
+ const {activeTopicCatalogV40Final,activeTopicCatalogV41Final}=await import('../src/games/lazy-topic-catalog.ts');const all=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV41Final.load(g)))).flat();const by=new Map(all.map(c=>[c.id,c]));const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40Final.load(g)))).flat();
  const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-e/ledger.json',import.meta.url),'utf8')),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
  assert.equal(previous.length,3231);assert.equal(all.length,3231);assert.equal(changes.size,10);
  for(const old of previous){const d=changes.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{
