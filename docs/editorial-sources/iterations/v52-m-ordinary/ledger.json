@@ -1,0 +1,293 @@
+{
+  "acceptedInitialSHA256": "3ab0713207b33a59467bc6555abf4b22c8b7bb04ee347606d832c7842524c6ab",
+  "acceptedReroundSHA256": "c1eb5848206421d12a1e2ecd59f161057d3935862f73e2a84ea8c7a693b9e484",
+  "independentGateSHA256s": [
+    "252e691e0a30da714b0674f25c35fb68ea4e6b539c5771141f15a14e479c27e1",
+    "7942635bcd55bbd83148ec6a72c4b6d7702aae64ea5bdcc64b6450b0b6ce9d39"
+  ],
+  "sources": [
+    {
+      "sampleIndex": 64,
+      "id": "ordinary:lie:party:67bb49fba52c55ca68b9",
+      "auditedId": "ordinary:lie:party:67bb49fba52c55ca68b9",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что происходило в мою самую необычную поездку.",
+      "beforePayload": "Что происходило в мою самую необычную поездку.",
+      "beforePromptDigest": "98022e8f57ffaf1db9f0ce6dd23eea16693cc68597dd200cd973e9b8f584b9db",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+      "afterPayload": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+      "afterPromptDigest": "b11e0774de76788330e5dc769c8bf0cf6f39e2a4b364deebc85f822289d0d1b6",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Exact two real and one fiction; concrete travel memories distinct from losing belongings, voluntary participation.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Singular unusual trip invitation lacks two true+one invented; repair explicit count.",
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.7058823529411765,
+          "constructor:v42-b-lie-exes-03",
+          "Два места, где ты случайно встречал бывших, и одно выдуманное."
+        ],
+        [
+          0.7049180327868853,
+          "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+          "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+        ],
+        [
+          0.6875,
+          "constructor:t15-lie-003",
+          "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+        ],
+        [
+          0.673469387755102,
+          "ordinary:lie:spicy:dc02c30dd521d0c48945",
+          "Два нелепых свидания и одно выдуманное."
+        ],
+        [
+          0.6268656716417911,
+          "constructor:b09-li-009",
+          "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+        ]
+      ],
+      "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history"
+    },
+    {
+      "sampleIndex": 66,
+      "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+      "auditedId": "ordinary:lie:memes:dc3ced4819150bdb202d",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какой мой ролик мог бы получить миллион просмотров.",
+      "beforePayload": "Какой мой ролик мог бы получить миллион просмотров.",
+      "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+      "afterPayload": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+      "afterPromptDigest": "1bfe5420713c69d0307f8fc5e590d7f5327baf57a80e13d060e71256bfc2ca57",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit two real personal incidents and one fabricated incident, not fake meme terminology.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Hypothetical single high-view video not two truths/one lie; also no explicit actual meme experience.",
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.796875,
+          "constructor:v47-growth-a-lie-greenflags-01",
+          "Два реальных случая, когда тебя выручили без просьбы, и один выдуманный."
+        ],
+        [
+          0.7692307692307693,
+          "constructor:b06-li-009",
+          "Два случая, когда ты менял команду в игре, и один выдуманный."
+        ],
+        [
+          0.743801652892562,
+          "ordinary:lie:smart:4150c20835e84a97aa57",
+          "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+        ],
+        [
+          0.7394957983193278,
+          "constructor:v50-growth-a-lie-chats-02",
+          "Два случая, когда ты отправил не тот стикер, и один выдуманный."
+        ],
+        [
+          0.7361111111111112,
+          "ordinary:lie:memes:43da94a5f38b35fcca06",
+          "Расскажи два реальных случая, когда ты потерял ауру на глазах у всех, и один выдуманный."
+        ]
+      ],
+      "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history",
+      "priorHeldAfterPrompt": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+      "priorHeldAfterPayload": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+      "priorHeldAfterPromptDigest": "69a9fdd2ab3d3a59281ebb77a38f572d6f1f35f0ea134e0c9aaaadfcb17b486d",
+      "previousIndependentHoldReason": "«Одно выдуманное» grammatically modifies meme expression itself, making the lie potentially a fake meme rather than a fabricated personal misunderstanding. Existing meme expressions might instantly expose invented term. Ask for two real misunderstandings of memes and one invented incident, not necessarily invent a phrase."
+    }
+  ],
+  "independentExactDecisions": [
+    {
+      "id": "ordinary:lie:party:67bb49fba52c55ca68b9",
+      "sampleIndex": 64,
+      "beforePromptDigest": "98022e8f57ffaf1db9f0ce6dd23eea16693cc68597dd200cd973e9b8f584b9db",
+      "afterPromptDigest": "b11e0774de76788330e5dc769c8bf0cf6f39e2a4b364deebc85f822289d0d1b6",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.5,
+      "hardFailures": [],
+      "reason": "Explicit two actual unusual trip sleeping locations plus fake, concrete travel memory and group-story prompt. No naming or evidence required; distinct from existing sleepover objects and new growth Lie.",
+      "exactCandidate": {
+        "sampleIndex": 64,
+        "id": "ordinary:lie:party:67bb49fba52c55ca68b9",
+        "auditedId": "ordinary:lie:party:67bb49fba52c55ca68b9",
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "party",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Что происходило в мою самую необычную поездку.",
+        "beforePayload": "Что происходило в мою самую необычную поездку.",
+        "beforePromptDigest": "98022e8f57ffaf1db9f0ce6dd23eea16693cc68597dd200cd973e9b8f584b9db",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+        "afterPayload": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+        "afterPromptDigest": "b11e0774de76788330e5dc769c8bf0cf6f39e2a4b364deebc85f822289d0d1b6",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Exact two real and one fiction; concrete travel memories distinct from losing belongings, voluntary participation.",
+        "previousHardStops": [
+          "mechanic"
+        ],
+        "priorIndependentReason": "Singular unusual trip invitation lacks two true+one invented; repair explicit count.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.7058823529411765,
+            "constructor:v42-b-lie-exes-03",
+            "Два места, где ты случайно встречал бывших, и одно выдуманное."
+          ],
+          [
+            0.7049180327868853,
+            "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+            "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+          ],
+          [
+            0.6875,
+            "constructor:t15-lie-003",
+            "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+          ],
+          [
+            0.673469387755102,
+            "ordinary:lie:spicy:dc02c30dd521d0c48945",
+            "Два нелепых свидания и одно выдуманное."
+          ],
+          [
+            0.6268656716417911,
+            "constructor:b09-li-009",
+            "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+          ]
+        ],
+        "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history"
+      }
+    },
+    {
+      "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+      "sampleIndex": 66,
+      "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+      "afterPromptDigest": "1bfe5420713c69d0307f8fc5e590d7f5327baf57a80e13d060e71256bfc2ca57",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.6,
+      "hardFailures": [],
+      "reason": "Explicit two actual incidents of misunderstanding memes and one invented incident, no need to invent meme itself. Shared internet culture, discussion-ready memories, no contemporary rank or media claim. Other new Lie wrong sticker and lost aura have different events.",
+      "exactCandidate": {
+        "sampleIndex": 66,
+        "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "auditedId": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "memes",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePayload": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+        "afterPayload": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+        "afterPromptDigest": "1bfe5420713c69d0307f8fc5e590d7f5327baf57a80e13d060e71256bfc2ca57",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Explicit two real personal incidents and one fabricated incident, not fake meme terminology.",
+        "previousHardStops": [
+          "mechanic"
+        ],
+        "priorIndependentReason": "Hypothetical single high-view video not two truths/one lie; also no explicit actual meme experience.",
+        "status": "author reround only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.796875,
+            "constructor:v47-growth-a-lie-greenflags-01",
+            "Два реальных случая, когда тебя выручили без просьбы, и один выдуманный."
+          ],
+          [
+            0.7692307692307693,
+            "constructor:b06-li-009",
+            "Два случая, когда ты менял команду в игре, и один выдуманный."
+          ],
+          [
+            0.743801652892562,
+            "ordinary:lie:smart:4150c20835e84a97aa57",
+            "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+          ],
+          [
+            0.7394957983193278,
+            "constructor:v50-growth-a-lie-chats-02",
+            "Два случая, когда ты отправил не тот стикер, и один выдуманный."
+          ],
+          [
+            0.7361111111111112,
+            "ordinary:lie:memes:43da94a5f38b35fcca06",
+            "Расскажи два реальных случая, когда ты потерял ауру на глазах у всех, и один выдуманный."
+          ]
+        ],
+        "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history",
+        "priorHeldAfterPrompt": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "priorHeldAfterPayload": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "priorHeldAfterPromptDigest": "69a9fdd2ab3d3a59281ebb77a38f572d6f1f35f0ea134e0c9aaaadfcb17b486d",
+        "previousIndependentHoldReason": "«Одно выдуманное» grammatically modifies meme expression itself, making the lie potentially a fake meme rather than a fabricated personal misunderstanding. Existing meme expressions might instantly expose invented term. Ask for two real misunderstandings of memes and one invented incident, not necessarily invent a phrase."
+      }
+    }
+  ],
+  "scope": "Local Lie idea suggestions; online player-authored Lie untouched, no bank version or count growth."
+}

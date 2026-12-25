@@ -1,0 +1,1252 @@
+{
+  "candidateSha256": "0ba03c9b8201e1aaade08a81ac5e552d5fec0dbaa4f031c0ec4a23a619d24bc9",
+  "priorCandidateSha256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+  "currentInventorySha256": "9aab0af6b195d309305f78e04612f2273b2186205c1eddae7169551ae4039f2b",
+  "currentRows": 6400,
+  "priorAcceptedRows": 34,
+  "comparisonOriginalDraftRows": 48,
+  "criteria": "Independent subjective ten equal-weight dimensions, every applicable axis ≥8, hard stops override; no quota and no claimed human reactions. Exact prior held and prospective digests checked.",
+  "summary": {
+    "reviewed": 11,
+    "pass": 9,
+    "held": 2
+  },
+  "rows": [
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-couples-03",
+      "id": "constructor:v51-growth-b-alias-couples-03",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Съехаться",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-couples-03",
+        "game": "alias",
+        "prompt": "Съехаться",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "вместе",
+          "жить",
+          "квартира"
+        ]
+      },
+      "payloadProposalDigest": "ab897265ac2e553307fb1da1cc91dde36bfc383f9682e9e18581f8ee73ad0802",
+      "prospectivePromptDigest": "f8f68f4871b5ff4ed3c89f077f853fb7a0ba256ad0601ec741589df45e513729",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Concrete familiar romantic milestone; explain via moving belongings and sharing a home, no broad household label.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.46153846153846156,
+          "constructor:v43-a-alias-exes-01",
+          "Остаться друзьями"
+        ],
+        [
+          0.42857142857142855,
+          "ordinary:alias:holiday:3fe908361a6899af9605",
+          "Салют"
+        ],
+        [
+          0.4,
+          "constructor:b09-al-023",
+          "Корсет"
+        ],
+        [
+          0.38095238095238093,
+          "ordinary:alias:party:84adf56a8b6ab82fdf85",
+          "Мастер-класс"
+        ],
+        [
+          0.375,
+          "ordinary:alias:memes:7204251c568d060207e9",
+          "Котость"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "5b49473a378e063a5a74de2e3ba7e4e668f38b18eb7b3881d11df90688215876",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Broad cohabitation/household label indistinct from living together, shared chores or common home; exact Alias target hard to adjudicate under forbidden words. Choose a specific couple household situation/phrase."
+      },
+      "sampleIndex": 2,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.11,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Точный узнаваемый глагол о переходе пары к общей жизни; запреты не блокируют описание переноса вещей, ключей, смены адреса. Совместное проживание отличается от b43 exes «Остаться друзьями» и принятых годовщины/аватарок. Не комический текст сам по себе: смешные объяснения возникают из ограничений Alias.",
+      "humorNotApplicableReason": "Alias target is a familiar relationship phrase; no joke implied in wording; game humor comes from taboo clues.",
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "couples"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-five-exes-03",
+      "id": "constructor:v51-growth-b-five-exes-03",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три вопроса, которые бывший задаст, если случайно пришёл на твою свадьбу.",
+      "payloadProposal": {
+        "id": "v51-growth-b-five-exes-03",
+        "game": "five",
+        "prompt": "Три вопроса, которые бывший задаст, если случайно пришёл на твою свадьбу.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "5f2310f89fdc6bf833e3b678880aa3e97cfca6a631c3780da4463744eafea75c",
+      "prospectivePromptDigest": "eac5ec840fb199cbd1def5ec99ed4e63d01771cd69ec25128a261e6c458caddf",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Specific awkward imaginary guest scenario, fast creative questions. No actual ex or names. Distinct from existing return-items and messages.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.5675675675675675,
+          "constructor:b17-fi-038",
+          "Три вопроса про секс, которые выдают самоуверенного придурка на первом свидании."
+        ],
+        [
+          0.4918032786885246,
+          "constructor:b19-fi-008",
+          "Три вещи, которые в завещании смешно оставить соседям."
+        ],
+        [
+          0.4806201550387597,
+          "ordinary:five:spicy:edbc68b95491ade8aba0",
+          "Три вещи, которые в сексе лучше не превращать в соревнование."
+        ],
+        [
+          0.4806201550387597,
+          "constructor:t15-five-006",
+          "Назови три сообщения, которые страшно отправить не в тот чат."
+        ],
+        [
+          0.47863247863247865,
+          "ordinary:five:spicy:ed4e7f805d3a72747be0",
+          "Три вещи, которые страшно увидеть в чужой ванной"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "101586f53acd87c5cba090bc7fd827a1bd55a619821319b22bb69869dfdec1bc",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Vague invented ex-club meeting context, any phrase could count and little comedic constraint. Add specific recognizable club ritual/request or unusual reason for meeting to sharpen timer task."
+      },
+      "sampleIndex": 19,
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Неловкий случайный гость на свадьбе — ясный повод быстро придумать три настоящих вопроса, потенциально нелепых или обидных. Не переписка, не общая отмазка, не подписка из уже принятых Five. Свадьба новая, бывший может спросить про жениха, приглашение, ошибку с адресом; не требует раскрытия реальных имён.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "five",
+        "topics": [
+          "exes"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-five-provocations-01",
+      "id": "constructor:v51-growth-b-five-provocations-01",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "provocations"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три фразы, которыми взбесишь друга, только что купившего айфон.",
+      "payloadProposal": {
+        "id": "v51-growth-b-five-provocations-01",
+        "game": "five",
+        "prompt": "Три фразы, которыми взбесишь друга, только что купившего айфон.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "6a073857d80c2b4ffe8150e6022de65bf48b2ded0695c3e6d1219adeb9bbebf0",
+      "prospectivePromptDigest": "a381f1dfbf5dc7bd465aa5e8ea859609e0300c5cded386c01ca1afdc6fef3764",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "reason": "Concrete recognizable gadget debate and playful friendly provocation, no shawarma motif and no real directed insult.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.5333333333333333,
+          "ordinary:five:holiday:c149df45f12919b4ee78",
+          "Три фразы, которыми портят тост."
+        ],
+        [
+          0.5294117647058824,
+          "constructor:b03-fi-007",
+          "Три фразы, которыми спасаешь неловкость, распаковав ужасный новогодний подарок."
+        ],
+        [
+          0.5094339622641509,
+          "constructor:v40-sparse-five-friendship-02",
+          "Три фразы друга, который уже съел твою картошку."
+        ],
+        [
+          0.5043478260869565,
+          "constructor:b03-fi-017",
+          "Три фразы, которыми можно угробить флирт прямо в постели."
+        ],
+        [
+          0.49572649572649574,
+          "constructor:v40-sparse-five-friendship-03",
+          "Три фразы, которыми друг заманит тебя помогать с переездом."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "df95466a0c6e7b730ed63f2f07a55f29218ddda8db1cba6d33cbef3acdee05a4",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Actual ordinary Five bc52280837b5c125d8dc already asks three reasons to fight over shawarma. New phrases that start a shawarma argument give same toppings/sauce/recipe disputes. Change subject or mechanic, no count-padding."
+      },
+      "sampleIndex": 20,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три быстрых подкола вокруг только купленного айфона: цена, старая модель, сравнение с Android. Объект узнаваем, поведение провокационное, ответы легко проверяются как фразы. Не спор о шаурме и не обычный список вещей; реальные характеристики устройства знать не надо.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "five",
+        "topics": [
+          "provocations"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-five-opinion-01",
+      "id": "constructor:v51-growth-b-five-opinion-01",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "opinion"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три модные вещи, за которые ты не заплатил бы даже половину цены.",
+      "payloadProposal": {
+        "id": "v51-growth-b-five-opinion-01",
+        "game": "five",
+        "prompt": "Три модные вещи, за которые ты не заплатил бы даже половину цены.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "7ad6486b75e3ad61d227dcff0f796b51426e909c718c20551ab6dc067724e48c",
+      "prospectivePromptDigest": "6671fd974c2992ad6920fcfcf941d452a332516d957ccd59c44669ef400cc213",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "reason": "Narrow shared opinion frame on trendy purchases, clear easy concrete examples and disagreement.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.5740740740740741,
+          "constructor:v47-growth-a-five-nonsense-02",
+          "Три вещи, которые пылесос купил бы на зарплату."
+        ],
+        [
+          0.5490196078431373,
+          "ordinary:five:spicy:aea938d19121743dbded",
+          "Три вещи, которые нельзя забыть у бывших"
+        ],
+        [
+          0.5471698113207547,
+          "constructor:b17-fi-023",
+          "Три вещи, которые неудобно возвращать бывшим."
+        ],
+        [
+          0.546875,
+          "ordinary:five:smart:82f7573531117e236e95",
+          "Назови три необычные вещи, которые можно напечатать на 3D-принтере"
+        ],
+        [
+          0.5233644859813084,
+          "ordinary:five:smart:df78c4f5fbcd56b44bad",
+          "Три вещи, которые лучше работают в авиарежиме."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "a33b74f4dc0c5d9b75701fef824cf9ee7131b8d502f57fa21a7657def3e77815",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Anything can be claimed overrated, no concrete scope or recognizable shared frame, subjective \"вечно называют\" difficult to judge under five seconds. Narrow to a specific everyday trend/consumption context."
+      },
+      "sampleIndex": 21,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Конкретный критерий личного мнения о модных покупках (половина цены), не расплывчатое «вечно называют». Можно быстро назвать брендовые аксессуары, коллекционные игрушки, обувь и спорить о выборе. Не утверждает, что вещь действительно в тренде, и не требует фактов о ценах. Комизм из конкретных ответов компании, а не из формулировки.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "five",
+        "topics": [
+          "opinion"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-lie-parents-01",
+      "id": "constructor:v51-growth-b-lie-parents-01",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "parents"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Два смешных правила, которые реально действовали у тебя дома при родителях, и одно выдуманное.",
+      "payloadProposal": {
+        "id": "v51-growth-b-lie-parents-01",
+        "game": "lie",
+        "prompt": "Два смешных правила, которые реально действовали у тебя дома при родителях, и одно выдуманное.",
+        "topics": [
+          "parents"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "a8f54e3bd5361884e35580008f76d75e942f9f4e6d91ffebf8341a656fbc9219",
+      "prospectivePromptDigest": "7018efbb077706f2520a18ef03e84fe6920130599256da0b60a3e5be8eb07238",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "reason": "Family house rules instead of forgotten/lost items, voluntary harmless memories, one invented.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.632183908045977,
+          "constructor:b06-li-010",
+          "Два смешных видео, которые ты реально пересматривал, и одно правдоподобное выдуманное."
+        ],
+        [
+          0.6296296296296297,
+          "constructor:b09-li-029",
+          "Два смешных комплимента, которыми тебя реально смутили, и один выдуманный."
+        ],
+        [
+          0.625,
+          "ordinary:lie:holiday:821c6b687fffa5378c28",
+          "Два самых странных подарка, которые тебе реально дарили на Новый год, и один выдуманный."
+        ],
+        [
+          0.625,
+          "constructor:v50-growth-a-lie-opinion-02",
+          "Два блюда, которые все хвалили, а тебе не понравились, и одно выдуманное."
+        ],
+        [
+          0.6153846153846154,
+          "constructor:v50-growth-a-lie-love-01",
+          "Два романтических сюрприза, которые реально пошли не по плану, и один выдуманный."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "3382ebdd0e373958855ef0fba73733f0665ade0d5a5c3b70f75997d20779fb7a",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Снова две забытые вещи и одна выдуманная: b18-li-010 про тусовку, b02-li-008 и b09-li-022 про бывших, а ordinary:lie:party:6b6ad9705f8ccd0c4cb5 почти тот же мотив поездки/потери. Замена субъекта на родителей недостаточна. Нужен другой семейный конфликт."
+      },
+      "sampleIndex": 29,
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Правила в родительском доме дают узнаваемые конкретные семейные истории и честную/выдуманную смесь. Отличается от забытых вещей и от партнёрских запретов: речь о бытовых семейных правилах, включая странные ритуалы. Участник может не указывать детали людей, пропуск доброволен.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "parents"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-ranking-secretcrush-01",
+      "id": "constructor:v51-growth-b-ranking-secretcrush-01",
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "secretCrush"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Насколько палевно поздравить тайную симпатию ровно в полночь, а остальных — к вечеру?",
+      "payloadProposal": {
+        "id": "v51-growth-b-ranking-secretcrush-01",
+        "game": "ranking",
+        "prompt": "Насколько палевно поздравить тайную симпатию ровно в полночь, а остальных — к вечеру?",
+        "topics": [
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "1811c8add8f0f18bc08ef02200d18b2e50b40af83e0f0627939e396175ab80b6",
+      "prospectivePromptDigest": "d070b44b2d53181649a24dbc4668e94d15570229ce407e79f4e7a55651599fa3",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "reason": "Explicit secret affection and comic timing imbalance, no demand to identify a real crush; one degree scale.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.5379310344827586,
+          "constructor:b06-ra-012",
+          "Насколько неудачно похвалить фигуру симпатии словом «комплектация»?"
+        ],
+        [
+          0.5333333333333333,
+          "constructor:b12-ra-015",
+          "Насколько палевно проходить мимо любимого места симпатии в третий раз?"
+        ],
+        [
+          0.5068493150684932,
+          "constructor:b19-ra-043",
+          "Насколько неловко получить интимный подарок в коробке от кастрюли?"
+        ],
+        [
+          0.49624060150375937,
+          "constructor:b19-ra-029",
+          "Насколько громкое приветствие выдаёт тайную симпатию?"
+        ],
+        [
+          0.4935064935064935,
+          "constructor:v44-b-ranking-psychology-01",
+          "Насколько легко поверить сплетне, если её рассказывают три разных человека?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "08a0745c4134d776bcc14cb565a9048ae570f87b557a644de4d06fed8841594b",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Запомнить любимую/нелюбимую еду уже есть в b19-ra-016 («запомнил твоё любимое блюдо»). Смена еды на лёд и близкого на краша мало меняет идею; кроме того симпатия явно названа, но не обязательно тайная. Не добавлять ради узкого пула."
+      },
+      "sampleIndex": 34,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Разрыв времени поздравлений — конкретный смешной способ случайно раскрыть скрытую симпатию, шкала палевности однозначна. Не память любимой еды и не тайная записка; не требует назвать человека, показать чат или действительно писать. «Тайную симпатию» разговорно чуть книжно, но смысл первой фразой однозначен.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "secretCrush"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-ranking-secrets-03",
+      "id": "constructor:v51-growth-b-ranking-secrets-03",
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Насколько неловко, если мама при друзьях выдала твой тайный детский ник?",
+      "payloadProposal": {
+        "id": "v51-growth-b-ranking-secrets-03",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если мама при друзьях выдала твой тайный детский ник?",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "b40bbd38716030f94dbf2e93bff5daec9857192ea07526a13a695713b91937ac",
+      "prospectivePromptDigest": "92c716c0c64163056595699a723ba1109f4f29c194118fbc70995264703aea74",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Specific fictional harmless private nickname disclosure, not surprise-storage repetition; no actual secret required.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.6187050359712231,
+          "constructor:v43-a-ranking-exes-01",
+          "Насколько неловко, если общий друг зовёт бывшего на твой день рождения?"
+        ],
+        [
+          0.5774647887323944,
+          "constructor:b19-ra-026",
+          "Насколько неловко, если мама нашла твою секс-игрушку и назвала массажёром?"
+        ],
+        [
+          0.5369127516778524,
+          "constructor:b12-ra-013",
+          "Насколько страшно, если на твоих похоронах друзьям дадут говорить без модератора?"
+        ],
+        [
+          0.5245901639344263,
+          "constructor:b19-ra-029",
+          "Насколько громкое приветствие выдаёт тайную симпатию?"
+        ],
+        [
+          0.5230769230769231,
+          "constructor:b19-ra-035",
+          "Насколько стыдно, если соседи угадают твой плейлист для секса?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "608ad3936122ccb04faea29acff96aed6bb0c772859aef0465cdd644759d15a8",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Хранил подарок и забыл место — бытовая забывчивость, секретность не усиливает комический конфликт, формулировка уже почти сама закрывает шутку. Соседние #35/36 гораздо конкретнее, третий слабый вариант не нужен."
+      },
+      "sampleIndex": 37,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Мама выдает старый секретный ник при друзьях: понятная неловкость, вызывает истории о детских никнеймах, но отвечать надо только числом. От детского дневника/фото b19-ra-011 отличается вынесением скрытого имени на публику другим человеком; не просьба сообщить свой ник.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "secrets"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-story-provocations-01",
+      "id": "constructor:v51-growth-b-story-provocations-01",
+      "scope": "constructor",
+      "game": "story",
+      "topics": [
+        "provocations"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Друг объявил: кто отвечает неправильно, платит ему аренду за стул. Что дальше?",
+      "payloadProposal": {
+        "id": "v51-growth-b-story-provocations-01",
+        "game": "story",
+        "prompt": "Друг объявил: кто отвечает неправильно, платит ему аренду за стул. Что дальше?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "1380ce0263f336afa8b29464b42af2b1bfd6963c99a2ffdac6b8b7b9317bc4e2",
+      "prospectivePromptDigest": "2e5233cfaf59447af0000b171a15fe59fe435327514e855634373bfb9bb6e567",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "reason": "Actual provocative absurd unfair rule, fictional escalation only, not a real money requirement.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.47619047619047616,
+          "constructor:b02-st-003",
+          "Твой собственный призрак требует вернуть ему залог за квартиру. Что дальше?"
+        ],
+        [
+          0.46994535519125685,
+          "ordinary:story:memes:c97952a949349cdd3c49",
+          "Дуров в майке объявил, что в вашем чате теперь лента новостей, но первая новость — про пропавшие тапки. Что дальше?"
+        ],
+        [
+          0.4413793103448276,
+          "ordinary:story:party:13b024dff847e07bbd89",
+          "Хозяин вписки объявил, что с 23:00 вход в туалет по спискам. Что началось?"
+        ],
+        [
+          0.42857142857142855,
+          "constructor:v51-growth-b-story-love-01",
+          "Герой признался в любви, а умная колонка ответила «Я тоже». Что дальше?"
+        ],
+        [
+          0.41830065359477125,
+          "constructor:b12-st-003",
+          "Навигатор предложил машине взять выходной посреди маршрута. Что случилось дальше?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "991553e4381adfa3be69d4bdf1ca72aa5e35f7460a84a1f4d46fbdb4236c54ac",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Свои домашние правила настолки сами по себе нормальны и не обязательно провокационны. Нет нелепого правила или ситуации, способной вызвать конфликт. Нужна настоящая провокация, а не общее объявление."
+      },
+      "sampleIndex": 41,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Нелепый денежный штраф за ответ превращается в «аренду» стула, ясный конфликт и варианты реакций компании. b16-st-006 аренда места на подоконнике — предприниматель и клиент, здесь домашний спор, не та же развязка; b16-st-012 просто поиск стула, предмет совпадает, механика нет. Это явная вымышленная провокация, не реальная плата.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "story",
+        "topics": [
+          "provocations"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-phone-secrets-02",
+      "id": "constructor:v51-growth-b-phone-secrets-02",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Двое шепчутся, а попугай держит мегафон.",
+      "payloadProposal": {
+        "id": "v51-growth-b-phone-secrets-02",
+        "game": "phone",
+        "prompt": "Двое шепчутся, а попугай держит мегафон.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "ce6bfe776662c0b71cca10c4e300d62f0a25b1e6fb1cfc1f953f935811d7a60f",
+      "prospectivePromptDigest": "71561fc07ceb2036ba342a3eaefc1bfd76ac3bb3e91405c0d10e8f699ffce278",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Visible hush gestures and comic impending broadcast, no hidden object depiction needed; distinct from animal locking diary.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.46,
+          "constructor:b11-ph-021",
+          "Ухажёр шлёт пошлый стикер в семейный чат, а мама держит телефон."
+        ],
+        [
+          0.45454545454545453,
+          "constructor:b17-ph-043",
+          "Две пижамы дерутся подушками."
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b12-ph-006",
+          "Человек пытается оплатить хлеб мешком монет."
+        ],
+        [
+          0.4166666666666667,
+          "ordinary:phone:party:6d5ef509e9669054c447",
+          "Два человека дерутся за один тапок."
+        ],
+        [
+          0.39436619718309857,
+          "constructor:b12-ph-029",
+          "Романтик держит сердце из макарон."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "bd88e2a7e49a984a77398c7afbccd5c40552351641aaa716b79e2a731c9a28ee",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Спрятанное под шляпой письмо трудно передать так, чтобы оно было одновременно скрытым и узнаваемым. Меняются животное и хранилище, но вся тройка #42–44 повторяет «животное закрывает тайну»; без второго визуального события слабее #42."
+      },
+      "sampleIndex": 43,
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Шепчущуюся пару можно показать ладонью у рта и наклоном, попугая — визуально с мегафоном. Секрет и его нелепое усиление звука различимы, не повторяет хомяка с замком и не просит рисовать невидимые предметы. ordinary:phone:smart:965b… про помощника и тостер с секретом без публичного разоблачения, иной рисунок.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "topics": [
+          "secrets"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-wrong-parties-01",
+      "id": "constructor:v51-growth-b-wrong-parties-01",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Музыка на тусовке внезапно выключилась, а друг продолжил петь. Как называется пение без инструментов?",
+      "payloadProposal": {
+        "id": "v51-growth-b-wrong-parties-01",
+        "game": "wrong",
+        "prompt": "Музыка на тусовке внезапно выключилась, а друг продолжил петь. Как называется пение без инструментов?",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "answer": "А капелла, акапелла"
+      },
+      "payloadProposalDigest": "84090770393b23ae2cc1fa72d5275c99cf1eb8672bcd0ab8fd0cb786a854178f",
+      "prospectivePromptDigest": "2a6d15f973451c8b9f20b75ce60be22907d1d9b7970b4de5044e89fcc5d7fd7a",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "reason": "Recognizable adult-party embarrassment and one conventional musical term; text-only education/reflex, no request for any song or sound.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.3668639053254438,
+          "constructor:b10-wr-031",
+          "Чем завязывают халат на талии, выбираясь утром 1 января из чужой спальни?"
+        ],
+        [
+          0.35555555555555557,
+          "ordinary:wrong:memes:8fdebcfe1a9e97b1de17",
+          "Как называется прямой эфир у стримера?"
+        ],
+        [
+          0.3515151515151515,
+          "ordinary:wrong:smart:7cc420175e869bf7c740",
+          "Что вводят, чтобы подключиться к Wi-Fi с названием «Не для халявщиков»?"
+        ],
+        [
+          0.34615384615384615,
+          "constructor:b11-wr-015",
+          "Как называют признание тайному крашу без имени отправителя?"
+        ],
+        [
+          0.3424657534246575,
+          "ordinary:wrong:spicy:87c67e0aa210c865b734",
+          "Как называют приложение, где ищут пару по анкетам?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "a0830d3bee5db92d3aa38d7a89f0387ac7c5bb6afdc7ffcee27efa70c004ef70",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "Ответ очевиден, но «жмурки» — знакомая детская игра без современного тусовочного крючка; вопрос определительный, такой же школьный тон, который пользователь просил убрать. Можно сохранить правильный быстрый рефлекс в другой взрослой вечериночной ситуации."
+      },
+      "sampleIndex": 45,
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.7,
+      "minApplicable": 6,
+      "hardFailures": [
+        "weak-reflex",
+        "dictionary-style",
+        "first-hearing-mechanic"
+      ],
+      "independentReason": "«А капелла» — словарный термин, который далеко не всем приходит за секунду, поэтому правильный ответ не является сильной автоматической реакцией Wrong. Вопрос длиннее потребности, ситуация лишь оболочка, отсутствует хороший быстрый рефлекс. Даже простая фраза «без музыки» обычно вызывает ответ «без музыки», не термин.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "parties"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-wrong-chats-01",
+      "id": "constructor:v51-growth-b-wrong-chats-01",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "chats"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Друг прислал в чат 30 сообщений за минуту. Как одним словом называют такой поток?",
+      "payloadProposal": {
+        "id": "v51-growth-b-wrong-chats-01",
+        "game": "wrong",
+        "prompt": "Друг прислал в чат 30 сообщений за минуту. Как одним словом называют такой поток?",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "answer": "Флуд, спам"
+      },
+      "payloadProposalDigest": "e8f81b4b370172f640659500ba6be70a92ad199a2a525b391930de5a0ff67117",
+      "prospectivePromptDigest": "7f4f5d3b9e40bf721fadcc3624a3267d0ec601aa1bd76567247c588941e7b6c6",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "reason": "Concrete party chat overposting situation, two conventional interchangeable colloquial aliases, easy intentionally wrong answer.",
+      "author": "v51-growth-b-reround-author-only",
+      "nearestSameGame": [
+        [
+          0.41830065359477125,
+          "constructor:b02-wr-006",
+          "Какой фрукт чистит один человек за новогодним столом, а пахнет весь подъезд?"
+        ],
+        [
+          0.4,
+          "constructor:b11-wr-016",
+          "Друг обещал молчать, но слил твой секрет. Он сдержал слово?"
+        ],
+        [
+          0.3851851851851852,
+          "constructor:b02-wr-002",
+          "Как одним словом зовут лёгкое заигрывание при знакомстве?"
+        ],
+        [
+          0.37209302325581395,
+          "ordinary:wrong:smart:6f8757834fed457fe3aa",
+          "Какое животное называют, когда диктуют знак @ в почте?"
+        ],
+        [
+          0.36486486486486486,
+          "constructor:b11-wr-038",
+          "Герой спрятал от гостей шарик для рта на ремешке из секс-шопа. Что это?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "98a598b91035c2d6fe9f1ba5becbee8d45ddec05fa38fcb37cdadccd309ea55c",
+        "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+        "reason": "В зависимости от мессенджера правильный ответ может быть «прочитано», «две галочки», «синие галочки», «просмотрено». Алиасы не включают визуальные галочки. Словарный вопрос без шутки; нужен конкретный интерфейс или однозначный краткий термин."
+      },
+      "sampleIndex": 46,
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 10,
+        "mechanicFit": 7,
+        "relevance": 10,
+        "discussionPotential": 7,
+        "naturalness": 10,
+        "replayDesire": 7
+      },
+      "mean": 8.1,
+      "minApplicable": 7,
+      "hardFailures": [
+        "answer-ambiguity",
+        "dictionary-style",
+        "weak-reflex"
+      ],
+      "independentReason": "Тридцать сообщений за минуту вполне можно назвать и флудом, и спамом, и засорением чата: ответ не проявляется единственным автоматическим словом. Два официальных синонима полезны, но остаётся произвольная граница между верными и «неправильными» ответами; по сути опять определение. Для Wrong лучше короткий общепонятный вопрос без сленговой дефиниции.",
+      "humorNotApplicableReason": null,
+      "exactProposalDigestVerified": true,
+      "exactProspectivePromptDigestVerified": true,
+      "exactPriorHoldVerified": true,
+      "exactMetaVerified": true,
+      "exactIdAbsentCurrentAndAccepted": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "chats"
+        ],
+        "adult": false,
+        "intensity": 2,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external material reproduced."
+    }
+  ]
+}
