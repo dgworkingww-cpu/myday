@@ -513,13 +513,41 @@ const server = http.createServer((req,res) => {
     // Add a fresh inbox note and verify local-first persistence after a full reload.
     await page.locator('#nav button').nth(0).click();
     await page.locator('#app .page-top button[onclick="window.MYDAY_OPEN_QUICK_ADD()"]').click();
+    const quickMenu = await page.locator('#ov').elementHandle();
     await page.getByRole('button',{name:/Записать заметку/}).click();
-    await page.locator('#ov #cq').fill('MYDAY persistent inbox note');
-    await page.locator('#ov .sheet button[onclick="capSave()"]').click();
+    // The menu closes before the composer opens; wait for its own deferred
+    // initial focus before interacting, rather than racing the old sheet.
+    await page.waitForFunction(menu => !menu.isConnected, quickMenu);
     await page.waitForFunction(() => {
-      const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
-      return (profile.inbox || []).some(item => item.text === 'MYDAY persistent inbox note');
-    }, null, { timeout: 10000 });
+      const sheet = document.querySelector('#ov:not(.bye) .sheet');
+      return sheet?.querySelector('#cq') && document.activeElement === sheet.querySelector('h1');
+    });
+    const note = page.locator('#ov:not(.bye) #cq');
+    const captureKind = page.locator('#ov:not(.bye) #capture-kind');
+    const saveNote = page.locator('#ov:not(.bye) .sheet button[onclick="capSave()"]');
+    await note.fill('MYDAY persistent inbox note');
+    if (await note.inputValue() !== 'MYDAY persistent inbox note' || await captureKind.inputValue() !== 'i') {
+      throw new Error('Inbox note composer did not retain the intended text or default note type before saving');
+    }
+    await saveNote.scrollIntoViewIfNeeded();
+    await saveNote.click();
+    try {
+      await page.waitForFunction(() => {
+        const profile = JSON.parse(localStorage.getItem('myday2') || '{}');
+        return (profile.inbox || []).some(item => item.text === 'MYDAY persistent inbox note');
+      }, null, { timeout: 10000 });
+    } catch (error) {
+      // Only synthetic fixture state. Preserve the persistence and reload
+      // assertions; never retry the save or accept a different target.
+      const state = await page.evaluate(() => ({
+        activeDialog: document.querySelector('#ov:not(.bye) .sheet h1')?.textContent || null,
+        noteStillInComposer: document.querySelector('#cq')?.value === 'MYDAY persistent inbox note',
+        captureKind: document.querySelector('#capture-kind')?.value || null,
+        savedAsTask: (JSON.parse(localStorage.getItem('myday2') || '{}').tasks || []).some(item => item.title === 'MYDAY persistent inbox note'),
+        storageKey: localStoreKey
+      }));
+      throw new Error('Inbox local-first persistence failed: ' + JSON.stringify({state,pageErrors,consoleErrors,failedRequests}), {cause:error});
+    }
 
     const beforeReload = await page.evaluate(() => {
       const profile = JSON.parse(localStorage.getItem('myday2') || '{}');

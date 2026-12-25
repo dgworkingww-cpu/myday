@@ -96,6 +96,7 @@ const tusnyaRelated = file => tusnyaRuntime(file)
   || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
   || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
   || /^tests\/test_tusnya_/.test(file)
+  || file === "tests/ui-smoke.cjs"
   || file === "scripts/require-release-note.mjs";
 const isIsolatedTusnya = changed.some(tusnyaRuntime) && changed.every(tusnyaRelated);
 if (isIsolatedTusnya) {
