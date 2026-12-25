@@ -1,0 +1,1886 @@
+{
+  "candidateSHA256": "9160d86ab4ee7ad16d6995ecf9e1ef234e676a6ebb3825f6e64e0e1978c28fb4",
+  "baselineInventorySHA256": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+  "baselineRows": 6197,
+  "baselineActive": 6184,
+  "criteria": "Axes individually >=8 and no hard failures; exact current before/after, adult voluntary, game fit, active same-game semantic overlaps checked. No quota pressure. Existing author-holds kept.",
+  "summary": {
+    "reviewed": 17,
+    "proposed": 12,
+    "accepted": 8,
+    "reviewerHeld": 4,
+    "authorHeld": 5
+  },
+  "rows": [
+    {
+      "index": 47,
+      "inventoryId": "constructor:b17-fi-036",
+      "id": "b17-fi-036",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три причины беситься, когда бывший счастлив без тебя.",
+      "beforePayload": {
+        "id": "b17-fi-036",
+        "game": "five",
+        "prompt": "Три причины беситься, когда бывший счастлив без тебя.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "9ab324a0ab99888e0c76506a0611eb04b6cf1d545a0817d26c6f59a57888c8f0",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "9ab324a0ab99888e0c76506a0611eb04b6cf1d545a0817d26c6f59a57888c8f0"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три причины злиться, узнав, что бывший повторил ваши интимные шутки на новом свидании.",
+      "afterPayload": {
+        "id": "b17-fi-036",
+        "game": "five",
+        "prompt": "Три причины злиться, узнав, что бывший повторил ваши интимные шутки на новом свидании.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "bf0621d826e80828bdb8ed5bbcbb2ba30398a87bab8c671577aafb4f46bef04a",
+      "afterPromptDigest": "1e62541b074b5727b7fe2c5cd0ef3d1a01bac3f8a4f46ff5df4f1e8af001ad4e",
+      "reason": "Adult ex jealousy, personal in hypothetical context; concrete reasons.",
+      "nearestSameGame": [
+        [
+          0.176,
+          "ordinary:five:party:658eb0cbc9e2a4aba45f",
+          "Три причины выйти из такси на полпути."
+        ],
+        [
+          0.176,
+          "constructor:b19-fi-004",
+          "Три причины удалить сторис на следующий день."
+        ],
+        [
+          0.167,
+          "ordinary:five:party:9e3e7f464e05355e090a",
+          "Назови три блюда, которые подозрительно звучат на свидании"
+        ],
+        [
+          0.167,
+          "ordinary:five:party:97fa86360c638107fdcb",
+          "Назови три вещи, которыми странно хвастаться на свидании"
+        ],
+        [
+          0.167,
+          "ordinary:five:party:3faecdb5211dc699024e",
+          "Назови три причины, почему кот злится на тебя"
+        ],
+        [
+          0.167,
+          "constructor:b19-fi-030",
+          "Назови три опасно скучных темы на первом свидании."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.89,
+      "minApplicable": 6,
+      "hardFailures": [
+        "five-too-complex-for-timer"
+      ],
+      "independentReason": "Длинная завязка и три причины злиться именно из-за одной узкой интимной шутки; ответы легко превращаются в повтор «это было наше». Для Пяти секунд лучше коротко перечислить три конкретных действия бывшего, которые делают новое свидание неловким.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 48,
+      "inventoryId": "constructor:b17-fi-038",
+      "id": "b17-fi-038",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Назови три раздражающих вопроса анкеты знакомств.",
+      "beforePayload": {
+        "id": "b17-fi-038",
+        "game": "five",
+        "prompt": "Назови три раздражающих вопроса анкеты знакомств.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "bdc85f4edd671bd06d573373f4bb88c572c8eaad61436d826ecd4a0dfa9a06c7",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "bdc85f4edd671bd06d573373f4bb88c572c8eaad61436d826ecd4a0dfa9a06c7"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три вопроса про секс, которые выдают самоуверенного придурка на первом свидании.",
+      "afterPayload": {
+        "id": "b17-fi-038",
+        "game": "five",
+        "prompt": "Три вопроса про секс, которые выдают самоуверенного придурка на первом свидании.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "a4723209e878f3c85823b37a1dc0da605b74de5cb65421d48451d1e0562ed421",
+      "afterPromptDigest": "3a03d48ab312c905b0b449fb177bf2b9ed3a74cef1fcaf3b05e35d9930ecad7b",
+      "reason": "Clear adult red flags in dating dialogue; no actual disclosure expected.",
+      "nearestSameGame": [
+        [
+          0.267,
+          "ordinary:five:party:9e3e7f464e05355e090a",
+          "Назови три блюда, которые подозрительно звучат на свидании"
+        ],
+        [
+          0.267,
+          "constructor:b19-fi-030",
+          "Назови три опасно скучных темы на первом свидании."
+        ],
+        [
+          0.25,
+          "constructor:b17-fi-039",
+          "Три вещи, которые убьют загадочный образ на ночном свидании."
+        ],
+        [
+          0.235,
+          "constructor:b17-fi-028",
+          "Три надписи, которые нельзя клеить на коробку из секс-шопа."
+        ],
+        [
+          0.222,
+          "constructor:b19-fi-040",
+          "Назови три фразы, которые нельзя говорить с полным ртом на свидании."
+        ],
+        [
+          0.2,
+          "constructor:b17-fi-025",
+          "Три надписи на трусах, которые убьют романтику."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Три самостоятельных абсурдно самоуверенных вопроса про секс на первом свидании — быстро, смешно, точно 18+ и badDate/red flags. Не нужно реально задавать их партнёру.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 49,
+      "inventoryId": "constructor:b19-fi-037",
+      "id": "b19-fi-037",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "afterDark",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три прозвища человеку, который клеится ко всем после полуночи.",
+      "beforePayload": {
+        "id": "b19-fi-037",
+        "game": "five",
+        "prompt": "Три прозвища человеку, который клеится ко всем после полуночи.",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforeDigest": "f66143af8d2628e2e605ffd2c9de1266e6ef068eb3e4af6d8d7f2e1075155d56",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "f66143af8d2628e2e605ffd2c9de1266e6ef068eb3e4af6d8d7f2e1075155d56"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три прозвища человеку, который считает любой разговор после полуночи приглашением в постель.",
+      "afterPayload": {
+        "id": "b19-fi-037",
+        "game": "five",
+        "prompt": "Три прозвища человеку, который считает любой разговор после полуночи приглашением в постель.",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPayloadDigest": "cf9cd816d505ca3ab28699363dc13b501f4c56f95cf44da09c48e42d33120703",
+      "afterPromptDigest": "c1848c219aac2ca7c73a1b416d6d83a409f9f43e73e54843c9d5e71be2622b98",
+      "reason": "Adult flirting boundary awareness, fictional character.",
+      "nearestSameGame": [
+        [
+          0.188,
+          "ordinary:five:party:5e71a6fdc06fffd3210e",
+          "Три названия клуба, в который стыдно зайти."
+        ],
+        [
+          0.188,
+          "constructor:b19-fi-014",
+          "Три должности человеку, который постоянно выносит мусор."
+        ],
+        [
+          0.188,
+          "constructor:b17-fi-011",
+          "Три прозвища другу, который всё время лежит."
+        ],
+        [
+          0.176,
+          "ordinary:five:spicy:81e9d1850daa4088e499",
+          "Три слова, после которых в постели наступает тишина."
+        ],
+        [
+          0.176,
+          "constructor:b19-fi-009",
+          "Три ответа другу, который пишет «выручай» в три утра."
+        ],
+        [
+          0.167,
+          "ordinary:five:memes:5c907637f43ad72415e4",
+          "Назови три вещи, после которых аура уходит в минус"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Узнаваемый вымышленный персонаж и сатирическая критика ложной интерпретации разговора как сексуального приглашения. Три прозвища — чёткий блиц, не призывает к давлению.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 53,
+      "inventoryId": "ordinary:flag:memes:375b5260f0e6039a13ff",
+      "id": "ordinary:flag:memes:375b5260f0e6039a13ff",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Поставил твой неловкий кружок себе на звонок.",
+      "beforePayload": "Поставил твой неловкий кружок себе на звонок.",
+      "beforeDigest": "fc31f4a62a737696456f61fa8a9205236714f50b0438d9c15212d15e4d88ca52",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "fc31f4a62a737696456f61fa8a9205236714f50b0438d9c15212d15e4d88ca52"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "independentReason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "exactBeforeVerified": true
+    },
+    {
+      "index": 56,
+      "inventoryId": "constructor:b05-fl-034",
+      "id": "b05-fl-034",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса.",
+      "beforePayload": {
+        "id": "b05-fl-034",
+        "game": "flag",
+        "prompt": "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "08fe0e4a301c7286c265e0ebc0b3515226bf5884a115c2b94010fb42002b22ac",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "08fe0e4a301c7286c265e0ebc0b3515226bf5884a115c2b94010fb42002b22ac"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "На первом свидании хвастается, что умеет вычислять чужих любовников по переписке.",
+      "afterPayload": {
+        "id": "b05-fl-034",
+        "game": "flag",
+        "prompt": "На первом свидании хвастается, что умеет вычислять чужих любовников по переписке.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "b88064a7dc94e855bafb3eca34dcdc55c895d73f87e993ede6a4170a9e642b51",
+      "afterPromptDigest": "741f3afafa5d4860543899ec39e253ac6bebaeacc6a127195d7893fa103abc0e",
+      "reason": "Specific controlling adult red flag on a date; game asks opinion, not advice.",
+      "nearestSameGame": [
+        [
+          0.222,
+          "ordinary:flag:spicy:d927c234d7851ae692b8",
+          "На первом свидании честно предупреждает, что ещё не съехал от бывших."
+        ],
+        [
+          0.2,
+          "constructor:b03-fl-024",
+          "На первом свидании требует оценить его поцелуй по шкале от 1 до 10."
+        ],
+        [
+          0.188,
+          "constructor:b05-fl-019",
+          "На первом свидании вручает диплом «лучшее свидание недели»."
+        ],
+        [
+          0.176,
+          "ordinary:flag:spicy:a77fb2c0c12c64e2df85",
+          "На первом свидании демонстрирует переписки с бывшими как портфолио."
+        ],
+        [
+          0.167,
+          "constructor:b19-fl-036",
+          "На первом свидании диктует тебе список шуток, которые можно говорить."
+        ],
+        [
+          0.167,
+          "constructor:b17-fl-038",
+          "На первом свидании просит удалить приложение знакомств прямо при нём."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Хвастовство умением следить за чужой перепиской и вычислять любовников — конкретный взрослый красный флаг на свидании. Оценка поведения, а не указание отслеживать людей.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 61,
+      "inventoryId": "constructor:b10-id-024",
+      "id": "b10-id-024",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Неудачливый онлайн-романтик",
+      "beforePayload": {
+        "id": "b10-id-024",
+        "game": "identity",
+        "prompt": "Неудачливый онлайн-романтик",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "8b8f72b45c85155526d2b7348509a479bb77cc015607bbbe88c344d0d3821855",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "8b8f72b45c85155526d2b7348509a479bb77cc015607bbbe88c344d0d3821855"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Автор интимных смс с автозаменой",
+      "afterPayload": {
+        "id": "b10-id-024",
+        "game": "identity",
+        "prompt": "Автор интимных смс с автозаменой",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "435ef168e95b4f5152c93a585d17bf4ad19eaffda41b566645bacbea9614182a",
+      "afterPromptDigest": "fed1ee55248eb7ab7a081509d68368a956f2d39779ca81c3db2468a385d6594d",
+      "reason": "Concrete recognizable fictional persona: yes/no questions about phone, typing, privacy, flirting.",
+      "nearestSameGame": [
+        [
+          0.143,
+          "ordinary:identity:holiday:48bac14f7a5e24ad8cfc",
+          "Курьер с ёлкой"
+        ],
+        [
+          0.143,
+          "constructor:b16-id-034",
+          "Сердцеед с визитками"
+        ],
+        [
+          0.143,
+          "constructor:b16-id-013",
+          "Автор ужасной рекламы"
+        ],
+        [
+          0.143,
+          "constructor:b11-id-029",
+          "Курьер интимных товаров"
+        ],
+        [
+          0.143,
+          "constructor:b11-id-021",
+          "Автор пошлой голосовухи"
+        ],
+        [
+          0.143,
+          "constructor:b11-id-010",
+          "Сосед с перфоратором"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": 7,
+        "clarity": 7,
+        "emotionalReaction": 7,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 7,
+        "replayDesire": 7
+      },
+      "mean": 7.4,
+      "minApplicable": 6,
+      "hardFailures": [
+        "identity-unfair-specificity"
+      ],
+      "independentReason": "Роль «Автор интимных смс с автозаменой» трудно восстановить точным вопросником да/нет: автозамена есть у любого автора сообщений, без необычного результата почти неотличима от любого пишущего интимные смс. Нужна ясная узнаваемая роль, а не невыраженный инцидент.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 64,
+      "inventoryId": "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+      "id": "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Нижнее бельё / Пижама",
+      "beforePayload": [
+        "Нижнее бельё",
+        "Пижама"
+      ],
+      "beforeDigest": "d3b03d723c5136a9ab5fe00d75facdbdd6adc2229cb3122a2fbef78f24c0a72f",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "d3b03d723c5136a9ab5fe00d75facdbdd6adc2229cb3122a2fbef78f24c0a72f"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Эротический костюм / Карнавальный костюм",
+      "afterPayload": [
+        "Эротический костюм",
+        "Карнавальный костюм"
+      ],
+      "afterPayloadDigest": "3f2316e3e124d9125cadd9c265f31f3ac13882235a77d0d7d39090515c660d54",
+      "afterPromptDigest": "c55f668cc029e0572ce82aa946900da22a654f30110dd17dde255255d7fc9947",
+      "reason": "Pair shares costume and roleplay but distinct adult/private vs festive setting.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:imposter:spicy:b02c2fb6914743143cb2",
+          "Эротический массаж / Массаж спины"
+        ],
+        [
+          0.167,
+          "ordinary:imposter:memes:c5238fdfc45a2d8886d6",
+          "Косплей / Костюм на Хеллоуин"
+        ],
+        [
+          0.143,
+          "ordinary:imposter:holiday:ba4c10369df156282ef5",
+          "Новогодний костюм Деда Мороза / Новогодний костюм снеговика"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+          "Странный фетиш / Странная привычка"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:dd94348ac0270ba6ea46",
+          "Похмелье / Недосып"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+          "Пьяное признание / Пьяная голосовуха"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.89,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два похожих костюма с разным основным контекстом (эротический vs карнавальный), общие подсказки «переодеться, образ, аксессуары», различимые не только одним словом. Принимается именно как пара, не как взаимоисключающая классификация одежды. Действующий косплей/Хэллоуин другой контекст.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 69,
+      "inventoryId": "constructor:b16-im-027",
+      "id": "b16-im-027",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Внимание на свидании",
+      "beforePayload": {
+        "id": "b16-im-027",
+        "game": "imposter",
+        "prompt": "Внимание на свидании",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Смущённая улыбка",
+          "Долгий взгляд"
+        ]
+      },
+      "beforeDigest": "de49b771d2e253c306b939ccc1704d35be678e1f1e659e816c19160656de4559",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "de49b771d2e253c306b939ccc1704d35be678e1f1e659e816c19160656de4559"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Интимный намёк крашу",
+      "afterPayload": {
+        "id": "b16-im-027",
+        "game": "imposter",
+        "prompt": "Интимный намёк крашу",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Пошлый комплимент",
+          "Приглашение на ночь"
+        ]
+      },
+      "afterPayloadDigest": "5019119fe64974e90a6a4688119c06f853e896c60a141f26740f0de88cc45135",
+      "afterPromptDigest": "1c7b6fbf2d759ed85994ab2c1730ea3172ea6906a7f5c9db8e4668cc833e1a37",
+      "reason": "Two closely related adult flirting expressions, distinguish praise versus invitation.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "constructor:b06-im-008",
+          "Намёк в сети"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+          "Странный фетиш / Странная привычка"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:dd94348ac0270ba6ea46",
+          "Похмелье / Недосып"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+          "Пьяное признание / Пьяная голосовуха"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:c77238417740b1ae3afc",
+          "Связь с бывшим / Тайное свидание"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+          "Нижнее бельё / Пижама"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.11,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Пошлый комплимент и приглашение на ночь имеют общий флирт, можно скрытно описывать, остаётся отличительный смысл (оценка vs предложение). Ясный adultCrush/adultFlirt без действия.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 70,
+      "inventoryId": "constructor:b16-im-029",
+      "id": "b16-im-029",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Ночное заведение для взрослых",
+      "beforePayload": {
+        "id": "b16-im-029",
+        "game": "imposter",
+        "prompt": "Ночное заведение для взрослых",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Лаунж-бар",
+          "Ночной ресторан"
+        ]
+      },
+      "beforeDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "independentReason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "exactBeforeVerified": true
+    },
+    {
+      "index": 74,
+      "inventoryId": "ordinary:lie:memes:96446d5451eb85fd9f51",
+      "id": "ordinary:lie:memes:96446d5451eb85fd9f51",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Два челленджа, которые ты пробовал, и один придуманный.",
+      "beforePayload": "Два челленджа, которые ты пробовал, и один придуманный.",
+      "beforeDigest": "69b2c5e88814db3e57fe130a15ce246b29e330f6680b826878dc53d90f86d922",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "69b2c5e88814db3e57fe130a15ce246b29e330f6680b826878dc53d90f86d922"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "independentReason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "exactBeforeVerified": true
+    },
+    {
+      "index": 75,
+      "inventoryId": "constructor:b18-li-038",
+      "id": "b18-li-038",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Два нелепых подарка для свидания, которые помнишь из кино или жизни, и один придуманный.",
+      "beforePayload": {
+        "id": "b18-li-038",
+        "game": "lie",
+        "prompt": "Два нелепых подарка для свидания, которые помнишь из кино или жизни, и один придуманный.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "6e6b9c0d67aae4c4648bc5ad06fe55ccf9dac8e588254c29ae78bd241b52434b",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "6e6b9c0d67aae4c4648bc5ad06fe55ccf9dac8e588254c29ae78bd241b52434b"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай.",
+      "afterPayload": {
+        "id": "b18-li-038",
+        "game": "lie",
+        "prompt": "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "4324aed8d0eb33aaf497c0b7afa80a5a39d7edc7ce0b2bfb0d5e35ffd1b58708",
+      "afterPromptDigest": "7f0bfa2254c33f11ad6cabf0d786d1f1f0bcbd8ba8256011892333274eceda31",
+      "reason": "Voluntary anecdote with broad real or fictional answers, specific adult date; no names.",
+      "nearestSameGame": [
+        [
+          0.389,
+          "constructor:b18-li-033",
+          "Две пошлые реплики, которые ты реально слышал на тусовке, и одну придумай."
+        ],
+        [
+          0.381,
+          "constructor:b09-li-027",
+          "Две отмазки за переписку на стороне, которые ты слышал или видел в кино, и одну выдумай."
+        ],
+        [
+          0.333,
+          "constructor:t15-lie-009",
+          "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён."
+        ],
+        [
+          0.333,
+          "constructor:b02-li-001",
+          "Две фразы, которые ты реально ляпнул при встрече с бывшими на людях, и одну выдуманную."
+        ],
+        [
+          0.273,
+          "constructor:t15-lie-002",
+          "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+        ],
+        [
+          0.263,
+          "constructor:b18-li-019",
+          "Два вопроса про секс, которые стеснялся задать бывшим, и один выдумай."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Две реальные услышанные фразы и одна выдумка, точный awkward badDate про секс. Старый b18-li-033 про пошлые реплики вообще на тусовке иной конкретный личный контекст, здесь не требуется пересказывать детали или имена.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 76,
+      "inventoryId": "constructor:b18-li-026",
+      "id": "b18-li-026",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+      "beforePayload": {
+        "id": "b18-li-026",
+        "game": "lie",
+        "prompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforeDigest": "286e0e62439eaf1b29e81011cf9d8293f2b5af1f11c17cec962ac22fc9533262",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "286e0e62439eaf1b29e81011cf9d8293f2b5af1f11c17cec962ac22fc9533262"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Два реально встреченных пошлых каламбура в меню и один выдумай.",
+      "afterPayload": {
+        "id": "b18-li-026",
+        "game": "lie",
+        "prompt": "Два реально встреченных пошлых каламбура в меню и один выдумай.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPayloadDigest": "ef03582a5f54bc5f44c4c29d20f588c9b990adbdec9e3452a480bb1865e14320",
+      "afterPromptDigest": "5269d55e291957e51202ffdba04b536263db616049263bf589f0b5db7d79a2cf",
+      "reason": "Bounded adult wordplay with menu context, not arbitrary business name.",
+      "nearestSameGame": [
+        [
+          0.357,
+          "constructor:b09-li-039",
+          "Два реальных пошлых подарка на тусовку и один выдумай."
+        ],
+        [
+          0.333,
+          "constructor:b09-li-020",
+          "Два реально встреченных абсурдных предмета и один, которого не существует."
+        ],
+        [
+          0.312,
+          "ordinary:lie:memes:b9a6f302f0a9dff7dcfa",
+          "Два странных ролика, в которых ты реально снимался, и один фейк."
+        ],
+        [
+          0.312,
+          "constructor:b09-li-037",
+          "Два двусмысленных названия коктейлей, встреченных тобой в меню, и одно сочинённое."
+        ],
+        [
+          0.312,
+          "constructor:b06-li-017",
+          "Два неловких комплимента, которые реально получил в переписке, и один фейк."
+        ],
+        [
+          0.294,
+          "ordinary:lie:spicy:90dd6ea0b5e3be04f752",
+          "Два предмета, которые реально удивили тебя в чужой спальне, и один фейк."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.0,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate",
+        "too-narrow-personal-experience"
+      ],
+      "independentReason": "b09-li-037 уже «Два двусмысленных названия коктейлей, встреченных тобой в меню, и одно сочинённое». Те же реально найденные пошлые слова из меню. Кроме того, не каждый видел два таких каламбура. Найти другой конкретный взрослый контекст, например неловкие двусмысленности рабочего чата.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 77,
+      "inventoryId": "constructor:b06-li-015",
+      "id": "b06-li-015",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+      "beforePayload": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "beforeDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Два реальных повода для ревности, которые показались тебе контролем, и один выдумай.",
+      "afterPayload": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Два реальных повода для ревности, которые показались тебе контролем, и один выдумай.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "afterPayloadDigest": "755383a52206e8504758535c5933ad70f39107d44a21e7b76bb4b73fe81b13c9",
+      "afterPromptDigest": "322f5c00de7e2165e0fefb3af670e8462b8e8c15f0e232d0723c95933e8d9fa4",
+      "reason": "Actual adult relational boundary, distinguish personal stories from false; no names.",
+      "nearestSameGame": [
+        [
+          0.312,
+          "ordinary:lie:party:eb2181e8a32ba64fb59c",
+          "Два странных предмета, которые тебе подарили, и один выдуманный."
+        ],
+        [
+          0.312,
+          "constructor:b09-li-039",
+          "Два реальных пошлых подарка на тусовку и один выдумай."
+        ],
+        [
+          0.294,
+          "constructor:b18-li-031",
+          "Два необычных товара для взрослых, которые видел, и один выдуманный."
+        ],
+        [
+          0.278,
+          "constructor:b18-li-019",
+          "Два вопроса про секс, которые стеснялся задать бывшим, и один выдумай."
+        ],
+        [
+          0.267,
+          "ordinary:lie:smart:857dfc88a1f093217a66",
+          "Два лайфхака, которые сработали, и один придуманный."
+        ],
+        [
+          0.267,
+          "constructor:v40-sparse-lie-parties-01",
+          "Два реальных странных тоста и один выдуманный."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 6,
+        "emotionalReaction": 8,
+        "categoryFit": 6,
+        "mechanicFit": 7,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 6,
+        "replayDesire": 7
+      },
+      "mean": 7.11,
+      "minApplicable": 6,
+      "hardFailures": [
+        "unclear-meaning",
+        "adult-topic-not-specific-enough"
+      ],
+      "independentReason": "Повод ревности не может быть контролем сам по себе; контролем кажется реакция партнёра. Нет явной взрослой ситуации. Нужны две реально услышанные контролирующие фразы из взрослого интимного/романтического контекста и одна выдуманная.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 81,
+      "inventoryId": "ordinary:never:memes:43dd2583c42d35d09887",
+      "id": "ordinary:never:memes:43dd2583c42d35d09887",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Отправлял другу его же ролик, не заметив, кто автор.",
+      "beforePayload": "Отправлял другу его же ролик, не заметив, кто автор.",
+      "beforeDigest": "64bba41ab06c891d086b9d9502c5f44b9e9aedda6020760d9f55539650d4bb3d",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "64bba41ab06c891d086b9d9502c5f44b9e9aedda6020760d9f55539650d4bb3d"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "independentReason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "exactBeforeVerified": true
+    },
+    {
+      "index": 82,
+      "inventoryId": "constructor:t15-never-009",
+      "id": "t15-never-009",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+      "beforePayload": {
+        "id": "t15-never-009",
+        "game": "never",
+        "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "afterDark"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "c23dcd216c6d0f2e6850d3458d6c02d7e9be80de2cb1119492a2d13357fcc9cb",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "c23dcd216c6d0f2e6850d3458d6c02d7e9be80de2cb1119492a2d13357fcc9cb"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "После полуночи перечитывал старый флирт с бывшим и ловил себя на желании снова переспать.",
+      "afterPayload": {
+        "id": "t15-never-009",
+        "game": "never",
+        "prompt": "После полуночи перечитывал старый флирт с бывшим и ловил себя на желании снова переспать.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "afterDark"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "6b997a18b97d66410ffc8048efdc609d85c45db95686f220f0954c1bac77a334",
+      "afterPromptDigest": "1c3db73fff7e45648f1d4d51ee55ad2f6951202f6253f2d4be52e708b25a2497",
+      "reason": "Voluntary honest adult reminiscence, distinct from regret about sent message.",
+      "nearestSameGame": [
+        [
+          0.211,
+          "ordinary:never:spicy:0658fa06a4bfa24fa9b0",
+          "Сравнивал новых партнёров с бывшими и злился на себя."
+        ],
+        [
+          0.136,
+          "ordinary:never:memes:f70a3f823a396606c7c3",
+          "Снимал пафосный эдит с собой и немедленно удалял его после просмотра."
+        ],
+        [
+          0.13,
+          "constructor:b15-ne-023",
+          "Я никогда не ловил себя на ревности к слишком обаятельному персонажу сериала."
+        ],
+        [
+          0.125,
+          "constructor:b15-ne-022",
+          "В переписке с крашем по ошибке отвечал на флирт привычным рабочим «принял в работу»."
+        ],
+        [
+          0.125,
+          "constructor:b05-ne-038",
+          "На прощание с симпатией помахал, развернулся и пошёл ровно не в ту сторону."
+        ],
+        [
+          0.125,
+          "constructor:b03-ne-003",
+          "Приносил на вечеринку пакет с едой и забывал, что там должен быть подарок."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "После полуночи перечитывал старый флирт с бывшим и захотел снова переспать — конкретная реальная взрослая неловкость, точная тема, можно ответить только да/нет без раскрытия переписки.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 83,
+      "inventoryId": "constructor:b03-ne-015",
+      "id": "b03-ne-015",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultCrush"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Ревновал симпатию, а потом выяснялось, что соперник был её родственником.",
+      "beforePayload": {
+        "id": "b03-ne-015",
+        "game": "never",
+        "prompt": "Ревновал симпатию, а потом выяснялось, что соперник был её родственником.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "d4d4476c4b4b54f790754976e071754573b0da37d5b109ce9eca1f1e916dd6c6",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "duplicate-concept"
+        ],
+        "reviewDigest": "d4d4476c4b4b54f790754976e071754573b0da37d5b109ce9eca1f1e916dd6c6"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Ревновал краша к человеку, с которым он обсуждал секс, хотя они просто шутили.",
+      "afterPayload": {
+        "id": "b03-ne-015",
+        "game": "never",
+        "prompt": "Ревновал краша к человеку, с которым он обсуждал секс, хотя они просто шутили.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "12ac7f63e9eb5f9fe4ded29c0746e2f3839889b20ce84e32681759dadfb82fcb",
+      "afterPromptDigest": "10916fbd48de6fbba4459e7a55d82101b480741dd260906cb3b8d597695ffc17",
+      "reason": "Actual adult jealousy, distinguish from relative identity gag.",
+      "nearestSameGame": [
+        [
+          0.15,
+          "constructor:b05-ne-023",
+          "Ревновал к незнакомому человеку, а тот в итоге оказался родственником."
+        ],
+        [
+          0.15,
+          "constructor:b04-ne-017",
+          "Ревновал партнёра к человеку, который приснился ему в эротическом сне."
+        ],
+        [
+          0.136,
+          "constructor:b15-ne-036",
+          "Я никогда не говорил «приятно познакомиться» человеку, с которым уже давно знаком."
+        ],
+        [
+          0.1,
+          "ordinary:never:spicy:4602b9dfe860fb057466",
+          "Говорил родителям, что ночую у друга, хотя был у краша."
+        ],
+        [
+          0.1,
+          "ordinary:never:party:28057ce3636ac5c654d5",
+          "Покупал пакет, хотя дома их коллекция размером с район."
+        ],
+        [
+          0.095,
+          "constructor:b07-ne-030",
+          "Ревновал к вымышленному персонажу, потому что симпатия слишком его расхваливала."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Определённая ревность к собеседнику краша при сексуальных шутках, понятно и добровольно. Отличается от бывшего родственника или сна; не требует показать сообщения.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 85,
+      "inventoryId": "ordinary:phone:spicy:1142f5326882f3ff0270",
+      "id": "ordinary:phone:spicy:1142f5326882f3ff0270",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "На свидании человек чихнул и потерял накладные ресницы.",
+      "beforePayload": "На свидании человек чихнул и потерял накладные ресницы.",
+      "beforeDigest": "00c92d94bfb426d4d79293120f2a86cfb8e8a699ed14ffc8de41e0be028140dd",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "00c92d94bfb426d4d79293120f2a86cfb8e8a699ed14ffc8de41e0be028140dd"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "independentReason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "exactBeforeVerified": true
+    }
+  ]
+}

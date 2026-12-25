@@ -1,0 +1,583 @@
+[
+  {
+    "inventoryId": "constructor:v44-c-never-provocations-02",
+    "id": "constructor:v44-c-never-provocations-02",
+    "scope": "constructor",
+    "game": "never",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Специально соглашался с двумя спорящими друзьями по очереди, чтобы спор продолжался.",
+    "payloadProposal": {
+      "id": "v44-c-never-provocations-02",
+      "game": "never",
+      "prompt": "Специально соглашался с двумя спорящими друзьями по очереди, чтобы спор продолжался.",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "b56f8cb8dd19dcb45c71ab66da4d819ddac023b1d7b51ebf0df0aecac986bb7a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Concrete first-person harmless provocation, switching sides rather than pretending not to understand.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5,
+        "constructor:v44-c-never-provocations-01",
+        "Специально спрашивал спорщика, уверен ли он на сто процентов, чтобы разжечь спор."
+      ],
+      [
+        0.4146341463414634,
+        "constructor:v43-a-never-redflags-03",
+        "Соглашался на свидание, хотя меня заранее предупредили: друзья устроят собеседование."
+      ],
+      [
+        0.40993788819875776,
+        "constructor:b15-ne-014",
+        "Встречал Новый год в старом детском костюме и понимал, что он уже неприлично мал."
+      ],
+      [
+        0.379746835443038,
+        "constructor:b05-ne-019",
+        "Пытался смотреть соблазнительно, а человек решил, что мне в глаз что-то попало."
+      ],
+      [
+        0.373134328358209,
+        "constructor:b05-ne-013",
+        "Машинально здоровался с человеком, похожим на бывшего."
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "95067f1348e36ae31a484b933b9abe4c15b5a9f1372c59568971989a2591b76f",
+      "independentReason": "b04-ne-018 уже «Делал вид, что не понял двусмысленную шутку о себе». Опять feigned misunderstanding, меняется только дальнейший повод. Лучше другой приём провокации, например специально дважды попросил спорщика доказать взаимоисключающие утверждения.",
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Заметный собственный провокационный приём: соглашаться по очереди с двумя противниками, чтобы разжечь их спор. Не притворное непонимание шутки и не просто вопрос «уверен ли», разные тактики. Never позволяет смешное признание или отрицание без чужих имён, не заставляет реально провоцировать друзей.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b07-ne-021",
+      "constructor:b15-ne-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-c-flag-provocations-01",
+    "id": "constructor:v44-c-flag-provocations-01",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "За семейным столом составляет рейтинг любимых родственников и объявляет результаты вслух.",
+    "payloadProposal": {
+      "id": "v44-c-flag-provocations-01",
+      "game": "flag",
+      "prompt": "За семейным столом составляет рейтинг любимых родственников и объявляет результаты вслух.",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "923c1c6e43d10e30247328d918d217b691450bd0f7372a9eab6d2ea4560edf42",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Clear specific fictional provocation with understandable ranking, rating reaction by players; no actual family accusations.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4044943820224719,
+        "constructor:b05-fl-030",
+        "Отправляет романтический текст с чужим именем и объясняет, что это экспериментальная версия."
+      ],
+      [
+        0.3875,
+        "constructor:b05-fl-034",
+        "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса."
+      ],
+      [
+        0.38095238095238093,
+        "constructor:b03-fl-020",
+        "После ночной тусовки составляет список забытых вещей и подписывает каждую «ВЕЩДОК»."
+      ],
+      [
+        0.37037037037037035,
+        "constructor:t15-flag-007",
+        "Зовёт гостей на свой день рождения, а потом выставляет счёт за аренду стула."
+      ],
+      [
+        0.36363636363636365,
+        "ordinary:flag:spicy:c7a02fb3c2e75731b652",
+        "После секса при тебе обновляет анкету знакомств и просит выбрать удачное фото."
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "f20e656177af741d2ed985b36da3a50a9a8d218cd0177cb6f5d99bea5bfb9184",
+      "independentReason": "«Назвать любимого родственника по рейтингу» неестественно и неясно: одного или распределить всех? Исправить на конкретную провокацию «За семейным столом раздаёт всем места в рейтинге любимых родственников и требует объяснить оценки».",
+      "hardFailures": [
+        "unclear-unnatural-rating"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Ясная гипотетическая провокация за семейным столом: сравнить родственников и публично объявить места, ощущение испанского стыда. Красный/жёлтый/зелёный выбор может отличаться в компании, никакого реального рейтинга семьи или задания обидеть родственников.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b05-fl-017",
+      "constructor:b15-fl-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "flag",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-c-sync-betrayal-02",
+    "id": "constructor:v44-c-sync-betrayal-02",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "betrayal"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Друг подставил тебя на работе. Что убедит, что это не случайность?",
+    "payloadProposal": {
+      "id": "v44-c-sync-betrayal-02",
+      "game": "sync",
+      "prompt": "Друг подставил тебя на работе. Что убедит, что это не случайность?",
+      "topics": [
+        "betrayal"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "choices": [
+        "Заранее обещал твоё место другому",
+        "Сохранил черновик с ложным обвинением",
+        "Похвастался после случившегося"
+      ]
+    },
+    "payloadProposalDigest": "d254d56de25e31b476cc02686cf2b2cc7249893d7827731b8aa62ae9e7e917db",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Three distinct clear evidence types of betrayal intent, not ambiguous generic actions, no actual private data.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4576271186440678,
+        "constructor:v44-c-sync-betrayal-01",
+        "Друг сдал твой секрет за смешной приз. Что обиднее всего?"
+      ],
+      [
+        0.43636363636363634,
+        "constructor:v43-b-sync-secrets-03",
+        "Друг обещал никому не рассказать. Что выдаст его?"
+      ],
+      [
+        0.4172661870503597,
+        "constructor:b03-sy-010",
+        "Родители на Новый год достали старую гирлянду, которая не работает. Что делаем?"
+      ],
+      [
+        0.41237113402061853,
+        "constructor:b05-sy-004",
+        "Что быстрее спалит, что ты не готов?"
+      ],
+      [
+        0.411214953271028,
+        "constructor:v42-a-sync-redflags-02",
+        "Партнёр устроил аудит. Что насторожит сильнее?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "56e5cbb50d9347915b24129802805b27316a1310294f528935fb97c1032f6f91",
+      "independentReason": "«Выключил общий чат» непонятное действие: отключил уведомления, закрыл группу, удалился? Два других ответа не одинаково доказывают умысел, выигрыш и перенос проекта. Сделать три ясных признака умысла, каждый отдельный (например, заранее подготовил ложный отчёт, попросил коллегу скрыть письмо, удалил свою подпись).",
+      "hardFailures": [
+        "ambiguous-choice-and-intent"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три самостоятельных признака умышленной подставы (обещал место, заранее написал ложное обвинение, хвастался), устранено неясное действие с чатом. Игроки сравнивают субъективное впечатление и угадывают выбор друга, не устанавливают фактическую вину. Серьёзный сценарий предательства, юмор не цель, без обращения к начальнику или раскрытия личного.",
+    "humorNotApplicableReason": "serious relationship/psychological judgment, not intended joke",
+    "baselineExactIDs": [
+      "constructor:b02-sy-003",
+      "constructor:b05-sy-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "betrayal"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-c-phone-greenflags-01",
+    "id": "constructor:v44-c-phone-greenflags-01",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Друг подкладывает огромного плюшевого медведя под голову приятелю, уснувшему в автобусе.",
+    "payloadProposal": {
+      "id": "v44-c-phone-greenflags-01",
+      "game": "phone",
+      "prompt": "Друг подкладывает огромного плюшевого медведя под голову приятелю, уснувшему в автобусе.",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "a3fec7798edd7e41e0529865f58bdd447f4c40b8e606bf000a4e7c9d4188da30",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "One-frame visual care for sleeping friend with oversized comic object, no unexplained source of crumbs or duplicate umbrella.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.40298507462686567,
+        "ordinary:phone:party:2951ccdba27cf3f70246",
+        "Такси забрало плюшевого медведя вместо пассажира."
+      ],
+      [
+        0.359375,
+        "ordinary:phone:holiday:e8dac8e46b7591d81c90",
+        "Кот прячет подарок внутри огромного оливье."
+      ],
+      [
+        0.3511450381679389,
+        "ordinary:phone:memes:7ab5cdb3decca7a5c1d6",
+        "Стример получает огромный донат в виде батона."
+      ],
+      [
+        0.3508771929824561,
+        "constructor:b10-ph-027",
+        "Два человека показывают парню с обручальным кольцом экраны с его любовными посланиями."
+      ],
+      [
+        0.35036496350364965,
+        "constructor:b12-ph-035",
+        "Манекен носит огромные семейные трусы поверх пальто."
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "f3bbacf1eb3a951190ee07ea75a933e102cc1dc094a8fa05cc64c96189c7d62c",
+      "independentReason": "Плед считывается как забота, но зонтик от крошек не имеет видимого источника: кто ест, откуда крошки, почему зонтик? Для рисуемой сцены нужен один ясный абсурдный объект: например укрывает спящего пледом и держит над ним зонт, пока рядом другой человек сыплет чипсы.",
+      "hardFailures": [
+        "unclear-visual-mechanic"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Наглядная забота: спящий приятель в автобусе, друг подкладывает не подушку, а огромного плюшевого медведя. Три хорошо различимых объекта/действия для рисунка и смешной масштаб, не нужно изображать невидимую причину крошек. Не повторяет плюшевого пассажира такси, здесь именно забота о реальном спящем персонаже.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b03-ph-005",
+      "constructor:b17-ph-012"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-c-story-parties-01",
+    "id": "constructor:v44-c-story-parties-01",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Микрофон на тусовке начал выводить над гостями смешные титры. Какой титр сорвал праздник и что случилось дальше?",
+    "payloadProposal": {
+      "id": "v44-c-story-parties-01",
+      "game": "story",
+      "prompt": "Микрофон на тусовке начал выводить над гостями смешные титры. Какой титр сорвал праздник и что случилось дальше?",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "9dbcb19f4dea66159b48906c2095a94dd4bf24767cc4b230a67f2721916e6b0f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Explicit story continuation after fictional visual cue, no real secret names or technology claims.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.44554455445544555,
+        "constructor:b06-st-011",
+        "Два бывших на спор записались на семейные танцы. Что случилось, когда объявили смену партнёров?"
+      ],
+      [
+        0.4100418410041841,
+        "constructor:b16-st-038",
+        "Всем участникам вымышленного ночного фестиваля выдали смешные халаты с титулами. Какой титул неожиданно вызвал больше всего споров?"
+      ],
+      [
+        0.4021164021164021,
+        "constructor:b12-st-003",
+        "Навигатор предложил машине взять выходной посреди маршрута. Что случилось дальше?"
+      ],
+      [
+        0.3942307692307692,
+        "constructor:b16-st-003",
+        "Машина отказывается ехать, пока водитель не оценит его маршрут пятью звёздами. Что происходит дальше?"
+      ],
+      [
+        0.39285714285714285,
+        "constructor:b16-st-032",
+        "Ты увидел бывшего на свидании с твоим двойником. Что дальше?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "cf2c2b9d676ca37d4158d74fcc70be4fa1a49cde92ba847d100d0aca9f090261",
+      "independentReason": "Вопрос «Что написано над тобой?» требует одну подпись, а не продолжение событий. Для Story оставить абсурдный микрофон, но спросить, какой титр сорвал вечеринку и что случилось дальше.",
+      "hardFailures": [
+        "mechanic-mismatch-caption-instead-of-story"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Условный микрофон магически выводит титры, один из них срывает вечеринку; явная завязка для продолжения, не просто подпись к одному кадру. Открытый следующий ход может раскрыть титр и последствия, а другие развивают сюжет. Не требуется писать шутку о реальном госте. Отличается от выдачи одежды с титулами: внезапная машина разоблачения и причинная развязка.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-st-012",
+      "constructor:b16-st-012",
+      "constructor:b18-st-010"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  }
+]

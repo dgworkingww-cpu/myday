@@ -1,0 +1,833 @@
+{
+  "candidateSHA256": "610045d7578e3d2296786711b94a2332731f16ab95bbba8ed74ed8083f075ff5",
+  "baselineInventorySHA256": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+  "baselineRows": 6197,
+  "activeRows": 6184,
+  "criteria": "Every applicable axis >=8 and no hard stop; proposed payloads verified exactly, current strict pool counts independently recomputed; same-game semantic overlaps examined, prior V43 actual G23 + V44 A/B accepted checked; prior held exact payload/digest/reasons verified, actual strict selector including exact editorial zero exclusion. No quota pressure.",
+  "summary": {
+    "reviewed": 7,
+    "accepted": 6,
+    "held": 1,
+    "adultPass": 1
+  },
+  "rows": [
+    {
+      "inventoryId": "constructor:v44-a-phone-jealousy-01",
+      "id": "constructor:v44-a-phone-jealousy-01",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Парень ревнует девушку к коту и надевает кошачьи уши, пока она гладит кота.",
+      "payloadProposal": {
+        "id": "v44-a-phone-jealousy-01",
+        "game": "phone",
+        "prompt": "Парень ревнует девушку к коту и надевает кошачьи уши, пока она гладит кота.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "aca72d90c169db67a292552a2bc5ecc1b5925812cc6f35df5d0a95ed0c462373",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "One-frame visual romantic jealousy towards pet; wearable ears distinctly mimic specific rival, no poster/actor concept.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4806201550387597,
+          "constructor:b10-ph-029",
+          "Парень в трусах дарит девушке букет, прикрываясь подушкой."
+        ],
+        [
+          0.4409448818897638,
+          "constructor:b02-ph-003",
+          "Ревнивец ревнует кота к новому дивану и ведёт протокол."
+        ],
+        [
+          0.42857142857142855,
+          "constructor:v44-a-phone-love-02",
+          "Парень дарит девушке сердце из картошки фри, а чайка уносит половину."
+        ],
+        [
+          0.41818181818181815,
+          "constructor:b06-ph-015",
+          "Влюблённый ревнует девушку к манекену."
+        ],
+        [
+          0.4,
+          "ordinary:phone:party:e627d2fc298dba3724ee",
+          "Парень открывает домофон бананом."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "8cf6a7a14e5f69c140e5417112faf9234ca3c9147bb12b7b2ebd958ccd83ab78",
+        "independentReason": "В билде уже есть b12-ph-025: кавалер заслоняет спутнице рекламный плакат кинозвезды. Заклеить лицо на плакате — та же визуальная ревность, не новый сценарий. Нужен другой видимый повод (например, парень меняет себя местами с чужим сердцем на совместном фото).",
+        "hardFailures": [
+          "semantic-near-duplicate"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Вместо повторной ревности к плакату актёра новая визуальная комедия: девушка гладит кота, парень пытается стать вторым котом, надевая уши. Три различимые фигуры и реквизит, причинная связь читается по сопоставлению. В Phone смешное искажение допустимо; не нужно рисовать слово «ревность». Не повторяет ревнивца с котом/диваном: здесь герой копирует кошку, не ведёт протокол.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-ph-003",
+        "constructor:v43-b-phone-jealousy-01"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-dare-jealousy-02",
+      "id": "constructor:v44-a-dare-jealousy-02",
+      "scope": "constructor",
+      "game": "dare",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Сыграй ревнивого принца: спорь с художником, чтобы тот убрал соперника с портрета девушки.",
+      "payloadProposal": {
+        "id": "v44-a-dare-jealousy-02",
+        "game": "dare",
+        "prompt": "Сыграй ревнивого принца: спорь с художником, чтобы тот убрал соперника с портрета девушки.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "5b490fd9063901a912b2a1a2aef8659cf5ebed952d0ad0e2eac4df3f0fbf14c2",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Clear single solo role, romantic jealousy, imaginary scene with comic royal tantrum.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.48148148148148145,
+          "constructor:b18-da-023",
+          "Сыграй ревнивого персонажа, который подозревает диван в близости с партнёром."
+        ],
+        [
+          0.47435897435897434,
+          "constructor:b04-da-027",
+          "Сыграй ревнивца из комедии, которому все лайки кажутся подозрительными."
+        ],
+        [
+          0.4503311258278146,
+          "ordinary:dare:party:bb655abd34051dc818c4",
+          "Сыграй спор с голосовым помощником, который всё понял неправильно."
+        ],
+        [
+          0.4393063583815029,
+          "constructor:b15-da-039",
+          "Сыграй ревнивца, который предъявляет дивану претензии за то, что партнёр спит с ним чаще."
+        ],
+        [
+          0.4378698224852071,
+          "constructor:b09-da-020",
+          "Сыграй ревнивца, который требует у сексолога справку, что флирта с партнёром не было."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "09d318586a475c11d1928bc3e1768e20346ef10ef6ec16d0141c45cd64c165ba",
+        "independentReason": "«Его портрет другой принцессы» грамматически означает его изображение другой принцессы или его вещь; участнику непонятно, кого рисуют/чей портрет. Нужна ясная solo-сцена и неожиданная реакция, например принцесса ведёт торги за рамку с портретом соперницы.",
+        "hardFailures": [
+          "ambiguous-awkward-action"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Чей портрет теперь однозначен: художник изображает девушку и соперника, ревнивый принц торгуется за его исчезновение. Можно сыграть обе роли самому, выдумать нелепый диалог. Ни настоящей проверки партнёра, ни порчи фотографий. Другой повод, чем лайки/предметы мебели.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-da-016"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "dare",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-dare-redflags-01",
+      "id": "constructor:v44-a-dare-redflags-01",
+      "scope": "constructor",
+      "game": "dare",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Как ведущий брачного шоу, представь жениха, который требует пароль от телефона.",
+      "payloadProposal": {
+        "id": "v44-a-dare-redflags-01",
+        "game": "dare",
+        "prompt": "Как ведущий брачного шоу, представь жениха, который требует пароль от телефона.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "749435f03a232d43f65795b0c458b15274115b2e9d301ccec8826307d97bceba",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Coherent actual role, explicit satirical red flag, no actual phone/password sharing.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4585987261146497,
+          "constructor:b07-da-030",
+          "Пародируй ведущего ток-шоу, который расследует вымышленную ревность к креслу-мешку."
+        ],
+        [
+          0.43902439024390244,
+          "ordinary:dare:holiday:fba3106f6dfc3df9b3fe",
+          "Изобрази новогоднее обращение человека, который случайно съел все роллы до прихода гостей."
+        ],
+        [
+          0.43870967741935485,
+          "constructor:t15-dare-004",
+          "Сыграй начальника, который объявляет повышение только одному комнатному растению."
+        ],
+        [
+          0.43137254901960786,
+          "constructor:b18-da-001",
+          "Сыграй начальника, который объявляет об отмене совещания из-за поломки чайника."
+        ],
+        [
+          0.4266666666666667,
+          "ordinary:dare:spicy:74d34e61362ec5710b39",
+          "Изобрази оправдания человека, который во время секса перепутал имя партнёра."
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "89cfd97fd1b186907004b2c4abfc7b8e8f7de03c650cc951f54d6f7c11877466",
+        "independentReason": "«Продавец анкеты знакомств» неестественная роль; неясно, что продаёт. Лучше одно ясное действие: «В роли брачного агентства продай жениха, который требует пароль от телефона как главное достоинство». Сохраняет сатирический смысл без личного доступа.",
+        "hardFailures": [
+          "unnatural-role"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Понятная роль брачного шоу, представить кандидата с ярким красным флагом как ведущий. Сатирическая импровизация, никто реально не запрашивает пароль или не отдаёт телефон. Не повторяет игру про ревность на ток-шоу: здесь реклама неподходящего жениха.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-da-019",
+        "constructor:b09-da-013"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "dare",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-who-cheating-01",
+      "id": "constructor:v44-a-who-cheating-01",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "cheating"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кто из нас в комедии про изменщика пригласит любовника на семейный праздник под видом аниматора?",
+      "payloadProposal": {
+        "id": "v44-a-who-cheating-01",
+        "game": "who",
+        "prompt": "Кто из нас в комедии про изменщика пригласит любовника на семейный праздник под видом аниматора?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "da2c1b49cf54b8d423d58f7ab2e241a0c6c712c1363c1ba7a2feb019de46f9aa",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Distinct fictional affair disguise, not mix-up addresses or names, playful character voting.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4895833333333333,
+          "constructor:v44-a-who-cheating-02",
+          "Кто из нас в комедии про изменщика сыграет друга, который сдаст его за бесплатный билет на концерт?"
+        ],
+        [
+          0.475,
+          "constructor:b05-wh-015",
+          "Кто из нас в настолке продаст союзника за один дополнительный ход?"
+        ],
+        [
+          0.4588235294117647,
+          "constructor:b07-wh-018",
+          "Кто из нас придумал бы для вымышленного изменщика алиби из названий фильмов?"
+        ],
+        [
+          0.44692737430167595,
+          "constructor:b07-wh-032",
+          "Кто из нас получит ночную голосовуху от любовника на громкой связи рядом с партнёром?"
+        ],
+        [
+          0.445859872611465,
+          "constructor:v40-sparse-who-secondhand-03",
+          "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "d40f81008fdf7ad56588a7d8929f1ae145352bb84429628623a42d1bc8388cc2",
+        "independentReason": "b03-wh-022 уже спрашивает, кто в сериале про неверность перепутает имена в решающий момент; новый вариант заменяет имена щёткой, сохраняя тот же механизм спутать адресатов двойной жизни. Нужна иная комическая развязка, не «перепутал».",
+        "hardFailures": [
+          "semantic-near-duplicate"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Не очередное перепутанное имя/вещь: любовник превращается в приглашённого аниматора на семейном празднике. Выдуманная комедия позволяет выбрать самого находчивого/безбашенного друга, не обвиняя присутствующих в реальном поступке. Не требует близости, в безопасной cheating теме обсуждает отношения, а не сексуальное действие.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b07-wh-018"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "who",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-sync-jealousy-01",
+      "id": "constructor:v44-a-sync-jealousy-01",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Партнёр смеётся над комплиментом незнакомца. Как ты выдашь ревность?",
+      "payloadProposal": {
+        "id": "v44-a-sync-jealousy-01",
+        "game": "sync",
+        "prompt": "Партнёр смеётся над комплиментом незнакомца. Как ты выдашь ревность?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Засмеюсь громче него",
+          "Скажу «очень смешно» без улыбки",
+          "Вставлю «а я вообще-то тоже здесь»"
+        ]
+      },
+      "payloadProposalDigest": "f6c12f1c58e27dc37bc766dee0d8fcaa7dbf49ceb3ed1d64ed3f87d278ad0006",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "Single concrete jealousy incident, three different social gestures, no actual attack/access.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.42962962962962964,
+          "constructor:t15-sync-008",
+          "Твоя тайная симпатия нашла список комплиментов, а ты рядом. Что скажешь?"
+        ],
+        [
+          0.42028985507246375,
+          "constructor:b03-sy-021",
+          "Подкат заканчивается словом «Ознакомьтесь». Каким сообщением его продолжить?"
+        ],
+        [
+          0.40601503759398494,
+          "constructor:t15-sync-007",
+          "В середине свидания понял, что перепутал человека. Как выкручиваешься?"
+        ],
+        [
+          0.40336134453781514,
+          "constructor:b08-sy-019",
+          "Какой романтический комплимент кажется самым странным?"
+        ],
+        [
+          0.4,
+          "constructor:b04-sy-016",
+          "Какой черновик комплимента страшнее отправить случайно?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "975ad2218dff485791b254aa96d91ee19733de5356be38f2f4b8fae53b516f50",
+        "independentReason": "В текущем b04-sy-017, b05-sy-023, b10-sy-020, b15-sy-023 уже четыре выбора самого абсурдного объекта ревности. Новые навигатор/сосед/парикмахер не меняют раунд. Лучше выбирать из трёх конкретных стратегий или реакций после одного определённого эпизода.",
+        "hardFailures": [
+          "semantic-near-duplicate"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Устранено перечисление абсурдных объектов ревности: одна конкретная ситуация и три разные реакции — громче смеяться, саркастическая реплика, обозначить присутствие. Выбор зависит от характера знакомого, хорошо для Sync. Не требование реально провоцировать партнёра.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-sy-002",
+        "constructor:b05-sy-015"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-ranking-adultcheating-01",
+      "id": "constructor:v44-a-ranking-adultcheating-01",
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "adult": true,
+      "availability": "new-proposed",
+      "prompt": "Насколько тупо подарить любовнику рамку, не убрав из неё фото своей свадьбы?",
+      "payloadProposal": {
+        "id": "v44-a-ranking-adultcheating-01",
+        "game": "ranking",
+        "prompt": "Насколько тупо подарить любовнику рамку, не убрав из неё фото своей свадьбы?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "payloadProposalDigest": "54715a1c2defe01dd5657d66fa3961c48fc3fdddf6e6ca3224024ac2cd9b961e",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 3
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 0
+      },
+      "reason": "Fictional concrete indisputable marital clue, awkward adult affair, single rating dimension.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5736434108527132,
+          "constructor:b19-ra-034",
+          "Насколько тупо спорить с бывшими из-за любимого сериала?"
+        ],
+        [
+          0.5128205128205128,
+          "constructor:b19-ra-027",
+          "Насколько тупо перепутать чат с партнёром и чат с любовником прямо перед свиданием?"
+        ],
+        [
+          0.5034965034965035,
+          "constructor:b12-ra-010",
+          "Насколько позорно для обзорщика снять обзор, ни разу не открыв коробку?"
+        ],
+        [
+          0.4840764331210191,
+          "constructor:t15-ranking-003",
+          "Насколько страшно внезапно увидеть на экране старую свою фотку перед всей компанией?"
+        ],
+        [
+          0.47058823529411764,
+          "constructor:b18-ra-019",
+          "Насколько неловко встретить бывшего в куртке, которую он считал своей потерянной?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "90ab84f6be28162c7b290205c476148ae09fa6ec5a9091ad69251d06d1e84797",
+        "independentReason": "Пакет от семейных покупок сам по себе никак не разоблачает подарок любовнику, «от семейного шопинга» канцелярски. Сделать видимый знак (например, подарочный пакет с надписью «С годовщиной, любимый!» и именем другого человека), без реальной истории.",
+        "hardFailures": [
+          "weak-punchline-unclear-cue"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Подаренная рамка сохраняет собственную свадебную фотографию, теперь причина разоблачения видима и неслучайна. Однозначная гипотетическая неловкость, взрослый контекст измены и разные оценки степени тупости. Нельзя требовать фото или реальной истории; это вымышленная шкала.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b12-ra-027",
+        "constructor:b18-ra-025",
+        "constructor:b19-ra-027"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    },
+    {
+      "inventoryId": "constructor:v44-a-ranking-adultcheating-02",
+      "id": "constructor:v44-a-ranking-adultcheating-02",
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "adult": true,
+      "availability": "new-proposed",
+      "prompt": "Насколько палевно изменщику получить на свидании уведомление о годовщине брака?",
+      "payloadProposal": {
+        "id": "v44-a-ranking-adultcheating-02",
+        "game": "ranking",
+        "prompt": "Насколько палевно изменщику получить на свидании уведомление о годовщине брака?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "payloadProposalDigest": "8752346d5dba974508cd9f5f8c8a0603b2cd8fd6295cb6a9610eddcc2ae5d78f",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 3
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 0
+      },
+      "reason": "Clear marital occasion interrupts affair; explicit context, no real phone access.",
+      "author": "v44-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5960264900662252,
+          "constructor:b19-ra-024",
+          "Насколько неловко, если сразу после признания приходит уведомление о долге?"
+        ],
+        [
+          0.5935483870967742,
+          "constructor:b12-ra-027",
+          "Насколько палевно изменщику показать партнёру две одинаковые пошлые переписки?"
+        ],
+        [
+          0.5389221556886228,
+          "constructor:b12-ra-040",
+          "Насколько неловко на романтической встрече вспомнить имя симпатии из уведомления телефона?"
+        ],
+        [
+          0.5170068027210885,
+          "constructor:b12-ra-015",
+          "Насколько палевно проходить мимо любимого места симпатии в третий раз?"
+        ],
+        [
+          0.5038167938931297,
+          "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+          "Насколько стыдно получить игнор после смелого подката?"
+        ]
+      ],
+      "priorHold": {
+        "candidatePayloadDigest": "10df31efc224568288d86ae82b0d6264b914ffb38f7b72228a74dad605a9e1ce",
+        "independentReason": "Семейный плейлист может быть обычной музыкой, сам по себе ничего не выдаёт. Лучше конкретная беззвучная по механике деталь, например включившееся уведомление из общего семейного календаря о годовщине; меньше лексики и яснее комедия.",
+        "hardFailures": [
+          "weak-punchline-unclear-cue"
+        ]
+      },
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.1,
+      "minApplicable": 7,
+      "hardFailures": [
+        "scene-clarity"
+      ],
+      "independentReason": "Уведомление о годовщине само по себе заметная деталь и лучше плейлиста. Но «изменщику получить на свидании» не уточняет, с кем свидание и видно ли уведомление спутнику: на свидании с супругом это обычно нормально, а скрытое уведомление никого не выдаёт. Для честной оценки палевности нужна явно видимая всплывающая надпись на свидании с любовником. Не форсировать число поправкой только исходного предмета.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b12-ra-027",
+        "constructor:b18-ra-025",
+        "constructor:b19-ra-027"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "availability": "new-proposed"
+      },
+      "sourceVerification": {
+        "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+      }
+    }
+  ]
+}

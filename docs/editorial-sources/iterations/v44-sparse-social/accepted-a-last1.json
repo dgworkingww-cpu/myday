@@ -1,0 +1,128 @@
+[
+  {
+    "inventoryId": "constructor:v44-a-ranking-adultcheating-02",
+    "id": "constructor:v44-a-ranking-adultcheating-02",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Насколько палевно, если на свидании с любовником на телефоне всплывает «Годовщина брака»?",
+    "payloadProposal": {
+      "id": "v44-a-ranking-adultcheating-02",
+      "game": "ranking",
+      "prompt": "Насколько палевно, если на свидании с любовником на телефоне всплывает «Годовщина брака»?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "0df5e6021bd0a919ac8422333b829cbad032e83ae74eca662c89288b8336cf11",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 3,
+      "5": 0
+    },
+    "reason": "Visible exact marital calendar message during explicitly identified affair date, clear adult awkward scale; fictional scenario only, no real phone access.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6625766871165644,
+        "constructor:v44-a-ranking-adultcheating-02",
+        "Насколько палевно изменщику получить на свидании уведомление о годовщине брака?"
+      ],
+      [
+        0.5833333333333334,
+        "constructor:v44-a-ranking-adultcheating-02",
+        "Насколько палевно на свидании с любовником автоматически включить семейный плейлист?"
+      ],
+      [
+        0.49382716049382713,
+        "constructor:b12-ra-027",
+        "Насколько палевно изменщику показать партнёру две одинаковые пошлые переписки?"
+      ],
+      [
+        0.4935064935064935,
+        "constructor:b12-ra-015",
+        "Насколько палевно проходить мимо любимого места симпатии в третий раз?"
+      ],
+      [
+        0.4868421052631579,
+        "constructor:b12-ra-036",
+        "Насколько провален подкат, если человек отвечает тебе «оплата принята»?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "10df31efc224568288d86ae82b0d6264b914ffb38f7b72228a74dad605a9e1ce",
+      "independentReason": "Семейный плейлист может быть обычной музыкой, сам по себе ничего не выдаёт. Лучше конкретная беззвучная по механике деталь, например включившееся уведомление из общего семейного календаря о годовщине; меньше лексики и яснее комедия.",
+      "hardFailures": [
+        "weak-punchline-unclear-cue"
+      ]
+    },
+    "priorReroundHold": {
+      "candidatePayloadDigest": "8752346d5dba974508cd9f5f8c8a0603b2cd8fd6295cb6a9610eddcc2ae5d78f",
+      "independentReason": "Уведомление о годовщине само по себе заметная деталь и лучше плейлиста. Но «изменщику получить на свидании» не уточняет, с кем свидание и видно ли уведомление спутнику: на свидании с супругом это обычно нормально, а скрытое уведомление никого не выдаёт. Для честной оценки палевности нужна явно видимая всплывающая надпись на свидании с любовником. Не форсировать число поправкой только исходного предмета.",
+      "hardFailures": [
+        "scene-clarity"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Исправлены обе логические дыры: свидание прямо с любовником и на экране всплывает конкретное уведомление о годовщине брака. Смешной контраст скрытой встречи и открытой семейной даты, одна понятная личная шкала палевности 1–10. Только гипотетический взрослый сценарий измены, не требовать показывать телефоны, уведомления или рассказывать фактическую историю. Иной предмет, чем подарок с фото свадьбы: цифровое случайное разоблачение.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b12-ra-027",
+      "constructor:b18-ra-025",
+      "constructor:b19-ra-027"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  }
+]

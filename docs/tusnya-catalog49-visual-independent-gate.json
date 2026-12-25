@@ -1,0 +1,738 @@
+{
+  "candidateSha256": "4bccdca5f76be7acb4456352145deaea2ab1ecef7529517d7d79e02c6ab77cc9",
+  "initialCandidateSha256": "e7be0e3fb96b50a1b2722ac4271232b26d29c22737cf434cca2284dbc862797b",
+  "reviewer": "independent visual/source editor",
+  "approvedThemes": [
+    {
+      "name": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "complete": true,
+      "accepted": 5,
+      "tiers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Природа включила RGB",
+      "context": "party",
+      "complete": true,
+      "accepted": 5,
+      "tiers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "pass": 10,
+  "held": 0,
+  "actualAssets": {
+    "photos": 9,
+    "videoOnly": 1,
+    "audio": 0
+  },
+  "sourceHashAndOutputVerified": true,
+  "sameExactSevenUnchanged": true,
+  "historicalSemanticDuplicateReview": "Current48 dump and actual bank modules 24–48 keyword/semantic check; no same question/answer contexts found. All ten candidate source/opaque output SHA not found in V43 public corpus. Existing cocoa word-fusion and pudding used in other contexts only.",
+  "rows": [
+    {
+      "id": "v49-draft-1-1",
+      "tier": 1,
+      "q": {
+        "prompt": "Что делают из семян этого странного плода?",
+        "choices": [
+          "Шоколад",
+          "Кофе",
+          "Горчицу",
+          "Ваниль"
+        ],
+        "correct": 0,
+        "explanation": "Это раскрытый плод какао. Внутри белой мякоти находятся какао-бобы, из которых производят шоколад.",
+        "reference": "https://www.kew.org/read-and-watch/kew-gardens-cacao-how-to-make-chocolate",
+        "credit": "Rastapopulous / Wikimedia Commons, CC BY-SA 3.0; 2012-04-19; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:CacaoPodInside.JPG",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-c4f98aaf087475.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.kew.org/read-and-watch/kew-gardens-cacao-how-to-make-chocolate",
+        "fact": "Royal Botanic Gardens Kew primary describes cacao yellow pod, mucilage-coated seeds and chocolate. Exact 2012 source photo shows opened fruit with mucilage-coated beans. Oxford source inaccessible, replaced with checked Kew.",
+        "mediaKey": "cacao",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Unexpected everyday ingredient, four familiar foods.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "32a1828e7b70f2396f505305a54ecca551a49bf7f2fc9d64bf5f593418f24e41",
+      "promptSHA256": "99c7845084c4df7b69d1e33f167e909bd7082daa250ee05721b19eadfe54e365",
+      "canonicalPromptDigest": "4219be548183fbdeec3699ffad6a6ffffc6a76de9e0afbae4cacf447ca4ecaf7",
+      "theme": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Kew horticulturalist 9 Apr 2020 lines21,46–50: yellow pod and white-coated seeds are cacao and used for chocolate. Commons lines121–142 own-work Rastapopulous CC BY-SA3.0. Surprising visual seed-pod recognition, familiar answer and plausible everyday contenders, ideal Tier1. Refreeze replaces offline Oxford reference and awkward prompt. No identifiable face in photo.",
+      "exactPayloadVerified": true,
+      "assetSha256": "c4f98aaf087475a542919b7d46a7803427d1c50cb8f6d0bf48f43c44216a00fb",
+      "sourceSha256": "5a9b6137da0fcc54b0f6eb5a4ffe9bee1ae9dc61455af8661a4fb14de51167cb",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          1.7927976011994002,
+          1.5484047976011994,
+          2.0612023988006
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://www.kew.org/read-and-watch/kew-gardens-cacao-how-to-make-chocolate",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-1-2",
+      "tier": 2,
+      "q": {
+        "prompt": "Как называют этот цитрус с жёлтыми «пальцами»?",
+        "choices": [
+          "Коготь дракона",
+          "Рука Будды",
+          "Лапа тигра",
+          "Хвост скорпиона"
+        ],
+        "correct": 1,
+        "explanation": "Это пальчатый цитрон, известный как «рука Будды». Его вытянутые доли напоминают пальцы.",
+        "reference": "https://www.mnhn.fr/en/fingered-citron",
+        "credit": "Burkhard Mücke (Pimpinellus) / Wikimedia Commons, CC BY-SA 4.0; 2020-03-18; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Buddhas-Hand-Zitrone_04.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-be781e06a183de.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.mnhn.fr/en/fingered-citron",
+        "fact": "Muséum national d’Histoire naturelle fingered citron. Alternate image clearly shows single fruit, no sign/name visible.",
+        "mediaKey": "citron2",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Visual clue supports real nickname; playful plausible distractors.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "4cd96f0abeffcfec38261327412687ce5dc3898f7f8bc8e53aefdd2952dd8a4b",
+      "promptSHA256": "500555162eec7aba77219dad02dc289ad50b6db01f01ae5050081c820ed494c3",
+      "canonicalPromptDigest": "18b17d455fdefb1e5f21322f68b7cdc74d7d46941989f144b335fd4b0beddbe8",
+      "theme": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "MNHN direct lines8–16 confirms fingered citron name and mature yellow-orange colour. Commons lines123–136 own work Burkhard Mücke (Pimpinellus) CC BY-SA4.0. Actual unobstructed single hand-like fruit; unique nickname, no label/answer shown. Tier2 visually fair.",
+      "exactPayloadVerified": true,
+      "assetSha256": "be781e06a183deabd38566e62218ea88fdb6b70f11ccf6f7594a60bdab250eca",
+      "sourceSha256": "5bcbefec777aba473f5be57e42026cedae3b8b225ca490d8cc6f9b678d83168a",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.214239332096475,
+          1.9750463821892392,
+          2.626764455782313
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://www.mnhn.fr/en/fingered-citron",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-1-3",
+      "tier": 3,
+      "q": {
+        "prompt": "На чём растёт этот чешуйчатый фрукт, который напоминает змеиную кожу?",
+        "choices": [
+          "На лиане",
+          "На кактусе",
+          "На пальме",
+          "На кусте смородины"
+        ],
+        "correct": 2,
+        "explanation": "Салак — плод пальмы Salacca zalacca. Его ещё называют змеиным фруктом за чешуйчатую кожицу.",
+        "reference": "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3289",
+        "credit": "Popo le Chien / Wikimedia Commons, CC BY-SA 4.0; 2015-03-13; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Salak_peeled.JPG",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-0df3379604c34d.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3289",
+        "fact": "NParks identifies Salacca zalacca as clustering palm and snake fruit; actual sliced/peeled source specimen.",
+        "mediaKey": "petal",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Specific unexpected growth habit, image identifies fruit; no source name leak.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "95f0c3381265d4661af63661d68437ea50810b6633ea05d183bb971eb2b283e3",
+      "promptSHA256": "bf4601d3fdde31a81194a0e1b1c88e661547a9cd868f7a0bb0266e0597f588d5",
+      "canonicalPromptDigest": "879ce3be1b87f60a4fac6cb49b5978b5ed659b58a4baa3b82b5b37da8f61a8fb",
+      "theme": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Singapore NParks direct lines27–32,61–72 verifies snake fruit is a palm. Commons lines120–137 own work Popo le Chien CC BY-SA4.0; actual peeled/unpeeled scaled skin. Distinct from basic school taxonomy because surprising visible morphology. Tier3 needs knowledge/inference, not direct written clue; choices distinct, fair difficulty.",
+      "exactPayloadVerified": true,
+      "assetSha256": "0df3379604c34d5336f798e5e6f572be02bb74acd0abeb1fc204c08cb14bcf1c",
+      "sourceSha256": "18fae0a1bcf03045b03ef8b35f6bcb59b567662c18aa619b2e75f79f9e08f477",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.4623795572916665,
+          2.2528168402777777,
+          2.663374565972222
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3289",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-1-4",
+      "tier": 4,
+      "q": {
+        "prompt": "Зелёная мякоть этого колючего плода — сюрприз. Какой овощ его близкий родственник?",
+        "choices": [
+          "Баклажан",
+          "Огурец",
+          "Морковь",
+          "Перец"
+        ],
+        "correct": 1,
+        "explanation": "Это кивано, он относится к тому же роду Cucumis, что и огурец.",
+        "reference": "https://pza.sanbi.org/genus/cucumis",
+        "credit": "Elke Wetzig (Elya) / Wikimedia Commons, CC BY-SA 3.0; 2009-11-08; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Horngurke_Kiwano.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-f02cf58b6ff76b.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://pza.sanbi.org/genus/cucumis",
+        "fact": "SANBI genus Cucumis and specific plant profile identifies kiwano and cucumbers; source sliced fruit orange rind/green seed-rich pulp. No melon alternative.",
+        "mediaKey": "kiwano",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Harder relation inferred from seeds and green interior.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "3836ee9551132c35e3f5cf8f6bfa832cabcf4b49897510b0e5e34a26010d2ae1",
+      "promptSHA256": "71b6d68ed38509b8991580fe3afeb31b0514caabb5fbcf465996669fc03afe5f",
+      "canonicalPromptDigest": "1f519f9d5318efb6a904e8a76379e415b1456825a3b478c93f1133593b613a58",
+      "theme": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "SANBI PlantZAfrica direct lines18–22 identifies Cucumis metuliferus, horned cucumber; genus Cucumis is same as cucumber. Commons lines120–134 own work Elke Wetzig (Elya), selectable CC BY-SA3.0. Bright cut fruit resembles green cucumber jelly; one close relative among otherwise different genera. No consumption recommendation, Tier4.",
+      "exactPayloadVerified": true,
+      "assetSha256": "f02cf58b6ff76b16cbc49012621349b07b89753e6b211a4866711c63000814cb",
+      "sourceSha256": "3947499dadb875e146232257818dc5a87d22be7f7c7dc67bbd70829a01f660af",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.1495989647396474,
+          1.9990031775317754,
+          2.584650471504715
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://pza.sanbi.org/genus/cucumis",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-1-5",
+      "tier": 5,
+      "q": {
+        "prompt": "Этот спелый плод с коричневой мякотью называют в честь какого десерта?",
+        "choices": [
+          "Шоколадного пудинга",
+          "Карамельного попкорна",
+          "Кофейного мороженого",
+          "Ореховой халвы"
+        ],
+        "correct": 0,
+        "explanation": "Чёрный сапот называют фруктом-шоколадным пудингом. Спелая мякоть мягкая, коричневая или почти чёрная.",
+        "reference": "https://blogs.ifas.ufl.edu/sarasotaco/2025/01/30/suncoast-grown-and-gathered-january-pudding-sapote/",
+        "credit": "Asit K. Ghosh (Thaumaturgist) / Wikimedia Commons, CC BY-SA 3.0; 2009-02-15; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:BlackSapote_Cupidon4_Asit.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-490e5f0ea3cd65.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://blogs.ifas.ufl.edu/sarasotaco/2025/01/30/suncoast-grown-and-gathered-january-pudding-sapote/",
+        "fact": "UF/IFAS exact nickname chocolate pudding fruit, texture. https://ask.ifas.ufl.edu/publication/HS305 confirms brown-black ripe pulp. Source real cultivar photo.",
+        "mediaKey": "sapote",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Specific but visually inferable nickname; four brown desserts.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "f699b2d7b72635805c57d1c8cd70ea0292c0f3d3e1a4eb742862e64dbce77cd0",
+      "promptSHA256": "7c047bdf8d6de56d760af32c85ac5c47ff723495c406785d40d4518ac912e1b0",
+      "canonicalPromptDigest": "91f3f420b2dd4cab564f46929fbf8ebbcfb8ba872177a6aabcb3a025c20b1891",
+      "theme": "Фрукты, которые выглядят как прикол",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "University Florida IFAS 30 Jan 2025 lines103–106 documents Black Sapote / Chocolate Pudding Fruit, colour more than flavour. Commons own work lines121–134 Asit K. Ghosh (Thaumaturgist) clearly ripe jumbo and ordinary black sapote slices, CC BY-SA3.0. Larger cut halves visibly brown/golden rather than dark black; dessert nickname choice is uniquely supported, not a taste claim. Tier5 appropriately unfamiliar.",
+      "exactPayloadVerified": true,
+      "assetSha256": "490e5f0ea3cd65929414d06692994df623828a49a26f44dd126af420b0fdfb19",
+      "sourceSha256": "f6f2c4e35094a60a6ea2019f0bd11677e829c6486da8480b78e50bd74022cd5f",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          3.11115162037037,
+          2.7461125578703705,
+          3.809782986111111
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://blogs.ifas.ufl.edu/sarasotaco/2025/01/30/suncoast-grown-and-gathered-january-pudding-sapote/",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-2-1",
+      "tier": 1,
+      "q": {
+        "prompt": "Что за зелёные «шторы» над ночной Землёй на видео с МКС?",
+        "choices": [
+          "Полярное сияние",
+          "Огни городов",
+          "Лазерное шоу",
+          "Метеорный дождь"
+        ],
+        "correct": 0,
+        "explanation": "Это полярное сияние, снятое с МКС 7 сентября 2026 года. Зелёное свечение возникает, когда частицы возбуждают атомы кислорода в атмосфере.",
+        "reference": "https://science.nasa.gov/sun/auroras/",
+        "credit": "NASA Johnson Space Center / Wikimedia Commons, PD NASA; 07.09.2026; фрагмент таймлапса 3–11 с, MP4 без звука",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS075-E-90012-91124-20260907-Night_-_2026-09-07_ISS075_1113_Night.webm",
+        "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+        "media": {
+          "kind": "video",
+          "file": "media/v16/m-a29a5c56c3a5d4.mp4",
+          "variant": "original"
+        }
+      },
+      "sourceEvidence": {
+        "reference": "https://science.nasa.gov/sun/auroras/",
+        "fact": "Source Commons categories ISS75 time-lapse and Videos of aurora borealis viewed from space; original video had no audio before download and ffprobe proves one AV1 stream. Frame5 shows green vertical curtain distinctly above thin whitish airglow; MP4 8s exact silent. NASA explains green oxygen glow.",
+        "mediaKey": "aurora",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Easy animated spatial recognition; no need to identify location.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "a6c52473cf43a5f1f23ba3f3697e571703025369d5a8bc03fcd93ff268175eb4",
+      "promptSHA256": "db961ed6b5ad02a03d10fc1750f626963cebc3d9ef78e95671779016796e249a",
+      "canonicalPromptDigest": "8387fea22efbecb8e99a60ceb7641a0d72566b1326018264384172b1146ee281",
+      "theme": "Природа включила RGB",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 10,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 10
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Commons exact dated NASA Johnson Space Center source lines121–129, sole NASA PD; NASA factual factual editorial media usage page, no logos or endorsement. NASA auroras lines269–279,470–479 verifies green oxygen emission and ISS timelapse. Original NASA index could not be opened independently but exact Commons source attribution and policy verified. Provided source video-only AV1 and derivative video-only H264, no music and full decode. Actual green bands/vertical wisps above dark Earth distinguish city lights below. Tier1 straightforward.",
+      "exactPayloadVerified": true,
+      "assetSha256": "a29a5c56c3a5d4b05af53584e727b156a105b42240592d0b098e6bc8a8e851be",
+      "sourceSha256": "f8c01f0b63a25fbb0dc2161047c12060bad68f126b029c25003da06dc683faee",
+      "assetCheck": {
+        "videoOnly": true,
+        "fullDecode": true,
+        "streams": [
+          {
+            "duration": 44.52,
+            "codec": "av1",
+            "width": 1280,
+            "height": 854
+          },
+          {
+            "duration": 8.0,
+            "codec": "h264",
+            "width": 720,
+            "height": 480
+          }
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://science.nasa.gov/sun/auroras/",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-2-2",
+      "tier": 2,
+      "q": {
+        "prompt": "С чем учёные связывают розовый цвет озера Хиллиер на этом снимке?",
+        "choices": [
+          "Пигменты микроорганизмов",
+          "Розовая глина со дна",
+          "Отражение вечерних облаков",
+          "Краситель с фабрики"
+        ],
+        "correct": 0,
+        "explanation": "В озере нашли много микроорганизмов, вырабатывающих цветные пигменты. Учёные связывают с ними розовый цвет воды.",
+        "reference": "https://link.springer.com/article/10.1186/s40793-022-00455-9",
+        "credit": "Yodaobione / Wikimedia Commons, CC BY-SA 4.0; 2016-02-26; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Pink_Lake_%28Lake_Hillier%29_on_Middle_Island_off_the_coast_of_Esperance_Western_Australia.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-dd8dedc83d26a1.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://link.springer.com/article/10.1186/s40793-022-00455-9",
+        "fact": "2022 primary metagenomic study identifies pigment-producing microbiome and supports association, not definitive all causal pathways. Actual 2016 photograph, no assertion about color today.",
+        "mediaKey": "hillier",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Visual oddity with plausible alternative natural phenomena.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "e7d3f5a75d670c3040aaccce1a4752b591651aca5983741b67850805e63c29ee",
+      "promptSHA256": "becc7115e08eb16b8891fd2c8ee8afc99dd0a91df1666b265d689ac06d78fd69",
+      "canonicalPromptDigest": "58397f2209ac0d4f782e3e1b96f35175d10cf4011ee93a8f0490f025ff70d388",
+      "theme": "Природа включила RGB",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 10,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Sierra et al publisher primary 21 Dec 2022 abstract lines58–61 and conclusions: pigment-producing microorganisms are evidenced, explanation remains partially hypothesized. Refreeze question and explanation appropriately say scientists link, not proven exclusive cause. Commons lines121–134 own-work Yodaobione CC BY-SA4.0, historical 2016 vivid actual pink lake; no present-day colour claim. Tier2 visually striking and plausible distractors.",
+      "exactPayloadVerified": true,
+      "assetSha256": "dd8dedc83d26a12a3cd9db82fac436d103e93db5ee879742387aff5e38352edb",
+      "sourceSha256": "470e4027bade008ed6a3ed9ed2266c0d426515f59652e655c97fd6f6c1a36bc9",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.3545910493827162,
+          2.2636207561728394,
+          2.6733198302469137
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://link.springer.com/article/10.1186/s40793-022-00455-9",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-2-3",
+      "tier": 3,
+      "q": {
+        "prompt": "Почему кора этого эвкалипта такая разноцветная?",
+        "choices": [
+          "Её раскрашивают птицы",
+          "На ней живут цветные водоросли",
+          "Она отслаивается и меняет цвет",
+          "Она светится после дождя"
+        ],
+        "correct": 2,
+        "explanation": "У радужного эвкалипта старая кора отпадает участками. Молодая зелёная кора постепенно меняет оттенки.",
+        "reference": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2886",
+        "credit": "Paxson Woelber (Mudflattop) / Wikimedia Commons, CC BY-SA 4.0; 2016-08-06; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Rainbow_Eucalyptus_Maui.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-1fbd7a5e6e06ab.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2886",
+        "fact": "NParks official species page confirms staggered peeling bark and color changes. Real close tree bark source photo. Generic rainbow eucalyptus, no precise species revision claim. Replaces inaccessible PDF source.",
+        "mediaKey": "eucalyptus",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Visible differently aged strips; mechanism rather than Latin term.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "aeac1b3c80c5b756564ae10574b883c82637aa0f7667caa0499266b4a2444c5e",
+      "promptSHA256": "16c2e8e0ffd789336bd1806148f52f25f8dbfbd96144c754951ed52b289c01ab",
+      "canonicalPromptDigest": "d74536277dbee7e8487fea32f2fd6e661ead97cc5e4a91956322d811219655c3",
+      "theme": "Природа включила RGB",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "NParks official species page lines27–31,71 confirms bark shed in strips revealing green bark that develops other colours. Refreeze replaces inaccessible PDF. Commons lines121–134 author explicitly Paxson Woelber (user Mudflattop) own work CC BY-SA4.0; exact corrected full credit in runtime and manifest. Actual stripes look painted but only natural peeling answer supported, Tier3 fair.",
+      "exactPayloadVerified": true,
+      "assetSha256": "1fbd7a5e6e06ab685aed06e2b097b4c9cb17ff7165d47713aa8a6d170dc0eb20",
+      "sourceSha256": "0f28e3a1e0f39d1919a4152a5f5e13054590f04c41e2b7267e4b76796cf5b61d",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.7467464192708335,
+          2.3519580078125,
+          3.1575520833333335
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2886",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-2-4",
+      "tier": 4,
+      "q": {
+        "prompt": "Кто включил синюю «подсветку» волн на этом кадре из Калифорнии?",
+        "choices": [
+          "Медузы",
+          "Одноклеточный планктон",
+          "Светящиеся кораллы",
+          "Рыбы-фонари"
+        ],
+        "correct": 1,
+        "explanation": "Свечение волн вызывает биолюминесцентный планктон. При движении воды часть микроорганизмов излучает синий свет.",
+        "reference": "https://scripps.ucsd.edu/news/red-tides-and-bioluminescence",
+        "credit": "makelessnoise / Wikimedia Commons, CC BY 2.0; 2011-10-08; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Dinoflagellate_luminescence.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "photo": "media/v16/m-eb5326d4390874.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://scripps.ucsd.edu/news/red-tides-and-bioluminescence",
+        "fact": "Scripps records dinoflagellate bioluminescence in local breaking waves. Exact source photo classified as bioluminescent waves; no precise organism species asserted for this image.",
+        "mediaKey": "glowwave",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Known water glow but less familiar cause, all aquatic distractors.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "afdaa12dc2c04d6f221cf05346210cf7454fb6dbf3e05039c4efcd9d15732aa2",
+      "promptSHA256": "27f8e4d45bd4463df947cd82b0466d550647543c4d914147496019baffde2a02",
+      "canonicalPromptDigest": "d211e3c710c42ee0051484a061999db346594fd9c93a7f5762d9c8aba10dbfa9",
+      "theme": "Природа включила RGB",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "UC San Diego Scripps direct lines6,13,27,32 explains dinoflagellate microscopic plankton blue emission when waves disturbed. Commons lines121–142 exact Seal Beach 8 Oct2011 scene makelessnoise; Flickrreview 4 Aug2013 confirmed CC BY2.0. Actual blue streak contrast legible at thumbnail despite night darkness. Unambiguous Tier4 among other luminous marine life; no false trend claim.",
+      "exactPayloadVerified": true,
+      "assetSha256": "eb5326d43908741f6377938c218d69b3c791a680afc66db5e5f9d70438f0070a",
+      "sourceSha256": "5285c58192d36abe19e5487638063dfd582919ebf2553f595142d8d910d100a5",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          1.1848858937659033,
+          1.0150326017811704,
+          1.1932271787531807
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://scripps.ucsd.edu/news/red-tides-and-bioluminescence",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "v49-draft-2-5",
+      "tier": 5,
+      "q": {
+        "prompt": "На вулкане Иджен будто течёт синяя лава. Что на самом деле горит?",
+        "choices": [
+          "Медь",
+          "Сера",
+          "Железо",
+          "Соль"
+        ],
+        "correct": 1,
+        "explanation": "Синее пламя на Иджене связано с воспламенением серных газов. Сама лава не становится синей.",
+        "reference": "https://www.unesco.org/en/iggp/geoparks/ijen",
+        "credit": "Isderion / Wikimedia Commons, CC BY-SA 3.0 DE; 2025-04-18; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Blue_flames_in_the_Ijen_Caldera.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "photo": "media/v16/m-0da3e94cd219b9.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.unesco.org/en/iggp/geoparks/ijen",
+        "fact": "UNESCO Ijen primary geopark description confirms ignited sulfur gases. Source 2025 actual blue flame photo, no chemical experiment guidance.",
+        "mediaKey": "ijen",
+        "mediaPolicy": "Actual source, not meme or AI"
+      },
+      "difficultyReason": "Unexpected volcanic mechanism; simple short prompt and plausible materials.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "57b8bd212dc715bc24cede0de7fc992c713911c1cfad19e3ed336266e4186a09",
+      "promptSHA256": "4fe33c1b98caa8e8d1bde5567ecf3035624f691e224549a0407f2a4714638625",
+      "canonicalPromptDigest": "1369ed151e9db1920123abee2fa2532c2199c10c266c8b7d05c3ee7b560b2cea",
+      "theme": "Природа включила RGB",
+      "context": "party",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 10,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "UNESCO Ijen official lines56–59 blue fire from sulfuric gases and oxygen. Commons lines125–138 exact 18 Apr2025 own-work Isderion CC BY-SA3.0 Germany; actual blue flame patch clearly visible. Distinguishes lava colour vs burning sulfur; high Tier5 requires specific phenomenon, answer unique. No hazardous instruction or tourism claim.",
+      "exactPayloadVerified": true,
+      "assetSha256": "0da3e94cd219b94519d600c8ff151165b377936e13e90aaa7403ed1f2bdfef48",
+      "sourceSha256": "26a59ff2d99cd644d059d256d2bed9053195224c51ba160315d1485413ffd659",
+      "assetCheck": {
+        "imageDecoded": true,
+        "meanAbsRGBDiff": [
+          2.251448567708333,
+          2.1613346354166665,
+          2.8090364583333334
+        ]
+      },
+      "sourceAndLicenseVerified": true,
+      "visualChecked": true,
+      "semanticDuplicate": false,
+      "sourceReference": "https://www.unesco.org/en/iggp/geoparks/ijen",
+      "sourceClassification": "actual licensed nature/food visual, not viral meme or AI",
+      "checkedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "candidateSHA256": "7dc55ce8f3f6c59f1dc895292b72c8c31c462642bba3a5b9152db826d9fbb5fd",
+  "baselineInventorySHA256": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+  "baselineRows": 6197,
+  "baselineActive": 6184,
+  "criteria": "Axes individually >=8 and no hard failures; exact current before/after, adult voluntary, game fit, active same-game semantic overlaps checked. No quota pressure. Existing author-holds kept.",
+  "summary": {
+    "reviewed": 4,
+    "proposed": 3,
+    "accepted": 1,
+    "reviewerHeld": 2,
+    "authorHeld": 1
+  },
+  "rows": [
+    {
+      "index": 47,
+      "inventoryId": "constructor:b17-fi-036",
+      "id": "b17-fi-036",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три причины беситься, когда бывший счастлив без тебя.",
+      "beforePayload": {
+        "id": "b17-fi-036",
+        "game": "five",
+        "prompt": "Три причины беситься, когда бывший счастлив без тебя.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "9ab324a0ab99888e0c76506a0611eb04b6cf1d545a0817d26c6f59a57888c8f0",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "9ab324a0ab99888e0c76506a0611eb04b6cf1d545a0817d26c6f59a57888c8f0"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три интимные вещи, которыми бывший хвастался бы перед новым партнёром назло тебе.",
+      "afterPayload": {
+        "id": "b17-fi-036",
+        "game": "five",
+        "prompt": "Три интимные вещи, которыми бывший хвастался бы перед новым партнёром назло тебе.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "4fb4b2bf2f7a67fb4f7df14d4abcc7d8d1058d0463b50b11be3b7b9bba16b34e",
+      "afterPromptDigest": "eab6d3b601e668febbcd93959d0c72f7ecf29007a5503661bc438213a407f32e",
+      "reason": "Short hypothetical list of distinct intimate facts without requiring actual private experience; ex jealousy and adult context.",
+      "nearestSameGame": [
+        [
+          0.188,
+          "ordinary:five:party:b45735dda8964e92b541",
+          "Назови три вещи, которыми нельзя заменять подушку"
+        ],
+        [
+          0.188,
+          "ordinary:five:party:9204750e0c86bbd9ebd8",
+          "Назови три вещи, с которыми стыдно танцевать."
+        ],
+        [
+          0.188,
+          "constructor:v42-a-five-couples-02",
+          "Назови три вещи, которыми пары делятся неохотно."
+        ],
+        [
+          0.176,
+          "ordinary:five:party:97fa86360c638107fdcb",
+          "Назови три вещи, которыми странно хвастаться на свидании"
+        ],
+        [
+          0.176,
+          "constructor:b19-fi-012",
+          "Назови три вещи, которыми папа пытается заменить инструкцию."
+        ],
+        [
+          0.176,
+          "constructor:b17-fi-012",
+          "Три вещи, которыми можно приятно удивить любимого человека."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.89,
+      "minApplicable": 6,
+      "hardFailures": [
+        "five-too-abstract-ambiguous"
+      ],
+      "independentReason": "В новой версии «интимные вещи» непонятно — предметы, действия, личные сведения? Причина «назло тебе» увеличивает гипотетическую сложность. Для пяти секунд нужен простой считываемый класс: например три интимных подарка, о которых бывший не должен рассказывать на новом свидании (без раскрытия собственных историй).",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 61,
+      "inventoryId": "constructor:b10-id-024",
+      "id": "b10-id-024",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Неудачливый онлайн-романтик",
+      "beforePayload": {
+        "id": "b10-id-024",
+        "game": "identity",
+        "prompt": "Неудачливый онлайн-романтик",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "8b8f72b45c85155526d2b7348509a479bb77cc015607bbbe88c344d0d3821855",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "8b8f72b45c85155526d2b7348509a479bb77cc015607bbbe88c344d0d3821855"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Модератор взрослого чата знакомств",
+      "afterPayload": {
+        "id": "b10-id-024",
+        "game": "identity",
+        "prompt": "Модератор взрослого чата знакомств",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "724bc8f813a28188a486794924c241e1ba4b40978f930024beec8e0cdc6dd574",
+      "afterPromptDigest": "5053953e34bfbbbdbca50db48236e2e83867cb468562217e8427aa85de3503b0",
+      "reason": "Recognizable adult digital dating role with tangible yes/no traits: forum moderation, messaging, user profiles, rules.",
+      "nearestSameGame": [
+        [
+          0.4,
+          "constructor:b16-id-022",
+          "Модератор приложения знакомств"
+        ],
+        [
+          0.167,
+          "constructor:b11-id-040",
+          "Конферансье взрослого шоу"
+        ],
+        [
+          0.167,
+          "constructor:b11-id-025",
+          "Костюмер взрослого бала"
+        ],
+        [
+          0.167,
+          "constructor:b10-id-007",
+          "Админ семейного чата"
+        ],
+        [
+          0.125,
+          "constructor:b11-id-026",
+          "Админ чата алиби для изменщиков"
+        ],
+        [
+          0.125,
+          "constructor:b11-id-007",
+          "Админ чата из одного человека"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 6,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.89,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate-identity"
+      ],
+      "independentReason": "В действующем b16-id-022 уже «Модератор приложения знакомств». Модератор взрослого чата знакомств практически одна роль, вопросы да/нет дадут почти те же ответы; «взрослый» не делает профессию другой. Нужна ясная самостоятельная роль в 18+ цифровом флирте.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    },
+    {
+      "index": 76,
+      "inventoryId": "constructor:b18-li-026",
+      "id": "b18-li-026",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+      "beforePayload": {
+        "id": "b18-li-026",
+        "game": "lie",
+        "prompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforeDigest": "286e0e62439eaf1b29e81011cf9d8293f2b5af1f11c17cec962ac22fc9533262",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "286e0e62439eaf1b29e81011cf9d8293f2b5af1f11c17cec962ac22fc9533262"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "author-hold",
+      "reason": "No distinct playable adult double-meaning topic without semantic overlap found; hold.",
+      "independentReason": "No distinct playable adult double-meaning topic without semantic overlap found; hold.",
+      "exactBeforeVerified": true
+    },
+    {
+      "index": 77,
+      "inventoryId": "constructor:b06-li-015",
+      "id": "b06-li-015",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+      "beforePayload": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "beforeDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Две реально услышанные ревнивые фразы про твой прошлый сексуальный опыт и одну выдумай.",
+      "afterPayload": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две реально услышанные ревнивые фразы про твой прошлый сексуальный опыт и одну выдумай.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "afterPayloadDigest": "031232ab9abde2c8285af2267a5d6e58bcb3000bca3749d0134e2cb13718e5f3",
+      "afterPromptDigest": "6624d1dff6eef7035cf612ae1a127442f9386e77345b446c31d88433fdb28c1a",
+      "reason": "Specific controlling adult relationship language with jealousy, two heard examples and one invented, optional no names or private exposure.",
+      "nearestSameGame": [
+        [
+          0.222,
+          "constructor:b09-li-028",
+          "Две случайно пошлые фразы из жизни и одну выдуманную."
+        ],
+        [
+          0.217,
+          "constructor:t15-lie-002",
+          "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+        ],
+        [
+          0.217,
+          "constructor:b02-li-007",
+          "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную."
+        ],
+        [
+          0.217,
+          "constructor:b02-li-001",
+          "Две фразы, которые ты реально ляпнул при встрече с бывшими на людях, и одну выдуманную."
+        ],
+        [
+          0.211,
+          "constructor:b18-li-020",
+          "Две реально слышанные нелепые подводки к знакомству и одну сочини."
+        ],
+        [
+          0.2,
+          "constructor:v42-b-lie-exes-02",
+          "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Теперь две реальные услышанные ревнивые фразы конкретно про сексуальное прошлое и одна выдумка, явное событие, а не абстрактный «повод». Точные adultJealousy/adultRedFlags, добровольный 18+; можно пропустить, не требуется рассказывать реальные события или назвать людей.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    }
+  ]
+}

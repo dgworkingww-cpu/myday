@@ -1,0 +1,2034 @@
+{
+  "beforeConstructor": 3416,
+  "afterConstructor": 3416,
+  "batches": [
+    {
+      "kind": "h1",
+      "candidate": "h1-candidate.json",
+      "gate": "h1-gate.json",
+      "accepted": "h1-accepted.json",
+      "candidateCount": 17,
+      "acceptedCount": 5
+    },
+    {
+      "kind": "h2",
+      "candidate": "h2-candidate.json",
+      "gate": "h2-gate.json",
+      "accepted": "h2-accepted.json",
+      "candidateCount": 17,
+      "acceptedCount": 8
+    },
+    {
+      "kind": "h3",
+      "candidate": "h3-candidate.json",
+      "gate": "h3-gate.json",
+      "accepted": "h3-accepted.json",
+      "candidateCount": 14,
+      "acceptedCount": 4
+    },
+    {
+      "kind": "h4",
+      "candidate": "h4-candidate.json",
+      "gate": "h4-gate.json",
+      "accepted": "h4-accepted.json",
+      "candidateCount": 14,
+      "acceptedCount": 3
+    },
+    {
+      "kind": "reround1",
+      "candidate": "reround1-candidate.json",
+      "gate": "reround1-gate.json",
+      "accepted": "reround1-accepted.json",
+      "candidateCount": 6,
+      "acceptedCount": 4
+    },
+    {
+      "kind": "reround2",
+      "candidate": "reround2-candidate.json",
+      "gate": "reround2-gate.json",
+      "accepted": "reround2-accepted.json",
+      "candidateCount": 4,
+      "acceptedCount": 1
+    },
+    {
+      "kind": "final13",
+      "candidate": "final13-candidate.json",
+      "gate": "final13-gate.json",
+      "accepted": "final13-accepted.json",
+      "candidateCount": 13,
+      "acceptedCount": 10
+    },
+    {
+      "kind": "repair8",
+      "candidate": "repair8-candidate.json",
+      "gate": "repair8-gate.json",
+      "accepted": "repair8-accepted.json",
+      "candidateCount": 8,
+      "acceptedCount": 6
+    },
+    {
+      "kind": "repair70",
+      "candidate": "repair70-candidate.json",
+      "gate": "repair70-gate.json",
+      "accepted": "repair70-accepted.json",
+      "candidateCount": 1,
+      "acceptedCount": 1
+    }
+  ],
+  "files": {
+    "h1-candidate.json": "bbbd62a09718155114fb7efd1b0caac1018358578534133127c27ef4d4fce499",
+    "h1-gate.json": "80d3dc8f3b35c56eae33fd73e95432e3c9cf5111a9f3d3d265b96f97a8a5743c",
+    "h1-accepted.json": "3c70337662807f2d07ddfd3e0ad6af7c7d7e7b8e18fb35efcd089eedea6e2608",
+    "h2-candidate.json": "9160d86ab4ee7ad16d6995ecf9e1ef234e676a6ebb3825f6e64e0e1978c28fb4",
+    "h2-gate.json": "38e0ad97396c8d3194f9ffe45810f5321f5deae11ba940471b1707fa00bbeac4",
+    "h2-accepted.json": "4aad97dc2ff362dc5d6cc106ac0e55dc145833ec7531601de3bb2fb038a4232d",
+    "h3-candidate.json": "da05dc1f52d53175851cab97c8c8442377ede452ef788a00fc650d5924f88774",
+    "h3-gate.json": "24e8e9bb9806fb402b15b0ad3aeea428324e29b2f7fdcd154fa169fbd5f93a4f",
+    "h3-accepted.json": "f10adbe93f566a87c54076bba32f49a351b452b3b786fd4a26be10f572906745",
+    "h4-candidate.json": "eba1929a57c4cb70f1e0f5d3ef86ce1c466c1b6653023f91a960c25c60ed056e",
+    "h4-gate.json": "6948866fda6114ac185d1bc261bfa52c3f2ebe397bbfac854562f06549ff4860",
+    "h4-accepted.json": "e4277ba0ebbdf2fc5cac13113aecf961945600d0a3878e8925b529566a54bebf",
+    "reround1-candidate.json": "abef6861ca78e46df52ff72a4dc2ca903cea3525285da876f851cca11d13a0e5",
+    "reround1-gate.json": "fec8a8552c025476f18c84bc46fa83a4f79cefe8e5bc571a251f5726c2d2eb4a",
+    "reround1-accepted.json": "48d7848f9cd3410c166eb8e83646844535379d7e2a90468600ff193c1f5d98cb",
+    "reround2-candidate.json": "7dc55ce8f3f6c59f1dc895292b72c8c31c462642bba3a5b9152db826d9fbb5fd",
+    "reround2-gate.json": "be581685dabcc561481110cb65ab945d8d54db4b33170d9e8deae00bf512d0ba",
+    "reround2-accepted.json": "a5ba511e442c4b702012f536c171137c4f50d186657391ea881266c7a5902032",
+    "final13-candidate.json": "27695757c7143981393d84d3ed482b4b5a0c0810b8365abc64b62d8ac7943b88",
+    "final13-gate.json": "6d4ab8f7bd818e173a0c73ca01c9bb3e1e7e8e905764fb06e6fdd2931036afd5",
+    "final13-accepted.json": "8b682fbc5e9c1e9ea748192daa45cb560320115d402897ef7f0e8b421c2310e4",
+    "repair8-candidate.json": "d498705c726f2e7f773fb2ba9e5b2544aeb7907f61d2d3d0bf2d1e75bca16fe1",
+    "repair8-gate.json": "906dc36bb64cd513d20e36f55260be99149364a9d48803ee74972966f6a78ef4",
+    "repair8-accepted.json": "b078a3cf4f1831c3d50fc88d091d49b4a9881c0ded35595b5d7307cb042e3c40",
+    "repair70-candidate.json": "b8161442cb6120efa0f748350ecba994ba7c7bed12f1d00572b37db5df12c44b",
+    "repair70-gate.json": "3c452d29e1089f95d93335104ebb9917d0c77c89c02d1fc7e8ec18fa8b846567",
+    "repair70-accepted.json": "e4e8df8275ff227d1861d7a864290716a505f83becbc1161b427fcb513bdea2d",
+    "audit-h-review.json": "ac7ea296743cd0e3ad472765b9f237506220446a36465778eed20e86413845be",
+    "audit-h-sample.json": "dfe3f92507de76f9385d6641a62bd5dea6db8b7e469835449d496e5d8b5eaa87",
+    "audit-h-check.json": "9be9c778e5e508643607304da71ae9984f0b2914d53c61a84d97c4c1ab73ec5f",
+    "audit-h-summary.json": "ca962e7f4f067e89dd243c8b7da8095dbd882fb9626c6bcc8543097e8a680be4",
+    "audit-h-disjoint-proof.json": "f76c05e23d0d1afe2a17211227d69879d2d97a90826bc38aa27ecf26292534b9",
+    "previous-priority-proof.json": "099ddaa5a21677f882800de911849db14310a4d2a3c158b04c5203a2b48b5088"
+  },
+  "rows": [
+    {
+      "id": "constructor:b09-al-024",
+      "kind": "h1",
+      "score": 9.1,
+      "priorDigest": "9406ab47dc97f7fe104a1b1770eadd0c44119d3bcd4b173073e837ff8381688d",
+      "runtimeDigest": "99932b42dce66bc17fb2da85496e4ded5c00cc8324395badf2af469b65a26c37",
+      "before": {
+        "id": "b09-al-024",
+        "game": "alias",
+        "prompt": "Анонимное любовное сообщение",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "секрет",
+          "симпатия",
+          "отправитель"
+        ]
+      },
+      "after": {
+        "id": "b09-al-024",
+        "game": "alias",
+        "prompt": "Секстинг с крашем",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "переписка",
+          "пошлый",
+          "симпатия"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b10-au-037",
+      "kind": "h1",
+      "score": 9.3,
+      "priorDigest": "fad354cbcfaa1657fceea8750ef0efe777b024b5edb672f80078f6fdec239c80",
+      "runtimeDigest": "0511e27f137854beb38fff4f4e6b18a3cbe9b7299705888fddc7bf578f4670dc",
+      "before": {
+        "id": "b10-au-037",
+        "game": "auction",
+        "prompt": "Сколько смешных названий для носков с пошлой надписью, случайно подаренных на ёлке, придумаешь?",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-au-037",
+        "game": "auction",
+        "prompt": "Сколько кодовых названий для секс-игрушки можно придумать, чтобы подписать подарок под ёлкой?",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b10-au-032",
+      "kind": "h1",
+      "score": 9.2,
+      "priorDigest": "6d6293be012c40895f8f8ce36944062f453d920fdb0bc253b34f00fd3029d8d9",
+      "runtimeDigest": "9f42d5a7ab85e805ceeeff8c659213945be8a3f0795c9a69ac7afed37a250549",
+      "before": {
+        "id": "b10-au-032",
+        "game": "auction",
+        "prompt": "Сколько странных тем можно случайно вставить в любовное голосовое, если рядом громко работает телевизор?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-au-032",
+        "game": "auction",
+        "prompt": "Сколько оправданий придумаешь за случайное пошлое голосовое в рабочем чате?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b17-fi-038",
+      "kind": "h2",
+      "score": 9.1,
+      "priorDigest": "bdc85f4edd671bd06d573373f4bb88c572c8eaad61436d826ecd4a0dfa9a06c7",
+      "runtimeDigest": "3a03d48ab312c905b0b449fb177bf2b9ed3a74cef1fcaf3b05e35d9930ecad7b",
+      "before": {
+        "id": "b17-fi-038",
+        "game": "five",
+        "prompt": "Назови три раздражающих вопроса анкеты знакомств.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b17-fi-038",
+        "game": "five",
+        "prompt": "Три вопроса про секс, которые выдают самоуверенного придурка на первом свидании.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b19-fi-037",
+      "kind": "h2",
+      "score": 9.1,
+      "priorDigest": "f66143af8d2628e2e605ffd2c9de1266e6ef068eb3e4af6d8d7f2e1075155d56",
+      "runtimeDigest": "c1848c219aac2ca7c73a1b416d6d83a409f9f43e73e54843c9d5e71be2622b98",
+      "before": {
+        "id": "b19-fi-037",
+        "game": "five",
+        "prompt": "Три прозвища человеку, который клеится ко всем после полуночи.",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b19-fi-037",
+        "game": "five",
+        "prompt": "Три прозвища человеку, который считает любой разговор после полуночи приглашением в постель.",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b05-fl-034",
+      "kind": "h2",
+      "score": 9.1,
+      "priorDigest": "08fe0e4a301c7286c265e0ebc0b3515226bf5884a115c2b94010fb42002b22ac",
+      "runtimeDigest": "741f3afafa5d4860543899ec39e253ac6bebaeacc6a127195d7893fa103abc0e",
+      "before": {
+        "id": "b05-fl-034",
+        "game": "flag",
+        "prompt": "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b05-fl-034",
+        "game": "flag",
+        "prompt": "На первом свидании хвастается, что умеет вычислять чужих любовников по переписке.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b16-im-027",
+      "kind": "h2",
+      "score": 9.11,
+      "priorDigest": "de49b771d2e253c306b939ccc1704d35be678e1f1e659e816c19160656de4559",
+      "runtimeDigest": "1c7b6fbf2d759ed85994ab2c1730ea3172ea6906a7f5c9db8e4668cc833e1a37",
+      "before": {
+        "id": "b16-im-027",
+        "game": "imposter",
+        "prompt": "Внимание на свидании",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Смущённая улыбка",
+          "Долгий взгляд"
+        ]
+      },
+      "after": {
+        "id": "b16-im-027",
+        "game": "imposter",
+        "prompt": "Интимный намёк крашу",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Пошлый комплимент",
+          "Приглашение на ночь"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b18-li-038",
+      "kind": "h2",
+      "score": 8.8,
+      "priorDigest": "6e6b9c0d67aae4c4648bc5ad06fe55ccf9dac8e588254c29ae78bd241b52434b",
+      "runtimeDigest": "7f0bfa2254c33f11ad6cabf0d786d1f1f0bcbd8ba8256011892333274eceda31",
+      "before": {
+        "id": "b18-li-038",
+        "game": "lie",
+        "prompt": "Два нелепых подарка для свидания, которые помнишь из кино или жизни, и один придуманный.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-li-038",
+        "game": "lie",
+        "prompt": "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:t15-never-009",
+      "kind": "h2",
+      "score": 9.0,
+      "priorDigest": "c23dcd216c6d0f2e6850d3458d6c02d7e9be80de2cb1119492a2d13357fcc9cb",
+      "runtimeDigest": "1c3db73fff7e45648f1d4d51ee55ad2f6951202f6253f2d4be52e708b25a2497",
+      "before": {
+        "id": "t15-never-009",
+        "game": "never",
+        "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "afterDark"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-never-009",
+        "game": "never",
+        "prompt": "После полуночи перечитывал старый флирт с бывшим и ловил себя на желании снова переспать.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "afterDark"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b03-ne-015",
+      "kind": "h2",
+      "score": 9.0,
+      "priorDigest": "d4d4476c4b4b54f790754976e071754573b0da37d5b109ce9eca1f1e916dd6c6",
+      "runtimeDigest": "10916fbd48de6fbba4459e7a55d82101b480741dd260906cb3b8d597695ffc17",
+      "before": {
+        "id": "b03-ne-015",
+        "game": "never",
+        "prompt": "Ревновал симпатию, а потом выяснялось, что соперник был её родственником.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b03-ne-015",
+        "game": "never",
+        "prompt": "Ревновал краша к человеку, с которым он обсуждал секс, хотя они просто шутили.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b02-ra-005",
+      "kind": "h3",
+      "score": 8.89,
+      "priorDigest": "907d9f3eb697967bb3ec18b332e9eb2ef8951827a2d4098fe1bfa2221d479afc",
+      "runtimeDigest": "7880763e23adec6809e909761ae43de2b7b075b253115bb405e1dc012b0c4ac1",
+      "before": {
+        "id": "b02-ra-005",
+        "game": "ranking",
+        "prompt": "Насколько кринжово ревновать краша к человеку, у которого в профиле стоит совместное фото с ним?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b02-ra-005",
+        "game": "ranking",
+        "prompt": "Насколько кринжово ревновать краша к человеку, которому тот рассказал свою интимную фантазию?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b12-ra-032",
+      "kind": "h3",
+      "score": 9.1,
+      "priorDigest": "160a9e35ddcd236aac37396a9759cd957be86ebbf0053bb7a4bf4ea51f7a0589",
+      "runtimeDigest": "87fe36cf999178450ded2b47249dfb1586433995de223f863910933c9b1c7015",
+      "before": {
+        "id": "b12-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если любовное голосовое начинается с дикторского «уважаемый абонент»?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько неловко случайно отправить крашу пошлое голосовое, в котором слышна твоя мама?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b03-sy-024",
+      "kind": "h4",
+      "score": 9.1,
+      "priorDigest": "ead507984e2b685bcf3ddf59728def0256dbb425fdb2fa0d3cc5fd8096908b49",
+      "runtimeDigest": "70b6eee9a24d6ec6b834526c2740f1f22cc73927da2573d9fb33ac9da0c21555",
+      "before": {
+        "id": "b03-sy-024",
+        "game": "sync",
+        "prompt": "Какой магазин мог бы случайно называться как сомнительное ночное заведение?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Пять сантиметров",
+          "Включи погромче",
+          "Пункт выдачи страсти"
+        ]
+      },
+      "after": {
+        "id": "b03-sy-024",
+        "game": "sync",
+        "prompt": "Что нелепее всего увидеть в гарантии на секс-игрушку?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Не для командной работы",
+          "Выдерживает три расставания",
+          "Не хранить рядом с бывшими"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b19-wh-026",
+      "kind": "h4",
+      "score": 9.1,
+      "priorDigest": "d801ff58800c2e7f6af3acd07a0e56138e3357ea67d927db8b27f583bd16fd19",
+      "runtimeDigest": "241c269b33b793c95191550cf15f2e5b7d3cd90719205eb6f4a1e748dee01e83",
+      "before": {
+        "id": "b19-wh-026",
+        "game": "who",
+        "prompt": "Кто случайно мог бы подписать секретный романтический подарок номером подъезда?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b19-wh-026",
+        "game": "who",
+        "prompt": "Кто из нас подпишет коробку с секс-игрушкой «строго служебное» и забудет её в офисе?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b06-al-013",
+      "kind": "reround1",
+      "score": 9.0,
+      "priorDigest": "05291b621cf8ba44ad58177d10f2c3c975e73ce79c8d327e4b863a1b50fef539",
+      "runtimeDigest": "0d102a4af6f3b6b12d4dd6255647f42db14768870ba5e1d756d5e9c2e2ce054e",
+      "before": {
+        "id": "b06-al-013",
+        "game": "alias",
+        "prompt": "Соблазнитель",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "флирт",
+          "привлечь",
+          "покорить"
+        ]
+      },
+      "after": {
+        "id": "b06-al-013",
+        "game": "alias",
+        "prompt": "Сексуальное напряжение",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "влечение",
+          "химия",
+          "возбуждение"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b16-au-036",
+      "kind": "reround1",
+      "score": 9.2,
+      "priorDigest": "de75081ac0827c36455058fe95449ea6c75bbb7a5f85358b164f9602c2b2d88d",
+      "runtimeDigest": "7b22ffbeb0e56c8a30bc93b872d485de40ebd8c338d8797e665370d99f051ad5",
+      "before": {
+        "id": "b16-au-036",
+        "game": "auction",
+        "prompt": "Сколько офисных вещей можно превратить в реквизит для пародии на неудачное свидание?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b16-au-036",
+        "game": "auction",
+        "prompt": "Сколько блюд ресторанного меню можно превратить в пошлый подкат на свидании?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b18-da-019",
+      "kind": "reround1",
+      "score": 9.3,
+      "priorDigest": "bd11ed3bec058fbce2d1020ab2e3c4067ddd433466d2763282c374da32b14433",
+      "runtimeDigest": "75b53bfbf17edec4c900c0a91549dcf8f8bd4ee3c581aa974cb2b72473585d65",
+      "before": {
+        "id": "b18-da-019",
+        "game": "dare",
+        "prompt": "Придумай театральное заявление от предмета, который забыли у бывшего после расставания.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-da-019",
+        "game": "dare",
+        "prompt": "Оправдай вымышленного героя, у которого на секс-игрушке выгравировано имя бывшего.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b06-li-015",
+      "kind": "reround2",
+      "score": 9.0,
+      "priorDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe",
+      "runtimeDigest": "6624d1dff6eef7035cf612ae1a127442f9386e77345b446c31d88433fdb28c1a",
+      "before": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "after": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две реально услышанные ревнивые фразы про твой прошлый сексуальный опыт и одну выдумай.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      }
+    },
+    {
+      "id": "constructor:b12-ph-035",
+      "kind": "final13",
+      "score": 9.3,
+      "priorDigest": "adab27d21868a113db8d772c98bd52ea11b22912bd54121cee8a8980ff620326",
+      "runtimeDigest": "d812c140870d4212519ef85de162b4577c0fd33112750e847153d6e85482bb1f",
+      "before": {
+        "id": "b12-ph-035",
+        "game": "phone",
+        "prompt": "Манекен носит огромные семейные трусы поверх пальто.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-ph-035",
+        "game": "phone",
+        "prompt": "Вибратор с галстуком выступает за трибуной.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b18-ra-032",
+      "kind": "final13",
+      "score": 9.1,
+      "priorDigest": "58671d3667bf2f92fecc63db21a9e331d9a83c23da43c5beaae527e95ce8acfb",
+      "runtimeDigest": "fd22ccc3f64f158cd87f3ba099b44183c80048046bf5bb686e001313d2f08bc7",
+      "before": {
+        "id": "b18-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько смешно ревновать после расставания к новому владельцу общего фикуса?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько кринжово ревновать, если бывший рассказал новому партнёру вашу любимую пошлую шутку?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b12-st-028",
+      "kind": "final13",
+      "score": 9.3,
+      "priorDigest": "d4cf87080f2e50e47ed9414b62ee56bc912197309b963269bc446bf1e934d3f9",
+      "runtimeDigest": "73186ffe8054f39c62b5b5c5f1f8f076e4a0752679c1a60f16b7485a5d5203ec",
+      "before": {
+        "id": "b12-st-028",
+        "game": "story",
+        "prompt": "На витрину бельевого магазина попала реклама парикмахерской. Как продавцы объяснили новые правила?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-st-028",
+        "game": "story",
+        "prompt": "Робот на конференции раздал гостям секс-игрушки вместо сувениров. Что случилось дальше?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b18-st-038",
+      "kind": "final13",
+      "score": 9.3,
+      "priorDigest": "5afaa72d1a992282cf6aec1fbbd62028a95e0c37c088acd7641dec903a0b30c5",
+      "runtimeDigest": "955fa2427f2e7ccab9002358bae805b164933f31380219bac94678b20ed02732",
+      "before": {
+        "id": "b18-st-038",
+        "game": "story",
+        "prompt": "На свидании человек дарит свечу зажигания.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-st-038",
+        "game": "story",
+        "prompt": "На свидании герой пошутил про секс, а официант добавил в счёт «откровенность». Что дальше?",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b04-sy-020",
+      "kind": "final13",
+      "score": 9.2,
+      "priorDigest": "fd3d9c3ed9bb292b85b38eb67e904607cd154e670fafed015a3050d0e5d708dd",
+      "runtimeDigest": "73ab32ba2b4eb36a4345e79591a5c0c99e4345f8ecab4606a8dcc0de055850cd",
+      "before": {
+        "id": "b04-sy-020",
+        "game": "sync",
+        "prompt": "Как двусмысленнее назвать сервис по ремонту кроватей?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Без скрипа",
+          "Крепкая ночь",
+          "Горячая сборка"
+        ]
+      },
+      "after": {
+        "id": "b04-sy-020",
+        "game": "sync",
+        "prompt": "Какой вымышленный титул за сексуальные достижения звучит смешнее?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Герой двух минут",
+          "Почётный лежун",
+          "Отличник по обещаниям"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b07-tr-039",
+      "kind": "final13",
+      "score": 8.8,
+      "priorDigest": "2bd7faa3cd6ad7fecdeb4ac479ab35dac3c6d74f7db611a6be2b1fe2b473eea9",
+      "runtimeDigest": "88564c77e034a2f16d6e9a58393abf5511216c54f783ed74b906b95f8e449c6f",
+      "before": {
+        "id": "b07-tr-039",
+        "game": "truth",
+        "prompt": "Какую нелепую вещь бывший мог бы забрать в наказание за неудачный расставательный тост?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b07-tr-039",
+        "game": "truth",
+        "prompt": "Какую нелепую отмазку ты придумал бы себе, узнав, что бывший уже переспал с кем-то новым?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b15-tr-034",
+      "kind": "final13",
+      "score": 9.44,
+      "priorDigest": "aa6c9a754dbe9a9bdb7da40f3a094427c4a6bd9b67fb48df276c9c80137195a5",
+      "runtimeDigest": "9af6618fce52254ab2d941716232e4dc3ec12a29acdfd74a796282336d22625e",
+      "before": {
+        "id": "b15-tr-034",
+        "game": "truth",
+        "prompt": "Какой поступок человека, который тебе нравился, окончательно снял с тебя розовые очки?",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b15-tr-034",
+        "game": "truth",
+        "prompt": "Какая фраза краша после отказа от секса сразу стала бы для тебя красным флагом?",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b15-wh-041",
+      "kind": "final13",
+      "score": 9.3,
+      "priorDigest": "a995b5ca0268694d0d4c0b7c253ef36303f410066c09f907aa863ff51be77f7d",
+      "runtimeDigest": "4a8faa7c44a6807e0fd5374befd3970589b4d3a8a56fbe6806dd4a537b3bab92",
+      "before": {
+        "id": "b15-wh-041",
+        "game": "who",
+        "prompt": "Кто из нас озвучит самую подозрительную, но невинную вывеску ночного клуба «Семейный уют»?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b15-wh-041",
+        "game": "who",
+        "prompt": "Кто из нас в три ночи объявит рекламную паузу посреди секса?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b15-wh-031",
+      "kind": "final13",
+      "score": 9.3,
+      "priorDigest": "911573955814baf260e0657581eb732de31701b24bdfdbc138a8f4fb3f3df056",
+      "runtimeDigest": "6e82daab270aa90d89a9fc1e80699b61c2c81d8257e487b3dd61d38407a8be6a",
+      "before": {
+        "id": "b15-wh-031",
+        "game": "who",
+        "prompt": "Кто на свидании купит бельё и забудет снять ценник?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b15-wh-031",
+        "game": "who",
+        "prompt": "Кто из нас назовёт свой секретный эротический рассказ «Доклад» и случайно отправит начальнику?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b06-wr-012",
+      "kind": "repair8",
+      "score": 9.1,
+      "priorDigest": "b64f699c9012c6af23af651cc0cb064d1bc0fad64dfc082fac1fa37b5989d3e7",
+      "runtimeDigest": "3c24b6d533ee85c1acdd25e90bf92e8f9d101a90d53695c6ad28af2757d4f6af",
+      "before": {
+        "id": "b06-wr-012",
+        "game": "wrong",
+        "prompt": "Как юридически называется официальное прекращение брака?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Развод"
+      },
+      "after": {
+        "id": "b06-wr-012",
+        "game": "wrong",
+        "prompt": "На свидании бывший хвастается, что продержался в постели 60 секунд. Сколько это минут?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Одна (1)"
+      }
+    },
+    {
+      "id": "constructor:b11-wr-030",
+      "kind": "repair8",
+      "score": 8.6,
+      "priorDigest": "60d3b76ba277c4eaa7aeccd55a309a730e981f531928ed542ee0db4427535472",
+      "runtimeDigest": "82a1c9c2ede17655b828d25fbc46265abad8bca0d4d47c70fe5c5720c61f4879",
+      "before": {
+        "id": "b11-wr-030",
+        "game": "wrong",
+        "prompt": "Как обычно называют романтическую песню под окном?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Серенада"
+      },
+      "after": {
+        "id": "b11-wr-030",
+        "game": "wrong",
+        "prompt": "Вместо пошлого эмодзи парень принёс на свидание настоящий баклажан. Какого цвета обычно этот овощ?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Фиолетовый"
+      }
+    },
+    {
+      "id": "constructor:b10-wr-023",
+      "kind": "repair8",
+      "score": 9.1,
+      "priorDigest": "5ffcf8275e80cfbf9386c9e63b38df56e2d5054b43beffcb82cd4b19264d5e80",
+      "runtimeDigest": "3e60f3df3caefcf92b2cc87283190380b485543ed7cb60004d6b337fbe90a6c9",
+      "before": {
+        "id": "b10-wr-023",
+        "game": "wrong",
+        "prompt": "Как называют застёжку-аксессуар для удержания чулок на ноге?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Подвязка"
+      },
+      "after": {
+        "id": "b10-wr-023",
+        "game": "wrong",
+        "prompt": "На вечеринке кто-то ртом надул презерватив вместо шарика. Что теперь внутри?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Воздух"
+      }
+    },
+    {
+      "id": "constructor:b10-sp-033",
+      "kind": "repair8",
+      "score": 9.1,
+      "priorDigest": "fa03c37ecf4e01b4912e7045fe462c52199733a8b3303aabbd7a7426e489d28e",
+      "runtimeDigest": "f77c6cc855d98151b47cba6ea8e17cd6d08103117048392fc2f468a11af9f7ee",
+      "before": {
+        "id": "b10-sp-033",
+        "game": "spy",
+        "prompt": "Праздничная витрина бельевого магазина для взрослых",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Мерчендайзер",
+          "Кассир",
+          "Покупатель",
+          "Консультант",
+          "Декоратор",
+          "Курьер"
+        ]
+      },
+      "after": {
+        "id": "b10-sp-033",
+        "game": "spy",
+        "prompt": "Студия новогоднего шоу «Чей секс-подарок?»",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Ведущий шоу",
+          "Гость с тайным подарком",
+          "Участник викторины",
+          "Оператор",
+          "Реквизитор",
+          "Режиссёр"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b04-ch-015",
+      "kind": "repair8",
+      "score": 8.7,
+      "priorDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48",
+      "runtimeDigest": "d104fedc22772f5423f8bc6add58dde1cc7e05404b64d8d4e17bfad07900b9cf",
+      "before": {
+        "id": "b04-ch-015",
+        "game": "charades",
+        "prompt": "Кассир секс-шопа",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b04-ch-015",
+        "game": "charades",
+        "prompt": "Стриптиз в наручниках",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b17-ph-028",
+      "kind": "repair8",
+      "score": 9,
+      "priorDigest": "58400307e6ae0eae8b72c57642f2da8e2a54085ed7777083446169c1c584ee8c",
+      "runtimeDigest": "a9568aa404c8c9d5ec63486311fc2b47d5bc803e8865eeccd775835c8535f106",
+      "before": {
+        "id": "b17-ph-028",
+        "game": "phone",
+        "prompt": "В сейфе лежат плюшевое сердце и трусы.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b17-ph-028",
+        "game": "phone",
+        "prompt": "В гостях у родителей человек запихивает секс-куклу под диван, а снаружи торчат надувные ноги.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b16-im-029",
+      "kind": "repair70",
+      "score": 8.9,
+      "priorDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec",
+      "runtimeDigest": "4d406e46dcfdaa796f0e18fefc0446c4764444dfc535323c56384c73ee53db97",
+      "before": {
+        "id": "b16-im-029",
+        "game": "imposter",
+        "prompt": "Ночное заведение для взрослых",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Лаунж-бар",
+          "Ночной ресторан"
+        ]
+      },
+      "after": {
+        "id": "b16-im-029",
+        "game": "imposter",
+        "prompt": "Интимное общение ночью",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Ночной секстинг",
+          "Ночной секс по телефону"
+        ]
+      }
+    }
+  ],
+  "heldFinalIDs": [
+    "ordinary:alias:memes:3bd6fb7eb2bdf409ca91",
+    "caption:caption-photo-v21-b4-santa:holiday",
+    "ordinary:charades:spicy:4ccb48fdcb896060aeba",
+    "constructor:b09-ch-029",
+    "constructor:b04-ch-021",
+    "ordinary:dare:memes:47e89ea636699adc4793",
+    "constructor:b17-fi-036",
+    "ordinary:flag:memes:375b5260f0e6039a13ff",
+    "constructor:b10-id-024",
+    "ordinary:lie:memes:96446d5451eb85fd9f51",
+    "constructor:b18-li-026",
+    "ordinary:never:memes:43dd2583c42d35d09887",
+    "ordinary:phone:spicy:1142f5326882f3ff0270",
+    "ordinary:phone:memes:7ab5cdb3decca7a5c1d6",
+    "constructor:b12-ph-026",
+    "ordinary:ranking:memes:a1d4ea7c6792f76af87d",
+    "ordinary:spy:memes:160dd679ee6c400b6fbc",
+    "constructor:b06-sp-015",
+    "ordinary:sync:memes:4b82c68d20b35dfb08cd",
+    "ordinary:truth:memes:5bd2dbc6e886fff1b47d"
+  ],
+  "scope": "local ctor only; accepted ordinary/quiz excluded here, preserved source proof"
+}

@@ -23,7 +23,7 @@ export default function HubTv({initial,transport=requestHub,onExit}:{initial?:Tv
  useEffect(()=>{const onHash=()=>{if(!location.hash.startsWith("#tv="))return;const next=readTvPair();replacePair(next,next?"":"Нужна действительная секретная ссылка от ведущего.");};window.addEventListener("hashchange",onHash);onHash();return()=>window.removeEventListener("hashchange",onHash);},[]);
  useEffect(()=>{if(!pair)return;let off=false,timer=0,controller:AbortController|undefined;const scope=generation.current,active=()=>!off&&scope===generation.current;
   const tick=async()=>{if(!active())return;controller=new AbortController();const timeout=window.setTimeout(()=>controller?.abort(),8000);
-   try{const r=await transport("tvState",{code:pair.code,token:pair.token,captionProtocol:1,captionVisualProtocol:1,captionRevision:6,phoneProtocol:1,lieProtocol:1,svoyakCatalog:48},controller.signal);if(!active())return;
+   try{const r=await transport("tvState",{code:pair.code,token:pair.token,captionProtocol:1,captionVisualProtocol:1,captionRevision:6,phoneProtocol:1,lieProtocol:1,svoyakCatalog:49},controller.signal);if(!active())return;
     if(r.room){setRoom(old=>!old||r.room!.rev>=old.rev?r.room!:old);offset.current=r.room.now-Date.now();setNow(Date.now()+offset.current);setNotice("");}
     else if(r.code==="NOT_FOUND"){clearTvPair();replacePair(undefined,"Ссылка истекла или ведущий отключил ТВ.");off=true;}
     else setNotice("Связь прервалась. Повторяем подключение.");

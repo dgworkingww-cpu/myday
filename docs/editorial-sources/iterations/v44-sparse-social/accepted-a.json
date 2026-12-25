@@ -1,0 +1,1230 @@
+[
+  {
+    "inventoryId": "constructor:v44-a-phone-love-01",
+    "id": "constructor:v44-a-phone-love-01",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Влюблённые пытаются поцеловаться в мотоциклетных шлемах.",
+    "payloadProposal": {
+      "id": "v44-a-phone-love-01",
+      "game": "phone",
+      "prompt": "Влюблённые пытаются поцеловаться в мотоциклетных шлемах.",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "5cffb99f29e9c20922527187209812ae2ffd86c53b237e91ef4c73a23a03f516",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Two objects, unmistakable romantic intention and physical comic obstacle.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.46938775510204084,
+        "constructor:b12-ph-008",
+        "Четыре друга пытаются укрыться одним зонтом."
+      ],
+      [
+        0.45544554455445546,
+        "ordinary:phone:smart:b9af263ff360ec69c5c7",
+        "Человек пытается оплатить кофе отпечатком носа."
+      ],
+      [
+        0.4489795918367347,
+        "constructor:b12-ph-006",
+        "Человек пытается оплатить хлеб мешком монет."
+      ],
+      [
+        0.43010752688172044,
+        "constructor:b12-ph-040",
+        "Влюблённый превращает салфетку в букет."
+      ],
+      [
+        0.4117647058823529,
+        "ordinary:phone:holiday:fe092e245212043e4df9",
+        "Два пельменя танцуют вокруг ёлки в холодильнике."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Препятствие поцелую видно в одном кадре — два шлема. Уникально относительно пары под зонтом и одеяла, хорошо передаётся по цепочке.",
+    "baselineExactIDs": [
+      "b02-ph-002",
+      "b17-ph-012"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-phone-love-02",
+    "id": "constructor:v44-a-phone-love-02",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Парень дарит девушке сердце из картошки фри, а чайка уносит половину.",
+    "payloadProposal": {
+      "id": "v44-a-phone-love-02",
+      "game": "phone",
+      "prompt": "Парень дарит девушке сердце из картошки фри, а чайка уносит половину.",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "f5fdde5fda1f6ff0170409ad7611f581e4814d8d6de86e2db4267744e6cdd940",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Short visual romantic scene with clear absurd twist.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.448,
+        "constructor:b10-ph-025",
+        "Парень выхватывает у девушки телефон с сердечком на экране."
+      ],
+      [
+        0.44,
+        "constructor:b12-ph-029",
+        "Романтик держит сердце из макарон."
+      ],
+      [
+        0.43902439024390244,
+        "constructor:b10-ph-029",
+        "Парень в трусах дарит девушке букет, прикрываясь подушкой."
+      ],
+      [
+        0.41818181818181815,
+        "constructor:b17-ph-024",
+        "На свидании парень дарит букет из дуршлагов."
+      ],
+      [
+        0.4,
+        "constructor:b12-ph-032",
+        "Принтер выдаёт лист с сердцем и адресом доставки."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Сердце из картошки и чайка меняют обычный романтический жест в зримо абсурдный. Сравнение с сердцем из макарон: именно неожиданная птица и половина сердца — отдельная визуальная развязка.",
+    "baselineExactIDs": [
+      "b02-ph-002",
+      "b17-ph-012"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-dare-betrayal-01",
+    "id": "constructor:v44-a-dare-betrayal-01",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "betrayal"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сыграй царя, который продал своего рыцаря врагам за бесплатную шаурму.",
+    "payloadProposal": {
+      "id": "v44-a-dare-betrayal-01",
+      "game": "dare",
+      "prompt": "Сыграй царя, который продал своего рыцаря врагам за бесплатную шаурму.",
+      "topics": [
+        "betrayal"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "d84cff486f1a25d59b06e6bc38e8c2a7c877475d732380a46de34aa7f4817b39",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Fictional theatrical betrayal, no actual friend targeted; 15-second monologue.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4827586206896552,
+        "constructor:b18-da-001",
+        "Сыграй начальника, который объявляет об отмене совещания из-за поломки чайника."
+      ],
+      [
+        0.48226950354609927,
+        "constructor:b09-da-025",
+        "Сыграй ухажёра, который на свидании продаёт «пакет доверия» за интимное фото."
+      ],
+      [
+        0.48,
+        "constructor:b03-da-014",
+        "Сыграй пару, которая делит счёт за худшее свидание в жизни."
+      ],
+      [
+        0.47540983606557374,
+        "ordinary:dare:party:7b36a22487aaa8324567",
+        "Сыграй лицо человека, который понял, что камера включена."
+      ],
+      [
+        0.46808510638297873,
+        "constructor:b04-da-007",
+        "Разыграй призрака, которого выгнали из квартиры за неоплаченную коммуналку."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Ясная вымышленная измена царя своему человеку за ничтожную награду, которую легко разыграть. Никаких реальных угроз или требуемых предметов. «Бесплатную» можно счесть частью абсурда, а не инструкцией.",
+    "baselineExactIDs": [
+      "b07-da-013"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-dare-betrayal-02",
+    "id": "constructor:v44-a-dare-betrayal-02",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "betrayal"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сыграй капитана, который сдал врагу карту сокровищ и уверяет команду, что так и было задумано.",
+    "payloadProposal": {
+      "id": "v44-a-dare-betrayal-02",
+      "game": "dare",
+      "prompt": "Сыграй капитана, который сдал врагу карту сокровищ и уверяет команду, что так и было задумано.",
+      "topics": [
+        "betrayal"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "8ff34fd272716a747c1791eb28c193219c788543c0795acb7fc71bbdf68c635e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Fictional betrayal with comic denial, no actual friend targeted.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4666666666666667,
+        "constructor:b04-da-022",
+        "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака."
+      ],
+      [
+        0.45517241379310347,
+        "ordinary:dare:party:766d31b2f3265a65b83b",
+        "Сыграй человека, который перепутал чужое такси со своим."
+      ],
+      [
+        0.45454545454545453,
+        "constructor:b07-da-023",
+        "Сыграй продавца, который обвиняет тупую фрукту в том, что она не созрела раньше пятницы."
+      ],
+      [
+        0.4473684210526316,
+        "ordinary:dare:memes:60e28b730a4d2a789de8",
+        "Сыграй абсолютный минус ауры: входишь уверенно, а дверь закрыта."
+      ],
+      [
+        0.4393063583815029,
+        "constructor:b09-da-020",
+        "Сыграй ревнивца, который требует у сексолога справку, что флирта с партнёром не было."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Сценарий капитана с отданной картой и оправданием даёт самостоятельную импровизацию, отличается от царя моральной реакцией, а не только предметом.",
+    "baselineExactIDs": [
+      "b07-da-013"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-dare-jealousy-01",
+    "id": "constructor:v44-a-dare-jealousy-01",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сыграй человека, который ревнует парня к его любимой игре. Устрой дуэль с геймпадом.",
+    "payloadProposal": {
+      "id": "v44-a-dare-jealousy-01",
+      "game": "dare",
+      "prompt": "Сыграй человека, который ревнует парня к его любимой игре. Устрой дуэль с геймпадом.",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "65c5da0e633c8352e25b786c05d61cd0d4c94582ced550468f3e1774b1b132b6",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Solo fictional jealousy towards inanimate rival; imaginary duel with no contact.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5074626865671642,
+        "ordinary:dare:party:8b88fa27076369b6c228",
+        "Сыграй человека, который красиво пришёл, но забыл зачем."
+      ],
+      [
+        0.5060240963855421,
+        "constructor:b09-da-024",
+        "Сыграй человека, который пытается соблазнительно заигрывать с автоматом выдачи талонов."
+      ],
+      [
+        0.5037037037037037,
+        "ordinary:dare:party:7b36a22487aaa8324567",
+        "Сыграй лицо человека, который понял, что камера включена."
+      ],
+      [
+        0.5037037037037037,
+        "ordinary:dare:party:766d31b2f3265a65b83b",
+        "Сыграй человека, который перепутал чужое такси со своим."
+      ],
+      [
+        0.4968152866242038,
+        "constructor:v43-c-dare-secrets-02",
+        "Сыграй человека, который скрывает, что сам купил себе подарок от Тайного Санты."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Существующие диван и плюшевый медведь — ревность к предметам, но здесь новая физическая комедийная дуэль с геймпадом, которую можно сделать воображаемо без контакта.",
+    "baselineExactIDs": [
+      "b07-da-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-dare-redflags-02",
+    "id": "constructor:v44-a-dare-redflags-02",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Изобрази свидание с человеком, который назначает штраф за каждую минуту опоздания.",
+    "payloadProposal": {
+      "id": "v44-a-dare-redflags-02",
+      "game": "dare",
+      "prompt": "Изобрази свидание с человеком, который назначает штраф за каждую минуту опоздания.",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "f821b4fe68c9817e1779ea864aaeaa062eec92fa1dfd8cac352562a6a5c20dbb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Clear controlling behavior, performable as fictional dialogue.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5359477124183006,
+        "constructor:t15-dare-002",
+        "Изобрази пять секунд человека, который помахал незнакомцу и осознал ошибку."
+      ],
+      [
+        0.5138888888888888,
+        "ordinary:dare:spicy:cc9bdb365fde6f623fab",
+        "Изобрази человека, который проснулся у краша и не знает, куда идти."
+      ],
+      [
+        0.5,
+        "ordinary:dare:party:97f0580d1c345fe135d4",
+        "Изобрази человека, которому автозамена разрушила тост."
+      ],
+      [
+        0.49624060150375937,
+        "constructor:b07-da-016",
+        "Изобрази кота, который ревнует хозяина к новой коробке."
+      ],
+      [
+        0.4880952380952381,
+        "ordinary:dare:holiday:fba3106f6dfc3df9b3fe",
+        "Изобрази новогоднее обращение человека, который случайно съел все роллы до прихода гостей."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная комическая токсичность, можно исполнить одному в роли контролирующего персонажа; речь только о вымышленном штрафе.",
+    "baselineExactIDs": [
+      "b07-da-019",
+      "b09-da-013"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-who-cheating-02",
+    "id": "constructor:v44-a-who-cheating-02",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "cheating"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас в комедии про изменщика сыграет друга, который сдаст его за бесплатный билет на концерт?",
+    "payloadProposal": {
+      "id": "v44-a-who-cheating-02",
+      "game": "who",
+      "prompt": "Кто из нас в комедии про изменщика сыграет друга, который сдаст его за бесплатный билет на концерт?",
+      "topics": [
+        "cheating"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "d17b5518d6780aa5c5ffcb270b5d5834814b862aae1b6e95077d7cbaa5eb9216",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Fictional accomplice incentives, distinctive voting scene.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5363128491620112,
+        "constructor:b05-wh-025",
+        "Кто из нас снимет пародию на изменщика, который забыл убрать второй букет из машины?"
+      ],
+      [
+        0.5172413793103449,
+        "constructor:v44-a-who-cheating-01",
+        "Кто из нас в сериале про измену первым перепутает, у кого оставил зубную щётку?"
+      ],
+      [
+        0.49696969696969695,
+        "constructor:b07-wh-005",
+        "Кто из нас возьмёт самый дорогой пакет ради бесплатного стакана воды?"
+      ],
+      [
+        0.49079754601226994,
+        "constructor:b04-wh-013",
+        "Кто из нас придумает подкат, от которого даже автозамена покраснеет?"
+      ],
+      [
+        0.48484848484848486,
+        "constructor:b07-wh-030",
+        "Кто из нас приревнует к порноактёру, которого партнёр назвал красивым?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Новый смешной мотив друга-свидетеля в вымышленной комедии, не утверждение о реальной неверности игрока; конкретная цена предательства. Не повторяет «двойной букет» и путаницу имён.",
+    "baselineExactIDs": [
+      "b07-wh-018"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-lie-students-01",
+    "id": "constructor:v44-a-lie-students-01",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Два реально смешных случая на защите работы и один выдуманный.",
+    "payloadProposal": {
+      "id": "v44-a-lie-students-01",
+      "game": "lie",
+      "prompt": "Два реально смешных случая на защите работы и один выдуманный.",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "76fb0719063f68f01af90eebc9186df73437d830c073db190cc97e78a747261d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Explicit two truthful and one fake, participants choose harmless scope.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.688,
+        "constructor:b06-li-003",
+        "Расскажи два реальных странных случая в дороге и один выдуманный."
+      ],
+      [
+        0.6792452830188679,
+        "constructor:v40-sparse-lie-parties-01",
+        "Два реальных странных тоста и один выдуманный."
+      ],
+      [
+        0.6349206349206349,
+        "constructor:b09-li-038",
+        "Два смешных красных флага, над которыми ты шутил, и один выдуманный."
+      ],
+      [
+        0.6341463414634146,
+        "ordinary:lie:smart:4150c20835e84a97aa57",
+        "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+      ],
+      [
+        0.631578947368421,
+        "constructor:b09-li-039",
+        "Два реальных пошлых подарка на тусовку и один выдумай."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Конкретная студенческая ситуация. Две правдивые и одна выдуманная история явно указаны; доступны любые защиты работ, не обязательно одна. Не требует имён.",
+    "baselineExactIDs": [
+      "b06-li-004",
+      "b09-li-004",
+      "b18-li-003"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-lie-students-02",
+    "id": "constructor:v44-a-lie-students-02",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Два прозвища преподавателей, которые ты реально слышал, и одно придумай.",
+    "payloadProposal": {
+      "id": "v44-a-lie-students-02",
+      "game": "lie",
+      "prompt": "Два прозвища преподавателей, которые ты реально слышал, и одно придумай.",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "d3f1c97b495b887e6a5333bad3b502f6a851c1bed465834496d43614a0e4707e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Two genuine nicknames heard and one invented; no real names or identification.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7285714285714285,
+        "constructor:b18-li-033",
+        "Две пошлые реплики, которые ты реально слышал на тусовке, и одну придумай."
+      ],
+      [
+        0.6825396825396826,
+        "constructor:t15-lie-006",
+        "Два кринжовых подката, которые ты слышал, и один выдуманный."
+      ],
+      [
+        0.6712328767123288,
+        "constructor:b18-li-002",
+        "Два странных предмета, которые ты реально видел в багажнике, и один придуманный."
+      ],
+      [
+        0.6423357664233577,
+        "ordinary:lie:holiday:885ac348f187598514c3",
+        "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+      ],
+      [
+        0.6323529411764706,
+        "constructor:b18-li-006",
+        "Два нелепых заголовка постов, которые ты встречал, и один придуманный."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Хорошие персональные короткие правды и ложь, игрок выбирает безобидные прозвища сам; не требует реальных имён или персональных данных.",
+    "baselineExactIDs": [
+      "b06-li-004",
+      "b09-li-004",
+      "b18-li-003"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-five-redflags-02",
+    "id": "constructor:v44-a-five-redflags-02",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Три причины, которыми токсичный партнёр оправдывает слежку.",
+    "payloadProposal": {
+      "id": "v44-a-five-redflags-02",
+      "game": "five",
+      "prompt": "Три причины, которыми токсичный партнёр оправдывает слежку.",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "411c48a0e81cb91644b6eba2f489fbd9cd35d2768cd8ba81d2877e85ea649610",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Short timed prompt, fictional critique; no enactment or tracking instructions.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6,
+        "constructor:v42-c-five-secrets-01",
+        "Назови три фразы, которыми спалившийся сплетник оправдывает себя."
+      ],
+      [
+        0.6,
+        "constructor:v42-c-five-secrets-01",
+        "Назови три фразы, которыми спалившийся сплетник оправдывает себя."
+      ],
+      [
+        0.5210084033613446,
+        "constructor:b03-fi-005",
+        "Назови три приятные вещи, которые партнёр сделает, пока ты спишь."
+      ],
+      [
+        0.49572649572649574,
+        "constructor:b08-fi-002",
+        "Назови три причины, почему на паре ты внезапно забыл своё имя."
+      ],
+      [
+        0.48936170212765956,
+        "ordinary:five:party:658eb0cbc9e2a4aba45f",
+        "Три причины выйти из такси на полпути."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Пять секунд: типовые оправдания «я переживаю», «у нас нет секретов», «ты сам виноват» — быстро и по теме. Фиктивная критика слежки, не советы осуществлять её.",
+    "baselineExactIDs": [
+      "b02-fi-002"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-five-donottell-01",
+    "id": "constructor:v44-a-five-donottell-01",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "adult",
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Три идиотские отговорки, если кто-то заметил коробку презервативов на кухне.",
+    "payloadProposal": {
+      "id": "v44-a-five-donottell-01",
+      "game": "five",
+      "prompt": "Три идиотские отговорки, если кто-то заметил коробку презервативов на кухне.",
+      "topics": [
+        "adult",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "8ca1f213f68e04612a780669cc63851ec11c37ec61d234af63079105e84a7627",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 2
+    },
+    "reason": "Adult voluntary fictional secret, instant harmless punchline, no disclosure.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4507042253521127,
+        "constructor:b19-fi-011",
+        "Три детские игрушки, которые взрослый тайком выпросил бы на Новый год."
+      ],
+      [
+        0.42016806722689076,
+        "ordinary:five:holiday:c42b0a7ef128f26b7f79",
+        "Три причины, почему тебя выгнали с корпоратива."
+      ],
+      [
+        0.41935483870967744,
+        "ordinary:five:holiday:b05fc5c0c93f6b24eade",
+        "Три персонажа, которых не позовёшь вести корпоратив"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b17-fi-018",
+        "Назови три клички для автомобиля, который постоянно глохнет."
+      ],
+      [
+        0.4065040650406504,
+        "constructor:b17-fi-001",
+        "Назови три вещи, которыми прикрывают сон на работе."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.2,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Оригинальная безличная 18+ ситуация скрытого интимного предмета; три нелепые отговорки легко придумать, без раскрытия собственных секретов. Adult + doNotTell, intensity5.",
+    "baselineExactIDs": [
+      "b03-fi-019",
+      "b08-fi-016",
+      "b19-fi-026"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-five-donottell-02",
+    "id": "constructor:v44-a-five-donottell-02",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "adult",
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Три фразы про секс, которые страшно произнести в лифте при соседях.",
+    "payloadProposal": {
+      "id": "v44-a-five-donottell-02",
+      "game": "five",
+      "prompt": "Три фразы про секс, которые страшно произнести в лифте при соседях.",
+      "topics": [
+        "adult",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "9afb3841096d7cff8b46bc4565132927ed6d85650949da857ef966f73bdb942a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 2
+    },
+    "reason": "Adult knowingly awkward public setting, explicit sexual topic but no graphic demand.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6491228070175439,
+        "ordinary:five:party:c2174eecef57381b02b1",
+        "Три вещи, с которыми стыдно зайти в лифт к соседям."
+      ],
+      [
+        0.5467625899280576,
+        "constructor:b08-fi-019",
+        "Три фразы, которые звучат как подкат, но произносит продавец стройматериалов."
+      ],
+      [
+        0.5357142857142857,
+        "ordinary:five:spicy:ed4e7f805d3a72747be0",
+        "Три вещи, которые страшно увидеть в чужой ванной"
+      ],
+      [
+        0.532258064516129,
+        "constructor:t15-five-006",
+        "Назови три сообщения, которые страшно отправить не в тот чат."
+      ],
+      [
+        0.5299145299145299,
+        "ordinary:five:holiday:657219dd5d7b4fdfdae9",
+        "Три подарка, которые лучше не открывать при родителях"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Отличается от старого списка вещей в лифте: здесь именно словесная взрослая неловкость, не требует говорить соседям или раскрывать реальные признания; уместно в добровольном adult+doNotTell5.",
+    "baselineExactIDs": [
+      "b03-fi-019",
+      "b08-fi-016",
+      "b19-fi-026"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  },
+  {
+    "inventoryId": "constructor:v44-a-story-adultcheating-01",
+    "id": "constructor:v44-a-story-adultcheating-01",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Герой оформил любовнику подарок, а электронный чек пришёл партнёру. Как он выкрутится?",
+    "payloadProposal": {
+      "id": "v44-a-story-adultcheating-01",
+      "game": "story",
+      "prompt": "Герой оформил любовнику подарок, а электронный чек пришёл партнёру. Как он выкрутится?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "943678602118c7af7ea1f6e778c8a168cad04908d45cffda025f70fe6fb3b121",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 3,
+      "5": 0
+    },
+    "reason": "Fictional adult affair scene, open creative ending, no instruction to conceal real infidelity.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4578313253012048,
+        "constructor:v42-b-story-secondhand-01",
+        "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?"
+      ],
+      [
+        0.4578313253012048,
+        "constructor:v42-b-story-secondhand-01",
+        "Герой вышел за призом на сцену, но оказалось, что вызвали его тёзку. Как он выкрутится?"
+      ],
+      [
+        0.4105960264900662,
+        "constructor:v42-b-story-donottell-03",
+        "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?"
+      ],
+      [
+        0.4105960264900662,
+        "constructor:v42-b-story-donottell-03",
+        "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?"
+      ],
+      [
+        0.4105960264900662,
+        "constructor:v42-b-story-donottell-03",
+        "На собеседовании сработал будильник «секс-шоп». Как кандидат выкрутится?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Случайный электронный чек — конкретный современный провал, открывает множество смешных продолжений. Никакой реальной переписки, действий или раскрытия тайн. Adult+adultCheating4.",
+    "baselineExactIDs": [
+      "b12-st-027",
+      "b16-st-025",
+      "b18-st-025"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true
+  }
+]

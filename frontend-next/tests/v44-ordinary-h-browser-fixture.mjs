@@ -1,0 +1,12 @@
+import {ordinaryChangesV44} from '../src/games/editorial-ordinary-v44.ts';
+import {trendingDeck,wrongGroups} from '../src/games/trending-data.ts';
+import {moodPrompts} from '../src/games/party-data.ts';
+import {newPartyDeck} from '../src/games/new-party-data.ts';
+import {normalizeQuickHistory,quickCardId} from '../src/games/quick-deck-history.ts';
+const out=[];
+for(const x of ordinaryChangesV44){
+ const deck=x.game==='wrong'?trendingDeck(wrongGroups,x.mood,()=>.99999):['ranking','auction'].includes(x.game)?newPartyDeck(x.game,x.mood):moodPrompts(x.game,x.mood);
+ const prompt=v=>x.game==='wrong'?v[0]:x.game==='alias'?v.word:v,target=prompt(x.afterPayload),old=prompt(x.beforePayload);const others=deck.filter(v=>prompt(v)!==target).slice(0,2).map(prompt);const history=normalizeQuickHistory(deck.filter(v=>prompt(v)!==target).map(prompt).concat(old));
+ out.push({game:x.game,mood:x.mood,adult:x.adult,target,old,history,oldKey:normalizeQuickHistory([old])[0],newKey:normalizeQuickHistory([target])[0],word:x.game==='wrong'?x.afterPayload[1]:undefined,forbidden:x.game==='alias'?x.afterPayload.forbidden:undefined,ratings:Object.fromEntries(deck.filter(v=>![target,...others].includes(prompt(v))).map(v=>[quickCardId(prompt(v)),'repeat']))});
+}
+console.log(JSON.stringify(out));
