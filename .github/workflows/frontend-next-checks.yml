@@ -42,11 +42,17 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-webkit-v1
+      - name: Install Playwright test runner
+        timeout-minutes: 5
+        run: npm install --no-save playwright
       - name: Install Playwright browsers
-        run: |
-          npm install --no-save playwright
-          npx playwright install chromium webkit
-          npx playwright install-deps webkit
+        timeout-minutes: 8
+        run: npx playwright install chromium webkit
+      - name: Install WebKit operating system dependencies
+        timeout-minutes: 8
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: npx playwright install-deps webkit
       - name: Run Telegram profile and mobile layout smoke test
         run: |
           node tests/ui-smoke.cjs
