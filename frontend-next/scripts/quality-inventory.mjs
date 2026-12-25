@@ -3,7 +3,7 @@
  * This only records deterministic structural flags and unreviewed editorial status.
  * No subjective scores are generated, no user/session/answer data are read. */
 import {createHash} from 'node:crypto';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
 import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
@@ -11,6 +11,7 @@ import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/
 import {newPartyMeta,newPartyDeck} from '../src/games/new-party-data.ts';
 import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {localCaptionPool,localCaptionMoods} from '../src/games/caption-meme-integrity.ts';
+import {SPY_PHOTOS} from '../src/games/spy-photo-deck.ts';
 const moods=['party','memes','smart','spicy','holiday'];
 const groups={};
 for(const g of ['truth','dare','never','lie','who','five','charades','alias'])groups[g]=m=>moodPrompts(g,m);
@@ -24,6 +25,15 @@ const questionText=(g,c)=>g==='alias'?c.word:g==='sync'?c.prompt:g==='imposter'?
 const rows=[];
 const add=(r)=>{
  const flags=[];
+ // Read-aloud review LEADS, not automatic quality or runtime exclusion. A
+ // social prompt is meant to be understood on first hearing; more detail in
+ // story/court can be useful. Quiz tier affects answer, not sentence complexity.
+ const words=String(r.prompt??'').trim().split(/\s+/).filter(Boolean).length;
+ const caps={truth:90,dare:90,never:90,who:90,lie:90,flag:90,sync:85,phone:90,caption:85,ranking:95,auction:85,wrong:80,five:80,story:120,court:110};
+ const cap=r.scope==='quiz'?(r.tier<=2?90:115):caps[r.game];
+ if(cap!==undefined&&String(r.prompt).length>cap)flags.push('REVIEW_READALOUD_LENGTH');
+ if(r.game==='charades'&&words>3)flags.push('REVIEW_SHORT_MIME');
+ if(String(r.prompt).split('?').length>2)flags.push('REVIEW_MULTIPLE_QUESTIONS');
  if(!norm(r.prompt))flags.push('EMPTY_PROMPT');
  if(r.game==='charades'&&String(r.prompt).trim().split(/\s+/).length>4)flags.push('REVIEW_MIME_LENGTH');
  if(['five','wrong'].includes(r.game)&&String(r.prompt).length>140)flags.push('REVIEW_TIMED_LENGTH');
@@ -55,4 +65,10 @@ for(const [theme,cards] of Object.entries(pool))for(const {tier,q} of cards){
 const ids=new Set(rows.map(r=>r.id));if(ids.size!==rows.length)throw Error('duplicate audit identity');
 const count=(f)=>Object.fromEntries([...new Set(rows.map(f))].map(k=>[k,rows.filter(r=>f(r)===k).length]));
 const ignoredCaption={ordinary:moods.reduce((n,m)=>n+newPartyDeck('caption',m).length,0),constructor:(await topicCatalog.load('caption')).length,reason:'Inactive local text archive: current playable Meme-battle uses visual Caption pool'};
-console.log(JSON.stringify({version,method:'Actual non-Mix selectors + actual lazy game constructor + actual local caption selectors (verified originals and separate creative reactions) + current quiz catalog with explicit archived themes marked. Each row is an audit unit; not a claim of unique simultaneous questions. Mechanical flags are review leads only.',summary:{auditRows:rows.length,active:rows.filter(r=>r.availability==='active').length,byScope:count(r=>r.scope),byGame:count(r=>r.game),byAvailability:count(r=>r.availability),ignoredCaption,unreviewed:rows.length},rows},null,2));
+const roleMediaModes={spyPhotoLocations:{scope:'optional-local-visual-role-mode',classification:'real location photography; not a viral meme category; counted separately from question rows',sceneCount:SPY_PHOTOS.length,roleCount:SPY_PHOTOS.reduce((n,x)=>n+x.roles.length,0),cueCount:SPY_PHOTOS.reduce((n,x)=>n+x.cues.length,0),scenes:SPY_PHOTOS.map(x=>{
+ const f=new URL('../public/tusnya/spy-locations/'+x.file,import.meta.url),b=readFileSync(f);
+ const sha256=createHash('sha256').update(b).digest('hex');
+ if(sha256!==x.sha256)throw Error('Spy source hash mismatch '+x.id);
+ return{id:x.id,label:x.label,file:'tusnya/spy-locations/'+x.file,source:x.source,license:x.license,author:x.author,date:x.date,sha256,roleCount:x.roles.length,cueCount:x.cues.length,sourceStatus:'independently rights/visual reviewed',editorialStatus:'mechanic-reviewed; not counted in seven-axis question coverage'};
+ })}};
+console.log(JSON.stringify({version,roleMediaModes,method:'Actual non-Mix selectors + actual lazy game constructor + actual local caption selectors (verified originals and separate creative reactions) + current quiz catalog with explicit archived themes marked. Each row is an audit unit; not a claim of unique simultaneous questions. Mechanical flags are review leads only.',summary:{auditRows:rows.length,active:rows.filter(r=>r.availability==='active').length,byScope:count(r=>r.scope),byGame:count(r=>r.game),byAvailability:count(r=>r.availability),readabilityLeadsByGame:Object.fromEntries([...new Set(rows.map(r=>r.game))].map(g=>[g,rows.filter(r=>r.game===g&&r.availability==='active'&&r.mechanicalFlags.some(f=>['REVIEW_READALOUD_LENGTH','REVIEW_SHORT_MIME','REVIEW_MULTIPLE_QUESTIONS'].includes(f))).length])),ignoredCaption,unreviewed:rows.length},rows},null,2));

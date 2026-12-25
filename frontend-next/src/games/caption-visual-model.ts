@@ -11,14 +11,16 @@ export const captionMoods:readonly {id:CaptionMood;label:string;desc:string}[]=[
 ];
 export const captionTags:readonly {id:CaptionTag;label:string}[]=[{id:"animals",label:"Животные"},{id:"absurd",label:"Абсурд"},{id:"tech",label:"Техника"},{id:"food",label:"Еда"},{id:"holiday",label:"Праздники"}];
 export type CaptionRound={scene:CaptionScene;prompt:string};
+// Independent V50 exact replacement: only the smart prompt; same photo and metadata.
+export function captionSceneV5(scene:CaptionScene):CaptionScene {return scene.id==="caption-photo-v21-mayonnaise"&&scene.prompts.smart==="Напиши презентацию продукта одной короткой фразой, не объясняя состав."?{...scene,prompts:{...scene.prompts,smart:"Два эксперта изучают этот аппарат. Придумай сенсационный заголовок их открытия."}}:scene;}
 const safePrompts=(scene:CaptionScene)=>[scene.prompts.party,scene.prompts.memes,scene.prompts.smart].filter((p):p is string=>Boolean(p));
 function promptFor(scene:CaptionScene,mood:CaptionMood,index:number):string|undefined{
  if(mood!=="mix")return scene.prompts[mood];
  const candidates=safePrompts(scene);return candidates[index%candidates.length];
 }
-export function captionPool(mood:CaptionMood,tags:readonly CaptionTag[]=[],revision:2|3|4=3):CaptionRound[]{return [...reviewV26Visual(captionScenes),...(revision===3||revision===4?captionScenesV26Extra:[])].filter(scene=>revision!==4||scene.id!=="caption-photo-v21-punch"&&scene.file!=="media/v16/m-496f9e9cd5413a.webp"&&scene.sha256!=="c551f5f991cfad6d3d7f00c8b90c568420f3e8ab98c9c6a56949ee43f06613c9").flatMap((scene,index)=>{const prompt=promptFor(scene,mood,index);return prompt&&(!tags.length||tags.includes(scene.tag))?[{scene,prompt}]:[]});}
+export function captionPool(mood:CaptionMood,tags:readonly CaptionTag[]=[],revision:2|3|4|5=3):CaptionRound[]{return [...reviewV26Visual(captionScenes),...(revision===3||revision===4||revision===5?captionScenesV26Extra:[])].filter(scene=>revision!==4&&revision!==5||scene.id!=="caption-photo-v21-punch"&&scene.file!=="media/v16/m-496f9e9cd5413a.webp"&&scene.sha256!=="c551f5f991cfad6d3d7f00c8b90c568420f3e8ab98c9c6a56949ee43f06613c9").flatMap((raw,index)=>{const scene=revision===5?captionSceneV5(raw):raw;const prompt=promptFor(scene,mood,index);return prompt&&(!tags.length||tags.includes(scene.tag))?[{scene,prompt}]:[]});}
 export function captionCount(mood:CaptionMood,tags:readonly CaptionTag[],seen:readonly string[],repeat:boolean){const all=captionPool(mood,tags);const fresh=all.filter(r=>!seen.includes(r.scene.id));return {total:all.length,fresh:fresh.length,available:repeat?all.length:fresh.length};}
 function shuffle<T>(input:readonly T[],rng:()=>number){const a=[...input];for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(rng()*(i+1)));[a[i],a[j]]=[a[j],a[i]];}return a;}
-export function drawCaptionRounds(mood:CaptionMood,tags:readonly CaptionTag[],seen:readonly string[],rounds:number,repeat:boolean,rng=Math.random,revision:2|3|4=3):CaptionRound[]{
+export function drawCaptionRounds(mood:CaptionMood,tags:readonly CaptionTag[],seen:readonly string[],rounds:number,repeat:boolean,rng=Math.random,revision:2|3|4|5=3):CaptionRound[]{
  const all=captionPool(mood,tags,revision),known=new Set(seen),fresh=shuffle(all.filter(r=>!known.has(r.scene.id)),rng);const old=repeat?shuffle(all.filter(r=>known.has(r.scene.id)),rng):[];const available=[...fresh,...old];if(!Number.isInteger(rounds)||rounds<=0||available.length<rounds)return [];const selected=available.slice(0,rounds);return mood==="mix"?selected.map(({scene})=>{const options=safePrompts(scene);return {scene,prompt:options[Math.min(options.length-1,Math.floor(rng()*options.length))]};}):selected;
 }

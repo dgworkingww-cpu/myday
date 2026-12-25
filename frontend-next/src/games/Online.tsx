@@ -24,7 +24,7 @@ import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 export type OnlineState={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
- rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;
+ rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;mediaGate?:{key:string;ready:number;total:number;ownReady?:boolean};
  clue:null|{partyMod?:{title:string;description:string;targeted:boolean;spent:boolean};partyEffects?:{seat:number;delta:number}[];cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
  question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
@@ -42,7 +42,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?42:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?44:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -120,10 +120,18 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  useEffect(()=>{if(isTusnya()&&room&&room.phase!=="lobby"&&room.phase!=="closed"&&room.phase!=="end"&&markedLaunch.current!==room.code){markedLaunch.current=room.code;const c=room.rules?.context24??(room.rules?.pack==="dark"?"adult":room.rules?.pack==="stream"?"memes":room.rules?.pack==="classic"?"smart":room.rules?.topics?.includes("holiday")?"holiday":"party");markGameLaunched("svoyak",contextMood24(c));}},[room?.code,room?.phase]);
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
- // Hub transport uses the server-pinned catalog 24; standalone catalog 42 must not alter Hub sessions.
- const pilot=audible&&!hub?pilotMedia(room?.question):undefined;
+ // New Hub44 media uses the same opaque pilot with unanimous server acknowledgement. Prior pinned Hub rooms keep their former controls.
+ const hubMedia44=!!hub&&room?.rules?.catalog===44&&!!room.clue;
+ const pilot=audible&&(!hub||hubMedia44)?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
- const pilotGate=!pilot||pilotReady===voiceId;
+ const mediaGate=hubMedia44?room?.mediaGate:undefined;
+ const pilotGate=!pilot||pilotReady===voiceId||mediaGate?.ownReady===true;
+ const currentPilot=useRef<string|null>(null),attemptedAck=useRef<string|null>(null);
+ const pilotKey=pilot&&voiceId?voiceId+":"+pilot.file:null;currentPilot.current=pilotKey;
+ const acknowledgeMedia=()=>{if(mediaGate&&pilotGate&&!mediaGate.ownReady&&room?.clue&&!busy.current){attemptedAck.current=mediaGate.key;void act("media-ready",{cell:room.clue.cell,mediaKey:mediaGate.key,ready:true});}};
+ useEffect(()=>{if(mediaGate&&pilotGate&&!mediaGate.ownReady&&!pending&&attemptedAck.current!==mediaGate.key)acknowledgeMedia();},[mediaGate?.key,mediaGate?.ownReady,pilotGate,pending]);
+ const canOpenMedia=!mediaGate||mediaGate.ready===mediaGate.total;
+
  const voice=useQuestionVoice(voiceId,audible&&room?.question?(isTusnya()?tusnyaCluePrompt(room.question.prompt):room.question.prompt):null);
  const readSent=useRef<string|null>(null);
  useEffect(()=>{
@@ -236,7 +244,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
   }))}/>:<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
- const readStage=room.reading&&<div className="game-clue-media"><p className="game-note">{pilot?"Ведущий открывает общий отсчёт после готовности медиа. Если файл не загрузился, можно повторить или пропустить вопрос.":room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending||!pilotGate} onClick={()=>void act("read-done",turn?{cell:turn.cell}:{})}>{pilot||room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
+ const readStage=room.reading&&<div className="game-clue-media">{mediaGate&&<><p role="status">Медиа готово у {mediaGate.ready}/{mediaGate.total} игроков</p>{pilotGate&&!mediaGate.ownReady&&!pending&&attemptedAck.current===mediaGate.key&&<button type="button" className="game-ghost" onClick={acknowledgeMedia}>Повторить подтверждение</button>}</>}<p className="game-note">{pilot?"Ведущий открывает общий отсчёт после готовности медиа. Если файл не загрузился, можно повторить или пропустить вопрос.":room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending||!pilotGate||!canOpenMedia} onClick={()=>void act("read-done",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{})}>{pilot||room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
  const timer=!room.reading&&room.deadline>0?<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>
   :isTusnya()&&["buzz","answer","race","final"].includes(phase??"")?<span className="sv-clock-space" aria-hidden="true"/>:null;
  const closed=phase==="closed";
@@ -335,7 +343,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
    {q.media&&!pilot&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
-   {pilot&&audible&&<MultimediaClueV16 media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading} onAnswerReady={ready=>setPilotReady(ready?voiceId:null)} onPlaybackStart={voice.hush} allowSkip={room.host} onSkip={()=>void act("media-skip",turn?{cell:turn.cell}:{})}/> }
+   {pilot&&audible&&<MultimediaClueV16 key={hubMedia44?pilotKey??undefined:undefined} media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading||mediaGate?.ownReady===true} onAnswerReady={ready=>{if(!hubMedia44||currentPilot.current===pilotKey)setPilotReady(prev=>ready?voiceId:prev===voiceId?null:prev);}} onPlaybackStart={voice.hush} allowSkip={room.host&&(!hubMedia44||!!mediaGate&&!!room.reading)} onSkip={()=>{if(!hubMedia44||currentPilot.current===pilotKey)void act("media-skip",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{});}}/> }
    {readStage}
    {audible&&(!isTusnya()||room.reading||!(phase==="buzz"||phase==="answer"))&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">
@@ -360,7 +368,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    {audible&&isTusnya()&&!room.reading&&(phase==="buzz"||phase==="answer")&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {phase==="reveal"&&<><div className={"game-explanation sv-reveal-card"+(isTusnya()?" tusnya-feedback":"")} data-outcome={turn.outcome} data-tusnya-result={isTusnya()?turn.outcome==="right"?"right":turn.outcome==="missed"?"miss":undefined:undefined}>
      <span className={"sv-reveal-kicker"+(isTusnya()?" tusnya-feedback-label":"")}>{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<>{isTusnya()&&turn.outcome==="missed"?<><X size={15} aria-hidden="true"/>Ответ не засчитан</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</>}</span>
-     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{pilot&&q.credit&&<p className="game-note">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":turn&&["Из русской ленты: ноябрь–декабрь 2026","Декабрьская лента: от котов до абсурда","Какие штуки придумали к Новому году","Декабрь: мемы из игр и не только","Хочу на Тайного Санту: декабрьские странности","Декабрь: чем закончился мем?","Новый год: подарки и декор с приколом"].includes(room.themes[Math.floor(turn.cell/rowSize)])?"Источник факта":"Первичный источник"}</a>}</div>
+     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{pilot&&q.credit&&<p className="game-note">{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{q.reference==="https://www.justjared.com/2026/11/28/whitney-leavitt-reacts-after-viewers-spot-her-fake-texting-in-all-for-christmas/"?"Источник факта":turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":turn&&["Из русской ленты: ноябрь–декабрь 2026","Декабрьская лента: от котов до абсурда","Какие штуки придумали к Новому году","Декабрь: мемы из игр и не только","Хочу на Тайного Санту: декабрьские странности","Декабрь: чем закончился мем?","Новый год: подарки и декор с приколом"].includes(room.themes[Math.floor(turn.cell/rowSize)])?"Источник факта":"Первичный источник"}</a>}</div>
     {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale sv-final-wager" onSubmit={e=>{e.preventDefault();const amount=parseStake(wager,Math.max(me.points,0));if(amount!==null&&room.ownWager===null)void act("wager",{amount});}}>

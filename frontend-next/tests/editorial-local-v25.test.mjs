@@ -1,3 +1,4 @@
+import {reviewV54Local} from "../src/games/editorial-stock-v54-local.ts";
 import {reviewV31Topics} from "../src/games/editorial-topics-v31.ts";
 import {reviewV32Topics} from "../src/games/editorial-topics-v32.ts";
 import {reviewV33Topics} from "../src/games/editorial-topics-v33.ts";
@@ -18,7 +19,11 @@ import {reviewV44Topics} from "../src/games/editorial-topics-v44.ts";
 import {reviewV45Topics} from "../src/games/editorial-topics-v45.ts";
 import {reviewV46Topics} from "../src/games/editorial-topics-v46.ts";
 import {reviewV49Topics} from "../src/games/editorial-topics-v49.ts";
-const reviewThroughV39Topics=cards=>reviewV49Topics(reviewV46Topics(reviewV45Topics(reviewV44Topics(reviewV43Topics(reviewV42Topics(reviewV41Topics(reviewV40Topics(reviewV39Topics(reviewV38Topics(reviewV36bTopics(reviewV37bTopics(reviewV37Topics(reviewV36Topics(reviewV35bTopics(reviewV35Topics(reviewV34Topics(reviewV33Topics(reviewV32Topics(reviewV31Topics(cards))))))))))))))))))));
+import {reviewV50Topics} from "../src/games/editorial-topics-v50.ts";
+import {reviewV53Topics} from "../src/games/editorial-topics-v53.ts";
+import {reviewV54V55Topics} from "../src/games/editorial-topics-v54-v55.ts";
+import {reviewV56Topics} from "../src/games/editorial-topics-v56.ts";
+const reviewThroughV39Topics=cards=>reviewV56Topics(reviewV54V55Topics(reviewV53Topics(reviewV50Topics(reviewV49Topics(reviewV46Topics(reviewV45Topics(reviewV44Topics(reviewV43Topics(reviewV42Topics(reviewV41Topics(reviewV40Topics(reviewV39Topics(reviewV38Topics(reviewV36bTopics(reviewV37bTopics(reviewV37Topics(reviewV36Topics(reviewV35bTopics(reviewV35Topics(reviewV34Topics(reviewV33Topics(reviewV32Topics(reviewV31Topics(cards))))))))))))))))))))))));
 import {reviewV30Topics} from "../src/games/editorial-topics-v30.ts";
 import {reviewV29Topics} from "../src/games/editorial-topics-v29.ts";
 import {reviewV28Topics} from "../src/games/editorial-topics-v28.ts";
@@ -45,7 +50,7 @@ test('all 266 reviewed stock substitutions reach actual six-game mood selectors;
    const deck=actual(g,m);total+=deck.length;
    assert.equal(new Set(deck.map(norm)).size,deck.length,g+' '+m);
    const map=ORDINARY_EDITORIAL_V25[g][m]??{};
-   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewLatestStock(g,m,[fresh]);assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
+   for(const [old,fresh] of Object.entries(map)){const [effective]=reviewV54Local(g,m,reviewLatestStock(g,m,[fresh]));assert.ok(deck.includes(effective),g+' '+m+' '+effective);assert.ok(!deck.includes(old),g+' obsolete '+old);count++;}
   }
   const ordinary=actual(g,'mix');
   assert.ok(actual(g,'spicy').every(v=>!ordinary.includes(v)));

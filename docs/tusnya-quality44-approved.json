@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "catalog": 44,
+  "parentCatalog": 43,
+  "independentGateSHA256": {
+    "visualSourceLed": "c1814a19527756ae45f50131ee5accef00b45a6c72ad165e74fb4ad6929d03fa",
+    "generalSimplification": "3067b5e4ccbc5e4eddce6fedffd9f6a266190f2a770c80f63b8447a50ab0cbce"
+  },
+  "acceptedBundleSHA256": {
+    "visualSourceLed": "fef5b9c9c38af9db437fd74e7c10738e2afc70f91989beb51135fbbd06f80f5c",
+    "generalSimplification": "c616d5464f4575effe990132768bd6d9ce6e289c88b54439c9b076f02bc71c5b"
+  },
+  "reconciliation": {
+    "Dodo": "Held: identical proposed shorter wording separately rejected for lost decisive clue; preserve43.",
+    "pickle": "Both pass; exact visual-source-led brine wording selected; only one slot.",
+    "Ozon": "Exact visual-source-led fitting-room wording selected; alternative lost decisive clue held."
+  },
+  "rows": [
+    {
+      "id": "svoyak:43:Новый год: подарки и декор с приколом:1:70a4bdb0ddb671058feb",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Новый год: подарки и декор с приколом",
+      "tier": 1,
+      "mood": "holiday",
+      "adult": false,
+      "beforePrompt": "В декабре Ozon и Brick Labs выпустили конструктор: посылки, стеллажи, примерочная, сотрудник за стойкой. Что теперь можно открыть на собственном столе?",
+      "beforePayload": {
+        "choices": [
+          "Пункт выдачи заказов",
+          "Сортировочный центр",
+          "Офис маркетплейса",
+          "Курьерскую машину"
+        ],
+        "correct": 0,
+        "explanation": "Новый набор с настоящей миниатюрной примерочной и работником ПВЗ выпустили 17 декабря. В комплекте фигурка сотрудника, стеллажи и посылки."
+      },
+      "promptDigest": "4acf71e5b32ce7302c056040f044f36c6039a9f4b1260c7c0bf30e719b8b3689",
+      "source": "https://www.retail.ru/rbc/pressreleases/brick-labs-i-ozon-zapustili-sovmestnuyu-kollektsiyu-konstruktorov/",
+      "license": null,
+      "media": null,
+      "afterPrompt": "В конструкторе Ozon есть стойка, посылки и примерочная. Что собираем?",
+      "afterPayload": {
+        "choices": [
+          "Пункт выдачи заказов",
+          "Сортировочный центр",
+          "Офис маркетплейса",
+          "Курьерскую машину"
+        ],
+        "correct": 0,
+        "explanation": "Новый набор с настоящей миниатюрной примерочной и работником ПВЗ выпустили 17 декабря. В комплекте фигурка сотрудника, стеллажи и посылки."
+      },
+      "additionalSource": null,
+      "oldLength": 151,
+      "newLength": 69,
+      "reason": "Direct Retail launch text confirms exact miniature, familiar real-life clues and one question. Avoid expecting obscure brand collaboration.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 1,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.5,
+      "score": 8.5,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Три бытовых признака дают узнаваемый ПВЗ даже без знания бренда; короткая формулировка сохраняет шутку с конструктором.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://www.retail.ru/rbc/pressreleases/brick-labs-i-ozon-zapustili-sovmestnuyu-kollektsiyu-konstruktorov/",
+        "additionalSource": null,
+        "evidence": "Retail 17 Dec press release directly lists counter, parcels and fitting room; source category factual launch, not virality.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "4acf71e5b32ce7302c056040f044f36c6039a9f4b1260c7c0bf30e719b8b3689",
+      "exactProposedDigest": "f0c41d19d540331ef55afa0263a71c24ad5fb3765a01368379fa5aa91a3ee38f",
+      "exactCandidateRowDigest": "e2492094e54c9d7d12fb0174bfcd6d7d8f4f3b862d5506c8b14946da40dca2b0"
+    },
+    {
+      "id": "svoyak:43:Хочу на Тайного Санту: декабрьские странности:1:07f34d59e190ef9aad86",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 1,
+      "mood": "holiday",
+      "adult": false,
+      "beforePrompt": "ВкусВилл и Only Me буквально сшили праздничный салат: бордовый мех снаружи, чешуя на подкладке. Что за блюдо теперь можно надеть?",
+      "beforePayload": {
+        "choices": [
+          "Селёдка под шубой",
+          "Оливье",
+          "Винегрет",
+          "Мимоза"
+        ],
+        "correct": 0,
+        "explanation": "В декабре представили экошубу «Селёдка» с серебристым рисунком рыбьей чешуи, вдохновлённую салатом."
+      },
+      "promptDigest": "6931ba7595ea0a13bcae6873fb1d2af95cefe30c0bec545612ffc22fd9768d14",
+      "source": "https://vkusvill.ru/2027/",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Какой новогодний салат превратили в экошубу?",
+      "afterPayload": {
+        "choices": [
+          "Селёдка под шубой",
+          "Оливье",
+          "Винегрет",
+          "Мимоза"
+        ],
+        "correct": 0,
+        "explanation": "В декабре представили экошубу «Селёдка» с серебристым рисунком рыбьей чешуи, вдохновлённую салатом."
+      },
+      "additionalSource": null,
+      "oldLength": 129,
+      "newLength": 44,
+      "reason": "Vkusvill official 2027 terms explicitly describe named eco-fur coat. Low stakes obvious witty wordplay; no brand trivia.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 4,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.6,
+      "score": 8.6,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Загадка с буквальным словом шуба работает без знания конкретного бренда; честный лёгкий 100-балльный вопрос.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://vkusvill.ru/2027/",
+        "additionalSource": null,
+        "evidence": "Official VkusVill 2027 promotion lists named herring eco-fur coat and silver inner print; factual seasonal product.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "6931ba7595ea0a13bcae6873fb1d2af95cefe30c0bec545612ffc22fd9768d14",
+      "exactProposedDigest": "f8923bd40406ccc30a0d3572d2c675274c33b672bb302fd52e10c04ffca2f174",
+      "exactCandidateRowDigest": "d20d73f367730a6305b0aae2ac77e28419fb0c9bad9486c3691b9a1604393c3a"
+    },
+    {
+      "id": "svoyak:43:Из русской ленты: ноябрь–декабрь 2026:1:9e0b8cffbfa0fb0075d7",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Из русской ленты: ноябрь–декабрь 2026",
+      "tier": 1,
+      "mood": "memes",
+      "adult": false,
+      "beforePrompt": "В конце ноября в рилсах вместо мотивационных цитат качалась уставшая игрушка Kuchenland. Кто так и не дождался отпуска?",
+      "beforePayload": {
+        "choices": [
+          "Заяц",
+          "Сова",
+          "Панда",
+          "Енот"
+        ],
+        "correct": 0,
+        "explanation": "Качающаяся фигурка зайца стала образом ноябрьской усталости. Уже в декабре обсуждали похожих овечку и пингвина."
+      },
+      "promptDigest": "162d0a26bff6d84ecc7f4971f8765959ea9f6abe1fd3a4187abcc096422ec6a0",
+      "source": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Какая ушастая игрушка стала мемом про усталость в ноябре?",
+      "afterPayload": {
+        "choices": [
+          "Заяц",
+          "Сова",
+          "Панда",
+          "Енот"
+        ],
+        "correct": 0,
+        "explanation": "Качающаяся фигурка зайца стала образом ноябрьской усталости. Уже в декабре обсуждали похожих овечку и пингвина."
+      },
+      "additionalSource": null,
+      "oldLength": 119,
+      "newLength": 57,
+      "reason": "Likeable Nov24 describes exhausted swinging hare. Short recognizable wording; “ушастая” inference from animal, no claim of a popularity metric.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 6,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.5,
+      "score": 8.5,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Уши и известный уставший образ позволяют ответить сразу, даже не видев конкретный ролик; не требуется знать Kuchenland.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://likeable.ru/news/kachayushchiysya-zayats-iz-kuchenland-stal-simvolom-2026-11-24",
+        "additionalSource": null,
+        "evidence": "Likeable dated 24 Nov direct report on tired rocking rabbit. Source claims its Reels context, no nationwide metric or original-media rights claim.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "162d0a26bff6d84ecc7f4971f8765959ea9f6abe1fd3a4187abcc096422ec6a0",
+      "exactProposedDigest": "40545c2843cc2b3be581f14d4f406a7982da232928cc6b2fb3fea3ae38884a75",
+      "exactCandidateRowDigest": "911d6ed60d07b15df33756ebdeb87033878ac2dc35d506a5696a322c78151025"
+    },
+    {
+      "id": "svoyak:43:Футбол с комментариями дивана:1:f8451103108f9cba9361",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Футбол с комментариями дивана",
+      "tier": 1,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "На известной благотворительной фотосессии Месси купает ребёнка, а интернет сочиняет передачу таланта. Кто ребёнок?",
+      "beforePayload": {
+        "choices": [
+          "Эрлинг Холанд",
+          "Ламин Ямаль",
+          "Килиан Мбаппе",
+          "Джуд Беллингем"
+        ],
+        "correct": 1,
+        "explanation": "Снимок сделан в 2007 году для благотворительного проекта «Барселоны»."
+      },
+      "promptDigest": "666dd1b24bfbf31e7d396b707a7f2f59a797d4c72f6e12c424819a2a80b2f5c0",
+      "source": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Кого Месси купает на знаменитом фото 2007 года?",
+      "afterPayload": {
+        "choices": [
+          "Эрлинг Холанд",
+          "Ламин Ямаль",
+          "Килиан Мбаппе",
+          "Джуд Беллингем"
+        ],
+        "correct": 1,
+        "explanation": "Снимок сделан в 2007 году для благотворительного проекта «Барселоны»."
+      },
+      "additionalSource": "https://www.fcbarcelona.com/en/news/4537217/the-dream-meeting-in-world-football-that-the-barca-foundation-had-already-foreseen",
+      "oldLength": 114,
+      "newLength": 47,
+      "reason": "FC Barcelona Foundation confirms November 2007 charity shoot of baby Lamine Yamal. Text-only; no photograph fetched or embedded.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 9,
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 9,
+      "mean10": 8.778,
+      "score": 8.778,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Простой узнаваемый футбольный факт, историческая фотография описана однозначно и узнаваема в актуальной футбольной культуре.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "additionalSource": "https://www.fcbarcelona.com/en/news/4537217/the-dream-meeting-in-world-football-that-the-barca-foundation-had-already-foreseen",
+        "evidence": "Official FC Barcelona 16 July 2026 confirms Nov 2007 photo for 2008 calendar, baby Lamine Yamal. No asset introduced.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "666dd1b24bfbf31e7d396b707a7f2f59a797d4c72f6e12c424819a2a80b2f5c0",
+      "exactProposedDigest": "9a6f1fec612761d9bb3536b1a81d1f6aeb9111228e211f94513f4c5d6712368a",
+      "exactCandidateRowDigest": "02d760e81c48e6c092ce706b4146715d41fd6d80f0665f8bfc6f6d85beaea570",
+      "humorNotApplicable": "Ordinary factual quiz or archival photo identification; not designed as an authored joke. Equal mean computed over other nine applicable dimensions."
+    },
+    {
+      "id": "svoyak:43:Какие штуки придумали к Новому году:2:234386801c17a49947e7",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Какие штуки придумали к Новому году",
+      "tier": 2,
+      "mood": "holiday",
+      "adult": false,
+      "beforePrompt": "К Новому году дизайнеры придумали банку с лифтом. Что он поднимает к горлышку вместо того, чтобы ловить вилкой?",
+      "beforePayload": {
+        "choices": [
+          "Последний огурец",
+          "Мандарин",
+          "Вишню",
+          "Оливку"
+        ],
+        "correct": 0,
+        "explanation": "«Перекрёсток» и Verlab придумали лифт для огурцов, чтобы удобно доставать последний огурец из банки."
+      },
+      "promptDigest": "469917a0105126e9763a274080ffa19cf91051be4dc6356cf416d6fd34592353",
+      "source": "https://www.retail.ru/rbc/pressreleases/rassol-v-postel-verlab-i-perekryestok-pridumali-stolik-banku-i-lift-dlya-ogurtsov/",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Что поднимает новогодний лифт внутри банки с рассолом?",
+      "afterPayload": {
+        "choices": [
+          "Последний огурец",
+          "Мандарин",
+          "Вишню",
+          "Оливку"
+        ],
+        "correct": 0,
+        "explanation": "«Перекрёсток» и Verlab придумали лифт для огурцов, чтобы удобно доставать последний огурец из банки."
+      },
+      "additionalSource": null,
+      "oldLength": 111,
+      "newLength": 54,
+      "reason": "Direct press release describes raising final cucumber, answer inferable from brine without revealing exact ingredient.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 11,
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.6,
+      "score": 8.6,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Лифт внутри банки рассола — самостоятельная понятная бытовая абсурдная ситуация; огурец выводится из контекста, а не из знания бренда.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://www.retail.ru/rbc/pressreleases/rassol-v-postel-verlab-i-perekryestok-pridumali-stolik-banku-i-lift-dlya-ogurtsov/",
+        "additionalSource": null,
+        "evidence": "Retail press release source from Perekrestok describes lifting last pickle toward mouth; factual seasonal concept.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "469917a0105126e9763a274080ffa19cf91051be4dc6356cf416d6fd34592353",
+      "exactProposedDigest": "8dacc04bdabad72d15ab2bec2561aa134032ba6e8fdadf2879957b18d9c5db9a",
+      "exactCandidateRowDigest": "0ab8d5d3b5fa2c8567054cb5528423e649ed99659db08e4720b0960af8b347c5"
+    },
+    {
+      "id": "svoyak:43:Игровые легенды накосячили:2:a0403f8c1fbf02e4f730",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Игровые легенды накосячили",
+      "tier": 2,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "Игрок скачал рейс с водопроводчиком, а в оригинале у него совсем иная профессия. Кем был Марио в Donkey Kong?",
+      "beforePayload": {
+        "choices": [
+          "Поваром",
+          "Сантехником",
+          "Водителем",
+          "Плотником"
+        ],
+        "correct": 3,
+        "explanation": "В ранней игре Марио был плотником."
+      },
+      "promptDigest": "1cc7dd5223899fc53881df0c7c4d456591b627fde2d010b1f97ca3a9ae495fa5",
+      "source": "https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Кем работал Марио в Donkey Kong до карьеры сантехника?",
+      "afterPayload": {
+        "choices": [
+          "Поваром",
+          "Сантехником",
+          "Водителем",
+          "Плотником"
+        ],
+        "correct": 3,
+        "explanation": "В ранней игре Марио был плотником."
+      },
+      "additionalSource": null,
+      "oldLength": 109,
+      "newLength": 54,
+      "reason": "Nintendo official history identifies Jumpman original carpenter. Familiar game/pop culture simple context.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 14,
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 7,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 9,
+      "mean10": 8.444,
+      "score": 8.444,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Классическая, ясная игровая викторина: широко знакомый персонаж и неожиданная профессия. Не выдаётся за свежий мем, категория игровых легенд.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html",
+        "additionalSource": null,
+        "evidence": "Official Nintendo history confirms Jumpman/Mario was carpenter in original Donkey Kong. Factual archival pop culture.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "1cc7dd5223899fc53881df0c7c4d456591b627fde2d010b1f97ca3a9ae495fa5",
+      "exactProposedDigest": "0ca6b828122585751e662f872f0b898f42f96142427ecf6301235bacc439c347",
+      "exactCandidateRowDigest": "ff0eb7bb1688ef15a9628b8aff6b58a9fe7ec9d3b0330d5f975c4952900fefa0",
+      "humorNotApplicable": "Ordinary factual quiz or archival photo identification; not designed as an authored joke. Equal mean computed over other nine applicable dimensions."
+    },
+    {
+      "id": "svoyak:43:Свежее без фильтров: 11–24 декабря:2:c062d1bab87bf4831606",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Свежее без фильтров: 11–24 декабря",
+      "tier": 2,
+      "mood": "memes",
+      "adult": false,
+      "beforePrompt": "Литвин в декабре переснял свой старый мем спустя восемь лет. Какой продукт снова оказался героем ролика?",
+      "beforePayload": {
+        "choices": [
+          "Банан",
+          "Куриная грудка",
+          "Огурец",
+          "Пачка доширака"
+        ],
+        "correct": 1,
+        "explanation": "17 декабря опубликована новая версия старого мема Литвина о куриной грудке. Речь именно о повторе 2026 года, не о возникновении оригинала."
+      },
+      "promptDigest": "80fadbd84c8f80ce30c7f641b22ab30624d82c9ffba44823019b94cf07352b8a",
+      "source": "https://tvgram.ru/shumim_media/5421",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Какую еду Литвин вернул в свой декабрьский ремейк мема?",
+      "afterPayload": {
+        "choices": [
+          "Банан",
+          "Куриная грудка",
+          "Огурец",
+          "Пачка доширака"
+        ],
+        "correct": 1,
+        "explanation": "17 декабря опубликована новая версия старого мема Литвина о куриной грудке. Речь именно о повторе 2026 года, не о возникновении оригинала."
+      },
+      "additionalSource": null,
+      "oldLength": 104,
+      "newLength": 55,
+      "reason": "SHUM TVGram Dec17 direct curator text clearly names chicken breast. No need know exact eight-year timing.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 16,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.2,
+      "score": 8.2,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Известный блогер и конкретный декабрьский повтор узнаваемого абсурда, короткий вопрос о еде, не скрывает временной контекст; «вернул» слегка разговорно, но понятно.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://tvgram.ru/shumim_media/5421",
+        "additionalSource": null,
+        "evidence": "SHUM TVGram 17 Dec dated curator post identifies repeated chicken-breast meme after 8 years; archive Telemetr corroborates same post only, no original video fetched.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "80fadbd84c8f80ce30c7f641b22ab30624d82c9ffba44823019b94cf07352b8a",
+      "exactProposedDigest": "b15fb3acec4f6e895414201e1b2495ffb955dd0b8d2ce7af7b58f4c8c8c086e5",
+      "exactCandidateRowDigest": "05413e17e76cfa63b039d72406b08ea9026e804a7f200fec7506d2b25f8cbf21"
+    },
+    {
+      "id": "svoyak:43:Шлакоблокунь: Фуршет завис:2:210d374ee214709f7e6d",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Шлакоблокунь: Фуршет завис",
+      "tier": 2,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "Под чем спрятаться от дождя на летней тусовке и потом съесть укрытие? Склей слова: общий стык один раз.",
+      "beforePayload": {
+        "choices": [
+          "Арбузонтичек",
+          "Арбузонт",
+          "Арбуззонт",
+          "Зонтоарбуз"
+        ],
+        "correct": 1,
+        "explanation": "арбу[з] + [з]онт. Главное не раскрывать в квартире."
+      },
+      "promptDigest": "570d31b445576319448289ef71f55e8026b7cca1de45f54afefda86d726ac53f",
+      "source": null,
+      "license": null,
+      "media": "media/v16/m-40c208caf0e810.webp",
+      "afterPrompt": "Назови гибрид на рисунке. Склей слова, общий стык один раз.",
+      "afterPayload": {
+        "choices": [
+          "Арбузонтичек",
+          "Арбузонт",
+          "Арбуззонт",
+          "Зонтоарбуз"
+        ],
+        "correct": 1,
+        "explanation": "арбу[з] + [з]онт. Главное не раскрывать в квартире."
+      },
+      "additionalSource": null,
+      "oldLength": 103,
+      "newLength": 59,
+      "reason": "Existing original generated composite viewed: umbrella watermelon clearly distinct. Short instruction still requires picture; keep original AI label, literal stitch rule and existing answer choices.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 17,
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "gameMechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.6,
+      "score": 8.6,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Реальный существующий игровой рисунок сам несёт шутку, арбуз+зонт видимы, стык з объяснён. Короткая инструкция лучше длинной подводки.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": null,
+        "additionalSource": null,
+        "evidence": "Existing original AI rebus directly visually inspected; immutable 40c208... asset. No claim real meme, no external rights needed.",
+        "assetSha256": "40c208caf0e810b36b07e618220036b7a617da52ea5ef40bf5ea8a7dc3bfd2fe",
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "570d31b445576319448289ef71f55e8026b7cca1de45f54afefda86d726ac53f",
+      "exactProposedDigest": "651739ed8eb166bbd313884e604eb484f6fd9f9979a23af570f4be34bb1e9b03",
+      "exactCandidateRowDigest": "76f10dd23e241effe96038407925660958368e02ce4d4a08a5cc2b12f15f110e"
+    },
+    {
+      "id": "svoyak:43:Шлакоблокунь: Девайсы вышли из чата:1:7ed8b41232aa48359b57",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Шлакоблокунь: Девайсы вышли из чата",
+      "tier": 1,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "Что на дне рождения сначала играло музыку, а потом исчезло со стола? Склей слова: общий стык один раз.",
+      "beforePayload": {
+        "choices": [
+          "Колонкапкейчик",
+          "Колонкапкейк",
+          "Колонкакапкейк",
+          "Капкейкоколонка"
+        ],
+        "correct": 1,
+        "explanation": "колон[ка] + [ка]пкейк. Бас с ванильным кремом."
+      },
+      "promptDigest": "453ccf9600e5bc32653091ec6d3048147dbbbdc0d2f135a4bfef5e1a9ade91f0",
+      "source": null,
+      "license": null,
+      "media": "media/v16/m-8f74d9015ed408.webp",
+      "afterPrompt": "Склей слова на рисунке: общий стык один раз.",
+      "afterPayload": {
+        "choices": [
+          "Колонкапкейчик",
+          "Колонкапкейк",
+          "Колонкакапкейк",
+          "Капкейкоколонка"
+        ],
+        "correct": 1,
+        "explanation": "колон[ка] + [ка]пкейк. Бас с ванильным кремом."
+      },
+      "additionalSource": null,
+      "oldLength": 102,
+      "newLength": 44,
+      "reason": "Existing original generated composite viewed: cupcake with speaker grill. Exact answer and stitch rule remain, no text-only reveal of objects, retain generated original label.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 18,
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "gameMechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.9,
+      "score": 8.9,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Капкейк с корпусом колонки читается сразу; стык ка один раз. Инструкция с рисунком очень короткая и достаточно точная для лёгкого уровня.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": null,
+        "additionalSource": null,
+        "evidence": "Existing original AI rebus directly visually inspected; immutable 8f74d9... asset. No external original-media claim.",
+        "assetSha256": "8f74d9015ed408105671f4139eb67cf6e283d04b71fda4ed6d0e7f5cd2941d51",
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "453ccf9600e5bc32653091ec6d3048147dbbbdc0d2f135a4bfef5e1a9ade91f0",
+      "exactProposedDigest": "abfe8eb4e98b1fb1b15935308c2cfca8f7026a3cafc1eaa4aa170209eb4a23ea",
+      "exactCandidateRowDigest": "79324da354ce60cf6a975fd15a63ff620b8121513d5ecb46b9e215708843d43e"
+    },
+    {
+      "id": "svoyak:43:Музыка, из которой выросли мемы 2026:2:43ed4436aaefc466e371",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Музыка, из которой выросли мемы 2026",
+      "tier": 2,
+      "mood": "memes",
+      "adult": false,
+      "beforePrompt": "Странные фигурки из обёртки шоколадного Санты пугали TikTok. Как называется одноимённая песня KVINKA?",
+      "beforePayload": {
+        "choices": [
+          "Гугу Гага",
+          "Сам решу",
+          "Пепе",
+          "Нишевый"
+        ],
+        "correct": 0,
+        "explanation": "Hi-Tech Mail 20 февраля описывает мем с фольгой; обзор Halva подтверждает песню KVINKA."
+      },
+      "promptDigest": "807da01a821ee51cab16b813e48df0d15a3cd8d0edce2fdd406943d507e6a1fe",
+      "source": "https://media.halvacard.ru/entertainment/gugu-gaga-mem",
+      "license": null,
+      "media": null,
+      "afterPrompt": "Как называется песня KVINKA про жуткого монстра из фольги?",
+      "afterPayload": {
+        "choices": [
+          "Гугу Гага",
+          "Сам решу",
+          "Пепе",
+          "Нишевый"
+        ],
+        "correct": 0,
+        "explanation": "Hi-Tech Mail 20 февраля описывает мем с фольгой; обзор Halva подтверждает песню KVINKA."
+      },
+      "additionalSource": null,
+      "oldLength": 101,
+      "newLength": 58,
+      "reason": "Halva Media March12 direct confirms title and meme context. Title metadata only, no lyrics or audio.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 19,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 10,
+      "mean10": 8.3,
+      "score": 8.3,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Кратко описывает известный абсурдный интернет-феномен и имя исполнителя, спрашивает только название, не требует аудиовоспроизведения.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://media.halvacard.ru/entertainment/gugu-gaga-mem",
+        "additionalSource": null,
+        "evidence": "Halva Media 12 Mar direct article identifies foil monster meme and KVINKA song title/story; metadata/text only, no song fetched/played and no lyrics reproduced.",
+        "assetSha256": null,
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "807da01a821ee51cab16b813e48df0d15a3cd8d0edce2fdd406943d507e6a1fe",
+      "exactProposedDigest": "2670f2c223a56deb9b91e6a16df39b84f96ff6da67f6dc493537b117e876ffe8",
+      "exactCandidateRowDigest": "38739a6fd16a62164cab6dec26a5d3181a5c6cc5827bd755bb5a4e51348789e2"
+    },
+    {
+      "id": "svoyak:43:Декабрьская поп-культура: игры и архивное фото:2:018a47c99190a8903634",
+      "catalog": 43,
+      "game": "svoyak",
+      "scope": "quiz",
+      "theme": "Декабрьская поп-культура: игры и архивное фото",
+      "tier": 2,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "В начале декабря в рилсах вспоминали школьные годы и пародировали этого рэпера. Кто на архивном фото?",
+      "beforePayload": {
+        "choices": [
+          "Big Russian Boss",
+          "SQWOZ BAB",
+          "Сява",
+          "Джарахов"
+        ],
+        "correct": 0,
+        "explanation": "Это Big Russian Boss на VK Fest 2018. Публикация 5 декабря 2026 описывает ностальгические пародии на его образ в Reels. Фото архивное, не кадр из вирусного ролика."
+      },
+      "promptDigest": "0fd584780e5f3478ca0c5bddafd2a1794f727a4a0872414477351de90cf3db8e",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "media": "media/v16/m-6df7120b1bf032.webp",
+      "afterPrompt": "Кто на архивном фото? В декабре его снова пародировали.",
+      "afterPayload": {
+        "choices": [
+          "Big Russian Boss",
+          "SQWOZ BAB",
+          "Сява",
+          "Джарахов"
+        ],
+        "correct": 0,
+        "explanation": "Это Big Russian Boss на VK Fest 2018. Публикация 5 декабря 2026 описывает ностальгические пародии на его образ в Reels. Фото архивное, не кадр из вирусного ролика."
+      },
+      "additionalSource": "https://tvgram.ru/shumim_media/5227",
+      "oldLength": 101,
+      "newLength": 55,
+      "reason": "Commons public performance 2018 confirms Big Russian Boss, BY-SA4.0, existing file viewed. SHUM Dec5 curator text describes nostalgic Reels. No claim image is meme original.",
+      "editorialStatus": "proposed-await-independent-review",
+      "sourceVerification": "direct text/source context or viewed existing original image; no downloaded music or clips; no source rights claimed for text-only references",
+      "index": 20,
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "gameMechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "criteriaApplicable": 9,
+      "mean10": 8.556,
+      "score": 8.556,
+      "decision": "pass",
+      "hardStops": [],
+      "independentReason": "Фото действительно показывает узнаваемый костюм исполнителя; короткий вопрос, архивная природа прямо обозначена, категория party, не оригиналы мемов.",
+      "independentSourceVerification": {
+        "checkedOn": "2026-12-24",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Big_Russian_Boss_на_VK_Fest_2018.jpg",
+        "additionalSource": "https://tvgram.ru/shumim_media/5227",
+        "evidence": "Direct Commons owns work Okras 29 Jul 2018 CC BY-SA4; SHUM 5 Dec curator report nostalgic parodies. Exact existing photo viewed, 6df712... hash confirmed. No new asset.",
+        "assetSha256": "6df7120b1bf03261684f8748a021691481db7058243a3b4866a8b5d46298a3b4",
+        "newAsset": false,
+        "originalAudioOrVideoViewed": false
+      },
+      "beforeInventoryDigest": "0fd584780e5f3478ca0c5bddafd2a1794f727a4a0872414477351de90cf3db8e",
+      "exactProposedDigest": "2a47e8a02c11299277485495cd8f4e8136d9ae40373153c7452dc7d92d9288c8",
+      "exactCandidateRowDigest": "4122ea8a6f55818e0a59534c47f9bcd8cd8a1aa65b58853de9fc731cfdc4e2c1",
+      "humorNotApplicable": "Ordinary factual quiz or archival photo identification; not designed as an authored joke. Equal mean computed over other nine applicable dimensions."
+    },
+    {
+      "inventoryId": "svoyak:42:Хочу на Тайного Санту: декабрьские странности:4:f574381f5a7b74bdc321",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "holiday",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "На декабрьском розовом свитере с пламбобом из The Sims вышили чит на 50 тысяч симолеонов. Напиши тот код, который хотелось бы перенести на банковскую карту.",
+      "beforePayload": {
+        "choices": [
+          "motherlode",
+          "rosebud",
+          "kaching",
+          "freerealestate"
+        ],
+        "correct": 0,
+        "explanation": "В The Sims 4 motherlode добавляет 50 000 симолеонов. Мастерица catheinknit использовала этот чит как принт на свитере."
+      },
+      "beforeDigest": "e824404c4a1a32c12e95b594e0f873e0f94c3ed5ffd9ed5f7e8affc089bf1c95",
+      "afterPrompt": "Какой чит из The Sims на 50 000 симолеонов вышили на декабрьском свитере?",
+      "afterPayload": {
+        "choices": [
+          "motherlode",
+          "rosebud",
+          "kaching",
+          "freerealestate"
+        ],
+        "correct": 0,
+        "explanation": "В The Sims 4 motherlode добавляет 50 000 симолеонов. Мастерица catheinknit использовала этот чит как принт на свитере."
+      },
+      "afterDigest": "9fc7e691b2b9a87527b2a64b0f29fc0f881549ff5f0bbc67e23599a8726bafff",
+      "source": "https://www.ea.com/games/the-sims/the-sims-4/faq/cheats",
+      "sourceContext": "Wording-only rewrite of existing prompt; no new factual claim. Quiz source retained for independent confirmation.",
+      "nearestSameGame": [
+        [
+          0.453125,
+          "svoyak:42:Декабрь: реальность и лента:1:9d1b66179ab43af29a93",
+          "Какой транспорт взял Санта, когда олени не вышли на смену?"
+        ],
+        [
+          0.423841059602649,
+          "svoyak:42:Улица, ты серьёзно?:4:030fe6911d10c46a4cf8",
+          "Какой предмет повседневности выставили на выставке CNE в таком космическом виде?"
+        ],
+        [
+          0.4090909090909091,
+          "svoyak:42:Время задом наперёд:1:9aeac77144f5db040b89",
+          "Какой процесс в этом настоящем видео проиграли задом наперёд?"
+        ]
+      ],
+      "authorStatus": "unreviewed",
+      "reason": "Simplify wording or make playable action more immediately recognizable. Preserve mechanic and category; independent review required.",
+      "theme": "Хочу на Тайного Санту: декабрьские странности",
+      "tier": 4,
+      "media": null,
+      "license": null,
+      "onlineParity": "New Svoyak catalog revision with local/server synchronized, frozen 42/43 and deliberate Hub capability negotiation.",
+      "id": "svoyak:42:Хочу на Тайного Санту: декабрьские странности:4:f574381f5a7b74bdc321",
+      "candidateIndex": 33,
+      "scores": {
+        "reaction": 9,
+        "category": 10,
+        "originality": 9,
+        "relevance": 10,
+        "naturalness": 10,
+        "clarity": 10,
+        "replay": 9
+      },
+      "score": 9.55,
+      "weightedScore": 9.55,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 7
+      },
+      "mean10": 8.9,
+      "criteriaApplicable": 10,
+      "humorNotApplicableReason": null,
+      "hardFailures": [],
+      "decision": "pass",
+      "reviewedAt": "2026-12-24",
+      "reviewReason": "EA прямо подтверждает motherlode=50 000, TVGram 21.12 точный свитер catheinknit. Сохраняет короткий кодовый вопрос того же T4; обязательно перенести старые aliases/typed=true и opt-out choices в новое поколение, а также обновить местный manualLocal prompt membership, не ослаблять до вариантов по умолчанию. Не новый факт.",
+      "promptDigest": "e824404c4a1a32c12e95b594e0f873e0f94c3ed5ffd9ed5f7e8affc089bf1c95",
+      "afterPayloadDigest": "9fc7e691b2b9a87527b2a64b0f29fc0f881549ff5f0bbc67e23599a8726bafff",
+      "afterInventoryDigest": "a3bda189e52d8f2a015772e3d741e90da4909bb97593e6dc516333a5882dc367",
+      "sourceVerification": {
+        "status": "verified retained source+existing supplementary dated context directly opened",
+        "references": [
+          "https://www.ea.com/games/the-sims/the-sims-4/faq/cheats",
+          "https://tvgram.ru/trendtrendtrend/7592"
+        ],
+        "note": "EA lines28–36 exact cheat 50,000; Dec21 curator mirror lines42–46 exact catheinknit sweater. Old typed=true, aliases and choices MUST remain exact; new prompt must be recognized in new edition manual typed membership."
+      },
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "topics": [],
+        "adult": false,
+        "availability": "active"
+      },
+      "exactBeforeCheckedAgainstAll": true
+    }
+  ]
+}

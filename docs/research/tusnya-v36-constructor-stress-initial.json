@@ -1,0 +1,159 @@
+{
+  "kind": "actual local constructor selector stress; includes deliberate strict shortage/age-stop, no online or real player claim",
+  "iterationsPerMechanic": 1000,
+  "mechanics": 19,
+  "results": [
+    {
+      "game": "truth",
+      "iterations": 1000,
+      "validSelections": 540,
+      "strictShortages": 317,
+      "consentStops": 143,
+      "cardChecks": 1283
+    },
+    {
+      "game": "dare",
+      "iterations": 1000,
+      "validSelections": 537,
+      "strictShortages": 320,
+      "consentStops": 143,
+      "cardChecks": 1269
+    },
+    {
+      "game": "never",
+      "iterations": 1000,
+      "validSelections": 532,
+      "strictShortages": 325,
+      "consentStops": 143,
+      "cardChecks": 1266
+    },
+    {
+      "game": "who",
+      "iterations": 1000,
+      "validSelections": 497,
+      "strictShortages": 360,
+      "consentStops": 143,
+      "cardChecks": 1186
+    },
+    {
+      "game": "lie",
+      "iterations": 1000,
+      "validSelections": 449,
+      "strictShortages": 408,
+      "consentStops": 143,
+      "cardChecks": 1025
+    },
+    {
+      "game": "five",
+      "iterations": 1000,
+      "validSelections": 462,
+      "strictShortages": 395,
+      "consentStops": 143,
+      "cardChecks": 1042
+    },
+    {
+      "game": "charades",
+      "iterations": 1000,
+      "validSelections": 535,
+      "strictShortages": 322,
+      "consentStops": 143,
+      "cardChecks": 1270
+    },
+    {
+      "game": "alias",
+      "iterations": 1000,
+      "validSelections": 445,
+      "strictShortages": 412,
+      "consentStops": 143,
+      "cardChecks": 1001
+    },
+    {
+      "game": "spy",
+      "iterations": 1000,
+      "validSelections": 530,
+      "strictShortages": 327,
+      "consentStops": 143,
+      "cardChecks": 1275
+    },
+    {
+      "game": "flag",
+      "iterations": 1000,
+      "validSelections": 545,
+      "strictShortages": 312,
+      "consentStops": 143,
+      "cardChecks": 1305
+    },
+    {
+      "game": "sync",
+      "iterations": 1000,
+      "validSelections": 508,
+      "strictShortages": 349,
+      "consentStops": 143,
+      "cardChecks": 1204
+    },
+    {
+      "game": "identity",
+      "iterations": 1000,
+      "validSelections": 507,
+      "strictShortages": 350,
+      "consentStops": 143,
+      "cardChecks": 1199
+    },
+    {
+      "game": "imposter",
+      "iterations": 1000,
+      "validSelections": 451,
+      "strictShortages": 406,
+      "consentStops": 143,
+      "cardChecks": 1022
+    },
+    {
+      "game": "phone",
+      "iterations": 1000,
+      "validSelections": 524,
+      "strictShortages": 333,
+      "consentStops": 143,
+      "cardChecks": 1261
+    },
+    {
+      "game": "wrong",
+      "iterations": 1000,
+      "validSelections": 436,
+      "strictShortages": 421,
+      "consentStops": 143,
+      "cardChecks": 985
+    },
+    {
+      "game": "auction",
+      "iterations": 1000,
+      "validSelections": 495,
+      "strictShortages": 362,
+      "consentStops": 143,
+      "cardChecks": 1165
+    },
+    {
+      "game": "court",
+      "iterations": 1000,
+      "validSelections": 504,
+      "strictShortages": 353,
+      "consentStops": 143,
+      "cardChecks": 1188
+    },
+    {
+      "game": "ranking",
+      "iterations": 1000,
+      "validSelections": 504,
+      "strictShortages": 353,
+      "consentStops": 143,
+      "cardChecks": 1194
+    },
+    {
+      "game": "story",
+      "iterations": 1000,
+      "validSelections": 508,
+      "strictShortages": 349,
+      "consentStops": 143,
+      "cardChecks": 1198
+    }
+  ]
+}

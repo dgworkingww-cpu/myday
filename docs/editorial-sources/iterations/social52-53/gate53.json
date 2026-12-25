@@ -1,0 +1,827 @@
+[
+  {
+    "inventoryId": "constructor:b07-ne-032",
+    "sampleIndex": 14,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "beforePrompt": "Смотрел комедию про изменщика и понимал, что его переписки выглядят как схема пересадок метро.",
+    "beforePayload": {
+      "id": "b07-ne-032",
+      "game": "never",
+      "prompt": "Смотрел комедию про изменщика и понимал, что его переписки выглядят как схема пересадок метро.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "72b5448e333ec69d1502e547117bb11c0202e31609d89fdbed01294e3dc17714",
+    "afterPrompt": "Просил любовника не присылать сердечки, когда партнёр мог увидеть уведомления.",
+    "afterPayload": {
+      "id": "b07-ne-032",
+      "game": "never",
+      "prompt": "Просил любовника не присылать сердечки, когда партнёр мог увидеть уведомления.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "04c03b04e8bf856d942fc3725f6007ae82d906e1d19a0ce39e99dc2be21ff252",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.4528301886792453,
+        "constructor:b03-ne-019",
+        "Просил друга не рассказывать дома, почему в моём телефоне появилась пошлая переписка."
+      ],
+      [
+        0.40963855421686746,
+        "constructor:b03-ne-010",
+        "Обещал человеку переслать документ и вместо него отправлял инструкцию, как открыть документ."
+      ],
+      [
+        0.39416058394160586,
+        "constructor:b19-ne-034",
+        "Я никогда не ревновал к бывшим из-за шутки партнёра о постели."
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b07-ne-032",
+    "candidateIndex": 2,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "score": 9.15,
+    "weightedScore": 9.15,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Простая конкретная взрослая переписка, один поступок, без необходимости показывать чат.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b07-tr-046",
+    "sampleIndex": 4,
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "midnight"
+    ],
+    "adult": true,
+    "beforePrompt": "Какую надпись на упаковке нижнего белья нельзя читать дикторским голосом и сохранять серьёзность?",
+    "beforePayload": {
+      "id": "b07-tr-046",
+      "game": "truth",
+      "prompt": "Какую надпись на упаковке нижнего белья нельзя читать дикторским голосом и сохранять серьёзность?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "midnight"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "1fc68e60815bcf2885dd48d4a3b7dd46c0981ed6e52ff3801e4225a378a7f507",
+    "afterPrompt": "Какую глупую отмазку ты придумал после полуночи, чтобы не признаться, что приехал ради секса?",
+    "afterPayload": {
+      "id": "b07-tr-046",
+      "game": "truth",
+      "prompt": "Какую глупую отмазку ты придумал после полуночи, чтобы не признаться, что приехал ради секса?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "midnight"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "ffd16152193bbc67cf81a21af5d7d62d713bb80c723b6386b59a3c64c0c8aa7a",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.56,
+        "constructor:b02-tr-014",
+        "Какую пошлую фразу ты ляпнул после полуночи и уже утром понял, что это была катастрофа?"
+      ],
+      [
+        0.48366013071895425,
+        "ordinary:truth:party:c2e87f1acbfc32d2ba61",
+        "Какую песню ты врубал на повторе, пока все не возненавидели тебя?"
+      ],
+      [
+        0.47058823529411764,
+        "constructor:b19-tr-031",
+        "На какое свидание после полуночи ты бы согласился только с дуру?"
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b07-tr-046",
+    "candidateIndex": 4,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "score": 9.2,
+    "weightedScore": 9.2,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Одна неловкая взрослая история; после полуночи и секс прямо тематичны, смысл понятен без объяснения и возможен пропуск.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b16-st-021",
+    "sampleIndex": 94,
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "beforePrompt": "На вымышленном шоу мод строгий судья оценивал не одежду, а самые неудачные попытки удивить свиданием. Что получило высший балл?",
+    "beforePayload": {
+      "id": "b16-st-021",
+      "game": "story",
+      "prompt": "На вымышленном шоу мод строгий судья оценивал не одежду, а самые неудачные попытки удивить свиданием. Что получило высший балл?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "77916a8a91597f072869ca6c0de8dd8eac8e9531e4bc210acbf50f84c0d4e498",
+    "afterPrompt": "Умная кровать во время секса включила диагностику и громко объявила результат. Что она сказала?",
+    "afterPayload": {
+      "id": "b16-st-021",
+      "game": "story",
+      "prompt": "Умная кровать во время секса включила диагностику и громко объявила результат. Что она сказала?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterDigest": "7e1a216f05d7a42ca370a5ef915558e0c2228709017256a2f84eeeee1c8bbcc7",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.4523809523809524,
+        "constructor:b16-st-026",
+        "Наутро после секса герой вышел к гостям в чужих кружевных трусах. Что сказал?"
+      ],
+      [
+        0.38596491228070173,
+        "constructor:t15-story-004",
+        "На похоронах сломанного смартфона внезапно включился будильник. Что было дальше?"
+      ],
+      [
+        0.3850267379679144,
+        "constructor:b18-st-025",
+        "Два человека получили одинаковое любовное сообщение. Один из них — партнёр отправителя. Что дальше?"
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b16-st-021",
+    "candidateIndex": 6,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "score": 9.3,
+    "weightedScore": 9.3,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Один абсурдный, сразу понятный сюжет, игрок придумывает реплику кровати, без графики.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b02-da-007",
+    "sampleIndex": 8,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "memes",
+      "socialMedia"
+    ],
+    "adult": false,
+    "beforePrompt": "Объясни пчёлке из мема, почему она не прошла тест на должность охранника.",
+    "beforePayload": {
+      "id": "b02-da-007",
+      "game": "dare",
+      "prompt": "Объясни пчёлке из мема, почему она не прошла тест на должность охранника.",
+      "topics": [
+        "memes",
+        "socialMedia"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "abbf35c8eda662d4540635bb1a8f9c83e196cf7d65994a613d621314f5b84e22",
+    "afterPrompt": "Сыграй модератора стрима: в чате только «коч братан», а тебе надо объявить срочную новость.",
+    "afterPayload": {
+      "id": "b02-da-007",
+      "game": "dare",
+      "prompt": "Сыграй модератора стрима: в чате только «коч братан», а тебе надо объявить срочную новость.",
+      "topics": [
+        "memes",
+        "socialMedia"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "9198eead045ff3fe9a22a45eb5fbd4712d8666aca4585af313777d04b74cdfe8",
+    "sourceContext": {
+      "source": "https://www.mlg.ru/ratings/research/15270/",
+      "evidence": "2026-12-14 line107: actual phrase for trolling/chat spam; fictional streamer scenario"
+    },
+    "nearestSameGame": [
+      [
+        0.44171779141104295,
+        "constructor:b18-da-037",
+        "Сыграй человека в отеле, который пытается скрыть позорную находку под кроватью."
+      ],
+      [
+        0.42105263157894735,
+        "ordinary:dare:memes:199a4bfff44210d55bff",
+        "Прочитай «сейчас будет контент» будто сообщаешь чрезвычайную новость."
+      ],
+      [
+        0.41975308641975306,
+        "constructor:t15-dare-003",
+        "Сыграй фейсконтрольщика, который пускает в клуб только тех, кто пчёлок уважает."
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b02-da-007",
+    "candidateIndex": 8,
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.55,
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Медиалогия 14.12 подтверждает фразу троллинга/спама, игровая сценка вымышлена. Одна простая задача объявить новость сквозь спам.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "verified-context",
+      "checkedDate": "2026-12-24",
+      "note": "MLG 14.12.2026 cross-platform mentions 01.01–12.12; confirms expression, no claim of current week or actual scenario."
+    }
+  },
+  {
+    "inventoryId": "constructor:b03-sy-020",
+    "sampleIndex": 54,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "beforePrompt": "В три утра в чате обнаружился странный ботинок. Как назвать расследование?",
+    "beforePayload": {
+      "id": "b03-sy-020",
+      "game": "sync",
+      "prompt": "В три утра в чате обнаружился странный ботинок. Как назвать расследование?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Дело о левой ноге",
+        "Ночной башмак",
+        "Чёртовы шнурки"
+      ]
+    },
+    "beforeDigest": "1e99d66e54781f02146809e03fb5ad7532d9a02690315f6961e8a6838cb85a73",
+    "afterPrompt": "В три утра в чужой спальне звонит будильник. Что неловче услышать?",
+    "afterPayload": {
+      "id": "b03-sy-020",
+      "game": "sync",
+      "prompt": "В три утра в чужой спальне звонит будильник. Что неловче услышать?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Проверь, не забыл ли презервативы",
+        "Пора забирать ребёнка",
+        "Сегодня годовщина свадьбы"
+      ]
+    },
+    "afterDigest": "2e20eb9dbe46de4a3a2389a07193a55da4cc4a1d59c4b730899d12d7c68cc9f4",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.4536082474226804,
+        "ordinary:sync:party:271d4e31b6c3b2094d12",
+        "Пришли на чужой юбилей. Что делаем?"
+      ],
+      [
+        0.4369747899159664,
+        "constructor:b03-sy-007",
+        "Друг готовит оправдание за двойную игру. Что ему сказать?"
+      ],
+      [
+        0.423728813559322,
+        "ordinary:sync:spicy:9732d18b923af7fa3ea0",
+        "Неловкая переписка высветилась на проекторе. Что делать?"
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b03-sy-020",
+    "candidateIndex": 9,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "score": 9.3,
+    "weightedScore": 9.3,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Один ночной сюжет, три коротких неловких ответа, именно совпадение мнений.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b12-co-025",
+    "sampleIndex": 84,
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "beforePrompt": "Подсудимый объявил телевизор соперником после второго сезона любимого сериала симпатии.",
+    "beforePayload": {
+      "id": "b12-co-025",
+      "game": "court",
+      "prompt": "Подсудимый объявил телевизор соперником после второго сезона любимого сериала симпатии.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "9213789726843e30f872d7ac88d5bfd6f391d54958f1885e7ade0ed66f9d1a99",
+    "afterPrompt": "Подсудимый попросил заменить официанта на свидании: партнёр слишком широко улыбнулся первому.",
+    "afterPayload": {
+      "id": "b12-co-025",
+      "game": "court",
+      "prompt": "Подсудимый попросил заменить официанта на свидании: партнёр слишком широко улыбнулся первому.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "d39f00a459ee29120906dfdf79259a884172d481f7ff8ee93f48bd57333a4e0b",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.4936708860759494,
+        "ordinary:court:smart:99ae1581da94f3b5e1e2",
+        "Подсудимый заменил домашнее задание ответом чат-бота, а бот сдал его."
+      ],
+      [
+        0.48314606741573035,
+        "constructor:b12-co-030",
+        "Подсудимый позвал симпатию на свидание с обязательным дресс-кодом «оденься не лучше меня»."
+      ],
+      [
+        0.46060606060606063,
+        "constructor:b09-co-021",
+        "Подсудимый пришёл на свидание с цветами, а на них оставил ценник «для коллег»."
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b12-co-025",
+    "candidateIndex": 11,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 9
+    },
+    "score": 9.2,
+    "weightedScore": 9.2,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Одна ревнивая выходка, спорная и хорошо понятна вслух, не требует действий от участника.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b04-wh-017",
+    "sampleIndex": 24,
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags",
+      "whoAmong"
+    ],
+    "adult": true,
+    "beforePrompt": "Кто из нас пошутит, что ревнует даже к любимому сериалу своей симпатии?",
+    "beforePayload": {
+      "id": "b04-wh-017",
+      "game": "who",
+      "prompt": "Кто из нас пошутит, что ревнует даже к любимому сериалу своей симпатии?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "35cf8de1096785482b4a21aedc3c85afb3d721d28d6660ea054624e095b223a4",
+    "afterPrompt": "Кто из нас сверит на общей фотографии, чья рука лежит на талии его партнёра?",
+    "afterPayload": {
+      "id": "b04-wh-017",
+      "game": "who",
+      "prompt": "Кто из нас сверит на общей фотографии, чья рука лежит на талии его партнёра?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "bc8cf29809566fd32dbaad761bab265c6cd53c32216e2d5c28ad1c51bbe633c3",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.5398773006134969,
+        "constructor:b18-wh-006",
+        "Кто поставит на аватарку собственную фотографию для пропуска и назовёт это личным брендом?"
+      ],
+      [
+        0.5223880597014925,
+        "constructor:b07-wh-011",
+        "Кто из нас оставит новый год на экране телефона ещё до марта?"
+      ],
+      [
+        0.5207100591715976,
+        "constructor:b04-wh-024",
+        "Кто из нас оставит пошлое сообщение крашу в комментарии к заказу и заметит это только у курьера?"
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b04-wh-017",
+    "candidateIndex": 12,
+    "scores": {
+      "reaction": 8,
+      "category": 9,
+      "originality": 8,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 9,
+      "replay": 8
+    },
+    "score": 8.55,
+    "weightedScore": 8.55,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Одна узнаваемая ревнивая привычка, быстро выбирают человека; никакого требования проверять реальные фото.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  },
+  {
+    "inventoryId": "constructor:b09-li-039",
+    "sampleIndex": 19,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "adult": true,
+    "beforePrompt": "Две безобидные фразы, которые неудачно прозвучали на ночной тусовке, и одна придумана.",
+    "beforePayload": {
+      "id": "b09-li-039",
+      "game": "lie",
+      "prompt": "Две безобидные фразы, которые неудачно прозвучали на ночной тусовке, и одна придумана.",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ff6d5ea8a74091147e0e16b80986b435fc15c75fc34476777853472cf01f6e81",
+    "afterPrompt": "Две реальные пошлые клички, придуманные на ночной тусовке, и одну выдуманную. Без имён.",
+    "afterPayload": {
+      "id": "b09-li-039",
+      "game": "lie",
+      "prompt": "Две реальные пошлые клички, придуманные на ночной тусовке, и одну выдуманную. Без имён.",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterDigest": "25ee5c6d69153f4a6d9ea1956e1fb07685fc6fab246b7acbf6726ecbb4e2b879",
+    "sourceContext": {
+      "source": null,
+      "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+    },
+    "nearestSameGame": [
+      [
+        0.6486486486486487,
+        "constructor:b18-li-027",
+        "Две реальные попытки намекнуть крашу на ночёвку и одну выдуманную."
+      ],
+      [
+        0.5555555555555556,
+        "constructor:b18-li-003",
+        "Две реальные истории о перепутанных аудиториях и одна выдумка."
+      ],
+      [
+        0.5454545454545454,
+        "constructor:b18-li-033",
+        "Две пошлые реплики, которые ты реально слышал на тусовке, и одну придумай."
+      ]
+    ],
+    "authorStatus": "unreviewed",
+    "id": "constructor:b09-li-039",
+    "candidateIndex": 13,
+    "scores": {
+      "reaction": 9,
+      "category": 10,
+      "originality": 9,
+      "relevance": 9,
+      "naturalness": 9,
+      "clarity": 10,
+      "replay": 9
+    },
+    "score": 9.3,
+    "weightedScore": 9.3,
+    "decision": "pass",
+    "hardFailures": [],
+    "reviewReason": "Ясные две правды и одна ложь; пошлые прозвища без имён, добровольный реальный эпизод.",
+    "reviewedAt": "2026-12-24",
+    "sourceVerification": {
+      "status": "no-factual-claim",
+      "checkedDate": "2026-12-24",
+      "note": "Original fictional/subjective social prompt, no factual/media claim."
+    }
+  }
+]

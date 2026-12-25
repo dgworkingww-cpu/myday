@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "constructor:b09-li-027",
+    "inventoryId": "constructor:b09-li-027",
+    "sampleIndex": 17,
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "scoreBefore": 5.05,
+    "beforePrompt": "Две реальные комедии о неверности, которые ты смотрел, и одну сочини сам как вымышленный фильм.",
+    "afterPrompt": "Два реальных случая, когда флирт по переписке едва не спалился, и один придуманный. Без имён.",
+    "beforePayload": {
+      "id": "b09-li-027",
+      "game": "lie",
+      "prompt": "Две реальные комедии о неверности, которые ты смотрел, и одну сочини сам как вымышленный фильм.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-li-027",
+      "game": "lie",
+      "prompt": "Два реальных случая, когда флирт по переписке едва не спалился, и один придуманный. Без имён.",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "edb3186befbdd6da524a239c8dfad673aecca7a2fadb80daa0c3c52f4f77d56e",
+    "sourceEvidence": [],
+    "reason": "2+1 личные/вымышленные мини-истории вместо теста о кино; не требуется показывать переписку.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "svoyak:42:Геймеры 2026: CS, Fortnite и инди:3:f3e16f5102705a6893b9",
+    "inventoryId": "svoyak:42:Геймеры 2026: CS, Fortnite и инди:3:f3e16f5102705a6893b9",
+    "sampleIndex": 104,
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "party",
+    "topics": null,
+    "adult": false,
+    "scoreBefore": 5.1,
+    "beforePrompt": "Какой отметки достигает число спасаемых роботов в Astro Bot по описанию PlayStation?",
+    "afterPrompt": "В декабрьском Escape the Backrooms есть вечеринка монстров. Какая попытка заставит их погнаться за тобой?",
+    "beforePayload": {
+      "choices": [
+        "50",
+        "300",
+        "100",
+        "1000"
+      ],
+      "correct": 1,
+      "explanation": "В описании указано более трёхсот роботов."
+    },
+    "afterPayload": {
+      "choices": [
+        "Остановить их танцы",
+        "Включить свет",
+        "Сесть на диван",
+        "Надеть праздничный колпак"
+      ],
+      "correct": 0,
+      "explanation": "В Afterparty монстры танцуют и выслеживают того, кто пробует их остановить. Обновление вышло 17 декабря 2026 года."
+    },
+    "beforeDigest": "7e1dc2c9cdd77e539fe6c38302295ba3a4dc417e91c891004795f369b49353ca",
+    "sourceEvidence": [
+      {
+        "url": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today/",
+        "date": "2026-12-17",
+        "type": "Primary publisher statement",
+        "evidence": "Afterparty dancers pursue anyone who tries to stop them; free update launched this day."
+      }
+    ],
+    "reason": "Свежее реальное игровое событие, игровой конфликт вместо подсчёта роботов.",
+    "onlineParity": "Requires exact new catalog revision local+server, same tier/theme, old boards untouched, explicit sources.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": "Геймеры 2026: CS, Fortnite и инди",
+    "tier": 3
+  },
+  {
+    "id": "constructor:b11-id-025",
+    "inventoryId": "constructor:b11-id-025",
+    "sampleIndex": 57,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "scoreBefore": 5.25,
+    "beforePrompt": "Костюмер взрослого бала",
+    "afterPrompt": "Администратор стрип-клуба",
+    "beforePayload": {
+      "id": "b11-id-025",
+      "game": "identity",
+      "prompt": "Костюмер взрослого бала",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b11-id-025",
+      "game": "identity",
+      "prompt": "Администратор стрип-клуба",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "4fac057ae56b782514d2af6802ca51dd70fca84a7d33da67662c1446efa63a35",
+    "sourceEvidence": [],
+    "reason": "Реальная взрослая профессия, узнаваемые да/нет подсказки, не неопределённый костюмер.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b16-st-029",
+    "inventoryId": "constructor:b16-st-029",
+    "sampleIndex": 92,
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "scoreBefore": 5.25,
+    "beforePrompt": "В ночной забег диковинных модных нарядов для взрослых внезапно записался человек в роскошном пижамном костюме. Как его представил ведущий?",
+    "afterPrompt": "В три ночи бывший пишет «ты спишь?», а ты на свидании. Какой ответ всё испортил?",
+    "beforePayload": {
+      "id": "b16-st-029",
+      "game": "story",
+      "prompt": "В ночной забег диковинных модных нарядов для взрослых внезапно записался человек в роскошном пижамном костюме. Как его представил ведущий?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayload": {
+      "id": "b16-st-029",
+      "game": "story",
+      "prompt": "В три ночи бывший пишет «ты спишь?», а ты на свидании. Какой ответ всё испортил?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "3860eb0be02bf0f56177c6d848e8c17cc3e855dde1cf65890108ca9dc95f42cf",
+    "sourceEvidence": [],
+    "reason": "Одна конкретная ночная дилемма, свободный смешной финал.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b05-ch-035",
+    "inventoryId": "constructor:b05-ch-035",
+    "sampleIndex": 32,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "doNotTell",
+      "afterDark"
+    ],
+    "adult": true,
+    "scoreBefore": 5.55,
+    "beforePrompt": "Халат на улице",
+    "afterPrompt": "Прячешь любовника",
+    "beforePayload": {
+      "id": "b05-ch-035",
+      "game": "charades",
+      "prompt": "Халат на улице",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b05-ch-035",
+      "game": "charades",
+      "prompt": "Прячешь любовника",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "a866ccf0d3d754e0c0cba88b632dd62a94597328ae6265ac17efdfa02a51d893",
+    "sourceEvidence": [],
+    "reason": "Два слова, бесконтактная актёрская сцена с воображаемой дверью; взрослый секрет вместо халата.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "ordinary:spy:memes:35eb8fd697c134d2bd70",
+    "inventoryId": "ordinary:spy:memes:35eb8fd697c134d2bd70",
+    "sampleIndex": 40,
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "scoreBefore": 5.85,
+    "beforePrompt": "Студия записи смешных голосов",
+    "afterPrompt": "Павильон пародии на «Баронессу де Синяк»",
+    "beforePayload": [
+      "Студия записи смешных голосов",
+      "Диктор",
+      "Звукорежиссёр",
+      "Сценарист",
+      "Режиссёр",
+      "Монтажёр",
+      "Гость"
+    ],
+    "afterPayload": [
+      "Павильон пародии на «Баронессу де Синяк»",
+      "Ведущий интервью",
+      "Гость в образе",
+      "Гримёр",
+      "Оператор",
+      "Редактор реплик",
+      "Фотограф"
+    ],
+    "beforeDigest": "e7fa309b3f2c15f851a6ee7bc1393a7893a7533c91098e09f929ccabd19b11f0",
+    "sourceEvidence": [
+      {
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "date": "2026-12-14",
+        "type": "Primary cross-platform analytics",
+        "evidence": "Interview meme about Igor Sinyak ranked among 2026 top20."
+      },
+      {
+        "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+        "date": "2026-11",
+        "type": "Editorial context",
+        "evidence": "Actual autumn parody involving stylized generated press-conference appearance; proposed location fictional."
+      }
+    ],
+    "reason": "Воображаемая съёмочная локация по реальному мему 2026, НЕ утверждение о настоящей съёмке; все роли имеют различимые задачи.",
+    "onlineParity": "Ordinary local stock; if online equivalent exists require explicit new pinned bank parity review.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "caption:caption-photo-v21-mayonnaise:smart",
+    "inventoryId": "caption:caption-photo-v21-mayonnaise:smart",
+    "sampleIndex": 99,
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "scoreBefore": 5.85,
+    "beforePrompt": "Напиши презентацию продукта одной короткой фразой, не объясняя состав.",
+    "afterPrompt": "Два эксперта изучают этот аппарат. Придумай сенсационный заголовок их открытия.",
+    "beforePayload": {
+      "sceneId": "caption-photo-v21-mayonnaise",
+      "tag": "food"
+    },
+    "afterPayload": {
+      "sceneId": "caption-photo-v21-mayonnaise",
+      "tag": "food"
+    },
+    "beforeDigest": "fed307d420d7c411de73e0b063152d0b1a162494ca4de5d80d5a429f49b5f3e8",
+    "sourceEvidence": [],
+    "reason": "Слова привязаны к видимой сцене: два человека и демонстрируемое устройство; не требует угадать состав майонеза.",
+    "onlineParity": "Same actual image/scene; approved prompt only in new local+online compatible revision, do not claim original meme.",
+    "decision": "proposed-await-independent-review",
+    "media": "media/v16/m-1591df787d10c9.webp",
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b16-id-011",
+    "inventoryId": "constructor:b16-id-011",
+    "sampleIndex": 59,
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "darkHumor",
+      "absurd"
+    ],
+    "adult": false,
+    "scoreBefore": 6.25,
+    "beforePrompt": "Призрак недоставленной пиццы",
+    "afterPrompt": "Дракула",
+    "beforePayload": {
+      "id": "b16-id-011",
+      "game": "identity",
+      "prompt": "Призрак недоставленной пиццы",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b16-id-011",
+      "game": "identity",
+      "prompt": "Дракула",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "7b9f738dda236a93f0535cc5fc8b1adab9092f0b1bbff7331c1debbc91ab68a7",
+    "sourceEvidence": [],
+    "reason": "Узнаваемый абсурдно-мрачный персонаж, однозначный ответ на да/нет; не произвольное сочетание объектов.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b06-ra-007",
+    "inventoryId": "constructor:b06-ra-007",
+    "sampleIndex": 88,
+    "scope": "constructor",
+    "game": "ranking",
+    "mood": null,
+    "topics": [
+      "money",
+      "humor"
+    ],
+    "adult": false,
+    "scoreBefore": 6.3,
+    "beforePrompt": "Насколько сильно пожалеешь о покупке, если надо платить за её хранение?",
+    "afterPrompt": "Насколько жалко купить кресло-мешок, которое не влезло в квартиру, а теперь платить за его хранение?",
+    "beforePayload": {
+      "id": "b06-ra-007",
+      "game": "ranking",
+      "prompt": "Насколько сильно пожалеешь о покупке, если надо платить за её хранение?",
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b06-ra-007",
+      "game": "ranking",
+      "prompt": "Насколько жалко купить кресло-мешок, которое не влезло в квартиру, а теперь платить за его хранение?",
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "10342d7cfb35bf0717af95797734054647a9c9a6bd4925e3001d8fc79bc7a193",
+    "sourceEvidence": [],
+    "reason": "Конкретный финансовый абсурд, разные степени сожаления.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b08-fl-015",
+    "inventoryId": "constructor:b08-fl-015",
+    "sampleIndex": 47,
+    "scope": "constructor",
+    "game": "flag",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "scoreBefore": 6.35,
+    "beforePrompt": "Устраивает романтический спор с игрушечным медведем, потому что тот получил слишком много внимания.",
+    "afterPrompt": "Просит показать переписку с бывшим, но предлагает первым показать свою.",
+    "beforePayload": {
+      "id": "b08-fl-015",
+      "game": "flag",
+      "prompt": "Устраивает романтический спор с игрушечным медведем, потому что тот получил слишком много внимания.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b08-fl-015",
+      "game": "flag",
+      "prompt": "Просит показать переписку с бывшим, но предлагает первым показать свою.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6a539201e54c0aca1dc2afbdc10ecf1367dc17d9c0931de9b3b01f03387d505f",
+    "sourceEvidence": [],
+    "reason": "Ревность, взаимность и личные границы — реально спорное поведение, никто не обязан показывать сообщения.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b16-co-004",
+    "inventoryId": "constructor:b16-co-004",
+    "sampleIndex": 83,
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "adult": false,
+    "scoreBefore": 6.35,
+    "beforePrompt": "Подсудимый указатель аудитории обвиняется в систематическом отправлении студентов на факультет рыбоводства.",
+    "afterPrompt": "Подсудимый положил телефон на чужую парту, чтобы препод решил, что шпаргалка не его.",
+    "beforePayload": {
+      "id": "b16-co-004",
+      "game": "court",
+      "prompt": "Подсудимый указатель аудитории обвиняется в систематическом отправлении студентов на факультет рыбоводства.",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b16-co-004",
+      "game": "court",
+      "prompt": "Подсудимый положил телефон на чужую парту, чтобы препод решил, что шпаргалка не его.",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "db43bfb7f215934ecd9c8a9e1610e148b42e17b3f0147b35bbf8e5f67fe22739",
+    "sourceEvidence": [],
+    "reason": "Есть ущерб, виновник, свидетель и защита, суд работает без предметов.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b12-co-021",
+    "inventoryId": "constructor:b12-co-021",
+    "sampleIndex": 82,
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "scoreBefore": 6.4,
+    "beforePrompt": "Подсудимый на свидании попытался оплатить комплимент накопительной картой.",
+    "afterPrompt": "Подсудимый отправил человеку со свидания скриншот, где друзья оценивали его подкат.",
+    "beforePayload": {
+      "id": "b12-co-021",
+      "game": "court",
+      "prompt": "Подсудимый на свидании попытался оплатить комплимент накопительной картой.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b12-co-021",
+      "game": "court",
+      "prompt": "Подсудимый отправил человеку со свидания скриншот, где друзья оценивали его подкат.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ff600218e55101600b788f4aff16a67f8e1efeec1d7f6f1d80806532acbe6ab8",
+    "sourceEvidence": [],
+    "reason": "Правдоподобный взрослый фейл, можно спорить об умысле или случайности.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b03-fi-005",
+    "inventoryId": "constructor:b03-fi-005",
+    "sampleIndex": 28,
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "couples",
+      "greenFlags"
+    ],
+    "adult": false,
+    "scoreBefore": 6.5,
+    "beforePrompt": "Назови три вещи, которые в паре лучше обсуждать заранее, а не угадывать.",
+    "afterPrompt": "Назови три причины, почему партнёр честно скажет: «Мне нужен вечер без тебя».",
+    "beforePayload": {
+      "id": "b03-fi-005",
+      "game": "five",
+      "prompt": "Назови три вещи, которые в паре лучше обсуждать заранее, а не угадывать.",
+      "topics": [
+        "couples",
+        "greenFlags"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b03-fi-005",
+      "game": "five",
+      "prompt": "Назови три причины, почему партнёр честно скажет: «Мне нужен вечер без тебя».",
+      "topics": [
+        "couples",
+        "greenFlags"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "042c5f71133b7f302b12c4c035de31bde9f27c0534beddaf44a29215e931a90f",
+    "sourceEvidence": [],
+    "reason": "Зелёный флаг границ, смешные или серьёзные варианты в блице.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+    "inventoryId": "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+    "sampleIndex": 61,
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "spicy",
+    "topics": null,
+    "adult": true,
+    "scoreBefore": 6.5,
+    "beforePrompt": "Странный фетиш / Странная привычка",
+    "afterPrompt": "Секс-игрушка / Смазка",
+    "beforePayload": [
+      "Странный фетиш",
+      "Странная привычка"
+    ],
+    "afterPayload": [
+      "Секс-игрушка",
+      "Смазка"
+    ],
+    "beforeDigest": "ead9c31bbd16d9ecc66d420036eb97df71833cad0a073de16967328466edeb3c",
+    "sourceEvidence": [],
+    "reason": "Конкретные взрослые предметы, сходные ситуации и равные нейтральные подсказки; без показа или выполнения.",
+    "onlineParity": "Ordinary local stock; if online equivalent exists require explicit new pinned bank parity review.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b19-ne-015",
+    "inventoryId": "constructor:b19-ne-015",
+    "sampleIndex": 13,
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "roast",
+      "stupid"
+    ],
+    "adult": false,
+    "scoreBefore": 6.55,
+    "beforePrompt": "Я никогда не спорил с человеком, который оказался прав, исключительно из-за красивого финала спора.",
+    "afterPrompt": "Я никогда не спорил до последнего, а потом тихо удалял сообщение со своим аргументом.",
+    "beforePayload": {
+      "id": "b19-ne-015",
+      "game": "never",
+      "prompt": "Я никогда не спорил с человеком, который оказался прав, исключительно из-за красивого финала спора.",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayload": {
+      "id": "b19-ne-015",
+      "game": "never",
+      "prompt": "Я никогда не спорил до последнего, а потом тихо удалял сообщение со своим аргументом.",
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "c7bcc6d4571a03434c36d62957dfdeb312ef1af70e331c989622874aba2c6217",
+    "sourceEvidence": [],
+    "reason": "Конкретный узнаваемый конфликт и лицо сохраняется комическим способом.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b03-da-011",
+    "inventoryId": "constructor:b03-da-011",
+    "sampleIndex": 9,
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "hardcore",
+      "provocations"
+    ],
+    "adult": false,
+    "scoreBefore": 6.65,
+    "beforePrompt": "Придумай обвинение для последнего съеденного кусочка пиццы и тут же оправдай его.",
+    "afterPrompt": "За 15 секунд объясни, почему именно тебя нельзя пускать в ведущие этой вечеринки.",
+    "beforePayload": {
+      "id": "b03-da-011",
+      "game": "dare",
+      "prompt": "Придумай обвинение для последнего съеденного кусочка пиццы и тут же оправдай его.",
+      "topics": [
+        "hardcore",
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b03-da-011",
+      "game": "dare",
+      "prompt": "За 15 секунд объясни, почему именно тебя нельзя пускать в ведущие этой вечеринки.",
+      "topics": [
+        "hardcore",
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "311625c131e4e9bef91c38c7faaac1267ed73a8545a830c463c447f8c8e87eb6",
+    "sourceEvidence": [],
+    "reason": "Точная провокация через добровольную самопрожарку, нет контакта или личных данных.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b09-ch-005",
+    "inventoryId": "constructor:b09-ch-005",
+    "sampleIndex": 33,
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "students",
+      "cringe"
+    ],
+    "adult": false,
+    "scoreBefore": 6.7,
+    "beforePrompt": "Зевнувший отличник",
+    "afterPrompt": "Прячешь шпаргалку",
+    "beforePayload": {
+      "id": "b09-ch-005",
+      "game": "charades",
+      "prompt": "Зевнувший отличник",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayload": {
+      "id": "b09-ch-005",
+      "game": "charades",
+      "prompt": "Прячешь шпаргалку",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "c7b749ea583871f29f6de9dbb1af1690ba72bc30c685514b5316663d2fad4d3b",
+    "sourceEvidence": [],
+    "reason": "Два слова, видимые действия и воображаемый предмет, без обязательной речи.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "constructor:b05-sy-036",
+    "inventoryId": "constructor:b05-sy-036",
+    "sampleIndex": 52,
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "scoreBefore": 6.7,
+    "beforePrompt": "Что вымышленный изменщик забудет скрыть в переписке?",
+    "afterPrompt": "Какой след после тайного свидания выдаст вымышленного изменщика?",
+    "beforePayload": {
+      "id": "b05-sy-036",
+      "game": "sync",
+      "prompt": "Что вымышленный изменщик забудет скрыть в переписке?",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Закреплённое признание",
+        "Сердечко у контакта",
+        "Автоприветствие"
+      ]
+    },
+    "afterPayload": {
+      "id": "b05-sy-036",
+      "game": "sync",
+      "prompt": "Какой след после тайного свидания выдаст вымышленного изменщика?",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Чек из ресторана",
+        "Сообщение «доехал?»",
+        "Совместное фото"
+      ]
+    },
+    "beforeDigest": "1c0dbd9689bfc2fe682ec775a4bd080bafb288b5d0f8b19cc19cd03d02ce2335",
+    "sourceEvidence": [],
+    "reason": "Три правдоподобных конкретных реакции для совпадения, не совет скрывать измену.",
+    "onlineParity": "Local constructor selector; old IDs/topics/adult/intensity retained; online bank untouched.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  },
+  {
+    "id": "svoyak:42:Рождество в кино пошло не так:3:06b6a6ea99ec9b370eb2",
+    "inventoryId": "svoyak:42:Рождество в кино пошло не так:3:06b6a6ea99ec9b370eb2",
+    "sampleIndex": 103,
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "holiday",
+    "topics": null,
+    "adult": false,
+    "scoreBefore": 6.7,
+    "beforePrompt": "В Family Switch (2023) перед Рождеством семья получает неожиданный подарок. Какой?",
+    "afterPrompt": "В новогодней комедии All for Christmas (2026) зрители заметили странность в переписке героини. Какую?",
+    "beforePayload": {
+      "choices": [
+        "Возможность читать мысли",
+        "Обмен телами",
+        "Невидимость",
+        "Заморозку времени"
+      ],
+      "correct": 1,
+      "explanation": "Родители и дети оказываются в телах друг друга, согласно Netflix."
+    },
+    "afterPayload": {
+      "choices": [
+        "Она не касалась экрана",
+        "Чат был с самой собой",
+        "Имя собеседника менялось",
+        "Телефон был перевёрнут вверх ногами"
+      ],
+      "correct": 0,
+      "explanation": "Зрители заметили, что пальцы актрисы зависали над экраном, хотя героиня изображала набор текста; актриса затем отшутилась в TikTok."
+    },
+    "beforeDigest": "2830867e22f8e4e862f6ba5ac7397b68d8bee3c360e943a21900164d220d7f10",
+    "sourceEvidence": [
+      {
+        "url": "https://people.com/whitney-leavitt-addresses-fake-texting-in-christmas-movie-12283272",
+        "date": "2026-11/12",
+        "type": "Editorial footage context, not clip rights",
+        "evidence": "Fingers failed to touch phone screen while actress mimed texting; public TikTok response reported."
+      },
+      {
+        "url": "https://www.justjared.com/2026/11/28/whitney-leavitt-reacts-after-viewers-spot-her-fake-texting-in-all-for-christmas/",
+        "date": "2026-11-28",
+        "type": "Independent editorial confirmation",
+        "evidence": "Visible hovering fingers and actress response."
+      },
+      {
+        "url": "https://www.netflix.com/title/82982109",
+        "date": "2026",
+        "type": "Primary title/plot metadata",
+        "evidence": "Film premise and cast."
+      }
+    ],
+    "reason": "Реальный свежий ноябрьский кино-мем о неудачной актёрской имитации, без показа защищённого фрагмента.",
+    "onlineParity": "Requires exact new catalog revision local+server, same tier/theme, old boards untouched, explicit sources.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": "Рождество в кино пошло не так",
+    "tier": 3
+  },
+  {
+    "id": "ordinary:who:memes:5df8ab97d2d8b803f82a",
+    "inventoryId": "ordinary:who:memes:5df8ab97d2d8b803f82a",
+    "sampleIndex": 20,
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "memes",
+    "topics": null,
+    "adult": false,
+    "scoreBefore": 6.85,
+    "beforePrompt": "Кто купит огромные очки ради одного мемного фото?",
+    "afterPrompt": "Кто подпишет фото ржавого чайника «Муся, это ты?» и будет доказывать, что похож?",
+    "beforePayload": "Кто купит огромные очки ради одного мемного фото?",
+    "afterPayload": "Кто подпишет фото ржавого чайника «Муся, это ты?» и будет доказывать, что похож?",
+    "beforeDigest": "7fae7f31ad1383f86c69686aca8aaca2888e66883253630890d1c5a3067fcd08",
+    "sourceEvidence": [
+      {
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "date": "2026-12-14",
+        "type": "Primary cross-platform analytics",
+        "evidence": "Muся format involves absurd pictures of objects/animals and phrase; invented kettle example expressly creative not real clip."
+      }
+    ],
+    "reason": "Настоящий 2026 формат нелепой идентификации предметов; новый социальный персонаж, не заучивание определения.",
+    "onlineParity": "Ordinary local stock; if online equivalent exists require explicit new pinned bank parity review.",
+    "decision": "proposed-await-independent-review",
+    "media": null,
+    "theme": null,
+    "tier": null
+  }
+]

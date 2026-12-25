@@ -1,3 +1,4 @@
+import {restoreV54V55HistoricalRow} from "./editorial-history-v54-v55.mjs";
 import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ const moods=['party','memes','smart','spicy','holiday'];
 const by=new Map(constructorChangesV30.map(r=>[r.id,r]));
 // On preview baseline, exact original cards exist. On integration, reversible patch values
 // reconstruct every prior row so test still proves old fields, all untouched metadata and new values.
-async function snapshot(){const loaded=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat();return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;for(const [k,v] of Object.entries(r.after))assert.deepEqual(c[k],v,c.id+' actual lazy selector');return {...c,...r.before};});}
+async function snapshot(){const loaded=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat();return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;c=restoreV54V55HistoricalRow(c);for(const [k,v] of Object.entries(r.after))assert.deepEqual(c[k],v,c.id+' actual lazy selector');return {...c,...r.before};});}
 test('34 independently accepted stable IDs revised, all metadata and 3335-row count, 21 adult, mechanics and topic filtering retained',async()=>{
  const raw=await snapshot(),reviewed=reviewV30Topics(raw);assert.equal(constructorChangesV30.length,34);assert.equal(by.size,34);assert.equal(raw.length,3335);assert.equal(reviewed.length,raw.length);validateCatalog(reviewed);
  assert.equal(new Set(reviewed.map(c=>norm(c.prompt))).size,reviewed.length);

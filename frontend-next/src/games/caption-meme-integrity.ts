@@ -1,4 +1,4 @@
-import {captionMoods,captionPool,type CaptionRound} from './caption-visual-model.ts';
+import {captionMoods,captionPool,captionSceneV5,type CaptionRound} from './caption-visual-model.ts';
 import {captionOriginal2026} from './caption-original-2026.ts';
 import type {CaptionMood,CaptionTag} from './caption-visual-data.ts';
 export type LocalCaptionMood=CaptionMood|'reactions';
@@ -18,7 +18,7 @@ export const localCaptionMoods:readonly {id:LocalCaptionMood;label:string;desc:s
 export function isVerifiedOriginalMeme(round:CaptionRound){return ORIGINAL_MEME_APPROVALS.some(a=>a.sceneId===round.scene.id&&a.sha256===round.scene.sha256&&a.assetSource===round.scene.source&&/^https:\/\//.test(a.assetSource)&&a.memeName.length>0&&/^https:\/\//.test(a.exactOriginalSource)&&/^https:\/\//.test(a.recognitionEvidence)&&/^https:\/\//.test(a.additionalRecognitionEvidence)&&/^https:\/\//.test(a.rightsEvidence));}
 export function localCaptionPool(mood:LocalCaptionMood,tags:readonly CaptionTag[]=[]){
  if(mood==='memes')return captionOriginal2026.filter(r=>!isQuarantinedCaption(r)&&isVerifiedOriginalMeme(r)&&(!tags.length||tags.includes(r.scene.tag)));
- return captionPool(mood==='reactions'?'memes':mood,tags).filter(r=>!isQuarantinedCaption(r));
+ return captionPool(mood==='reactions'?'memes':mood,tags).filter(r=>!isQuarantinedCaption(r)).map(r=>{const scene=captionSceneV5(r.scene);return {...r,scene,prompt:r.prompt===r.scene.prompts.smart&&scene!==r.scene?scene.prompts.smart!:r.prompt};});
 }
 export function localCaptionCount(mood:LocalCaptionMood,tags:readonly CaptionTag[],seen:readonly string[],repeat:boolean){const all=localCaptionPool(mood,tags);const fresh=all.filter(r=>!seen.includes(r.scene.id));return {total:all.length,fresh:fresh.length,available:repeat?all.length:fresh.length};}
 export function drawLocalCaptionRounds(mood:LocalCaptionMood,tags:readonly CaptionTag[],seen:readonly string[],rounds:number,repeat:boolean,rng=Math.random):CaptionRound[]{

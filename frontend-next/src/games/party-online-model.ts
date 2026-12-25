@@ -5,7 +5,7 @@ export type PartyOnlineGame="flag"|"sync"|"who"|"spy"|"imposter";
 export type OnlineMood="party"|"memes"|"smart"|"spicy"|"mix"|"holiday";
 export type PartyPhase="lobby"|"discuss"|"vote"|"reveal"|"closed";
 export type PartyRoom={
- code:string;game:PartyOnlineGame;phase:PartyPhase;rev:number;me:number;host:number;bankRevision?:15|16|17|18|19|20;
+ code:string;game:PartyOnlineGame;phase:PartyPhase;rev:number;me:number;host:number;bankRevision?:15|16|17|18|19|20|21;
  players:{seat:number;name:string;points:number;ready:boolean;own:boolean}[];
  round:number;total:number;finished?:boolean;max:number;mood:OnlineMood;now?:number;
  prompt?:string;choices?:string[];ownVote?:number|null;voted?:number;

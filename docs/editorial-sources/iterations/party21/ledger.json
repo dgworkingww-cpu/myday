@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "iteration": "party21",
+  "fullGateSHA256": "8a2934f09108437a9f04d0415f741dcb1eefb1850a1a4000b4e74fb10749d796",
+  "accepted2SHA256": "1ab938fb1c2485c78212ea54f53dde85092d5e90656863c233315896f93df594",
+  "inventoryBeforeSHA256": "877aec6be57bc8977218d61b0e59b9e33bfa66a441947f6d9ee19d12909c28d7",
+  "inventoryAfterSHA256": "373267e1592ac102aa9060d2096b10320cd94e33b0640cb6c0202abd6a0f142b",
+  "bank20SHA256": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+  "bank21SHA256": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+  "rows": [
+    {
+      "candidateId": "ordinary:spy:memes:35eb8fd697c134d2bd70",
+      "bankIndex": 7,
+      "newRuntimeId": "ordinary:spy:memes:403f3a6a9459b883dd79",
+      "beforePayload": [
+        "Студия записи смешных голосов",
+        "Диктор",
+        "Звукорежиссёр",
+        "Сценарист",
+        "Режиссёр",
+        "Монтажёр",
+        "Гость"
+      ],
+      "afterPayload": [
+        "Павильон пародии на «Баронессу де Синяк»",
+        "Ведущий интервью",
+        "Гость в образе",
+        "Гримёр",
+        "Оператор",
+        "Редактор реплик",
+        "Фотограф"
+      ],
+      "beforePromptDigest": "e7fa309b3f2c15f851a6ee7bc1393a7893a7533c91098e09f929ccabd19b11f0",
+      "afterPromptDigest": "7796cd057759fc5b1b2ffa3ab72bb495b90b4473baa259d59749de8d55d5e993",
+      "gateBeforeDigest": "e7fa309b3f2c15f851a6ee7bc1393a7893a7533c91098e09f929ccabd19b11f0",
+      "gateAfterDigest": "7796cd057759fc5b1b2ffa3ab72bb495b90b4473baa259d59749de8d55d5e993",
+      "game": "spy",
+      "mood": "memes",
+      "adult": false,
+      "score": 9.05,
+      "sourceEvidence": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "type": "Primary cross-platform analytics",
+          "evidence": "Interview meme about Igor Sinyak ranked among 2026 top20."
+        },
+        {
+          "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+          "date": "2026-11",
+          "type": "Editorial context",
+          "evidence": "Actual autumn parody involving stylized generated press-conference appearance; proposed location fictional."
+        }
+      ],
+      "sourceVerification": {
+        "status": "verified-current-fictional-meme-inspiration",
+        "checkedDate": "2026-12-24",
+        "references": [
+          "https://www.mlg.ru/ratings/research/15270/",
+          "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/"
+        ],
+        "note": "MLG line103 confirms actual Sinyak interview meme; Metro exact lines140–155 AI-generated press conference parody. Proposed filming pavilion fictitious."
+      },
+      "sourceMediaRights": "none_claimed",
+      "sourceOriginalMediaSeen": false,
+      "independentReason": "Пародийная площадка — явно вымысел, точный ноябрьский мем подтверждают Metro lines140–155 и MLG line103. Шесть ролей различимы, источник не объявлен настоящей площадкой."
+    },
+    {
+      "candidateId": "ordinary:who:memes:5df8ab97d2d8b803f82a",
+      "bankIndex": 6,
+      "newRuntimeId": "ordinary:who:memes:795f28accc6483bd934e",
+      "beforePayload": "Кто купит огромные очки ради одного мемного фото?",
+      "afterPayload": "Кто подпишет фото ржавого чайника «Муся, это ты?» и будет доказывать, что похож?",
+      "beforePromptDigest": "7fae7f31ad1383f86c69686aca8aaca2888e66883253630890d1c5a3067fcd08",
+      "afterPromptDigest": "398ce931a02af1e1b0d97019c1201dfe3d52993586d619609173bed1bf0cb54a",
+      "gateBeforeDigest": "7fae7f31ad1383f86c69686aca8aaca2888e66883253630890d1c5a3067fcd08",
+      "gateAfterDigest": "398ce931a02af1e1b0d97019c1201dfe3d52993586d619609173bed1bf0cb54a",
+      "game": "who",
+      "mood": "memes",
+      "adult": false,
+      "score": 9.2,
+      "sourceEvidence": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "type": "Primary cross-platform analytics",
+          "evidence": "Muся format involves absurd pictures of objects/animals and phrase; invented kettle example expressly creative not real clip."
+        }
+      ],
+      "sourceVerification": {
+        "status": "verified-current-fictional-meme-inspiration",
+        "checkedDate": "2026-12-24",
+        "references": [
+          "https://www.mlg.ru/ratings/research/15270/"
+        ],
+        "note": "Primary annual ranking line121 describes absurd photos of animals/objects with phrase «Муся, это ты?». Kettle example is fictional social prompt."
+      },
+      "sourceMediaRights": "none_claimed",
+      "sourceOriginalMediaSeen": false,
+      "independentReason": "MLG 14.12 line121 подтверждает формат «Муся, это ты?» на абсурдных животных/предметах. Ржавый чайник — придуманный пример, не утверждение о конкретной вирусной фотографии; вопрос провоцирует смешное голосование."
+    }
+  ],
+  "sourcesRechecked": [
+    {
+      "url": "https://www.mlg.ru/ratings/research/15270/",
+      "published": "2026-12-14",
+      "period": "2026-01-01 to 2026-12-12",
+      "method": "count of Russian-language sources across platforms, not current-day TikTok ranking",
+      "relevance": "annual entries 10 and 19 identify Sinyak interview and Muся absurd object/animal caption"
+    },
+    {
+      "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+      "published": "2026-11-11",
+      "relevance": "editorial source documents actual AI press conference parody; fictional location invented for game"
+    }
+  ],
+  "summary": {
+    "activeBefore": 6018,
+    "activeAfter": 6018,
+    "unchangedRows": 6029,
+    "replaced": 2,
+    "addedMedia": 0
+  },
+  "note": "Fictional original prompts; sources only context, no media downloads or rights grants. Existing immutable bank20 exact; explicit new revision21 only."
+}

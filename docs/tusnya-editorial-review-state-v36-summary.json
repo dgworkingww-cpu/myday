@@ -1,0 +1,152 @@
+{
+  "summary": {
+    "total": 6031,
+    "pass": 1380,
+    "revise": 426,
+    "retire": 14,
+    "unreviewed": 4211,
+    "history": 376
+  },
+  "activeOnly": {
+    "unreviewed": 4198,
+    "pass": 1380,
+    "revise": 426,
+    "retire": 14
+  },
+  "byGame": {
+    "truth": {
+      "pass": 70,
+      "revise": 13,
+      "retire": 0,
+      "unreviewed": 268
+    },
+    "dare": {
+      "pass": 73,
+      "revise": 17,
+      "retire": 0,
+      "unreviewed": 253
+    },
+    "never": {
+      "pass": 62,
+      "revise": 22,
+      "retire": 0,
+      "unreviewed": 273
+    },
+    "lie": {
+      "pass": 59,
+      "revise": 18,
+      "retire": 1,
+      "unreviewed": 134
+    },
+    "who": {
+      "pass": 77,
+      "revise": 10,
+      "retire": 0,
+      "unreviewed": 364
+    },
+    "five": {
+      "pass": 68,
+      "revise": 12,
+      "retire": 1,
+      "unreviewed": 175
+    },
+    "charades": {
+      "pass": 58,
+      "revise": 25,
+      "retire": 2,
+      "unreviewed": 288
+    },
+    "alias": {
+      "pass": 62,
+      "revise": 16,
+      "retire": 1,
+      "unreviewed": 162
+    },
+    "spy": {
+      "pass": 48,
+      "revise": 29,
+      "retire": 0,
+      "unreviewed": 170
+    },
+    "flag": {
+      "pass": 68,
+      "revise": 11,
+      "retire": 2,
+      "unreviewed": 245
+    },
+    "sync": {
+      "pass": 63,
+      "revise": 20,
+      "retire": 0,
+      "unreviewed": 191
+    },
+    "identity": {
+      "pass": 45,
+      "revise": 33,
+      "retire": 2,
+      "unreviewed": 113
+    },
+    "imposter": {
+      "pass": 54,
+      "revise": 21,
+      "retire": 0,
+      "unreviewed": 94
+    },
+    "phone": {
+      "pass": 68,
+      "revise": 17,
+      "retire": 0,
+      "unreviewed": 182
+    },
+    "wrong": {
+      "pass": 57,
+      "revise": 27,
+      "retire": 2,
+      "unreviewed": 69
+    },
+    "auction": {
+      "pass": 64,
+      "revise": 18,
+      "retire": 1,
+      "unreviewed": 109
+    },
+    "court": {
+      "pass": 78,
+      "revise": 14,
+      "retire": 0,
+      "unreviewed": 105
+    },
+    "ranking": {
+      "pass": 68,
+      "revise": 22,
+      "retire": 1,
+      "unreviewed": 98
+    },
+    "story": {
+      "pass": 76,
+      "revise": 13,
+      "retire": 1,
+      "unreviewed": 101
+    },
+    "caption": {
+      "pass": 33,
+      "revise": 26,
+      "retire": 0,
+      "unreviewed": 17
+    },
+    "svoyak": {
+      "pass": 129,
+      "revise": 42,
+      "retire": 0,
+      "unreviewed": 800
+    }
+  },
+  "newExactApprovalsProtocol2": 70,
+  "protocol2Only": {
+    "pass": 70,
+    "activeUnreviewedV2": 5948
+  },
+  "historicalMediaHoldCleared": 6,
+  "method": "Exact active selector IDs+prompt/payload/source/category context; legacy seven-axis audit and 70 independently approved protocol2 ten-axis edits separately reported. Unreviewed != accepted. Six exact media-source holds cleared without raising historic scores.",
+  "currentReleaseStatus": "staged, actual frontend and backend publication not yet verified"
+}

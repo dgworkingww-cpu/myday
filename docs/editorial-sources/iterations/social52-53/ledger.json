@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "iteration": "social52-53",
+  "checkedOn": "2026-12-24",
+  "linkedSHA256": {
+    "gate52.json": "3a2b4c6450998e442b3e69fcd0b9fd61cead20ebec52513e8c99aa525fb243f4",
+    "gate53.json": "6f897151bd27722ebae7f599c63017e869869bbe5a34f0c9a9cee5fb625e0460",
+    "candidate52.json": "19d8860823ca172a8cf38622b0678145f8b2deaf056223199b653922e889b9f3",
+    "candidate53.json": "fac3d41dba41ecc41a7cbda88351701ee237129f940e97dc66388bc88c5ef14a",
+    "runtime16.json": "bdd29465ca61058c31eddf4aedc0821fbce8cb25f0b4996c36b27a0c4445abe5"
+  },
+  "selectorTestSHA256": "5819d3c7545742add3b036f6636ae26c192719ba7fd01fa84d8c27187e32338b",
+  "rows": [
+    {
+      "inventoryId": "constructor:b19-ne-026",
+      "beforeDigest": "8fdcdbc46764db5c500d6f4934ea38a1a4ebc3a14c62d088bf6327e1d9d3a2e6",
+      "approvedAfterDigest": "605eaa804bfb05659160868c52a3de0bdb9f3cd448969d0f4d495e023baaa2cc",
+      "runtimePromptDigest": "605eaa804bfb05659160868c52a3de0bdb9f3cd448969d0f4d495e023baaa2cc",
+      "scope": "constructor",
+      "game": "never",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:t15-lie-009",
+      "beforeDigest": "40021b9c8d05cf296e57f118411d1678599a4802b1015d458025e1af3700e78e",
+      "approvedAfterDigest": "da21694489ab54418ecc41cd3cd9b146fe5d9c0112e486c6d70324d1839d9f25",
+      "runtimePromptDigest": "da21694489ab54418ecc41cd3cd9b146fe5d9c0112e486c6d70324d1839d9f25",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "adult",
+        "doNotTell",
+        "uncensored"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b05-wh-023",
+      "beforeDigest": "8a6df5c87442cf26d79ddce4fac88adace923f13c54042b1ac95b2c087f8cb30",
+      "approvedAfterDigest": "01ed914ea683010d8a33dba9ca78c70ae282f0d3808234b36e1738e4bff5e2eb",
+      "runtimePromptDigest": "01ed914ea683010d8a33dba9ca78c70ae282f0d3808234b36e1738e4bff5e2eb",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b04-ch-020",
+      "beforeDigest": "48670040ba0f077b6a62bdb83e8400eb9d1e0bdf0fcec2d6eff483c1ae2786dd",
+      "approvedAfterDigest": "069aae8fc57d2661bf049d993fb528eec5021c2ba9f2bdc4f3dd2d9f4bfcc3e0",
+      "runtimePromptDigest": "069aae8fc57d2661bf049d993fb528eec5021c2ba9f2bdc4f3dd2d9f4bfcc3e0",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "score": 8.65,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b12-ch-007",
+      "beforeDigest": "0c0add7f1348dd066bdfabf05192402666445b55f2ed4e4be775e67edcace550",
+      "approvedAfterDigest": "d1f5b5c2473347a7f5944399f1968048ea999a1bc26dc17df38712b36d2a8b0a",
+      "runtimePromptDigest": "d1f5b5c2473347a7f5944399f1968048ea999a1bc26dc17df38712b36d2a8b0a",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "adult": false,
+      "score": 9.4,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b18-sp-014",
+      "beforeDigest": "46eab07234759215177ecbac0245f49b53f0bd20a09849570b37e07b7c338e44",
+      "approvedAfterDigest": "22512042a5a5385432f3a084969c6112a706f807cb6a6c4afd78cb0ee652ff74",
+      "runtimePromptDigest": "22512042a5a5385432f3a084969c6112a706f807cb6a6c4afd78cb0ee652ff74",
+      "scope": "constructor",
+      "game": "spy",
+      "topics": [
+        "reputation",
+        "opinion"
+      ],
+      "adult": false,
+      "score": 9.05,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b16-sp-004",
+      "beforeDigest": "05658532d3c95a6b45231aca3a9405ebfe485189b23a80825ce68f2aaf50389f",
+      "approvedAfterDigest": "80f64772f0f2d9326d133d071af0ad8fbf7b197b7a7d8f6c6a80e4fa3ecfe0f7",
+      "runtimePromptDigest": "80f64772f0f2d9326d133d071af0ad8fbf7b197b7a7d8f6c6a80e4fa3ecfe0f7",
+      "scope": "constructor",
+      "game": "spy",
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "adult": false,
+      "score": 8.45,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b17-ph-016",
+      "beforeDigest": "cf7ddec961973209baf847bc5d2d46e68f7174e3b5a546aa08ca669f686db0c2",
+      "approvedAfterDigest": "57edb9af91d272261d48433b284cd3528f219fb027bc68e50b41a82976706caa",
+      "runtimePromptDigest": "57edb9af91d272261d48433b284cd3528f219fb027bc68e50b41a82976706caa",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "chats",
+        "humor"
+      ],
+      "adult": false,
+      "score": 8.5,
+      "sourceContext": null,
+      "sourceVerification": {
+        "status": "no external factual assertion",
+        "note": "Original fictional/voluntary personal prompt; no claim of actual media or trend."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b07-ne-032",
+      "beforeDigest": "72b5448e333ec69d1502e547117bb11c0202e31609d89fdbed01294e3dc17714",
+      "approvedAfterDigest": "04c03b04e8bf856d942fc3725f6007ae82d906e1d19a0ce39e99dc2be21ff252",
+      "runtimePromptDigest": "16c07f53991e3ba17f43d2eb4a435fe9b2a02af09c033729831961d077fc5f24",
+      "scope": "constructor",
+      "game": "never",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "adult": true,
+      "score": 9.15,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b07-tr-046",
+      "beforeDigest": "1fc68e60815bcf2885dd48d4a3b7dd46c0981ed6e52ff3801e4225a378a7f507",
+      "approvedAfterDigest": "ffd16152193bbc67cf81a21af5d7d62d713bb80c723b6386b59a3c64c0c8aa7a",
+      "runtimePromptDigest": "7af300721ce970807ce049fad2cf46cecf3eb2c191a9d6aa0a73818a3ab2d525",
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "adult",
+        "bawdy",
+        "midnight"
+      ],
+      "adult": true,
+      "score": 9.2,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b16-st-021",
+      "beforeDigest": "77916a8a91597f072869ca6c0de8dd8eac8e9531e4bc210acbf50f84c0d4e498",
+      "approvedAfterDigest": "7e1a216f05d7a42ca370a5ef915558e0c2228709017256a2f84eeeee1c8bbcc7",
+      "runtimePromptDigest": "a920586ab24feb2c05edc831c366e65e3533785cbb55c905469db5aee42c8332",
+      "scope": "constructor",
+      "game": "story",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "score": 9.3,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b02-da-007",
+      "beforeDigest": "abbf35c8eda662d4540635bb1a8f9c83e196cf7d65994a613d621314f5b84e22",
+      "approvedAfterDigest": "9198eead045ff3fe9a22a45eb5fbd4712d8666aca4585af313777d04b74cdfe8",
+      "runtimePromptDigest": "063f7e1dc6507cdd36c0200351975d8f58cbbcc95669eabf61ca754a916be2f6",
+      "scope": "constructor",
+      "game": "dare",
+      "topics": [
+        "memes",
+        "socialMedia"
+      ],
+      "adult": false,
+      "score": 8.55,
+      "sourceContext": {
+        "source": "https://www.mlg.ru/ratings/research/15270/",
+        "evidence": "2026-12-14 line107: actual phrase for trolling/chat spam; fictional streamer scenario"
+      },
+      "sourceVerification": {
+        "status": "verified-context",
+        "checkedDate": "2026-12-24",
+        "note": "MLG 14.12.2026 cross-platform mentions 01.01–12.12; confirms expression, no claim of current week or actual scenario."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b03-sy-020",
+      "beforeDigest": "1e99d66e54781f02146809e03fb5ad7532d9a02690315f6961e8a6838cb85a73",
+      "approvedAfterDigest": "2e20eb9dbe46de4a3a2389a07193a55da4cc4a1d59c4b730899d12d7c68cc9f4",
+      "runtimePromptDigest": "3df8ffd15ccf357cac334cc46b3fdade2a220897ffb98c972d3128afea5f8252",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "score": 9.3,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b12-co-025",
+      "beforeDigest": "9213789726843e30f872d7ac88d5bfd6f391d54958f1885e7ade0ed66f9d1a99",
+      "approvedAfterDigest": "d39f00a459ee29120906dfdf79259a884172d481f7ff8ee93f48bd57333a4e0b",
+      "runtimePromptDigest": "0e8c9231efee468d83b9e7da3aff659903186549ad6b4d8d2a74cee76d47f884",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "score": 9.2,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b04-wh-017",
+      "beforeDigest": "35cf8de1096785482b4a21aedc3c85afb3d721d28d6660ea054624e095b223a4",
+      "approvedAfterDigest": "bc8cf29809566fd32dbaad761bab265c6cd53c32216e2d5c28ad1c51bbe633c3",
+      "runtimePromptDigest": "686e1dd81b28e925a43c0b3b3d9526559645ce88f022a0c1b4a656238e84555f",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "adult": true,
+      "score": 8.55,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    },
+    {
+      "inventoryId": "constructor:b09-li-039",
+      "beforeDigest": "ff6d5ea8a74091147e0e16b80986b435fc15c75fc34476777853472cf01f6e81",
+      "approvedAfterDigest": "25ee5c6d69153f4a6d9ea1956e1fb07685fc6fab246b7acbf6726ecbb4e2b879",
+      "runtimePromptDigest": "15b7d8aae5e1fd462a267c528f5828ee6900ecdc02252f996770a00cf0d794e7",
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "adult": true,
+      "score": 9.3,
+      "sourceContext": {
+        "source": null,
+        "evidence": "Original fictional/subjective party prompt. No current-trend or factual claim."
+      },
+      "sourceVerification": {
+        "status": "no-factual-claim",
+        "checkedDate": "2026-12-24",
+        "note": "Original fictional/subjective social prompt, no factual/media claim."
+      },
+      "mediaRights": "none_claimed"
+    }
+  ],
+  "notIntegrated": [
+    {
+      "id": "constructor:b07-da-026",
+      "reason": "V52 #7 approved editorially but 103 characters exceeds actual Dare 100-char limit; user asked shorter; requires fresh exact gate."
+    }
+  ],
+  "crossOverlap": [
+    "alias|бенгальский огонь",
+    "alias|караоке",
+    "alias|любовный треугольник",
+    "alias|презерватив",
+    "alias|хлопушка",
+    "identity|плаксик",
+    "identity|черемша",
+    "imposter|апельсин | мандарин",
+    "imposter|бекрумс | пустой тц",
+    "spy|елочный базар"
+  ],
+  "beforeAuditRows": 6031,
+  "afterAuditRows": 6031,
+  "policy": "16 exact constructor-only changes; no new media; MLG 14.12.2026 cross-platform annual context confirms chat-spam expression, fictional roleplay not real trend footage. Other prompts are original fiction/subjective social situations."
+}

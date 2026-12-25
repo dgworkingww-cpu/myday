@@ -1,0 +1,62 @@
+{
+  "id": "caption:caption-photo-v21-mayonnaise:smart",
+  "inventoryId": "caption:caption-photo-v21-mayonnaise:smart",
+  "sampleIndex": 99,
+  "scope": "caption",
+  "game": "caption",
+  "mood": "smart",
+  "topics": null,
+  "adult": false,
+  "scoreBefore": 5.85,
+  "beforePrompt": "Напиши презентацию продукта одной короткой фразой, не объясняя состав.",
+  "afterPrompt": "Два эксперта изучают этот аппарат. Придумай сенсационный заголовок их открытия.",
+  "beforePayload": {
+    "sceneId": "caption-photo-v21-mayonnaise",
+    "tag": "food"
+  },
+  "afterPayload": {
+    "sceneId": "caption-photo-v21-mayonnaise",
+    "tag": "food"
+  },
+  "beforeDigest": "fed307d420d7c411de73e0b063152d0b1a162494ca4de5d80d5a429f49b5f3e8",
+  "sourceEvidence": [],
+  "reason": "Реальная фотография двух авторов у аппарата, сенсационный заголовок открытия опирается на конкретный видимый кадр. Мощная визуальная ирония для smart, без требования узнать состав. Проверены локальный SHA, лицензия и исходная Commons.",
+  "onlineParity": "Same actual image/scene; approved prompt only in new local+online compatible revision, do not claim original meme.",
+  "decision": "pass",
+  "media": "media/v16/m-1591df787d10c9.webp",
+  "theme": null,
+  "tier": null,
+  "scores": {
+    "reaction": 9,
+    "category": 9,
+    "originality": 9,
+    "relevance": 9,
+    "naturalness": 9,
+    "clarity": 9,
+    "replay": 8
+  },
+  "score": 8.95,
+  "weightedScore": 8.95,
+  "hardFailures": [],
+  "reviewedAt": "2026-12-24",
+  "reviewReason": "Реальная фотография двух авторов у аппарата, сенсационный заголовок открытия опирается на конкретный видимый кадр. Мощная визуальная ирония для smart, без требования узнать состав. Проверены локальный SHA, лицензия и исходная Commons.",
+  "sourceVerification": {
+    "status": "verified-local-image-rights",
+    "checkedDate": "2026-12-24",
+    "references": [
+      "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+      "https://creativecommons.org/licenses/by/4.0"
+    ],
+    "mediaSha256": "d16fad3321f2c027f672e27b48ba3f7242043ddae18f7e7cd0f2207df02fad52",
+    "note": "Direct Commons actual photo Tessa Bury July18 2026, CC BY4.0 lines114–142; exact local hash and manifest match, visual asset inspected. No new media asset or claim viral."
+  },
+  "reviewContext": {
+    "scope": "caption",
+    "game": "caption",
+    "mood": "smart",
+    "availability": "active"
+  },
+  "promptDigest": "fed307d420d7c411de73e0b063152d0b1a162494ca4de5d80d5a429f49b5f3e8",
+  "afterSource": "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+  "afterDigest": "3a5c5238f97421c6629a7b627e7693d915c909018c98021633e0c738f86845cd"
+}

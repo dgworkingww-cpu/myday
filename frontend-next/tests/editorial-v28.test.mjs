@@ -1,3 +1,4 @@
+import {restoreV54V55HistoricalRow} from "./editorial-history-v54-v55.mjs";
 import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,7 +37,7 @@ const by=new Map(constructorChangesV28.map(r=>[r.id,r]));
 async function snapshot(){
  const loaded=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat();
  const superseded=[["V49",constructorChangesV49],["V46",constructorChangesV46],["V45",constructorChangesV45],["V44",constructorChangesV44],["V43",constructorChangesV43],["V42",constructorChangesV42],["V41",constructorChangesV41],["V40",constructorChangesV40],["V39",constructorChangesV39],["V37b",constructorChangesV37b],["V37",constructorChangesV37],["V36",constructorChangesV36]].map(([label,rows])=>[label,new Map(rows.map(r=>[r.id,r]))]);
- return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;
+ return loaded.map(c=>{const r=by.get(c.id);if(!r)return c;c=restoreV54V55HistoricalRow(c);
   for(const [label,changes] of superseded){const latest=changes.get(c.id);if(!latest)continue;for(const [k,v] of Object.entries(latest.after))assert.deepEqual(c[k],v,c.id+' actual '+label);c={...c,...latest.before};}
   for(const [k,v] of Object.entries(r.after))assert.deepEqual(c[k],v,c.id+' actual lazy selector');return {...c,...r.before};
  });
