@@ -246,13 +246,26 @@ export const activeTopicCatalogV47Final=(()=>{
 })();
 
 // V48 independent exact new category additions, V47 final pinned.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV48Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV47Final.load(game),import("./editorial-v48-original-growth.ts")]).then(([cards,m])=>{const next=m.addV48Growth(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V49 accepted repairs only. Held J/L audit quarantine decisions do not enter runtime.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV48Final.load(game),import("./editorial-v49-jl-accepted-only.ts")]).then(([cards,m])=>{const next=m.reviewV49JLAccepted(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

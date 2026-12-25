@@ -1,0 +1,1649 @@
+{
+  "candidateSha256": "3af4b1b4a1450d4402776d2b0d4bf8f7bfb128dbc5f8d5e24612522b5ee8ce20",
+  "baselineInventorySha256": "6b90609222310a4219fce9ebd78957f9cf848427fae5accf58e6e8309e042a5f",
+  "baselineRows": 6295,
+  "activeRows": 6282,
+  "criteria": "10 equal axes, each applicable >=8, mean>=8, any hard failure holds; subjective independent editorial ratings not evidence of human player reactions",
+  "summary": {
+    "reviewed": 15,
+    "pass": 10,
+    "held": 5,
+    "constructorPass": 7,
+    "ordinaryVersionSensitivePass": 3
+  },
+  "rows": [
+    {
+      "sampleIndex": 3,
+      "id": "ordinary:alias:spicy:b69cc4108f6daa7f6b76",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Похмелье",
+      "beforePayload": {
+        "word": "Похмелье",
+        "forbidden": [
+          "утро",
+          "голова",
+          "алкоголь"
+        ]
+      },
+      "beforePromptDigest": "d8eafbe3fcb2edd7cd882c84ab99954e7ff27c798c49d960abd5e198aa86d454",
+      "afterPrompt": "Секс по дружбе",
+      "afterPayload": {
+        "word": "Секс по дружбе",
+        "forbidden": [
+          "Отношения",
+          "Постель",
+          "Пара"
+        ]
+      },
+      "afterPromptDigest": "7f78e43ff10555c0f49a33b8b5282ca088a31c2ea38d1add54cb187ae572b6fc",
+      "authorReason": "Explain concept through lack of commitment, familiar partner or arrangement; no real disclosures.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Знакомое взрослое понятие, объяснимо без трёх запретов через отсутствие обязательств и знакомого человека. Не требует откровенного рассказа о себе.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "alias",
+        "mood": "spicy",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 4,
+      "id": "constructor:b18-al-031",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Шёлковый пеньюар",
+      "beforePayload": {
+        "id": "b18-al-031",
+        "game": "alias",
+        "prompt": "Шёлковый пеньюар",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "forbidden": [
+          "Халат",
+          "Бельё",
+          "Ткань"
+        ]
+      },
+      "beforePromptDigest": "14c8a52686942378a8a5e54a031ed3f83f467ce8d881ec2be25dd5b7c1a6d484",
+      "afterPrompt": "Архив нюдсов",
+      "afterPayload": {
+        "id": "b18-al-031",
+        "game": "alias",
+        "prompt": "Архив нюдсов",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "forbidden": [
+          "Фото",
+          "Телефон",
+          "Голый"
+        ]
+      },
+      "afterPromptDigest": "5b620dda9f68e7fa21cb87b6ab950bc6ad5d9c9ba2d3ed9eba98ef313ed3d13a",
+      "authorReason": "Secret intimate collection, explain as stored private material or folder, no actual showing.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Короткое современное понятие для личного секретного архива; можно объяснить через папку, сохранённые снимки и приватность, не показывая телефон.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "alias",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 5,
+      "id": "constructor:b09-al-003",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "work",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Скриншот",
+      "beforePayload": {
+        "id": "b09-al-003",
+        "game": "alias",
+        "prompt": "Скриншот",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "экран",
+          "снимок",
+          "кнопка"
+        ]
+      },
+      "beforePromptDigest": "613f1ffc8a28932f6db9e4b12ab9dc5e90338d4e5a917d7991ce02b2d653b708",
+      "afterPrompt": "Премия пиццей",
+      "afterPayload": {
+        "id": "b09-al-003",
+        "game": "alias",
+        "prompt": "Премия пиццей",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "Зарплата",
+          "Начальник",
+          "Еда"
+        ]
+      },
+      "afterPromptDigest": "c973c7dd4bd5ded93ef7afa0e2afc73b2bfd4092dc81b29b2154d5503c68fba5",
+      "authorReason": "Workplace absurdity; a reward in pizza rather than money, can explain via bonus, delivery, slices.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "theme-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Нелепая оплата бонуса вместо денег в офисе, точное work+stupid. Можно объяснить через поощрение, коробку, кусочки, доставку.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "alias",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 6,
+      "id": "constructor:b18-al-018",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "newYear",
+        "cringe"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Колпак снеговика",
+      "beforePayload": {
+        "id": "b18-al-018",
+        "game": "alias",
+        "prompt": "Колпак снеговика",
+        "topics": [
+          "newYear",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Голова",
+          "Снег",
+          "Ведро"
+        ]
+      },
+      "beforePromptDigest": "b3f3dbb07669b957e8685e662536e87e285e7f30de68b368220b2ee3de2a7337",
+      "afterPrompt": "Пьяный Дед Мороз",
+      "afterPayload": {
+        "id": "b18-al-018",
+        "game": "alias",
+        "prompt": "Пьяный Дед Мороз",
+        "topics": [
+          "newYear",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Снегурочка",
+          "Подарки",
+          "Алкоголь"
+        ]
+      },
+      "afterPromptDigest": "5d0d82b1c213c9873b7ad692a37eb9d086b3ea5d3a38dc7eb5491719f81bc15d",
+      "authorReason": "Recognizable absurd New Year character; explain costume, beard and impaired speech.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "theme-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Узнаваемый праздничный персонаж с конкретным комическим состоянием; три запрещённых слова оставляют бороду, костюм, заплетающийся язык. Не задание выпивать, не сексуальная карточка.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "alias",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "newYear",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 10,
+      "id": "constructor:b16-au-024",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сколько обычных бытовых вещей можно представить в рекламе как «секрет романтического успеха»?",
+      "beforePayload": {
+        "id": "b16-au-024",
+        "game": "auction",
+        "prompt": "Сколько обычных бытовых вещей можно представить в рекламе как «секрет романтического успеха»?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "902533db84c7bdaab1c0ae2ca806c750eb6c7d9cde0923f382aa38827f2e6050",
+      "afterPrompt": "Причины соврать, откуда засос",
+      "afterPayload": {
+        "id": "b16-au-024",
+        "game": "auction",
+        "prompt": "Причины соврать, откуда засос",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "1e0aef73d30efc2d7aebce652001f9b1b52cb2e39ace022f5071ecb998349fd3",
+      "authorReason": "Short distinct aucton answers: accidental vacuum cleaner, cat, scarf, allergic reaction; intimate embarrassing secret, no forced real disclosure.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 8.0,
+      "minApplicable": 7,
+      "hardFailures": [
+        "auction-response-mismatch",
+        "weak-intensity"
+      ],
+      "independentReason": "Причины соврать — мотивы скрывать, а авторский ожидаемый ряд («пылесос, кот, шарф») отвечает на другой вопрос: откуда якобы отметина. Уже есть Five «Три отмазки за засос». Не принимать ещё один почти тот же список; нужен другой конкретный интимный секрет и единица ставки.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "auction",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 23,
+      "id": "ordinary:charades:memes:8680e871bd726961e767",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Бабуин улыбается",
+      "beforePayload": "Бабуин улыбается",
+      "beforePromptDigest": "a8c3cef2137f0e57dab4330ab034b37fd98cb14c6ecbc2a4c72e1b2396cd604d",
+      "afterPrompt": "Подвесить банан",
+      "afterPayload": "Подвесить банан",
+      "afterPromptDigest": "75579b470782ad5702f2526ecc32833e1fec3f154d430c65fc87ed9095d58aae",
+      "authorReason": "Dec6 2026 meme action from actual published source; gesture peel/shape then hang, no actual copyrighted visual reproduction.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "unfair-mime"
+      ],
+      "source": {
+        "url": "https://memepedia.world/tupaya-frukta/",
+        "checkedAt": "2026-12-25",
+        "role": "verified actual 2026 trend context",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два слова, видимая последовательность рук: сформировать банан и подвесить хвостик. Это реальный жест из декабрьского мема, не абстрактное название эмоции. Другие игры спрашивают фрукт или придумывают места подвеса; здесь пантомима.",
+      "sourceVerification": [
+        {
+          "url": "https://memepedia.world/tupaya-frukta/",
+          "checked": "2026-12-25",
+          "status": "verified textual provenance, no media imported or played",
+          "observed": "Published 8 Dec 2026; lines38–46 explicitly describe 6 Dec X post and subsequent Russian-language hanging banana meme. Not measured universal teen popularity."
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "charades",
+        "mood": "memes",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 26,
+      "id": "constructor:b17-ch-017",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "work",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Перепутанные бейджики",
+      "beforePayload": {
+        "id": "b17-ch-017",
+        "game": "charades",
+        "prompt": "Перепутанные бейджики",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "8df3518fcfbf683a7f7066726a05a4a566b1f8adee2c7c141df1f3d8e422305c",
+      "afterPrompt": "Облиться кофе",
+      "afterPayload": {
+        "id": "b17-ch-017",
+        "game": "charades",
+        "prompt": "Облиться кофе",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "f8b0045f23c53a63ae1096f56ead9e2cc5fb0140be2f3009f74c5ac8c71a0631",
+      "authorReason": "Replace written badge confusion with visible cup, spill, frantic stain gesture; workplace mishap.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "unfair-mime"
+      ],
+      "source": {
+        "url": "https://www.spielkarten.com/wp-content/uploads/2019/10/22029857Frozen2SpieleBox_SR_Scharade.pdf#page=4",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.4,
+      "minApplicable": 6,
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "independentReason": "Кофе можно пролить где угодно; на карточке нет даже офисного контекста. Мимически ясно, но work нельзя гарантировать. Нужен другой видимый офисный фейл, не добавлять четвёртое слово.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "charades",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "work",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 27,
+      "id": "constructor:b17-ch-020",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Скупая копилка",
+      "beforePayload": {
+        "id": "b17-ch-020",
+        "game": "charades",
+        "prompt": "Скупая копилка",
+        "topics": [
+          "money",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "28ed7427fc41f3f4b768345e76fac76222d180c2bf749757a936d5c783131ffc",
+      "afterPrompt": "Трясти пустой кошелёк",
+      "afterPayload": {
+        "id": "b17-ch-020",
+        "game": "charades",
+        "prompt": "Трясти пустой кошелёк",
+        "topics": [
+          "money",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "3876640ebbb6ccbda50650d5eb808766980718d92de208fc4280d2305fa12e9a",
+      "authorReason": "Visible pocketbook and shaking for absence of money; physical punchline.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "unfair-mime"
+      ],
+      "source": {
+        "url": "https://www.spielkarten.com/wp-content/uploads/2019/10/22029857Frozen2SpieleBox_SR_Scharade.pdf#page=4",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три слова, физически показываем открытие кошелька и отсутствие содержимого, потом энергично трясём. Отличается от существующего «Порванный кошелёк»: там повреждение, тут безденежье.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "charades",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "money",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 33,
+      "id": "constructor:b12-co-033",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+      "beforePayload": {
+        "id": "b12-co-033",
+        "game": "court",
+        "prompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "3324ce31443670e2c42c6e7dc182c02a5dd090788b14a6550184295f6319aa84",
+      "afterPrompt": "Подсудимый внёс в счёт за свидание «моральный ущерб за секс».",
+      "afterPayload": {
+        "id": "b12-co-033",
+        "game": "court",
+        "prompt": "Подсудимый внёс в счёт за свидание «моральный ущерб за секс».",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "f1f1bc77e2f3c338941d472804cd0667251495c8f4254bbce37b137bb248e743",
+      "authorReason": "Clear fictional cause of argument, billing an intimate experience, prosecutor and defense both have arguments; no real actor exposed.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.3,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В действующем Court уже есть «Наутро после ночёвки выставил бывшей счёт за такси, завтрак и моральный ущерб». Новый иск за секс сохраняет именно этот комический механизм счета за моральный ущерб в интимном контексте. Не добавлять практически ту же защиту.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 40,
+      "id": "constructor:b18-da-038",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сыграй ужасный подкат человека с тележкой из магазина.",
+      "beforePayload": {
+        "id": "b18-da-038",
+        "game": "dare",
+        "prompt": "Сыграй ужасный подкат человека с тележкой из магазина.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "3b37350c70111708ef0d6da69d7dccea652620d74cb223e7a1935c368c51e990",
+      "afterPrompt": "Сыграй оправдание на свидании: сообщение «Секс был норм» ушло бывшему.",
+      "afterPayload": {
+        "id": "b18-da-038",
+        "game": "dare",
+        "prompt": "Сыграй оправдание на свидании: сообщение «Секс был норм» ушло бывшему.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "1dadcf19b89ba1188bf88646a75b5b77f5931694659e0763911044497863bd60",
+      "authorReason": "Act fictional embarrassment/awkward confession; no contacting anyone or showing device.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 8
+      },
+      "mean": 8.1,
+      "minApplicable": 7,
+      "hardFailures": [
+        "unclear-setup"
+      ],
+      "independentReason": "Неясно, кому сообщение предназначалось и почему теперь оправдание перед партнёром именно на свидании: можно понять как сообщение о нынешнем или вчерашнем сексе. Нужен один ясный вымышленный поступок и адресат, без чтения реальной переписки.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "dare",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 42,
+      "id": "constructor:b15-da-015",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Сыграй неловкий, но добрый подкат к кассиру облаков.",
+      "beforePayload": {
+        "id": "b15-da-015",
+        "game": "dare",
+        "prompt": "Сыграй неловкий, но добрый подкат к кассиру облаков.",
+        "topics": [
+          "flirting",
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "7ff75f3891c8dce195b21eec06c760a73d55472584dee6f2c6b75f29c37ff39c",
+      "afterPrompt": "Изобрази признание в тайной симпатии, которое постоянно прерывает икота.",
+      "afterPayload": {
+        "id": "b15-da-015",
+        "game": "dare",
+        "prompt": "Изобрази признание в тайной симпатии, которое постоянно прерывает икота.",
+        "topics": [
+          "flirting",
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "3cdc2c7acc777c75361d55464f8f7c1f4a44a6e754b3647b23f5ca1d167479ed",
+      "authorReason": "Clean flirt improvisation, no real person named; highly physical interruption.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "theme-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Соло-импровизация вымышленного неловкого признания с физической икотой, ни назвать настоящего краша, ни написать кому-то. В Charades уже есть похожая икота, но здесь речевое признание с импровизацией, не повтор той же пантомимы в Dare.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "dare",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "flirting",
+          "secretCrush"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 49,
+      "id": "constructor:b19-fi-019",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "students",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Три фразы, от которых студенту становится плохо.",
+      "beforePayload": {
+        "id": "b19-fi-019",
+        "game": "five",
+        "prompt": "Три фразы, от которых студенту становится плохо.",
+        "topics": [
+          "students",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "bae4063b879514176145188f96aa30444c0b5416652a435de47b1639d86d7124",
+      "afterPrompt": "Назови три вещи, которыми студент заменит конспект перед зачётом.",
+      "afterPayload": {
+        "id": "b19-fi-019",
+        "game": "five",
+        "prompt": "Назови три вещи, которыми студент заменит конспект перед зачётом.",
+        "topics": [
+          "students",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "f752a2168b64cfa2cdd0c546a5023ad85dc2aa4fee346f8dce4255597f13f558",
+      "authorReason": "Specific student comic speed list: шпаргалка, молитва, чат старосты; distinct from fear words at #48.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "semantic-duplicate"
+      ],
+      "source": {
+        "url": "https://playmonster.com/brands/5-second-rule/",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три разных подручных замены конспекта быстро называются: шпаргалка, телефон, конспект одногруппника. Студенческий зачёт задаёт контекст. Не вопрос о страхе перед зачётом и не утрата конспекта.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "five",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "students",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 82,
+      "id": "constructor:b19-ne-023",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Я никогда не видел настолько нелепую рекламу белья, что пересказал её друзьям.",
+      "beforePayload": {
+        "id": "b19-ne-023",
+        "game": "never",
+        "prompt": "Я никогда не видел настолько нелепую рекламу белья, что пересказал её друзьям.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "b435cf24d21aa89abaf479506759869b0c1c97cda335dcaca7c4a04950a46347",
+      "afterPrompt": "Я никогда не пытался незаметно убрать секс-игрушку, когда пришли гости.",
+      "afterPayload": {
+        "id": "b19-ne-023",
+        "game": "never",
+        "prompt": "Я никогда не пытался незаметно убрать секс-игрушку, когда пришли гости.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "1470bcb621ca6393f057e8113d3a59a3cb79f5e0a32d2a81d01a57c7d1391e13",
+      "authorReason": "Adult voluntary acknowledgement, concrete mild awkward timing and explicit intimate object.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Конкретная неловкость при внезапных гостях, полноценный Never факт одного поступка; можно пропустить или ответить двоично, не показывая предмет и не рассказывая детали.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "never",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 95,
+      "id": "ordinary:ranking:spicy:a53fce33fe1ed9896d4b",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Уровень кринжа романтической подписи",
+      "beforePayload": "Уровень кринжа романтической подписи",
+      "beforePromptDigest": "043d22a99df04869bbd68c1aa8c6c9189d1b31d6d3aa4b363732753f524d4aae",
+      "afterPrompt": "Насколько кринжово кинуть нюдс, а потом спросить: «Открывается?»",
+      "afterPayload": "Насколько кринжово кинуть нюдс, а потом спросить: «Открывается?»",
+      "afterPromptDigest": "0c6f777bd54c9ce4466d1ffe63f057f6257f4a40254480ded6b70ad195f53d08",
+      "authorReason": "Concrete rating scenario in hypothetical adult mode; no actual sharing, compare attitudes to timing and tech anxiety.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Точный бытовой комический контраст между эротическим жестом и сухой техподдержкой. Хорошее самостоятельное шкалирование, гипотетика, не просит присылать фото.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "ranking",
+        "mood": "spicy",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 147,
+      "id": "constructor:b11-wr-040",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Как называется ночное заведение, где танцуют стриптиз?",
+      "beforePayload": {
+        "id": "b11-wr-040",
+        "game": "wrong",
+        "prompt": "Как называется ночное заведение, где танцуют стриптиз?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Стриптиз-клуб, стрипклуб"
+      },
+      "beforePromptDigest": "8a594223fc2befe3c22297196d076017d690a74e7a764052fd88f4346f8dd70d",
+      "afterPrompt": "Как называется клуб, где главное шоу — танцы с раздеванием?",
+      "afterPayload": {
+        "id": "b11-wr-040",
+        "game": "wrong",
+        "prompt": "Как называется клуб, где главное шоу — танцы с раздеванием?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Стриптиз-клуб, стрипклуб"
+      },
+      "afterPromptDigest": "43baeb1c16eae8f208fa604551b625ca424a244ec2506ff878b84623207b568c",
+      "authorReason": "Conventional easy wrong-answer trigger, avoids literal root in question; explicit nightlife theme without real participation.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "source": {
+        "url": "https://alias.eu/",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.3,
+      "minApplicable": 7,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "Убрана утечка корня, но действующий Wrong уже спрашивает «Как называется танец с раздеванием?». Меняется только танец на место танца; тот же рефлекс и корень ответа. Нужен другой узнаваемый ночной взрослый объект/ситуация, без подсказки ответа и без спорного термина.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "wrong",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

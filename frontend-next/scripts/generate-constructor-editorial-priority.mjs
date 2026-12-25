@@ -667,6 +667,33 @@ for(const batch of growth48Ledger.batches){
 if(growth48Seen.size!==growth48By.size||growth48Ledger.afterConstructor-growth48Ledger.beforeConstructor!==growth48Seen.size)throw Error('Growth48 exact count');
 for(const [id,versions] of growth48All)if(!growth48Seen.has(id)&&by.has(id))throw Error('Growth48 held id integrated '+id);
 
+
+// Exact independently accepted repair subset only. Original J/L audit files are retained as evidence, not applied as runtime weighting.
+const jlDir='docs/editorial-sources/iterations/v49-jl-accepted-only/';
+const jlLedger=load(jlDir+'ledger.json'),jlBy=new Map(jlLedger.rows.map(r=>[r.id,r])),jlSeen=new Set();
+for(const [file,hash] of Object.entries(jlLedger.files)){load(jlDir+file);if(inputs[jlDir+file]!==hash)throw Error('JL source hash '+file);}
+if(jlBy.size!==20||jlLedger.beforeConstructor!==jlLedger.afterConstructor)throw Error('JL exact repair scope');
+for(const batch of jlLedger.batches){
+ const raw=load(jlDir+batch.candidate),gate=load(jlDir+batch.gate),ar=load(jlDir+batch.accepted),candidates=Array.isArray(raw)?raw:raw.rows,accepted=Array.isArray(ar)?ar:ar.rows;
+ if(candidates.length!==batch.candidateCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[jlDir+batch.candidate]||(!Array.isArray(ar)&&(ar.candidateSHA256!==inputs[jlDir+batch.candidate]||ar.gateSHA256!==inputs[jlDir+batch.gate])))throw Error('JL exact batch linkage');
+ for(const [i,r] of accepted.entries()){
+  const l=jlBy.get(r.id),g=gate.rows.find(x=>x.id===r.id),c=candidates.find(x=>x.id===r.id);
+  if(!g||!c||g.decision!=='pass'||g.hardFailures.length||Object.values(g.scores10).length!==10||Object.values(g.scores10).some(x=>!Number.isFinite(x)||x<8||x>10))throw Error('JL invalid independent outcome');
+  if(g.exactCandidate){if(JSON.stringify(g.exactCandidate)!==JSON.stringify(r)||JSON.stringify(c)!==JSON.stringify(r))throw Error('JL exact candidate');}
+  else {if(JSON.stringify(g)!==JSON.stringify(r))throw Error('JL exact accepted');for(const k of ['beforePayload','beforePromptDigest','afterPayload','afterPromptDigest'])if(JSON.stringify(c[k])!==JSON.stringify(r[k]))throw Error('JL author payload');}
+  if(r.scope!=='constructor'){if(l)throw Error('JL nonconstructor');continue;}
+  if(!l){if(r.id!=='constructor:b19-ne-023'||!jlLedger.deferred.some(x=>x.id===r.id&&x.candidateDigest===r.afterPromptDigest))throw Error('JL omitted accepted row');continue;}
+  if(jlSeen.has(r.id)||l.batch!==batch.gate||l.acceptedIndex!==i||l.scope!==batch.scope||l.score!==(g.mean??g.mean10)||l.score<8||Math.round(Object.values(g.scores10).reduce((a,b)=>a+b,0)/10*100)/100!==l.score)throw Error('JL linkage '+r.id);
+  for(const k of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[k])!==JSON.stringify(r.afterPayload[k]))throw Error('JL scope changed');
+  if(digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforePromptDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforePromptDigest)throw Error('JL exact digest');
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('JL actual runtime');
+  if(records.has(r.id))throw Error('JL pre-existing runtime weighted row');
+  add(row,'pass',l.score,[],g.independentReason??g.reason,jlDir+batch.gate,gate.rows.indexOf(g));jlSeen.add(r.id);
+ }
+}
+if(jlSeen.size!==jlBy.size)throw Error('JL missing exact approved repairs');
+for(const r of jlLedger.deferred)if(jlSeen.has(r.id))throw Error('JL deferred row mistakenly weighted');
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

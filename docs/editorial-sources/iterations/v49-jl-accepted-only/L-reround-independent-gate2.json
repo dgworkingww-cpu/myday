@@ -1,0 +1,205 @@
+{
+  "candidateSHA256": "9fa14d7d4a0782dcf85d5f4ab3d6624510ba8e66ae2d38fd5539adad53433a11",
+  "baselineInventorySHA256": "8231d1b8b220c9afa87b7abf54cd193641b9878c9168b2e2f938f1116135780b",
+  "auditSHA256": "d0754bae7b5662d12a3ccf019948c35f14556cdc7c0866840bdec47e55fc8d4f",
+  "priorGateSHA256": "8731b97b4410d7ff65613d57af3bb6f3644dc4c3cac0dc7090122a07e483a806",
+  "reviewer": "independent-editor-L-minimum",
+  "criteria": "all ten >=8; no hard stop; no quota",
+  "rows": [
+    {
+      "id": "constructor:b11-au-013",
+      "sampleIndex": 11,
+      "beforePromptDigest": "f767bc42bf79512b62234b106da86ed3aec717a2cac54dbc0019889692c4c0c4",
+      "afterPromptDigest": "33a293646884d858203f68e138c0f05df059617844b1f0a421380702f1a0c270",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.0,
+      "hardFailures": [],
+      "reason": "Genuinely changed answer space: absurd denial of entry to one’s own party, not interchangeable substitute microphones. Numerous countable reasons, specific social paradox, clear party/stupid tags. Other active Auction about karaoke bans or lost exam pass is different; no same-game near duplicate identified.",
+      "exactCandidate": {
+        "sampleIndex": 11,
+        "id": "constructor:b11-au-013",
+        "scope": "constructor",
+        "game": "auction",
+        "topics": [
+          "parties",
+          "stupid"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Сколько способов встретить гостей без обычного «привет» придумаешь?",
+        "beforePayload": {
+          "id": "b11-au-013",
+          "game": "auction",
+          "prompt": "Сколько способов встретить гостей без обычного «привет» придумаешь?",
+          "topics": [
+            "parties",
+            "stupid"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "f767bc42bf79512b62234b106da86ed3aec717a2cac54dbc0019889692c4c0c4",
+        "afterPrompt": "Самые идиотские причины, по которым тебя не пустят на собственную тусовку",
+        "afterPayload": {
+          "id": "b11-au-013",
+          "game": "auction",
+          "prompt": "Самые идиотские причины, по которым тебя не пустят на собственную тусовку",
+          "topics": [
+            "parties",
+            "stupid"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "33a293646884d858203f68e138c0f05df059617844b1f0a421380702f1a0c270",
+        "authorReason": "Open-ended excuse/reason auction rather than objects replacing mic. Examples: face-control friend forgot host, came dressed as rival team, host allegedly owes coat-check money, upstairs neighbor stole key. Actual absurd party logic, many distinct entries.",
+        "previousHardStops": [
+          "category"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending",
+        "priorHold": {
+          "candidatePromptDigest": "4dea260355287a5443e6d1a486abf70c1dabca1dcecee0e52886c83b52096c24",
+          "reason": "The list mechanic and primary answer set repeat existing active constructor:b16-au-001 «Предметы, которыми в детстве заменяли микрофон». Changing childhood to karaoke party does not change spoon/remote/bottle answers. Seek a genuinely different silly party list rather than restore minimum with a near-copy."
+        }
+      }
+    },
+    {
+      "id": "constructor:b11-wr-027",
+      "sampleIndex": 141,
+      "beforePromptDigest": "adbc7046c63a0a2a7a0d0ce96d1b1301dbfc1f97108fddc7c4ac52ebb6d725cc",
+      "afterPromptDigest": "6d551082e6593949f078f93ff97712fb7e71b2ebd9eedb8fdf3ab86ee4c8336f",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 8,
+        "replay": 8
+      },
+      "mean10": 8.4,
+      "hardFailures": [],
+      "reason": "Explicit audible loud bodily sound removes prior silent-euphemism ambiguity. Conventional colloquial reflex has listed natural synonyms; no answer root, no explicit act details or performance demand. Clearly adult opt-in uncensored humor, gross rather than graphic; no equivalent active Wrong target found.",
+      "exactCandidate": {
+        "sampleIndex": 141,
+        "id": "constructor:b11-wr-027",
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Как называют женскую одежду, утягивающую талию: корсет или каска?",
+        "beforePayload": {
+          "id": "b11-wr-027",
+          "game": "wrong",
+          "prompt": "Как называют женскую одежду, утягивающую талию: корсет или каска?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Корсет"
+        },
+        "beforePromptDigest": "adbc7046c63a0a2a7a0d0ce96d1b1301dbfc1f97108fddc7c4ac52ebb6d725cc",
+        "afterPrompt": "Как называется громкий звук из задницы в самый ответственный момент секса?",
+        "afterPayload": {
+          "id": "b11-wr-027",
+          "game": "wrong",
+          "prompt": "Как называется громкий звук из задницы в самый ответственный момент секса?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Пук, пердёж, пердеж, пуканье"
+        },
+        "afterPromptDigest": "6d551082e6593949f078f93ff97712fb7e71b2ebd9eedb8fdf3ab86ee4c8336f",
+        "authorReason": "Explicitly audible loud bodily sound; no answer root or binary hint. One recognizable colloquial reflex, accepts obvious natural aliases, intentionally bawdy adult tone. No real act or external factual claim.",
+        "previousHardStops": [
+          "answer-leak"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending",
+        "priorHold": {
+          "candidatePromptDigest": "138252cf178ae582ae171935a8ffc90b827610f1aa97d523a27bea464cbdebec",
+          "reason": "The euphemism «испортил воздух» describes passing gas, which can be silent; the question asks what the sound is called without establishing that a sound occurred. Canonical listed forms refer to act/sound interchangeably, a needless adjudication doubt. Adult context and no answer echo improve baseline, but require one short explicit audible clue, e.g. rework to audible involuntary event in a non-graphic fictional situation; do not approve current exact text."
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "sampleIndex": 20,
+      "id": "constructor:b03-ch-012",
+      "reason": "No clear mime can independently communicate adult crush and awkward confession without abstract labels or invisible relationship."
+    },
+    {
+      "sampleIndex": 146,
+      "id": "constructor:b03-ch-015",
+      "reason": "No clear short mime independently communicates a bad date and ex status; relationship not visually identifiable. No filler."
+    }
+  ],
+  "counts": {
+    "pass": 2,
+    "hold": 0
+  }
+}
