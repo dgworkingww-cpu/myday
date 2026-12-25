@@ -1,2 +1,0 @@
-import{c as e,u as t}from"./telegram-BqmoLmxm.js";var n=t(e(),1);function r(e,t){let r=(0,n.useRef)(null);(0,n.useLayoutEffect)(()=>{let n=r.current;r.current=t;let i=e.current;if(!i||!t||n===t||t===`setup`&&n===null)return;window.scrollTo({top:0,left:0,behavior:`instant`});let a=i.querySelector(t===`setup`?`.np-intro h1`:i.matches(`.pg-stage`)?`h2`:`.np-card h2,.pg-stage h2`);a&&(a.tabIndex=-1,a.focus({preventScroll:!0}))},[e,t])}export{r as t};
-//# sourceMappingURL=useGameSceneScroll-CmbDcZwI.js.map
