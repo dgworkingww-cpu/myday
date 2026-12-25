@@ -9,7 +9,7 @@ import {moodPrompts,moodSpyPlaces} from '../src/games/party-data.ts';
 import {flagGroups,syncGroups,identityGroups,freshDeck} from '../src/games/fresh-data.ts';
 import {imposterGroups,phoneGroups,wrongGroups,trendingDeck} from '../src/games/trending-data.ts';
 import {newPartyMeta,newPartyDeck} from '../src/games/new-party-data.ts';
-import {topicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {localCaptionPool,localCaptionMoods} from '../src/games/caption-meme-integrity.ts';
 import {SPY_PHOTOS} from '../src/games/spy-photo-deck.ts';
 const moods=['party','memes','smart','spicy','holiday'];
@@ -47,7 +47,7 @@ const add=(r)=>{
 for(const [game,selector] of Object.entries(groups))for(const mood of moods)for(const card of selector(mood)){
  add({id:'ordinary:'+game+':'+mood+':'+digest(card).slice(0,20),scope:'ordinary',game,mood,prompt:questionText(game,card),payload:card,adult:mood==='spicy',availability:'active'});
 }
-for(const g of Object.keys(groups)){for(const card of await topicCatalog.load(g)){
+for(const g of Object.keys(groups)){for(const card of await activeTopicCatalog.load(g)){
  add({id:'constructor:'+card.id,scope:'constructor',game:g,mood:null,prompt:card.prompt,payload:card,topics:card.topics,adult:card.adult,availability:'active'});
 }}
 for(const {id:mood} of localCaptionMoods.filter(m=>m.id!=='mix'))for(const {scene,prompt} of localCaptionPool(mood,[])){
@@ -64,7 +64,7 @@ for(const [theme,cards] of Object.entries(pool))for(const {tier,q} of cards){
 }
 const ids=new Set(rows.map(r=>r.id));if(ids.size!==rows.length)throw Error('duplicate audit identity');
 const count=(f)=>Object.fromEntries([...new Set(rows.map(f))].map(k=>[k,rows.filter(r=>f(r)===k).length]));
-const ignoredCaption={ordinary:moods.reduce((n,m)=>n+newPartyDeck('caption',m).length,0),constructor:(await topicCatalog.load('caption')).length,reason:'Inactive local text archive: current playable Meme-battle uses visual Caption pool'};
+const ignoredCaption={ordinary:moods.reduce((n,m)=>n+newPartyDeck('caption',m).length,0),constructor:(await activeTopicCatalog.load('caption')).length,reason:'Inactive local text archive: current playable Meme-battle uses visual Caption pool'};
 const roleMediaModes={spyPhotoLocations:{scope:'optional-local-visual-role-mode',classification:'real location photography; not a viral meme category; counted separately from question rows',sceneCount:SPY_PHOTOS.length,roleCount:SPY_PHOTOS.reduce((n,x)=>n+x.roles.length,0),cueCount:SPY_PHOTOS.reduce((n,x)=>n+x.cues.length,0),scenes:SPY_PHOTOS.map(x=>{
  const f=new URL('../public/tusnya/spy-locations/'+x.file,import.meta.url),b=readFileSync(f);
  const sha256=createHash('sha256').update(b).digest('hex');

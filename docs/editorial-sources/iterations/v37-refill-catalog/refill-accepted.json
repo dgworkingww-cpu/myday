@@ -1,0 +1,693 @@
+[
+  {
+    "inventoryId": "constructor:v37-refill-phone-02",
+    "id": "constructor:v37-refill-phone-02",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Ведущий выходит на сцену в ластах.",
+    "payloadProposal": {
+      "id": "v37-refill-phone-02",
+      "game": "phone",
+      "prompt": "Ведущий выходит на сцену в ластах.",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "99fa5c3984ef4eba1318bd57fe322169a299b67c8a53d347471dad55ab8d1bf7",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Три понятных визуальных признака, испанский стыд публичной ошибки.",
+    "nearestSameGame": [
+      [
+        0.4657534246575342,
+        "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+        "Бывший пришёл на свидание в чужих трусах."
+      ],
+      [
+        0.4473684210526316,
+        "constructor:b11-ph-038",
+        "Швея вешает корсет на вешалку для галстуков."
+      ],
+      [
+        0.4266666666666667,
+        "ordinary:phone:holiday:28918ae26af8846614c9",
+        "Черемша танцует возле ёлки на задних лапах."
+      ],
+      [
+        0.41975308641975306,
+        "constructor:b12-ph-032",
+        "Принтер выдаёт лист с сердцем и адресом доставки."
+      ],
+      [
+        0.41975308641975306,
+        "constructor:b12-ph-030",
+        "Кавалер приносит на свидание кубок со своим фото."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 2,
+    "scoreMean": 8.8,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Сцена, ведущий, ласты легко различимы, публичный испанский стыд и абсурд.",
+    "independentEvidence": []
+  },
+  {
+    "inventoryId": "constructor:v37-refill-phone-03",
+    "id": "constructor:v37-refill-phone-03",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Именинник ловит падающий торт коленями.",
+    "payloadProposal": {
+      "id": "v37-refill-phone-03",
+      "game": "phone",
+      "prompt": "Именинник ловит падающий торт коленями.",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "212dafa424d77b81233340bb138f6b2ce5e34cbbd7e4d0d935ab47767c6a9d27",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Одно легко изображаемое неловкое действие с тортом.",
+    "nearestSameGame": [
+      [
+        0.45977011494252873,
+        "constructor:b10-ph-030",
+        "Романтик приходит на свидание с огромным зеркалом."
+      ],
+      [
+        0.4235294117647059,
+        "constructor:b17-ph-032",
+        "Ухажёр приносит на свидание свой портрет в раме."
+      ],
+      [
+        0.4,
+        "constructor:t15-phone-005",
+        "На кладбище скелет задувает свечи на торте."
+      ],
+      [
+        0.4,
+        "constructor:b10-ph-002",
+        "Офисный сотрудник заряжает чайник от компьютера."
+      ],
+      [
+        0.3950617283950617,
+        "constructor:b06-ph-002",
+        "Стажёр ставит кошачий отпечаток на документ."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 3,
+    "scoreMean": 8.8,
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Торт у колен, праздничный человек, конкретный смешной визуальный сбой; рисуемо без подписи.",
+    "independentEvidence": []
+  },
+  {
+    "inventoryId": "constructor:v37-refill-phone-04",
+    "id": "constructor:v37-refill-phone-04",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Парень машет отражению в витрине.",
+    "payloadProposal": {
+      "id": "v37-refill-phone-04",
+      "game": "phone",
+      "prompt": "Парень машет отражению в витрине.",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "edb9d6e63971474614aaf6828137c867f7974e0ec944c45ca18f779f2b1eaa0c",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Наглядная социальная неловкость, отражение и жест без длинного сюжета.",
+    "nearestSameGame": [
+      [
+        0.46875,
+        "ordinary:phone:party:e627d2fc298dba3724ee",
+        "Парень открывает домофон бананом."
+      ],
+      [
+        0.44155844155844154,
+        "constructor:b12-ph-038",
+        "Ухажёр целует собственную фотографию на стене."
+      ],
+      [
+        0.4383561643835616,
+        "constructor:b17-ph-022",
+        "Динозавр дремлет за ноутбуком в аудитории."
+      ],
+      [
+        0.43037974683544306,
+        "ordinary:phone:holiday:fe092e245212043e4df9",
+        "Два пельменя танцуют вокруг ёлки в холодильнике."
+      ],
+      [
+        0.425,
+        "ordinary:phone:party:3b9ace1223c1479a6f92",
+        "Парень выносит мусор в костюме ведущего новостей."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 4,
+    "scoreMean": 8.4,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "hardStop": null,
+    "independentReason": "Витрина и отражение обозначаются стеклом и зеркальным персонажем; простая узнаваемая неловкость.",
+    "independentEvidence": []
+  },
+  {
+    "inventoryId": "constructor:v37-refill-court-05",
+    "id": "constructor:v37-refill-court-05",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "memes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый требует премию за покупку аэрогриля.",
+    "payloadProposal": {
+      "id": "v37-refill-court-05",
+      "game": "court",
+      "prompt": "Подсудимый требует премию за покупку аэрогриля.",
+      "topics": [
+        "memes"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "1428e396859761a94b2e798e3380b3650462ba7dcc31fb094a19ae37aee00d2c",
+    "sourceContext": {
+      "source": "https://t-j.ru/best-memes-2026/",
+      "date": "14.12.2026",
+      "context": "October airfryer lifestyle meme; manufactured consumer excitement, fictional accusation."
+    },
+    "reason": "Переоценка гаджета — документированная мемная рамка; есть обвинение и защита.",
+    "nearestSameGame": [
+      [
+        0.6170212765957447,
+        "constructor:b16-co-027",
+        "Подсудимый требует деньги за каждое чужое «скучаю»."
+      ],
+      [
+        0.5,
+        "ordinary:court:spicy:2b86d152150fda6ae50c",
+        "Подсудимый открыл дейтинг-приложение прямо на свидании."
+      ],
+      [
+        0.4854368932038835,
+        "constructor:b16-co-035",
+        "Подсудимый выдал покупку из секс-шопа в прозрачном пакете."
+      ],
+      [
+        0.47619047619047616,
+        "constructor:b16-co-005",
+        "Подсудимый подарил всей компании на Новый год свой автограф."
+      ],
+      [
+        0.4742268041237113,
+        "constructor:b16-co-034",
+        "Подсудимый провёл пресс-конференцию вместо свидания."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 5,
+    "scoreMean": 8.7,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "hardStop": null,
+    "independentReason": "Пародия на аэрогрильный успех, абсурдная премия за покупку; есть защита и обвинение.",
+    "independentEvidence": [
+      {
+        "source": "https://t-j.ru/best-memes-2026/",
+        "role": "secondary reporting",
+        "status": "source_text",
+        "evidence": "Direct secondary non-ranked annual roundup 14 Dec, lines 438–455 airfryer lifestyle meme; 421–431 knight kitten. No original media played."
+      }
+    ]
+  },
+  {
+    "inventoryId": "constructor:v37-refill-court-07",
+    "id": "constructor:v37-refill-court-07",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "memes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый продал другу газяву по цене коктейля в баре.",
+    "payloadProposal": {
+      "id": "v37-refill-court-07",
+      "game": "court",
+      "prompt": "Подсудимый продал другу газяву по цене коктейля в баре.",
+      "topics": [
+        "memes"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "2b3c3f078db0ced723e64dc9bc22befc0bbfcaa8d02aaa15f769b6a27a11248b",
+    "sourceContext": {
+      "source": "https://memepedia.world/gazyava/",
+      "date": "19.12.2026; updated 23.12",
+      "context": "Late Nov–Dec ironic gasyaava and crunchy snack rural leisure; fictional market scenario, no music."
+    },
+    "reason": "Короткое абсурдное ценовое обвинение с узнаваемым молодежным термином; не утверждение о реальной цене.",
+    "nearestSameGame": [
+      [
+        0.5333333333333333,
+        "constructor:b16-co-036",
+        "Подсудимый оценивал свидания по шкале хруста шаурмы."
+      ],
+      [
+        0.5,
+        "constructor:b16-co-023",
+        "Подсудимый приревновал партнёра ко второму ежедневнику."
+      ],
+      [
+        0.49557522123893805,
+        "constructor:b12-co-019",
+        "Подсудимый создал движение за право есть макароны ножницами."
+      ],
+      [
+        0.49523809523809526,
+        "constructor:b16-co-034",
+        "Подсудимый провёл пресс-конференцию вместо свидания."
+      ],
+      [
+        0.4852941176470588,
+        "constructor:b06-co-006",
+        "Подсудимый выдал Черемшу за сторожевого кота и теперь не может найти дверь в сарай."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 7,
+    "scoreMean": 9.0,
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Абсурдная наценка за газировку, недавний мем и реальные аргументы обеих сторон.",
+    "independentEvidence": [
+      {
+        "source": "https://memepedia.world/gazyava/",
+        "role": "secondary reporting",
+        "status": "source_text",
+        "evidence": "Direct secondary 19 Dec updated 23 Dec, lines 38–57 drink/snacks and rural leisure. No song fetched or quoted."
+      }
+    ]
+  },
+  {
+    "inventoryId": "constructor:v37-refill-court-08",
+    "id": "constructor:v37-refill-court-08",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "memes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый с аватаркой котёнка-рыцаря охраняет свою пиццу от всей компании.",
+    "payloadProposal": {
+      "id": "v37-refill-court-08",
+      "game": "court",
+      "prompt": "Подсудимый с аватаркой котёнка-рыцаря охраняет свою пиццу от всей компании.",
+      "topics": [
+        "memes"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "cf3270700da0481a9571a9b8ff17c13cc7593cae478bcafe6496b26cfd1f5c9c",
+    "sourceContext": {
+      "source": "https://memepedia.world/kotenok-s-mechom/",
+      "corroboration": "https://t-j.ru/best-memes-2026/",
+      "date": "03.10.2026 updated 05.11; 14.12 retrospective",
+      "context": "Small brave knight kitten, standing up for challenges; original fictional accusation without copied image."
+    },
+    "reason": "Контраст малого защитника и коллективной пиццы; игроки спорят о праве на последний кусок.",
+    "nearestSameGame": [
+      [
+        0.49572649572649574,
+        "ordinary:court:party:f7520b1ff11ad215d697",
+        "Подсудимый заказал пиццу и съел все бортики."
+      ],
+      [
+        0.46774193548387094,
+        "constructor:b02-co-001",
+        "Подсудимый вынес чужой секрет на слайд корпоратива."
+      ],
+      [
+        0.4642857142857143,
+        "constructor:b16-co-014",
+        "Подсудимый цветочный горшок обвиняется в присвоении всех комплиментов, предназначенных хозяевам."
+      ],
+      [
+        0.4484848484848485,
+        "constructor:b16-co-002",
+        "Подсудимый служебный блокнот обвиняется в том, что все заметки заканчиваются словом «обсудить»."
+      ],
+      [
+        0.4482758620689655,
+        "constructor:b16-co-020",
+        "Подсудимый кофейный стакан из любовной комедии обвиняется в несанкционированном напоминании о бывшем."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 8,
+    "scoreMean": 8.8,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Рыцарь из аватарки переносит мемную стойкость на пиццу; понятное смешное дело о жадности/обороне.",
+    "independentEvidence": [
+      {
+        "source": "https://memepedia.world/kotenok-s-mechom/",
+        "role": "secondary reporting",
+        "status": "source_text",
+        "evidence": "Direct secondary 03 Oct updated 05 Nov lines 38–51 tiny AI knight symbol of endurance; no original clip opened."
+      },
+      {
+        "source": "https://t-j.ru/best-memes-2026/",
+        "role": "secondary reporting",
+        "status": "source_text",
+        "evidence": "Direct secondary non-ranked annual roundup 14 Dec, lines 438–455 airfryer lifestyle meme; 421–431 knight kitten. No original media played."
+      }
+    ]
+  },
+  {
+    "inventoryId": "constructor:v37-refill-flag-09",
+    "id": "constructor:v37-refill-flag-09",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "chats"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Пишет «срочно», а сам отвечает только на следующий день.",
+    "payloadProposal": {
+      "id": "v37-refill-flag-09",
+      "game": "flag",
+      "prompt": "Пишет «срочно», а сам отвечает только на следующий день.",
+      "topics": [
+        "chats"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "558c79bda03537e158ff1d1b624e4992cd9354b9b0a840d78abbd3e7b363d500",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Узнаваемая переписка, есть аргументы о срочности и уважении.",
+    "nearestSameGame": [
+      [
+        0.4909090909090909,
+        "constructor:b04-fl-007",
+        "Пишет «забей», а затем требует угадать, на что именно обиделся."
+      ],
+      [
+        0.45454545454545453,
+        "constructor:b04-fl-027",
+        "На похвалу своей сексуальности отвечает: «Это ещё демоверсия»."
+      ],
+      [
+        0.45161290322580644,
+        "constructor:b02-fl-008",
+        "Начальник считает, что «гибкий график» означает отвечать на сообщения ночью."
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:flag:memes:3f342cdd068271b377ce",
+        "Ведёт общий счёт ауры, но сам назначает баллы за поступки."
+      ],
+      [
+        0.4375,
+        "constructor:b19-fl-037",
+        "На ночном свидании шутит только пошлыми подкатами, хотя собеседнику не смешно."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 9,
+    "scoreMean": 9.1,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Узнаваемая бесячая асимметрия срочности в чате, вызывает спор о границах.",
+    "independentEvidence": []
+  },
+  {
+    "inventoryId": "constructor:v37-refill-flag-11",
+    "id": "constructor:v37-refill-flag-11",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "chats"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кидает в общий чат скрин личной переписки, замазав только имя.",
+    "payloadProposal": {
+      "id": "v37-refill-flag-11",
+      "game": "flag",
+      "prompt": "Кидает в общий чат скрин личной переписки, замазав только имя.",
+      "topics": [
+        "chats"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "fde9dd7ea109d1f4bd450fdaef20d0d0ce96578f95a38f3bfdbd956eb02188f4",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Обсуждение добровольной границы приватности, ясное действие, без показа реального чата.",
+    "nearestSameGame": [
+      [
+        0.42857142857142855,
+        "constructor:b15-fl-002",
+        "Считает общую скидку своей личной и хочет поделить остаток без неё."
+      ],
+      [
+        0.4251968503937008,
+        "ordinary:flag:party:e79259e6497760127c44",
+        "Пригласил друзей на свой ДР, но предупредил: подарок только наличными."
+      ],
+      [
+        0.4246575342465753,
+        "constructor:b08-fl-017",
+        "Отправляет друзьям скрин тайной переписки знакомого и предлагает придумать ему отмазку."
+      ],
+      [
+        0.42276422764227645,
+        "ordinary:flag:holiday:7523c0cfe749d29b6cd3",
+        "С 1 января зачем-то превращает общий чат в марафон саморазвития."
+      ],
+      [
+        0.41134751773049644,
+        "constructor:b02-fl-003",
+        "Считает, что право на личное время автоматически заканчивается с началом отношений."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 11,
+    "scoreMean": 9.1,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 10,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Реальный дилеммный вопрос приватности переписки, можно спорить об обезличивании, не требуется отправлять реальный скрин.",
+    "independentEvidence": []
+  },
+  {
+    "inventoryId": "constructor:v37-refill-flag-12",
+    "id": "constructor:v37-refill-flag-12",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "chats"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сам запускает голосование в чате, но голосовать не приходит.",
+    "payloadProposal": {
+      "id": "v37-refill-flag-12",
+      "game": "flag",
+      "prompt": "Сам запускает голосование в чате, но голосовать не приходит.",
+      "topics": [
+        "chats"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "02b836e5b0b75050aa9887eccf14c6957f54c8d9b5fe92630e379968728f94a5",
+    "sourceContext": {
+      "status": "Original fictional/social situation; no factual or media claim"
+    },
+    "reason": "Небольшой реальный социальный флаг, можно спорить о норме поведения.",
+    "nearestSameGame": [
+      [
+        0.43795620437956206,
+        "constructor:b02-fl-002",
+        "Помнит не только любимые блюда партнёра, но и то, какие продукты тот не переносит."
+      ],
+      [
+        0.4305555555555556,
+        "ordinary:flag:holiday:6bd6d45642ff79d26c7e",
+        "Прислал новогоднее поздравление в общий чат ровно в 23:59, но голосовухой на семь минут."
+      ],
+      [
+        0.4262295081967213,
+        "ordinary:flag:smart:8861805fc76fce85906c",
+        "Знает ответ на квизе, но молчит: ему смешно смотреть, как вы тупите."
+      ],
+      [
+        0.421875,
+        "constructor:b05-fl-005",
+        "Снимает на Новый год общие фото, но сначала спрашивает, кто хочет в кадр."
+      ],
+      [
+        0.4132231404958678,
+        "constructor:b19-fl-042",
+        "Бывший зовёт на свидание, но предлагает оставить всё «без статуса»."
+      ]
+    ],
+    "qualityStatus": "unreviewed; no runtime metadata until independent protocol10 gate",
+    "decision": "pass",
+    "index": 12,
+    "scoreMean": 9.0,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Смешное противоречие автора опроса, который сам не голосует; конкретная привычка группового чата.",
+    "independentEvidence": []
+  }
+]

@@ -91,7 +91,8 @@ const tusnyaRelated = file => tusnyaRuntime(file)
   || file.startsWith("supabase/functions/myday-svoyak/")
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
-    "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs"].includes(file)
+    "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs",
+    "frontend-next/scripts/generate-constructor-editorial-priority.mjs"].includes(file)
   || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
   || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
   || /^tests\/test_tusnya_/.test(file)
