@@ -1,0 +1,153 @@
+{
+  "candidateSha256": "f9757659c90dbc7d307035c3897d8622ce1f6b8f2ae1980d2ead58b79a01e4a0",
+  "baselineInventorySha256": "e71e34fcea9dd83bf53a7af245cc5fc45a5860de8ace4428d09223794b34c856",
+  "criteria": "10 equal axes; null only humor N/A; mean>=8, any hard failure holds; no quota.",
+  "summary": {
+    "reviewed": 1,
+    "pass": 1,
+    "held": 0
+  },
+  "rows": [
+    {
+      "index": 1,
+      "id": "constructor:b10-wr-001",
+      "inventoryId": "constructor:b10-wr-001",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "adult": false,
+      "beforePrompt": "На чём дети катаются, отталкиваясь ногой: самокате или кастрюле?",
+      "beforePayload": {
+        "id": "b10-wr-001",
+        "game": "wrong",
+        "prompt": "На чём дети катаются, отталкиваясь ногой: самокате или кастрюле?",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Самокате"
+      },
+      "beforeDigest": "7de9797a621686a8d4408693c73ec5ff951d9b29c74cc2bf5775e961314b6e50",
+      "afterPrompt": "Кто в сказке потерял хрустальную туфельку?",
+      "afterPayload": {
+        "id": "b10-wr-001",
+        "game": "wrong",
+        "prompt": "Кто в сказке потерял хрустальную туфельку?",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Золушка"
+      },
+      "afterPayloadDigest": "f0b1220a5aa6e3916ec4b52681c65706d578630835a7f7e476527c22b48506bf",
+      "afterPromptDigest": "a686c8dbdb7d57681800805a734b7fee985be7a51c913085eefa08d2c1f63c2e",
+      "previousReview": {
+        "reviewer": "catalog-independent-v38-c",
+        "reason": "Подсказка уже даёт смешной готовый неправильный вариант кастрюля; уходит риск импровизации.",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "decision": "revise"
+      },
+      "sourceContext": {
+        "classification": "stable public-domain fairy-tale fact, no current meme claim or media",
+        "claimsCurrentMeme": false,
+        "factSource": {
+          "url": "https://www.gutenberg.org/cache/epub/33511/pg33511-images.html",
+          "evidence": "Charles Perrault, Tales of Passed Times, Cinderella; or, The Little Glass Slipper, heroine drops one glass slipper when fleeing palace after midnight. Public-domain text, no quotations copied.",
+          "status": "verified",
+          "checkedDate": "2026-12-25"
+        },
+        "corroborating": {
+          "url": "https://search.rsl.ru/ru/record/01009593261",
+          "evidence": "Russian State Library catalog lists canonical Russian title Золушка, или Хрустальная туфелька. No protected translation reproduced."
+        }
+      },
+      "reason": "One canonical familiar childhood story character, no answer echo or alternative suggestions; immediate wrong-answer reflex. Verified Perrault original tale and Russian title usage.",
+      "author": "v40-audit-c-pool-repair",
+      "nearestSameGame": [
+        [
+          0.3870967741935484,
+          "ordinary:wrong:party:1db43093b43ead4ea1c2",
+          "Что ждут на остановке?"
+        ],
+        [
+          0.379746835443038,
+          "ordinary:wrong:spicy:4aae73d688a34475b12b",
+          "Как называют того, с кем уже расстались?"
+        ],
+        [
+          0.37037037037037035,
+          "constructor:b10-wr-005",
+          "Что зажигают на ёлке: гирлянду или чайник?"
+        ],
+        [
+          0.3695652173913043,
+          "ordinary:wrong:smart:886d1605446f11ff1490",
+          "Какой режим браузера не сохраняет локальную историю?"
+        ],
+        [
+          0.36923076923076925,
+          "ordinary:wrong:party:cc312ad102b1e588a35b",
+          "Кто сидит за рулём такси?"
+        ]
+      ],
+      "decision": "pass",
+      "onlineParity": "local constructor only",
+      "supersedesCandidateDigest": "5f18f3e603116acb551a8809477d151db34763e91f22fd60eb35169d80c034ac",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.78,
+      "hardFailures": [],
+      "independentReason": "Мгновенный узнаваемый рефлекс для family/childhood: одна героиня, без встроенного правильного или неправильного варианта. Ответ подтверждён первичным текстом Перро 1900 (книга в Project Gutenberg, строки 483–487) и каталогом РГБ (содержание, строки 211–212 и 304–305), без копирования текста. Юмор N/A: неправильный ответ создаёт игрок. Нет целевого совпадения по словам Золушка/туфелька в текущей активной Wrong-колоде.",
+      "sourceReview": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/33511/pg33511-images.html",
+          "status": "opened-primary-text",
+          "editionYear": 1900,
+          "evidence": "Cinderella flees at midnight and drops one glass slipper; prince picks it up."
+        },
+        {
+          "url": "https://search.rsl.ru/ru/record/01009593261",
+          "status": "opened-catalog-metadata",
+          "evidence": "Contents of 2018 Russian edition list «Золушка, или Хрустальная туфелька»; no translation copied."
+        }
+      ],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+[
+  {
+    "index": 2,
+    "id": "constructor:b11-im-038",
+    "inventoryId": "constructor:b11-im-038",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "beforePrompt": "Одежда, которую неловко забыть",
+    "beforePayload": {
+      "id": "b11-im-038",
+      "game": "imposter",
+      "prompt": "Одежда, которую неловко забыть",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Семейники",
+        "Боксеры"
+      ]
+    },
+    "beforeDigest": "3789f3901b2428df0200290c477a389536df0ff92c55f451d0bcdbd511367bc0",
+    "afterPrompt": "Тайные аксессуары для взрослых",
+    "afterPayload": {
+      "id": "b11-im-038",
+      "game": "imposter",
+      "prompt": "Тайные аксессуары для взрослых",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Плюшевые наручники",
+        "Шёлковая повязка на глаза"
+      ]
+    },
+    "afterPayloadDigest": "4b0f76a6af7fbdb8f577f191e1dba5f0d69a51f3516c675ddd77de5a9af6cdf6",
+    "afterPromptDigest": "84f40ed09c227a52966267c5bde125433c059d8430f698cb9ddfcca31a5654cd",
+    "previousReview": {
+      "reviewer": "catalog-independent-v38-c",
+      "reason": "Семейники и боксеры могут быть одним фасоном; сложно различить по честным подсказкам.",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or game prompt, no factual/trend/media claim"
+    },
+    "reason": "Two recognizable distinct props within same private adult context, compatible generalized clues but concrete distinguishing details; word-only game, no actual use.",
+    "author": "v40-audit-c-pool-repair",
+    "nearestSameGame": [
+      [
+        0.6101694915254238,
+        "constructor:b16-im-029",
+        "Ночное заведение для взрослых"
+      ],
+      [
+        0.5,
+        "constructor:b11-im-040",
+        "Театральная сцена взрослых"
+      ],
+      [
+        0.3870967741935484,
+        "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+        "Странный фетиш / Странная привычка"
+      ],
+      [
+        0.3448275862068966,
+        "ordinary:imposter:party:5af83e0facfa540f5d94",
+        "Доставка суши / Доставка пиццы"
+      ],
+      [
+        0.3448275862068966,
+        "constructor:b16-im-019",
+        "Провальное взрослое свидание"
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "hardFailures": [],
+    "independentReason": "Два разных предмета индивидуальной взрослой близости, обе вещи в общей категории секретных покупок/подарков. Можно честно использовать общие подсказки: мягкий, магазин для взрослых, прячу, дарят; запястья/глаза различаются. Не требует применять предметы либо рассказывать личные секреты.",
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 3,
+    "id": "constructor:b11-ph-038",
+    "inventoryId": "constructor:b11-ph-038",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "beforePrompt": "Швея вешает корсет на вешалку для галстуков.",
+    "beforePayload": {
+      "id": "b11-ph-038",
+      "game": "phone",
+      "prompt": "Швея вешает корсет на вешалку для галстуков.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "d9d7d6731c38b2a4ca4a9aba43cfe1ce955fed7fce0e0ffc28368fe63ec6c190",
+    "afterPrompt": "Вибратор с бантом лежит в коробке от айфона.",
+    "afterPayload": {
+      "id": "b11-ph-038",
+      "game": "phone",
+      "prompt": "Вибратор с бантом лежит в коробке от айфона.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "cdba3f19b3be51760e5fe585757832eed78c787a83b59dee3f83f395984000a0",
+    "afterPromptDigest": "20e865d24ef6177bc073bd00c0aba4bc91f23d515321ef1c18eaff18c1219d02",
+    "previousReview": {
+      "reviewer": "catalog-independent-v38-c",
+      "reason": "Корсет на вешалке не обеспечивает интимного секрета или взрослой шутки.",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or game prompt, no factual/trend/media claim"
+    },
+    "reason": "Concrete recognizable object, misleading gift box, adult secret and comic surprise; drawable or retellable without actions.",
+    "author": "v40-audit-c-pool-repair",
+    "nearestSameGame": [
+      [
+        0.4675324675324675,
+        "constructor:b17-ph-017",
+        "Курьер едет на коробке по лестнице."
+      ],
+      [
+        0.4318181818181818,
+        "constructor:b11-ph-024",
+        "Бывшие соревнуются с тележками в супермаркете."
+      ],
+      [
+        0.4318181818181818,
+        "constructor:b10-ph-023",
+        "Лис в кружевном халате держит букет пельменей."
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:phone:holiday:9f28f83d4e10dbfc7a49",
+        "Официант в колпаке подаёт чай Деду Морозу."
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b12-ph-029",
+        "Романтик держит сердце из макарон."
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "hardFailures": [],
+    "independentReason": "Необычная подмена ожидаемого подарка; коробка, бант и конкретный предмет доступны для схематичного рисунка, яблоко на коробке или телефонный знак достаточен. Ясный взрослый секрет без изображений реальной интимной сцены, только добровольная вымышленная игра.",
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 4,
+    "id": "constructor:b06-al-016",
+    "inventoryId": "constructor:b06-al-016",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "beforePrompt": "Кабаре",
+    "beforePayload": {
+      "id": "b06-al-016",
+      "game": "alias",
+      "prompt": "Кабаре",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "сцена",
+        "танец",
+        "ночь"
+      ]
+    },
+    "beforeDigest": "d8428c09a130d654f9e4038f141588bbf568b7a2432671dc9eab12f99fd9cf85",
+    "afterPrompt": "Ночной секс",
+    "afterPayload": {
+      "id": "b06-al-016",
+      "game": "alias",
+      "prompt": "Ночной секс",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "Кровать",
+        "Полночь",
+        "Близость"
+      ]
+    },
+    "afterPayloadDigest": "b67b5c8295ab763b0ff7dbf251bdab13b0322106711e84a9acef937360d8ecda",
+    "afterPromptDigest": "32e3aaf76f5cb77dc545ec872eeb4fd0ac5c5f5b9c2379a9195b19ff0060163f",
+    "previousReview": {
+      "reviewer": "catalog-independent-v38-c",
+      "reason": "Кабаре само по себе не взрослое признание или грязный юмор; интенсивность 5 не оправдана.",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or game prompt, no factual/trend/media claim"
+    },
+    "reason": "Short recognizable explicit adult topic, directly after-dark/midnight; three useful words forbidden, non-graphic.",
+    "author": "v40-audit-c-pool-repair",
+    "nearestSameGame": [
+      [
+        0.6153846153846154,
+        "constructor:b09-al-031",
+        "Ночной стриптиз"
+      ],
+      [
+        0.5,
+        "ordinary:alias:holiday:510407b3d9b968a57033",
+        "Новогодний огонёк"
+      ],
+      [
+        0.5,
+        "constructor:b09-al-001",
+        "Надувной круг"
+      ],
+      [
+        0.5,
+        "constructor:b02-al-004",
+        "Двойной агент"
+      ],
+      [
+        0.4666666666666667,
+        "ordinary:alias:holiday:3d3a7b8b8d263bf6569b",
+        "Новогодний утренник"
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scores10": {
+      "originality": 7,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "hardFailures": [],
+    "independentReason": "Это явная взрослая короткая тема после полуночи, а не случайная ночная одежда или кабаре; запреты «кровать, полночь, близость» заставят описывать через время и отношения, не используя прямые слова-ответ. Неграфично, не просит участников совершать действия.",
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

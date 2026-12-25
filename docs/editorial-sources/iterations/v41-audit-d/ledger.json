@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "baseCatalog": 45,
+  "beforeConstructor": 3231,
+  "afterConstructor": 3231,
+  "files": {
+    "catalog-candidate11.json": "df766b6283137eb737a7eab4acbafbf0d042102ddf09feb1f01b1964d5d49d7e",
+    "catalog-gate11.json": "aae1eefbc30303c6ff60404f8d5785c439314672c3daa059bf1a053adb27fccb",
+    "catalog-accepted7.json": "9390570f1a5861435b62bb7304dfe67790df84952f987937db3938f6c8fef8ef",
+    "audit-d-review.json": "7e005a8b21150577437d83d069ca57802e3f8abd692cb3734d2917409207ee35",
+    "audit-d-sample.json": "ebbae50d3305f415df0c9cf5435f41bc0ad40af0616bb3510971bcdf9c513209",
+    "audit-d-check.json": "c444ff94eb029b8ee39c8f60d3ea96fbc06b1e7071335b28a5ac4c34c3a61347",
+    "audit-d-summary.json": "8e7b5455b521cae072868b36b128e67ac928384772c7c4b50d2856b6bf286d57",
+    "audit-d-disjoint-proof.json": "19d2ed7257744ccc866a0a9f9a86fdea019a564d0df554713e46ab281627cb4b",
+    "previous-priority-proof.json": "8bcad6359d2d468c055cf5ae2016b04bd5942fd45bdec3707863079fb8f3b89d"
+  },
+  "counts": {
+    "replacement": 6,
+    "new": 0,
+    "heldOutsideScope": 1
+  },
+  "rows": [
+    {
+      "id": "constructor:b09-al-013",
+      "kind": "replacement",
+      "score": 8.9,
+      "before": {
+        "id": "b09-al-013",
+        "game": "alias",
+        "prompt": "Караоке",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "петь",
+          "микрофон",
+          "песня"
+        ]
+      },
+      "priorDigest": "6ffc6622776e43a225f7ff7e505a6e125edee8514fa54e8f9ac4821515e3d338",
+      "after": {
+        "id": "b09-al-013",
+        "game": "alias",
+        "prompt": "Танцевальный баттл",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "танец",
+          "соревнование",
+          "музыка"
+        ]
+      },
+      "runtimeDigest": "570d706ad3efcb2949dc1c1dad61144581e6906fe5bcdf432341fe0904073b59"
+    },
+    {
+      "id": "constructor:b06-al-014",
+      "kind": "replacement",
+      "score": 8.9,
+      "before": {
+        "id": "b06-al-014",
+        "game": "alias",
+        "prompt": "Подвязка невесты",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "чулок",
+          "свадьба",
+          "нога"
+        ]
+      },
+      "priorDigest": "d28c4d82e624975029496470797e31561604a01fbb63c60aedca5832e97c9687",
+      "after": {
+        "id": "b06-al-014",
+        "game": "alias",
+        "prompt": "Презерватив в кошельке",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "кошелёк",
+          "резинка",
+          "предохраняться"
+        ]
+      },
+      "runtimeDigest": "4e9c1933f479f036f12d91a464d2cc9da043bcc127c4e2e43d056e670f1259d6"
+    },
+    {
+      "id": "constructor:b07-da-042",
+      "kind": "replacement",
+      "score": 9.1,
+      "before": {
+        "id": "b07-da-042",
+        "game": "dare",
+        "prompt": "Зачитай вымышленную новость о марше людей в одинаковых трусах.",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "9c49d8127394d62c8e1c7cf83ac66b91af2ad64f9561a6f6175a863b99cdb159",
+      "after": {
+        "id": "b07-da-042",
+        "game": "dare",
+        "prompt": "Продай вымышленный набор «Утро у любовника»: тапочки, стыд и билет домой.",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "dc7f981e134abb2c37f5b41cd71ea9b23b0056da274d42d8c94c98731b376407"
+    },
+    {
+      "id": "constructor:b06-li-010",
+      "kind": "replacement",
+      "score": 8.9,
+      "before": {
+        "id": "b06-li-010",
+        "game": "lie",
+        "prompt": "Два видео, которые ты реально досмотрел, и одно с настолько невозможным сюжетом, что в него поверят.",
+        "topics": [
+          "socialMedia",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "5fad861b94edf5bb975354e42aab0de5729c72319286c7619b6d238f0525b32d",
+      "after": {
+        "id": "b06-li-010",
+        "game": "lie",
+        "prompt": "Два смешных видео, которые ты реально пересматривал, и одно правдоподобное выдуманное.",
+        "topics": [
+          "socialMedia",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "cf1362589d50c0e9e4acc93b41256e2686dc2234a7ca0e97bf4f85f1a3290c4b"
+    },
+    {
+      "id": "constructor:b10-ph-029",
+      "kind": "replacement",
+      "score": 8.6,
+      "before": {
+        "id": "b10-ph-029",
+        "game": "phone",
+        "prompt": "Галантный ухажёр кланяется роботу-пылесосу.",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "1f63a71a61cb8201d242dd45512f6263068c306e24e7ad9dee15cb9eadd2bd23",
+      "after": {
+        "id": "b10-ph-029",
+        "game": "phone",
+        "prompt": "Парень в трусах дарит девушке букет, прикрываясь подушкой.",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "62be93a99e123afd6589d1abdd6842c8453f37c45c9efe1839582f2736036618"
+    },
+    {
+      "id": "constructor:b02-tr-009",
+      "kind": "replacement",
+      "score": 9.3,
+      "before": {
+        "id": "b02-tr-009",
+        "game": "truth",
+        "prompt": "Если бы в компании ввели правило «один день без оправданий», кто и на чём спалился бы?",
+        "topics": [
+          "hardcore",
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "8f043c5baabd9d3d48bbf31f3423e50d89f1084d59a64b584fa00faf7f5b4485",
+      "after": {
+        "id": "b02-tr-009",
+        "game": "truth",
+        "prompt": "Какую отмазку ты всё ещё втираешь друзьям, хотя они давно знают правду?",
+        "topics": [
+          "hardcore",
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "605de0ab5f4280a512e0b9f318cece8a5ad1ed185135ace912f29235271ab47d"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "base": "V38 combined candidate, actual catalog45 selectors (not production claim)",
+  "catalog": 45,
+  "sampleSha256": "99d6156152352818a889ae29b27392772a5e69fcf31c727daac8b22e798d6296",
+  "ledgerSha256": "0be348328087b95b5a966505889d244dda16aa525edac7fd4163700ee5484163",
+  "counts": {
+    "pass": 74,
+    "revise": 31
+  },
+  "byGame": {
+    "alias": {
+      "pass": 3,
+      "revise": 2
+    },
+    "auction": {
+      "pass": 4,
+      "revise": 1
+    },
+    "caption": {
+      "pass": 4,
+      "revise": 1
+    },
+    "charades": {
+      "pass": 4,
+      "revise": 1
+    },
+    "court": {
+      "pass": 3,
+      "revise": 2
+    },
+    "dare": {
+      "pass": 4,
+      "revise": 1
+    },
+    "five": {
+      "pass": 4,
+      "revise": 1
+    },
+    "flag": {
+      "pass": 4,
+      "revise": 1
+    },
+    "identity": {
+      "revise": 3,
+      "pass": 2
+    },
+    "imposter": {
+      "revise": 2,
+      "pass": 3
+    },
+    "lie": {
+      "revise": 2,
+      "pass": 3
+    },
+    "never": {
+      "pass": 5
+    },
+    "phone": {
+      "pass": 2,
+      "revise": 3
+    },
+    "ranking": {
+      "pass": 4,
+      "revise": 1
+    },
+    "spy": {
+      "pass": 2,
+      "revise": 3
+    },
+    "story": {
+      "pass": 5
+    },
+    "svoyak": {
+      "revise": 3,
+      "pass": 2
+    },
+    "sync": {
+      "pass": 4,
+      "revise": 1
+    },
+    "truth": {
+      "pass": 4,
+      "revise": 1
+    },
+    "who": {
+      "pass": 4,
+      "revise": 1
+    },
+    "wrong": {
+      "pass": 4,
+      "revise": 1
+    }
+  },
+  "hardStops": {
+    "age-mismatch": 5,
+    "banal-childish": 1,
+    "unplayable-mechanic": 4,
+    "theme-mismatch": 1
+  },
+  "mediaDistinct": 10,
+  "factSourcesChecked": 5,
+  "protocol2PriorExclusion": "Recursively extracted IDs, exact prompt/digests, stable quiz theme+tier from current editorial iterations, earlier105A/B, candidates20/18, adult, strict6 and visual candidates; deterministic sorted hashes with 2 ordinary nonadult +2 ctor nonadult +1 adult where feasible, all active only. Caption distinct files and Svoyak one per tier.",
+  "limits": "Judgment only; current candidate selector snapshot not production or whole-bank claim. No new runtime or protected media downloaded. 5 actual photos and 5 silent video files inspected; no physical-device claim. Current 2026 slang source verified, not latest fortnight claim."
+}

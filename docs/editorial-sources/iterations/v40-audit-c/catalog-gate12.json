@@ -1,0 +1,1232 @@
+{
+  "candidateSha256": "40b9a747776e8ca748cedd42959ed9807c76e76c4782480a6e7183a29e06a2c5",
+  "baselineInventorySha256": "f111d109c308aa86d433c1a042f3650375eace0ca4bbc1d2fc447816a05c6184",
+  "criteria": "10 equal axes; null only for humor not applicable; mean>=8, any hard failure holds; no quota.",
+  "summary": {
+    "reviewed": 12,
+    "pass": 7,
+    "held": 5
+  },
+  "rows": [
+    {
+      "index": 4,
+      "inventoryId": "constructor:b06-al-016",
+      "id": "constructor:b06-al-016",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кабаре",
+      "beforePayload": {
+        "id": "b06-al-016",
+        "game": "alias",
+        "prompt": "Кабаре",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "сцена",
+          "танец",
+          "ночь"
+        ]
+      },
+      "beforeDigest": "d8428c09a130d654f9e4038f141588bbf568b7a2432671dc9eab12f99fd9cf85",
+      "afterPrompt": "Утро у незнакомца",
+      "afterPayload": {
+        "id": "b06-al-016",
+        "game": "alias",
+        "prompt": "Утро у незнакомца",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "утро",
+          "чужой",
+          "проснуться"
+        ]
+      },
+      "afterPayloadDigest": "b730167f5d29f000e5ed79759c71974f022cb44012449cf464a3876008e48ce0",
+      "afterPromptDigest": "9cb4c754ec551c383181b8244739cf7260ea232be085969152e415f54a671404",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Понятный неловкий взрослый образ после вечеринки; объяснять можно через чужую квартиру и неузнаваемую комнату.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 6,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 5,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.3,
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Ночёвка у незнакомца может быть случайностью после вечеринки; подразумеваемый секс не виден в самом понятии. Уровень5/afterDark требует более однозначной взрослой неловкости; запрет «чужой» не запрещает главный ответ «незнакомец».",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 19,
+      "inventoryId": "constructor:b09-ch-025",
+      "id": "constructor:b09-ch-025",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Ревность к манекену",
+      "beforePayload": {
+        "id": "b09-ch-025",
+        "game": "charades",
+        "prompt": "Ревность к манекену",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "e867724bd8e794ea9a714fd1d214f73276e6e75bf112a1c8255549fd2b24ce44",
+      "afterPrompt": "Ловит на измене",
+      "afterPayload": {
+        "id": "b09-ch-025",
+        "game": "charades",
+        "prompt": "Ловит на измене",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "e463d64983f01d6856dc7686f49516c7f85e1595a2b925818ee8f74c35aad86a",
+      "afterPromptDigest": "bd34e72e0b308bf0f795a65522fbf970c0357785d54bad664665a3bece1ec135",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Три слова, отчётливый жест удивления, проверка и реакция; не требует изображать неопределимый манекен. Игрок изображает вымышленную сцену.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.3,
+      "hardFailures": [],
+      "independentReason": "Заметное упрощение: показать поцелуй воображаемой пары и внезапную реакцию того, кто застал. Ситуация измены соответствует ревности, провокационности и возрастному набору; не нужно физическое взаимодействие.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 29,
+      "inventoryId": "constructor:b18-da-029",
+      "id": "constructor:b18-da-029",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Изобрази ведущего ночного шоу, в котором кот мешает двум влюблённым.",
+      "beforePayload": {
+        "id": "b18-da-029",
+        "game": "dare",
+        "prompt": "Изобрази ведущего ночного шоу, в котором кот мешает двум влюблённым.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforeDigest": "2541a0087ccf25ef66126a9a9681ab7e496cf7ad4b9769b8ff9443bdb9d4edd5",
+      "afterPrompt": "Сыграй человека, который утром знакомится с родителями партнёра в чужом халате.",
+      "afterPayload": {
+        "id": "b18-da-029",
+        "game": "dare",
+        "prompt": "Сыграй человека, который утром знакомится с родителями партнёра в чужом халате.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPayloadDigest": "486a37189b3662de89adef3da690e6cfee6b2711dfa128e0414cb79fbfb5deeb",
+      "afterPromptDigest": "ff0b9a90c478d854633371fd2ca0ae904a98f9f405bc3cb31ffc73bd1f721e0d",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Взрослая неловкость после ночи, самостоятельная мини-сцена, не нужно звать реального партнёра или касаться кого-либо.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "hardFailures": [],
+      "independentReason": "Самостоятельная короткая импровизация утренней неловкой встречи с родителями партнёра; зрители понимают ситуацию, не требует реального партнёра, касаний или признаний.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 32,
+      "inventoryId": "constructor:b17-fi-006",
+      "id": "constructor:b17-fi-006",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Назови три места, где самопрезентация выглядит нелепо.",
+      "beforePayload": {
+        "id": "b17-fi-006",
+        "game": "five",
+        "prompt": "Назови три места, где самопрезентация выглядит нелепо.",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "d2137de174d31d4446d609011a3efe31030a310e469fa9aa6645e5d22369d3ae",
+      "afterPrompt": "Назови три места, где стрёмно записывать сторис.",
+      "afterPayload": {
+        "id": "b17-fi-006",
+        "game": "five",
+        "prompt": "Назови три места, где стрёмно записывать сторис.",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "986371c90d727cf810b15094461650073d613ee02331ab0f989a677c577a54ed",
+      "afterPromptDigest": "6d0bfa5a15c0cd0333e7e1f94d16b8d7d621f3353c92527b84dea12377fa411a",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Один короткий бытовой глагол и три быстрых ответа вместо термина самопрезентация.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.9,
+      "hardFailures": [],
+      "independentReason": "Строго соцсети/кринж, три мгновенно доступных ответа с контрастом, например туалет, собеседование, чужие похороны. Не требуются реальные действия.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 45,
+      "inventoryId": "ordinary:imposter:party:bfa8f6bd1d732f5e6a56",
+      "id": "ordinary:imposter:party:bfa8f6bd1d732f5e6a56",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "party",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Ночной ларёк / Круглосуточный магазин",
+      "beforePayload": [
+        "Ночной ларёк",
+        "Круглосуточный магазин"
+      ],
+      "beforeDigest": "f33b25d755ef61234bd4224b83d76510b68a2f0d6cdf40caa3ca35e205be2487",
+      "afterPrompt": "Автомат с кофе / Кофейня",
+      "afterPayload": [
+        "Автомат с кофе",
+        "Кофейня"
+      ],
+      "afterPayloadDigest": "8511f4c1cd4b51e0eb7f179780bbf9c40d3ddb0ac5d320924e6dbf1c4abbfd2c",
+      "afterPromptDigest": "8d310c7dfead15c82c0e92f3c2aa6e8d8c4a49e38e88302c1fe32541b7abeed6",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Два места покупки кофе с общей лексикой, но персонал/посадка против кнопок, один не является другим. Ordinary/online bank parity required.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "hardFailures": [],
+      "independentReason": "Достаточно общих подсказок (стакан, напиток, заказ); автомат/бариста различимы, не синонимы. Только новая совместимая online bank revision; старый pinned deck не менять. Humor N/A: социальная дедукция.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 49,
+      "inventoryId": "constructor:b11-im-038",
+      "id": "constructor:b11-im-038",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Одежда, которую неловко забыть",
+      "beforePayload": {
+        "id": "b11-im-038",
+        "game": "imposter",
+        "prompt": "Одежда, которую неловко забыть",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Семейники",
+          "Боксеры"
+        ]
+      },
+      "beforeDigest": "3789f3901b2428df0200290c477a389536df0ff92c55f451d0bcdbd511367bc0",
+      "afterPrompt": "Бельё после свидания",
+      "afterPayload": {
+        "id": "b11-im-038",
+        "game": "imposter",
+        "prompt": "Бельё после свидания",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Чулок",
+          "Подвязка"
+        ]
+      },
+      "afterPayloadDigest": "da08186ec97ca617e9777f11e16ba5f592034f629134be460bb686fb73f35577",
+      "afterPromptDigest": "26f0d214dcf0610d6e28653e3a7175475dd6e042222dc5d790276ab889e618d0",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Предмет одежды и аксессуар для её удержания: общие подсказки про ногу и бельё, разные конструкции и назначение, не два синонима.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 6,
+        "clarity": 8,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.2,
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Чулок и подвязка механически различаются, но это бельё без контекста интимного секрета в видимом игрокам слове. Подвязка уже присутствует в b11-im-022 (подвязка/кружевные трусы). Нужен действительно взрослый level5 контекст с двумя сопоставимыми понятиями.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 62,
+      "inventoryId": "constructor:b03-ph-004",
+      "id": "constructor:b03-ph-004",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "chats",
+        "socialMedia"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Голосовое сообщение само записало ответ и потребовало оплату за сверхурочные.",
+      "beforePayload": {
+        "id": "b03-ph-004",
+        "game": "phone",
+        "prompt": "Голосовое сообщение само записало ответ и потребовало оплату за сверхурочные.",
+        "topics": [
+          "chats",
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "8bbac24124e6a2989c3b2d51c4f742a82fda545a59bb6712833c5ad2fa01118b",
+      "afterPrompt": "Телефон с ртом диктует сообщение почтовому голубю.",
+      "afterPayload": {
+        "id": "b03-ph-004",
+        "game": "phone",
+        "prompt": "Телефон с ртом диктует сообщение почтовому голубю.",
+        "topics": [
+          "chats",
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "f6e833fdc3554c7e890afb2d5f057efde895ff600dd7c09928ffa58de328316a",
+      "afterPromptDigest": "4c4adf144a01917cb0a0a1f3de762d81b4f094b1bde1448ab985ac5d4db877f3",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Два ясно рисуемых персонажа и действие, контраст цифрового сообщения и голубиной почты, нет абстрактной оплаты.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.8,
+      "hardFailures": [],
+      "independentReason": "Телефон с ртом, голубь, речевой пузырь — три рисунка, понятная цепочка; конфликт цифрового и старого способа доставки сообщения, без текста и без внешнего факта.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 64,
+      "inventoryId": "constructor:b11-ph-038",
+      "id": "constructor:b11-ph-038",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Швея вешает корсет на вешалку для галстуков.",
+      "beforePayload": {
+        "id": "b11-ph-038",
+        "game": "phone",
+        "prompt": "Швея вешает корсет на вешалку для галстуков.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "d9d7d6731c38b2a4ca4a9aba43cfe1ce955fed7fce0e0ffc28368fe63ec6c190",
+      "afterPrompt": "На семейном ужине парень прячет бюстгальтер под тарелкой.",
+      "afterPayload": {
+        "id": "b11-ph-038",
+        "game": "phone",
+        "prompt": "На семейном ужине парень прячет бюстгальтер под тарелкой.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "c76b6eec42e50aa179f2b231c3c4ff07e9922f1b31a694eb86e870627afe10b0",
+      "afterPromptDigest": "c08b366907420775229b6413839bb25979db8e812582356b0cf2b55362b2c638",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Взрослая неловкая вымышленная сценка с тремя рисуемыми предметами и простым действием.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 5,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "mean": 7.9,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В действующей обычной spicy-колоде ordinary:phone:spicy:279c6725dfb6b7fd2fba уже есть «Парень на свидании прячет лифчик под стулом». Здесь тот же мужчина прячет бюстгальтер под другим предметом; замена с сохранением того же визуального гэгa не расширяет реиграбельность.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 69,
+      "inventoryId": "constructor:b19-ra-029",
+      "id": "constructor:b19-ra-029",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Насколько громкое приветствие выдаёт тайную симпатию?",
+      "beforePayload": {
+        "id": "b19-ra-029",
+        "game": "ranking",
+        "prompt": "Насколько громкое приветствие выдаёт тайную симпатию?",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "1c17ca78f9b67f94d487405ea030f1d226424eccc56ac9f38b9279e3c4f02387",
+      "afterPrompt": "Насколько стрёмно отправить крашу признание ночью, а утром попросить всё забыть?",
+      "afterPayload": {
+        "id": "b19-ra-029",
+        "game": "ranking",
+        "prompt": "Насколько стрёмно отправить крашу признание ночью, а утром попросить всё забыть?",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "9282b619166c7e43fe721339cc2c19a6d200b19f126d135cc64729d8d64de41b",
+      "afterPromptDigest": "446212c59dd597494d50769c204b168b830083b622b508655581f085a9f8fb8b",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Конкретный компрометирующий поступок, а не произвольная громкость приветствия.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Само признание крашу с утренней отменой годится для обычного флирт/кринж, но ничто не показывает уровень4 adult; это также подростковая переписка. Нужна взрослая неловкость, а не только время суток.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 74,
+      "inventoryId": "constructor:b16-sp-035",
+      "id": "constructor:b16-sp-035",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "topics": [
+        "adult",
+        "noBrakes",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Мастерская шуточных свадебных тортов с дерзкими надписями",
+      "beforePayload": {
+        "id": "b16-sp-035",
+        "game": "spy",
+        "prompt": "Мастерская шуточных свадебных тортов с дерзкими надписями",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кондитер",
+          "Дизайнер",
+          "Заказчик",
+          "Упаковщик",
+          "Доставщик",
+          "Администратор"
+        ]
+      },
+      "beforeDigest": "3f68e0deb64ef386380cc4cfe3eaeeb2fc28626bd3cc515852f1015d55421f4a",
+      "afterPrompt": "Кондитерская с пошлыми тортами",
+      "afterPayload": {
+        "id": "b16-sp-035",
+        "game": "spy",
+        "prompt": "Кондитерская с пошлыми тортами",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кондитер",
+          "Дизайнер",
+          "Заказчик",
+          "Упаковщик",
+          "Доставщик",
+          "Администратор"
+        ]
+      },
+      "afterPayloadDigest": "3305f30fb128faa2578f4837de75ae5d9c0609f573e1b99beebda67a3661ba48",
+      "afterPromptDigest": "ef729a92e746ee12d9e3ccdba87b4c3f06f09827b64164a32ea3081fb2805f92",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Не просто свадебная надпись: взрослые неловкие заказы; все шесть прежних ролей остаются естественными и различимыми.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "hardFailures": [],
+      "independentReason": "Вымышленная кондитерская с явно пошлыми заказами, не обычное кафе. Все шесть ролей логичны; разные вопросы об упаковке, дизайне, заказчиках и доставке позволяют блефовать.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 99,
+      "inventoryId": "constructor:b05-wh-038",
+      "id": "constructor:b05-wh-038",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "adultCrush",
+        "whoAmong"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кто из нас наденет свитер задом наперёд и назовёт это способом привлечь внимание?",
+      "beforePayload": {
+        "id": "b05-wh-038",
+        "game": "who",
+        "prompt": "Кто из нас наденет свитер задом наперёд и назовёт это способом привлечь внимание?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "dc7816eac5f1cffb5b5d1ca8a264109b9205637932b5eececb4272bd8a962b41",
+      "afterPrompt": "Кто из нас на свидании назовёт краша именем бывшего?",
+      "afterPayload": {
+        "id": "b05-wh-038",
+        "game": "who",
+        "prompt": "Кто из нас на свидании назовёт краша именем бывшего?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "7a2b6ececf7227ba452bf9a6c7613ffa336303db929318ded733082d00a74e4d",
+      "afterPromptDigest": "b79f5481d5d420f01628e2b28fa5e8551390d0b3ede8bcddf0d831db8b04a7d2",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Одно понятное взрослое свидание, узнаваемый провал и выбор конкретного друга.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.9,
+      "hardFailures": [],
+      "independentReason": "Конкретный узнаваемый взрослый провал на романтическом свидании, бывший и краш дают точное отношение к тегам и повод выбрать друга; не требует реального раскрытия личного опыта.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 103,
+      "inventoryId": "constructor:b10-wr-001",
+      "id": "constructor:b10-wr-001",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "На чём дети катаются, отталкиваясь ногой: самокате или кастрюле?",
+      "beforePayload": {
+        "id": "b10-wr-001",
+        "game": "wrong",
+        "prompt": "На чём дети катаются, отталкиваясь ногой: самокате или кастрюле?",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Самокате"
+      },
+      "beforeDigest": "7de9797a621686a8d4408693c73ec5ff951d9b29c74cc2bf5775e961314b6e50",
+      "afterPrompt": "На чём дети катаются, держась за руль и отталкиваясь ногой?",
+      "afterPayload": {
+        "id": "b10-wr-001",
+        "game": "wrong",
+        "prompt": "На чём дети катаются, держась за руль и отталкиваясь ногой?",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Самокате"
+      },
+      "afterPayloadDigest": "315d841d628a1dcc76076a3048751f20abe2831399a35e0d25a4eb88b7eba06c",
+      "afterPromptDigest": "9bb6b2bcd923b2290f02e7725f89d9b8f3cb1cc9ca06b270c7f8da8cbdc0809a",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Убрана готовая неверная шутка, правильный ответ самокат остаётся привычным; игрок сам придумывает чепуху.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v39-c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 7,
+        "emotionalReaction": 7,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.33,
+      "hardFailures": [
+        "ambiguous-correct-answer"
+      ],
+      "independentReason": "Беговел (balance bike) тоже требует держаться за руль и отталкиваться ногой. Убрана готовая шутка, но теперь верны два объекта. Нужен явно видимый признак платформы или положения стоя, не подсказка готового ответа. Humor N/A: ошибка игрока является шуткой.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

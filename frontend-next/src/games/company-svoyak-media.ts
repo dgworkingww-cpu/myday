@@ -4,7 +4,7 @@ import {uploadedAudioClue} from './multimedia-v16-upload.ts';
 import type {PublicMedia} from './multimedia-v16-model';
 export type SessionAttachment={file:File;spec:PackMediaSpec;duration:number};
 export type Attachments=Readonly<Record<string,SessionAttachment>>;
-export const matchingAttachment=(a:SessionAttachment|undefined,m:PackMediaSpec|undefined)=>!!a&&!!m&&a.spec.kind===m.kind&&a.spec.variant===m.variant&&Number.isFinite(a.duration)&&a.duration>0&&a.duration<=MAX_DURATION;
+export const matchingAttachment=(a:SessionAttachment|undefined,m:PackMediaSpec|undefined)=>!!a?.spec&&!!m&&a.spec.kind===m.kind&&a.spec.variant===m.variant&&Number.isFinite(a.duration)&&a.duration>0&&a.duration<=MAX_DURATION;
 export function validateAttachment(file:File,spec:PackMediaSpec,authorized:boolean,othersBytes:number){
  if(!authorized)throw Error('Сначала подтвердите право использовать локальный файл.');
  const {tracks}=importTracks([file]);

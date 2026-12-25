@@ -1,0 +1,132 @@
+[
+  {
+    "inventoryId": "constructor:v40-sparse-charades-secondhand-02",
+    "id": "constructor:v40-sparse-charades-secondhand-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Слетел парик",
+    "payloadProposal": {
+      "id": "v40-sparse-charades-secondhand-02",
+      "game": "charades",
+      "prompt": "Слетел парик",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "daa422913b807e8e3dbc8b14819a9bbe3a8deb2877d4092596f2d3bb1fdaba68",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "reason": "Distinct one-beat visual embarrassment: mime lifting hair, sudden fall and touching bare head; exact no other hair/wig target.",
+    "author": "v40-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5384615384615384,
+        "ordinary:charades:holiday:bb165d08c60bc31102b7",
+        "Искать подарок"
+      ],
+      [
+        0.5217391304347826,
+        "ordinary:charades:party:8a170611f46aa077b298",
+        "Петь припев"
+      ],
+      [
+        0.5,
+        "constructor:b09-ch-010",
+        "Селфи на паспорт"
+      ],
+      [
+        0.48,
+        "constructor:b03-ch-013",
+        "Съехал лифчик"
+      ],
+      [
+        0.4666666666666667,
+        "ordinary:charades:holiday:963acf2e3182166ea0fe",
+        "Стрелять хлопушкой"
+      ]
+    ],
+    "decision": "unreviewed",
+    "supersedesCandidateDigest": "6e44fde216673198ac0819a3e811b1bc3af3f73fc7bce90f4fa95e0fa4a5ea80",
+    "oldHoldReason": "В жестах обнять воображаемого манекена неотличимо от объятия человека, в текущем пуле уже Свидание с манекеном и Ревность к манекену. Не добавлять ещё слабый вариант ради количества."
+  },
+  {
+    "inventoryId": "constructor:v40-sparse-charades-secondhand-03",
+    "id": "constructor:v40-sparse-charades-secondhand-03",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Уронил торт",
+    "payloadProposal": {
+      "id": "v40-sparse-charades-secondhand-03",
+      "game": "charades",
+      "prompt": "Уронил торт",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "f2d7a82677acf4cbc5b88baa9b86ad02f62b49b73c2db941c08e988f456a621e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "reason": "Distinct cake-carrying then dropping action; social embarrassment at celebration. Mime clear without unsafe action; no existing drop/cake target.",
+    "author": "v40-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5833333333333334,
+        "ordinary:charades:party:9ba3e4130d46a3f40d6f",
+        "Украшать торт"
+      ],
+      [
+        0.5263157894736842,
+        "ordinary:charades:party:0c1a1fcec252082f7bc9",
+        "Турникет"
+      ],
+      [
+        0.5217391304347826,
+        "ordinary:charades:memes:48ce2b561b1971e7323a",
+        "Стример орёт"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b09-ch-020",
+        "Крокодил в лифте"
+      ],
+      [
+        0.43478260869565216,
+        "constructor:b05-ch-015",
+        "Ревнивый кот"
+      ]
+    ],
+    "decision": "unreviewed",
+    "supersedesCandidateDigest": "1633f6c836a2fa8916a40d4799a677826e87448b75a10f8addb7f597e4402f79",
+    "oldHoldReason": "В текущем активном ordinary:charades:party:450b92f99adf8eaa267a уже «Застрять в футболке». Свитер/футболка имитируются теми же движениями, повтор не добавляет иной игровой опыт."
+  }
+]

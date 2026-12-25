@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "baseCatalog": 45,
+  "beforeConstructor": 3231,
+  "afterConstructor": 3231,
+  "files": {
+    "candidate2.json": "4fa2ca462d557951bb806a09809331b0bd255adb0041fe0226dea241901ac75c",
+    "independent-gate2.json": "25c9e08ba779cc6318a08539f2f05aab36a490ec69d8d8cb495bff6c35ee923d",
+    "accepted-only.json": "fa91df12b8f5b0520698ef878d9ffe58b55813cf5d3762b2ab37985ccb498028",
+    "previous-priority-proof.json": "f31e5be8c2cbb08f6e408bd4ed7402f183f9761c7b360ee3d4108ef3619254ea"
+  },
+  "counts": {
+    "replacement": 2,
+    "new": 0
+  },
+  "rows": [
+    {
+      "id": "constructor:b11-wr-011",
+      "kind": "replacement",
+      "score": 8.8,
+      "before": {
+        "id": "b11-wr-011",
+        "game": "wrong",
+        "prompt": "Во что кладут предмет на шуточных похоронах?",
+        "topics": [
+          "darkHumor",
+          "absurd"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Гроб"
+      },
+      "priorDigest": "6e3aa587ea77002a64d7be35f3d93fd126fd98728a15117ae5cc0ad1e7912e8b",
+      "after": {
+        "id": "b11-wr-011",
+        "game": "wrong",
+        "prompt": "Сколько свечей сам задует покойник на своём торте?",
+        "topics": [
+          "darkHumor",
+          "absurd"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Ни одной"
+      },
+      "runtimeDigest": "861209a32868a1003c2c6c89443d3627862eb1414cd9e007b574178f932d5a54"
+    },
+    {
+      "id": "constructor:b10-wr-035",
+      "kind": "replacement",
+      "score": 8.6,
+      "before": {
+        "id": "b10-wr-035",
+        "game": "wrong",
+        "prompt": "Как называют шутку с игрой слов, особенно с неприличным намёком?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Каламбур"
+      },
+      "priorDigest": "2a894859668b66f6e28d8dc9102094ce0551433d089a8a93dd678c5a0e13d48f",
+      "after": {
+        "id": "b10-wr-035",
+        "game": "wrong",
+        "prompt": "Сколько штанов надо снять с голого любовника?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Нисколько"
+      },
+      "runtimeDigest": "9bf47e3b20af668b5e28570ffb0a6b3f515a4dca210b755ac9cf296be232de2d"
+    }
+  ]
+}

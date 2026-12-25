@@ -1,0 +1,247 @@
+{
+  "candidateSha256": "4fa2ca462d557951bb806a09809331b0bd255adb0041fe0226dea241901ac75c",
+  "baselineInventorySha256": "6fa1048eb48c92b5a6239babf731d8c6126314e78f95101fc502b3ba21cf87f9",
+  "criteria": "10 equal axes; mean>=8, any hard failure holds; no quota.",
+  "summary": {
+    "reviewed": 2,
+    "pass": 2,
+    "held": 0
+  },
+  "rows": [
+    {
+      "index": 102,
+      "id": "constructor:b11-wr-011",
+      "inventoryId": "constructor:b11-wr-011",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "darkHumor",
+        "absurd"
+      ],
+      "adult": false,
+      "beforePrompt": "Во что кладут предмет на шуточных похоронах?",
+      "beforePayload": {
+        "id": "b11-wr-011",
+        "game": "wrong",
+        "prompt": "Во что кладут предмет на шуточных похоронах?",
+        "topics": [
+          "darkHumor",
+          "absurd"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Гроб"
+      },
+      "beforeDigest": "6e3aa587ea77002a64d7be35f3d93fd126fd98728a15117ae5cc0ad1e7912e8b",
+      "afterPrompt": "Сколько свечей сам задует покойник на своём торте?",
+      "afterPayload": {
+        "id": "b11-wr-011",
+        "game": "wrong",
+        "prompt": "Сколько свечей сам задует покойник на своём торте?",
+        "topics": [
+          "darkHumor",
+          "absurd"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Ни одной"
+      },
+      "afterPayloadDigest": "049e7db989d4162f5ba9a7c27e3fc8c5c2170b22c1f2368c2842af2c9b28ecb4",
+      "afterPromptDigest": "861209a32868a1003c2c6c89443d3627862eb1414cd9e007b574178f932d5a54",
+      "previousReview": {
+        "reviewer": "catalog-independent-v39-d",
+        "reason": "На шуточных похоронах предмет кладут также в коробку или яму, гроб не единственный очевидный правильный ответ.",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "decision": "revise"
+      },
+      "sourceContext": {
+        "classification": "original fictional or game prompt, no factual/trend/media claim"
+      },
+      "reason": "Unambiguous numerical zero, recognizable fictional black/absurd party gag, no literal answer or ready wrong option. No graphic detail.",
+      "author": "v41-audit-d-pool-repair",
+      "nearestSameGame": [
+        [
+          0.41379310344827586,
+          "ordinary:wrong:holiday:9c1393e2e5ef45cde27b",
+          "Сколько лет прошло с 2016-го к 2026-му?"
+        ],
+        [
+          0.4,
+          "constructor:b02-wr-002",
+          "Как одним словом зовут лёгкое заигрывание при знакомстве?"
+        ],
+        [
+          0.38636363636363635,
+          "ordinary:wrong:holiday:bb83081215b1a518a114",
+          "Чем бенгальский огонь сыплет, пока горит?"
+        ],
+        [
+          0.37383177570093457,
+          "constructor:b10-wr-019",
+          "Что обычно кладут под ёлку в ночь с 31 декабря на 1 января?"
+        ],
+        [
+          0.37168141592920356,
+          "constructor:b10-wr-012",
+          "В чём обычно держат напиток на тусовке: стакане или дырявом тапке?"
+        ]
+      ],
+      "decision": "pass",
+      "onlineParity": "local constructor only",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "hardFailures": [],
+      "independentReason": "Вымышленный покойник на собственном торте — чёткая нелепая контрастная ситуация, настоящий чёрный юмор без графики или реальной жертвы. Ноль/ни одной — один однозначный смысл; вопросы задаются вслух и судья вручную оценивает правильность, не жёсткое сравнение строк. Нет готовой подсказки числа или вариантов.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 104,
+      "id": "constructor:b10-wr-035",
+      "inventoryId": "constructor:b10-wr-035",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "beforePrompt": "Как называют шутку с игрой слов, особенно с неприличным намёком?",
+      "beforePayload": {
+        "id": "b10-wr-035",
+        "game": "wrong",
+        "prompt": "Как называют шутку с игрой слов, особенно с неприличным намёком?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Каламбур"
+      },
+      "beforeDigest": "2a894859668b66f6e28d8dc9102094ce0551433d089a8a93dd678c5a0e13d48f",
+      "afterPrompt": "Сколько штанов надо снять с голого любовника?",
+      "afterPayload": {
+        "id": "b10-wr-035",
+        "game": "wrong",
+        "prompt": "Сколько штанов надо снять с голого любовника?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Нисколько"
+      },
+      "afterPayloadDigest": "8336e7e48cd859224233b68f63d11505565c4f69980f8ac5b7af367ccc01775b",
+      "afterPromptDigest": "9bf47e3b20af668b5e28570ffb0a6b3f515a4dca210b755ac9cf296be232de2d",
+      "previousReview": {
+        "reviewer": "catalog-independent-v39-d",
+        "reason": "Шутку с намёком могут назвать двусмысленностью, игрой слов или каламбуром; взрослый контекст слабый.",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "decision": "revise"
+      },
+      "sourceContext": {
+        "classification": "original fictional or game prompt, no factual/trend/media claim"
+      },
+      "reason": "Adult dirty and deliberately silly reflex question; zero canonical, no answer in wording or supplied alternatives. No act required.",
+      "author": "v41-audit-d-pool-repair",
+      "nearestSameGame": [
+        [
+          0.4594594594594595,
+          "ordinary:wrong:party:002ee88e81cd36e1500f",
+          "Сколько колёс у обычного такси?"
+        ],
+        [
+          0.43902439024390244,
+          "ordinary:wrong:holiday:9c1393e2e5ef45cde27b",
+          "Сколько лет прошло с 2016-го к 2026-му?"
+        ],
+        [
+          0.39080459770114945,
+          "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+          "Как называют телефон из прошлого с кнопками?"
+        ],
+        [
+          0.3902439024390244,
+          "ordinary:wrong:party:c263cb08337ead4abf09",
+          "Как называется зимняя обувь из войлока?"
+        ],
+        [
+          0.38961038961038963,
+          "ordinary:wrong:holiday:5b1e91cc6d46d17b041d",
+          "Где обычно хранят холодное оливье?"
+        ]
+      ],
+      "decision": "pass",
+      "onlineParity": "local constructor only",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "hardFailures": [],
+      "independentReason": "Конкретная короткая взрослая неловкость, не графическая и не требует действия. Голый любовник не имеет штанов, правильный ответ ноль/нисколько — один смысл; судья вручную оценивает, любая иная цифра может стать смешным ответом. Не повторяет покойника: иная сцена и строгие возрастные теги.",
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

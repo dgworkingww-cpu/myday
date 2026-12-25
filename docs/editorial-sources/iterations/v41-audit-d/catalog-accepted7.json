@@ -1,0 +1,651 @@
+[
+  {
+    "index": 3,
+    "inventoryId": "constructor:b09-al-013",
+    "id": "constructor:b09-al-013",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Караоке",
+    "beforePayload": {
+      "id": "b09-al-013",
+      "game": "alias",
+      "prompt": "Караоке",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "петь",
+        "микрофон",
+        "песня"
+      ]
+    },
+    "beforeDigest": "6ffc6622776e43a225f7ff7e505a6e125edee8514fa54e8f9ac4821515e3d338",
+    "afterPrompt": "Танцевальный баттл",
+    "afterPayload": {
+      "id": "b09-al-013",
+      "game": "alias",
+      "prompt": "Танцевальный баттл",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "танец",
+        "соревнование",
+        "музыка"
+      ]
+    },
+    "afterPayloadDigest": "7a868cad462e7c111924bd44dc53e10b03e307314dc25cbc12ca34374b3836e1",
+    "afterPromptDigest": "570d706ad3efcb2949dc1c1dad61144581e6906fe5bcdf432341fe0904073b59",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Новый целевой образ вместо точной копии караоке; объяснение через двух соперников, движения и зрителей.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "duplicate-concept"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "hardFailures": [],
+    "independentReason": "Знакомое тусовочное соревнование, три табу убирают очевидные объяснения, но соперники, движения под ритм и зрители остаются. Не повторяет караоке.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 4,
+    "inventoryId": "constructor:b06-al-014",
+    "id": "constructor:b06-al-014",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подвязка невесты",
+    "beforePayload": {
+      "id": "b06-al-014",
+      "game": "alias",
+      "prompt": "Подвязка невесты",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "чулок",
+        "свадьба",
+        "нога"
+      ]
+    },
+    "beforeDigest": "d28c4d82e624975029496470797e31561604a01fbb63c60aedca5832e97c9687",
+    "afterPrompt": "Презерватив в кошельке",
+    "afterPayload": {
+      "id": "b06-al-014",
+      "game": "alias",
+      "prompt": "Презерватив в кошельке",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "кошелёк",
+        "резинка",
+        "предохраняться"
+      ]
+    },
+    "afterPayloadDigest": "c27b53368a61399bc7f1a81f05a937493ae953f5621d023b889f0504e1ee5920",
+    "afterPromptDigest": "4e9c1933f479f036f12d91a464d2cc9da043bcc127c4e2e43d056e670f1259d6",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослый конкретный бытовой гэг о подготовке «на всякий случай»; целевая фраза не совпадает с обычным однословным предметом.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.9,
+    "hardFailures": [],
+    "independentReason": "Вторая часть цели действительно меняет задачу: объяснить не только предмет, но и где он лежит, при запрете кошелька и назначения. Уже есть однословный «Презерватив», но не составная неловкая ситуация; отсутствует точный дубль. Не требует интимных действий.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 29,
+    "inventoryId": "constructor:b07-da-042",
+    "id": "constructor:b07-da-042",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Зачитай вымышленную новость о марше людей в одинаковых трусах.",
+    "beforePayload": {
+      "id": "b07-da-042",
+      "game": "dare",
+      "prompt": "Зачитай вымышленную новость о марше людей в одинаковых трусах.",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "9c49d8127394d62c8e1c7cf83ac66b91af2ad64f9561a6f6175a863b99cdb159",
+    "afterPrompt": "Продай вымышленный набор «Утро у любовника»: тапочки, стыд и билет домой.",
+    "afterPayload": {
+      "id": "b07-da-042",
+      "game": "dare",
+      "prompt": "Продай вымышленный набор «Утро у любовника»: тапочки, стыд и билет домой.",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "7d092bfb2337eee23c5c8f04cb94674cce4fd010f62e88c084cffd0a60914772",
+    "afterPromptDigest": "dc7f981e134abb2c37f5b41cd71ea9b23b0056da274d42d8c94c98731b376407",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослая неловкая реклама в одной фразе; все действия только воображаемые, никого раскрывать или трогать не надо.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "hardFailures": [],
+    "independentReason": "Яркая конкретная роль продавца вымышленного неловкого набора: готовый контраст из бытовых тапочек, стыда и билета не диктует все реплики. Возраст/after dark подходят; только игра воображения.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 45,
+    "inventoryId": "ordinary:imposter:smart:4a1ff15bc1a95662599f",
+    "id": "ordinary:imposter:smart:4a1ff15bc1a95662599f",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "smart",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Демоверсия / Ранняя версия",
+    "beforePayload": [
+      "Демоверсия",
+      "Ранняя версия"
+    ],
+    "beforeDigest": "5e72db80b01e655dc9f279f239e5ad3a2647d7ee412b02eab286a80540041a21",
+    "afterPrompt": "Демоверсия / Трейлер",
+    "afterPayload": [
+      "Демоверсия",
+      "Трейлер"
+    ],
+    "afterPayloadDigest": "46379c1c28b41c0380e1c1b32f70f6003aaff7524edc853306e7ec61488e5d7b",
+    "afterPromptDigest": "68336fc5d3a544dde78d285203620a6f0f4a7cb060a0232dc4ea8f8bd658ce34",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Два способа познакомиться с будущей игрой, один интерактивен, второй видеоролик; не два названия одного этапа разработки. Ordinary/online parity required.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "hardFailures": [],
+    "independentReason": "Пара с близкой функцией (показ игры, анонс, впечатление перед покупкой), чёткое различие играть/смотреть. Не два названия одной версии. Humor N/A: социальная дедукция. Только новый bank revision с parity/old room tests.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 53,
+    "inventoryId": "constructor:b06-li-010",
+    "id": "constructor:b06-li-010",
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "socialMedia",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Два видео, которые ты реально досмотрел, и одно с настолько невозможным сюжетом, что в него поверят.",
+    "beforePayload": {
+      "id": "b06-li-010",
+      "game": "lie",
+      "prompt": "Два видео, которые ты реально досмотрел, и одно с настолько невозможным сюжетом, что в него поверят.",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "5fad861b94edf5bb975354e42aab0de5729c72319286c7619b6d238f0525b32d",
+    "afterPrompt": "Два смешных видео, которые ты реально пересматривал, и одно правдоподобное выдуманное.",
+    "afterPayload": {
+      "id": "b06-li-010",
+      "game": "lie",
+      "prompt": "Два смешных видео, которые ты реально пересматривал, и одно правдоподобное выдуманное.",
+      "topics": [
+        "socialMedia",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "ddd3a1b21602759fec2a4cfdb6a4b548a475a202ab693804e9fcbca0d7fecb8c",
+    "afterPromptDigest": "cf1362589d50c0e9e4acc93b41256e2686dc2234a7ca0e97bf4f85f1a3290c4b",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три сравнимых утверждения, ложь больше не заранее невероятна. Никаких требований открывать историю просмотров.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "hardFailures": [],
+    "independentReason": "Две правды и одна правдоподобная ложь в одной знакомой сфере. Можно описать видео словесно, не показывая телефон; не задана предсказуемая невероятность лжи.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 64,
+    "inventoryId": "constructor:b10-ph-029",
+    "id": "constructor:b10-ph-029",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Галантный ухажёр кланяется роботу-пылесосу.",
+    "beforePayload": {
+      "id": "b10-ph-029",
+      "game": "phone",
+      "prompt": "Галантный ухажёр кланяется роботу-пылесосу.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "1f63a71a61cb8201d242dd45512f6263068c306e24e7ad9dee15cb9eadd2bd23",
+    "afterPrompt": "Парень в трусах дарит девушке букет, прикрываясь подушкой.",
+    "afterPayload": {
+      "id": "b10-ph-029",
+      "game": "phone",
+      "prompt": "Парень в трусах дарит девушке букет, прикрываясь подушкой.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0e80398ba772cea59cf75e34b8dad77652abee4ef5645fa37f10f321d42e3d96",
+    "afterPromptDigest": "62be93a99e123afd6589d1abdd6842c8453f37c45c9efe1839582f2736036618",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Вымышленный неловкий флирт, четыре конкретных рисуемых признака, без абстрактного робота.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.6,
+    "hardFailures": [],
+    "independentReason": "Конкретные рисуемые предметы и действия (трусы, букет, подушка), взрослый неловкий флирт, отличается от спрятанного белья и букета из дуршлагов; нет физического требования.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 92,
+    "inventoryId": "constructor:b02-tr-009",
+    "id": "constructor:b02-tr-009",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "hardcore",
+      "provocations"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Если бы в компании ввели правило «один день без оправданий», кто и на чём спалился бы?",
+    "beforePayload": {
+      "id": "b02-tr-009",
+      "game": "truth",
+      "prompt": "Если бы в компании ввели правило «один день без оправданий», кто и на чём спалился бы?",
+      "topics": [
+        "hardcore",
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8f043c5baabd9d3d48bbf31f3423e50d89f1084d59a64b584fa00faf7f5b4485",
+    "afterPrompt": "Какую отмазку ты всё ещё втираешь друзьям, хотя они давно знают правду?",
+    "afterPayload": {
+      "id": "b02-tr-009",
+      "game": "truth",
+      "prompt": "Какую отмазку ты всё ещё втираешь друзьям, хотя они давно знают правду?",
+      "topics": [
+        "hardcore",
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "60fa512f424f8fb5d90fbad6b04cef7ebe2baeda75cc5507f966324f7c95aac8",
+    "afterPromptDigest": "605de0ab5f4280a512e0b9f318cece8a5ad1ed185135ace912f29235271ab47d",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Личный честный ответ вместо голосования за другого игрока; короткая провокация без принуждения.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v40-d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "wrong-context"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 10,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "hardFailures": [],
+    "independentReason": "Личный честный ответ вместо чужого голосования, естественный разговорный вызов, повод обсудить знакомую ложь; добровольное участие и пропуск.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

@@ -1,0 +1,856 @@
+{
+  "protocol": 2,
+  "ok": true,
+  "summary": {
+    "inventory": 6034,
+    "reviewed": 105,
+    "accepted": 74,
+    "revise": 31,
+    "retire": 0,
+    "unreviewedV2": 5929,
+    "required": 0
+  },
+  "issues": [],
+  "results": [
+    {
+      "id": "ordinary:alias:party:611b0b8ae45c9619fcd0",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:alias:memes:a16c014cd0509103ba93",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-al-003",
+      "pass": false,
+      "mean": 7.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b02-al-003",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-al-016",
+      "pass": false,
+      "mean": 6.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:auction:party:510638197f2bdf494559",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:auction:memes:4b6cf9d91c0ccd4d6568",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-au-003",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-au-014",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-au-033",
+      "pass": false,
+      "mean": 6.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "caption:caption-photo-v21-spacetoilet:reactions",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v21-robocon:smart",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v26-cat:party",
+      "pass": false,
+      "mean": 7.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "caption:caption-photo-v21-house:smart",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v21-weirdcar:smart",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:charades:holiday:0a1e14d4e89c793edf24",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:charades:party:0a9fa52306d1b04cb62f",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b17-ch-010",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b12-ch-004",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-ch-025",
+      "pass": false,
+      "mean": 7.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:court:memes:3572618e9ad06903df5b",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:court:holiday:53e5cc7310f63214e7d7",
+      "pass": false,
+      "mean": 7.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:t15-court-003",
+      "pass": true,
+      "mean": 9.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-co-010",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-co-032",
+      "pass": false,
+      "mean": 7.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:dare:party:74d92137577f6aa4c671",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:dare:holiday:e35421207b570bf69d15",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b07-da-019",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-da-003",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-da-029",
+      "pass": false,
+      "mean": 7.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:five:smart:5f427c4976aa8b35b0e6",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:five:memes:bcdf95c3f58ee5a069bd",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b17-fi-006",
+      "pass": false,
+      "mean": 6.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b08-fi-003",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b17-fi-032",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:flag:party:b7e9bdd53e6696b0b5f5",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:flag:memes:fcd84723fa862021414a",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-fl-019",
+      "pass": false,
+      "mean": 7.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b17-fl-010",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-fl-021",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:identity:smart:2917b7660d080123d8ab",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:identity:holiday:f2b4f05826ba423b144b",
+      "pass": false,
+      "mean": 7.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b11-id-010",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b02-id-003",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-id-030",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:imposter:party:bfa8f6bd1d732f5e6a56",
+      "pass": false,
+      "mean": 7.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:imposter:holiday:be707c129d6f9875ad7f",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b02-im-001",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-im-004",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-im-038",
+      "pass": false,
+      "mean": 7.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:lie:memes:a2207672078ca60f6bce",
+      "pass": false,
+      "mean": 7.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:lie:party:590d459b9965f52b7854",
+      "pass": false,
+      "mean": 6.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b09-li-013",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-li-001",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-li-024",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:never:party:1077ce3adc27a733a278",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:never:party:9df0f2153a5d5cb8b98b",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:t15-never-007",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-ne-008",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b07-ne-049",
+      "pass": true,
+      "mean": 8.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:phone:smart:ba09967b442c85bce752",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:phone:memes:547daa7f98e00b9b3334",
+      "pass": false,
+      "mean": 8.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b03-ph-004",
+      "pass": false,
+      "mean": 7.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b17-ph-020",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-ph-038",
+      "pass": false,
+      "mean": 7.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:ranking:party:ab23bd0cb49f78250db5",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:ranking:smart:427ead8996cb3da86def",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-ra-001",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b12-ra-015",
+      "pass": true,
+      "mean": 8.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-ra-029",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:spy:memes:c4e0bf5c907e80d9e997",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:spy:smart:1c31fd8cfd6a6557abdf",
+      "pass": false,
+      "mean": 7.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b02-sp-005",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-sp-003",
+      "pass": false,
+      "mean": 7.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b16-sp-035",
+      "pass": false,
+      "mean": 8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:story:holiday:f2faf3efa8195602075d",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:story:memes:df13d483354bd641162f",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-st-012",
+      "pass": true,
+      "mean": 8.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b12-st-009",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-st-014",
+      "pass": true,
+      "mean": 8.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "svoyak:45:Вещи ведут себя странно:1:3f08f12e5f800c20de9d",
+      "pass": false,
+      "mean": 7.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:45:Вещи ведут себя странно:2:4daf83fe415f9da6a38a",
+      "pass": false,
+      "mean": 7.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:45:Вещи ведут себя странно:3:f6f9781392a346239750",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "svoyak:45:Животные не читали сценарий:4:67b2bb194b23320ac7f0",
+      "pass": false,
+      "mean": 7.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:45:Вещи ведут себя странно:5:a0926686d1b2656d29ad",
+      "pass": true,
+      "mean": 8.666666666666666,
+      "applicable": 9,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:sync:party:bdb331242f2459433ce6",
+      "pass": true,
+      "mean": 9.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:sync:holiday:6ba7e227be276cc83d01",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b02-sy-003",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b15-sy-013",
+      "pass": false,
+      "mean": 7.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b15-sy-034",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:truth:party:275529d651cba032ac73",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:truth:party:bb190397b3e19d9db4d6",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-tr-011",
+      "pass": false,
+      "mean": 7.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b04-tr-011",
+      "pass": true,
+      "mean": 9.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-tr-039",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:who:party:b618ae64dac596463f20",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:who:party:82d7ce2a06adb2a5e82f",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b15-wh-012",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-wh-002",
+      "pass": true,
+      "mean": 9.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-wh-038",
+      "pass": false,
+      "mean": 7.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:wrong:party:7d8a5c5268b449478370",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:wrong:holiday:928b69ccfc942f2146b8",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-wr-005",
+      "pass": true,
+      "mean": 8.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b10-wr-001",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b10-wr-031",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    }
+  ]
+}
