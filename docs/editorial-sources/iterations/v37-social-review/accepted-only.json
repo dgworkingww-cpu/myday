@@ -1,0 +1,1655 @@
+[
+  {
+    "inventoryId": "constructor:b04-tr-008",
+    "id": "constructor:b04-tr-008",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "memes",
+      "opinion"
+    ],
+    "adult": false,
+    "beforePrompt": "Какую реакцию от людей старшего поколения ты получил бы, если объяснить им жест 67?",
+    "beforePayload": {
+      "id": "b04-tr-008",
+      "game": "truth",
+      "prompt": "Какую реакцию от людей старшего поколения ты получил бы, если объяснить им жест 67?",
+      "topics": [
+        "memes",
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "bd4c7d9d1f10a486c647efe3c18e61681a4fd82f5a7ac06992c8d93e75ab23c5",
+    "afterPrompt": "Какой твой бытовой подвиг заслуживает мема с котёнком-рыцарем?",
+    "afterPayload": {
+      "id": "b04-tr-008",
+      "game": "truth",
+      "prompt": "Какой твой бытовой подвиг заслуживает мема с котёнком-рыцарем?",
+      "topics": [
+        "memes",
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "4a3350bec699e2c37a96517dcaaec8537e9660033e8c43530691cea0cfa0c74f",
+    "afterPromptDigest": "2d21855e9abba47d2deac582c879a795d33c0f83dcd5c9211a2349443ffab9f0",
+    "sourceContext": {
+      "source": "https://memepedia.world/kotenok-s-mechom/",
+      "corroboration": "https://t-j.ru/best-memes-2026/",
+      "date": "03.10.2026, updated 05.11; T-J 14.12",
+      "context": "Small armoured kitten standing firm against hardship; original fictional prompt, no image or claim of current-week ranking."
+    },
+    "reason": "Вместо непредсказуемой реакции старших на жест — личная история стойкости, легко ответить.",
+    "nearestSameGame": [
+      [
+        0.5546218487394958,
+        "constructor:b19-tr-008",
+        "Какая твоя погибшая мечта заслуживает мемориала из картона?"
+      ],
+      [
+        0.5147058823529411,
+        "constructor:b19-tr-007",
+        "Какой звук твоей машины или велосипеда заслуживает отдельной мелодии звонка?"
+      ],
+      [
+        0.4714285714285714,
+        "constructor:b07-tr-048",
+        "Какой твой собственный романтический фейл заслуживает премию за нелепый тайминг?"
+      ],
+      [
+        0.46715328467153283,
+        "constructor:b19-tr-028",
+        "Какой двусмысленный бытовой слоган смешнее всего звучал бы на упаковке белья?"
+      ],
+      [
+        0.45528455284552843,
+        "ordinary:truth:memes:eb2a842c172ec0fcafbd",
+        "Какой твой провал лучше всего описывает «Вот такие дела, собачка»?"
+      ]
+    ],
+    "decision": "pass",
+    "index": 1,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 8,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.3,
+    "hardStop": null,
+    "independentReason": "Конкретный личный ответ про маленькую победу; связь с известным смыслом мема реальна.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary meme explainer",
+        "date": "2026-10-03; updated 2026-11-05",
+        "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+        "url": "https://memepedia.world/kotenok-s-mechom/"
+      },
+      {
+        "status": "source_text",
+        "role": "secondary unranked annual roundup",
+        "date": "2026-12-14",
+        "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+        "url": "https://t-j.ru/best-memes-2026/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b04-da-009",
+    "id": "constructor:b04-da-009",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "socialMedia",
+      "memes"
+    ],
+    "adult": false,
+    "beforePrompt": "Изобрази рекламную модель, которая наносит макияж силой мысли, а потом уверяет, что результат идеален.",
+    "beforePayload": {
+      "id": "b04-da-009",
+      "game": "dare",
+      "prompt": "Изобрази рекламную модель, которая наносит макияж силой мысли, а потом уверяет, что результат идеален.",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8cc7f4c75ae76357d42f96e94c361d66b90534bf4df5f87106123d979d2a5786",
+    "afterPrompt": "Сыграй блогера, для которого аэрогриль стал смыслом жизни.",
+    "afterPayload": {
+      "id": "b04-da-009",
+      "game": "dare",
+      "prompt": "Сыграй блогера, для которого аэрогриль стал смыслом жизни.",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "c9f20c2f3878171e7d25829943bbb0b27257f5075ac4786167733a9b00119451",
+    "afterPromptDigest": "8343924893ad19876dc1986935a6092a6bf444686bce909e0006c81aa4e2d8aa",
+    "sourceContext": {
+      "source": "https://t-j.ru/best-memes-2026/",
+      "date": "14.12.2026",
+      "context": "October airfryer lifestyle meme; enthusiastic repetitive influencer reviews, mundane consumer happiness; new fictional roleplay."
+    },
+    "reason": "Короткая актёрская пародия узнаваемого интернет-формата, игрок придумывает реплики.",
+    "nearestSameGame": [
+      [
+        0.49645390070921985,
+        "ordinary:dare:memes:266ca062734fad6fd33d",
+        "Сыграй человека в костюме ёлки, у которого в декабре осталась последняя нервная клетка."
+      ],
+      [
+        0.49557522123893805,
+        "constructor:b03-da-014",
+        "Сыграй пару, которая делит счёт за худшее свидание в жизни."
+      ],
+      [
+        0.4715447154471545,
+        "ordinary:dare:smart:8aeb063efc5f2b2270db",
+        "Сыграй профессора, которому нужно доказать, что коты управляют Землёй."
+      ],
+      [
+        0.46774193548387094,
+        "ordinary:dare:memes:95ef4fbb24cc91e62a83",
+        "Сыграй блогера, оправдывающего минус ауру после провальной распаковки."
+      ],
+      [
+        0.46551724137931033,
+        "ordinary:dare:memes:b30fc276b20f336981ee",
+        "Изобрази блогера, которому никто не поставил лайк, даже он сам."
+      ]
+    ],
+    "decision": "pass",
+    "index": 3,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.6,
+    "hardStop": null,
+    "independentReason": "Узнаваемая рекламная пародия, короткая сценка; не требует реквизита или знания конкретного ролика.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary unranked annual roundup",
+        "date": "2026-12-14",
+        "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+        "url": "https://t-j.ru/best-memes-2026/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b03-ne-012",
+    "id": "constructor:b03-ne-012",
+    "scope": "constructor",
+    "game": "never",
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "adult": false,
+    "beforePrompt": "Делал на Новый год нелепый мемный жест вместо нормального тоста.",
+    "beforePayload": {
+      "id": "b03-ne-012",
+      "game": "never",
+      "prompt": "Делал на Новый год нелепый мемный жест вместо нормального тоста.",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "a9a5f7e07e165bb6ec3fbc03bda8a766d2cdad5be22db9224351e7103665478a",
+    "afterPrompt": "Танцевал на новогодней вечеринке как ёлка из Химок: совсем не в такт.",
+    "afterPayload": {
+      "id": "b03-ne-012",
+      "game": "never",
+      "prompt": "Танцевал на новогодней вечеринке как ёлка из Химок: совсем не в такт.",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "da4cb4c4ccf12a31c111b2685e252eba8acef4c8e93730d71da07cd43b88be7e",
+    "afterPromptDigest": "9735fdc15935416724c762dd397d94c6b5db60f98a832a1474aaf914bbcbe263",
+    "sourceContext": {
+      "source": "https://www.m24.ru/videos/22122026/978610",
+      "date": "22.12.2026",
+      "context": "Reported dancing tree performer at Khimki event, out of sync; original subjective personal prompt, not reproduction of video."
+    },
+    "reason": "Конкретная узнаваемая новогодняя ситуация вместо безымянного жеста.",
+    "nearestSameGame": [
+      [
+        0.43537414965986393,
+        "constructor:b19-ne-006",
+        "Я никогда не прятал новогодний подарок так хорошо, что потом сам не мог его найти."
+      ],
+      [
+        0.43103448275862066,
+        "ordinary:never:holiday:afa8bd72d33b890efc3e",
+        "…пересматривал старые новогодние фото и был в шоке."
+      ],
+      [
+        0.42276422764227645,
+        "ordinary:never:holiday:2a02500c30cf79abd990",
+        "Дарил на Новый год подарок, который изначально купил себе."
+      ],
+      [
+        0.4217687074829932,
+        "constructor:b05-ne-030",
+        "Узнавал симпатию по одному силуэту, а потом понимал, что это совсем другой человек."
+      ],
+      [
+        0.40789473684210525,
+        "constructor:b03-ne-006",
+        "Цитировал сообщение не собеседника, а совершенно случайного человека из соседнего чата."
+      ]
+    ],
+    "decision": "pass",
+    "index": 5,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 7,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.4,
+    "hardStop": null,
+    "independentReason": "Реальный декабрьский контекст, люди могут признаться в танце не в такт; не требует точного повторения хореографии.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary news report",
+        "date": "2026-12-22",
+        "evidence": "Lines 286–288 report Khimki event tree costumed animator dancing apart from group; original broadcast not played. No right granted for media.",
+        "url": "https://www.m24.ru/videos/22122026/978610"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b07-ne-040",
+    "id": "constructor:b07-ne-040",
+    "scope": "constructor",
+    "game": "never",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "adult": true,
+    "beforePrompt": "Смеялся над невинной вывеской, потому что прочитал её слитно и получилось неприлично.",
+    "beforePayload": {
+      "id": "b07-ne-040",
+      "game": "never",
+      "prompt": "Смеялся над невинной вывеской, потому что прочитал её слитно и получилось неприлично.",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "48200c7d879258c3b87ae2c7077c8f6cf0b85a4209fc3b0487bb7109ca106573",
+    "afterPrompt": "Заказывал интимный товар по телефону и случайно включил громкую связь.",
+    "afterPayload": {
+      "id": "b07-ne-040",
+      "game": "never",
+      "prompt": "Заказывал интимный товар по телефону и случайно включил громкую связь.",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "58c1ce3ca32da7e10813361962008e06f14e2a78356e148a6b9bbd9ae82de765",
+    "afterPromptDigest": "be00e67bb76db79be8af65f5f9305368ed2b9b60fb3bcc19cfd2ea0432ed0086",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Конкретный неловкий взрослый случай, не требуется рассказывать интимные детали.",
+    "nearestSameGame": [
+      [
+        0.44776119402985076,
+        "ordinary:never:party:687144b59626fcc88f60",
+        "Заказывал еду в такси по пути домой, а потом приехал позже курьера."
+      ],
+      [
+        0.43661971830985913,
+        "constructor:b05-ne-032",
+        "Заказывал любимое блюдо бывшего по привычке, будучи уже на другом свидании."
+      ],
+      [
+        0.432,
+        "ordinary:never:holiday:2a02500c30cf79abd990",
+        "Дарил на Новый год подарок, который изначально купил себе."
+      ],
+      [
+        0.42276422764227645,
+        "constructor:b19-ne-043",
+        "Я никогда не вскрывал интимный подарок не там, где надо."
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b03-ne-007",
+        "Скрывал от компании маленький сюрприз и случайно спалился из-за собственной радости."
+      ]
+    ],
+    "decision": "pass",
+    "index": 6,
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.7,
+    "hardStop": null,
+    "independentReason": "Неловкое узнаваемое взрослое событие, простое да/нет; не требует раскрывать товар или историю.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:t15-lie-005",
+    "id": "constructor:t15-lie-005",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "secrets",
+      "friendship"
+    ],
+    "adult": false,
+    "beforePrompt": "Три нелепых секрета, которые я мог хранить ради друга.",
+    "beforePayload": {
+      "id": "t15-lie-005",
+      "game": "lie",
+      "prompt": "Три нелепых секрета, которые я мог хранить ради друга.",
+      "topics": [
+        "secrets",
+        "friendship"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "e666e6c6f5d12f1f0f31a2386017508b4506249deec716db6efd5a121fea6e98",
+    "afterPrompt": "Два настоящих секрета, которые хранил ради друга, и один придуманный. Без имён.",
+    "afterPayload": {
+      "id": "t15-lie-005",
+      "game": "lie",
+      "prompt": "Два настоящих секрета, которые хранил ради друга, и один придуманный. Без имён.",
+      "topics": [
+        "secrets",
+        "friendship"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 4,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "5a6d0ea2dd6aaab2e4d93fff0acbca82051a2f4cbfa9aec63593cb450a768d24",
+    "afterPromptDigest": "3c100f919b199daa185c6792e5e53d1e73f6c76ec51dd681f46c75c4212db2bb",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Исправляет три гипотетических секрета на настоящую механику 2+1.",
+    "nearestSameGame": [
+      [
+        0.6290322580645161,
+        "ordinary:lie:smart:857dfc88a1f093217a66",
+        "Два лайфхака, которые сработали, и один придуманный."
+      ],
+      [
+        0.6212121212121212,
+        "constructor:b06-li-005",
+        "Два настоящих нелепых новогодних подарка, один придуманный."
+      ],
+      [
+        0.6142857142857143,
+        "constructor:b18-li-010",
+        "Два предмета, которые реально забыли на тусовке, и один придуманный."
+      ],
+      [
+        0.6106870229007634,
+        "ordinary:lie:party:ede54487b4dc13644c64",
+        "Два заказа, которыми ты удивил курьера, и один придуманный."
+      ],
+      [
+        0.6029411764705882,
+        "ordinary:lie:party:eb2181e8a32ba64fb59c",
+        "Два странных предмета, которые тебе подарили, и один выдуманный."
+      ]
+    ],
+    "decision": "pass",
+    "index": 7,
+    "scores10": {
+      "originality": 8,
+      "humor": 7,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 8.7,
+    "hardStop": null,
+    "independentReason": "Исправляет механику 2+1; допустимы только собственные безопасные истории, без имён, добровольный пропуск.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:b07-wh-006",
+    "id": "constructor:b07-wh-006",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "whoAmong",
+      "memes"
+    ],
+    "adult": false,
+    "beforePrompt": "Кто из нас устроит собрание по уважению пчёлок, если в кухне обнаружит осу?",
+    "beforePayload": {
+      "id": "b07-wh-006",
+      "game": "who",
+      "prompt": "Кто из нас устроит собрание по уважению пчёлок, если в кухне обнаружит осу?",
+      "topics": [
+        "whoAmong",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "4b2d58f7e8327bfd427ea4aff1f49dd2a4a16e553bfc08e225d3dbd176f6b5c4",
+    "afterPrompt": "Кто из нас поедет за газявой, а вернётся с хрумками и без газявы?",
+    "afterPayload": {
+      "id": "b07-wh-006",
+      "game": "who",
+      "prompt": "Кто из нас поедет за газявой, а вернётся с хрумками и без газявы?",
+      "topics": [
+        "whoAmong",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "e66c344ed6b6d0ec06394727565959e455a3b43505a40aefa857b5d93deba484",
+    "afterPromptDigest": "f70f0e5705cb13950aba55f0da1468375100edec7434396194bfaae481856830",
+    "sourceContext": {
+      "source": "https://memepedia.world/gazyava/",
+      "date": "19.12.2026 updated 23.12",
+      "context": "Late November–December gasyaava (soft drink) and crunchy snacks as rural leisure memes; original social question. No music/lyrics."
+    },
+    "reason": "Один узнаваемый выбор друга с бытовым панчлайном, без насыщенного пчелиного шаблона.",
+    "nearestSameGame": [
+      [
+        0.5901639344262295,
+        "ordinary:who:holiday:02e848ed813245cf18f1",
+        "Кто из всех пойдёт на кухню «за водичкой» и вернётся с оливье?"
+      ],
+      [
+        0.5343511450381679,
+        "constructor:b07-wh-005",
+        "Кто из нас возьмёт самый дорогой пакет ради бесплатного стакана воды?"
+      ],
+      [
+        0.484375,
+        "constructor:b07-wh-013",
+        "Кто из нас в настолке продаст свой ход за право перекусить первым?"
+      ],
+      [
+        0.4788732394366197,
+        "constructor:b05-wh-002",
+        "Кто из нас может заблудиться на прямой дороге и успеть подружиться с охранником?"
+      ],
+      [
+        0.4779874213836478,
+        "constructor:b05-wh-040",
+        "Кто из нас способен превратить возврат вещей бывшему в шоу с сертификатами и гарантийным талоном?"
+      ]
+    ],
+    "decision": "pass",
+    "index": 8,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 8,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.4,
+    "hardStop": null,
+    "independentReason": "Декабрьский мем действительно про напиток и снеки; смешная потеря первоначальной цели, ясное голосование.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary meme explainer",
+        "date": "2026-12-19; updated 2026-12-23",
+        "evidence": "Lines 38–57 soft drink, snacks, rural leisure, November/December circulation; no song fetched or quoted, no original video opened.",
+        "url": "https://memepedia.world/gazyava/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b18-wh-025",
+    "id": "constructor:b18-wh-025",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultChats"
+    ],
+    "adult": true,
+    "beforePrompt": "Кто заметит, что герой с романом на стороне послал двум людям одну и ту же отмазку в мессенджере?",
+    "beforePayload": {
+      "id": "b18-wh-025",
+      "game": "who",
+      "prompt": "Кто заметит, что герой с романом на стороне послал двум людям одну и ту же отмазку в мессенджере?",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "365f98336f5e6905558cc87d97fb925376681ad76c03f272fb1b805e5b02e42a",
+    "afterPrompt": "Кто из нас выключит уведомления на свидании, чтобы не спалить второй роман?",
+    "afterPayload": {
+      "id": "b18-wh-025",
+      "game": "who",
+      "prompt": "Кто из нас выключит уведомления на свидании, чтобы не спалить второй роман?",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "ad170e45e150830b8f86f015bade97740d2e9fb786457c8e9f9ca168163a0266",
+    "afterPromptDigest": "a29ff1f0f9f93812ac864bb5a4634dd82d5055c3816cad075bfa9d83f746a08e",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Короткое голосование о скрытом параллельном флирте, а не сложный герой с отмазкой.",
+    "nearestSameGame": [
+      [
+        0.5736434108527132,
+        "constructor:b18-wh-003",
+        "Кто запишется волонтёром на сессии, чтобы не сдавать свою?"
+      ],
+      [
+        0.5419354838709678,
+        "constructor:b05-wh-025",
+        "Кто из нас снимет пародию на изменщика, который забыл убрать второй букет из машины?"
+      ],
+      [
+        0.5375,
+        "constructor:b18-wh-009",
+        "Кто из нас первым предложит провести поминки по себе заранее, чтобы проверить, кто придёт?"
+      ],
+      [
+        0.5271317829457365,
+        "constructor:b19-wh-041",
+        "Кто включит пошлую голосовуху на свидании на всю колонку?"
+      ],
+      [
+        0.4900662251655629,
+        "constructor:b05-wh-023",
+        "Кто из нас спросит пароль от телефона на первом свидании и назовёт это заботой?"
+      ]
+    ],
+    "decision": "pass",
+    "index": 9,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.7,
+    "hardStop": null,
+    "independentReason": "Простой узнаваемый сценарий скрытой измены, вызывает обсуждение.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:b06-al-006",
+    "id": "constructor:b06-al-006",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "memes",
+      "absurd"
+    ],
+    "adult": false,
+    "beforePrompt": "Бекрумс",
+    "beforePayload": {
+      "id": "b06-al-006",
+      "game": "alias",
+      "prompt": "Бекрумс",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "комнаты",
+        "лиминальный",
+        "ужас"
+      ]
+    },
+    "beforeDigest": "ad2e25b15dbe5a5a413e81d45adbc34a58eedaeb73494f991a9a109643ef4dc4",
+    "afterPrompt": "Котёнок-рыцарь",
+    "afterPayload": {
+      "id": "b06-al-006",
+      "game": "alias",
+      "prompt": "Котёнок-рыцарь",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "кот",
+        "меч",
+        "доспехи"
+      ]
+    },
+    "afterPayloadDigest": "2532e1f82f1f187ec7cc6d81c5722662b334057b81298e7bec0a475156f311ec",
+    "afterPromptDigest": "92d9f0edf24255666db708220d939f92a4137d4d24612894f9997a6c2fb5ac5d",
+    "sourceContext": {
+      "source": "https://memepedia.world/kotenok-s-mechom/",
+      "corroboration": "https://t-j.ru/best-memes-2026/",
+      "date": "03.10.2026, updated 05.11; T-J 14.12",
+      "context": "Small armoured kitten standing firm against hardship; original fictional prompt, no image or claim of current-week ranking."
+    },
+    "reason": "Короткий узнаваемый персонаж и три полезных запрета вместо академического «лиминальный».",
+    "nearestSameGame": [
+      [
+        0.5,
+        "ordinary:alias:smart:1b906a7c99cde6f85ae7",
+        "Метеорадар"
+      ],
+      [
+        0.47619047619047616,
+        "ordinary:alias:memes:7204251c568d060207e9",
+        "Котость"
+      ],
+      [
+        0.43478260869565216,
+        "ordinary:alias:party:e18f99ecfd16849d81fd",
+        "Фотобудка"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:alias:memes:f3d9586858073fddd989",
+        "Пчёлок уважать"
+      ],
+      [
+        0.42105263157894735,
+        "ordinary:alias:party:5c2956cdaf324d5f7262",
+        "Техно"
+      ]
+    ],
+    "decision": "pass",
+    "index": 13,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.5,
+    "hardStop": null,
+    "independentReason": "Короткий реальный мем, три уместных запрета; можно объяснить через маленького воина, не называя слова.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary meme explainer",
+        "date": "2026-10-03; updated 2026-11-05",
+        "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+        "url": "https://memepedia.world/kotenok-s-mechom/"
+      },
+      {
+        "status": "source_text",
+        "role": "secondary unranked annual roundup",
+        "date": "2026-12-14",
+        "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+        "url": "https://t-j.ru/best-memes-2026/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b16-sp-020",
+    "id": "constructor:b16-sp-020",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "beforePrompt": "Вымышленный пункт обмена подарками после расставания",
+    "beforePayload": {
+      "id": "b16-sp-020",
+      "game": "spy",
+      "prompt": "Вымышленный пункт обмена подарками после расставания",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Приёмщик",
+        "Оценщик",
+        "Клиент",
+        "Курьер",
+        "Администратор",
+        "Упаковщик"
+      ]
+    },
+    "beforeDigest": "021386456448fc32bd72d7483e7968ee7bc4df7d28526c6181a4e52588092239",
+    "afterPrompt": "Аукцион подарков от бывших",
+    "afterPayload": {
+      "id": "b16-sp-020",
+      "game": "spy",
+      "prompt": "Аукцион подарков от бывших",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "roles": [
+        "Ведущий",
+        "Оценщик",
+        "Продавец",
+        "Покупатель",
+        "Охранник",
+        "Кассир"
+      ]
+    },
+    "afterPayloadDigest": "183c55a55c4136895eeeffb36b4d87a5e429c76414663b8625745dd4266c2db2",
+    "afterPromptDigest": "4cf9977b9fcfe153219fa35a77d28012ce5c999ee208db3ef04cdf5e49e00d26",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Короткая конкретная локация с шестью уместными ролями, не расплывчатый вымышленный описательный оборот.",
+    "nearestSameGame": [
+      [
+        0.5660377358490566,
+        "ordinary:spy:holiday:78b8d1ee39b0f4b74a68",
+        "Магазин подарков 31 декабря"
+      ],
+      [
+        0.4838709677419355,
+        "constructor:b10-sp-034",
+        "Съёмки новогодней мелодрамы о бывших"
+      ],
+      [
+        0.46808510638297873,
+        "ordinary:spy:memes:24940bb0ea9314035b64",
+        "Коворкинг подкастеров"
+      ],
+      [
+        0.46808510638297873,
+        "ordinary:spy:holiday:c7cfc441fd4be5165080",
+        "Пункт выдачи подарков"
+      ],
+      [
+        0.4482758620689655,
+        "ordinary:spy:spicy:1b07b7a34e8a832d9102",
+        "Магазин товаров для девичника 18+"
+      ]
+    ],
+    "decision": "pass",
+    "index": 14,
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.6,
+    "hardStop": null,
+    "independentReason": "Изобретательная локация с однозначным аукционом и шестью совместимыми ролями; неловкая тема бывших.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:b17-fl-038",
+    "id": "constructor:b17-fl-038",
+    "scope": "constructor",
+    "game": "flag",
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "badDate"
+    ],
+    "adult": true,
+    "beforePrompt": "На первом свидании человек попросил вручить ему звание «лучший вариант».",
+    "beforePayload": {
+      "id": "b17-fl-038",
+      "game": "flag",
+      "prompt": "На первом свидании человек попросил вручить ему звание «лучший вариант».",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "8fd4774880f01623fc5cfee9d0ed1a98253817c13a8f6071e6ffd041a6c31f9d",
+    "afterPrompt": "На первом свидании просит удалить приложение знакомств прямо при нём.",
+    "afterPayload": {
+      "id": "b17-fl-038",
+      "game": "flag",
+      "prompt": "На первом свидании просит удалить приложение знакомств прямо при нём.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "0c2d2ee51ff321c1eceb57a5c923ce5a3d0b202b9e6eb4945fd505ec0f5f70e9",
+    "afterPromptDigest": "ed5e1d22a8b283338a242560d7fe4af7559c1001dc3012a08df70c4f44c0cfe3",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Настоящий повод спорить о границах и красном флаге.",
+    "nearestSameGame": [
+      [
+        0.5694444444444444,
+        "constructor:t15-flag-009",
+        "На первом свидании просит показать отзывы бывших о себе, будто выбирает отель."
+      ],
+      [
+        0.5362318840579711,
+        "constructor:b03-fl-016",
+        "Просит на первом свидании помочь ему придумать поздравление для бывших."
+      ],
+      [
+        0.5294117647058824,
+        "constructor:b19-fl-044",
+        "На первом свидании просит сесть туда же, где сидел с бывшими: «привычка»."
+      ],
+      [
+        0.5,
+        "constructor:b05-fl-019",
+        "На первом свидании вручает диплом «лучшее свидание недели»."
+      ],
+      [
+        0.47761194029850745,
+        "constructor:b03-fl-024",
+        "На первом свидании требует оценить его поцелуй по шкале от 1 до 10."
+      ]
+    ],
+    "decision": "pass",
+    "index": 15,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 10,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 8.9,
+    "hardStop": null,
+    "independentReason": "Живая спорная граница контроля на свидании; голосование и аргументы понятны.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:b04-sy-009",
+    "id": "constructor:b04-sy-009",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "socialMedia",
+      "memes"
+    ],
+    "adult": false,
+    "beforePrompt": "Какой предмет смешнее всего заставить уважать пчёлок?",
+    "beforePayload": {
+      "id": "b04-sy-009",
+      "game": "sync",
+      "prompt": "Какой предмет смешнее всего заставить уважать пчёлок?",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Пульт",
+        "Лопату",
+        "Кроссовок"
+      ]
+    },
+    "beforeDigest": "67444545c0c2f234196a0199217f904ee24c65a0711dadae347e8857a7a87b5e",
+    "afterPrompt": "Аэрогрильный блогер завирусился. Что снимет дальше?",
+    "afterPayload": {
+      "id": "b04-sy-009",
+      "game": "sync",
+      "prompt": "Аэрогрильный блогер завирусился. Что снимет дальше?",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Распаковку корзинки",
+        "Обзор розетки",
+        "Рецепт варёного яйца"
+      ]
+    },
+    "afterPayloadDigest": "4b207ef2604d7e78a037eaed4b444350dda27953ab2f32e2862ed66f0a3e7f64",
+    "afterPromptDigest": "ee99723f2003770e225f45f0716633e1bc9212a334ea8313420315fd8f9baa1d",
+    "sourceContext": {
+      "source": "https://t-j.ru/best-memes-2026/",
+      "date": "14.12.2026",
+      "context": "October airfryer lifestyle meme; enthusiastic repetitive influencer reviews, mundane consumer happiness; new fictional roleplay."
+    },
+    "reason": "Три сравнимых и смешных продолжения узнаваемого формата, игроки угадывают совпадение.",
+    "nearestSameGame": [
+      [
+        0.4943820224719101,
+        "ordinary:sync:smart:62c2e3866c10d4f847ce",
+        "Умный дом взбунтовался. Что бесит сильнее?"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:sync:memes:3f8c5c930d17d7481cce",
+        "Открываешь камеру снизу на видеозвонке. Что дальше?"
+      ],
+      [
+        0.4230769230769231,
+        "constructor:b02-sy-003",
+        "Товарищ выдал ваш совместный проект за свой. Что делаешь?"
+      ],
+      [
+        0.39473684210526316,
+        "ordinary:sync:memes:4690f35407922cad87b0",
+        "Как бы назывался наш сериал?"
+      ],
+      [
+        0.3764705882352941,
+        "ordinary:sync:party:6a6c532c48576b369ec9",
+        "Один друг уверяет, что умеет готовить."
+      ]
+    ],
+    "decision": "pass",
+    "index": 16,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 8.8,
+    "hardStop": null,
+    "independentReason": "Три сравнимых нелепых продолжения, можно реально совпасть в выборе; контекст аэрогриля проверен.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary unranked annual roundup",
+        "date": "2026-12-14",
+        "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+        "url": "https://t-j.ru/best-memes-2026/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:t15-phone-002",
+    "id": "constructor:t15-phone-002",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "memes"
+    ],
+    "adult": false,
+    "beforePrompt": "Черемша на ПВЗ получает коробку с шестью пчёлками и семью мандаринами.",
+    "beforePayload": {
+      "id": "t15-phone-002",
+      "game": "phone",
+      "prompt": "Черемша на ПВЗ получает коробку с шестью пчёлками и семью мандаринами.",
+      "topics": [
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "15859037c3666bf89f698f689acc75eb3dbae8050cfac524481750c6315277b5",
+    "afterPrompt": "Котёнок в доспехах держит оборону перед пылесосом.",
+    "afterPayload": {
+      "id": "t15-phone-002",
+      "game": "phone",
+      "prompt": "Котёнок в доспехах держит оборону перед пылесосом.",
+      "topics": [
+        "memes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "ee50fd411fd68cd30fcf70252d3821c51438a973944392d325d8c0b7d1e34a0f",
+    "afterPromptDigest": "7b8d6a5f3be628bbfc7285422442797b475f7c65a5af6d65634ef5c0b75f0750",
+    "sourceContext": {
+      "source": "https://memepedia.world/kotenok-s-mechom/",
+      "corroboration": "https://t-j.ru/best-memes-2026/",
+      "date": "03.10.2026, updated 05.11; T-J 14.12",
+      "context": "Small armoured kitten standing firm against hardship; original fictional prompt, no image or claim of current-week ranking."
+    },
+    "reason": "Два легко рисуемых понятных объекта и смешной масштаб, не четыре отдельных мемных сущности.",
+    "nearestSameGame": [
+      [
+        0.4666666666666667,
+        "constructor:b11-ph-019",
+        "Ложка спорит с трубочкой перед микрофоном."
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b10-ph-029",
+        "Галантный ухажёр кланяется роботу-пылесосу."
+      ],
+      [
+        0.44680851063829785,
+        "constructor:b10-ph-023",
+        "Лис в кружевном халате держит букет пельменей."
+      ],
+      [
+        0.44,
+        "constructor:b12-ph-035",
+        "Манекен носит огромные семейные трусы поверх пальто."
+      ],
+      [
+        0.43956043956043955,
+        "constructor:b17-ph-014",
+        "Голубь выступает с трибуны перед воробьями."
+      ]
+    ],
+    "decision": "pass",
+    "index": 20,
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "scoreMean": 9.0,
+    "hardStop": null,
+    "independentReason": "Два видимых объекта, легко рисовать и смешно разгадывать; мемная интерпретация, не выдана за оригинальный кадр.",
+    "independentEvidence": [
+      {
+        "status": "source_text",
+        "role": "secondary meme explainer",
+        "date": "2026-10-03; updated 2026-11-05",
+        "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+        "url": "https://memepedia.world/kotenok-s-mechom/"
+      },
+      {
+        "status": "source_text",
+        "role": "secondary unranked annual roundup",
+        "date": "2026-12-14",
+        "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+        "url": "https://t-j.ru/best-memes-2026/"
+      }
+    ],
+    "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+  },
+  {
+    "inventoryId": "constructor:b16-au-023",
+    "id": "constructor:b16-au-023",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "beforePrompt": "Перечисли бытовые предметы, к которым герой романтической комедии ревнует совершенно напрасно.",
+    "beforePayload": {
+      "id": "b16-au-023",
+      "game": "auction",
+      "prompt": "Перечисли бытовые предметы, к которым герой романтической комедии ревнует совершенно напрасно.",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "bd2dcec1c0ddf670842e532ec2d9e6f897036485e4ea38e637be8c7ea2f81695",
+    "afterPrompt": "Сколько нелепых причин ревновать к массажисту придумаешь?",
+    "afterPayload": {
+      "id": "b16-au-023",
+      "game": "auction",
+      "prompt": "Сколько нелепых причин ревновать к массажисту придумаешь?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "80073feb1374d2b19196738f1cb6f50d88fb26feccd6bb49128d19bcd1b6d59d",
+    "afterPromptDigest": "34618c6858503db2ec0fa38ff3fae12d13c5731864aedc962794e646899b6728",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Конкретный смешной спор о ревности, множество коротких ответов.",
+    "nearestSameGame": [
+      [
+        0.7192982456140351,
+        "constructor:b10-au-011",
+        "Сколько нелепых причин явиться на свои похороны придумаешь?"
+      ],
+      [
+        0.6829268292682927,
+        "constructor:b10-au-002",
+        "Сколько самых нелепых причин назначить совещание в лифте придумаешь?"
+      ],
+      [
+        0.6412213740458015,
+        "constructor:b10-au-031",
+        "Сколько абсурдных причин вызвать такси ночью в новогоднем халате придумаешь?"
+      ],
+      [
+        0.6363636363636364,
+        "constructor:b16-au-030",
+        "Сколько нелепых автозамен в признании крашу придумаешь?"
+      ],
+      [
+        0.60431654676259,
+        "constructor:b10-au-017",
+        "Сколько нелепых причин просить вернуть 2016-й во время новогоднего тоста придумаешь?"
+      ]
+    ],
+    "decision": "pass",
+    "index": 22,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.5,
+    "hardStop": null,
+    "independentReason": "Конкретная абсурдная ревность даёт много коротких причин для торгов; не требует личного признания.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  },
+  {
+    "inventoryId": "constructor:b12-ra-025",
+    "id": "constructor:b12-ra-025",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "beforePrompt": "Насколько нелепа ревность вымышленного ухажёра к любимой куртке?",
+    "beforePayload": {
+      "id": "b12-ra-025",
+      "game": "ranking",
+      "prompt": "Насколько нелепа ревность вымышленного ухажёра к любимой куртке?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "58609493b7cb83db9f78e519721d4a1a03d75e9b86c92c73da6077e3b9d13d4c",
+    "afterPrompt": "Насколько тревожно, если партнёр ревнует тебя к мастеру по маникюру?",
+    "afterPayload": {
+      "id": "b12-ra-025",
+      "game": "ranking",
+      "prompt": "Насколько тревожно, если партнёр ревнует тебя к мастеру по маникюру?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "253e978bc58f4a01d15f519a660475c55b220aa447b7e2a898a3b2bedb7ce66c",
+    "afterPromptDigest": "dd2583509114bb011b728eed52528644e60f30d63368122e909785746abef742",
+    "sourceContext": {
+      "status": "Original fictional/subjective party prompt. No factual or media claim."
+    },
+    "reason": "Реальный взрослый повод для неоднозначной оценки по шкале.",
+    "nearestSameGame": [
+      [
+        0.5166666666666667,
+        "constructor:b19-ra-032",
+        "Насколько обидно получить «принято» в ответ на признание?"
+      ],
+      [
+        0.5064935064935064,
+        "constructor:b02-ra-002",
+        "Насколько нормально, если партнёр скрывает сторис от бывшего, но оставляет его в подписках?"
+      ],
+      [
+        0.5034013605442177,
+        "ordinary:ranking:memes:68a707e5d5827e74a3b5",
+        "Насколько кринжово выставить нейрофото детства, пока мама тегает тебя на настоящем?"
+      ],
+      [
+        0.5030674846625767,
+        "constructor:b06-ra-010",
+        "Насколько неловко, если продавец интимного магазина внезапно узнаёт в тебе знакомого родственников?"
+      ],
+      [
+        0.5,
+        "constructor:b18-ra-030",
+        "Насколько неприятно получить «передумал» сразу после красивого признания?"
+      ]
+    ],
+    "decision": "pass",
+    "index": 24,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "scoreMean": 8.6,
+    "hardStop": null,
+    "independentReason": "Простой реально спорный повод оценить ревность, ясная шкала красного флага.",
+    "independentEvidence": [],
+    "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+  }
+]
