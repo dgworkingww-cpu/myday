@@ -20,10 +20,10 @@ export function createCaption(seats:string[],mood:CaptionMood,total:number,now:n
  return{version:1,mood,seats:[...seats],prompts,round:1,total,phase:"submit",deadline:now+captionDeadline.submit,submissions:{},entries:[],votes:{},points:Object.fromEntries(seats.map(s=>[s,0]))};
 }
 export function cleanCaption(v:unknown){if(typeof v!=="string")return fail("BAD_INPUT","Напиши подпись или нажми «Пропустить».",400);const text=v.normalize("NFC").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/gu," ").trim();if(!text||[...text].length>160)return fail("BAD_INPUT","Подпись должна содержать 1–160 символов.",400);return text;}
-export function createVisualCaption(seats:string[],mood:CaptionMood,total:number,now:number,rng=Math.random,revision?:2|3|4|5|6):CaptionRound{
+export function createVisualCaption(seats:string[],mood:CaptionMood,total:number,now:number,rng=Math.random,revision?:2|3|4|5|6|7):CaptionRound{
  const r=createCaption(seats,mood,total,now,rng);
  const deck=visualDeck(mood,total,rng,revision);if(deck.length!==total)return fail("BAD_INPUT","Для этой категории недостаточно фотографий. Выбери меньше раундов.",400);
- r.prompts=deck.map(x=>x.prompt);r.visual={ids:deck.map(x=>x.scene.id),ready:{},loadDeadline:now+visualWaitMs,...(revision===2||revision===3||revision===4||revision===5||revision===6?{revision}: {})};r.deadline=null;return r;
+ r.prompts=deck.map(x=>x.prompt);r.visual={ids:deck.map(x=>x.scene.id),ready:{},loadDeadline:now+visualWaitMs,...(revision===2||revision===3||revision===4||revision===5||revision===6||revision===7?{revision}: {})};r.deadline=null;return r;
 }
 function skipVisual(r:CaptionRound){r.visual!.skipped=true;r.visual!.loadDeadline=null;r.entries=[];r.submissions={};r.votes={};reveal(r);return r;}
 function reveal(r:CaptionRound){

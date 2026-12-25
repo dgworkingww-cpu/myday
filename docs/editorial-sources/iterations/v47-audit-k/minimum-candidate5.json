@@ -1,0 +1,344 @@
+{
+  "base": "V46 composed exact catalog50 6315 inventory",
+  "baselineInventorySHA256": "0b4942ec97fdec6e21c3d16c628339bf1f70b64c3ddcfb764f0f94bd5fcbc2df",
+  "auditSHA256": "7e40cd8627ed4665671a79b7c7f424c43db25c5c0da3e7db0a8bc707cee8b494",
+  "rows": [
+    {
+      "sampleIndex": 28,
+      "id": "constructor:b09-ch-001",
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Съезд с горки",
+      "beforePayload": {
+        "id": "b09-ch-001",
+        "game": "charades",
+        "prompt": "Съезд с горки",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "1c74cde310b6a505d9acd062e36bca0fb2c3726fd2d51a2671e9442233db4cbd",
+      "afterPrompt": "Застрять в качелях",
+      "afterPayload": {
+        "id": "b09-ch-001",
+        "game": "charades",
+        "prompt": "Застрять в качелях",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "f3e4cdfa2c7b0affb56c3960bb5a2b72f147dc1e57cbdadb957d9f4c55caf32e",
+      "authorReason": "Childhood familiar playground mishap. Visible mime of swinging, then trying to get hips/legs out of seat, no actual equipment or dangerous action. Restores singleton Childhood+Humor.",
+      "previousHardStops": [
+        "category"
+      ],
+      "source": {
+        "url": "https://www.spielkarten.com/wp-content/uploads/2019/10/22029857Frozen2SpieleBox_SR_Scharade.pdf#page=4",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending"
+    },
+    {
+      "sampleIndex": 148,
+      "id": "constructor:b06-wr-003",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что обычно показывает автомобильный спидометр?",
+      "beforePayload": {
+        "id": "b06-wr-003",
+        "game": "wrong",
+        "prompt": "Что обычно показывает автомобильный спидометр?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Скорость"
+      },
+      "beforePromptDigest": "79a1d21e34fd758c39a45eaee0ae015944e228ea988b8c387817f6f900fd229c",
+      "afterPrompt": "Какой тормоз забыли отпустить и едут словно с якорем?",
+      "afterPayload": {
+        "id": "b06-wr-003",
+        "game": "wrong",
+        "prompt": "Какой тормоз забыли отпустить и едут словно с якорем?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Ручник, стояночный тормоз"
+      },
+      "afterPromptDigest": "33cf8d6a8d133412f9a86b440fa994c773cb0f145a843a767a8d0048d367fe5a",
+      "authorReason": "Ordinary single canonical car answer, comic driver mistake and immediate wrong-answer reflex. No actual driving instruction; fictional premise. Restores cars/stupid minimum3.",
+      "previousHardStops": [
+        "category"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending"
+    },
+    {
+      "sampleIndex": 126,
+      "id": "constructor:b08-sy-005",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что обычно водитель считает своим тайным талантом?",
+      "beforePayload": {
+        "id": "b08-sy-005",
+        "game": "sync",
+        "prompt": "Что обычно водитель считает своим тайным талантом?",
+        "topics": [
+          "cars",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Парковку",
+          "Выход из пробки",
+          "Угадывание звуков"
+        ]
+      },
+      "beforePromptDigest": "255476d7055d52c23353552d642b4e23da02066dbec8371df2ef231dadf7b7f8",
+      "afterPrompt": "Друг паркуется десятый раз. Как поддержим?",
+      "afterPayload": {
+        "id": "b08-sy-005",
+        "game": "sync",
+        "prompt": "Друг паркуется десятый раз. Как поддержим?",
+        "topics": [
+          "cars",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Аплодируем",
+          "Подключим навигатор",
+          "Скажем: «С первого раза!»"
+        ]
+      },
+      "afterPromptDigest": "9f1dc1dc251c954b3404a04365e129a9d7c4d91849d558e68cc977029ef5a704",
+      "authorReason": "Three distinct playful reactions to repeated parking, not generic talent. Shared prediction should work without any actual driving. Restores near-three pools.",
+      "previousHardStops": [
+        "category"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending"
+    },
+    {
+      "sampleIndex": 127,
+      "id": "constructor:b10-sy-003",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что водитель чаще всего ищет по всем карманам?",
+      "beforePayload": {
+        "id": "b10-sy-003",
+        "game": "sync",
+        "prompt": "Что водитель чаще всего ищет по всем карманам?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Ключи",
+          "Парковочный билет",
+          "Телефон"
+        ]
+      },
+      "beforePromptDigest": "6f2bfe9bd4623b2f32c289592854bc522e2154c723a0e855bafd0aced0da9187",
+      "afterPrompt": "Друг дёргает ручку чужой машины. Что скажем?",
+      "afterPayload": {
+        "id": "b10-sy-003",
+        "game": "sync",
+        "prompt": "Друг дёргает ручку чужой машины. Что скажем?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Твоя вон там",
+          "Она тебя не узнала",
+          "Зато цвет угадал"
+        ]
+      },
+      "afterPromptDigest": "0cb922bf1be8b6f98433bac596cc8fdc5d5f73b630765db8f1eede271d44732e",
+      "authorReason": "Specific everyday car mix-up, three immediate distinct responses, hypothetical not actual trespass. Restores near-three pools.",
+      "previousHardStops": [
+        "category"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending"
+    },
+    {
+      "sampleIndex": 61,
+      "id": "constructor:b06-id-007",
+      "scope": "constructor",
+      "game": "identity",
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Продавец лотерейных билетов",
+      "beforePayload": {
+        "id": "b06-id-007",
+        "game": "identity",
+        "prompt": "Продавец лотерейных билетов",
+        "topics": [
+          "money",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "beforePromptDigest": "8f892545c91441fc105dceab10632fb5113a2206afab1aca1f51a6bc9796ac45",
+      "afterPrompt": "Продавец воздуха",
+      "afterPayload": {
+        "id": "b06-id-007",
+        "game": "identity",
+        "prompt": "Продавец воздуха",
+        "topics": [
+          "money",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "afterPromptDigest": "b60eacda63c20662cd4c5c2ebeeff77d28f91718ec1aa764b8167d65ea30b1d3",
+      "authorReason": "Single concise comic money-related role. Guessable yes/no: человек, продавец, товар не материальный, воздух; unlike ordinary lottery ticket seller no gambling or composite props. Restores default-three Identity pool.",
+      "previousHardStops": [
+        "category"
+      ],
+      "source": {
+        "url": "https://alias.eu/about-alias/rules/",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending"
+    }
+  ]
+}

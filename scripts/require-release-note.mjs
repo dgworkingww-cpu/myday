@@ -142,6 +142,9 @@ const tusnyaRelated = file => tusnyaRuntime(file)
       "frontend-next/public/svoyak/media/v16/m-b1d2acabb08d9a.webp",
       "frontend-next/public/svoyak/media/v16/m-cd98f28ff8dcfb.webp",
       "frontend-next/public/svoyak/media/v16/m-d1dc78d1278df7.webp"].includes(file)
+  || ["frontend-next/public/svoyak/media/v16/m-7ce879e6db0002.webp",
+      "frontend-next/scripts/v47-audit-k-pool-compare.mjs",
+      "frontend-next/scripts/v47-k-minimum-policy.mjs"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",

@@ -1,3 +1,4 @@
+import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
 import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {reviewOrdinaryV44} from "../src/games/editorial-ordinary-v44.ts";
 import {reviewOrdinaryV43} from "../src/games/editorial-ordinary-v43.ts";
@@ -57,4 +58,4 @@ test("edited drawing cards describe short visible scenes, wrong-answer anchors a
  assert.ok(wrongGroups.memes.some(([p])=>p.includes("6–7")));
 });
 
-function reviewLatestStock(g,m,c){return reviewOrdinaryV45(g,m,reviewOrdinaryV44(g,m,reviewOrdinaryV43(g,m,reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c)))));}
+function reviewLatestStock(g,m,c){return reviewOrdinaryV47K(g,m,reviewOrdinaryV45(g,m,reviewOrdinaryV44(g,m,reviewOrdinaryV43(g,m,reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c))))));}

@@ -1,0 +1,1 @@
+Caption7 privacy-only crop. Same scene ID and prompts in party, reactions, mix and any other existing mode. No new media-source count. Old revisions retain original byte references. Independent exact approval SHA df271b2e1f166f915c6bf818d3e21a0f2a28293757719982aa27efb8f85d0de2.

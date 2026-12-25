@@ -1,0 +1,408 @@
+{
+  "status": "minimum-playability PASS; explicit named editorial quarantines",
+  "rawSha256": "1117b7c9038a295749f747573e16046caaaa4f8ccbc7b7dd5ac0f1bd0e88307d",
+  "cases": 1252650,
+  "thresholds": {
+    "identity": 2,
+    "five": 3,
+    "lie": 3,
+    "wrong": 3
+  },
+  "otherGamesMinimum": 1,
+  "actualMinimumLosses": 0,
+  "namedQuarantines": [
+    "b06-id-002",
+    "b06-id-007",
+    "b11-id-037",
+    "b11-wr-037",
+    "b12-ch-036",
+    "b15-wh-024",
+    "b16-au-019",
+    "b17-ph-026",
+    "b18-al-019",
+    "b18-sp-005",
+    "b19-fi-032",
+    "t15-truth-015"
+  ],
+  "rawReductions": 7254,
+  "rawGatePass": false,
+  "previouslyUnplayableNewEmpty": [
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 4,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-id-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "mixed",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 4,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "audience": "adult",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b11-wr-037"
+      ],
+      "restored": []
+    }
+  ],
+  "explicitLargerRequestLosses": [
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "safe",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "safe",
+      "intensity": 2,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "safe",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "safe",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "safe",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "mixed",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "mixed",
+      "intensity": 2,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "mixed",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    },
+    {
+      "game": "identity",
+      "topics": [
+        "humor",
+        "money"
+      ],
+      "audience": "mixed",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-id-007"
+      ],
+      "restored": []
+    }
+  ],
+  "policy": "No fallback or re-tagging. Higher three-card Identity money/humor request is blocked while two-player configuration remains playable only by explicit smaller roster. Raw --gate still fails reductions; only this separately disclosed minimum gate passes."
+}

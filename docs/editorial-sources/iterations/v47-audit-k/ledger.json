@@ -1,0 +1,395 @@
+{
+  "beforeConstructor": 3416,
+  "afterConstructor": 3416,
+  "files": {
+    "candidate15.json": "2ab81118c986c1158bd2d4b920b77ae28059ca4b24106a8321ea7a8b6de1b4dd",
+    "independent-gate15.json": "1faac0e325cca1e396c94c8e188aa6131d43767ba9f25e511ff3e250a63fcdac",
+    "accepted-only.json": "df271b2e1f166f915c6bf818d3e21a0f2a28293757719982aa27efb8f85d0de2",
+    "minimum-candidate5.json": "9e39c96857991dcb16547005002ef4898254e6958a936e900da5593d88446526",
+    "minimum-independent-gate5.json": "0210e4b93798ca77cb6cf0d0107df412f158cda0f4c6496e0b2fb6f1cae54970",
+    "minimum-accepted-only.json": "8765669915b2e3bf2cd6d24067237f8c7458dcc542770b62404fd3b7239ff0c4",
+    "audit-k-review.json": "7e40cd8627ed4665671a79b7c7f424c43db25c5c0da3e7db0a8bc707cee8b494",
+    "audit-k-sample150.json": "cec9fdc9a7a4ae4aa7af5f8ac0b7d0b5d748d85460c1a8dd4b9ad81eed79d349",
+    "audit-k-summary.json": "dff7f68d4eec6296f41e7ac1c59c9d3500ca1eb871beefed49da2a03409160bb",
+    "audit-k-disjoint-proof.json": "f7e44c46c2c4f4acfc44e6a49de8457b9ac60e507226c9c97923a4e7f7dd98ea",
+    "audit-k-full-quiz-payload.json": "1a00991f8114cf9e6db5eb16b3828c581708369d7a0daaa8038045f46840412c",
+    "audit-k-media-probes.json": "095b023dcccc16aae5a545a62be4501857d13f8bd448309cc4149add26c0ac30",
+    "audit-k-protocol2-adapter.json": "bc1eaa97d2545d5c797e5309f0a1954809ba1e36f684b3dfb0bf489ba10547d4",
+    "prior-held-j-disjoint-ids.json": "742de99c1169ec8bf14e8eb26e43721f8d55ab7a6511d16e67b337b5a94801b9",
+    "previous-priority-proof.json": "3b5356828dabcadea49615180e363ffae6880781a5b8c6a72b87ca3c5878e316"
+  },
+  "rows": [
+    {
+      "id": "constructor:b16-au-004",
+      "score": 9.1,
+      "priorDigest": "79c82ddae721ae7886318f9c2159a125c9e1366f8e217196aa8ebfbb35c8fe1d",
+      "runtimeDigest": "b5d40412c0be83224b3dc7bac1c4048aa5d984e8e0eb816e80cdf056a75027a0",
+      "before": {
+        "id": "b16-au-004",
+        "game": "auction",
+        "prompt": "За 20 секунд перечисли самые странные названия факультетов, которых не бывает.",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b16-au-004",
+        "game": "auction",
+        "prompt": "Сколько несуществующих факультетов с позорными названиями придумаешь?",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:t15-auction-003",
+      "score": 9.1,
+      "priorDigest": "6f9e54f85f1f74ec345875ce6fc6db5b15f39a70029e9b961808d11e773fdc3c",
+      "runtimeDigest": "f286d87ba60f017c810808429578a6229bf48cd769a9f2ba5cb03431d55312c1",
+      "before": {
+        "id": "t15-auction-003",
+        "game": "auction",
+        "prompt": "Сколько праздничных блюд назовёшь за десять секунд?",
+        "topics": [
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-auction-003",
+        "game": "auction",
+        "prompt": "Сколько нелепых причин пропажи мандаринов с новогоднего стола придумаешь?",
+        "topics": [
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b18-da-002",
+      "score": 9.1,
+      "priorDigest": "5bfb71f8c698ad04ee81c9a6420a4b28db7459a4ce193dfdf853c6194537ae27",
+      "runtimeDigest": "fdad83a22f6002d7e4c109730cf6d4344a4220afc991e3708ec17177c19371f1",
+      "before": {
+        "id": "b18-da-002",
+        "game": "dare",
+        "prompt": "Изобрази рекламщика, продающего автомобиль без единственного колеса: не изображая движениями.",
+        "topics": [
+          "cars",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-da-002",
+        "game": "dare",
+        "prompt": "Продай воображаемую машину на трёх колёсах как люкс в объявлении.",
+        "topics": [
+          "cars",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b09-ch-001",
+      "score": 9.1,
+      "priorDigest": "1c74cde310b6a505d9acd062e36bca0fb2c3726fd2d51a2671e9442233db4cbd",
+      "runtimeDigest": "f3e4cdfa2c7b0affb56c3960bb5a2b72f147dc1e57cbdadb957d9f4c55caf32e",
+      "before": {
+        "id": "b09-ch-001",
+        "game": "charades",
+        "prompt": "Съезд с горки",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-ch-001",
+        "game": "charades",
+        "prompt": "Застрять в качелях",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b06-wr-003",
+      "score": 8.8,
+      "priorDigest": "79a1d21e34fd758c39a45eaee0ae015944e228ea988b8c387817f6f900fd229c",
+      "runtimeDigest": "33cf8d6a8d133412f9a86b440fa994c773cb0f145a843a767a8d0048d367fe5a",
+      "before": {
+        "id": "b06-wr-003",
+        "game": "wrong",
+        "prompt": "Что обычно показывает автомобильный спидометр?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Скорость"
+      },
+      "after": {
+        "id": "b06-wr-003",
+        "game": "wrong",
+        "prompt": "Какой тормоз забыли отпустить и едут словно с якорем?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Ручник, стояночный тормоз"
+      }
+    },
+    {
+      "id": "constructor:b08-sy-005",
+      "score": 9.0,
+      "priorDigest": "255476d7055d52c23353552d642b4e23da02066dbec8371df2ef231dadf7b7f8",
+      "runtimeDigest": "9f1dc1dc251c954b3404a04365e129a9d7c4d91849d558e68cc977029ef5a704",
+      "before": {
+        "id": "b08-sy-005",
+        "game": "sync",
+        "prompt": "Что обычно водитель считает своим тайным талантом?",
+        "topics": [
+          "cars",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Парковку",
+          "Выход из пробки",
+          "Угадывание звуков"
+        ]
+      },
+      "after": {
+        "id": "b08-sy-005",
+        "game": "sync",
+        "prompt": "Друг паркуется десятый раз. Как поддержим?",
+        "topics": [
+          "cars",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Аплодируем",
+          "Подключим навигатор",
+          "Скажем: «С первого раза!»"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b10-sy-003",
+      "score": 9.3,
+      "priorDigest": "6f2bfe9bd4623b2f32c289592854bc522e2154c723a0e855bafd0aced0da9187",
+      "runtimeDigest": "0cb922bf1be8b6f98433bac596cc8fdc5d5f73b630765db8f1eede271d44732e",
+      "before": {
+        "id": "b10-sy-003",
+        "game": "sync",
+        "prompt": "Что водитель чаще всего ищет по всем карманам?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Ключи",
+          "Парковочный билет",
+          "Телефон"
+        ]
+      },
+      "after": {
+        "id": "b10-sy-003",
+        "game": "sync",
+        "prompt": "Друг дёргает ручку чужой машины. Что скажем?",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Твоя вон там",
+          "Она тебя не узнала",
+          "Зато цвет угадал"
+        ]
+      }
+    }
+  ],
+  "heldFinalIDs": [
+    "constructor:b06-id-007",
+    "ordinary:charades:memes:7501c70241a04d8bdb36",
+    "ordinary:lie:memes:ad460555e245cd210a00",
+    "ordinary:ranking:spicy:56936b0b3ef0801665f5"
+  ],
+  "nonConstructorAcceptedExcluded": [
+    "caption:caption-photo-v21-dogs:party",
+    "ordinary:dare:party:97f0580d1c345fe135d4",
+    "ordinary:lie:party:62f1bc66be51d9e09183",
+    "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+    "svoyak:50:Шлакоблокунь: Быт после апокалипсиса:2:86c667319b6de9d36823",
+    "svoyak:50:Автомат продаёт ЧТО?:3:5d5065aab646e801ba63",
+    "svoyak:50:Нейрозвери:4:153493d8fad983791386",
+    "ordinary:sync:party:271d4e31b6c3b2094d12",
+    "ordinary:wrong:holiday:12978881bb85e18bbca6"
+  ],
+  "scope": "local constructor exact accepted 3 + minimum four only; no ordinary/caption/quiz or held J changes"
+}

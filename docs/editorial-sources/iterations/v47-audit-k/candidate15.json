@@ -1,0 +1,900 @@
+{
+  "base": "V46 combined exact catalog50 inventory 6315/6302 active",
+  "baseInventorySHA256": "0b4942ec97fdec6e21c3d16c628339bf1f70b64c3ddcfb764f0f94bd5fcbc2df",
+  "auditKSampleSHA256": "cec9fdc9a7a4ae4aa7af5f8ac0b7d0b5d748d85460c1a8dd4b9ad81eed79d349",
+  "auditKLedgerSHA256": "7e40cd8627ed4665671a79b7c7f424c43db25c5c0da3e7db0a8bc707cee8b494",
+  "authorStatus": "candidate only, independent gate required; no runtime changes",
+  "scopeCounts": {
+    "constructor": 3,
+    "caption": 1,
+    "ordinary": 8,
+    "quiz": 3
+  },
+  "rows": [
+    {
+      "sampleIndex": 12,
+      "id": "constructor:b16-au-004",
+      "auditedId": "constructor:b16-au-004",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "За 20 секунд перечисли самые странные названия факультетов, которых не бывает.",
+      "beforePayload": {
+        "id": "b16-au-004",
+        "game": "auction",
+        "prompt": "За 20 секунд перечисли самые странные названия факультетов, которых не бывает.",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "79c82ddae721ae7886318f9c2159a125c9e1366f8e217196aa8ebfbb35c8fe1d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Сколько несуществующих факультетов с позорными названиями придумаешь?",
+      "afterPayload": {
+        "id": "b16-au-004",
+        "game": "auction",
+        "prompt": "Сколько несуществующих факультетов с позорными названиями придумаешь?",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "b5d40412c0be83224b3dc7bac1c4048aa5d984e8e0eb816e80cdf056a75027a0",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Auction: bid number before listing; no hardcoded timer, each invented faculty name countable, student cringe naturally.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "constructor overlay stable id; preserve exact topics/intensity/adult"
+    },
+    {
+      "sampleIndex": 13,
+      "id": "constructor:t15-auction-003",
+      "auditedId": "constructor:t15-auction-003",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "newYear"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Сколько праздничных блюд назовёшь за десять секунд?",
+      "beforePayload": {
+        "id": "t15-auction-003",
+        "game": "auction",
+        "prompt": "Сколько праздничных блюд назовёшь за десять секунд?",
+        "topics": [
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "6f9e54f85f1f74ec345875ce6fc6db5b15f39a70029e9b961808d11e773fdc3c",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Сколько нелепых причин пропажи мандаринов с новогоднего стола придумаешь?",
+      "afterPayload": {
+        "id": "t15-auction-003",
+        "game": "auction",
+        "prompt": "Сколько нелепых причин пропажи мандаринов с новогоднего стола придумаешь?",
+        "topics": [
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "f286d87ba60f017c810808429578a6229bf48cd769a9f2ba5cb03431d55312c1",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Auction: count distinct invented reasons, holiday explicit, no fixed time; not same generic dishes.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "constructor overlay stable id; preserve exact topics/intensity/adult"
+    },
+    {
+      "sampleIndex": 18,
+      "id": "caption:caption-photo-v21-dogs:party",
+      "auditedId": "caption:caption-photo-v21-dogs:party",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Подпиши фото как отзыв на такси, где внезапно оказались лишние пассажиры.",
+      "beforePayload": {
+        "sceneId": "caption-photo-v21-dogs",
+        "tag": "animals"
+      },
+      "beforePromptDigest": "94d8855b49c55c21cfdee593e9977a07b51711c34993c4353c5f174360b3c6e1",
+      "beforeMedia": "media/v16/m-35436c7ee2b6fe.webp",
+      "beforeSource": "https://commons.wikimedia.org/wiki/File:Funny_dogs_in_a_car%27s_trunk_(2026-08-20).jpg",
+      "beforeLicense": "https://creativecommons.org/licenses/by-sa/4.0",
+      "afterPrompt": "Подпиши фото как отзыв на такси, где внезапно оказались лишние пассажиры.",
+      "afterPayload": {
+        "sceneId": "caption-photo-v21-dogs",
+        "tag": "animals"
+      },
+      "afterPromptDigest": "3652581adf87a0ae3397c5ea9999388958f897e7efb983e426af0b3c08c3b2d4",
+      "afterMedia": "media/v16/m-7ce879e6db0002.webp",
+      "afterSource": "https://commons.wikimedia.org/wiki/File:Funny_dogs_in_a_car%27s_trunk_(2026-08-20).jpg",
+      "afterLicense": "https://creativecommons.org/licenses/by-sa/4.0",
+      "authorReason": "Actual author photograph, remove entirely unnecessary legible registration by deterministic crop of existing licensed pixels, exact scene unchanged. Both party/reactions references to same asset must move atomically only in new revision; old <=6 pinned files unchanged.",
+      "previousHardStops": [
+        "privacy-minimization"
+      ],
+      "sourceEvidence": {
+        "role": "existing author own work",
+        "url": "https://commons.wikimedia.org/wiki/File:Funny_dogs_in_a_car%27s_trunk_(2026-08-20).jpg",
+        "checkedAt": "2026-12-25",
+        "evidence": "Direct Commons source lines123–138 Olgierd Rudak Aug20 2026 own work CC BY-SA4.0, derivatives permitted with same license and attribution/changes. Crop excludes plate; no fake imagery.",
+        "mediaRights": "CC BY-SA 4.0 same-license derivative; credit Olgierd Rudak / Wikimedia Commons / CC BY-SA 4.0; recropped to exclude registration, WebP"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "Caption7 only, all local/online new draws incl Mix and both explicit modes; existing <=6 pinned/active rooms preserve original byte refs; no new original media count",
+      "asset": {
+        "beforeFile": "media/v16/m-35436c7ee2b6fe.webp",
+        "beforeSHA256": "2ad4f20e7883318c2aa3e8b35e60ad8b7d11edd2c500f79b9079ee6ccdde9b7a",
+        "afterFile": "media/v16/m-7ce879e6db0002.webp",
+        "afterSHA256": "7ce879e6db000218a786f09c644a607cbf2dc0d71920b9d40c2ab82bf0860714",
+        "afterBytes": 76856,
+        "width": 535,
+        "height": 331,
+        "crop": [
+          90,
+          0,
+          625,
+          331
+        ],
+        "transform": "crop of existing licensed WebP (excludes registration entirely); WebP quality92, metadata stripped",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Olgierd Rudak",
+        "date": "2026-08-20",
+        "source": "https://commons.wikimedia.org/wiki/File:Funny_dogs_in_a_car%27s_trunk_(2026-08-20).jpg",
+        "credit": "Olgierd Rudak / Wikimedia Commons / CC BY-SA 4.0; 2026-08-20; обрезана для исключения номера, WebP"
+      },
+      "sameSceneSibling": {
+        "id": "caption:caption-photo-v21-dogs:reactions",
+        "beforePrompt": "Придумай свою подпись в вайбе «Вот такие дела, собачка».",
+        "beforePayload": {
+          "sceneId": "caption-photo-v21-dogs",
+          "tag": "animals"
+        },
+        "beforePromptDigest": "348a3edc800c52ff62d300c928b25cc4a9533b44914fb930bc3def6ca904ce24",
+        "afterPrompt": "Придумай свою подпись в вайбе «Вот такие дела, собачка».",
+        "afterPayload": {
+          "sceneId": "caption-photo-v21-dogs",
+          "tag": "animals"
+        },
+        "afterPromptDigest": "f025c72d3964e6ce757cfd88491e5ec80c97c8ce6e9ea4249783bbd081e1a863",
+        "reason": "same scene asset alias, only file metadata update; not separately reviewed content card"
+      }
+    },
+    {
+      "sampleIndex": 23,
+      "id": "ordinary:charades:memes:7501c70241a04d8bdb36",
+      "auditedId": "ordinary:charades:memes:7501c70241a04d8bdb36",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Стример ловит бан",
+      "beforePayload": "Стример ловит бан",
+      "beforePromptDigest": "09203af08bbed9f34281f7cb6a0347794745aff26601a8120748be38dbbdc323",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Пчела требует уважения",
+      "afterPayload": "Пчела требует уважения",
+      "afterPromptDigest": "f27cb74b90ece062a1dd75f4fea8bea61cb711f7ffe5a82dfac26e7a0ef73783",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Three-word mime: bee gestures/flitting and emphatic demand for respect; real bee-respect meme concept, invented mime not copied footage.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "source-confirmed 2026 meme context, original mime prompt",
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "checkedAt": "2026-12-25",
+        "evidence": "MLG annual table line109 records bee-respect TikTok trend. No original clip/audio fetched or copied."
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)"
+    },
+    {
+      "sampleIndex": 36,
+      "id": "ordinary:dare:party:97f0580d1c345fe135d4",
+      "auditedId": "ordinary:dare:party:97f0580d1c345fe135d4",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Изобрази человека, которому автозамена разрушила тост.",
+      "beforePayload": "Изобрази человека, которому автозамена разрушила тост.",
+      "beforePromptDigest": "a20a0a6ede3fa0d7036673b345748d8bef947c9aff1e9c0a421aa332abbe9137",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Произнеси тост, будто автозамена вставила в него слово «пылесос».",
+      "afterPayload": "Произнеси тост, будто автозамена вставила в него слово «пылесос».",
+      "afterPromptDigest": "13c10ba02052ef369f400463816f1a515fcb82a5694d27640cec73cb04c0b1d7",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete spoken action with single absurd constraint; no need to guess invisible autocorrect.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)"
+    },
+    {
+      "sampleIndex": 41,
+      "id": "constructor:b18-da-002",
+      "auditedId": "constructor:b18-da-002",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "cars",
+        "absurd"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Изобрази рекламщика, продающего автомобиль без единственного колеса: не изображая движениями.",
+      "beforePayload": {
+        "id": "b18-da-002",
+        "game": "dare",
+        "prompt": "Изобрази рекламщика, продающего автомобиль без единственного колеса: не изображая движениями.",
+        "topics": [
+          "cars",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "5bfb71f8c698ad04ee81c9a6420a4b28db7459a4ce193dfdf853c6194537ae27",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Продай воображаемую машину на трёх колёсах как люкс в объявлении.",
+      "afterPayload": {
+        "id": "b18-da-002",
+        "game": "dare",
+        "prompt": "Продай воображаемую машину на трёх колёсах как люкс в объявлении.",
+        "topics": [
+          "cars",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "fdad83a22f6002d7e4c109730cf6d4344a4220afc991e3708ec17177c19371f1",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Spoken fictional sales pitch, mechanically clear; no navigation/real car advice.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "constructor overlay stable id; preserve exact topics/intensity/adult"
+    },
+    {
+      "sampleIndex": 71,
+      "id": "ordinary:lie:party:62f1bc66be51d9e09183",
+      "auditedId": "ordinary:lie:party:62f1bc66be51d9e09183",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Мой случай с невероятно удачным совпадением.",
+      "beforePayload": "Мой случай с невероятно удачным совпадением.",
+      "beforePromptDigest": "5a02b8343bb45c3b427ef125ec3f6bd0f3da183da83fd7f2f298fed2f7b64066",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два совпадения, от которых ты обалдел, и одно выдуманное.",
+      "afterPayload": "Два совпадения, от которых ты обалдел, и одно выдуманное.",
+      "afterPromptDigest": "6574002ece66d74a90a0f2498cdeacc7fff3ae730582cbba6596b6c72782c024",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two actual personal coincidences and one invented; explicitly matches Lie, voluntary no names.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary only; online Lie/Phone use player-authored entries, not this stock selector"
+    },
+    {
+      "sampleIndex": 73,
+      "id": "ordinary:lie:memes:ad460555e245cd210a00",
+      "auditedId": "ordinary:lie:memes:ad460555e245cd210a00",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Как я однажды принимал странную картинку за реальную.",
+      "beforePayload": "Как я однажды принимал странную картинку за реальную.",
+      "beforePromptDigest": "f2b7696a3f5dcb8f3ac34303f26f7dc895b30b1ebc4086b808ac25c01f1765cd",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две смешные картинки, которые ты принял за реальные, и один выдуманный случай.",
+      "afterPayload": "Две смешные картинки, которые ты принял за реальные, и один выдуманный случай.",
+      "afterPromptDigest": "da21b9e1ca69bb1f3ec14e98c26a34ca29316a04751899a5ba497e4bf11b70ed",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit two genuine memories and one fabricated; internet visual deception theme distinct from simply forwarding memes.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary only; online Lie/Phone use player-authored entries, not this stock selector"
+    },
+    {
+      "sampleIndex": 88,
+      "id": "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+      "auditedId": "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Бывший пришёл на свидание в чужих трусах.",
+      "beforePayload": "Бывший пришёл на свидание в чужих трусах.",
+      "beforePromptDigest": "c078a172fe34081a14b56c7ff7b33dd137b66f072aad939e2fc6b4bd5aeec858",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "На свидании девушка достаёт букет из бюстгальтеров.",
+      "afterPayload": "На свидании девушка достаёт букет из бюстгальтеров.",
+      "afterPromptDigest": "3925d87c57fb33a80f4c0403dcd73540b70f406af86995407994a6af1297d6ff",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Visible restaurant/date scene and bouquet made of bras; playful adult visual without showing bodies, no invisible ownership/ex status.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary only; online Lie/Phone use player-authored entries, not this stock selector"
+    },
+    {
+      "sampleIndex": 94,
+      "id": "ordinary:ranking:spicy:56936b0b3ef0801665f5",
+      "auditedId": "ordinary:ranking:spicy:56936b0b3ef0801665f5",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Стыд за собственные подкаты",
+      "beforePayload": "Стыд за собственные подкаты",
+      "beforePromptDigest": "fc83fa8f10de1dfa496ba053559f581f1aaabe46908b1452c38103beb3c96008",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Насколько кринжово случайно прислать крашу скрин с запросом «Как подкатить»?",
+      "afterPayload": "Насколько кринжово случайно прислать крашу скрин с запросом «Как подкатить»?",
+      "afterPromptDigest": "4319c264c61572a1313adb19877251650f7b28a365f1c279545ca55e3419f763",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete rating criterion and awkward romantic chat, distinct from rehearsed voice message.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)"
+    },
+    {
+      "sampleIndex": 116,
+      "id": "svoyak:50:Шлакоблокунь: Быт после апокалипсиса:2:86c667319b6de9d36823",
+      "auditedId": "svoyak:49:Шлакоблокунь: Быт после апокалипсиса:2:86c667319b6de9d36823",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Куда звонить, если телефон неожиданно начал поливать газон? Склей слова: общий стык один раз.",
+      "beforePayload": {
+        "choices": [
+          "Телефонтанчик",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления."
+      },
+      "beforePromptDigest": "2119a78e082a7329aa5039ff2db55f6570b30a4141ab5ecd0ae52af7472cf6ba",
+      "beforeMedia": "media/v16/m-06adfa3892832a.webp",
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Что за гибрид на экране? Склей слова: общий стык один раз.",
+      "afterPayload": {
+        "choices": [
+          "Телеливень",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления."
+      },
+      "afterPromptDigest": "f962f3e9d9d727e57f237a3a745d86e2e0e2a476186fa23174119688c4d7b656",
+      "afterMedia": "media/v16/m-06adfa3892832a.webp",
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Replace valid competing diminutive answer with non-fusion; existing original AI hybrid shown, one exact shared фон, preserve choice answer/credit/aliases and typed=false.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "existing original generated rebus asset; no factual external source or meme claim",
+        "mediaSha256": "06adfa3892832af83b66a4c93d5faccdbaa6317c818b24c3f7b659ef52aee612",
+        "rights": "existing TUSNYA original AI artwork"
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Куда звонить, если телефон неожиданно начал поливать газон? Склей слова: общий стык один раз.",
+        "choices": [
+          "Телефонтанчик",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления.",
+        "photo": "media/v16/m-06adfa3892832a.webp",
+        "alt": "Смартфон со струёй воды, встроенной вместо экрана, как фонтан.",
+        "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+        "aliases": [
+          "Телефонтан",
+          "телефонтан",
+          "телефон тан"
+        ],
+        "typed": false
+      },
+      "beforeFullQuestionSHA256": "d791aa0023be30b407619ec91392dcc344034d5f0e915fad15f08f5216bf1880",
+      "afterFullQuestion": {
+        "prompt": "Что за гибрид на экране? Склей слова: общий стык один раз.",
+        "choices": [
+          "Телеливень",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления.",
+        "photo": "media/v16/m-06adfa3892832a.webp",
+        "alt": "Смартфон со струёй воды, встроенной вместо экрана, как фонтан.",
+        "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+        "aliases": [
+          "Телефонтан",
+          "телефонтан",
+          "телефон тан"
+        ],
+        "typed": false
+      },
+      "afterFullQuestionSHA256": "12f5150f2ed5b97e46801b6f8b113e1e974f0c777e86af116db43557eafe8cd5",
+      "theme": "Шлакоблокунь: Быт после апокалипсиса",
+      "tier": 2,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort"
+    },
+    {
+      "sampleIndex": 118,
+      "id": "svoyak:50:Автомат продаёт ЧТО?:3:5d5065aab646e801ba63",
+      "auditedId": "svoyak:49:Автомат продаёт ЧТО?:3:5d5065aab646e801ba63",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что продаёт этот японский автомат, будто это напитки?",
+      "beforePayload": {
+        "choices": [
+          "Сухой шампунь",
+          "Витамины",
+          "Ароматизированную воду",
+          "Парфюм"
+        ],
+        "correct": 3,
+        "explanation": "В 2026 сфотографирован автомат с духами. Это настоящий автомат, а не концепт."
+      },
+      "beforePromptDigest": "e8e148f3198aeb5960841e1b75639b141faefdf9fb16a6c9ff254ebf82bf7035",
+      "beforeMedia": "media/v16/m-487b6838eb40d9.webp",
+      "beforeSource": "https://commons.wikimedia.org/wiki/File:Perfume_vending_machine_exterior_in_Japan,_2026.jpg",
+      "beforeLicense": "https://creativecommons.org/licenses/by-sa/4.0",
+      "afterPrompt": "В японском городе Куре автомат продаёт бутылки с целой рыбой внутри. Что там за жидкость?",
+      "afterPayload": {
+        "choices": [
+          "Рыбный бульон для готовки",
+          "Рисовый лимонад",
+          "Морская вода для аквариума",
+          "Чай с водорослями"
+        ],
+        "correct": 0,
+        "explanation": "Это жидкая приправа даси: производитель Dashi Doraku кладёт в бутылку целую жареную летучую рыбу. Такой автомат работает в Куре."
+      },
+      "afterPromptDigest": "73650ccb736f3a1451f1682beaae47fcc8cca4aafd4e73e46902a392a3c2403e",
+      "afterMedia": null,
+      "afterSource": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/",
+      "afterLicense": null,
+      "authorReason": "Replace answer-leaking photograph and internally discrepant source date with a specific strange real vending product, manufacturer confirms whole fish & tourism guide exact machine. Text only; no new photo claimed. Preserve complete theme tier3. Old image/room retained unchanged.",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "sourceEvidence": {
+        "role": "factual primary local tourism guide + manufacturer product description",
+        "url": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/",
+        "corroboration": "https://dashidouraku.com/product/",
+        "checkedAt": "2026-12-25",
+        "evidence": "Tourism direct line44 identifies Kure machine and fish/kelp broth; manufacturer direct line56 confirms whole roasted flying fish in PET bottle. No current viral claim; no photo extracted.",
+        "heldOldPhoto": "prominent English answer in pixels and inconsistent March/April date, no infringement claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Что продаёт этот японский автомат, будто это напитки?",
+        "choices": [
+          "Сухой шампунь",
+          "Витамины",
+          "Ароматизированную воду",
+          "Парфюм"
+        ],
+        "correct": 3,
+        "explanation": "В 2026 сфотографирован автомат с духами. Это настоящий автомат, а не концепт.",
+        "alt": "Торговый аппарат с маленькими позициями.",
+        "credit": "Perfume vending machine exterior in Japan, 2026.jpg — 河口 耀星 | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Perfume_vending_machine_exterior_in_Japan,_2026.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "photo": "media/v16/m-487b6838eb40d9.webp"
+      },
+      "beforeFullQuestionSHA256": "a541b8b21d612cbb8c9b9080161f20c93998e408f3fce13e0acf990f11179429",
+      "afterFullQuestion": {
+        "prompt": "В японском городе Куре автомат продаёт бутылки с целой рыбой внутри. Что там за жидкость?",
+        "choices": [
+          "Рыбный бульон для готовки",
+          "Рисовый лимонад",
+          "Морская вода для аквариума",
+          "Чай с водорослями"
+        ],
+        "correct": 0,
+        "explanation": "Это жидкая приправа даси: производитель Dashi Doraku кладёт в бутылку целую жареную летучую рыбу. Такой автомат работает в Куре.",
+        "reference": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/"
+      },
+      "afterFullQuestionSHA256": "9b68932e237d66b1d439a850fabcc473679f34e442ed5412901eb5046e55e358",
+      "theme": "Автомат продаёт ЧТО?",
+      "tier": 3,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort"
+    },
+    {
+      "sampleIndex": 119,
+      "id": "svoyak:50:Нейрозвери:4:153493d8fad983791386",
+      "auditedId": "svoyak:49:Нейрозвери:4:153493d8fad983791386",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какое мемное слово с суффиксом «-ость» стало ярлыком кошачьего сленга?",
+      "beforePayload": {
+        "choices": [
+          "Плаксик",
+          "Бурмалда",
+          "Котость",
+          "Черемша"
+        ],
+        "correct": 2,
+        "explanation": "Котость. Нелепые слова с приставками и суффиксами «муринского» словаря."
+      },
+      "beforePromptDigest": "9e2ed0377157c7f9164d64bcca31efd6607dac3a09d844d6e9d1e5b6b7c49b34",
+      "beforeMedia": null,
+      "beforeSource": "https://www.mlg.ru/ratings/research/15270/",
+      "beforeLicense": null,
+      "afterPrompt": "Сёмга в советском нейробрейнроте вообще не рыба. Каких двух зверей в ней объединили?",
+      "afterPayload": {
+        "choices": [
+          "Тигра и кролика",
+          "Льва и ежа",
+          "Лису и мышь",
+          "Медведя и белку"
+        ],
+        "correct": 0,
+        "explanation": "Сёмга — тигрокролик из выдуманных ИИ-историй про СССР, где к Черемше присоединились другие гибриды."
+      },
+      "afterPromptDigest": "68b6319ae087e157839604f689f16a2b7ee8d6150b538b1c059116f6ca922f04",
+      "afterMedia": null,
+      "afterSource": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+      "afterLicense": null,
+      "authorReason": "Specific body-composition fact, no suffix answer echo. Source MLG first-half report lines139–145 directly says tiger-rabbit. Existing question about Sёмга hiding in batteries is distinct fact, not this body identity. No claim December rank, no music/video.",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "sourceEvidence": {
+        "role": "dated first-half social-media trend report, direct text",
+        "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "checkedAt": "2026-12-25",
+        "evidence": "MLG direct line145 calls Sёмga tiger-rabbit; line119 context pseudo-nostalgic AI stories. No original media retrieved."
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Какое мемное слово с суффиксом «-ость» стало ярлыком кошачьего сленга?",
+        "choices": [
+          "Плаксик",
+          "Бурмалда",
+          "Котость",
+          "Черемша"
+        ],
+        "correct": 2,
+        "explanation": "Котость. Нелепые слова с приставками и суффиксами «муринского» словаря.",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "aliases": [
+          "котость",
+          "Котость"
+        ]
+      },
+      "beforeFullQuestionSHA256": "b815133b6b8ec7cbc4594c2113d8217516541f81f0b545a40942ed86fd185f61",
+      "afterFullQuestion": {
+        "prompt": "Сёмга в советском нейробрейнроте вообще не рыба. Каких двух зверей в ней объединили?",
+        "choices": [
+          "Тигра и кролика",
+          "Льва и ежа",
+          "Лису и мышь",
+          "Медведя и белку"
+        ],
+        "correct": 0,
+        "explanation": "Сёмга — тигрокролик из выдуманных ИИ-историй про СССР, где к Черемше присоединились другие гибриды.",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "aliases": [
+          "тигра и кролика",
+          "тигр и кролик",
+          "тигрокролик"
+        ]
+      },
+      "afterFullQuestionSHA256": "19a5f6fca3750840aa4f08e0deba3c66c2771f6255382ff9dafffac4efa8606f",
+      "theme": "Нейрозвери",
+      "tier": 4,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort"
+    },
+    {
+      "sampleIndex": 121,
+      "id": "ordinary:sync:party:271d4e31b6c3b2094d12",
+      "auditedId": "ordinary:sync:party:271d4e31b6c3b2094d12",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Пришли на чужой юбилей. Что делаем?",
+      "beforePayload": {
+        "prompt": "Пришли на чужой юбилей. Что делаем?",
+        "choices": [
+          "Уходим",
+          "Поздравляем и уходим",
+          "Селфи на память"
+        ]
+      },
+      "beforePromptDigest": "d7e471cfce70d66f20ad73b10c3d84eb815c91f7e0bfb103543af9660e0bf78f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Пришли на чужой юбилей. Что делаем?",
+      "afterPayload": {
+        "prompt": "Пришли на чужой юбилей. Что делаем?",
+        "choices": [
+          "Ищем выход",
+          "Садимся за стол",
+          "Притворяемся персоналом"
+        ]
+      },
+      "afterPromptDigest": "d69b7df291d3d0631ef93248d9d9a5fdd85553e9216c6e6c458167bad4da38da",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "All three choices materially distinct, same premise, no subset overlap. Requires versioned online parity.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "new Party26 or later exact matching bank, ordinary local selector and Hub/standalone new-room parity; old<=25 immutable"
+    },
+    {
+      "sampleIndex": 149,
+      "id": "ordinary:wrong:holiday:12978881bb85e18bbca6",
+      "auditedId": "ordinary:wrong:holiday:12978881bb85e18bbca6",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "holiday",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "На чём едут с горки?",
+      "beforePayload": [
+        "На чём едут с горки?",
+        "Санки, ватрушка"
+      ],
+      "beforePromptDigest": "d323f68a21917cb7eb140eb50f89e1cd7ec2105f7585fbdde6b7fd158101a36f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Как зовут надувной «бублик», на котором улетают с горки?",
+      "afterPayload": [
+        "Как зовут надувной «бублик», на котором улетают с горки?",
+        "Ватрушка, тюбинг"
+      ],
+      "afterPromptDigest": "2fed079585fd4ce30b3aa132e83f622c89458dbe3c023b9c6e48b06543035324",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clear specific object, canonical synonyms, no sled/skis ambiguity; winter holiday reflex, not safety advice.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)"
+    }
+  ],
+  "separateHeld": [
+    {
+      "sampleIndex": 114,
+      "reason": "Nonmusic bike bell existing asset decodes and CC0 source verified but physical listening unavailable; no forced media substitution."
+    },
+    {
+      "sampleIndex": 147,
+      "reason": "Adult crush/awkward confession reflex needs truly unambiguous canonical answer and strong intensity4 fit; do not rush."
+    }
+  ]
+}

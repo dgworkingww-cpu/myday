@@ -1,0 +1,39 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {activeTopicCatalogV46Final,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
+import {eligibleCards,GAME_IDS,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
+import {checkLedgerV2} from '../scripts/quality-review-v2.mjs';
+const read=n=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v47-audit-k/'+n,import.meta.url)));
+const ledger=read('ledger.json'),prior=read('previous-priority-proof.json'),oldWeight=Object.fromEntries(prior.records.map(x=>[x.id.slice(12),x.weight]));
+const all=async cat=>(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>cat.load(g)))).flat();
+const before=await all(activeTopicCatalogV46Final),after=await all(activeTopicCatalog),by=new Map(after.map(c=>[c.id,c])),weights=editorialPriorityFor(after),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+test('K exact seven constructor changes only preserve 3416 IDs and payload scope, nine nonconstructor accepted excluded',()=>{
+ assert.equal(before.length,3416);assert.equal(after.length,3416);assert.equal(changes.size,7);assert.equal(ledger.nonConstructorAcceptedExcluded.length,9);validateCatalog(after);
+ for(const c of before){const d=changes.get(c.id);if(!d)assert.deepEqual(by.get(c.id),c);else{
+ assert.deepEqual(c,d.before);assert.deepEqual(by.get(c.id),d.after);assert.equal(digest([c.prompt,c,null,null]),d.priorDigest);assert.equal(digest([d.after.prompt,d.after,null,null]),d.runtimeDigest);assert.equal(weights[c.id],1.2);assert.equal(editorialPriorityFor([c])[c.id],undefined);
+ for(const field of ['id','game','topics','intensity','adult'])assert.deepEqual(c[field],d.after[field]);
+ }}
+});
+test('K 150 actual disjoint evidence, strict independently approved seven only, original source retained',()=>{
+ const audit=read('audit-k-review.json'),ctor=audit.filter(r=>r.reviewContext.scope==='constructor'),adapt=read('audit-k-protocol2-adapter.json').rows;
+ assert.equal(audit.length,150);assert.ok(checkLedgerV2(read('audit-k-sample150.json'),adapt).ok);
+ const proof=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v37-constructor-priority/proof.json',import.meta.url)));
+ let exact=0,stale=0,hard=0;
+ for(const r of ctor){const c=by.get(r.id.slice(12));assert.ok(c);if(digest([c.prompt,c,null,null])!==r.promptDigest){assert.equal(changes.get(c.id)?.priorDigest,r.promptDigest);stale++;continue;}
+ exact++;assert.deepEqual(c,r.actualPayload);const rec=proof.records.find(x=>x.id===r.id);assert.ok(rec.evidence.some(x=>x.path.endsWith('/v47-audit-k/audit-k-protocol2-adapter.json')));assert.equal(weights[c.id],r.decision==='pass'?1.2:r.hardFailures.length?0:.55);if(r.hardFailures.length)hard++;
+ }
+ assert.equal(exact,ctor.length-7);assert.equal(stale,7);assert.equal(hard,12);
+ const priorFiles=['v37-constructor-priority/independent-audit105.json','v38-constructor16/audit-b-review.json','v40-audit-c/audit-c-review.json','v41-audit-d/audit-d-review.json','v41-audit-e/audit-e-review.json','v42-audit-f/audit-f-review.json','v43-audit-g/audit-g-review.json','v44-audit-h/audit-h-review.json','v45-audit-i/audit-i-review.json','v47-audit-k/audit-k-review.json'];
+ const reviews=priorFiles.flatMap(f=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/'+f,import.meta.url))));
+ const combined=[...reviews,...read("prior-held-j-disjoint-ids.json").rows];assert.equal(combined.length,1470);assert.equal(new Set(combined.map(r=>r.id)).size,1470);assert.equal(new Set(combined.map(r=>r.promptDigest)).size,1470);
+});
+test('K exact new cards only on selected topic and intensity, explicit adult consent and history',()=>{
+ for(const r of changes.values()){const c=r.after,cards=after.filter(x=>x.game===c.game),q={game:c.game,topics:c.topics,mode:'selected',match:'all',count:1,intensity:c.intensity,exactIntensity:true,audience:c.adult?'adult':'safe',adultConsent:c.adult,editorialPriority:weights,seed:'j46'};
+ assert.ok(eligibleCards(cards,q).some(x=>x.id===c.id));assert.ok(!eligibleCards(cards,{...q,history:[c.id]}).some(x=>x.id===c.id));
+ if(c.adult){assert.throws(()=>eligibleCards(cards,{...q,adultConsent:false}),{code:'ADULT_CONSENT_REQUIRED'});assert.ok(!eligibleCards(cards,{...q,topics:[],mode:'random',audience:'safe',adultConsent:false}).some(x=>x.id===c.id));}
+ }
+});

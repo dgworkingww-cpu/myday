@@ -10,11 +10,11 @@ test('30 previous creative photos are not originals; exactly one verified histor
  for(const tags of [[],['animals'],['tech','food'],['holiday'],['absurd']])for(const repeat of [true,false]){const expected=tags.length===0||tags.includes('absurd')?1:0;assert.equal(localCaptionPool('memes',tags).length,expected);assert.deepEqual(localCaptionCount('memes',tags,[scene.id],repeat),{total:expected,fresh:0,available:repeat?expected:0});for(const rounds of [3,5,10])assert.deepEqual(drawLocalCaptionRounds('memes',tags,[],rounds,repeat,()=>.4),[]);assert.equal(drawLocalCaptionRounds('memes',tags,[scene.id],1,repeat,()=>.4).length,repeat?expected:0);}
  assert.deepEqual(drawLocalCaptionRounds('memes',[],[],1,false),original);
 });
-test('explicit creative photo alternative preserves old scenes/prompts except exact independent v5 smart update',()=>{
+test('explicit creative photo alternative preserves old scenes/prompts except v5 smart update and v7 privacy crop',()=>{
  const old='Напиши презентацию продукта одной короткой фразой, не объясняя состав.',fresh='Два эксперта изучают этот аппарат. Придумай сенсационный заголовок их открытия.';
  const expected=r=>r.scene.id==='caption-photo-v21-mayonnaise'?{scene:{...r.scene,prompts:{...r.scene.prompts,smart:fresh}},prompt:r.prompt===old?fresh:r.prompt}:r;
  assert.equal(captionPool('smart').find(r=>r.scene.id==='caption-photo-v21-mayonnaise').prompt,old);
- assert.deepEqual(localCaptionPool('reactions'),captionPool('memes').filter(r=>!isQuarantinedCaption(r)).map(expected));assert.ok(localCaptionPool('reactions').length>0);
+ assert.deepEqual(localCaptionPool('reactions',[],6),captionPool('memes').filter(r=>!isQuarantinedCaption(r)).map(expected));const cur=localCaptionPool('reactions');assert.deepEqual(cur.filter(r=>r.scene.id!=='caption-photo-v21-dogs'),localCaptionPool('reactions',[],6).filter(r=>r.scene.id!=='caption-photo-v21-dogs'));assert.equal(cur.find(r=>r.scene.id==='caption-photo-v21-dogs').scene.file,'media/v16/m-7ce879e6db0002.webp');assert.ok(localCaptionPool('reactions').length>0);
  for(const mood of ['mix','party','smart','spicy','holiday'])assert.deepEqual(localCaptionPool(mood,[],5),captionPool(mood).filter(r=>!isQuarantinedCaption(r)).map(expected));
  const drawn=drawLocalCaptionRounds('reactions',[],[],3,false,()=>.4);assert.equal(drawn.length,3);assert.equal(new Set(drawn.map(r=>r.scene.id)).size,3);assert.ok(drawn.every(r=>!isVerifiedOriginalMeme(r)));
 });

@@ -9,7 +9,7 @@ import {currentPartyBankRevision,games,readCreate} from '../../supabase/function
 const key=JSON.stringify,sha=x=>createHash('sha256').update(x).digest('hex'),digest=x=>sha(key(x)),keep=()=>.999999;
 const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v42-ordinary-f-local/ledger.json',import.meta.url)));
 test('F two exact safe ordinary replacements, strict mood and Mix, independent source payload/digest/old history',()=>{
- assert.equal(ordinaryChangesV42.length,2);assert.equal(currentPartyBankRevision,25);assert.ok(!games.includes('phone')&&!games.includes('wrong'));
+ assert.equal(ordinaryChangesV42.length,2);assert.equal(currentPartyBankRevision,26);assert.ok(!games.includes('phone')&&!games.includes('wrong'));
  for(const [name,hash] of Object.entries(ledger.sourceFiles))assert.equal(sha(readFileSync(new URL('../../docs/editorial-sources/iterations/v42-ordinary-f-local/'+name,import.meta.url))),hash);
  for(const r of ledger.sources){
   const bank=r.game==='phone'?phoneGroups:wrongGroups,deck=trendingDeck(bank,'memes',keep),mix=trendingDeck(bank,'mix',keep),prompt=x=>r.game==='phone'?x:x[0],oldPrompt=prompt(r.beforePayload);
@@ -23,8 +23,8 @@ test('F two exact safe ordinary replacements, strict mood and Mix, independent s
  assert.equal(readCreate({game:'imposter',mood:'spicy',partyBankRevision:23,acceptedSpicy:true,ageConfirmed:true}).bankRevision,21);
 });
 test('F local ordinary change never alters backend bank/controller closure or pinned consent',()=>{
- const I=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v45-ordinary-i/ledger.json",import.meta.url)));
+ const K=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v47-k-ordinary/ledger.json",import.meta.url)));const I=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v45-ordinary-i/ledger.json",import.meta.url)));
  const G=JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v43-ordinary-g/ledger.json",import.meta.url)));
- for(const [path,hash] of Object.entries(ledger.backendClosureHashes).filter(([p])=>p.startsWith('supabase/functions/tusnya-party/')||p.endsWith('/tusnya-hub/phone-engine.ts'))){if(path===G.engineVersionTransition.path){assert.equal(hash,G.engineVersionTransition.before);assert.equal(G.engineVersionTransition.after,I.engineVersionTransition.before);assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),I.engineVersionTransition.after,path);}else assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),hash,path);}
+ for(const [path,hash] of Object.entries(ledger.backendClosureHashes).filter(([p])=>p.startsWith('supabase/functions/tusnya-party/')||p.endsWith('/tusnya-hub/phone-engine.ts'))){if(path===G.engineVersionTransition.path){assert.equal(hash,G.engineVersionTransition.before);assert.equal(G.engineVersionTransition.after,I.engineVersionTransition.before);assert.equal(I.engineVersionTransition.after,K.engineVersionTransition.before);assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),K.engineVersionTransition.after,path);}else assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),hash,path);}
  assert.equal(ledger.actualInventory.before,6125);assert.equal(ledger.actualInventory.after,6125);assert.equal(ledger.actualInventory.removed.length,2);assert.equal(ledger.actualInventory.added.length,2);assert.equal(ledger.actualInventory.commonChanged,0);
 });
