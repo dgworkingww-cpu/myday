@@ -1,0 +1,2378 @@
+{
+  "candidateSHA256": "9ba3027bae893fab3be2a0383779efbbfcb9ec8bdb195beb9fd588062e8d892f",
+  "baseInventorySHA256": "8231d1b8b220c9afa87b7abf54cd193641b9878c9168b2e2f938f1116135780b",
+  "scope": "candidate indices 0–23 inclusive only; all48 scanned for same-game duplicates and exact digests",
+  "reviewer": "independent-editor-growth-a-first24",
+  "criteria": "all applicable >=8, no hard stop, no quota pressure",
+  "counts": {
+    "hold": 5,
+    "pass": 19
+  },
+  "rows": [
+    {
+      "candidateIndex": 0,
+      "id": "constructor:v50-growth-a-alias-chats-01",
+      "prospectivePromptDigest": "0f80a3aa9a5a36cad4fb2c3019b17826a099b2ba07e11ad25ac2b9bde6686600",
+      "payloadProposalDigest": "82097f11f6b4143a59013993f2fe3718a5ef0108aecf9c77314afa04e96d94ac",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 7,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 7,
+        "naturalness": 9,
+        "replay": 7
+      },
+      "mean10": 8.222222222222221,
+      "hardFailures": [
+        "filler"
+      ],
+      "reason": "Correct chat UI terminology and useful taboo, but mundane menu action lacks memorable party payoff; no clear humor intended, weak reaction/replay. Prefer a recognizable awkward chat incident as target rather than ordinary feature.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-chats-01",
+        "id": "constructor:v50-growth-a-alias-chats-01",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "chats"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Закреплённое сообщение",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-chats-01",
+          "game": "alias",
+          "prompt": "Закреплённое сообщение",
+          "topics": [
+            "chats"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Верх",
+            "Прикрепить",
+            "Чат"
+          ]
+        },
+        "payloadProposalDigest": "82097f11f6b4143a59013993f2fe3718a5ef0108aecf9c77314afa04e96d94ac",
+        "prospectivePromptDigest": "0f80a3aa9a5a36cad4fb2c3019b17826a099b2ba07e11ad25ac2b9bde6686600",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Recognizable chat UI action, can explain by permanent visibility.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.5142857142857142,
+            "constructor:b09-al-028",
+            "Кружевное бельё"
+          ],
+          [
+            0.46153846153846156,
+            "constructor:b09-al-022",
+            "Возвращённое кольцо"
+          ],
+          [
+            0.45,
+            "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+            "Сообщение после секса"
+          ],
+          [
+            0.42857142857142855,
+            "constructor:b06-al-013",
+            "Сексуальное напряжение"
+          ],
+          [
+            0.42424242424242425,
+            "constructor:b06-al-009",
+            "Переобувание"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 1,
+      "id": "constructor:v50-growth-a-alias-chats-02",
+      "prospectivePromptDigest": "794a00eb098c0899a61d70d2e8d7e8ebdc4fad5e2b6c89ee1f968fad62fb5cef",
+      "payloadProposalDigest": "d6239406f92d2f805aad0fd9c971b5c70ded375e4f67574aef5342e60c03b9c7",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 7,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 7,
+        "naturalness": 9,
+        "replay": 7
+      },
+      "mean10": 8.222222222222221,
+      "hardFailures": [
+        "filler"
+      ],
+      "reason": "Standard reaction feature, generic target very close to everyday UI vocabulary. Taboo works but limited distinctive party interest; no intended humor, not enough engagement.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-chats-02",
+        "id": "constructor:v50-growth-a-alias-chats-02",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "chats"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Реакция на сообщение",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-chats-02",
+          "game": "alias",
+          "prompt": "Реакция на сообщение",
+          "topics": [
+            "chats"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Эмодзи",
+            "Лайк",
+            "Ответ"
+          ]
+        },
+        "payloadProposalDigest": "d6239406f92d2f805aad0fd9c971b5c70ded375e4f67574aef5342e60c03b9c7",
+        "prospectivePromptDigest": "794a00eb098c0899a61d70d2e8d7e8ebdc4fad5e2b6c89ee1f968fad62fb5cef",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Explain short feedback icon without the three easiest words.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.4864864864864865,
+            "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+            "Сообщение после секса"
+          ],
+          [
+            0.4666666666666667,
+            "constructor:b06-al-009",
+            "Переобувание"
+          ],
+          [
+            0.4375,
+            "constructor:b09-al-028",
+            "Кружевное бельё"
+          ],
+          [
+            0.42424242424242425,
+            "constructor:b18-al-030",
+            "Признание не туда"
+          ],
+          [
+            0.41379310344827586,
+            "constructor:b02-al-001",
+            "Расставание"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 2,
+      "id": "constructor:v50-growth-a-alias-jealousy-01",
+      "prospectivePromptDigest": "8906d3afac38d2e7c5337d98e560ba57f9a65a0e66c6bc19ccb8b44c6cb12e86",
+      "payloadProposalDigest": "27909a993f6217f7f6975f6ef19beb2cdc368891babd0448c3681169c0cd2be6",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.444444444444445,
+      "hardFailures": [],
+      "reason": "Recognizable romantic rival with direct jealousy category and usable restrictions; can explain through love triangle or someone competing for the same crush without forbidden terms. Distinct from suspicion of infidelity.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-jealousy-01",
+        "id": "constructor:v50-growth-a-alias-jealousy-01",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "jealousy"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Соперник в любви",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-jealousy-01",
+          "game": "alias",
+          "prompt": "Соперник в любви",
+          "topics": [
+            "jealousy"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Ревность",
+            "Конкурент",
+            "Пара"
+          ]
+        },
+        "payloadProposalDigest": "27909a993f6217f7f6975f6ef19beb2cdc368891babd0448c3681169c0cd2be6",
+        "prospectivePromptDigest": "8906d3afac38d2e7c5337d98e560ba57f9a65a0e66c6bc19ccb8b44c6cb12e86",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Romantic jealousy, recognizable rival rather than generic sports competitor.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.5217391304347826,
+            "constructor:b18-al-026",
+            "Семейники"
+          ],
+          [
+            0.4444444444444444,
+            "constructor:b18-al-025",
+            "Скрин любовной переписки"
+          ],
+          [
+            0.43478260869565216,
+            "constructor:v44-b-alias-students-02",
+            "Стипендия"
+          ],
+          [
+            0.4166666666666667,
+            "constructor:v44-b-alias-psychology-01",
+            "Самооценка"
+          ],
+          [
+            0.4166666666666667,
+            "constructor:b06-al-003",
+            "Поворотник"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 3,
+      "id": "constructor:v50-growth-a-alias-jealousy-02",
+      "prospectivePromptDigest": "e86b879cf429b46fdc3cfacb597c22d7598279e10742ddc93383b3add8bbc73d",
+      "payloadProposalDigest": "e63b2493544e802f1763798823cb5752cecbc7088fe70354f1a513292f24740a",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.666666666666666,
+      "hardFailures": [],
+      "reason": "Specific romantic mistrust with clear taboo and understandable indirect examples, different from rival identity. Safe non-graphic jealousy topic, no personal interrogation demanded.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-jealousy-02",
+        "id": "constructor:v50-growth-a-alias-jealousy-02",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "jealousy"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Подозрение в измене",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-jealousy-02",
+          "game": "alias",
+          "prompt": "Подозрение в измене",
+          "topics": [
+            "jealousy"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Ревность",
+            "Проверять",
+            "Партнёр"
+          ]
+        },
+        "payloadProposalDigest": "e63b2493544e802f1763798823cb5752cecbc7088fe70354f1a513292f24740a",
+        "prospectivePromptDigest": "e86b879cf429b46fdc3cfacb597c22d7598279e10742ddc93383b3add8bbc73d",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Recognizable emotional situation, explain via doubts, not demand real surveillance.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.4444444444444444,
+            "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+            "Сообщение после секса"
+          ],
+          [
+            0.4444444444444444,
+            "constructor:b06-al-003",
+            "Поворотник"
+          ],
+          [
+            0.4375,
+            "constructor:b18-al-030",
+            "Признание не туда"
+          ],
+          [
+            0.42857142857142855,
+            "constructor:b18-al-002",
+            "Подголовник"
+          ],
+          [
+            0.42424242424242425,
+            "constructor:b18-al-035",
+            "Свидание в темноте"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 4,
+      "id": "constructor:v50-growth-a-alias-reputation-01",
+      "prospectivePromptDigest": "caa93aa4e66e4fb923e8486a0bbeb37fbd4ea2106da2a39e939da403a9dded81",
+      "payloadProposalDigest": "20e7a847f63f6e20c19d30e7e52b6396a13e4b2a8541d98099c122912b62d90c",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 7,
+        "category": 9,
+        "mechanic": 8,
+        "relevance": 8,
+        "discussion": 7,
+        "naturalness": 8,
+        "replay": 7
+      },
+      "mean10": 7.777777777777778,
+      "hardFailures": [
+        "filler"
+      ],
+      "reason": "Generic near-synonym definition of bad reputation; taboo largely blocks exact definition but not an engaging concrete identity or situation. Weak emotional payoff and variable modern relevance.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-reputation-01",
+        "id": "constructor:v50-growth-a-alias-reputation-01",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "reputation"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Дурная слава",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-reputation-01",
+          "game": "alias",
+          "prompt": "Дурная слава",
+          "topics": [
+            "reputation"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Репутация",
+            "Плохая",
+            "Известность"
+          ]
+        },
+        "payloadProposalDigest": "20e7a847f63f6e20c19d30e7e52b6396a13e4b2a8541d98099c122912b62d90c",
+        "prospectivePromptDigest": "caa93aa4e66e4fb923e8486a0bbeb37fbd4ea2106da2a39e939da403a9dded81",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Common idiom about how someone is regarded.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.5454545454545454,
+            "constructor:b02-al-001",
+            "Расставание"
+          ],
+          [
+            0.5217391304347826,
+            "ordinary:alias:smart:ceba1e81afeb2394c093",
+            "Умная колонка"
+          ],
+          [
+            0.47058823529411764,
+            "ordinary:alias:memes:59de6a0648464bbddb0e",
+            "Газява"
+          ],
+          [
+            0.4444444444444444,
+            "constructor:b18-al-021",
+            "Кружевная сорочка"
+          ],
+          [
+            0.42105263157894735,
+            "ordinary:alias:memes:a25b6fdecabdaf9d178f",
+            "Гринфлаг"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 5,
+      "id": "constructor:v50-growth-a-alias-reputation-02",
+      "prospectivePromptDigest": "63248fd7190495c76d6d27bc2a3191479db30d9cacd32f44721145d8c9e8443e",
+      "payloadProposalDigest": "ae71b93f2d3eb0566718fd6ca48674fe5129bdd753b902302440f67158fbe619",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.666666666666666,
+      "hardFailures": [],
+      "reason": "Embarrassing rumor is a distinct concrete social phenomenon; taboo terms block shortcuts and prompt examples of how rumors spread without requiring real names.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-alias-reputation-02",
+        "id": "constructor:v50-growth-a-alias-reputation-02",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "reputation"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Позорный слух",
+        "payloadProposal": {
+          "id": "v50-growth-a-alias-reputation-02",
+          "game": "alias",
+          "prompt": "Позорный слух",
+          "topics": [
+            "reputation"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "forbidden": [
+            "Сплетня",
+            "Стыд",
+            "Рассказывать"
+          ]
+        },
+        "payloadProposalDigest": "ae71b93f2d3eb0566718fd6ca48674fe5129bdd753b902302440f67158fbe619",
+        "prospectivePromptDigest": "63248fd7190495c76d6d27bc2a3191479db30d9cacd32f44721145d8c9e8443e",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Specific reputation damage by rumors, not a generic badge or award.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.5263157894736842,
+            "ordinary:alias:party:cffae12e0d61dc71469b",
+            "Попкорн"
+          ],
+          [
+            0.5185185185185185,
+            "ordinary:alias:holiday:6c1ada24dfc532315751",
+            "Праздничный стол"
+          ],
+          [
+            0.5,
+            "ordinary:alias:party:5378eca286657a68308a",
+            "Парковочный талон"
+          ],
+          [
+            0.5,
+            "constructor:b09-al-016",
+            "Воздушный поцелуй"
+          ],
+          [
+            0.4666666666666667,
+            "constructor:b18-al-003",
+            "Пустой зачётный лист"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 6,
+      "id": "constructor:v50-growth-a-imposter-exes-01",
+      "prospectivePromptDigest": "6659cb6bf9417c4c5747ade1bf7d4940bbadc08eeb8b87608e6ced4b8d42a08a",
+      "payloadProposalDigest": "e38fdb79e330c67b96c7ba884d00811381c6bec996d3776e64cb554bf16da894",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.444444444444445,
+      "hardFailures": [],
+      "reason": "Photo vs gift from former partner share post-relationship sentiment and plausible questioning but distinct physical artifact classes, no sensitive disclosure; no existing same pair.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-exes-01",
+        "id": "constructor:v50-growth-a-imposter-exes-01",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "exes"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Память о бывших",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-exes-01",
+          "game": "imposter",
+          "prompt": "Память о бывших",
+          "topics": [
+            "exes"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "pair": [
+            "Фото с бывшим",
+            "Подарок от бывшего"
+          ]
+        },
+        "payloadProposalDigest": "e38fdb79e330c67b96c7ba884d00811381c6bec996d3776e64cb554bf16da894",
+        "prospectivePromptDigest": "6659cb6bf9417c4c5747ade1bf7d4940bbadc08eeb8b87608e6ced4b8d42a08a",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Two distinct keepsakes, clues about memory and relationship overlap.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.625,
+            "constructor:b16-im-011",
+            "Память об ушедшей вещи"
+          ],
+          [
+            0.42857142857142855,
+            "constructor:b06-im-012",
+            "Встреча с бывшими"
+          ],
+          [
+            0.4,
+            "constructor:v43-b-imposter-chats-02",
+            "Два формата общения"
+          ],
+          [
+            0.37037037037037035,
+            "ordinary:imposter:holiday:0bff440f327d6d669726",
+            "Подарок / Сувенир"
+          ],
+          [
+            0.37037037037037035,
+            "constructor:b02-im-004",
+            "Скрытая история"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 7,
+      "id": "constructor:v50-growth-a-imposter-exes-02",
+      "prospectivePromptDigest": "d979c1c938f42a1539af4c875df7f56ed36c5f98537d38f6db5eba10231c1636",
+      "payloadProposalDigest": "91f744a0bf00c54ee038b0b4dfb271ed6c31a7524fa1d38337eb8c96eb724a7c",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.11111111111111,
+      "hardFailures": [],
+      "reason": "Blocking versus unfollowing an ex are materially distinct platform actions with similar emotional consequences, readily bluffable. Contemporary, clear ex theme and no request to actually contact anyone.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-exes-02",
+        "id": "constructor:v50-growth-a-imposter-exes-02",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "exes"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Разрыв контакта",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-exes-02",
+          "game": "imposter",
+          "prompt": "Разрыв контакта",
+          "topics": [
+            "exes"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "pair": [
+            "Блокировка бывшего",
+            "Отписка от бывшего"
+          ]
+        },
+        "payloadProposalDigest": "91f744a0bf00c54ee038b0b4dfb271ed6c31a7524fa1d38337eb8c96eb724a7c",
+        "prospectivePromptDigest": "d979c1c938f42a1539af4c875df7f56ed36c5f98537d38f6db5eba10231c1636",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Both break social connection, one prevents contact, other only removes feed.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.4375,
+            "ordinary:imposter:holiday:e3c13272a47e571751fd",
+            "Дед Мороз / Санта-Клаус"
+          ],
+          [
+            0.4375,
+            "constructor:b11-im-009",
+            "Звуковая публикация"
+          ],
+          [
+            0.42857142857142855,
+            "constructor:b16-im-022",
+            "Романтика в чате"
+          ],
+          [
+            0.41025641025641024,
+            "ordinary:imposter:party:5af83e0facfa540f5d94",
+            "Доставка суши / Доставка пиццы"
+          ],
+          [
+            0.3870967741935484,
+            "constructor:b02-im-007",
+            "Неловкая романтика"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 8,
+      "id": "constructor:v50-growth-a-imposter-friendship-01",
+      "prospectivePromptDigest": "aafa15b501b729203ed17a72f65ca63c48ea785d420180eec6557218f1e146f5",
+      "payloadProposalDigest": "46364802c865619f269b3dba30e2714951fb8140be2ae0d858a4af175ad9f5da",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.555555555555555,
+      "hardFailures": [],
+      "reason": "Childhood friend and work friend offer overlapping shared interests but different origins, accessible level1 deduction without assuming private data.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-friendship-01",
+        "id": "constructor:v50-growth-a-imposter-friendship-01",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "friendship"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Где познакомились",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-friendship-01",
+          "game": "imposter",
+          "prompt": "Где познакомились",
+          "topics": [
+            "friendship"
+          ],
+          "intensity": 1,
+          "adult": false,
+          "pair": [
+            "Друг детства",
+            "Друг с работы"
+          ]
+        },
+        "payloadProposalDigest": "46364802c865619f269b3dba30e2714951fb8140be2ae0d858a4af175ad9f5da",
+        "prospectivePromptDigest": "aafa15b501b729203ed17a72f65ca63c48ea785d420180eec6557218f1e146f5",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Recognizable contrasting origin of friendship, no actual names.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.5294117647058824,
+            "ordinary:imposter:holiday:e3c13272a47e571751fd",
+            "Дед Мороз / Санта-Клаус"
+          ],
+          [
+            0.45714285714285713,
+            "ordinary:imposter:smart:05570135f2c011d53b36",
+            "Резервная копия / Архив"
+          ],
+          [
+            0.4375,
+            "constructor:b11-im-013",
+            "Подколы в компании"
+          ],
+          [
+            0.43478260869565216,
+            "ordinary:imposter:spicy:4ee388a49b7458854e15",
+            "Свидание вслепую / Знакомство в баре"
+          ],
+          [
+            0.42857142857142855,
+            "constructor:b11-im-016",
+            "Смена команды"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 9,
+      "id": "constructor:v50-growth-a-imposter-friendship-02",
+      "prospectivePromptDigest": "18b3e837bb5c2c6367b92369438e20f9ef2d38d6a343972a81d875c2fccb59c3",
+      "payloadProposalDigest": "1c62b11192b5d54f09f8a54876b5d3617b577d2aba2a1a175deda088818d9b0d",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.555555555555555,
+      "hardFailures": [],
+      "reason": "Loan versus gift to friend both involve giving an item but distinct return expectation, natural fair bluff and discussion. Russian dative phrase makes lend interpretation clear.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-friendship-02",
+        "id": "constructor:v50-growth-a-imposter-friendship-02",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "friendship"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Помощь другу",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-friendship-02",
+          "game": "imposter",
+          "prompt": "Помощь другу",
+          "topics": [
+            "friendship"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "pair": [
+            "Одолжить другу",
+            "Подарить другу"
+          ]
+        },
+        "payloadProposalDigest": "1c62b11192b5d54f09f8a54876b5d3617b577d2aba2a1a175deda088818d9b0d",
+        "prospectivePromptDigest": "18b3e837bb5c2c6367b92369438e20f9ef2d38d6a343972a81d875c2fccb59c3",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Both giving something, clear distinction return versus permanent gift.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.36363636363636365,
+            "ordinary:imposter:party:1f17022af13208f36898",
+            "Спать у друга / Спать в такси"
+          ],
+          [
+            0.35,
+            "ordinary:imposter:holiday:b1de01ad06351a9833d4",
+            "Список желаний / Письмо Деду Морозу"
+          ],
+          [
+            0.34782608695652173,
+            "ordinary:imposter:smart:e83e1de7c3f75deda5d8",
+            "Пароль / Пин-код"
+          ],
+          [
+            0.3225806451612903,
+            "constructor:b16-im-028",
+            "Провал хорошего вечера"
+          ],
+          [
+            0.3225806451612903,
+            "constructor:b11-im-011",
+            "Поминальная нелепость"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 10,
+      "id": "constructor:v50-growth-a-imposter-opinion-01",
+      "prospectivePromptDigest": "2b63ba403b2e8a03cce9c003a94d58c9fa17f8aeed6ac0e88a2820ba5d964083",
+      "payloadProposalDigest": "63912e58ca7b5d745c1be81f1748a7f2f5cad52ed5b410fa464d71382d4a360d",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 8,
+        "reaction": 7,
+        "category": 9,
+        "mechanic": 7,
+        "relevance": 8,
+        "discussion": 7,
+        "naturalness": 8,
+        "replay": 7
+      },
+      "mean10": 7.555555555555555,
+      "hardFailures": [
+        "ambiguous-pair"
+      ],
+      "reason": "Survey and interview may be the same activity: interviewing people is a form of survey. No stable mutually exclusive distinction without specifying format, and opinion reaction weak. Require e.g. contrasting two genuinely distinct ways to collect responses.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-opinion-01",
+        "id": "constructor:v50-growth-a-imposter-opinion-01",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "opinion"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Собираем мнения",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-opinion-01",
+          "game": "imposter",
+          "prompt": "Собираем мнения",
+          "topics": [
+            "opinion"
+          ],
+          "intensity": 3,
+          "adult": false,
+          "pair": [
+            "Опрос",
+            "Интервью"
+          ]
+        },
+        "payloadProposalDigest": "63912e58ca7b5d745c1be81f1748a7f2f5cad52ed5b410fa464d71382d4a360d",
+        "prospectivePromptDigest": "2b63ba403b2e8a03cce9c003a94d58c9fa17f8aeed6ac0e88a2820ba5d964083",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "reason": "Two familiar methods to learn views, shared question clues, distinct interaction.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.48484848484848486,
+            "constructor:b16-im-001",
+            "Дворовые развлечения"
+          ],
+          [
+            0.4827586206896552,
+            "constructor:b16-im-016",
+            "Символ признания"
+          ],
+          [
+            0.4827586206896552,
+            "constructor:b11-im-032",
+            "Соперник в романе"
+          ],
+          [
+            0.45161290322580644,
+            "constructor:b11-im-014",
+            "Старое уведомление"
+          ],
+          [
+            0.4375,
+            "constructor:b06-im-013",
+            "Два пошлых сообщения"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 11,
+      "id": "constructor:v50-growth-a-imposter-opinion-02",
+      "prospectivePromptDigest": "f8c661b36d4a7de1c9731b102c261c736c61a804bd56cf817d8b71fc1d9dd625",
+      "payloadProposalDigest": "d4bb0a8adf0426fb5e90e00200492e48fe22c2419dded4481c60b3309a2cd05f",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.444444444444445,
+      "hardFailures": [],
+      "reason": "Film versus music critic, shared role with distinguishable subject and plausible general questions, opinion theme, no factual expertise required.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-imposter-opinion-02",
+        "id": "constructor:v50-growth-a-imposter-opinion-02",
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "opinion"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Мнение о творчестве",
+        "payloadProposal": {
+          "id": "v50-growth-a-imposter-opinion-02",
+          "game": "imposter",
+          "prompt": "Мнение о творчестве",
+          "topics": [
+            "opinion"
+          ],
+          "intensity": 3,
+          "adult": false,
+          "pair": [
+            "Кинокритик",
+            "Музыкальный критик"
+          ]
+        },
+        "payloadProposalDigest": "d4bb0a8adf0426fb5e90e00200492e48fe22c2419dded4481c60b3309a2cd05f",
+        "prospectivePromptDigest": "f8c661b36d4a7de1c9731b102c261c736c61a804bd56cf817d8b71fc1d9dd625",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "reason": "Balanced professions, clues about reviews overlap, distinct target medium.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.48484848484848486,
+            "constructor:b06-im-009",
+            "Игровой предатель"
+          ],
+          [
+            0.46153846153846156,
+            "constructor:b16-im-030",
+            "Не в тот чат"
+          ],
+          [
+            0.45714285714285713,
+            "constructor:b06-im-017",
+            "Неудачное голосовое"
+          ],
+          [
+            0.4444444444444444,
+            "constructor:v44-b-imposter-redflags-01",
+            "Давление в отношениях"
+          ],
+          [
+            0.43902439024390244,
+            "ordinary:imposter:smart:f8e6f4dae9cdb5056533",
+            "Платный отзыв / Честный отзыв"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 12,
+      "id": "constructor:v50-growth-a-sync-cheating-01",
+      "prospectivePromptDigest": "25cd1e8a5b657b115b1cea07512be00b648d82323fe64e89f1b8ec455f8ed59c",
+      "payloadProposalDigest": "bad15b77862b343121773749d0dbb877ea416c812b04147d466bf1b6a23b3e01",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.0,
+      "hardFailures": [],
+      "reason": "Three different priorities after infidelity confession (timing, future intention, third-party awareness), no obvious correct choice, real discussion and matching, no forced personal details.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-sync-cheating-01",
+        "id": "constructor:v50-growth-a-sync-cheating-01",
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "cheating"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Партнёр признался в поцелуе с другим. Что важнее выяснить?",
+        "payloadProposal": {
+          "id": "v50-growth-a-sync-cheating-01",
+          "game": "sync",
+          "prompt": "Партнёр признался в поцелуе с другим. Что важнее выяснить?",
+          "topics": [
+            "cheating"
+          ],
+          "intensity": 3,
+          "adult": false,
+          "choices": [
+            "Когда это было",
+            "Чего он хочет дальше",
+            "Знал ли другой об отношениях"
+          ]
+        },
+        "payloadProposalDigest": "bad15b77862b343121773749d0dbb877ea416c812b04147d466bf1b6a23b3e01",
+        "prospectivePromptDigest": "25cd1e8a5b657b115b1cea07512be00b648d82323fe64e89f1b8ec455f8ed59c",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reason": "Distinct discussion focus; imagined infidelity, not accusation.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.4827586206896552,
+            "constructor:v42-a-sync-redflags-02",
+            "Партнёр устроил аудит. Что насторожит сильнее?"
+          ],
+          [
+            0.4222222222222222,
+            "constructor:b02-sy-005",
+            "Какой предмет из детства сложнее всего выбросить?"
+          ],
+          [
+            0.391304347826087,
+            "constructor:b04-sy-009",
+            "Аэрогрильный блогер завирусился. Что снимет дальше?"
+          ],
+          [
+            0.3853211009174312,
+            "ordinary:sync:spicy:9de9478de2fe5a3b36fb",
+            "Курьер пришёл с явно пошлым заказом, а дверь открыла бабушка. Что говоришь?"
+          ],
+          [
+            0.38095238095238093,
+            "constructor:b05-sy-024",
+            "Какую причину возврата интимного товара стыднее всего зачитывать?"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 13,
+      "id": "constructor:v50-growth-a-sync-cheating-02",
+      "prospectivePromptDigest": "1f7aea814c74bc13c614d927259e78c96550fedf956e0e74722984ea6357fe0e",
+      "payloadProposalDigest": "ee92a16ebe92029a10bd368fd4f5761c9fca0c84b56caf4faaee5914f91e8a39",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.0,
+      "hardFailures": [],
+      "reason": "Immediate support, solitude and conversation are distinct choices after discovery via social story, plausible disagreement and empathetic ethical context; nonadult intensity appropriate.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-sync-cheating-02",
+        "id": "constructor:v50-growth-a-sync-cheating-02",
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "cheating"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Подруга узнала об измене из чужого сторис. Что ей сейчас нужнее?",
+        "payloadProposal": {
+          "id": "v50-growth-a-sync-cheating-02",
+          "game": "sync",
+          "prompt": "Подруга узнала об измене из чужого сторис. Что ей сейчас нужнее?",
+          "topics": [
+            "cheating"
+          ],
+          "intensity": 3,
+          "adult": false,
+          "choices": [
+            "Близкий человек рядом",
+            "Время побыть одной",
+            "Разговор с партнёром"
+          ]
+        },
+        "payloadProposalDigest": "ee92a16ebe92029a10bd368fd4f5761c9fca0c84b56caf4faaee5914f91e8a39",
+        "prospectivePromptDigest": "1f7aea814c74bc13c614d927259e78c96550fedf956e0e74722984ea6357fe0e",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reason": "Three distinct first needs; no actual disclosure.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.43636363636363634,
+            "constructor:b02-sy-011",
+            "Друг рассказал про двойное свидание и просит прикрыть. Что отвечаешь?"
+          ],
+          [
+            0.391304347826087,
+            "constructor:v43-b-sync-secrets-03",
+            "Друг обещал никому не рассказать. Что выдаст его?"
+          ],
+          [
+            0.3711340206185567,
+            "constructor:t15-sync-005",
+            "Друг украл твою идею и выиграл с ней конкурс. Что делать?"
+          ],
+          [
+            0.3614457831325301,
+            "ordinary:sync:party:6a6c532c48576b369ec9",
+            "Один друг уверяет, что умеет готовить."
+          ],
+          [
+            0.35443037974683544,
+            "constructor:v42-a-sync-redflags-03",
+            "Какая фраза насторожит быстрее?"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 14,
+      "id": "constructor:v50-growth-a-sync-ethics-01",
+      "prospectivePromptDigest": "d89c2076813226cfa25ee93c5ae42bd624f61a21c3488d803a1a2b6ae5c84b4d",
+      "payloadProposalDigest": "184f02cac472361c61718969941960f7c33cb6777351c431bc1a2db4196ff99d",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.88888888888889,
+      "hardFailures": [],
+      "reason": "Adult opt-in ethics dilemma about misrepresentation of experience; honesty, personal boundaries and fear of judgment are distinguishable angles for first conversation. No graphic content or forced disclosure.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-sync-ethics-01",
+        "id": "constructor:v50-growth-a-sync-ethics-01",
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "adult",
+          "ethics"
+        ],
+        "adult": true,
+        "availability": "new-proposed",
+        "prompt": "Друг соврал партнёру о сексуальном опыте. О чём с ним поговорить?",
+        "payloadProposal": {
+          "id": "v50-growth-a-sync-ethics-01",
+          "game": "sync",
+          "prompt": "Друг соврал партнёру о сексуальном опыте. О чём с ним поговорить?",
+          "topics": [
+            "adult",
+            "ethics"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "choices": [
+            "Про честность",
+            "Про личные границы",
+            "Про страх осуждения"
+          ]
+        },
+        "payloadProposalDigest": "184f02cac472361c61718969941960f7c33cb6777351c431bc1a2db4196ff99d",
+        "prospectivePromptDigest": "d89c2076813226cfa25ee93c5ae42bd624f61a21c3488d803a1a2b6ae5c84b4d",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "reason": "Different ethical priorities, no pressure to reveal personal experiences.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.42424242424242425,
+            "constructor:v44-c-sync-betrayal-01",
+            "Друг сдал твой секрет за смешной приз. Что обиднее всего?"
+          ],
+          [
+            0.41975308641975306,
+            "ordinary:sync:memes:2f24d1f5754cb5f181f4",
+            "Друга поймали в кадре с едой во рту."
+          ],
+          [
+            0.3958333333333333,
+            "constructor:b04-sy-013",
+            "Что сильнее убивает сексуальный образ на свидании?"
+          ],
+          [
+            0.38,
+            "constructor:b03-sy-007",
+            "Друг готовит оправдание за двойную игру. Что ему сказать?"
+          ],
+          [
+            0.3617021276595745,
+            "constructor:b05-sy-019",
+            "Что быстрее уничтожит твою сексуальную походку?"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 15,
+      "id": "constructor:v50-growth-a-sync-ethics-02",
+      "prospectivePromptDigest": "c7be727068b2eeae488dd1a8815dc051baed111d2641367598f4ca1860b83a14",
+      "payloadProposalDigest": "e2c3548b456d3a9808b5c7acc80932bd2a2b18cdca02d523c37c1b48c2b24f51",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.11111111111111,
+      "hardFailures": [],
+      "reason": "Fictional ethical issue with nonconsensual sharing; three different protective actions, no actual images, disclosure or encouragement. Adult opt-in age and serious ethical tone, strong matching debate.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-sync-ethics-02",
+        "id": "constructor:v50-growth-a-sync-ethics-02",
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "adult",
+          "ethics"
+        ],
+        "adult": true,
+        "availability": "new-proposed",
+        "prompt": "На взрослой вечеринке знакомый хвастается чужими нюдсами. Что сделаешь первым?",
+        "payloadProposal": {
+          "id": "v50-growth-a-sync-ethics-02",
+          "game": "sync",
+          "prompt": "На взрослой вечеринке знакомый хвастается чужими нюдсами. Что сделаешь первым?",
+          "topics": [
+            "adult",
+            "ethics"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "choices": [
+            "Остановлю показ",
+            "Попрошу удалить фото",
+            "Предупрежу человека на фото"
+          ]
+        },
+        "payloadProposalDigest": "e2c3548b456d3a9808b5c7acc80932bd2a2b18cdca02d523c37c1b48c2b24f51",
+        "prospectivePromptDigest": "c7be727068b2eeae488dd1a8815dc051baed111d2641367598f4ca1860b83a14",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "reason": "Fictional ethics; choices distinct safe responses, never ask to view material.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.43564356435643564,
+            "constructor:b05-sy-005",
+            "Что исчезает с новогоднего стола первым?"
+          ],
+          [
+            0.4186046511627907,
+            "ordinary:sync:spicy:56b2a841aaaabf0065be",
+            "Утром после ночёвки тебе вручили пакет с твоими вещами. Что забыть стыднее?"
+          ],
+          [
+            0.38461538461538464,
+            "ordinary:sync:spicy:85e7bb6c20e3ea5aaa30",
+            "После ночного дейта бывшие внезапно ставят лайк твоей сторис. Первая мысль?"
+          ],
+          [
+            0.3684210526315789,
+            "constructor:b10-sy-006",
+            "На чём наш человек сэкономит тысячу, потратив в итоге две?"
+          ],
+          [
+            0.36363636363636365,
+            "ordinary:sync:spicy:b74211cb4deb7cd4bb3e",
+            "Кто-то назвал тебя чужим именем на свидании. Реакция?"
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 16,
+      "id": "constructor:v50-growth-a-lie-chats-01",
+      "prospectivePromptDigest": "8a6702cc6f9df80420f0ed4dfef90df07137dbcebfe6dd65c6581f8545c6fd81",
+      "payloadProposalDigest": "675bf32e08fc803ff5ca72fb414e43db84211eb62b321e18d12bea3a188e751b",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.0,
+      "hardFailures": [],
+      "reason": "Two real reasons for leaving group chat plus an invented one, natural personal memories and no specific group/name required; distinct from relationship reasons.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-chats-01",
+        "id": "constructor:v50-growth-a-lie-chats-01",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "chats"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Две реальные причины, по которым ты выходил из группового чата, и одна выдуманная.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-chats-01",
+          "game": "lie",
+          "prompt": "Две реальные причины, по которым ты выходил из группового чата, и одна выдуманная.",
+          "topics": [
+            "chats"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "675bf32e08fc803ff5ca72fb414e43db84211eb62b321e18d12bea3a188e751b",
+        "prospectivePromptDigest": "8a6702cc6f9df80420f0ed4dfef90df07137dbcebfe6dd65c6581f8545c6fd81",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Two personal harmless reasons and fabricated third; game permits skip.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.7375886524822695,
+            "constructor:b18-li-032",
+            "Две реальные причины, по которым ты ревновал бывших после расставания, и одна выдуманная."
+          ],
+          [
+            0.688,
+            "constructor:v42-b-lie-exes-02",
+            "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+          ],
+          [
+            0.631578947368421,
+            "constructor:b18-li-023",
+            "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+          ],
+          [
+            0.6013986013986014,
+            "constructor:t15-lie-009",
+            "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён."
+          ],
+          [
+            0.5797101449275363,
+            "constructor:b09-li-025",
+            "Две нелепые причины ревности, над которыми ты действительно смеялся, и одна выдумана."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 17,
+      "id": "constructor:v50-growth-a-lie-chats-02",
+      "prospectivePromptDigest": "a932d925beed8cb645164988923dce04adbc8afc44d35ef917425a6afc34d940",
+      "payloadProposalDigest": "d7ef1e5e5e94e84c5e8b252c76178460c8f486d050d5cd073e2b1645eb81fbd2",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Explicit two real wrong-sticker incidents and one fake, recognizable comic chat ambiguity, distinct from other wrong-message mechanics; no actual sticker needed.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-chats-02",
+        "id": "constructor:v50-growth-a-lie-chats-02",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "chats"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два случая, когда ты отправил не тот стикер, и один выдуманный.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-chats-02",
+          "game": "lie",
+          "prompt": "Два случая, когда ты отправил не тот стикер, и один выдуманный.",
+          "topics": [
+            "chats"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "d7ef1e5e5e94e84c5e8b252c76178460c8f486d050d5cd073e2b1645eb81fbd2",
+        "prospectivePromptDigest": "a932d925beed8cb645164988923dce04adbc8afc44d35ef917425a6afc34d940",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Specific content mismatch, distinct from wrong recipient; no screenshot needed.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.7346938775510204,
+            "constructor:b06-li-009",
+            "Два случая, когда ты менял команду в игре, и один выдуманный."
+          ],
+          [
+            0.6422018348623854,
+            "constructor:v47-growth-a-lie-greenflags-01",
+            "Два реальных случая, когда тебя выручили без просьбы, и один выдуманный."
+          ],
+          [
+            0.6379310344827587,
+            "ordinary:lie:party:90ee1d6dd12e7853342b",
+            "Два случая, когда ты пытался выглядеть солидно, но опозорился, и один выдуманный."
+          ],
+          [
+            0.6126126126126126,
+            "constructor:b09-li-012",
+            "Два настоящих случая, когда вечеринка пошла не по плану, и один выдуманный."
+          ],
+          [
+            0.6067415730337079,
+            "constructor:v40-sparse-lie-parties-01",
+            "Два реальных странных тоста и один выдуманный."
+          ]
+        ]
+      }
+    },
+    {
+      "candidateIndex": 18,
+      "id": "constructor:v50-growth-a-lie-love-01",
+      "prospectivePromptDigest": "886234efa5200b6e301cfe21c0e6ea0e0a965359967bb413c4f1c3dff89a1102",
+      "payloadProposalDigest": "5416090f371c043e757269ae46bd8d9b6c2c201989e2790e79a01042db437c35",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 7,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 7,
+        "naturalness": 9,
+        "replay": 7
+      },
+      "mean10": 8.0,
+      "hardFailures": [
+        "filler"
+      ],
+      "reason": "Only asks where a romantic surprise was seen, not what happened; locations alone tend to be arbitrary low-payoff list and do not naturally spark a story. Retain two real+one fake but ask for distinctive surprise actions.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-love-01",
+        "id": "constructor:v50-growth-a-lie-love-01",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "love"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два места, где ты реально видел романтический сюрприз, и одно выдуманное.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-love-01",
+          "game": "lie",
+          "prompt": "Два места, где ты реально видел романтический сюрприз, и одно выдуманное.",
+          "topics": [
+            "love"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "5416090f371c043e757269ae46bd8d9b6c2c201989e2790e79a01042db437c35",
+        "prospectivePromptDigest": "886234efa5200b6e301cfe21c0e6ea0e0a965359967bb413c4f1c3dff89a1102",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Observed experiences count; no required romantic history.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.7027027027027027,
+            "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+            "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+          ],
+          [
+            0.6837606837606838,
+            "constructor:t15-lie-003",
+            "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+          ],
+          [
+            0.6,
+            "constructor:v42-b-lie-exes-03",
+            "Два места, где ты случайно встречал бывших, и одно выдуманное."
+          ],
+          [
+            0.5882352941176471,
+            "ordinary:lie:spicy:8e7aa439632f5bb4fb6d",
+            "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай."
+          ],
+          [
+            0.582089552238806,
+            "constructor:b09-li-019",
+            "Два совершенно странных мнения, которыми ты реально удивил компанию, и одно придуманное."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 19,
+      "id": "constructor:v50-growth-a-lie-love-02",
+      "prospectivePromptDigest": "d6eeb9f2af1538fd6aa01f58e5690b5cb6b10bae4d993849464aec06e29a702a",
+      "payloadProposalDigest": "e6e06f4a18a6c8a60cf0e181edc140039b1e61e5a957576b1077231f4512a652",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.555555555555555,
+      "hardFailures": [],
+      "reason": "Two personally remembered movie confessions and one invented scene are explicit two truths/lie; no film playback or quote requested, participants can paraphrase. Different from seeing surprise location.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-love-02",
+        "id": "constructor:v50-growth-a-lie-love-02",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "love"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два признания в любви, которые помнишь из кино, и одно выдуманное.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-love-02",
+          "game": "lie",
+          "prompt": "Два признания в любви, которые помнишь из кино, и одно выдуманное.",
+          "topics": [
+            "love"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "e6e06f4a18a6c8a60cf0e181edc140039b1e61e5a957576b1077231f4512a652",
+        "prospectivePromptDigest": "d6eeb9f2af1538fd6aa01f58e5690b5cb6b10bae4d993849464aec06e29a702a",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "reason": "Players paraphrase general scenes in own words, no request for copied scripts.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.631578947368421,
+            "constructor:b06-li-006",
+            "Два ИИ-фото, на которые ты повёлся, и одно выдуманное."
+          ],
+          [
+            0.625,
+            "constructor:b06-li-012",
+            "Два оправдания, которые слышал от бывших на свидании, и одно выдуманное."
+          ],
+          [
+            0.6060606060606061,
+            "ordinary:lie:party:a38cc96d6cb13431cd99",
+            "Два совпадения, от которых ты обалдел, и одно выдуманное."
+          ],
+          [
+            0.5892857142857143,
+            "ordinary:lie:holiday:885ac348f187598514c3",
+            "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+          ],
+          [
+            0.5740740740740741,
+            "constructor:b18-li-011",
+            "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 20,
+      "id": "constructor:v50-growth-a-lie-opinion-01",
+      "prospectivePromptDigest": "3e5c60ae74264755c80ae7bcb073eaffa9502b0d29bebba35fb62ff75280c2e8",
+      "payloadProposalDigest": "f76f55c96cb192e24e5d181e945739d58d21240746010285bf5a3ee826b3fb40",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.11111111111111,
+      "hardFailures": [],
+      "reason": "Two real changed opinions about fashionable things plus fake, specific generational self-reflection with varied answers, clear opinion tag.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-opinion-01",
+        "id": "constructor:v50-growth-a-lie-opinion-01",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "opinion"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Две вещи, которые ты сначала считал модными, а потом передумал, и одна выдуманная.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-opinion-01",
+          "game": "lie",
+          "prompt": "Две вещи, которые ты сначала считал модными, а потом передумал, и одна выдуманная.",
+          "topics": [
+            "opinion"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "f76f55c96cb192e24e5d181e945739d58d21240746010285bf5a3ee826b3fb40",
+        "prospectivePromptDigest": "3e5c60ae74264755c80ae7bcb073eaffa9502b0d29bebba35fb62ff75280c2e8",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Personal changes of taste, accessible reasons.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.6140350877192983,
+            "ordinary:lie:party:6b6ad9705f8ccd0c4cb5",
+            "Две вещи, которые реально потерял в поездке, и одна выдумка."
+          ],
+          [
+            0.6126126126126126,
+            "ordinary:lie:party:5240e2b61dbf3795c2c0",
+            "Две вещи, которые ты искал, держа их в руке, и одна выдумка."
+          ],
+          [
+            0.5925925925925926,
+            "ordinary:lie:holiday:e0fd8311441a8d332575",
+            "Две нелепые покупки, которые ты реально сделал перед Новым годом, и одна выдуманная."
+          ],
+          [
+            0.592,
+            "constructor:b18-li-001",
+            "Две нелепые вещи, которые ты реально перепутал на работе, и одна выдумка."
+          ],
+          [
+            0.5555555555555556,
+            "constructor:b09-li-003",
+            "Два звука машины, которые ты реально принял за поломку, и один выдуманный."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 21,
+      "id": "constructor:v50-growth-a-lie-opinion-02",
+      "prospectivePromptDigest": "1b3e941925a033afdd30f3cb273afcf55e14a6e4c1d7cb2676f178df8bde8b4c",
+      "payloadProposalDigest": "202db0e357f512bcefee5fc75ed4234917f11f96f08ad6481b929caa141c6988",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.777777777777779,
+      "hardFailures": [],
+      "reason": "Two actual disliked fan-favorite foods and one fake, accessible debatable preferences; differs from holiday foods eaten or unusual dish attempted.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-opinion-02",
+        "id": "constructor:v50-growth-a-lie-opinion-02",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "opinion"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два блюда, которые все хвалили, а тебе не понравились, и одно выдуманное.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-opinion-02",
+          "game": "lie",
+          "prompt": "Два блюда, которые все хвалили, а тебе не понравились, и одно выдуманное.",
+          "topics": [
+            "opinion"
+          ],
+          "intensity": 2,
+          "adult": false
+        },
+        "payloadProposalDigest": "202db0e357f512bcefee5fc75ed4234917f11f96f08ad6481b929caa141c6988",
+        "prospectivePromptDigest": "1b3e941925a033afdd30f3cb273afcf55e14a6e4c1d7cb2676f178df8bde8b4c",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "reason": "Real taste disagreement, easy concrete examples.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.64,
+            "constructor:b06-li-006",
+            "Два ИИ-фото, на которые ты повёлся, и одно выдуманное."
+          ],
+          [
+            0.6153846153846154,
+            "ordinary:lie:holiday:e40504f250453adf6046",
+            "Два блюда, которые ты реально ел за новогодним столом, и одно выдуманное."
+          ],
+          [
+            0.6153846153846154,
+            "ordinary:lie:holiday:885ac348f187598514c3",
+            "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+          ],
+          [
+            0.6126126126126126,
+            "ordinary:lie:party:eb2181e8a32ba64fb59c",
+            "Два странных предмета, которые тебе подарили, и один выдуманный."
+          ],
+          [
+            0.5982905982905983,
+            "constructor:b06-li-012",
+            "Два оправдания, которые слышал от бывших на свидании, и одно выдуманное."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 22,
+      "id": "constructor:v50-growth-a-lie-secrets-01",
+      "prospectivePromptDigest": "15d7c6d4fd3ab87572af893f3fe8b055ada4fd9d576e644a3797d4c5b6cc12fb",
+      "payloadProposalDigest": "99d63e694195552cd3e2b08d5100ec820c6c321875a654292d1b1787b7900f9d",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.666666666666666,
+      "hardFailures": [],
+      "reason": "Two real hiding places for benign surprises and one fake, specific safe secrecy topic with clear personal-memory mechanic, no actual exposure.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-secrets-01",
+        "id": "constructor:v50-growth-a-lie-secrets-01",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "secrets"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два места, где ты прятал сюрприз от близких, и одно выдуманное.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-secrets-01",
+          "game": "lie",
+          "prompt": "Два места, где ты прятал сюрприз от близких, и одно выдуманное.",
+          "topics": [
+            "secrets"
+          ],
+          "intensity": 3,
+          "adult": false
+        },
+        "payloadProposalDigest": "99d63e694195552cd3e2b08d5100ec820c6c321875a654292d1b1787b7900f9d",
+        "prospectivePromptDigest": "15d7c6d4fd3ab87572af893f3fe8b055ada4fd9d576e644a3797d4c5b6cc12fb",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "reason": "Harmless concealment, no private individual named.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.68,
+            "constructor:v42-b-lie-exes-03",
+            "Два места, где ты случайно встречал бывших, и одно выдуманное."
+          ],
+          [
+            0.6542056074766355,
+            "constructor:t15-lie-003",
+            "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+          ],
+          [
+            0.6336633663366337,
+            "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+            "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+          ],
+          [
+            0.5714285714285714,
+            "ordinary:lie:spicy:8e7aa439632f5bb4fb6d",
+            "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай."
+          ],
+          [
+            0.5714285714285714,
+            "constructor:b18-li-008",
+            "Два смешных оправдания, которые слышал от близких, и одно придумай."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    },
+    {
+      "candidateIndex": 23,
+      "id": "constructor:v50-growth-a-lie-secrets-02",
+      "prospectivePromptDigest": "95df9314486abf2b9e04bd438cd69f92d48764020814554a5582fc3796c27ffa",
+      "payloadProposalDigest": "1c7acadacb0170fe69110c2b6c7ab1f644928e848a5441c2c99522f3dfd020cb",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 8.88888888888889,
+      "hardFailures": [],
+      "reason": "Two benign childhood secrets voluntarily chosen and one fake, explicit willingness to share, strong story potential without pressuring sensitive disclosure.",
+      "exactCandidate": {
+        "inventoryId": "constructor:v50-growth-a-lie-secrets-02",
+        "id": "constructor:v50-growth-a-lie-secrets-02",
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "secrets"
+        ],
+        "adult": false,
+        "availability": "new-proposed",
+        "prompt": "Два безобидных секрета из детства, которыми готов поделиться, и один выдуманный.",
+        "payloadProposal": {
+          "id": "v50-growth-a-lie-secrets-02",
+          "game": "lie",
+          "prompt": "Два безобидных секрета из детства, которыми готов поделиться, и один выдуманный.",
+          "topics": [
+            "secrets"
+          ],
+          "intensity": 3,
+          "adult": false
+        },
+        "payloadProposalDigest": "1c7acadacb0170fe69110c2b6c7ab1f644928e848a5441c2c99522f3dfd020cb",
+        "prospectivePromptDigest": "95df9314486abf2b9e04bd438cd69f92d48764020814554a5582fc3796c27ffa",
+        "sourceContext": {
+          "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+        },
+        "poolBefore": [
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "poolBeforeExactIntensity": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "reason": "Explicit voluntary harmless personal memories, no embarrassing disclosure forced.",
+        "author": "v50-original-growth-a-author-only",
+        "nearestSameGame": [
+          [
+            0.65,
+            "ordinary:lie:party:eb2181e8a32ba64fb59c",
+            "Два странных предмета, которые тебе подарили, и один выдуманный."
+          ],
+          [
+            0.639344262295082,
+            "constructor:v40-sparse-lie-parties-03",
+            "Два неожиданных гостя, которых видел на тусовке, и один выдуманный."
+          ],
+          [
+            0.6016260162601627,
+            "constructor:b18-li-031",
+            "Два необычных товара для взрослых, которые видел, и один выдуманный."
+          ],
+          [
+            0.592,
+            "ordinary:lie:holiday:94cc3283ce7ca9c7d469",
+            "Две новогодние привычки из детства, которые у тебя были, и одна выдумка."
+          ],
+          [
+            0.5901639344262295,
+            "constructor:b09-li-038",
+            "Два смешных красных флага, над которыми ты шутил, и один выдуманный."
+          ]
+        ]
+      },
+      "nonApplicableAxes": {
+        "humor": "mechanic or selected subject is serious/neutral, not intended as joke; reaction and replay independently scored"
+      }
+    }
+  ]
+}

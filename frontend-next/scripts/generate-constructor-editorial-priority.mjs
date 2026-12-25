@@ -694,6 +694,40 @@ for(const batch of jlLedger.batches){
 if(jlSeen.size!==jlBy.size)throw Error('JL missing exact approved repairs');
 for(const r of jlLedger.deferred)if(jlSeen.has(r.id))throw Error('JL deferred row mistakenly weighted');
 
+// V51 original growth A: exact independent approvals only, with prior held rerounds and untouched stable historical cards.
+const growth51Dir='docs/editorial-sources/iterations/v51-original-growth-a/';
+const growth51Ledger=load(growth51Dir+'ledger.json'),growth51By=new Map(growth51Ledger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(growth51Ledger.files)){load(growth51Dir+file);if(inputs[growth51Dir+file]!==hash)throw Error('Growth51 exact source mismatch '+file);}
+const growth51Seen=new Set(),growth51History=new Map();
+for(const batch of growth51Ledger.batches){
+ const raw=load(growth51Dir+batch.candidate),gate=load(growth51Dir+batch.gate),ar=load(growth51Dir+batch.accepted),candidates=Array.isArray(raw)?raw:raw.rows,accepted=Array.isArray(ar)?ar:ar.rows,cb=new Map(candidates.map(r=>[r.id,r])),gb=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cb.size!==batch.candidateCount||gate.rows.length!==batch.gateCount||gb.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[growth51Dir+batch.candidate]||(!Array.isArray(ar)&&(ar.candidateSHA256!==inputs[growth51Dir+batch.candidate]||ar.gateSHA256!==inputs[growth51Dir+batch.gate])))throw Error('Growth51 gate linkage '+batch.batch);
+ for(const g of gate.rows){
+  const c=cb.get(g.id);if(!c||digest(c.payloadProposal)!==c.payloadProposalDigest||g.payloadProposalDigest!==c.payloadProposalDigest||digest([c.prompt,c.payloadProposal,null,null])!==c.prospectivePromptDigest)throw Error('Growth51 author digest '+g.id);
+  if(g.exactCandidate){if(JSON.stringify(g.exactCandidate)!==JSON.stringify(c))throw Error('Growth51 exact first candidate '+g.id);}
+  else if(JSON.stringify(g.payloadProposal)!==JSON.stringify(c.payloadProposal))throw Error('Growth51 candidate payload '+g.id);
+  const old=growth51History.get(g.id);
+  if(old){if(old.decision==='pass'||batch.batch!=='reround'||c.priorHeldProposalDigest!==old.payloadProposalDigest)throw Error('Growth51 invalid reround '+g.id);}
+  else if(batch.batch==='reround')throw Error('Growth51 missing prior held '+g.id);
+  growth51History.set(g.id,g);
+ }
+ for(const [i,r] of accepted.entries()){
+  const c=cb.get(r.id),g=gb.get(r.id),l=growth51By.get(r.id);
+  if(!c||!g||!l||growth51Seen.has(r.id)||r.scope!=='constructor'||r.topics.length!==(r.adult?2:1)||r.topics.includes('adult')!==r.adult||g.hardFailures.length||l.batch!==batch.batch||l.acceptedIndex!==i||l.proposalDigest!==c.payloadProposalDigest)throw Error('Growth51 exact linkage '+r.id);
+  if(g.exactCandidate){if(JSON.stringify(r)!==JSON.stringify(g.exactCandidate))throw Error('Growth51 exact first accepted '+r.id);}
+  else if(JSON.stringify(g)!==JSON.stringify(r))throw Error('Growth51 exact accepted '+r.id);
+  const s=g.scores10,values=Object.values(s).filter(x=>x!==null),mean=g.mean??g.mean10;
+  if(Object.keys(s).length!==10||values.some(x=>!Number.isFinite(x)||x<8||x>10)||Math.abs(values.reduce((a,b)=>a+b,0)/values.length-mean)>.006||l.score!==mean||mean<8)throw Error('Growth51 invalid score '+r.id);
+  const {quality,...draft}=l.after,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5))),get=(a,b)=>s[a]??s[b];
+  const expected={interest:half((get('mechanicFit','mechanic')+get('replayDesire','replay'))/4),originality:half(s.originality/2),emotionalReaction:half(get('emotionalReaction','reaction')/2),relevance:half((get('categoryFit','category')+s.relevance)/4),naturalness:half(s.naturalness/2)};
+  if(JSON.stringify(draft)!==JSON.stringify(c.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Growth51 runtime payload '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after)||records.has(r.id))throw Error('Growth51 actual runtime mismatch '+r.id);
+  add(row,'pass',mean,[],g.independentReason??g.reason,growth51Dir+batch.gate,gate.rows.indexOf(g));growth51Seen.add(r.id);
+ }
+}
+if(growth51Seen.size!==growth51By.size||growth51Ledger.afterConstructor-growth51Ledger.beforeConstructor!==growth51Seen.size||growth51History.size!==48)throw Error('Growth51 exact count');
+for(const [id,g] of growth51History)if(!growth51Seen.has(id)&&(by.has(id)||growth51Ledger.held[id]!==g.payloadProposalDigest))throw Error('Growth51 held id integrated '+id);
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

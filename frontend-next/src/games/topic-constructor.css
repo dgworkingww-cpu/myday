@@ -8,3 +8,5 @@
 .tc .tc-jump{min-height:44px;font-size:12px;color:#ffdcba;background:#38202b;border-color:#ffc39c66}
 .tc .tc-consent-jump{background:#713543;border-color:#ffc19299}
 .tc [tabindex="-1"]:focus-visible{outline:2px solid #ffd1a5;outline-offset:3px;border-radius:4px}
+
+.tc-shortage{display:grid;gap:8px;min-width:0;padding:10px;border-radius:13px;border:1px solid #ffc08c55;background:#2c1a28}.tc-shortage>strong{font-size:14px;color:#ffe1bf}.tc .tc-recovery{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;padding:10px;min-height:44px;background:#4b2d35;border-color:#ffc18c55}.tc-recovery>span{min-width:0;overflow-wrap:anywhere}.tc-recovery>b{font-size:12px;color:#ffd2aa;white-space:nowrap}.tc-shortage>small{overflow-wrap:anywhere}

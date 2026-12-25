@@ -4,7 +4,7 @@
   "previousOverlayBase": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
   "currentCatalog": 52,
   "repairBasePatch": "0779bfc4c8bbb1356478652b1a3a063ec2615af889265ddbe354848fe9d6f5b7",
-  "actualInventoryDigest": "1cc2c69469ea9a5ca22064e9eed08ad9246ca870ba5cc619505e652aa8f72764",
+  "actualInventoryDigest": "ff1fc6195ae7f191375d0a85ae0d8289f77a6896520b943b5375ac3db198a1ee",
   "inputs": {
     "docs/tusnya-editorial-baseline-current128.json": "18410bc21b40f2b1de1099122f084c53bf99f42da082361cf34dd58762eaa01a",
     "docs/tusnya-editorial-baseline-v29-sample100.json": "8fbe8f1f7e154a76a9bced677edc68a2bc7b7a95feeaca636efdd6305d84031d",
@@ -348,10 +348,23 @@
     "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-candidate2.json": "9fa14d7d4a0782dcf85d5f4ab3d6624510ba8e66ae2d38fd5539adad53433a11",
     "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-independent-gate2.json": "cee8df0ce84f9b3b1c14ecf222a80bae13f7b9cb7b4222b020515a946aa1becb",
     "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-accepted-only.json": "a9b058ae61a69cad0f44dd4a2418b3024df2ad24429e9b489249372d78dbb9ad",
-    "docs/editorial-sources/iterations/v49-jl-accepted-only/previous-priority-proof.json": "84c7804964a06ac24adb0dbb371fa87dca37049e9012355fd660aebbfb29ebb1"
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/previous-priority-proof.json": "84c7804964a06ac24adb0dbb371fa87dca37049e9012355fd660aebbfb29ebb1",
+    "docs/editorial-sources/iterations/v51-original-growth-a/ledger.json": "7d010585dd181fb5039fb46445c6626470802786407d4be9f8daabe888626676",
+    "docs/editorial-sources/iterations/v51-original-growth-a/candidate-first.json": "9ba3027bae893fab3be2a0383779efbbfcb9ec8bdb195beb9fd588062e8d892f",
+    "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json": "e5127be0aa47fed9c89e20c80261b83388aaa0e7b666e3894cc08e5846a39791",
+    "docs/editorial-sources/iterations/v51-original-growth-a/accepted-first.json": "a62ba88034ac84696ab3081997857445e75ac1ae6050ae37b21836d82a339e3a",
+    "docs/editorial-sources/iterations/v51-original-growth-a/candidate-second.json": "9ba3027bae893fab3be2a0383779efbbfcb9ec8bdb195beb9fd588062e8d892f",
+    "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json": "6bd4de6340986ec2ce18890fb768544ffa1a6d2d7c0b85da89b9e8693a4ec6ea",
+    "docs/editorial-sources/iterations/v51-original-growth-a/accepted-second.json": "4eae7d43b522ef475bbc6c3f83a1849a7ca203cd6367b19d1aa64268e5974d85",
+    "docs/editorial-sources/iterations/v51-original-growth-a/candidate-reround.json": "c1eb1a10ec1da1eb373278ecadf1ce74ed3f7dfbea152fbdbc65a747bebd732c",
+    "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json": "4f29d4a77f7a917928fc2e7c041da35b22a5528a8538fccaeeb43205e22f0a12",
+    "docs/editorial-sources/iterations/v51-original-growth-a/accepted-reround.json": "b45a3dbf4c430f145e5b118dc2e92d495a09be547f061ddcc57a3e193ce5e1cb",
+    "docs/editorial-sources/iterations/v51-original-growth-a/prior-author-held.json": "bb771fbd9f98926a782157b1a99b3d21abe3e1349aee77f46241e10d17c2494c",
+    "docs/editorial-sources/iterations/v51-original-growth-a/pools-before-and-prospective.json": "97ce48202b1993c266f4a918fa1ff8e63ba420674a6ab1c7ed4d140f77610a47",
+    "docs/editorial-sources/iterations/v51-original-growth-a/previous-priority-proof.json": "8468f09a51dc45d80d1f55698eccfceaa1ed455fd2c3a7732a00e441c16a0844"
   },
   "totals": {
-    "pass": 1091,
+    "pass": 1133,
     "revise": 69,
     "hardStop": 45,
     "unreviewed": 2254
@@ -369,7 +382,7 @@
     "unreviewedOrStale": 1,
     "conflict": "most restrictive exact independent record wins; duplicate mirrors do not multiply weight"
   },
-  "generatedSHA256": "0b9b9aef1111dcc9b36e6e8ee3d1a1d517230fad1aeb6b8e009d5be2bb3ab7f8",
+  "generatedSHA256": "7de1a8dd1664c643edd4e51af000b7826d9ea0cc4b662701e26ae35bd7e60199",
   "records": [
     {
       "id": "constructor:b02-al-003",
@@ -27641,6 +27654,896 @@
           "score": 8.9,
           "hardFailures": [],
           "reason": "Коротко узнаваемая табличка гостиничного номера, выдуманное тайное свидание прямо задаёт adultCheating. «Не беспокоить», «табличка» или устное близкое обозначение понятно судье; нет ответа дословно."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-chats-02",
+      "promptDigest": "6a069be51576f9338db14d8911ee99da7dd205343fa95dac5d2e5cdcb5bd8bd5",
+      "payloadDigest": "2e15ebf6790232dd68c430c0fa9118e754bc0c84bc74695c199942fde6664e66",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "chats"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Автозамена, которая выставила тебя идиотом перед собеседником, — узнаваемый современный чат-кринж. Можно объяснить через автоматическую подмену и стыд за сообщение, обходя запреты; прилагательное имеет ясную комическую функцию. Не дубликат существующих голосовых/чат-подкастов."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-jealousy-01",
+      "promptDigest": "56ea9051f62493053701b4d4c43d1588a41a641ccbc7a152ac72db196d180960",
+      "payloadDigest": "bac57e87c076eb71a82a4e7349d12d67eb039106aede6e38f08351bf3e30d4aa",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "jealousy"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 8.444444444444445,
+          "hardFailures": [],
+          "reason": "Recognizable romantic rival with direct jealousy category and usable restrictions; can explain through love triangle or someone competing for the same crush without forbidden terms. Distinct from suspicion of infidelity."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-jealousy-02",
+      "promptDigest": "4085d74856127e60b77781ab8e80172d1310798f6a75fc499f43aa6beb0fdebc",
+      "payloadDigest": "b9e5c25483e963120ed5939fc451f8e940509884c15cdfbfa85db3322883f543",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "jealousy"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 8.666666666666666,
+          "hardFailures": [],
+          "reason": "Specific romantic mistrust with clear taboo and understandable indirect examples, different from rival identity. Safe non-graphic jealousy topic, no personal interrogation demanded."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-reputation-01",
+      "promptDigest": "c88a25468ba6cf5be646eaa8ce118c52c32ca6ffecc576501ca317062d73d775",
+      "payloadDigest": "60aad7d12f3e207c6d418293b4276e8b1507d387c81761c8897166bd3c5e1b2b",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "reputation"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Публичная попытка спасти репутацию через ролик с извинением — знакомый сетевой жанр. Запреты заставляют искать смешные обходы «сел и пообещал стать другим человеком». Не требуется знать реального блогера и его скандал, не заявление о тренде."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-alias-reputation-02",
+      "promptDigest": "76ba83430efa39693b9fe8fed45d2da4785b7344861d5cc8283f926f6d667a43",
+      "payloadDigest": "3c557265b15d26979775193e4da0c5cfa2f3c258c05fc160e77412758e139a46",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "reputation"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 8.666666666666666,
+          "hardFailures": [],
+          "reason": "Embarrassing rumor is a distinct concrete social phenomenon; taboo terms block shortcuts and prompt examples of how rumors spread without requiring real names."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-court-newyear-01",
+      "promptDigest": "98aceb17dcdb7c092c11da956332db03838f9bfe1248de4072f457097936cee6",
+      "payloadDigest": "6275668ac80380b0b991fa413a6e62e2c6204bfe43fe69e6a3abef9037eaf49d",
+      "game": "court",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 9,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Новый взрослый праздничный суд: ведущий подстроил неравные условия игры и сам рисковал лишь шапкой. Ясный спор о честности и границах, не повтор ёлочной декорации со счётом. Только вымышленное обвинение, никого реально раздевать не требуется; 18+ и свободный пропуск."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-court-newyear-02",
+      "promptDigest": "304a1230c6f664d450e4b98b54de8fa6dc0296760aeed7dd21ca6a513abdde0e",
+      "payloadDigest": "15fba49cc5882d8869dca36e36eb52521eeff19702feca8c48c5347975f556f2",
+      "game": "court",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 15,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Подсудимый выдал лишнее взрослое шоу за обычный номер Деда Мороза. Однозначный праздничный обвинительный сюжет и границы согласия зрителей можно обсудить. Фикция, игроки ничего не раздевают/не выполняют. Не повторяет другие роли Санты из Identity."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-flirting-01",
+      "promptDigest": "7528372762fe04ee54f325e9f39ed318e93874eb404be22efbe234dc175517b3",
+      "payloadDigest": "923572dbdd5007e95f7c7cfc88dae0fb160a884ed100f7ecefd6ce48c5daa214",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "flirting"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Три простых визуальных жеста легко назвать за пять секунд: подмигивание, улыбка, взгляд. Слова не нужны, тема флирта однозначна, не подменяет интимностью. Комедия в поспешных вариантах."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-flirting-02",
+      "promptDigest": "820fd364d2052cf1d99bc55fbdf3e9ca4ce5a4d822f28b58b84b3b2bfb74fc24",
+      "payloadDigest": "bcecc206569434f6aeb06d1e0b57a26ed276769350a6eb9214af5d25f9f167ea",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "flirting"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Новая ситуационная рамка для коротких фраз знакомства; можно назвать очень короткие реплики, не сочиняя истории. Это игровой воображаемый ответ, не рекомендация отвлекаться за рулём. Отличается от подката в автобусе другого режима."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-redflags-01",
+      "promptDigest": "43245ddfa04b3d97fcd77a4fd6c40ec1eb0726de82b00b8b0f6ff4c8a4b13db1",
+      "payloadDigest": "6b71d90a9e578f8455a51a445ae0d95b7c93179a986f7b22f6ca0cd876a6d732",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "redFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Красный флаг с узнаваемыми оправданиями («это шутка», «я просто прямой»). Могут отвечать быстро короткими репликами, затем обсуждать, почему это отговорка. Не требует изображать хамство кому-либо."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-redflags-02",
+      "promptDigest": "1d0d75a33ce8d4cc44f0f70d264c3c977224c0f492c4cbb564743d58a378230e",
+      "payloadDigest": "dd9374130105a410ead676a29b4970c4325ebd0a1698552538330851cbd11419",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "redFlags"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Три короткие цитаты контролирующего партнёра, очевидный красный флаг. Это быстрые узнаваемые оправдания («выбирай», «мне не нравятся твои друзья»), не требование их реально применять. Отличается от принятого оправдания хамства на свидании: здесь конкретный запрет общения."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-reputation-01",
+      "promptDigest": "df12b05a782dec700205c19038cd0644df9d31aa006a5c8c93351d5e41c9b026",
+      "payloadDigest": "4f329e26bc4fcbd058c32399c66de7f347c8e9c8310dfe660ac58ad7bbccc820",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "reputation"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Самопрезентация/репутация понятна: «ненавижу людей», «опаздываю каждый день» и т.д. Простые короткие абсурдные фразы; уместная тусовочная импровизация, не учебник."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-reputation-02",
+      "promptDigest": "cb2faa10c73fb5c403e24f68fc46cb4c9f5f1128e26073984d040ff0d1324ce1",
+      "payloadDigest": "681c709b49f8139474e61647399cc68de17d21b0e4034218b6b496eb4bf4b95a",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "reputation"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Комичная потеря репутации через прозвище, реальных людей называть не требуется. Три коротких прозвища легко придумать. B17-fi-011 про конкретного лежащего друга, здесь другая общая причина смены ника."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-secretcrush-01",
+      "promptDigest": "da0e27114cb52306084df861b96c7df12607eea7f6dc9e845adf83bb062d4fd7",
+      "payloadDigest": "93504417b9f6e366b5ca398f5447afc7338878eb6046e1e5be07359866017bae",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "secretCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Теперь именно скрытая влюблённость и разоблачающие детали, легко назвать взгляды, краснеть, случайно лайкать. Не повторяет принятую отмазку при просмотре профиля: там уже застали, здесь разнообразные признаки до этого."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-five-secretcrush-02",
+      "promptDigest": "db9d45215cb4852c5c64adc96cca8062ad65b94d44a04fbb79fc26b03d78d827",
+      "payloadDigest": "4ac7f2f8e60d500c5ab934473eeca4fb166365fff0b1b68e184ff4bf464a307b",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "secretCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Узнаваемая неловкость скрытого интереса: застигли за изучением профиля. Три однофразовые отмазки типа «случайно» легко назвать, не раскрывая чужих данных. Не b02-fi-001 о поводах написать, здесь другие действие и шутка."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-exes-01",
+      "promptDigest": "0fc8b0a0cefbe86c5ba0b80dcdb7a8b0e43fe0cd23e78cb8a17a4882dec2f79a",
+      "payloadDigest": "be5bfede4e2b5cee46bf8e6782a7abc4b948935cd20f1a641ff1dd814d82190e",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "exes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 8.444444444444445,
+          "hardFailures": [],
+          "reason": "Photo vs gift from former partner share post-relationship sentiment and plausible questioning but distinct physical artifact classes, no sensitive disclosure; no existing same pair."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-exes-02",
+      "promptDigest": "37f0b155eab663fa465f7a8f0a1fff4f54c1b6417ca969065eefacf0f953d857",
+      "payloadDigest": "4d592190d7d4ad41fae94b8b4f969f4c0c71a775c021621d5ffe5968c13242c2",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "exes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 7,
+          "decision": "pass",
+          "score": 9.11111111111111,
+          "hardFailures": [],
+          "reason": "Blocking versus unfollowing an ex are materially distinct platform actions with similar emotional consequences, readily bluffable. Contemporary, clear ex theme and no request to actually contact anyone."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-friendship-01",
+      "promptDigest": "b5c56a1eebd6ab753d2e03fc0b5c451f79247f825c3792610c75a08cdbd63021",
+      "payloadDigest": "117e84283873e21ca733992a5430d2449f8a29959cbe7737005c2c152d471ad4",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 8,
+          "decision": "pass",
+          "score": 8.555555555555555,
+          "hardFailures": [],
+          "reason": "Childhood friend and work friend offer overlapping shared interests but different origins, accessible level1 deduction without assuming private data."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-friendship-02",
+      "promptDigest": "74e0e0dc411cdcf0375f6cdaf7a421d168e3f7d8d36b709e768b92366f431674",
+      "payloadDigest": "d2213da4c13d3095f2fcc605359e0d3e77d7c875f874b9ada9eea057d75e32b0",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "friendship"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 9,
+          "decision": "pass",
+          "score": 8.555555555555555,
+          "hardFailures": [],
+          "reason": "Loan versus gift to friend both involve giving an item but distinct return expectation, natural fair bluff and discussion. Russian dative phrase makes lend interpretation clear."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-opinion-01",
+      "promptDigest": "a8cddd08ab1939d3964e4be157a6eba004563911623f4fafb702136bbb45d334",
+      "payloadDigest": "2da2e34a0f0b1714f775accdfd8fadf57b0e528ad5b6f4de60cca7e93a3b3118",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "opinion"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 8.6,
+          "hardFailures": [],
+          "reason": "Оба варианта — выражение негативного мнения о поступке. Можно подсказать недовольство, адресность, реакцию; различается публичность и персональный характер, не два случайных несвязанных термина. Не смешивается с принятой парой критиков кино/музыки."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-imposter-opinion-02",
+      "promptDigest": "875e149a587a1ed05cec69fd69b11785f26da06b705122e458679bbd40589bf4",
+      "payloadDigest": "b075401f2815535dcaa18210b8c2975a5ebc4f9adff96198f2c7ac1432df55f3",
+      "game": "imposter",
+      "adult": false,
+      "topics": [
+        "opinion"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 11,
+          "decision": "pass",
+          "score": 8.444444444444445,
+          "hardFailures": [],
+          "reason": "Film versus music critic, shared role with distinguishable subject and plausible general questions, opinion theme, no factual expertise required."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-chats-01",
+      "promptDigest": "203e45bf350e1d9928801d15d7902d82a59a22c2c568e21899e913b564aa0427",
+      "payloadDigest": "8b71265b78f5771e1b676911a1e8ee79feaf67c223d74801e90f47fc695350d6",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "chats"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 16,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Two real reasons for leaving group chat plus an invented one, natural personal memories and no specific group/name required; distinct from relationship reasons."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-chats-02",
+      "promptDigest": "d9b66001df7951f6a8b53462999871784816ca113b08f392593e61869fc74db8",
+      "payloadDigest": "5cead86df2d81e3671fe331ba422ce7eb62c72b681f3ca8054270aa33bc39169",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "chats"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 17,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Explicit two real wrong-sticker incidents and one fake, recognizable comic chat ambiguity, distinct from other wrong-message mechanics; no actual sticker needed."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-love-01",
+      "promptDigest": "0cf0612078bd660f23515da8589045bac0bcc3765ef5905c12ab8c83e0ce409e",
+      "payloadDigest": "612dcbda35731d4e20aad7739e05ffef7d4c8877aded2f8bd036f45bcd776a18",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "love"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 4,
+          "decision": "pass",
+          "score": 8.8,
+          "hardFailures": [],
+          "reason": "Отличие от карточек о неудачных свиданиях: не само свидание и не отмазка, а конкретный романтический сюрприз, который сорвался. Можно пересказать чужие реально известные истории без имён; два факта и выдумка, добровольный проход."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-love-02",
+      "promptDigest": "838d37b4a8bcf9a33f0d8d3a6d83b64ab9fd97e56a02deb01db3266c75ec2a2d",
+      "payloadDigest": "e96c5286d3a266583607fc1b62238ad863489523ffbe365a151c7d698fae3a4f",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "love"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 19,
+          "decision": "pass",
+          "score": 8.555555555555555,
+          "hardFailures": [],
+          "reason": "Two personally remembered movie confessions and one invented scene are explicit two truths/lie; no film playback or quote requested, participants can paraphrase. Different from seeing surprise location."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-opinion-01",
+      "promptDigest": "2febbd837a394a6833f7587b2c8ca0a8fd9c0017dc44ed9975f1a47d71e14c4b",
+      "payloadDigest": "ad756b21fd11cea1ecce28dd12b2d6d2f03670b480238cfd476d8f3ef081ff39",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "opinion"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 20,
+          "decision": "pass",
+          "score": 9.11111111111111,
+          "hardFailures": [],
+          "reason": "Two real changed opinions about fashionable things plus fake, specific generational self-reflection with varied answers, clear opinion tag."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-opinion-02",
+      "promptDigest": "8771721cca7f48ef2bddc207289c19c012632c3e0df8615116c943d8e3769e5b",
+      "payloadDigest": "5ac425ce781bd555cdeee8cb816775894d9a8f7163a1404c6f8249a905921cfa",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "opinion"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 21,
+          "decision": "pass",
+          "score": 8.777777777777779,
+          "hardFailures": [],
+          "reason": "Two actual disliked fan-favorite foods and one fake, accessible debatable preferences; differs from holiday foods eaten or unusual dish attempted."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-secrets-01",
+      "promptDigest": "c6d55d08a8fd200912f7fd81fde7d5c313c959fb66139cb6fe0650fabeb0cad3",
+      "payloadDigest": "75afc07fff20e64432bafb7e43a7a76cba639dfc5162abaad367b9bfcda349be",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "secrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 22,
+          "decision": "pass",
+          "score": 8.666666666666666,
+          "hardFailures": [],
+          "reason": "Two real hiding places for benign surprises and one fake, specific safe secrecy topic with clear personal-memory mechanic, no actual exposure."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-lie-secrets-02",
+      "promptDigest": "5fe5a5a8ff8e5e947762182e34baf84babb042172dfc9ebfa26f86e05ae7585d",
+      "payloadDigest": "8d0d677932003384bc764765003b6cbf6b466297ba1e5d870174fb147b09d45e",
+      "game": "lie",
+      "adult": false,
+      "topics": [
+        "secrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 23,
+          "decision": "pass",
+          "score": 8.88888888888889,
+          "hardFailures": [],
+          "reason": "Two benign childhood secrets voluntarily chosen and one fake, explicit willingness to share, strong story potential without pressuring sensitive disclosure."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-cheating-02",
+      "promptDigest": "bfad0cba58c0a1bf68143f3f88ebc9af602920bb4933bcf8fcabf9b32f32be05",
+      "payloadDigest": "95ad320c651c3d53e372833aef82f6e2cd115ee27d306d4ddb64f665c458385e",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "cheating"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 21,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Ясный конфликт о границах измены без графических деталей. Поцелуй на вечеринке и отсутствие договорённости дают реальное пространство для дискуссии, в отличие от Sync «что выяснить после признания». Серьёзный режим; интерес/ирония в разногласиях, не намеренная жестокая шутка."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-family-01",
+      "promptDigest": "04ea5de63d6ea1d1a6fcdc72a441ba35f2fe48f2ab0bc8bee89701e70d067092",
+      "payloadDigest": "e87786806d88bd3dc91b5cb1a232215773149f14330e95cbdfa4b4efffe2bbd3",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 22,
+          "decision": "pass",
+          "score": 8.89,
+          "hardFailures": [],
+          "reason": "Тёплый семейный триггер: конкретная вещь бабушки, которую сохранили до взрослого возраста. Естественная шкала трогательности, отличная от взрослой/чёрной категории. Юмор намеренно неприменим: вопрос создан на нежность и ностальгию, не на шутку."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-family-02",
+      "promptDigest": "5b05479b93ac8fdd94064dd701e19ff72425f680fd7e6fa78f9c35a62ad2d889",
+      "payloadDigest": "3047eda01b92b5b19459bf2bec5eb94ae9cbc4309e727584eb299a89b88dfb7b",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "family"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 23,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Узнаваемая домашняя шутка: кот слушается голоса мамы лучше членов семьи. Однозначная шкала смешного, можно обсуждать питомцев/реакции, никого конкретного не заставляет раскрывать данные. Самостоятельная бытовая ситуация."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-newyear-01",
+      "promptDigest": "f88a6c16fce35d3f16c15710115f4b4451edba1ae3605bdc78a2fc366ba04752",
+      "payloadDigest": "cdad8c00cc311487f7c9c66eba84eb7b82e467628da1dff9b7a5cd0370787dea",
+      "game": "ranking",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 18,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Тайный Санта и неожиданная подпись «от коллег» усиливают неловкость даже для взрослой компании. Приватные сведения не требуются, одна однозначная шкала. Это не старые «секс-игрушка вместо сувенира» из Story: реакция на анонимный подаркок и коллеги — иной конфликт."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-ranking-newyear-02",
+      "promptDigest": "6fc8ed660ba1821c21597931c065c41e2ae2a8ea3ec49a3a2fb98b054e604e5b",
+      "payloadDigest": "dae2a20310defd503b6da9b4f8be0eca61e6daa251f28614f71b6478ce96e556",
+      "game": "ranking",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 11,
+          "decision": "pass",
+          "score": 9.7,
+          "hardFailures": [],
+          "reason": "Гипотетический приватный нюдс, неожиданно оказавшийся перед компанией ровно под куранты, явно соответствует взрослой неловкости и Новому году. Это не просто старая фотография на экране (t15-ranking-003): приватная интимная экспозиция меняет уровень и причину неловкости. Не просит реальных фото, не подаёт нарушение приватности как действие; можно пропустить."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-story-newyear-01",
+      "promptDigest": "7cc4627d97b33da92fcab27094c02dc2c0c270e3c0d730167fc3293fdbb3de78",
+      "payloadDigest": "6b8bb9426e84e72bb640c5cda01bd9e705d3ea03d2ffc356159ae075cd1c6f84",
+      "game": "story",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-second.json",
+          "index": 16,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Один яркий неловкий взрослый предмет в праздничной шапке; короткая реплика героя даёт разные смешные продолжения. Ничего показывать или делать с предметом не надо, вымышленная сцена, не заявление о реальном человеке."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-story-newyear-02",
+      "promptDigest": "b05564f918e6b575425bd9238a36456aabb78cc72296a5450d1d612c77ac9afe",
+      "payloadDigest": "b47f8503f7344e2b085d64e341f0be5c88ef5cf653f2f7f70794c398cd4576f6",
+      "game": "story",
+      "adult": true,
+      "topics": [
+        "adult",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 10,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "«Шуточный» прямо снимает претензию на обязанность/оплату секса; реплика о чеке задаёт смешную новую ситуацию. Один короткий вымышленный сюжет для продолжения, не просьба разыграть интимный акт. Не обычная история про ошибочный электронный чек любовника."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-cheating-01",
+      "promptDigest": "5b8bccbb291405b5ecea1323917b6b082b655435ee5ac26b30682cb462a14ead",
+      "payloadDigest": "fe524d696ff8468b2ccf34235b9bf1a8f8035ad6953e866c806c3ea10ee41b54",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "cheating"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 12,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Three different priorities after infidelity confession (timing, future intention, third-party awareness), no obvious correct choice, real discussion and matching, no forced personal details."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-cheating-02",
+      "promptDigest": "9ae60742bebe46063ec3242f688332476c3649e495d6d4eb81c8a846ac57754f",
+      "payloadDigest": "87c8b423d8c9f2731c4b3b10087bcd504a4e5021ed8d67cfe88599b16eec9f3d",
+      "game": "sync",
+      "adult": false,
+      "topics": [
+        "cheating"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 13,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Immediate support, solitude and conversation are distinct choices after discovery via social story, plausible disagreement and empathetic ethical context; nonadult intensity appropriate."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-ethics-01",
+      "promptDigest": "4d283f43db15657422e0574a078801b4911cd49053e32211359203f8ffde750f",
+      "payloadDigest": "de53759f8c919a0a6bacb9f6a92597f0d8d8793a5813aeb067000711db395169",
+      "game": "sync",
+      "adult": true,
+      "topics": [
+        "adult",
+        "ethics"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 14,
+          "decision": "pass",
+          "score": 8.88888888888889,
+          "hardFailures": [],
+          "reason": "Adult opt-in ethics dilemma about misrepresentation of experience; honesty, personal boundaries and fear of judgment are distinguishable angles for first conversation. No graphic content or forced disclosure."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-sync-ethics-02",
+      "promptDigest": "555d760d19363d351b5f8330147535c988b520883c791d017f675f4e7baa4307",
+      "payloadDigest": "1eed50e0099dd97b1a252212d6d3a88a45d23a6f21890a0ac899deceeda0ff0e",
+      "game": "sync",
+      "adult": true,
+      "topics": [
+        "adult",
+        "ethics"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-first.json",
+          "index": 15,
+          "decision": "pass",
+          "score": 9.11111111111111,
+          "hardFailures": [],
+          "reason": "Fictional ethical issue with nonconsensual sharing; three different protective actions, no actual images, disclosure or encouragement. Adult opt-in age and serious ethical tone, strong matching debate."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-wrong-parents-01",
+      "promptDigest": "6ee9634901ea3e5a7329f8a529ca1180bad91eda15b001e6d1013983c7d8c3b1",
+      "payloadDigest": "88cf3824ab2599d7cfbc2fc3bb7f26a46fc20eb57473149f019ff54c7a634f89",
+      "game": "wrong",
+      "adult": false,
+      "topics": [
+        "parents"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 7,
+          "decision": "pass",
+          "score": 9.5,
+          "hardFailures": [],
+          "reason": "Узнаваемая домашняя сценка с диваном, криком и пропавшим пультом. Ответ выскакивает мгновенно, что нужно именно Wrong, а игроку надо сказать что-то другое. Не существующий семейный вопрос про родство; обе естественные формы ответа указаны."
+        }
+      ]
+    },
+    {
+      "id": "constructor:v50-growth-a-wrong-socialmedia-01",
+      "promptDigest": "e3f1b16f1aa0e1204b72f65b5e4e83b799a9d0c4f39cb0d1076944df5fd1cd37",
+      "payloadDigest": "24cf6d190a49c3fd79025d7ceacf069148a622a3e2348ca40e315a2788bbd6ab",
+      "game": "wrong",
+      "adult": false,
+      "topics": [
+        "socialMedia"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v51-original-growth-a/independent-gate-reround.json",
+          "index": 8,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Короткий позорный танец в исчезающем формате — живой контекст вместо определения поста. Сторис/история однозначны для обычного 24-часового формата; знакомый быстрый рефлекс и комический повод ответить не так. Не утверждает текущие метрики приложения."
         }
       ]
     }
