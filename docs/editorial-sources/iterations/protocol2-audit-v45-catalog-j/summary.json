@@ -1,0 +1,117 @@
+{
+  "base": "V44 frozen actual catalog49 6295 selectors",
+  "catalog": 49,
+  "sampleSha256": "e1c4906b22e4a6c6581cc9eec90ac01857d08a020bc79047f3ed946e45d68412",
+  "ledgerSha256": "3c7940fcefce7827b55a9e83b1b9b5f76784aa4985fdcfc907462225aec4586c",
+  "counts": {
+    "pass": 89,
+    "revise": 61
+  },
+  "byGame": {
+    "alias": {
+      "pass": 2,
+      "revise": 5
+    },
+    "auction": {
+      "pass": 5,
+      "revise": 2
+    },
+    "caption": {
+      "pass": 5,
+      "revise": 2
+    },
+    "charades": {
+      "revise": 6,
+      "pass": 2
+    },
+    "court": {
+      "revise": 3,
+      "pass": 4
+    },
+    "dare": {
+      "pass": 3,
+      "revise": 4
+    },
+    "five": {
+      "pass": 5,
+      "revise": 2
+    },
+    "flag": {
+      "pass": 6,
+      "revise": 1
+    },
+    "identity": {
+      "revise": 4,
+      "pass": 3
+    },
+    "imposter": {
+      "pass": 3,
+      "revise": 4
+    },
+    "lie": {
+      "pass": 6,
+      "revise": 1
+    },
+    "never": {
+      "pass": 4,
+      "revise": 3
+    },
+    "phone": {
+      "pass": 5,
+      "revise": 2
+    },
+    "ranking": {
+      "revise": 3,
+      "pass": 4
+    },
+    "spy": {
+      "pass": 5,
+      "revise": 2
+    },
+    "story": {
+      "pass": 5,
+      "revise": 2
+    },
+    "svoyak": {
+      "pass": 3,
+      "revise": 5
+    },
+    "sync": {
+      "pass": 5,
+      "revise": 2
+    },
+    "truth": {
+      "pass": 7
+    },
+    "who": {
+      "revise": 2,
+      "pass": 6
+    },
+    "wrong": {
+      "revise": 6,
+      "pass": 1
+    }
+  },
+  "adult": {
+    "revise": 22,
+    "pass": 16
+  },
+  "hardStops": {
+    "age-mismatch": 19,
+    "theme-mismatch": 6,
+    "unfair-mime": 3,
+    "semantic-duplicate": 1,
+    "unfair-pair": 1,
+    "unplayable-drawing": 1,
+    "unfair-clue": 1,
+    "answer-leak": 2
+  },
+  "mediaDistinct": 11,
+  "visualDecodedInspected": 10,
+  "audioNotPlayed": 1,
+  "factSourcesChecked": 8,
+  "trendSourceRows": 13,
+  "strictGate": "All 10 manually independently considered dimensions each >=8, mean >=8, no hard stop. Decisions not real human playtesting.",
+  "selection": "Prior A–I IDs, digests and stable quiz slots excluded; all exact active previously unreviewed 150; 21 mechanics; adult/safe party and low-tier mix, not uniform random.",
+  "limits": "Source text verified, no external protected music/footage downloaded or played. 7 actual creative photo cards not claims of memes, 3 silent local video assets, one genuine nonmusic source metadata only. Older visual sourcing may overlap personal involvement, so not an independent initial licensing certification; new review limited to exact runtime question/visual match. No runtime edits/deploy."
+}
