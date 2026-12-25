@@ -26,7 +26,7 @@ export function writeHubCache(key:string,code:string){try{if(code)localStorage.s
 export function acceptHubRoom(previous:HubView|null,next:HubView,expected?:string){if(expected&&next.code!==expected||previous&&previous.code===next.code&&previous.rev>next.rev)return previous;return next;}
 export const requestHub:HubTransport=async(action,data,signal)=>{
  const config=window.MYDAY_CONFIG;if(!config?.supabaseUrl||!config.supabaseAnonKey)throw Error("Сервер лобби пока недоступен.");
- const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,captionRevision:8,phoneProtocol:1,lieProtocol:1,partyBankRevision:26,svoyakCatalog:53}),signal,cache:"no-store"});
+ const res=await fetch(config.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/tusnya-hub",{method:"POST",headers:{apikey:config.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({action,...data,initData:getTelegramInitData(),adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,captionRevision:8,phoneProtocol:1,lieProtocol:1,partyBankRevision:26,svoyakCatalog:53,mediaSyncProtocol:1}),signal,cache:"no-store"});
  const reply=await res.json().catch(()=>({})) as HubReply;
  if(!res.ok&&!reply.error)reply.error="Не удалось связаться с лобби.";
  if(!reply.room&&!reply.left&&!reply.error)throw Error("Сервер не ответил.");return reply;

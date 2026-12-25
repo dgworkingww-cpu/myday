@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality52";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=media53";
 export const TUSNYA_NEWS = {
- version: "Новые карточки · 52",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/0e7a98e8228d2e68ee369b6713885a5d0986f38c/frontend-next/public/tusnya/news/quality-v52.jpg",
- caption: "🔥 ТУСНЯ 52 — ЕЩЁ БОЛЬШЕ НЕОЖИДАННОСТЕЙ\n\n• 43 новые карточки в разных играх, прошедшие отдельную редакторскую проверку.\n• Ещё 14 вопросов переработаны: короче, точнее и ближе к правилам игры.\n• 23 небольшие тематические подборки пополнены без подмешивания чужих тем.\n• В Свояке уточнена автомобильная подсказка; в «Две правды, одна ложь» обновлены задания. Старые онлайн-комнаты совместимы.\n\nСобирай компанию!"
+ version: "Честный отсчёт · 53",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/d5edd74c958d6146e1e4af069989a302d1585a1d/frontend-next/public/tusnya/news/media-v53.jpg",
+ caption: "🔥 ТУСНЯ 53 — ЧЕСТНЫЙ ОТСЧЁТ\n\n• В новых совместимых онлайн-комнатах Свояка отсчёт для поддерживаемых фото, видео и звуков начинается после готовности всех участников.\n• Если картинка или ролик не загрузились, их можно загрузить повторно; пропуск вопроса не отнимает очки.\n• Пока ведущий озвучивает вопрос, кнопка старта скрыта. Если озвучка не сработала, ведущему предложено прочитать вопрос вслух.\n• Старые комнаты работают по прежним правилам. Финал и некоторые старые медиа пока не затронуты.\n\nТеперь даже медленный интернет не должен портить раунд."
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

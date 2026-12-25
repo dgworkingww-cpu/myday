@@ -12,7 +12,7 @@ const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{statu
 const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
 function code(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join("");}
-const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip"]);
+const allowed=new Set(["create","join","state","start","pick","buzz","answer","next","wager","final","close","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip","media-ready"]);
 const clean=(input:unknown)=>typeof input==="string"?input.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,22):"";
 async function body(req:Request){
  const limit=16000;
@@ -108,6 +108,7 @@ Deno.serve(async(req)=>{
     const deck=seed!==undefined?arenaDeck(seed,0,rules as ArenaRules):rules?deckFor(rules):DECK;
     const c=code(),state=create(actor,name,max,rules?.bonus===false?-1:crypto.getRandomValues(new Uint8Array(1))[0]%(deck.rounds.length*4),rules,seed);
     if(tusnya)state.app="tusnya";
+    if(tusnya&&arena&&data.mediaSyncProtocol===1&&data.editorialRevision===53)state.mediaSync=1;
     const r=await dbCall(db,"POST",{code:c,state});
     if(r.status===409)continue;
     if(!r.ok)throw Error("create:"+r.status);
@@ -120,6 +121,8 @@ Deno.serve(async(req)=>{
   const a:Action={type:action,name:clean(data.name)||"Игрок"};
   for(const f of ["cell","window","choice","amount","round","target"] as const)if(typeof data[f]==="number"&&Number.isInteger(data[f]))a[f]=data[f];
   if(typeof data.text==="string")a.text=data.text.trim().slice(0,120);
+  if(typeof data.mediaKey==="string"&&data.mediaKey.length<=200)a.mediaKey=data.mediaKey;
+  if(data.ready===true)a.ready=true;
   const path=db+"?code=eq."+c+"&expires_at=gt."+encodeURIComponent(new Date().toISOString());
   for(let i=0;i<8;i++){
    const r=await dbCall(path+"&select=state,rev,expires_at");
@@ -127,6 +130,7 @@ Deno.serve(async(req)=>{
    const rows:Row[]=await r.json();const current=rows[0];
    if(!current||current.state.phase==="closed"||(current.state.app==="tusnya")!==tusnya)return json({error:"Комната не найдена или уже закрылась.",code:"ROOM_CLOSED"},404);
    if(current.state.arena&&(data.format!=="arena"||((current.state.rules as ArenaRules|undefined)?.variety&&data.partyEdition!==true)))return json({error:"Это комната нового «Свояка». Закрой и заново открой мини-приложение.",code:"UPDATE_REQUIRED"},409);
+   if(current.state.mediaSync===1&&data.mediaSyncProtocol!==1)return json({error:"Эта комната проверяет загрузку медиа у всех. Обнови ТУСНЮ.",code:"UPDATE_REQUIRED"},409);
    const roomCatalog=(current.state.rules as ArenaRules|undefined)?.catalog??0;
    if(!editorialCanJoin(roomCatalog,data.editorialRevision))return json({error:"Эта комната с обновлённым банком вопросов. Закрой и заново открой ТУСНЮ.",code:"UPDATE_REQUIRED"},409);
    if(((current.state.rules as ArenaRules|undefined)?.catalog??0)>=16&&data.editorialEdition!==true)return json({error:"Эта комната с новыми настройками вопросов. Закрой и заново открой ТУСНЮ.",code:"UPDATE_REQUIRED"},409);

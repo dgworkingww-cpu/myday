@@ -11,11 +11,13 @@ export function launchSvoyak(old:HubRoom,d:Record<string,unknown>,now:number,ran
  if(mood==="spicy"&&(d.adultProtocol!==1||!adultAllowed(old)))return fail("SPICY_CONSENT","Нужно личное согласие 18+ каждого игрока.",403);
  if(d.svoyakCatalog!==undefined&&d.svoyakCatalog!==24&&d.svoyakCatalog!==42&&d.svoyakCatalog!==43&&d.svoyakCatalog!==44&&d.svoyakCatalog!==45&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ: версия Свояка недоступна.");
  const catalog=d.svoyakCatalog===53?53:d.svoyakCatalog===52?52:d.svoyakCatalog===51?51:d.svoyakCatalog===50?50:d.svoyakCatalog===49?49:d.svoyakCatalog===48?48:d.svoyakCatalog===47?47:d.svoyakCatalog===46?46:d.svoyakCatalog===45?45:d.svoyakCatalog===44?44:d.svoyakCatalog===43?43:d.svoyakCatalog===42?42:24;if(catalog===53&&!svoyakCatalog53Ready(old)||catalog===52&&!svoyakCatalog52Ready(old)||catalog===51&&!svoyakCatalog51Ready(old)||catalog===50&&!svoyakCatalog50Ready(old)||catalog===49&&!svoyakCatalog49Ready(old)||catalog===48&&!svoyakCatalog48Ready(old)||catalog===47&&!svoyakCatalog47Ready(old)||catalog===46&&!svoyakCatalog46Ready(old)||catalog===45&&!svoyakCatalog45Ready(old)||catalog===44&&!svoyakCatalog44Ready(old)||catalog===43&&!svoyakCatalog43Ready(old)||catalog===42&&!svoyakCatalog42Ready(old))return fail("UPDATE_REQUIRED","Все игроки должны обновить ТУСНЮ и повторить готовность для новой базы Свояка.");
+ const sync=d.mediaSyncProtocol===1&&catalog===53;
+ if(sync&&!old.players.every(p=>p.svoyakMediaSync===true))return fail("UPDATE_REQUIRED","Все игроки должны обновить ТУСНЮ и повторить готовность для медиа.");
  const context=mood as keyof typeof packs;
  const rules:ArenaRules={...parseArenaRules(d.rules),pack:packs[context],context24:context==="spicy"?"adult":context,themes24:[],topics:[],catalog,artwork:true,variety:true};
  const error=arenaSetupError(rules);if(error)return fail("NOT_ENOUGH_THEMES",error,422);
  const seed=Math.floor(random()*4294967296),host=old.players.find(p=>p.actor===old.host)!;
- let child=create(host.actor,host.name,old.players.length,0,rules,seed);child.app="tusnya";
+ let child=create(host.actor,host.name,old.players.length,0,rules,seed);child.app="tusnya";if(sync)child.mediaSync=1;
  for(const p of old.players.filter(p=>p.actor!==old.host)){const j=apply(child,p.actor,{type:"join",name:p.name},deck(child),now);if(j.error)return fail("BAD_PHASE",j.error);child=j.room;}
  const start=apply(child,host.actor,{type:"start"},deck(child),now);if(start.error||start.room.phase!=="board")return fail("BAD_PHASE",start.error??"Не удалось начать.");
  const next=attachTrustedMatch(old,"svoyak","poll-"+old.pollNumber);next.active!.svoyak=start.room;return next;
@@ -24,6 +26,7 @@ const allowed=new Set(["pick","buzz","answer","next","round","pass","gift","bid"
 // Only new catalog44 Hub regular opaque clues require unanimous player acknowledgement.
 // The server derives the epoch from the pinned deck, never an arbitrary client file.
 function mediaEpoch(child:Room):string|undefined {
+ if(child.mediaSync===1)return; // shared engine owns the negotiated gate
  if(((child.rules as ArenaRules).catalog!==44&&(child.rules as ArenaRules).catalog!==45&&(child.rules as ArenaRules).catalog!==46&&(child.rules as ArenaRules).catalog!==47&&(child.rules as ArenaRules).catalog!==48&&(child.rules as ArenaRules).catalog!==49&&(child.rules as ArenaRules).catalog!==50&&(child.rules as ArenaRules).catalog!==51&&(child.rules as ArenaRules).catalog!==52&&(child.rules as ArenaRules).catalog!==53)||!child.reading||!child.clue||!child.arena)return;
  const q=deck(child).rounds[Math.floor(child.clue.cell/5)]?.cells[child.clue.cell%5],file=q?.photo??q?.media?.file;
  return file&&/^media\/v16\/m-[a-f0-9]{14}\.(webp|mp3|mp4)$/.test(file)?child.arena.round+":"+child.clue.cell+":"+file:undefined;
@@ -43,6 +46,7 @@ export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<str
  if(!old.players.some(p=>p.actor===actor))return fail("OBSERVER_ONLY","Зритель не управляет игрой.",403);
  if(activeAdult(old)&&(d.adultProtocol!==1||!canReadAdult(old,actor)))return fail("SPICY_CONSENT","Согласие 18+ необходимо для продолжения.",403);
  if((child.rules as ArenaRules).catalog===53&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===52&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===51&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===50&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===49&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===48&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===47&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===46&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===45&&d.svoyakCatalog!==45&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===44&&d.svoyakCatalog!==44&&d.svoyakCatalog!==45&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===43&&d.svoyakCatalog!==43&&d.svoyakCatalog!==44&&d.svoyakCatalog!==45&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53||(child.rules as ArenaRules).catalog===42&&d.svoyakCatalog!==42&&d.svoyakCatalog!==43&&d.svoyakCatalog!==44&&d.svoyakCatalog!==45&&d.svoyakCatalog!==46&&d.svoyakCatalog!==47&&d.svoyakCatalog!==48&&d.svoyakCatalog!==49&&d.svoyakCatalog!==50&&d.svoyakCatalog!==51&&d.svoyakCatalog!==52&&d.svoyakCatalog!==53)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ для текущего Свояка.");
+ if(child.mediaSync===1&&d.mediaSyncProtocol!==1)return fail("UPDATE_REQUIRED","Обнови ТУСНЮ для общей готовности медиа.");
  if(d.match!==old.pollNumber)return fail("STALE","Игра уже сменилась.");
  if(action==="gameFinish"){
   if(!hostActor(old,actor))return fail("HOST_ONLY","Только ведущий завершает матч.",403);
@@ -56,7 +60,7 @@ export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<str
  // Readiness is an authenticated playback acknowledgement, idempotent and
  // scoped to this exact cell/file. No observer, old client or stale callback.
  const gate=mediaEpoch(child);
- if(d.move==="media-ready"){
+ if(d.move==="media-ready"&&child.mediaSync!==1){
   if(!gate||d.round!==child.arena!.round||d.cell!==child.clue!.cell||d.mediaKey!==gate||d.ready!==true)return fail("STALE","Медиа-вопрос уже сменился.");
   const actors=mediaActors(old,gate);if(actors.includes(actor))return old;
   const next=structuredClone(old);next.active!.svoyakMedia={key:gate,actors:[...actors,actor]};return next;
@@ -66,10 +70,12 @@ export function mutateSvoyak(old:HubRoom,actor:string,action:string,d:Record<str
  // Final actions lack the engine's round check, so require the child revision context too.
  if(d.round!==child.arena!.round)return fail("STALE","Раунд уже сменился.");
  if(gate&&d.move==="read-done"&&(d.cell!==child.clue!.cell||d.mediaKey!==gate||!old.players.every(p=>mediaActors(old,gate).includes(p.actor))))return fail("MEDIA_WAIT","Дождись готовности всех игроков или пропусти вопрос.");
- if(((child.rules as ArenaRules).catalog===44||(child.rules as ArenaRules).catalog===45||(child.rules as ArenaRules).catalog===46||(child.rules as ArenaRules).catalog===47||(child.rules as ArenaRules).catalog===48||(child.rules as ArenaRules).catalog===49||(child.rules as ArenaRules).catalog===50||(child.rules as ArenaRules).catalog===51||(child.rules as ArenaRules).catalog===52||(child.rules as ArenaRules).catalog===53)&&d.move==="media-skip"&&(!gate||d.cell!==child.clue!.cell||d.mediaKey!==gate))return fail("STALE","Пропустить можно только текущую медиа-подсказку до ответа.");
+ if(child.mediaSync!==1&&((child.rules as ArenaRules).catalog===44||(child.rules as ArenaRules).catalog===45||(child.rules as ArenaRules).catalog===46||(child.rules as ArenaRules).catalog===47||(child.rules as ArenaRules).catalog===48||(child.rules as ArenaRules).catalog===49||(child.rules as ArenaRules).catalog===50||(child.rules as ArenaRules).catalog===51||(child.rules as ArenaRules).catalog===52||(child.rules as ArenaRules).catalog===53)&&d.move==="media-skip"&&(!gate||d.cell!==child.clue!.cell||d.mediaKey!==gate))return fail("STALE","Пропустить можно только текущую медиа-подсказку до ответа.");
 
  const a:Action={type:d.move};for(const k of ["cell","window","choice","amount","round","target"] as const)if(typeof d[k]==="number"&&Number.isSafeInteger(d[k]))a[k]=d[k];
  if(typeof d.text==="string")a.text=d.text.trim().slice(0,120);
+ if(typeof d.mediaKey==="string"&&d.mediaKey.length<=200)a.mediaKey=d.mediaKey;
+ if(d.ready===true)a.ready=true;
  const result=apply(child,actor,a,deck(child),now);if(result.error)return fail("BAD_MOVE",result.error);
  if(!result.changed)return old;const next=structuredClone(old);next.active!.svoyak=result.room;syncMedia(next);return next;
 }
