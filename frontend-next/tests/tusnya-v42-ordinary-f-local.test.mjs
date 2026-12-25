@@ -10,7 +10,7 @@ import {currentPartyBankRevision,games,readCreate} from '../../supabase/function
 const key=JSON.stringify,sha=x=>createHash('sha256').update(x).digest('hex'),digest=x=>sha(key(x)),keep=()=>.999999;
 const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v42-ordinary-f-local/ledger.json',import.meta.url)));
 test('F two exact safe ordinary replacements, strict mood and Mix, independent source payload/digest/old history',()=>{
- assert.equal(ordinaryChangesV42.length,2);assert.equal(currentPartyBankRevision,26);assert.ok(!games.includes('phone')&&!games.includes('wrong'));
+ assert.equal(ordinaryChangesV42.length,2);assert.equal(currentPartyBankRevision,27);assert.ok(!games.includes('phone')&&!games.includes('wrong'));
  for(const [name,hash] of Object.entries(ledger.sourceFiles))assert.equal(sha(readFileSync(new URL('../../docs/editorial-sources/iterations/v42-ordinary-f-local/'+name,import.meta.url))),hash);
  for(const r of ledger.sources){
   const bank=r.game==='phone'?phoneGroups:wrongGroups,deck=trendingDeck(bank,'memes',keep),mix=trendingDeck(bank,'mix',keep),prompt=x=>r.game==='phone'?x:x[0],oldPrompt=prompt(r.beforePayload);

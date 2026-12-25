@@ -1,3 +1,4 @@
+import {reviewOrdinaryV55PShared} from "../src/games/editorial-ordinary-v55-p-shared.ts";
 import {reviewOrdinaryV53O} from "../src/games/editorial-ordinary-v53-o.ts";
 import {reviewOrdinaryV50L} from "../src/games/editorial-ordinary-v50-l.ts";
 import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
@@ -18,7 +19,7 @@ test("each of the new games has 52 original, non-empty entries and mix excludes 
  for(const bank of [imposterGroups,phoneGroups,wrongGroups]){
   const game=bank===imposterGroups?"imposter":bank===phoneGroups?"phone":"wrong",all=moods.flatMap(m=>reviewLatestStock(game,m,reviewRemainingStock(game,bank[m])));
   assert.equal(all.length,52);assert.equal(new Set(all.map(JSON.stringify)).size,52);
-  for(const m of moods){assert.equal(trendingDeck(bank,m).length,13);assert.ok(trendingDeck(bank,m).every(x=>reviewLatestStock(game,m,reviewRemainingStock(game,bank[m])).some(y=>JSON.stringify(y)===JSON.stringify(x))));}
+  for(const m of moods){assert.equal(trendingDeck(bank,m).length,13);assert.ok(trendingDeck(bank,m).every(x=>reviewOrdinaryV55PShared(game,m,reviewLatestStock(game,m,reviewRemainingStock(game,bank[m]))).some(y=>JSON.stringify(y)===JSON.stringify(x))));}
   const mix=trendingDeck(bank,"mix");assert.equal(mix.length,39);assert.ok(!mix.some(x=>reviewLatestStock(game,'spicy',reviewRemainingStock(game,bank.spicy)).some(y=>JSON.stringify(y)===JSON.stringify(x))));
  }
  for(const pair of Object.values(imposterGroups).flat()){assert.equal(pair.length,2);assert.notEqual(pair[0],pair[1]);}

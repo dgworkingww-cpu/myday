@@ -1,3 +1,4 @@
+import {beforeParty27Imposter} from "./party27-preimage.mjs";
 import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +18,7 @@ import {ordinaryChangesV45} from '../src/games/editorial-ordinary-v45.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const actual=(g,m)=>(g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV47K.find(x=>x.game===g&&(x.mood===m||!x.adult&&m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
+const actual=(g,m)=>(g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?beforeParty27Imposter(trendingDeck(imposterGroups,m,keep),m):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV47K.find(x=>x.game===g&&(x.mood===m||!x.adult&&m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const online=ordinaryChangesV45.filter(x=>['spy'].includes(x.game));
 
 
@@ -27,10 +28,10 @@ test('13 exact I approved repairs, shared safe Spy slot only, all 30 Party25 loc
  assert.equal(ordinaryChangesV45.length,13);assert.equal(online.length,1);let changed=0,mix=0,total=0;
  for(const [name,sha] of Object.entries(ledger.pinnedBankHashes))assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/'+name,import.meta.url))).digest('hex'),sha);
  for(const g of games)for(const m of moods){const old=bankV21[g][m],now=bankV22[g][m];assert.equal(old.length,now.length);assert.equal(partyMoodCount(g,m),now.length);assert.deepEqual(actual(g,m),now);assert.equal(new Set(now.map(key)).size,now.length);if(m==='mix')assert.deepEqual(now,['party','memes','smart'].flatMap(x=>bankV22[g][x]));else total+=now.length;for(let i=0;i<now.length;i++) if(key(old[i])!==key(now[i])){const accepted=online.find(x=>x.game===g&&(x.mood===m||m==='mix')&&key(x.beforePayload)===key(old[i]));assert.ok(accepted,g+'/'+m+'/'+i);assert.deepEqual(now[i],accepted.afterPayload);m==='mix'?mix++:changed++;}}
- assert.equal(total,446);assert.equal(changed,1);assert.equal(mix,1);for(const g of games)assert.deepEqual(bankV22[g].spicy,bankV21[g].spicy);assert.equal(currentPartyBankRevision,26);assert.equal(readCreate({game:'spy',mood:'spicy',partyBankRevision:25,acceptedSpicy:true,ageConfirmed:true}).bankRevision,21);assert.throws(()=>readCreate({game:'spy',mood:'spicy',partyBankRevision:25,acceptedSpicy:true}),{code:'SPICY_CONSENT'});
+ assert.equal(total,446);assert.equal(changed,1);assert.equal(mix,1);for(const g of games)assert.deepEqual(bankV22[g].spicy,bankV21[g].spicy);assert.equal(currentPartyBankRevision,27);assert.equal(readCreate({game:'spy',mood:'spicy',partyBankRevision:25,acceptedSpicy:true,ageConfirmed:true}).bankRevision,21);assert.throws(()=>readCreate({game:'spy',mood:'spicy',partyBankRevision:25,acceptedSpicy:true}),{code:'SPICY_CONSENT'});
  for(const r of ordinaryChangesV45){const source=ledger.sources.find(x=>x.id===r.id);assert.equal(source.decision,'pass');assert.equal(digest(r.afterPayload),source.afterPayloadDigest);assert.equal(digest([source.afterPrompt,r.afterPayload,undefined,undefined]),source.afterPromptDigest);if(online.includes(r))continue;for(const m of moods){const cards=r.game==='wrong'?trendingDeck(wrongGroups,m,keep):['auction','court','ranking','story'].includes(r.game)?newPartyDeck(r.game,m):moodPrompts(r.game,m);const expected=m===r.mood||!r.adult&&m==='mix';assert.equal(cards.filter(x=>key(x)===key(r.afterPayload)).length,expected?1:0,r.game+' '+m);assert.ok(!expected||!cards.some(x=>key(x)===key(r.beforePayload)));}}
  for(const held of ledger.heldSharedAdult){const deck=actual(held.game,'spicy');assert.ok(deck.some(x=>key(x)===key(held.beforePayload)));assert.ok(!deck.some(x=>key(x)===key(held.afterPayload)));}
- assert.throws(()=>readCreate({game:'spy',mood:'party',partyBankRevision:27}),{code:'UPDATE_REQUIRED'});assert.equal(ledger.actualInventory.before,6295);assert.equal(ledger.actualInventory.after,6295);assert.equal(ledger.actualInventory.removed.length,13);assert.equal(ledger.actualInventory.commonChanged,0);
+ assert.throws(()=>readCreate({game:'spy',mood:'party',partyBankRevision:28}),{code:'UPDATE_REQUIRED'});assert.equal(ledger.actualInventory.before,6295);assert.equal(ledger.actualInventory.after,6295);assert.equal(ledger.actualInventory.removed.length,13);assert.equal(ledger.actualInventory.commonChanged,0);
 });
 test('500 real production engine sessions, all new safe and spicy pinned21, roles private and 24 old indices unchanged',()=>{
  let rounds=0;for(const game of games)for(let k=1;k<=100;k++){const R=rnd(k*123),mood=moods[k%moods.length],n=3+Math.floor(R()*8),actors=Array.from({length:n},(_,i)=>'private-'+i);let now=1000;

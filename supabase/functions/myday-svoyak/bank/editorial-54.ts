@@ -1,0 +1,8 @@
+import {pool53,contextByTheme53,archiveThemes53,recencyThemes53,availableThemeNames53} from "./editorial-53.ts";
+// Independently accepted exact O/P quiz replacements; previous decks frozen.
+const repairRows={"Геймерская тусовка: Roblox и Mario":pool53["Геймерская тусовка: Roblox и Mario"].map(r=>r.tier===3&&r.q.prompt==="Какой предмет помогает оседлать свинью в Minecraft?"?{tier:3,q:{"prompt":"Что нужно закрепить на свинье в Minecraft, чтобы сесть на неё?","choices":["Поводок","Ковёр","Ножницы","Седло"],"correct":3,"explanation":"Свинью можно использовать как ездовое животное с седлом.","reference":"https://www.minecraft.net/en-us/article/minecraft-mobs","source":"https://www.minecraft.net/en-us/article/minecraft-mobs","aliases":["Седло"],"typed":false}}:r),"Гиннесс, вы серьёзно?":pool53["Гиннесс, вы серьёзно?"].map(r=>r.tier===2&&r.q.prompt==="Комик Блейн поднялся на заснеженную вершину, чтобы 30 минут рассказывать шутки. На какую гору?"?{tier:2,q:{"prompt":"В 2026 комик дал получасовой стендап на высочайшей горе Африки. На какой?","choices":["Эльбрус","Килиманджаро","Фудзи","Монблан"],"correct":1,"explanation":"Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году.","reference":"https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set"}}:r)};
+export const pool54:typeof pool53={...pool53,...repairRows};
+export const contextByTheme54=contextByTheme53;
+export const archiveThemes54=archiveThemes53;
+export const recencyThemes54=recencyThemes53;
+export const availableThemeNames54=availableThemeNames53;
