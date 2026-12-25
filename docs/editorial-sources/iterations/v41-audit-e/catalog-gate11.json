@@ -1,0 +1,1223 @@
+{
+  "candidateSha256": "cbd744cedaa1a2acabecf656e89ecaff5434c0992ef06f55716a47bc59233c87",
+  "baselineInventorySha256": "832b9fcc34b00c0e4f42e3936613de87e5a8b172c53be268dfd51ff2bbf96b81",
+  "criteria": "10 equal axes; null only humor N/A; every applicable axis >=8, mean>=8, any hard failure holds; no quota.",
+  "summary": {
+    "reviewed": 11,
+    "pass": 3,
+    "held": 8
+  },
+  "rows": [
+    {
+      "index": 4,
+      "inventoryId": "constructor:b18-al-015",
+      "id": "constructor:b18-al-015",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Резиновый мячик",
+      "beforePayload": {
+        "id": "b18-al-015",
+        "game": "alias",
+        "prompt": "Резиновый мячик",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Игрушка",
+          "Прыгать",
+          "Круглый"
+        ]
+      },
+      "beforeDigest": "db17124ef268e5bfa6464a907f0e657ef5bd40422c127d6debc7e9325ceaef32",
+      "afterPrompt": "Тамагочи",
+      "afterPayload": {
+        "id": "b18-al-015",
+        "game": "alias",
+        "prompt": "Тамагочи",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "игрушка",
+          "питомец",
+          "кормить"
+        ]
+      },
+      "afterPayloadDigest": "6253b74a04b75b1d4130ebd8a01c04f792e1023757a9cd841741ee016956c598",
+      "afterPromptDigest": "3569da517acdca62951ab63660c8ed072672eede9816f1f83202a6e87f336c02",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Ностальгический узнаваемый предмет, не банальный мяч. Объяснять можно через экран, кнопки, уход и звуки без трёх запретов.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "banal-childish"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Знакомый ностальгический объект, простые признаки: карманный экран, кнопки, уход и необходимость реагировать на сигналы. Три табу осмысленные, не слишком простые; соответствует childhood/family. Название не требует дополнительного фактического утверждения.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 10,
+      "inventoryId": "constructor:b16-au-001",
+      "id": "constructor:b16-au-001",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Сколько придуманных прозвищ может получить плюшевый монстр за 20 секунд?",
+      "beforePayload": {
+        "id": "b16-au-001",
+        "game": "auction",
+        "prompt": "Сколько придуманных прозвищ может получить плюшевый монстр за 20 секунд?",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "b4488d044f20be22c56da7ce28a6ef7cdf97b41d69c5244cbe9409c765fcb74d",
+      "afterPrompt": "Клички для жуткого плюшевого монстра",
+      "afterPayload": {
+        "id": "b16-au-001",
+        "game": "auction",
+        "prompt": "Клички для жуткого плюшевого монстра",
+        "topics": [
+          "childhood",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "512e6466b58dd884770f2970d8909624ee6efdba67cc0848336727b7a17100be",
+      "afterPromptDigest": "b0d6dec7c883386a2126fb3b6e94dd780d0033cfe5a2c7a7ba275630704e76ca",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Короткая тема ставок, сколько имён назовёт игрок выбирается самой механикой; нет собственного таймера.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 8,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.5,
+      "minApplicable": 6,
+      "hardFailures": [
+        "unbounded-auction-task"
+      ],
+      "independentReason": "Короче и без конфликтующего таймера, но любая вереница человеческих имён или бессмысленных слов засчитывается как клички. Не задано забавное/сравнимое ограничение, ставки практически не отражают сложность. Добавить конкретный узнаваемый забавный контекст, например «Клички плюшевого монстра как у босса мафии», повторно проверить судейство.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 27,
+      "inventoryId": "constructor:b12-ch-030",
+      "id": "constructor:b12-ch-030",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Пижон перед зеркалом",
+      "beforePayload": {
+        "id": "b12-ch-030",
+        "game": "charades",
+        "prompt": "Пижон перед зеркалом",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "861d82028e15cd935cf21106f20d4cffbd6915c93c187f2724578e533993ae43",
+      "afterPrompt": "Флиртует с официанткой",
+      "afterPayload": {
+        "id": "b12-ch-030",
+        "game": "charades",
+        "prompt": "Флиртует с официанткой",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "c535bc1c49f6579f342da7becc715d77dca200497d6fe1cceb08a239c3b8f80d",
+      "afterPromptDigest": "b4eb39575a150640362adea5259d2f8ad96fe2d9b12b371f49c77695b6c5b486",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Три слова и ясный взрослый красный флаг на свидании; игрок может показать обслуживание и внезапный подкат жестами, без прикосновений к реальным людям.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 8,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.2,
+      "minApplicable": 6,
+      "hardFailures": [
+        "adult-intensity-mismatch",
+        "charades-role-ambiguity"
+      ],
+      "independentReason": "Флирт с официанткой может происходить вне свидания и не являться возрастной сценой; уровень4 badDate/adultRedFlags не выражен. В пантомиме отдельно показать, что собеседник именно официантка, а не официант, также сложно. Нужен видимый взрослый провал свидания.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 63,
+      "inventoryId": "constructor:b16-id-019",
+      "id": "constructor:b16-id-019",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Официант на первом свидании",
+      "beforePayload": {
+        "id": "b16-id-019",
+        "game": "identity",
+        "prompt": "Официант на первом свидании",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "a71456ae530bb4aaa8b965943c34d5efe89124c86cd65df58a2d6b720e9e0004",
+      "afterPrompt": "Женатый ухажёр",
+      "afterPayload": {
+        "id": "b16-id-019",
+        "game": "identity",
+        "prompt": "Женатый ухажёр",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "09df718c6170ab2e04acae20daef7846361d2193073fc6204a0b7ce06f40c625",
+      "afterPromptDigest": "d18f077ff5415bc0dc08655d14570272aedbb0a9be89f0fa8fa26956cb8998e7",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Узнаваемая взрослая роль вместо профессии официанта; вопросы о флирте, семейном статусе и двойной жизни.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Понятная взрослая роль: семейный статус и ухаживание создают у друзей вопросы да/нет о браке, свидании, романтических намерениях. «Ревнивый ухажёр» отличается центральным признаком; женатый — про семейную верность, не про эмоцию ревности. Не нужно раскрывать реальные отношения.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 65,
+      "inventoryId": "ordinary:imposter:memes:8ece363204cef05a239a",
+      "id": "ordinary:imposter:memes:8ece363204cef05a239a",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кринж / Стыд за друга",
+      "beforePayload": [
+        "Кринж",
+        "Стыд за друга"
+      ],
+      "beforeDigest": "c25e9bc019d887057e13c755de6f4ca61ea15c04db02596f97acd3a431de582a",
+      "afterPrompt": "Котость / Пиббл",
+      "afterPayload": [
+        "Котость",
+        "Пиббл"
+      ],
+      "afterPayloadDigest": "82c9023a2c0eb3fc1422e4c059df738aa4c3003f04b5a297cbff3fb6cd998b99",
+      "afterPromptDigest": "a02e57818da7dfdd762eaa1d00138d45937f64eab863600fd0f9e2370e2b211b",
+      "sourceContext": {
+        "classification": "verified_2026_animals_meme_pair_text_only",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Annual rating lists Котость as a meme character."
+          },
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Annual review explains Pibble dog on surfboard, no music fetched."
+          },
+          {
+            "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+            "evidence": "First-half report explicitly connects Котость to Cookie the cat, from SlivkiShow."
+          }
+        ]
+      },
+      "reason": "Два реально документированных добродушных интернет-мема с животными и AI-вариантами; кот Куки и белый бульдог на сёрфе дают близкие, но различимые детали. Ordinary bank/online parity required.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.89,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Оба подлинных узнаваемых животных 2026 года; в отличие от банана и ёлки, есть несколько честных содержательных общих подсказок (животное, нейросетевые ролики, танцует, интернет-персонаж), но порода/сёрф против кота/SlivkiShow различаются. T-J отмечает пик Пиббла в апреле, годовая публикация 14.12, без утверждения декабрьского рейтинга или одинаковой популярности. Humor N/A: социальная дедукция; только новый совместимый bank revision.",
+      "sourceReview": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "status": "direct-primary-research-checked",
+          "published": "2026-12-14",
+          "period": "2026-01-01–2026-12-12",
+          "evidence": "Rank 5 for Котость in annual mention rating; annual description refers to Mellstroy meme universe, not precise single origin."
+        },
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "status": "direct-secondary-text-checked",
+          "published": "2026-12-14",
+          "evidence": "Non-ranked annual selection, April peak for Pibble, AI white puppy surfing and dancing; no audio or clip fetched."
+        },
+        {
+          "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+          "status": "direct-primary-research-text-checked",
+          "evidence": "First-half report lines155–160 links Cookie from SlivkiShow, screenshots and AI cartoons dancing/singing. No inference of exact original clip or December popularity."
+        }
+      ],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 67,
+      "inventoryId": "constructor:b11-im-020",
+      "id": "constructor:b11-im-020",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Неожиданная слава",
+      "beforePayload": {
+        "id": "b11-im-020",
+        "game": "imposter",
+        "prompt": "Неожиданная слава",
+        "topics": [
+          "reputation",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Награда",
+          "Премия"
+        ]
+      },
+      "beforeDigest": "d79a0fe1a4164aab1c460c458d4f8cd62618f114f44017d020da61ae64b8cb44",
+      "afterPrompt": "Две награды",
+      "afterPayload": {
+        "id": "b11-im-020",
+        "game": "imposter",
+        "prompt": "Две награды",
+        "topics": [
+          "reputation",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Кубок",
+          "Медаль"
+        ]
+      },
+      "afterPayloadDigest": "7f68b98619e12dd4ad8d40d4620d6b56c541faf6987199f12ea820e67c3d56d1",
+      "afterPromptDigest": "ef46273450e66a04bc118e340664b5bd482d08a182d4c68a70aff2dfaf5f087a",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Два различных физических предмета одной церемонии: держат в руках или надевают на шею, общие подсказки про победу и награждение.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 5,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 7,
+        "categoryFit": 7,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 10,
+        "replayDesire": 5
+      },
+      "mean": 7.56,
+      "minApplicable": 5,
+      "hardFailures": [
+        "unordered-exact-pair-duplicate",
+        "humor-category-mismatch"
+      ],
+      "independentReason": "В active constructor:b16-im-016 уже та же пара «Медаль / Кубок» в обратном порядке. Также никакого самостоятельного смешного контекста в обычных наградах для тега humor. Нужно не добавлять второй экземпляр. Humor N/A для дедукции, но explicit humor tag требует контекста.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [
+        "constructor:b16-im-016"
+      ],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 70,
+      "inventoryId": "constructor:b06-im-013",
+      "id": "constructor:b06-im-013",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Соблазнительный комплимент",
+      "beforePayload": {
+        "id": "b06-im-013",
+        "game": "imposter",
+        "prompt": "Соблазнительный комплимент",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Подкат",
+          "Комплимент"
+        ]
+      },
+      "beforeDigest": "c3b576b6cef3bb340c0c5426645ba010f69f655b6a5f3d4a623e54283c56ad6b",
+      "afterPrompt": "Два поцелуя",
+      "afterPayload": {
+        "id": "b06-im-013",
+        "game": "imposter",
+        "prompt": "Два поцелуя",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Поцелуй в шею",
+          "Поцелуй в губы"
+        ]
+      },
+      "afterPayloadDigest": "13a0e719eb7cae8eb8b5e03298e45e1b3747a5fa4a41ab1cb507ee1b5894c65f",
+      "afterPromptDigest": "edc790c519fe040df2876a27e68f199410a9c2864b591025d870875f37425c76",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Два сравнимых романтических жеста, общая тема, разные места; только словесный блеф, никакого требования реально целовать.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 10,
+        "replayDesire": 7
+      },
+      "mean": 7.89,
+      "minApplicable": 6,
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Пара механически хороша, но поцелуи в губы/шею не обязательно взрослые, уровень4 adult/скрытые симпатии не следуют из доступных роли слов; контекст не показывает взрослый провал. Подходит для обычного флирта, но не как ремонт строгого adult-пула. Humor N/A: дедукция.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 91,
+      "inventoryId": "constructor:b02-ph-007",
+      "id": "constructor:b02-ph-007",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+      "beforePayload": {
+        "id": "b02-ph-007",
+        "game": "phone",
+        "prompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "87a5f717d93f94915b4ab31d1238d3f6409750ce0a2c5a3aedc44512e35676f7",
+      "afterPrompt": "На свидании парень накрывает телефон с сердечком меню.",
+      "afterPayload": {
+        "id": "b02-ph-007",
+        "game": "phone",
+        "prompt": "На свидании парень накрывает телефон с сердечком меню.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "62bda313e0731377f93ada632aba9a5397ab54680df501e3d07c5f0c3fa95b3e",
+      "afterPromptDigest": "c29f722b922a03a64c7d94c3f17abe28f639073984de3d1df3b06632481a01df",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Взрослая неловкая переписка через видимые объекты — два человека, стол, телефон с сердцем, меню; голос интерфейса не нужно рисовать.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 5,
+        "humor": 7,
+        "clarity": 8,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 5
+      },
+      "mean": 7,
+      "minApplicable": 5,
+      "hardFailures": [
+        "semantic-near-duplicate",
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "В действующей b17-ph-029 уже парень с кольцом прячет телефон с любовными сердечками, b10-ph-025 выхватывает телефон с сердечком. Новый гэг снова скрывает сердечко на телефоне лишь другим предметом, отсутствует явный взрослый контекст или признание.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 105,
+      "inventoryId": "constructor:b18-sp-021",
+      "id": "constructor:b18-sp-021",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Магазин необычного белья",
+      "beforePayload": {
+        "id": "b18-sp-021",
+        "game": "spy",
+        "prompt": "Магазин необычного белья",
+        "topics": [
+          "adult",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кассир",
+          "Консультант",
+          "Покупатель",
+          "Курьер",
+          "Администратор",
+          "Стилист"
+        ]
+      },
+      "beforeDigest": "42e0d35731c1a5245c7d28449cc356bb7cd09b0c3b6482a6be2cc69302f122bd",
+      "afterPrompt": "Кастинг комиков для пошлого стендапа",
+      "afterPayload": {
+        "id": "b18-sp-021",
+        "game": "spy",
+        "prompt": "Кастинг комиков для пошлого стендапа",
+        "topics": [
+          "adult",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Комик",
+          "Организатор",
+          "Редактор шуток",
+          "Зритель",
+          "Звукарь",
+          "Администратор"
+        ]
+      },
+      "afterPayloadDigest": "08103298e1607bb8fe6aee51e2e16f732f8788e704a45083b6d785cfacf44e26",
+      "afterPromptDigest": "3c81f700509a057fb4023f9e455fb774414ed98c10796f29bb85e794426de659",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Новый взрослый абсурдный формат без обычного магазина белья; роли естественны на кастинге, можно задавать разные вопросы о выступлениях.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "mean": 7.9,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В действующей b10-sp-013 уже «Конкурс стендап-комиков» со схожими ролями комика, зрителя и звукаря. Кастинг пошлых комиков вместо конкурса — только стадия шоу и прилагательное; нет действительно иной локации/событий. Предложить особенное взрослое место, а не ещё один сценический стендап.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 148,
+      "inventoryId": "constructor:b11-wr-012",
+      "id": "constructor:b11-wr-012",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Что делают под музыку ногами: танцуют или печатают?",
+      "beforePayload": {
+        "id": "b11-wr-012",
+        "game": "wrong",
+        "prompt": "Что делают под музыку ногами: танцуют или печатают?",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Танцуют"
+      },
+      "beforeDigest": "77ba65147f60af2759198f2c53177bea217701224fcfed68a11326f521d5d90b",
+      "afterPrompt": "Что делают ногами под музыку на танцполе?",
+      "afterPayload": {
+        "id": "b11-wr-012",
+        "game": "wrong",
+        "prompt": "Что делают ногами под музыку на танцполе?",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Танцуют"
+      },
+      "afterPayloadDigest": "41b0db525ecea8267d1f09d18e21c702d264bf477070aa9c578f114f1b71fe33",
+      "afterPromptDigest": "ed76bd908c18ef236e0a0d42996e69d208b0af6a0d574fdac13cc0aae412f3f8",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Убрана готовая неверная шутка, правильный ответ сохранён; игрок сам импровизирует.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 6,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.56,
+      "minApplicable": 6,
+      "hardFailures": [
+        "answer-root-echo"
+      ],
+      "independentReason": "Убрана готовая неправильная шутка, но «танцполе» содержит корень правильного ответа «танцуют». Та же проблема подсказывания, что у трёхколёсного велосипеда. Убрать слово «танцполе», указать понятный музыкальный контекст без готового ответа. Humor N/A: неверный ответ создаёт игрок.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 149,
+      "inventoryId": "constructor:b11-wr-032",
+      "id": "constructor:b11-wr-032",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Как называется человек, которого считают соперником в любви?",
+      "beforePayload": {
+        "id": "b11-wr-032",
+        "game": "wrong",
+        "prompt": "Как называется человек, которого считают соперником в любви?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Соперник"
+      },
+      "beforeDigest": "50d9f42cd9c3ea6851411812c62cbd66315b9e705ef67224a4af3c21933050d0",
+      "afterPrompt": "Как называют того, кто ухаживает за тем же крашем, что и ты?",
+      "afterPayload": {
+        "id": "b11-wr-032",
+        "game": "wrong",
+        "prompt": "Как называют того, кто ухаживает за тем же крашем, что и ты?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Соперник, соперница, конкурент, конкурентка"
+      },
+      "afterPayloadDigest": "1c40f0be663ef241346415b6263784abf8fb42f8783f4039d8807088b6bb2f95",
+      "afterPromptDigest": "222eb967b5349c3cca6a38f067082f8b8b10e996e8ca50788cf3c929856d2f50",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Не повторяет нужное слово в вопросе, принимает естественные синонимы и обе формы. В Wrong это короткий правильный ориентир для ложной импровизации.",
+      "nearestSameGame": [],
+      "decision": "revise",
+      "author": "catalog-draft-v41-e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obvious-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "scores10": {
+        "originality": 7,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.56,
+      "minApplicable": 6,
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Синонимы соперник/конкурент учтены, но краш и ухаживание за одним человеком не обязательно взрослые, уровень4 adultRedFlags не выражен. Само соперничество не является красным флагом. Нужен конкретный взрослый/этический контекст, а не общая романтическая конкуренция. Humor N/A: Wrong.",
+      "sourceReview": [],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "unorderedPairDuplicates": [],
+      "reviewer": "independent QA"
+    }
+  ]
+}

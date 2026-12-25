@@ -1,0 +1,886 @@
+{
+  "catalogBase": 45,
+  "draftCatalog": 46,
+  "checkedAt": "2026-12-25",
+  "authorStatus": "independently accepted exact complete themes; not integrated or published",
+  "historicalScan": {
+    "active": 965,
+    "distinctHistoricalBodies24to45": 1452,
+    "knownDuplicateExcluded": "Khimki dancing-tree video, existing catalog; common 6–7, Cheremsha, bee terms and other prior memes omitted."
+  },
+  "themes": [
+    {
+      "name": "Декабрь 2026: интернет подвёл итоги",
+      "context": "memes",
+      "description": "Confirmed December Russian cat-camera story plus 2026 film memes discussed in dated December Russian annual roundups. No protected audiovisual material. No claim every meme originated in December or topped live TikTok.",
+      "rows": [
+        {
+          "id": "v46-draft-1-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Кот устроил серию мемных селфи. Где стояла камера?",
+            "choices": [
+              "В пылесосе",
+              "В кормушке",
+              "В дверном звонке",
+              "В лотке"
+            ],
+            "correct": 1,
+            "explanation": "21 декабря «Москва 24» показала фотографии кота с камеры встроенной в его умную кормушку. Они разошлись в соцсетях.",
+            "reference": "https://www.m24.ru/videos/21122026/978175"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.m24.ru/videos/21122026/978175",
+            "fact": "Dated Dec21 coverage says feeder camera captured cat at meals; multiple Dec17–19 reposts, see https://tvgram.ru/dvachannel/195254. Source is a news report, not verified legal right to meme images; use text only.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+          },
+          "difficultyReason": "Common object with concrete humorous situation.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "544357603fa9a48f310cc3300d7c298f73b1eaa0cb69f33c28facb829e0a3325",
+          "promptSHA256": "4a11744bb056f3cb38471c886a0ad6250076b475a078b118a6734ef42a21132b"
+        },
+        {
+          "id": "v46-draft-1-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Из чего сделан идеальный «сыночка-корзиночка» из киномемов 2026?",
+            "choices": [
+              "Из гипса",
+              "Из ивовых прутьев",
+              "Из картона",
+              "Из конструктора"
+            ],
+            "correct": 1,
+            "explanation": "Мемы после фильма «Плетёный муж» обыгрывали героя, которого буквально сплели из ветвей ивы.",
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/"
+          },
+          "sourceEvidence": {
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/",
+            "fact": "Lifehacker 24 Dec 2026 lines125–130 explicitly describes the wicker-husband meme as an improved сыночка-корзиночка. The Blueprint 3 Nov verifies the wicker material, viral trailer reception and actual crafting; Okko plot confirms willow branches.",
+            "corroboratingSources": [
+              "https://theblueprint.ru/lifestyle/society/wicker-mascular",
+              "https://okko.tv/media/reviews/recenziya-na-film-pletyonyj-muzh-s-oliviej-kolman-i-aleksandrom-skarsgardom"
+            ],
+            "mediaKey": null,
+            "mediaPolicy": "Text-only source-backed film meme context. No copyrighted still, clip, audio or lyrics fetched/reproduced."
+          },
+          "difficultyReason": "Tier2 absurd premise, everyday materials; answer does not depend on actor or release-date trivia.",
+          "reviewStatus": "revision proposed, independent review required",
+          "payloadSHA256": "1d3560599f8681bd94a6a11581ee7077dca7dc8e953c8de6bab08dd46f06505b",
+          "promptSHA256": "3c67dba1423fc9232614493b0443b6c54149a46a3a2e2ee2e7548e8ea9caa4b1"
+        },
+        {
+          "id": "v46-draft-1-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Одиссей в меме орёт, привязанный к мачте. Что он слушал на самом деле?",
+            "choices": [
+              "Гром за кормой",
+              "Спор команды",
+              "Пение сирен",
+              "Свою жену"
+            ],
+            "correct": 2,
+            "explanation": "В фильме Нолана 2026 года Одиссей слышит сирен. Кадр с его криком превратился в мем о сильных переживаниях.",
+            "reference": "https://memepedia.world/odissej-krichit/"
+          },
+          "sourceEvidence": {
+            "reference": "https://memepedia.world/odissej-krichit/",
+            "fact": "Memepedia documents the July 2026 reaction meme with Odysseus restrained at the mast, original context sirens. Russian movie meme roundup Dec24 and Afisha Daily 3 Aug 2026 (lines19,41) independently confirm.",
+            "corroboratingSources": [
+              "https://lifehacker.ru/memy-pro-kino-2026/",
+              "https://daily.afisha.ru/cinema/34289-pyatiminutnaya-rol-zendai-sireny-i-agamemnon-gigachad-za-chto-odisseyu-vysmeyali-v-socsetyah/amp/",
+              "https://knowyourmeme.com/memes/matt-damon-yelling-odysseus-screaming"
+            ],
+            "mediaKey": null,
+            "mediaPolicy": "Text-only source-backed film meme context. No copyrighted still, clip, audio or lyrics fetched/reproduced."
+          },
+          "difficultyReason": "Tier3 recognizable reaction template + actual scene context; not film plot statistics.",
+          "reviewStatus": "revision proposed, independent review required",
+          "payloadSHA256": "491141ba968a66cfb3ec40b9fbd27ace93443e8e0b3f7e321bcf79a2b59016d8",
+          "promptSHA256": "bf391aa0f08eb129d5ac7fe93fcfac743eaebddb68681e4874f51d813e1832b5"
+        },
+        {
+          "id": "v46-draft-1-4",
+          "tier": 4,
+          "q": {
+            "prompt": "В меме Dunesday столкнулись «Дюна 3» и какой ещё фильм?",
+            "choices": [
+              "«Проект „Конец света“»",
+              "«Мстители: Доктор Дум»",
+              "«Одиссея»",
+              "«Человек-паук: Новый день»"
+            ],
+            "correct": 1,
+            "explanation": "Фанаты соединили названия Dune и Doomsday: обе картины вышли в один день, 18 декабря 2026, во многих странах, но не в России.",
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/"
+          },
+          "sourceEvidence": {
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/",
+            "fact": "Dec24 Russian recap confirms actual same-day international release & fan-made Dunesday meme. Independent Russian curator Dec9 and KYM trace contemporaneous fan usage; no Russian release claim.",
+            "corroboratingSources": [
+              "https://knowyourmeme.com/memes/dunesday",
+              "https://etonadoobygrat.ru/kalendar/dekabr-2026/",
+              "https://kino.mail.ru/news/146631-dyunsdej/"
+            ],
+            "mediaKey": null,
+            "mediaPolicy": "Text-only source-backed film meme context. No copyrighted still, clip, audio or lyrics fetched/reproduced."
+          },
+          "difficultyReason": "Tier4 current movie crossover, all answer options actual large 2026 releases.",
+          "reviewStatus": "revision proposed, independent review required",
+          "payloadSHA256": "98d5c5d6fdd4e11120a9e6b32bcdfb69476e2526faf4ff5545c76d1dfa2d7ea3",
+          "promptSHA256": "0b71b2cc3828c4570e41f9edb7f2584ba3fdcea77b89d1de5fac6ed3e80b8eb7"
+        },
+        {
+          "id": "v46-draft-1-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Из какого хоррора 2026 мем, где девушка за ужином отчаянно повторяет «нет»?",
+            "choices": [
+              "«Хокум»",
+              "«Закулисье реальности»",
+              "«Обсессия»",
+              "«Зловещие мертвецы»"
+            ],
+            "correct": 2,
+            "explanation": "В «Обсессии» реакция героини Никки на неловкий разговор за ужином стала популярным мемом в коротких видео.",
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/"
+          },
+          "sourceEvidence": {
+            "reference": "https://lifehacker.ru/memy-pro-kino-2026/",
+            "fact": "Directly accessible Lifehacker 24 Dec 2026 lines78–83 identifies the widely shared dinner denial and film title. Cinevista 19 Oct 2026 lines16,41–42 reports the actress confirming even her family uses the reaction GIF. No inaccessible source relied on; no extended dialogue reproduced.",
+            "corroboratingSources": [
+              "https://cinevista.ru/news/aktrisa-obsessii-otpravila-ottsu-gifku-so-2026-10-19"
+            ],
+            "mediaKey": null,
+            "mediaPolicy": "Text-only source-backed film meme context. No copyrighted still, clip, audio or lyrics fetched/reproduced."
+          },
+          "difficultyReason": "Tier5 identifies actual horror film by specific famous reaction; four plausible contemporary horror titles.",
+          "reviewStatus": "revision proposed, independent review required",
+          "payloadSHA256": "e246d5cf3395ac8da1600431d968ebc854e3d61afe912daf8adfd011e81f24da",
+          "promptSHA256": "5d542f09781cb68aba5a757373f2f48e1fbb3be8e7addeed6bcd386658ee06e7"
+        }
+      ]
+    },
+    {
+      "name": "Спорт, где всё пошло не по плану",
+      "context": "party",
+      "description": "Actual sports photographs, no viral label, no insult to subjects. Easy visual recognition → sport-specific rule.",
+      "rows": [
+        {
+          "id": "v46-draft-2-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Зачем этот дайвер притащил на дно утюг?",
+            "choices": [
+              "Поднять якорь",
+              "Погладить одежду",
+              "Проверить розетку",
+              "Найти клад"
+            ],
+            "correct": 1,
+            "explanation": "Это реальная фотография экстремальной глажки под водой, 2008 год.",
+            "reference": "https://commons.wikimedia.org/wiki/File:Highlander411_extreme_ironing.jpg",
+            "credit": "highlander411 / Wikimedia Commons, CC BY 2.0; 2008-09-02; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Highlander411_extreme_ironing.jpg",
+            "license": "https://creativecommons.org/licenses/by/2.0/",
+            "photo": "media/v16/m-689bc3ac6615b7.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://commons.wikimedia.org/wiki/File:Highlander411_extreme_ironing.jpg",
+            "fact": "File source description Underwater extreme ironing; licensed Flickr review confirmed 18 Apr 2023. No recommendation to attempt.",
+            "mediaKey": "iron",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Obvious amusing mismatch in photo.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "5a4aff58cce9f31f9373dc7920e278014c3c98b7d1b6fdea92fffbfdee6ab189",
+          "promptSHA256": "5caabaebd4e9106cb290f1cceaeca9ab3743ec6e993d53ef5dad5a7a282e7dfc"
+        },
+        {
+          "id": "v46-draft-2-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Из какой бытовой машины собрали этот гоночный тарантас?",
+            "choices": [
+              "Из квадроцикла",
+              "Из мотоблока",
+              "Из газонокосилки",
+              "Из снегоуборщика"
+            ],
+            "correct": 2,
+            "explanation": "На фотографии собственный гоночный трактор-газонокосилка автора; он относится к соревнованиям на таких машинах.",
+            "reference": "https://commons.wikimedia.org/wiki/File:Tracteur_tondeuse_de_course.jpg",
+            "credit": "Akoirium / Wikimedia Commons, CC BY-SA 4.0; 2021-08-13; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Tracteur_tondeuse_de_course.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "photo": "media/v16/m-0f04348f100d59.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://commons.wikimedia.org/wiki/File:Tracteur_tondeuse_de_course.jpg",
+            "fact": "Own work author identifies racing mower directly. No claim about verified top speed or design instructions.",
+            "mediaKey": "mowerclose",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Actual vehicle partially modified, reasonable alternative small machinery.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "040f3fde9c68dd3e9a68c0db2863be7c8240484249d379743f067cc2ddb7c0bc",
+          "promptSHA256": "58669ac61142f38cdaaf42d788f80394d813baf80997f78bb7931f1474d0951c"
+        },
+        {
+          "id": "v46-draft-2-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Что заменяет шайбу в хоккее на этих велосипедах?",
+            "choices": [
+              "Мяч для гольфа",
+              "Мяч для тенниса",
+              "Мяч для бейсбола",
+              "Мини-футбольный мяч"
+            ],
+            "correct": 1,
+            "explanation": "На фото игроки в хоккей на одноколёсных велосипедах. В правилах Международной федерации унициклинга предусмотрен теннисный мяч вместо шайбы.",
+            "reference": "https://unicycling.org/rulebook/team-hockey/",
+            "credit": "Tscheipi / Wikimedia Commons, CC BY 3.0; 2013-05-12; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Unicycle_Hockey_Eurocycle_1.jpg",
+            "license": "https://creativecommons.org/licenses/by/3.0/",
+            "photo": "media/v16/m-eeb066e6510c1f.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://unicycling.org/rulebook/team-hockey/",
+            "fact": "Official IUF rulebook 14A.1 identifies tennis ball and unicycle; photo shows this actual discipline.",
+            "mediaKey": "wheel",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Photo identifies unusual vehicle; question requires connecting visible sport to rule.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "21a248bc41e2c87cc227bd80a9d0ecb5d0a45460635d6f73aa992a2b2e2acec1",
+          "promptSHA256": "752c70c268bb48cf6455bc81816241b38046321cb690f2ab8bf6886c2f932d02"
+        },
+        {
+          "id": "v46-draft-2-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Как зовут гонки, где по асфальту едут на доске ногами вперёд?",
+            "choices": [
+              "Велотриал",
+              "Лонгборд-слалом",
+              "Стрит-люж",
+              "Фриран"
+            ],
+            "correct": 2,
+            "explanation": "Стрит-люж — спуск на низкой доске с колёсами. На официальных соревнованиях положение лёжа на спине, ногами вперёд.",
+            "reference": "https://www.worldskate.org/downhill/about/regulations.html?download=6407%3Askateboarding-downhill-rulebook-2023",
+            "credit": "Calixtocapi / Wikimedia Commons, PD-self; 2007; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Classic_luge_1.jpg",
+            "license": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "photo": "media/v16/m-e113588bd7d3b0.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.worldskate.org/downhill/about/regulations.html?download=6407%3Askateboarding-downhill-rulebook-2023",
+            "fact": "Source photo explicitly classic luge / street luge; World Skate 2024 rulebook p19 requires supine position feet forward.",
+            "mediaKey": "luge",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Unusual discipline name, visual differentiates.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "ab47278e6fada877270c27b05537e25b2d1af45f6050d2d6ec00799b6d885e2e",
+          "promptSHA256": "85986a014a2f703e2eec1ebd7374a964de89091bf78a471dcfead0cce946ccb9"
+        },
+        {
+          "id": "v46-draft-2-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Какая максимальная длина клюшки здесь по правилам 2018 года?",
+            "choices": [
+              "35 см",
+              "55 см",
+              "75 см",
+              "95 см"
+            ],
+            "correct": 0,
+            "explanation": "В регламенте CMAS 2018 клюшка должна помещаться в коробку длиной 35 см. На фото хорошо виден её компактный размер.",
+            "reference": "https://archives.cmas.org/document?fileId=5288&language=1#page=12",
+            "credit": "DavidUnderwater / Wikimedia Commons, CC BY-SA 3.0; 2009-03-14; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:OctopushTwoPlayers28092009.JPG",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-d502ad43d51907.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://archives.cmas.org/document?fileId=5288&language=1#page=12",
+            "fact": "CMAS official 2018 edition rule 3.3.9.2 limits stick to 350 mm-long internal box (pages12–13). Actual original photo shows players grasping very short sticks at bottom. This question explicitly uses published 2018 rule, not current 2025 edition (download login wall), so factual claim is narrow. Visual permits approximate size inference.",
+            "corroboratingSources": [
+              "https://archives.cmas.org/document?fileId=5288&language=1#page=13",
+              "https://www.cmas.org/hockey/how-to-regulations.html"
+            ],
+            "mediaKey": "pool",
+            "mediaPolicy": "Exact prior independently accepted rights/visual asset; no new fetch or modification."
+          },
+          "difficultyReason": "Tier5 rule fact made inferable from photographed hand-to-stick scale. Competing options vary substantially, not blind team-count guess.",
+          "reviewStatus": "revision proposed, independent review required",
+          "payloadSHA256": "6d1c30fb723f5916fb4a5ef7c7f29d62e6c1d4b19665c3f11e486013459bcae1",
+          "promptSHA256": "004a37163e029c328159b03fcd1ffdf2c20b30250f9ffcaad70b2f521fbd744c"
+        }
+      ]
+    },
+    {
+      "name": "Вещи, которые будто сломали физику",
+      "context": "party",
+      "description": "Real visual sequence, documentary stills and one silent original experiment clip; playful discovery, not claimed memes.",
+      "rows": [
+        {
+          "id": "v46-draft-3-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Какая закуска взрывается на этих кадрах?",
+            "choices": [
+              "Сухарики",
+              "Попкорн",
+              "Рисовые шарики",
+              "Кукурузные палочки"
+            ],
+            "correct": 1,
+            "explanation": "Это фотографическая последовательность, на которой раскрывается зерно кукурузы.",
+            "reference": "https://commons.wikimedia.org/wiki/File:Slowmotion_popcorn.gif",
+            "credit": "At09kg / Wikimedia Commons, CC BY-SA 3.0; 2011-11-02; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Slowmotion_popcorn.gif",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-fc5d809f89e6da.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://commons.wikimedia.org/wiki/File:Slowmotion_popcorn.gif",
+            "fact": "Source describes process of popping kernel. Original GIF has one frame containing a sequence, not animated.",
+            "mediaKey": "corn",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Familiar food, recognizable from the visible sequence.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "089e48ade49305ce060ad36245ddaf536c2743eeaafd8b88d7c4981934d46c29",
+          "promptSHA256": "8b6cf81e10d3379a0f52b281ecf61ef884516b359a93e8b9b1af4529d6e97645"
+        },
+        {
+          "id": "v46-draft-3-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Из чего получился этот фонтан, хотя насос не включали?",
+            "choices": [
+              "Из шнурка",
+              "Из цепочки шариков",
+              "Из провода",
+              "Из пружины"
+            ],
+            "correct": 1,
+            "explanation": "У этой цепочки один конец падает, а остальная часть образует дугу из-за движения звеньев. Явление называют цепным фонтаном.",
+            "reference": "https://www.tcm.phy.cam.ac.uk/blackboard/blackboard.html",
+            "credit": "Stephan Sprinz / Wikimedia Commons, CC BY 4.0; 2024-02-02; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Chain_fountain_02.jpg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "photo": "media/v16/m-e73a4e3f40de39.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.tcm.phy.cam.ac.uk/blackboard/blackboard.html",
+            "fact": "Cambridge explanation references chain of beads forming arch above container when one end falls; actual own photo labeled self-siphoning chain.",
+            "mediaKey": "chain",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "See real unusual arch and identify its material.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "c828213bceb91418738a0bce8580233883f4d3af1306f7802dc1c67887a24e40",
+          "promptSHA256": "69d32bc433e518eb4dcdc61bb876ffd5e4c1592285ec1b564795ec78f9f9cb14"
+        },
+        {
+          "id": "v46-draft-3-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Что смешали с водой, чтобы масса стала то твёрдой, то жидкой?",
+            "choices": [
+              "Сахар",
+              "Желатин",
+              "Картофельный крахмал",
+              "Соду"
+            ],
+            "correct": 2,
+            "explanation": "Автор опыта использовал воду и картофельный крахмал. Масса сопротивляется быстрому воздействию и течёт, когда её не сжимают.",
+            "reference": "https://commons.wikimedia.org/wiki/File:Non-Newtonian_Fluid_A28.ogv",
+            "credit": "Ciacho5 / Wikimedia Commons, CC BY-SA 4.0; 2015-05; без звука (в оригинале), перекодировано",
+            "source": "https://commons.wikimedia.org/wiki/File:Non-Newtonian_Fluid_A28.ogv",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "media": {
+              "kind": "video",
+              "file": "media/v16/m-1116a56b2cf007.mp4",
+              "variant": "original"
+            }
+          },
+          "sourceEvidence": {
+            "reference": "https://commons.wikimedia.org/wiki/File:Non-Newtonian_Fluid_A28.ogv",
+            "fact": "Source explicitly states potato starch and water; original has no audio stream, actual hand shaping and flowing video.",
+            "mediaKey": "starch",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Recognizable viral-style experiment, ingredient inference not visually explicit.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "b6455a54e76fa639d161dabb26c1da642f645b5fd12904e36bc1ca2a1173b5b2",
+          "promptSHA256": "64bcbb9d5f098345f1e41e4f4a50c10009002f0275c390e34c84aaae005b5661"
+        },
+        {
+          "id": "v46-draft-3-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Что заставило бы эту жидкость встать иглами?",
+            "choices": [
+              "Воздушный поток",
+              "Магнит",
+              "Ультразвук",
+              "Резкое охлаждение"
+            ],
+            "correct": 1,
+            "explanation": "Ферромагнитная жидкость содержит магнитные частицы. В сильном поле поверхность образует шипы.",
+            "reference": "https://demolab.chem.wisc.edu/solid-state-chemistry-demonstrations/solid-state-chemistry-ferrofluids-2/",
+            "credit": "Plami1 / Wikimedia Commons, CC BY 4.0; 2016-10-23; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Blue_form-neodymium-magnet.jpg",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "photo": "media/v16/m-458142c0dccca0.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://demolab.chem.wisc.edu/solid-state-chemistry-demonstrations/solid-state-chemistry-ferrofluids-2/",
+            "fact": "University of Wisconsin demonstration confirms strong magnet causes spikes; Commons source classified Ferrofluid and magnet.",
+            "mediaKey": "ferro",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Unfamiliar object; plausible physical causes.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "61ba69d073ec9594058fb9accfa1e586bf3e477c06cd08b41d21d887724c8298",
+          "promptSHA256": "d9a041bbb104173445b54c26f475881a367d11f4a7b819b78f55511215921bb1"
+        },
+        {
+          "id": "v46-draft-3-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Что не даёт капле сразу коснуться раскалённого металла?",
+            "choices": [
+              "Плёнка масла",
+              "Воздушное течение",
+              "Слой водяного пара",
+              "Магнитное поле"
+            ],
+            "correct": 2,
+            "explanation": "При эффекте Лейденфроста нижняя часть капли быстро испаряется, образуя прослойку пара между каплей и горячей поверхностью.",
+            "reference": "https://physics.aps.org/articles/v4/s133",
+            "credit": "Cryonic07 / Wikimedia Commons, CC BY-SA 3.0; 2008-10-14; уменьшено, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Water_droplet_Leidenfrost_effect_cropped.JPG",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-9acc950fcce435.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://physics.aps.org/articles/v4/s133",
+            "fact": "APS describes vapor cushion separating liquid drops from very hot surface; photo source explicitly shows Leidenfrost water droplet.",
+            "mediaKey": "dropnatural",
+            "mediaPolicy": "Original source, not a meme"
+          },
+          "difficultyReason": "Hardest visual inference; concrete explanation, not a term memorization question.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "aeeb30b38fca82c9da0628f166ea71653e9adbf9395173c97013a6cc2a2508f8",
+          "promptSHA256": "796318c6a91ebf6b15b6f989b67518d68ebc61df341c07c269f0457f82fefed5"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "iron": {
+      "key": "iron",
+      "title": "Highlander411 extreme ironing.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Highlander411_extreme_ironing.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Highlander411_extreme_ironing.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "sourcePath": "iron.jpg",
+      "sourceSha256": "63f22ed345572647beba141ae23d2915faaefbf08f67e07dab76c514559bb880",
+      "bytes": 51113,
+      "metadata": [
+        "DescriptionHighlander411 extreme ironing.jpg English: Underwater extreme ironing",
+        "Date 2 September 2008",
+        "Source https://www.flickr.com/photos/highlander411/2821935141/in/album-72157607016344186",
+        "Author highlander411"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by/2.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "deletionNomination": false,
+      "author": "highlander411",
+      "date": "2008-09-02",
+      "licenseText": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "kind": "image",
+      "file": "media/v16/m-689bc3ac6615b7.webp",
+      "localPath": "media/m-689bc3ac6615b7.webp",
+      "sha256": "689bc3ac6615b720033b2f7f3819e83e97423d1c04edc820e9cc206fa3516cb0",
+      "outputBytes": 27460,
+      "width": 494,
+      "height": 371,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "highlander411 / Wikimedia Commons, CC BY 2.0; 2008-09-02; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "mowerclose": {
+      "key": "mowerclose",
+      "title": "Tracteur tondeuse de course.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tracteur_tondeuse_de_course.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Tracteur_tondeuse_de_course.jpg",
+      "sourcePath": "mowerclose.jpg",
+      "sourceSha256": "c84a75bf8ceb05877c5a389f3b20d5384af72a3f4fbb97ac388ee5de7b7f4572",
+      "bytes": 3394503,
+      "metadata": [
+        "DescriptionTracteur tondeuse de course.jpg Français : Tracteur tondeuse de course de 20cv 691cc. 70 km/h max. Boite 5 vitesses séquentielle.",
+        "Date 13 August 2021, 10:18:35",
+        "Source Own work",
+        "Author Akoirium"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(2,880 × 2,160 pixels, file size: 3.24 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Akoirium",
+      "date": "2021-08-13",
+      "licenseText": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "image",
+      "file": "media/v16/m-0f04348f100d59.webp",
+      "localPath": "media/m-0f04348f100d59.webp",
+      "sha256": "0f04348f100d597b034401f25cef559e38314ad5dd3a1ca33f55210fd77a6205",
+      "outputBytes": 210758,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Akoirium / Wikimedia Commons, CC BY-SA 4.0; 2021-08-13; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "luge": {
+      "key": "luge",
+      "title": "Classic luge 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Classic_luge_1.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Classic_luge_1.jpg",
+      "sourcePath": "luge.jpg",
+      "sourceSha256": "5d9f1dd1f8ac654a617b78a6e13f6532f25565180f5b18facbfc4a9a7ba58ed6",
+      "bytes": 103580,
+      "metadata": [
+        "DescriptionClassic luge 1.jpg English: Classic luge ( also known as buttboard or street luge ) rider Español: Piloto de classic luge ( también conocido como buttboard )",
+        "Date 2007",
+        "Source Own work",
+        "Author Calixtocapi"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(800 × 533 pixels, file size: 101 KB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Calixtocapi",
+      "date": "2007",
+      "licenseText": "PD-self",
+      "license": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "kind": "image",
+      "file": "media/v16/m-e113588bd7d3b0.webp",
+      "localPath": "media/m-e113588bd7d3b0.webp",
+      "sha256": "e113588bd7d3b0df1b877863ea809082fede9a712a1141c99b9fe0cff116c346",
+      "outputBytes": 63294,
+      "width": 800,
+      "height": 533,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Calixtocapi / Wikimedia Commons, PD-self; 2007; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "wheel": {
+      "key": "wheel",
+      "title": "Unicycle Hockey Eurocycle 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Unicycle_Hockey_Eurocycle_1.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Unicycle_Hockey_Eurocycle_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "sourcePath": "wheel.jpg",
+      "sourceSha256": "944925a7d0b42cb87b43ceaec30b6e89747ee5ea5a576b06203f4c185600ea6f",
+      "bytes": 3877810,
+      "metadata": [
+        "DescriptionUnicycle Hockey Eurocycle 1.jpg English: Unicycle hockey players at Eurocycle 2013, Langenthal, Switzerland Deutsch: Einradhockeyspieler an der Eurocycle 2013 in Langenthal, Schweiz",
+        "Date 12 May 2013",
+        "Source Own work",
+        "Author Tscheipi"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by/3.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "deletionNomination": false,
+      "author": "Tscheipi",
+      "date": "2013-05-12",
+      "licenseText": "CC BY 3.0",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "kind": "image",
+      "file": "media/v16/m-eeb066e6510c1f.webp",
+      "localPath": "media/m-eeb066e6510c1f.webp",
+      "sha256": "eeb066e6510c1f40141e8faf81a43ce8af61d070c56fdef6731949eb6970b2a2",
+      "outputBytes": 46162,
+      "width": 960,
+      "height": 640,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Tscheipi / Wikimedia Commons, CC BY 3.0; 2013-05-12; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "pool": {
+      "key": "pool",
+      "title": "OctopushTwoPlayers28092009.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:OctopushTwoPlayers28092009.JPG",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/OctopushTwoPlayers28092009.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "sourcePath": "pool.jpg",
+      "sourceSha256": "a1606f1453297b2f25d936f99c984a713941ed4aa19fa60cad3e3790e91b4c23",
+      "bytes": 347532,
+      "metadata": [
+        "DescriptionOctopushTwoPlayers28092009.JPG English: Two players compete for the puck at the GB Underwater Hockey University Student Nationals 2009, held at Bangor University, Wales.",
+        "Date 14 March 2009",
+        "Source Own work",
+        "Author DavidUnderwater"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/3.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "deletionNomination": false,
+      "author": "DavidUnderwater",
+      "date": "2009-03-14",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "image",
+      "file": "media/v16/m-d502ad43d51907.webp",
+      "localPath": "media/m-d502ad43d51907.webp",
+      "sha256": "d502ad43d51907039d37aeb2b6b5bd4bed7da2a34fad4a336f941893e2c09725",
+      "outputBytes": 80792,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "DavidUnderwater / Wikimedia Commons, CC BY-SA 3.0; 2009-03-14; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "corn": {
+      "key": "corn",
+      "title": "Slowmotion popcorn.gif",
+      "source": "https://commons.wikimedia.org/wiki/File:Slowmotion_popcorn.gif",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Slowmotion_popcorn.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "sourcePath": "corn.gif",
+      "sourceSha256": "ec9c8da705d9cf4489b7e7aa73394f92b862bb4d46b6ef5070d398dcfbcb7af8",
+      "bytes": 95514,
+      "metadata": [
+        "DescriptionSlowmotion popcorn.gif English: The process of popping a kernelFrançais : Le processus d'un pop-corns qui saute",
+        "Date 2 November 2011",
+        "Source Own work",
+        "Author At09kg"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/3.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "deletionNomination": false,
+      "author": "At09kg",
+      "date": "2011-11-02",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "image",
+      "file": "media/v16/m-fc5d809f89e6da.webp",
+      "localPath": "media/m-fc5d809f89e6da.webp",
+      "sha256": "fc5d809f89e6dad988c9e0b611c201bddab2fe14e58fd4d329e30a730e463550",
+      "outputBytes": 9028,
+      "width": 960,
+      "height": 312,
+      "duration": null,
+      "transform": "Original still photographic sequence (one-frame GIF), resized and WebP encoded; not an animation.",
+      "credit": "At09kg / Wikimedia Commons, CC BY-SA 3.0; 2011-11-02; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "chain": {
+      "key": "chain",
+      "title": "Chain fountain 02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chain_fountain_02.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Chain_fountain_02.jpg",
+      "sourcePath": "chain.jpg",
+      "sourceSha256": "a685e98f4afc09ad781514830ce229a78c4117c550bc31ab33519e113cf05d2e",
+      "bytes": 2096014,
+      "metadata": [
+        "DescriptionChain fountain 02.jpg English: Self-siphoning chain of beads.",
+        "Date 2 February 2024, 20:53:45",
+        "Source Own work",
+        "Author Stephan Sprinz"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(2,606 × 3,909 pixels, file size: 2 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Stephan Sprinz",
+      "date": "2024-02-02",
+      "licenseText": "CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "image",
+      "file": "media/v16/m-e73a4e3f40de39.webp",
+      "localPath": "media/m-e73a4e3f40de39.webp",
+      "sha256": "e73a4e3f40de39235ca0f0bba27cb31f44f4a192372094064a681c77d75a95b6",
+      "outputBytes": 32282,
+      "width": 640,
+      "height": 960,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Stephan Sprinz / Wikimedia Commons, CC BY 4.0; 2024-02-02; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "starch": {
+      "key": "starch",
+      "title": "Non-Newtonian Fluid A28.ogv",
+      "source": "https://commons.wikimedia.org/wiki/File:Non-Newtonian_Fluid_A28.ogv",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Non-Newtonian_Fluid_A28.ogv",
+      "sourcePath": "starch.ogv",
+      "sourceSha256": "6f72f81e111d49d48734909f5a6fbfd9c4b6ce2d7734e5e881a5aa9e7030a2ba",
+      "bytes": 775635,
+      "metadata": [
+        "DescriptionNon-Newtonian Fluid A28.ogv Polski: Demonstracja płynu nienewtonowskiego na przykładzie mieszaniny mączki ziemniaczanej i wody.English: Mixture of water and potato starch as non-Newtonian fluid.",
+        "Date May 2015",
+        "Source Own work",
+        "Author Ciacho5"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(Ogg Theora video file, length 6.8 s, 640 × 480 pixels, 863 kbps, file size: 757 KB)",
+      "deletionNomination": false,
+      "author": "Ciacho5",
+      "date": "2015-05",
+      "licenseText": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "video",
+      "file": "media/v16/m-1116a56b2cf007.mp4",
+      "localPath": "media/m-1116a56b2cf007.mp4",
+      "sha256": "1116a56b2cf00788d33c0b26f0f8cfbaf8529ea6d7252c53bde7e323e5b209c2",
+      "outputBytes": 649070,
+      "width": 640,
+      "height": 480,
+      "duration": 6.76,
+      "transform": "Full silent original clip, H.264 MP4 re-encoded, metadata stripped; same CC BY-SA 4.0.",
+      "credit": "Ciacho5 / Wikimedia Commons, CC BY-SA 4.0; 2015-05; без звука (в оригинале), перекодировано",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "ferro": {
+      "key": "ferro",
+      "title": "Blue form-neodymium-magnet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_form-neodymium-magnet.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Blue_form-neodymium-magnet.jpg",
+      "sourcePath": "ferro.jpg",
+      "sourceSha256": "60027da073383cbd4cdf47028e68f727435fee7c16e6deecc833e44de1f967ea",
+      "bytes": 12222408,
+      "metadata": [
+        "DescriptionBlue form-neodymium-magnet.jpg Български: магнитEnglish: Ferrofluid",
+        "Date 23 October 2016, 23:55:26",
+        "Source Own work",
+        "Author Plami1"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by/4.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(6,720 × 4,480 pixels, file size: 11.66 MB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Plami1",
+      "date": "2016-10-23",
+      "licenseText": "CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "image",
+      "file": "media/v16/m-458142c0dccca0.webp",
+      "localPath": "media/m-458142c0dccca0.webp",
+      "sha256": "458142c0dccca0130000a4e4ef407d763f1dce5ac60bfb16be3f7da3fd6314c4",
+      "outputBytes": 85690,
+      "width": 960,
+      "height": 640,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Plami1 / Wikimedia Commons, CC BY 4.0; 2016-10-23; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "dropnatural": {
+      "key": "dropnatural",
+      "title": "Water droplet Leidenfrost effect cropped.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_droplet_Leidenfrost_effect_cropped.JPG",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Water_droplet_Leidenfrost_effect_cropped.JPG",
+      "sourcePath": "dropnatural.jpg",
+      "sourceSha256": "265955db6ce6f3fc2f589da4d12211d81b60b151c5fed36a5852ef54b54fe244",
+      "bytes": 748770,
+      "metadata": [
+        "DescriptionWater droplet Leidenfrost effect cropped.JPG English: A water droplet experiencing Leidenfrost effect on a hot stove hot plate.",
+        "Date 14 October 2008, 10:57:07",
+        "Source Own work",
+        "Author Cryonic07"
+      ],
+      "licenses": [
+        "//creativecommons.org/licenses/by-sa/3.0/deed.en",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "fileInfo": "(1,600 × 1,204 pixels, file size: 731 KB, MIME type: image/jpeg)",
+      "deletionNomination": false,
+      "author": "Cryonic07",
+      "date": "2008-10-14",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "image",
+      "file": "media/v16/m-9acc950fcce435.webp",
+      "localPath": "media/m-9acc950fcce435.webp",
+      "sha256": "9acc950fcce43532d096710c3b73452031c3f45d4c3fb2ba4f245a8555cabf8f",
+      "outputBytes": 66020,
+      "width": 960,
+      "height": 722,
+      "duration": null,
+      "transform": "Full original still, resized to maximum 960 px edge; encoded WebP, metadata stripped.",
+      "credit": "Cryonic07 / Wikimedia Commons, CC BY-SA 3.0; 2008-10-14; уменьшено, WebP",
+      "classification": "actual source recording/documentary photo, not viral meme or generated art",
+      "status": "author proposal, independent rights/visual gate pending"
+    }
+  },
+  "heldSourceNotes": [
+    "No protected music or soundtrack downloaded. Video candidates mower, spring, drop, peep and stapler had audio-bearing source metadata, so no originals retrieved; alternative image files used.",
+    "Bed race photo held: recognizable Up film-inspired house could implicate rights, and bed visually unclear.",
+    "Distant lawnmower race photo held, close own-work racing mower selected instead.",
+    "Annotated Leidenfrost photograph held; selected unannotated real droplet image.",
+    "No actual cat feeder meme image or original video license verified: source text trivia only.",
+    "No claim that everyday science/sports sources are new viral memes.",
+    "Four rejected text entries replaced with actual 2026 film-meme contexts independently sourced; no movie image, audio, video or extended dialogue fetched. Sports tier5 retains exact old licensed photo but now asks visually deducible stick-size under explicitly dated official rules."
+  ],
+  "revisionOf": "713fa72134125c62d177591d19b3f711b6a8d03d510f03363134e8b4bc2e2bd7",
+  "acceptedFromCandidateSha256": "28cfadf93a82b9daf62a41f998949b43ecddc97993b0062b2b6c51fb5155a156"
+}

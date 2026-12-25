@@ -1,0 +1,254 @@
+[
+  {
+    "index": 27,
+    "inventoryId": "constructor:b12-ch-030",
+    "id": "constructor:b12-ch-030",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Пижон перед зеркалом",
+    "beforePayload": {
+      "id": "b12-ch-030",
+      "game": "charades",
+      "prompt": "Пижон перед зеркалом",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "861d82028e15cd935cf21106f20d4cffbd6915c93c187f2724578e533993ae43",
+    "afterPrompt": "Женатый флиртует тайком",
+    "afterPayload": {
+      "id": "b12-ch-030",
+      "game": "charades",
+      "prompt": "Женатый флиртует тайком",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "a2a327cb31b299688965673a2d1d3240b8fffb752b17805f7a65bf0a437d873e",
+    "afterPromptDigest": "24e4d31494de92bb142028f6557a7b5da95fcdf3136138df36a499082c4d0bef",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три слова, явно взрослый красный флаг: женатый человек тайно флиртует. Мимически показать кольцо на пальце, оглянуться и послать воздушный поцелуй воображаемому собеседнику. Никаких прикосновений к игрокам.",
+    "semanticScan": [
+      "Прятать обручальное кольцо — другое действие, кольцо не скрывают; Неловкий воздушный поцелуй — только физическое действие, нет супружеской тайны. Не повторяет предыдущие находку белья или флирт с официанткой."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround3",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "strict-category-context-missing"
+      ],
+      "independentReason": "Можно показать, что нашёл трусы, но нельзя из текста/жестов установить, что чужие трусы принадлежат любовнику или обнаружены на свидании; люди находят их в обычной прачечной, раздевалке, чемодане. Тег adult badDate/adultRedFlags всё ещё подразумевается автором, не выражен карточкой. Нужен короткий конкретный видимый контекст, например находка под чужой подушкой; заново проверить пантомиму и возраст.",
+      "priorAfterDigest": "b566867609fdcb53fef847c9b0b9d65d3f5c6b892a17c277f6f699162127ef15",
+      "gateSha256": "fe471984"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 67,
+    "inventoryId": "constructor:b11-im-020",
+    "id": "constructor:b11-im-020",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Неожиданная слава",
+    "beforePayload": {
+      "id": "b11-im-020",
+      "game": "imposter",
+      "prompt": "Неожиданная слава",
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Награда",
+        "Премия"
+      ]
+    },
+    "beforeDigest": "d79a0fe1a4164aab1c460c458d4f8cd62618f114f44017d020da61ae64b8cb44",
+    "afterPrompt": "Две доски",
+    "afterPayload": {
+      "id": "b11-im-020",
+      "game": "imposter",
+      "prompt": "Две доски",
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Доска почёта",
+        "Доска позора"
+      ]
+    },
+    "afterPayloadDigest": "af9c14c37cb9bea5d8b2ea16bfebe0018e6a84b1cc0228168a43757038e58a3b",
+    "afterPromptDigest": "04ef3fc6e7df83b54e06ceaf54d6449d7ab2fdcab1fce790dfaf99996cde4c50",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Публичное признание и публичный стыд: оба похожие доски с фотографиями/именами, но противоположная репутация. Вымышленная шуточная доска позора даёт смешные подсказки про провалы, награды и школьные стенды.",
+    "semanticScan": [
+      "Доска почёта есть в Alias, но не как Imposter пара; прежние Кубок/Медаль и Орден/Грамота не повторены; точной перевёрнутой пары нет."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround3",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "humor-category-mismatch"
+      ],
+      "independentReason": "Теперь пара физически различима и уже не повторяет медаль/кубок. Но орден/почётная грамота — обычные официальные награды, ни в одном видимом игрокам слове нет юмористического контекста, а строгий humor-тег остаётся. Нужна пара признания в абсурдной или ироничной ситуации, не простое официальное награждение. Humor N/A для дедукции, но explicit humor tag обязан совпадать.",
+      "priorAfterDigest": "61d1e56cffabb62d89e031626274014cdedeb87f400beade7b93691b451319fb",
+      "gateSha256": "fe471984"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 91,
+    "inventoryId": "constructor:b02-ph-007",
+    "id": "constructor:b02-ph-007",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+    "beforePayload": {
+      "id": "b02-ph-007",
+      "game": "phone",
+      "prompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "87a5f717d93f94915b4ab31d1238d3f6409750ce0a2c5a3aedc44512e35676f7",
+    "afterPrompt": "В рабочем чате фото кружевных трусов, коллеги закрывают лица руками.",
+    "afterPayload": {
+      "id": "b02-ph-007",
+      "game": "phone",
+      "prompt": "В рабочем чате фото кружевных трусов, коллеги закрывают лица руками.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "161025a1827479aaeba55062de26b132eaae61cfdc8864bf8b50e9550212982d",
+    "afterPromptDigest": "2f6cdd19a8e34844319ac73e070a9e98e97d44864b30a49a37a306c9f601194c",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослое неловкое сообщение, не просто поцелуй телефона. Легко нарисовать экран/чат с изображением белья и группу коллег с руками на лицах. Изображать только вымышленное фото вещи, не человека и не личную переписку.",
+    "semanticScan": [
+      "Ухажёр шлёт пошлый стикер в семейный чат, мама держит телефон — семейный получатель, стикер и одна реакция; здесь иной коллективный рабочий контекст, реальный предмет на фото и общая реакция. Парень целует телефон с рабочим чатом — отсутствует поцелуй, скрытие телефона и ухажёр."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround3",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "semantic-near-duplicate",
+        "adult-chats-context-missing"
+      ],
+      "independentReason": "В действующей Phone уже «Парень целует телефон, на экране которого рабочий чат»; тот же основной рисуемый жест и телефон, новый курьер/трусы — добавленные детали. Кроме того экран не обязательно содержит взрослую переписку (может быть фото). Для adultChats нужен иной видимый гэг с отличимым чатом.",
+      "priorAfterDigest": "9652e5078e883c6cb60a59ff2ef0e1224df744971d7d7d7aac503eba53e83efc",
+      "gateSha256": "fe471984"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  }
+]

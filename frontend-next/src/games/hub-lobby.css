@@ -49,3 +49,22 @@
 .hub-card input[aria-invalid=true]{border-color:#ffb1a3}
 .hub-card .hub-code-help,.hub-card .hub-code-error{font-size:14px;line-height:1.45;margin-top:-5px}
 .hub-card .hub-code-error{color:#ffd2c9;font-weight:650}
+
+/* Lobby primary actions before optional room settings. Do not change the
+   single-column answer controls inside active matches. */
+.hub-lobby-jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;min-width:0}
+.hub-lobby-jumps button{font-size:13px;padding:8px;min-width:0}
+.hub-lobby-core .hub-invites{gap:7px}
+.hub-lobby-core .hub-invites .lobby-invite{margin:0}
+.hub-lobby-core .hub-game-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.hub-lobby-core .hub-game-options button{min-width:0;min-height:44px;gap:4px;padding:9px;font-size:14px;line-height:1.25}
+.hub-lobby-core .hub-game-options button span{min-width:0;overflow-wrap:anywhere}
+.hub-lobby-core .hub-game-options button svg{flex:none}
+.hub-root :is(h2,h3)[tabindex="-1"]:focus-visible{outline:2px solid #ffc080;outline-offset:3px;border-radius:4px}
+/* Closed invitations are compact; opening a QR restores the full-width,
+   original-size QR and share controls. */
+.hub-lobby-core .hub-invites:not(:has(.lobby-invite[open])){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hub-lobby-core .hub-invites:not(:has(.lobby-invite[open])) summary{gap:6px;padding:9px 8px;min-width:0;min-height:60px;font-size:14px}
+.hub-lobby-core .hub-invites:not(:has(.lobby-invite[open])) summary>span{min-width:0;overflow-wrap:anywhere}
+.hub-lobby-core .hub-invites:not(:has(.lobby-invite[open])) summary>svg{flex:none;width:18px}
+.hub-lobby-core .hub-invites:not(:has(.lobby-invite[open])) summary::after{font-size:17px}

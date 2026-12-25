@@ -29,12 +29,12 @@ test('v9 local adult isolation, save restore, consent guard before mutation',()=
   const g=newGame("solo",["Игрок"],true,seed*127,30,"party-inline-v9",mood);assert.deepEqual(restore(g),g);const d=localDeck(g);assert.deepEqual(localDeck(restore(g)),d);
   for(const group of d.groups){if(Object.hasOwn(extension21,group.title)){assert.equal(mood,"hot");newThemes.add(group.title);}for(const q of group.clues)assert.ok(q.choices[q.answer]);}
  }assert.equal(newThemes.size,7);
- const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:45/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/action==="join"&&tusnya&&\(roomCatalog===21\|\|roomCatalog===22\|\|roomCatalog===23\|\|roomCatalog===24\|\|roomCatalog===25\|\|roomCatalog===26\|\|roomCatalog===27\|\|roomCatalog===28\|\|roomCatalog===29\|\|roomCatalog===30\|\|roomCatalog===31\|\|roomCatalog===32\|\|roomCatalog===33\|\|roomCatalog===34\|\|roomCatalog===35\|\|roomCatalog===36\|\|roomCatalog===37\|\|roomCatalog===38\|\|roomCatalog===39\|\|roomCatalog===40\|\|roomCatalog===41\|\|roomCatalog===42\|\|roomCatalog===43\|\|roomCatalog===44\|\|roomCatalog===45\)&&current\.state\.rules\?\.pack==="dark"&&authSeat\(current\.state,actor\)<0&&data\.acceptedSpicy!==true/);assert.ok(index.indexOf('code:"SPICY_CONSENT"')<index.indexOf('const change=apply('));
+ const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:46/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/action==="join"&&tusnya&&\(roomCatalog===21\|\|roomCatalog===22\|\|roomCatalog===23\|\|roomCatalog===24\|\|roomCatalog===25\|\|roomCatalog===26\|\|roomCatalog===27\|\|roomCatalog===28\|\|roomCatalog===29\|\|roomCatalog===30\|\|roomCatalog===31\|\|roomCatalog===32\|\|roomCatalog===33\|\|roomCatalog===34\|\|roomCatalog===35\|\|roomCatalog===36\|\|roomCatalog===37\|\|roomCatalog===38\|\|roomCatalog===39\|\|roomCatalog===40\|\|roomCatalog===41\|\|roomCatalog===42\|\|roomCatalog===43\|\|roomCatalog===44\|\|roomCatalog===45\|\|roomCatalog===46\)&&current\.state\.rules\?\.pack==="dark"&&authSeat\(current\.state,actor\)<0&&data\.acceptedSpicy!==true/);assert.ok(index.indexOf('code:"SPICY_CONSENT"')<index.indexOf('const change=apply('));
 });
 
-test('new public game entry points actually select catalog 36 and local v24, without changing MyDay',()=>{
+test('new public game entry points actually select catalog 46 and local v34, without changing MyDay',()=>{
  const local=fs.readFileSync(new URL('../src/games/Games.tsx',import.meta.url),'utf8');
  const online=fs.readFileSync(new URL('../src/games/Online.tsx',import.meta.url),'utf8');
- assert.match(local,/isTusnya\(\)\?"party-inline-v33":"party-inline-2026"/);
- assert.match(online,/editorialRevision:isTusnya\(\)\?45:undefined/);
+ assert.match(local,/isTusnya\(\)\?"party-inline-v34":"party-inline-2026"/);
+ assert.match(online,/editorialRevision:isTusnya\(\)\?46:undefined/);
 });

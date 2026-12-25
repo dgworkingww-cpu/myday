@@ -6,7 +6,7 @@ import type {PartyRoom} from "../tusnya-party/engine.ts";
 export const hubGames=["svoyak","flag","sync","who","spy","imposter","caption","phone","lie"] as const;
 export type HubGame=typeof hubGames[number];
 export type HubPhase="lobby"|"vote"|"selected"|"playing"|"closed";
-type Player={actor:string;seat:string;name:string;ready:boolean;score:number;captionV1?:boolean;captionVisualV1?:boolean;captionV5?:boolean;phoneV1?:boolean;lieV1?:boolean;svoyakV42?:boolean;svoyakV43?:boolean;svoyakV44?:boolean;svoyakV45?:boolean};
+type Player={actor:string;seat:string;name:string;ready:boolean;score:number;captionV1?:boolean;captionVisualV1?:boolean;captionV5?:boolean;phoneV1?:boolean;lieV1?:boolean;svoyakV42?:boolean;svoyakV43?:boolean;svoyakV44?:boolean;svoyakV45?:boolean;svoyakV46?:boolean};
 type Observer={actor:string};
 type Poll={id:number;options:HubGame[];votes:Record<string,HubGame>;deadline:number};
 type Choice={game:HubGame;counts:Partial<Record<HubGame,number>>};
@@ -34,6 +34,7 @@ export const phoneReady=(r:HubRoom)=>r.players.length>=3&&r.players.every(p=>p.p
 export const svoyakCatalog42Ready=(r:HubRoom)=>r.players.length>=2&&r.players.every(p=>p.svoyakV42===true);
 export const svoyakCatalog43Ready=(r:HubRoom)=>svoyakCatalog42Ready(r)&&r.players.every(p=>p.svoyakV43===true);
 export const svoyakCatalog44Ready=(r:HubRoom)=>svoyakCatalog43Ready(r)&&r.players.every(p=>p.svoyakV44===true);
+export const svoyakCatalog46Ready=(r:HubRoom)=>svoyakCatalog45Ready(r)&&r.players.every(p=>p.svoyakV46===true);
 export const svoyakCatalog45Ready=(r:HubRoom)=>svoyakCatalog44Ready(r)&&r.players.every(p=>p.svoyakV45===true);
 export const lieReady=(r:HubRoom)=>r.players.length>=3&&r.players.every(p=>p.lieV1===true);
 const canPlayHere=(r:HubRoom,game:HubGame)=>canPlay(game,r.players.length)&&(game!=="caption"||captionReady(r))&&(game!=="phone"||phoneReady(r))&&(game!=="lie"||lieReady(r));
@@ -83,7 +84,7 @@ export function mutateHub(old:HubRoom,actor:string,c:HubMutation,now=Date.now())
   r.adultConsent=[];stopAdult(r);return r;
  }
  case "rename":lobby(r);p.name=ensureName(r,c.name,actor);return p.name===player.name?old:r;
- case "ready":lobby(r);if(typeof c.ready!=="boolean")return fail("BAD_INPUT","Укажи готовность.",400);const cap=c.captionProtocol===1,visual=cap&&c.captionVisualProtocol===1,caption5=visual&&c.captionRevision===5,phone=c.phoneProtocol===1,lie=c.lieProtocol===1,svoyak42=c.svoyakCatalog===42||c.svoyakCatalog===43||c.svoyakCatalog===44||c.svoyakCatalog===45,svoyak43=c.svoyakCatalog===43||c.svoyakCatalog===44||c.svoyakCatalog===45,svoyak44=c.svoyakCatalog===44||c.svoyakCatalog===45,svoyak45=c.svoyakCatalog===45;if(p.ready===c.ready&&!!p.captionV1===cap&&!!p.captionVisualV1===visual&&!!p.captionV5===caption5&&!!p.phoneV1===phone&&!!p.lieV1===lie&&!!p.svoyakV42===svoyak42&&!!p.svoyakV43===svoyak43&&!!p.svoyakV44===svoyak44&&!!p.svoyakV45===svoyak45)return old;p.ready=c.ready;p.captionV1=cap||undefined;p.captionVisualV1=visual||undefined;p.captionV5=caption5||undefined;p.phoneV1=phone||undefined;p.lieV1=lie||undefined;p.svoyakV42=svoyak42||undefined;p.svoyakV43=svoyak43||undefined;p.svoyakV44=svoyak44||undefined;p.svoyakV45=svoyak45||undefined;return r;
+ case "ready":lobby(r);if(typeof c.ready!=="boolean")return fail("BAD_INPUT","Укажи готовность.",400);const cap=c.captionProtocol===1,visual=cap&&c.captionVisualProtocol===1,caption5=visual&&c.captionRevision===5,phone=c.phoneProtocol===1,lie=c.lieProtocol===1,svoyak42=c.svoyakCatalog===42||c.svoyakCatalog===43||c.svoyakCatalog===44||c.svoyakCatalog===45||c.svoyakCatalog===46,svoyak43=c.svoyakCatalog===43||c.svoyakCatalog===44||c.svoyakCatalog===45||c.svoyakCatalog===46,svoyak44=c.svoyakCatalog===44||c.svoyakCatalog===45||c.svoyakCatalog===46,svoyak45=c.svoyakCatalog===45||c.svoyakCatalog===46,svoyak46=c.svoyakCatalog===46;if(p.ready===c.ready&&!!p.captionV1===cap&&!!p.captionVisualV1===visual&&!!p.captionV5===caption5&&!!p.phoneV1===phone&&!!p.lieV1===lie&&!!p.svoyakV42===svoyak42&&!!p.svoyakV43===svoyak43&&!!p.svoyakV44===svoyak44&&!!p.svoyakV45===svoyak45&&!!p.svoyakV46===svoyak46)return old;p.ready=c.ready;p.captionV1=cap||undefined;p.captionVisualV1=visual||undefined;p.captionV5=caption5||undefined;p.phoneV1=phone||undefined;p.lieV1=lie||undefined;p.svoyakV42=svoyak42||undefined;p.svoyakV43=svoyak43||undefined;p.svoyakV44=svoyak44||undefined;p.svoyakV45=svoyak45||undefined;p.svoyakV46=svoyak46||undefined;return r;
  case "transfer":{if(r.active?.svoyak)return fail("BAD_PHASE","Ведущий Свояка меняется после матча.");const target=r.players.find(p=>p.seat===c.target);if(!target)return fail("BAD_INPUT","Игрок не найден.",400);if(r.host===target.actor)return old;r.host=target.actor;return r;}
  case "kick":{
   if(r.phase==="playing")return fail("BAD_PHASE","Дождись завершения текущей игры.");

@@ -1,0 +1,725 @@
+[
+  {
+    "index": 10,
+    "inventoryId": "constructor:b16-au-001",
+    "id": "constructor:b16-au-001",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "childhood",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько придуманных прозвищ может получить плюшевый монстр за 20 секунд?",
+    "beforePayload": {
+      "id": "b16-au-001",
+      "game": "auction",
+      "prompt": "Сколько придуманных прозвищ может получить плюшевый монстр за 20 секунд?",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "b4488d044f20be22c56da7ce28a6ef7cdf97b41d69c5244cbe9409c765fcb74d",
+    "afterPrompt": "Предметы, которыми в детстве заменяли микрофон",
+    "afterPayload": {
+      "id": "b16-au-001",
+      "game": "auction",
+      "prompt": "Предметы, которыми в детстве заменяли микрофон",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "7960b3c7b9d9e39b4c5e0c091ad987dea35b4e2b83907c15fa5cd9b80f4834be",
+    "afterPromptDigest": "4d5a4007624e5cee2f88f095715dcb61a54b45463c32f20a20770218cf27b2a6",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Ставка на конечные различимые бытовые предметы (расчёска, пульт, морковка), не бесконечные придуманные клички. Игровой таймер единственный.",
+    "semanticScan": [
+      "Сколько вещей, которыми в детстве заменяли меч, назовёшь? — другая функция и другие типичные предметы; нет совпадающей темы микрофона."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unbounded-auction-task"
+      ],
+      "independentReason": "Короче и без конфликтующего таймера, но любая вереница человеческих имён или бессмысленных слов засчитывается как клички. Не задано забавное/сравнимое ограничение, ставки практически не отражают сложность. Добавить конкретный узнаваемый забавный контекст, например «Клички плюшевого монстра как у босса мафии», повторно проверить судейство.",
+      "priorAfterDigest": "b0d6dec7c883386a2126fb3b6e94dd780d0033cfe5a2c7a7ba275630704e76ca",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 27,
+    "inventoryId": "constructor:b12-ch-030",
+    "id": "constructor:b12-ch-030",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Пижон перед зеркалом",
+    "beforePayload": {
+      "id": "b12-ch-030",
+      "game": "charades",
+      "prompt": "Пижон перед зеркалом",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "861d82028e15cd935cf21106f20d4cffbd6915c93c187f2724578e533993ae43",
+    "afterPrompt": "Находит чужие трусы",
+    "afterPayload": {
+      "id": "b12-ch-030",
+      "game": "charades",
+      "prompt": "Находит чужие трусы",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "4108d1a7f7aaa4b408bdf499de80e002f64681d5d1a74ea216af16e8d3236007",
+    "afterPromptDigest": "b566867609fdcb53fef847c9b0b9d65d3f5c6b892a17c277f6f699162127ef15",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Три конкретных слова. Мимикой показать обнаружение белья и испуг/возмущение, взрослый красный флаг после свидания; ничего с реальными людьми делать не надо.",
+    "semanticScan": [
+      "Трусы в кармане — статичный предмет; прячет презервативы — другое действие и предмет; прячет любовную переписку — другой объект."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "adult-intensity-mismatch",
+        "charades-role-ambiguity"
+      ],
+      "independentReason": "Флирт с официанткой может происходить вне свидания и не являться возрастной сценой; уровень4 badDate/adultRedFlags не выражен. В пантомиме отдельно показать, что собеседник именно официантка, а не официант, также сложно. Нужен видимый взрослый провал свидания.",
+      "priorAfterDigest": "b4eb39575a150640362adea5259d2f8ad96fe2d9b12b371f49c77695b6c5b486",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 67,
+    "inventoryId": "constructor:b11-im-020",
+    "id": "constructor:b11-im-020",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "reputation",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Неожиданная слава",
+    "beforePayload": {
+      "id": "b11-im-020",
+      "game": "imposter",
+      "prompt": "Неожиданная слава",
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Награда",
+        "Премия"
+      ]
+    },
+    "beforeDigest": "d79a0fe1a4164aab1c460c458d4f8cd62618f114f44017d020da61ae64b8cb44",
+    "afterPrompt": "Две награды",
+    "afterPayload": {
+      "id": "b11-im-020",
+      "game": "imposter",
+      "prompt": "Две награды",
+      "topics": [
+        "reputation",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Орден",
+        "Почётная грамота"
+      ]
+    },
+    "afterPayloadDigest": "bd29c53480828b6c6974ea079c374d214139ba423ab07e16c567dbdb08c07e96",
+    "afterPromptDigest": "61d1e56cffabb62d89e031626274014cdedeb87f400beade7b93691b451319fb",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Два физически различных наградных объекта: металлический знак и бумажный документ. Общая тема признания достижений, но ясно различимые подсказки.",
+    "semanticScan": [
+      "Награда / Премия — исходная пересекающаяся пара; Кубок / Медаль — предыдущий held duplicate, исключён. Точных пар с орденом/грамотой нет."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unordered-exact-pair-duplicate",
+        "humor-category-mismatch"
+      ],
+      "independentReason": "В active constructor:b16-im-016 уже та же пара «Медаль / Кубок» в обратном порядке. Также никакого самостоятельного смешного контекста в обычных наградах для тега humor. Нужно не добавлять второй экземпляр. Humor N/A для дедукции, но explicit humor tag требует контекста.",
+      "priorAfterDigest": "ef46273450e66a04bc118e340664b5bd482d08a182d4c68a70aff2dfaf5f087a",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 70,
+    "inventoryId": "constructor:b06-im-013",
+    "id": "constructor:b06-im-013",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Соблазнительный комплимент",
+    "beforePayload": {
+      "id": "b06-im-013",
+      "game": "imposter",
+      "prompt": "Соблазнительный комплимент",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Подкат",
+        "Комплимент"
+      ]
+    },
+    "beforeDigest": "c3b576b6cef3bb340c0c5426645ba010f69f655b6a5f3d4a623e54283c56ad6b",
+    "afterPrompt": "Два пошлых сообщения",
+    "afterPayload": {
+      "id": "b06-im-013",
+      "game": "imposter",
+      "prompt": "Два пошлых сообщения",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Пошлый стикер",
+        "Пошлое голосовое"
+      ]
+    },
+    "afterPayloadDigest": "4d6b1f74dca2f9f711b7bcf05f1edc10b70b8af985166cb60283c849f941f878",
+    "afterPromptDigest": "436983f69118418b24559c5ee1abd1035c802bad70f879d5a4b49bc7cc3804f8",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Два конкретных способа взрослого флирта, один картинка, другой звук. Схожие неловкие контексты и различимые физические признаки, не подразумевает реальную отправку.",
+    "semanticScan": [
+      "Пьяное признание / Пьяная голосовуха — одна форма и состояние, здесь визуальный стикер vs аудио; не повторяет прежнюю пару."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Пара механически хороша, но поцелуи в губы/шею не обязательно взрослые, уровень4 adult/скрытые симпатии не следуют из доступных роли слов; контекст не показывает взрослый провал. Подходит для обычного флирта, но не как ремонт строгого adult-пула. Humor N/A: дедукция.",
+      "priorAfterDigest": "edc790c519fe040df2876a27e68f199410a9c2864b591025d870875f37425c76",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 91,
+    "inventoryId": "constructor:b02-ph-007",
+    "id": "constructor:b02-ph-007",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+    "beforePayload": {
+      "id": "b02-ph-007",
+      "game": "phone",
+      "prompt": "Во время свидания телефон голосом навигатора прочитал совсем не тот чат.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "87a5f717d93f94915b4ab31d1238d3f6409750ce0a2c5a3aedc44512e35676f7",
+    "afterPrompt": "Парень в трусах целует экран телефона, а курьер заглядывает в дверь.",
+    "afterPayload": {
+      "id": "b02-ph-007",
+      "game": "phone",
+      "prompt": "Парень в трусах целует экран телефона, а курьер заглядывает в дверь.",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "6c627e0ca8368b7b4a9af73ed446331759170bce76e4edff49f3c984c63c6f46",
+    "afterPromptDigest": "9652e5078e883c6cb60a59ff2ef0e1224df744971d7d7d7aac503eba53e83efc",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Взрослая неловкость, любовный чат перед чужим человеком. Четыре легко рисуемых признака: трусы, поцелуй экрана, человек у двери с коробкой. Не скрывает телефон и не требует букв.",
+    "semanticScan": [
+      "Парень в трусах дарит девушке букет, прикрываясь подушкой — иной гэг; ухажёр шлёт пошлый стикер в семейный чат, мама держит телефон — иной сюжет и персонаж. Не повторяет телефон с сердечком под меню/за предметом."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "semantic-near-duplicate",
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "В действующей b17-ph-029 уже парень с кольцом прячет телефон с любовными сердечками, b10-ph-025 выхватывает телефон с сердечком. Новый гэг снова скрывает сердечко на телефоне лишь другим предметом, отсутствует явный взрослый контекст или признание.",
+      "priorAfterDigest": "c29f722b922a03a64c7d94c3f17abe28f639073984de3d1df3b06632481a01df",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 105,
+    "inventoryId": "constructor:b18-sp-021",
+    "id": "constructor:b18-sp-021",
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Магазин необычного белья",
+    "beforePayload": {
+      "id": "b18-sp-021",
+      "game": "spy",
+      "prompt": "Магазин необычного белья",
+      "topics": [
+        "adult",
+        "bawdy"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5,
+      "roles": [
+        "Кассир",
+        "Консультант",
+        "Покупатель",
+        "Курьер",
+        "Администратор",
+        "Стилист"
+      ]
+    },
+    "beforeDigest": "42e0d35731c1a5245c7d28449cc356bb7cd09b0c3b6482a6be2cc69302f122bd",
+    "afterPrompt": "Бюро находок стриптиз-клуба",
+    "afterPayload": {
+      "id": "b18-sp-021",
+      "game": "spy",
+      "prompt": "Бюро находок стриптиз-клуба",
+      "topics": [
+        "adult",
+        "bawdy"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5,
+      "roles": [
+        "Администратор",
+        "Гость",
+        "Гардеробщик",
+        "Охранник",
+        "Уборщик",
+        "Артист"
+      ]
+    },
+    "afterPayloadDigest": "1b060df2ce90f29d97258ea1876d865465951a253134801f6553e590a66bba36",
+    "afterPromptDigest": "6cc5a745030f02f477f6472631097dea61f8b47e491ead0f5a620df6a0a3d394",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Понятное взрослое место с вымышленными неловкими находками; роли связаны с потерянными вещами и различаются. Это не само шоу, не магазин или переупаковка белья.",
+    "semanticScan": [
+      "Стриптиз-клуб — общая локация, но здесь отдельная служба находок с другими задачами; Отдел возврата интимных товаров — магазин с покупкой, не бюро находок."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В действующей b10-sp-013 уже «Конкурс стендап-комиков» со схожими ролями комика, зрителя и звукаря. Кастинг пошлых комиков вместо конкурса — только стадия шоу и прилагательное; нет действительно иной локации/событий. Предложить особенное взрослое место, а не ещё один сценический стендап.",
+      "priorAfterDigest": "3c81f700509a057fb4023f9e455fb774414ed98c10796f29bb85e794426de659",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 148,
+    "inventoryId": "constructor:b11-wr-012",
+    "id": "constructor:b11-wr-012",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "parties",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что делают под музыку ногами: танцуют или печатают?",
+    "beforePayload": {
+      "id": "b11-wr-012",
+      "game": "wrong",
+      "prompt": "Что делают под музыку ногами: танцуют или печатают?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Танцуют"
+    },
+    "beforeDigest": "77ba65147f60af2759198f2c53177bea217701224fcfed68a11326f521d5d90b",
+    "afterPrompt": "Что звучит из колонки, когда гости пляшут?",
+    "afterPayload": {
+      "id": "b11-wr-012",
+      "game": "wrong",
+      "prompt": "Что звучит из колонки, когда гости пляшут?",
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Музыка, песня, трек"
+    },
+    "afterPayloadDigest": "6893c0ec9570101fafe80d8853328d865757c48dea921678d7fa2cb46e3b6502",
+    "afterPromptDigest": "ccea0cbe339a19a2b7956bfb3367798d91555a1edb646b1a80fa2a8f4afa9ad6",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Простой конкретный вопрос для Wrong; правильный ответ и его корень отсутствуют в формулировке, нет готовой неверной шутки; возможные естественные варианты явно приняты.",
+    "semanticScan": [
+      "Что обычно выдаёт микрофон через колонки: звук или картофель? — другой предмет, другой широкий ответ, исходник с выбором исключён."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "answer-root-echo"
+      ],
+      "independentReason": "Убрана готовая неправильная шутка, но «танцполе» содержит корень правильного ответа «танцуют». Та же проблема подсказывания, что у трёхколёсного велосипеда. Убрать слово «танцполе», указать понятный музыкальный контекст без готового ответа. Humor N/A: неверный ответ создаёт игрок.",
+      "priorAfterDigest": "ed76bd908c18ef236e0a0d42996e69d208b0af6a0d574fdac13cc0aae412f3f8",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 149,
+    "inventoryId": "constructor:b11-wr-032",
+    "id": "constructor:b11-wr-032",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называется человек, которого считают соперником в любви?",
+    "beforePayload": {
+      "id": "b11-wr-032",
+      "game": "wrong",
+      "prompt": "Как называется человек, которого считают соперником в любви?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Соперник"
+    },
+    "beforeDigest": "50d9f42cd9c3ea6851411812c62cbd66315b9e705ef67224a4af3c21933050d0",
+    "afterPrompt": "Что снимают с безымянного пальца, изображая на свидании холостяка?",
+    "afterPayload": {
+      "id": "b11-wr-032",
+      "game": "wrong",
+      "prompt": "Что снимают с безымянного пальца, изображая на свидании холостяка?",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Обручальное кольцо, кольцо"
+    },
+    "afterPayloadDigest": "ac49e0d7856d4f7c828057b7e005ea127e736d5f6ea52aaa4203b263de1653b4",
+    "afterPromptDigest": "4ae0ba0b73261d350a43d4dd5fdd51dde1fa23149f8a3ae528e81c2d79ce5122",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Явный взрослый красный флаг — скрывают брак; правильный ответ короткий, не содержится в вопросе, достаточно однозначен для неправильного блица.",
+    "semanticScan": [
+      "Прятать обручальное кольцо — другой механизм Крокодил; в активном Wrong нет вопроса об обручальном кольце."
+    ],
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v41-e-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "adult-intensity-mismatch"
+      ],
+      "independentReason": "Синонимы соперник/конкурент учтены, но краш и ухаживание за одним человеком не обязательно взрослые, уровень4 adultRedFlags не выражен. Само соперничество не является красным флагом. Нужен конкретный взрослый/этический контекст, а не общая романтическая конкуренция. Humor N/A: Wrong.",
+      "priorAfterDigest": "222eb967b5349c3cca6a38f067082f8b8b10e996e8ca50788cf3c929856d2f50",
+      "gateSha256": "695ce451"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  }
+]

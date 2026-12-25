@@ -1,0 +1,344 @@
+[
+  {
+    "index": 4,
+    "inventoryId": "constructor:b18-al-015",
+    "id": "constructor:b18-al-015",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "childhood",
+      "family"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Резиновый мячик",
+    "beforePayload": {
+      "id": "b18-al-015",
+      "game": "alias",
+      "prompt": "Резиновый мячик",
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "Игрушка",
+        "Прыгать",
+        "Круглый"
+      ]
+    },
+    "beforeDigest": "db17124ef268e5bfa6464a907f0e657ef5bd40422c127d6debc7e9325ceaef32",
+    "afterPrompt": "Тамагочи",
+    "afterPayload": {
+      "id": "b18-al-015",
+      "game": "alias",
+      "prompt": "Тамагочи",
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "игрушка",
+        "питомец",
+        "кормить"
+      ]
+    },
+    "afterPayloadDigest": "6253b74a04b75b1d4130ebd8a01c04f792e1023757a9cd841741ee016956c598",
+    "afterPromptDigest": "3569da517acdca62951ab63660c8ed072672eede9816f1f83202a6e87f336c02",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Ностальгический узнаваемый предмет, не банальный мяч. Объяснять можно через экран, кнопки, уход и звуки без трёх запретов.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v41-e",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "banal-childish"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Знакомый ностальгический объект, простые признаки: карманный экран, кнопки, уход и необходимость реагировать на сигналы. Три табу осмысленные, не слишком простые; соответствует childhood/family. Название не требует дополнительного фактического утверждения.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 63,
+    "inventoryId": "constructor:b16-id-019",
+    "id": "constructor:b16-id-019",
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Официант на первом свидании",
+    "beforePayload": {
+      "id": "b16-id-019",
+      "game": "identity",
+      "prompt": "Официант на первом свидании",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "a71456ae530bb4aaa8b965943c34d5efe89124c86cd65df58a2d6b720e9e0004",
+    "afterPrompt": "Женатый ухажёр",
+    "afterPayload": {
+      "id": "b16-id-019",
+      "game": "identity",
+      "prompt": "Женатый ухажёр",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "09df718c6170ab2e04acae20daef7846361d2193073fc6204a0b7ce06f40c625",
+    "afterPromptDigest": "d18f077ff5415bc0dc08655d14570272aedbb0a9be89f0fa8fa26956cb8998e7",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Узнаваемая взрослая роль вместо профессии официанта; вопросы о флирте, семейном статусе и двойной жизни.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v41-e",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Понятная взрослая роль: семейный статус и ухаживание создают у друзей вопросы да/нет о браке, свидании, романтических намерениях. «Ревнивый ухажёр» отличается центральным признаком; женатый — про семейную верность, не про эмоцию ревности. Не нужно раскрывать реальные отношения.",
+    "sourceReview": [],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 65,
+    "inventoryId": "ordinary:imposter:memes:8ece363204cef05a239a",
+    "id": "ordinary:imposter:memes:8ece363204cef05a239a",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кринж / Стыд за друга",
+    "beforePayload": [
+      "Кринж",
+      "Стыд за друга"
+    ],
+    "beforeDigest": "c25e9bc019d887057e13c755de6f4ca61ea15c04db02596f97acd3a431de582a",
+    "afterPrompt": "Котость / Пиббл",
+    "afterPayload": [
+      "Котость",
+      "Пиббл"
+    ],
+    "afterPayloadDigest": "82c9023a2c0eb3fc1422e4c059df738aa4c3003f04b5a297cbff3fb6cd998b99",
+    "afterPromptDigest": "a02e57818da7dfdd762eaa1d00138d45937f64eab863600fd0f9e2370e2b211b",
+    "sourceContext": {
+      "classification": "verified_2026_animals_meme_pair_text_only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.mlg.ru/ratings/research/15270/",
+      "sources": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "evidence": "Annual rating lists Котость as a meme character."
+        },
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "date": "2026-12-14",
+          "evidence": "Annual review explains Pibble dog on surfboard, no music fetched."
+        },
+        {
+          "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+          "evidence": "First-half report explicitly connects Котость to Cookie the cat, from SlivkiShow."
+        }
+      ]
+    },
+    "reason": "Два реально документированных добродушных интернет-мема с животными и AI-вариантами; кот Куки и белый бульдог на сёрфе дают близкие, но различимые детали. Ordinary bank/online parity required.",
+    "nearestSameGame": [],
+    "decision": "pass",
+    "author": "catalog-draft-v41-e",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "separate bank/catalog revision and compatible online negotiation required; draft only",
+    "scores10": {
+      "originality": 9,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.89,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Оба подлинных узнаваемых животных 2026 года; в отличие от банана и ёлки, есть несколько честных содержательных общих подсказок (животное, нейросетевые ролики, танцует, интернет-персонаж), но порода/сёрф против кота/SlivkiShow различаются. T-J отмечает пик Пиббла в апреле, годовая публикация 14.12, без утверждения декабрьского рейтинга или одинаковой популярности. Humor N/A: социальная дедукция; только новый совместимый bank revision.",
+    "sourceReview": [
+      {
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "status": "direct-primary-research-checked",
+        "published": "2026-12-14",
+        "period": "2026-01-01–2026-12-12",
+        "evidence": "Rank 5 for Котость in annual mention rating; annual description refers to Mellstroy meme universe, not precise single origin."
+      },
+      {
+        "url": "https://t-j.ru/best-memes-2026/",
+        "status": "direct-secondary-text-checked",
+        "published": "2026-12-14",
+        "evidence": "Non-ranked annual selection, April peak for Pibble, AI white puppy surfing and dancing; no audio or clip fetched."
+      },
+      {
+        "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "status": "direct-primary-research-text-checked",
+        "evidence": "First-half report lines155–160 links Cookie from SlivkiShow, screenshots and AI cartoons dancing/singing. No inference of exact original clip or December popularity."
+      }
+    ],
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "unorderedPairDuplicates": [],
+    "reviewer": "independent QA"
+  }
+]

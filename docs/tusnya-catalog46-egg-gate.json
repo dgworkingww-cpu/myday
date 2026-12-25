@@ -1,0 +1,210 @@
+{
+  "candidateSha256": "9eb3beb12e9e1eb95502762142fb8d65c2926c23296c5df0ba1c824519ce8ce6",
+  "baselineInventorySha256": "832b9fcc34b00c0e4f42e3936613de87e5a8b172c53be268dfd51ff2bbf96b81",
+  "criteria": "10 equal axes; null only humor N/A; every applicable axis>=8, mean>=8, no hard stop; final application release requires complete local/standalone/Hub UI proof",
+  "summary": {
+    "reviewed": 1,
+    "editorialAndRightsPass": 1,
+    "releaseReady": 0
+  },
+  "rows": [
+    {
+      "index": 83,
+      "inventoryId": "svoyak:45:Вещи ведут себя странно:4:5ddbc9d9ab7bb2bdf200",
+      "id": "svoyak:45:Вещи ведут себя странно:4:5ddbc9d9ab7bb2bdf200",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": [],
+      "adult": false,
+      "theme": "Вещи ведут себя странно",
+      "tier": 4,
+      "beforePrompt": "Что стало с белым яйцом после раскрутки?",
+      "beforePayload": {
+        "choices": [
+          "Раскололось",
+          "Покатилось за край",
+          "Подпрыгнуло",
+          "Встало почти вертикально"
+        ],
+        "correct": 3,
+        "explanation": "Во время вращения яйцо постепенно поднимается и балансирует почти вертикально."
+      },
+      "beforeDigest": "1b93809ff8795fcb1a231f81a0ea64b757f4d024bb690f2cff6b5abfd62e0390",
+      "beforeRuntimeQuestion": {
+        "prompt": "Что стало с белым яйцом после раскрутки?",
+        "choices": [
+          "Раскололось",
+          "Покатилось за край",
+          "Подпрыгнуло",
+          "Встало почти вертикально"
+        ],
+        "correct": 3,
+        "explanation": "Во время вращения яйцо постепенно поднимается и балансирует почти вертикально.",
+        "alt": "Эксперимент с вращающимся предметом на столе.",
+        "credit": "Stehaufei.webm — Rhetos | CC BY-SA 4.0 | 2026-06-28 | existing excerpt up to 10 seconds, audio removed, encoded H.264 under original licence",
+        "source": "https://commons.wikimedia.org/wiki/File:Stehaufei.webm",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "media": {
+          "kind": "video",
+          "file": "media/v16/m-99c47df86529c6.mp4",
+          "variant": "original"
+        }
+      },
+      "afterPrompt": "Что произошло с этим яйцом после раскрутки?",
+      "afterPayload": {
+        "choices": [
+          "Раскололось",
+          "Покатилось за край",
+          "Подпрыгнуло",
+          "Встало почти вертикально"
+        ],
+        "correct": 3,
+        "explanation": "При вращении яйцо заметно поднимается и балансирует почти вертикально. Посмотрите развязку опыта."
+      },
+      "afterPayloadDigest": "cdbbd0cef7f6fa67535c99ee7bcfc49e40bfcd9788cb0b587823c7bc553b3f13",
+      "afterPromptDigest": "61665317fb61f5db27035ee13a68efd8895fe82a4120c41bed90b2b717d8ea06",
+      "afterRuntimeQuestion": {
+        "prompt": "Что произошло с этим яйцом после раскрутки?",
+        "choices": [
+          "Раскололось",
+          "Покатилось за край",
+          "Подпрыгнуло",
+          "Встало почти вертикально"
+        ],
+        "correct": 3,
+        "explanation": "При вращении яйцо заметно поднимается и балансирует почти вертикально. Посмотрите развязку опыта.",
+        "alt": "Эксперимент с вращающимся предметом на столе.",
+        "credit": "Stehaufei.webm — Rhetos · CC BY-SA 4.0 · 28.06.2026. Подсказка: немой фрагмент 1,45–2,65 с с размытой подписью. Развязка: немой 10-секундный фрагмент. H.264.",
+        "source": "https://commons.wikimedia.org/wiki/File:Stehaufei.webm",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "media": {
+          "kind": "video",
+          "file": "media/v16/m-d6bc964d345f42.mp4",
+          "variant": "original"
+        },
+        "revealMedia": {
+          "kind": "video",
+          "file": "media/v16/m-99c47df86529c6.mp4",
+          "variant": "original"
+        }
+      },
+      "sourceContext": {
+        "classification": "licensed_experiment_prediction_original_source_not_viral_meme",
+        "claimsCurrentMeme": false,
+        "factSource": "https://commons.wikimedia.org/wiki/File:Stehaufei.webm",
+        "sourceDate": "2026-06-28",
+        "author": "Rhetos",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "mediaPrototype": {
+          "file": "egg-predict.mp4",
+          "intendedRepoPath": "frontend-next/public/svoyak/media/v16/m-d6bc964d345f42.mp4",
+          "sha256": "d6bc964d345f42663bd8c6abe4880d89a591c5cae187d05ffee2164b8022d5d1",
+          "bytes": 74232,
+          "duration": 1.2,
+          "codec": "H264",
+          "audioStreams": 0,
+          "changes": "cut 1.45–2.65 sec from existing licensed silent file, local caption region blurred, title removed by cut, no visual event synthesized",
+          "width": 576,
+          "height": 324,
+          "license": "CC BY-SA 4.0",
+          "sourceAsset": "https://commons.wikimedia.org/wiki/File:Stehaufei.webm",
+          "sourceLocalDerivativeSHA256": "99c47df86529c631bd53ffd45a1e80d8a7edd0fb3efcd1f8f3e0e9aef0b51c14"
+        },
+        "revealMedia": {
+          "file": "media/v16/m-99c47df86529c6.mp4",
+          "sha256": "99c47df86529c631bd53ffd45a1e80d8a7edd0fb3efcd1f8f3e0e9aef0b51c14",
+          "duration": 10,
+          "exposeOnlyAfterAnswer": true,
+          "width": 576,
+          "height": 324,
+          "bytes": 381454,
+          "audioStreams": 0,
+          "codec": "H264",
+          "license": "CC BY-SA 4.0"
+        }
+      },
+      "reason": "Pretend to predict the experiment before payoff. Short actual clip ends before upright position; German answer subtitles obscured. Correct option and source unchanged. Must actually play original silent result after answer and never leak it early. Existing catalog45 remains immutable.",
+      "nearestSameGame": [],
+      "decision": "pass-conditional-on-final-catalog-local-standalone-hub-ui-parity",
+      "author": "v41-media-feature",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obvious-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "Future new catalog only after editorial and rights gate; previous 45 remains immutable. Identical local/standalone/Hub initial and reveal assets required.",
+      "afterRuntimeQuestionSHA256": "eff7ab088e282950cd0e1bc098b698a985106cb8eb7b22b924c9884f4d0c0547",
+      "afterPromptTextSHA256": "f7db3b7222bd031ac6931ddec2c3da4eb4b0918c3204dfb5c0404bfb3cf75c97",
+      "afterRevealAwareDigest": "3afeb94b4d63429337d5abb25d4b868c9cf70534bc83a95f878bebd03b9abdb6",
+      "digestDefinition": {
+        "afterPromptDigest": "legacy canonical sorted JSON array [prompt,payload,initialMediaFile,source]",
+        "afterPromptTextSHA256": "UTF-8 prompt bytes",
+        "afterRevealAwareDigest": "legacy array with appended exact revealMedia object",
+        "afterRuntimeQuestionSHA256": "canonical sorted JSON entire runtime question"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.22,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "«С этим яйцом» уточняет конкретный опыт, не обобщает на любое яйцо. Четыре исходных варианта сохранены; 1.2с начальный ролик показывает начало вращения, яйцо ещё лежит, подпись размыта, название отсутствует; 10с развязка показывает подъём яйца и текст после ответа. Редкая физическая развязка, которую можно предсказать на T4, а не увидеть заранее. Источник подлинного опыта и лицензия подтверждены. Humor N/A: фактическое видеопредсказание. Только новый каталог, старый45 неизменен; editorial+rights PASS, final runtime release remains pending integration QA.",
+      "sourceReview": {
+        "url": "https://commons.wikimedia.org/wiki/File:Stehaufei.webm",
+        "status": "opened-creator-own-work",
+        "date": "2026-06-28",
+        "author": "Rhetos",
+        "license": "CC BY-SA 4.0",
+        "evidence": "Commons lines123–143: spinning egg stands up, author own work and license. Original WebM audio-bearing; not downloaded. Silent derivatives provided locally exact.",
+        "visualContact": "egg-independent-contact.jpg",
+        "clueNoAnswer": "Actual sampled 0,.3,.6,.9,1.1s show hand release and horizontal egg, no readable answer subtitle/title.",
+        "revealAfterAnswer": "Actual sampled0,2,4,6,8s show title/description only in reveal and upright spinning egg; derivative attribution preserved."
+      },
+      "mediaVerification": {
+        "clue": {
+          "sha256": "d6bc964d345f42663bd8c6abe4880d89a591c5cae187d05ffee2164b8022d5d1",
+          "duration": 1.2,
+          "width": 576,
+          "height": 324,
+          "videoCodec": "h264",
+          "audioStreams": 0,
+          "bytes": 74232
+        },
+        "reveal": {
+          "sha256": "99c47df86529c631bd53ffd45a1e80d8a7edd0fb3efcd1f8f3e0e9aef0b51c14",
+          "duration": 10,
+          "width": 576,
+          "height": 324,
+          "videoCodec": "h264",
+          "audioStreams": 0,
+          "bytes": 381454
+        },
+        "opaquePaths": true
+      },
+      "featureModel": {
+        "status": "pass",
+        "tests": 3,
+        "loops": 100,
+        "log": "egg-independent-feature-model.log",
+        "scope": "Actual engine projection all player/observer before and after, neutral skip/timeout, legacy unchanged. Exact UI integration of new catalog still pending."
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "canonicalSortedRuntimeDigestVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

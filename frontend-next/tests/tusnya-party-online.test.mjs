@@ -189,7 +189,7 @@ test("all six selected moods in five games across three phone identities: every 
 test("health exposes current strict bank revision",async()=>{
  const m=mock();
  const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
- assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:22});
+ assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:23});
 });
 test("Who online intentionally differs from local: abstentions and tied plurality award nobody",async()=>{
  for(const values of [[1,2,0],[-1,-1,-1]]){
