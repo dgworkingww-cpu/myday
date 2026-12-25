@@ -1,0 +1,1113 @@
+[
+  {
+    "index": 4,
+    "inventoryId": "constructor:b09-al-025",
+    "id": "constructor:b09-al-025",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Любовный треугольник",
+    "beforePayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Любовный треугольник",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "трое",
+        "ревность",
+        "отношения"
+      ]
+    },
+    "beforeDigest": "d5eaa9894eaeb9b4218ae0e70a83e93578adc363c44b9645d7bea5520e68e132",
+    "afterPrompt": "Чужая помада",
+    "afterPayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Чужая помада",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "Губы",
+        "След",
+        "Косметика"
+      ]
+    },
+    "afterPayloadDigest": "b474d60cd8e8a015d4d284a9388870ab0773f57553e55e9f5cccae1e6a1d4183",
+    "afterPromptDigest": "b2d77054d3059ecbc5c26291154555f6d38ab7c8bb80e6495d004e2eb3b8df8c",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concrete jealousy/red-flag clue, not same target as ordinary Love Triangle; can explain as unfamiliar color in car/bag.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "duplicate-concept"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 7,
+    "inventoryId": "constructor:b10-au-008",
+    "id": "constructor:b10-au-008",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "friendship",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько бесполезных товаров можно включить в набор помощи для друга?",
+    "beforePayload": {
+      "id": "b10-au-008",
+      "game": "auction",
+      "prompt": "Сколько бесполезных товаров можно включить в набор помощи для друга?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "597fd459a68d89040c0969218d9061a78427a5672c6a67ec6ee8b290f2cff9d0",
+    "afterPrompt": "Сколько бесполезных вещей привезёшь другу на помощь с ремонтом?",
+    "afterPayload": {
+      "id": "b10-au-008",
+      "game": "auction",
+      "prompt": "Сколько бесполезных вещей привезёшь другу на помощь с ремонтом?",
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "15a29f25bcfd4cf4c9de821376b6365530549a8f68d11ea5dc47923c91864231",
+    "afterPromptDigest": "4e2cdf867081cf62cae5b5cdd71e8a67e0a7df2593468de300a88f83cc0671d3",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "One concrete friendly situation, list distinct ridiculous items rather than abstract assistance kit.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 8,
+    "inventoryId": "constructor:b16-au-015",
+    "id": "constructor:b16-au-015",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "absurd",
+      "nonsense"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "За 20 секунд назови как можно больше городских должностей для говорящей капибары.",
+    "beforePayload": {
+      "id": "b16-au-015",
+      "game": "auction",
+      "prompt": "За 20 секунд назови как можно больше городских должностей для говорящей капибары.",
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "f8672dd2c35f64951ae7f490d48bad41dacc800f0e4ae33baee03bf430b7488f",
+    "afterPrompt": "Сколько должностей доверишь капибаре в мэрии?",
+    "afterPayload": {
+      "id": "b16-au-015",
+      "game": "auction",
+      "prompt": "Сколько должностей доверишь капибаре в мэрии?",
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "fd1930bfc244c6eee29da7703aa8ec8d1a7e54e5dc8cd4dd4dc52f6181393f5b",
+    "afterPromptDigest": "2afb1017c4c3830d3181214331c251ce0cf63a86f62b7dc17994af7e19fbdbd9",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Preserve absurd animal/public office premise, remove conflicting 20-second timer; auction sets own duration and stakes.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 18,
+    "inventoryId": "constructor:b04-ch-019",
+    "id": "constructor:b04-ch-019",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCheating",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Два свидания",
+    "beforePayload": {
+      "id": "b04-ch-019",
+      "game": "charades",
+      "prompt": "Два свидания",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "858bfaffd027ca5b5e09ed483a1940f700e79cbd64a4c216a0cda6be2e75ca91",
+    "afterPrompt": "Прячет любовника",
+    "afterPayload": {
+      "id": "b04-ch-019",
+      "game": "charades",
+      "prompt": "Прячет любовника",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "93757775ad315a01b20f17a4be39d225df463597a711ab6c200d21f86b269fc3",
+    "afterPromptDigest": "3f61c8448aa4a9f3f78ee4b6ac8ff69b37a6a3aff352b3086fd081efc6176f1c",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Two-word simple actable adult cheating situation, mime hiding imaginary person without physical participant.",
+    "nearestSameGame": [
+      {
+        "id": "constructor:b17-ch-028",
+        "prompt": "Прячет любовное письмо",
+        "ratio": 0.737
+      },
+      {
+        "id": "constructor:b09-ch-027",
+        "prompt": "Прячет любовную переписку",
+        "ratio": 0.732
+      }
+    ],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 23,
+    "inventoryId": "constructor:b16-co-029",
+    "id": "constructor:b16-co-029",
+    "scope": "constructor",
+    "game": "court",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подсудимый выдал ключ от номера с пропуском на тихий час.",
+    "beforePayload": {
+      "id": "b16-co-029",
+      "game": "court",
+      "prompt": "Подсудимый выдал ключ от номера с пропуском на тихий час.",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "80d4fd53b433ac2e57e0ec7ad10dc5926470b2c44347b4fa8446096a223bc993",
+    "afterPrompt": "Подсудимый снял номер на двоих, а ночью привёз маму.",
+    "afterPayload": {
+      "id": "b16-co-029",
+      "game": "court",
+      "prompt": "Подсудимый снял номер на двоих, а ночью привёз маму.",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "2d99061bfb1de20e832479cc6511f2f0c3522a926c597672baf33a792227dca6",
+    "afterPromptDigest": "ba82766c5c303ba91ec8bb727a86721853a249bece3311e23c2e417d3d591077",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concrete fictional accusation and awkward late-night twist; one action, clear defense.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 34,
+    "inventoryId": "constructor:b03-fi-014",
+    "id": "constructor:b03-fi-014",
+    "scope": "constructor",
+    "game": "five",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Назови три причины случайно отправить сообщение бывшим, когда писал совсем другому человеку.",
+    "beforePayload": {
+      "id": "b03-fi-014",
+      "game": "five",
+      "prompt": "Назови три причины случайно отправить сообщение бывшим, когда писал совсем другому человеку.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "e2fc852b899420009b099e75ddf1060321028176b762b5ca681e87fd89416dd4",
+    "afterPrompt": "Три сообщения, которые стыдно отправить бывшим.",
+    "afterPayload": {
+      "id": "b03-fi-014",
+      "game": "five",
+      "prompt": "Три сообщения, которые стыдно отправить бывшим.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "afec73569dce6b2604154a2717b2e5ddc938ddaa97ceced03dcb8797eed66f16",
+    "afterPromptDigest": "ebaa8c8e717e141698261b786d890f8a3cc0e9f333359fb6357f381f61aed01b",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Quick, one constraint, adult ex-chat situations; never send real message.",
+    "nearestSameGame": [
+      {
+        "id": "constructor:t15-five-006",
+        "prompt": "Назови три сообщения, которые страшно отправить не в тот чат.",
+        "ratio": 0.731
+      },
+      {
+        "id": "constructor:b17-fi-023",
+        "prompt": "Три вещи, которые неудобно возвращать бывшим.",
+        "ratio": 0.705
+      }
+    ],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "readability-compound"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 42,
+    "inventoryId": "constructor:b16-id-033",
+    "id": "constructor:b16-id-033",
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Комик с дерзким монологом",
+    "beforePayload": {
+      "id": "b16-id-033",
+      "game": "identity",
+      "prompt": "Комик с дерзким монологом",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "c5d73b156be5b3632792d6cf72a8ea45266f141e4e86fcb23e885b503803a876",
+    "afterPrompt": "Ведущий секс-подкаста",
+    "afterPayload": {
+      "id": "b16-id-033",
+      "game": "identity",
+      "prompt": "Ведущий секс-подкаста",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "58b61359c4bce495fadd050833c2dbd423a7d8be61dc717c8a89b960ae1ca931",
+    "afterPromptDigest": "f38d37574595dcd9e589a7fe2495f6eb0d1ff609cfc983213c7460f946ee0b51",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Recognizable mature entertainment host role, yes/no questions about mic, podcast and intimate discussion; not same target as generic standup-comic.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 44,
+    "inventoryId": "constructor:b16-id-031",
+    "id": "constructor:b16-id-031",
+    "scope": "constructor",
+    "game": "identity",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Модельер винтажного белья",
+    "beforePayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Модельер винтажного белья",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "c742254673d1463eb842bddcaf1fade74dd119bf1fafb5166427c3132b069c47",
+    "afterPrompt": "Модель нижнего белья",
+    "afterPayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Модель нижнего белья",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "146e9902ba17e144b69c9d8d489f77eda5be9b41be834ac31fa05234e6a9d22a",
+    "afterPromptDigest": "b065e112525d0743a25f76e1b3989ef30d1c7c05a434a0b5ae097b0c021f07e5",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Clear actual role and object, no arbitrary vintage adjective; adult category maintained.",
+    "nearestSameGame": [
+      {
+        "id": "ordinary:identity:spicy:6d2c66c65d5f1aa779b8",
+        "prompt": "Манекен нижнего белья",
+        "ratio": 0.78
+      },
+      {
+        "id": "constructor:b11-id-038",
+        "prompt": "Модельер белья",
+        "ratio": 0.765
+      }
+    ],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 47,
+    "inventoryId": "constructor:b02-im-003",
+    "id": "constructor:b02-im-003",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "jealousy",
+      "redFlags"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Что за этим стоит?",
+    "beforePayload": {
+      "id": "b02-im-003",
+      "game": "imposter",
+      "prompt": "Что за этим стоит?",
+      "topics": [
+        "jealousy",
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Любопытство",
+        "Ревность"
+      ]
+    },
+    "beforeDigest": "97e8fd662325f182a14ec9ebe31e5315e26c04607379392468671d535470d8fc",
+    "afterPrompt": "Проверки в отношениях",
+    "afterPayload": {
+      "id": "b02-im-003",
+      "game": "imposter",
+      "prompt": "Проверки в отношениях",
+      "topics": [
+        "jealousy",
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Проверка телефона",
+        "Проверка геолокации"
+      ]
+    },
+    "afterPayloadDigest": "d9b5b9931bb7c9543bbc2c635db663297a42c8b0fadf28a3a0628ee10479c62a",
+    "afterPromptDigest": "375ede73125df5428a22d544c26d2c295855654246e93b23327d15c1028d8af9",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concrete jealousy/red-flag behaviors; both checking someone, distinct device content versus location. Fictional word game, not instruction.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 49,
+    "inventoryId": "constructor:b06-im-015",
+    "id": "constructor:b06-im-015",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultJealousy"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Романтическая одержимость",
+    "beforePayload": {
+      "id": "b06-im-015",
+      "game": "imposter",
+      "prompt": "Романтическая одержимость",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "pair": [
+        "Ревность",
+        "Слежка"
+      ]
+    },
+    "beforeDigest": "9a434d26445ffb3a33dedae72975582b009f1e68ce5c8f4dc2f01e1ecbf852f2",
+    "afterPrompt": "Тайные контакты",
+    "afterPayload": {
+      "id": "b06-im-015",
+      "game": "imposter",
+      "prompt": "Тайные контакты",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "pair": [
+        "Фейковый аккаунт",
+        "Скрытый номер"
+      ]
+    },
+    "afterPayloadDigest": "a30ff6c019c600b75fa1e70a04304fa66d8b23107e8480bd72c9967a1771a78f",
+    "afterPromptDigest": "8c85a787fa0ea699a5acc8b0377021529871de90032f7d60b51174d25de17cc5",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Both conceal identity in suspicious relationship context, distinct social profile and phone number.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 63,
+    "inventoryId": "constructor:b10-ph-030",
+    "id": "constructor:b10-ph-030",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Романтик приходит на свидание с огромным зеркалом.",
+    "beforePayload": {
+      "id": "b10-ph-030",
+      "game": "phone",
+      "prompt": "Романтик приходит на свидание с огромным зеркалом.",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "563f0fc9c9c256174391ff4cabd057ae3b5afac897026f5eb1c699e7ea0739c0",
+    "afterPrompt": "Парень тащит матрас в ресторан на свидание.",
+    "afterPayload": {
+      "id": "b10-ph-030",
+      "game": "phone",
+      "prompt": "Парень тащит матрас в ресторан на свидание.",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "05c981f25f78cbe3ac7296c129b93712a2e27340e035555b119c3cc974c2507f",
+    "afterPromptDigest": "2a472200f89fb0125958ca53cb2ac742d77ddb03cfbdceb89a68c049b481a7a8",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "One drawable adult date absurdity: person, mattress, restaurant. Different from photo frame, mirror and unusual bouquets; no explicit act.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "duplicate-concept"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 103,
+    "inventoryId": "constructor:b11-wr-016",
+    "id": "constructor:b11-wr-016",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+    "beforePayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Предатель"
+    },
+    "beforeDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+    "afterPrompt": "Игрок тайно помогает сопернику. Это честная игра или предательство?",
+    "afterPayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Игрок тайно помогает сопернику. Это честная игра или предательство?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Предательство"
+    },
+    "afterPayloadDigest": "e77ca7b3b522e471cd64e27e09c70b7da05c5a1cf6eeae866fa3ed43632413d2",
+    "afterPromptDigest": "71ed1ff3dd3145209efeaa2b2f707d841d0f38706612a479b0ae794b73616465",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Two explicit options, unique intended correct word; wrong-blitz permits creative obviously false answer, avoids ambiguous designation of a person.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  },
+  {
+    "index": 104,
+    "inventoryId": "constructor:b11-wr-025",
+    "id": "constructor:b11-wr-025",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+    "beforePayload": {
+      "id": "b11-wr-025",
+      "game": "wrong",
+      "prompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Бармен"
+    },
+    "beforeDigest": "4eb7db7ba1361c97868a2c26f33e5b7eaa2cf21a429ba15b44ba89070b8bec76",
+    "afterPrompt": "Как на тусовочном сленге зовут вечеринку после основной?",
+    "afterPayload": {
+      "id": "b11-wr-025",
+      "game": "wrong",
+      "prompt": "Как на тусовочном сленге зовут вечеринку после основной?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Афтерпати, afterparty"
+    },
+    "afterPayloadDigest": "0d4fdad05d5ab7a8646cdf93e4fedfc2f5f59e87f5d5c7ecfb5c8651d1b6e9ee",
+    "afterPromptDigest": "6ed1866cc05102b43e36684e2c42e96ec8aa80b76da3eb610c216c444fc8e9ab",
+    "sourceContext": {
+      "classification": "fictional_or_social_situation_no_factual_claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Recognizable after-midnight nightlife term and explicit spelling alias; avoids duplicated striptease target in existing bank.",
+    "nearestSameGame": [],
+    "decision": "pending-independent-review",
+    "author": "catalog-draft-v38",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ]
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only"
+  }
+]
