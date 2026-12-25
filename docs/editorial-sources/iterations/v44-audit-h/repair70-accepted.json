@@ -1,0 +1,266 @@
+[
+  {
+    "index": 70,
+    "inventoryId": "constructor:b16-im-029",
+    "id": "b16-im-029",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Ночное заведение для взрослых",
+    "beforePayload": {
+      "id": "b16-im-029",
+      "game": "imposter",
+      "prompt": "Ночное заведение для взрослых",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5,
+      "pair": [
+        "Лаунж-бар",
+        "Ночной ресторан"
+      ]
+    },
+    "beforeDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Интимное общение ночью",
+    "afterPayload": {
+      "id": "b16-im-029",
+      "game": "imposter",
+      "prompt": "Интимное общение ночью",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5,
+      "pair": [
+        "Ночной секстинг",
+        "Ночной секс по телефону"
+      ]
+    },
+    "afterPromptDigest": "4d406e46dcfdaa796f0e18fefc0446c4764444dfc535323c56384c73ee53db97",
+    "afterPayloadDigest": "613bc0b767ba6fe5780b781c747908565cb9d5afeead07faba9ab9c6d836279c",
+    "reason": "Actual hidden words both explicitly contain familiar late-night context, not only hidden heading. Two parallel consensual intimate communication formats (text vs voice), both short and natural, shared hints phone/night/privacy/adult, no actual action or contact. No synonym pair.",
+    "nearestSameGame": [
+      [
+        0.5238095238095238,
+        "constructor:b11-im-005",
+        "Праздничное угощение"
+      ],
+      [
+        0.5217391304347826,
+        "constructor:b11-im-007",
+        "Прикрепление к сообщению"
+      ],
+      [
+        0.45,
+        "constructor:b11-im-014",
+        "Старое уведомление"
+      ],
+      [
+        0.425531914893617,
+        "constructor:b06-im-015",
+        "Романтическая одержимость"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b16-im-007",
+        "Скрытый формат общения"
+      ],
+      [
+        0.4067796610169492,
+        "ordinary:imposter:smart:87c7c49821e69512236d",
+        "Сбой приложения / Обновление приложения"
+      ],
+      [
+        0.4,
+        "ordinary:imposter:party:fb109af262e72566f282",
+        "Ночёвка на диване / Ночёвка на полу"
+      ],
+      [
+        0.3902439024390244,
+        "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+        "Нижнее бельё / Пижама"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 0,
+      "newSub3Affected": 4,
+      "examples": [
+        {
+          "game": "imposter",
+          "topics": [
+            "afterDark",
+            "midnight"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b16-im-029"
+          ],
+          "restored": []
+        },
+        {
+          "game": "imposter",
+          "topics": [
+            "afterDark",
+            "midnight"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b16-im-029"
+          ],
+          "restored": []
+        },
+        {
+          "game": "imposter",
+          "topics": [
+            "afterDark",
+            "midnight"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b16-im-029"
+          ],
+          "restored": []
+        },
+        {
+          "game": "imposter",
+          "topics": [
+            "afterDark",
+            "midnight"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b16-im-029"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "priorReroundHold": {
+      "previousAfterPayloadDigest": "75372c1a1fdb80cea76cb592bc8acbae7125d93527ca3dd1a722c2ef46a77242",
+      "independentReason": "Пара «секс по телефону / секстинг» сама по себе симметрична и легко различима голос vs текст. Но midnight/afterDark конкретно требуют ночного контекста: оба понятия подходят в любое время, а «после полуночи» находится только в скрытом служебном prompt, не в словах, которыми играют участники. Это как отклонённая generic транспортная пара в students. Не выдавать формальное название темы за реальный ночной контент. Дефицит не повод ослабить строгий тег.",
+      "hardFailures": [
+        "secondary-topic-mismatch"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Теперь ночной контекст прямо в обоих секретных словах, а не только скрытом заголовке. Оба описывают добровольное интимное общение дистанционно; типичные честные общие подсказки про ночь, телефон, приватность, флирт, а естественный отличитель — текст/сообщения против голосового звонка. Это не синонимы: секстинг обычно переписка, секс по телефону обычно голосовой разговор. Смешная неловкость при попытке дать невыдающую подсказку. Никаких реальных сообщений, звонков, демонстрации или описания сексуальных действий не требуется; только взрослый opt-in и свободный пропуск. Новая пара не повторяет текущие телефонные или барные пары. Все метки выполнены.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

@@ -45,7 +45,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?48:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?49:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -124,7 +124,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
  // New Hub44 media uses the same opaque pilot with unanimous server acknowledgement. Prior pinned Hub rooms keep their former controls.
- const hubMedia44=!!hub&&(room?.rules?.catalog===44||room?.rules?.catalog===45||room?.rules?.catalog===46||room?.rules?.catalog===47||room?.rules?.catalog===48)&&!!room.clue;
+ const hubMedia44=!!hub&&(room?.rules?.catalog===44||room?.rules?.catalog===45||room?.rules?.catalog===46||room?.rules?.catalog===47||room?.rules?.catalog===48||room?.rules?.catalog===49)&&!!room.clue;
  const pilot=audible&&(!hub||hubMedia44)?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const mediaGate=hubMedia44?room?.mediaGate:undefined;

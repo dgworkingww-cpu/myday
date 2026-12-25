@@ -1,0 +1,164 @@
+{
+  "originalAcceptedLedgerSHA256": "fdb36e8196b1667622aaaed86f3279966ced1e6cf0304e45a3e2ac3389ff49ea",
+  "accepted": [
+    {
+      "index": 113,
+      "inventoryId": "svoyak:47:Осенний интернет:1:3b5d1ae422e3468a676f",
+      "id": "svoyak:47:Осенний интернет:1:3b5d1ae422e3468a676f",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": "Осенний интернет",
+      "tier": 1,
+      "beforePrompt": "Какую часть тела кота октябрьский анонимный хейтер называл слишком большой?",
+      "beforePayload": {
+        "choices": [
+          "Лапы",
+          "Хвост",
+          "Уши",
+          "Голова"
+        ],
+        "correct": 3,
+        "explanation": "Октябрьская подборка описывает мем с котом и его необычно непримиримым критиком."
+      },
+      "beforeDigest": "4be5aa61c55b28a4400afce7216e11bc831b39be3efc6dc509fe879b3b1b2fee",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obscure-low-tier"
+        ],
+        "reviewDigest": "4be5aa61c55b28a4400afce7216e11bc831b39be3efc6dc509fe879b3b1b2fee"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "new catalog edition only; exact old slot and source pinned; local/online parity independently verify",
+      "sourceContext": {
+        "classification": "verified 2026 meme text, no original media fetched",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+        "sources": [
+          {
+            "url": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+            "date": "2026-11-01",
+            "evidence": "Actual direct report: cat owner posted photo and anonymous critic disparaged round head."
+          }
+        ]
+      },
+      "beforeFullRuntimeQuestion": {
+        "prompt": "Какую часть тела кота октябрьский анонимный хейтер называл слишком большой?",
+        "choices": [
+          "Лапы",
+          "Хвост",
+          "Уши",
+          "Голова"
+        ],
+        "correct": 3,
+        "explanation": "Октябрьская подборка описывает мем с котом и его необычно непримиримым критиком.",
+        "reference": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+        "aliases": [
+          "Голова"
+        ]
+      },
+      "afterFullRuntimeQuestion": {
+        "prompt": "Какого питомца хейтер в октябре назвал круглоголовым, а интернет принялся защищать?",
+        "choices": [
+          "Кота",
+          "Собаки",
+          "Попугая",
+          "Хомяка"
+        ],
+        "correct": 0,
+        "explanation": "В октябре 2026 года у фотографии кота возник анонимный критик, который придирался к внешности и круглой голове. Источник: Югорский снегирь.",
+        "reference": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+        "aliases": [
+          "Кот",
+          "Кота"
+        ]
+      },
+      "afterPrompt": "Какого питомца хейтер в октябре назвал круглоголовым, а интернет принялся защищать?",
+      "afterPayload": {
+        "choices": [
+          "Кота",
+          "Собаки",
+          "Попугая",
+          "Хомяка"
+        ],
+        "correct": 0,
+        "explanation": "В октябре 2026 года у фотографии кота возник анонимный критик, который придирался к внешности и круглой голове. Источник: Югорский снегирь."
+      },
+      "afterPayloadDigest": "52453a72453319fc057d46fba9430d0e16a619bfc37cdc435b9423076ca0f975",
+      "afterPromptDigest": "d3d484e20e297b0f597e32b163508ced6809e87d91a7247f3ddcba7c8ee242d2",
+      "reason": "Short tier1 recognition cue under 90 characters, exact distinctive criticism and defense, not arbitrary detail.",
+      "nearestSameGame": [
+        [
+          0.125,
+          "svoyak:47:Дом проснулся:3:9ff0011e44804e45f9a4",
+          "Что заводится, а потом затихает в комнате?"
+        ],
+        [
+          0.118,
+          "svoyak:47:Мемный офис:4:114ecda87c4aa0a5cb22",
+          "Вирусное оскуфение в пародиях 2026 касается какого певца?"
+        ],
+        [
+          0.118,
+          "svoyak:47:Интернет-вселенные:1:38c723cb8314d9b0490c",
+          "Какой год интернет в начале 2026 предложил вернуть?"
+        ],
+        [
+          0.118,
+          "svoyak:47:Видео: реальные кадры и иллюстрации:1:56a56c29a3082eca30f1",
+          "В костюме какого животного этот человек размахивает руками?"
+        ],
+        [
+          0.111,
+          "svoyak:47:Осенний вайб:3:204b3e87221941a2f1f2",
+          "Какого геймдизайнера в мемах изображают размышляющим о нелепых вещах?"
+        ],
+        [
+          0.111,
+          "svoyak:47:Мемы года: не просто слова:4:d855c6962ccadbf24de9",
+          "С какого языка автоперевод превратил банан в «тупую фрукту»?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "priorIndependentHold": {
+        "gateSHA256": "7a2bffbf6adb3e3195024b69bf0f9c19d86b6974a654e12b1628ff3ffc99b186",
+        "afterPayloadDigest": "6c561a73b394e2a3bffe7a270f2b4fe815c5322f4ede85397de3c5b462ba6288",
+        "hardFailures": [
+          "low-tier-readaloud-over-cap",
+          "weak-low-tier-recognition"
+        ],
+        "independentReason": "Факт верный: Югорский снегирь 01.11.2026 прямо сообщает о коте, его анонимном хейтере, придирках к круглой голове. Однако 94 знака превышают 90 для tier1 и все четыре животных правдоподобны без узнавания не самых известных слов из источника. Новый ответ легче прежней части тела, но точный вопрос ещё нуждается в более ясном узнаваемом контексте. Возможное сокращение «У какого животного в октябре появился мемный хейтер, ругавший круглую голову?»; только отдельная новая независимая оценка, версия catalog47 не меняется."
+      },
+      "exactBeforeVerified": true,
+      "reviewer": "independent I tranche3 reround",
+      "sourceVerification": "Direct opened Югорский снегирь, 01.11.2026 14:00, lines55–61: кот, анонимный хейтер и критика круглой головы. Correct answer and aliases confirmed; no media fetched. Exact current runtime pool47 full preimage confirmed, prospective version only; 83-character tier1 wording approved.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Фактически подтверждено прямой публикацией Югорского снегиря 01.11.2026: аноним назвал кота круглоголовым, пост получил защитников. Теперь 83 знака в пределах 90 для tier1, отличительный мемный контекст хейтера/защиты узнаваем, четыре понятных животных, единственный источник подтверждает кота. Допустимо для мемной темы; точные варианты/прежний источник и полноценная будущая версия проверены, старый каталог не изменять.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    }
+  ]
+}

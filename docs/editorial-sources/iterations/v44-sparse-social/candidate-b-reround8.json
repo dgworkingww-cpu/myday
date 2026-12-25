@@ -1,0 +1,631 @@
+[
+  {
+    "inventoryId": "constructor:v44-b-alias-psychology-01",
+    "id": "constructor:v44-b-alias-psychology-01",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "psychology"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Самооценка",
+    "payloadProposal": {
+      "id": "v44-b-alias-psychology-01",
+      "game": "alias",
+      "prompt": "Самооценка",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "уверенность",
+        "себя",
+        "ценность"
+      ]
+    },
+    "payloadProposalDigest": "2a931729f0908f0a093b6855481e47b70f8d0ea3ea25a23931d0442400a929dd",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable one-word everyday psychological concept; explain via judging one’s own looks, actions or achievements, without scholarly terminology.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.631578947368421,
+        "constructor:v44-b-alias-psychology-02",
+        "Самообман"
+      ],
+      [
+        0.6,
+        "ordinary:alias:party:b8470527ad3ff0f2159e",
+        "Самокатчик"
+      ],
+      [
+        0.5333333333333333,
+        "ordinary:alias:holiday:ec4c5c35fd1c29aca9ca",
+        "Санки"
+      ],
+      [
+        0.5263157894736842,
+        "constructor:b18-al-026",
+        "Семейники"
+      ],
+      [
+        0.5217391304347826,
+        "ordinary:alias:smart:ceba1e81afeb2394c093",
+        "Умная колонка"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "88c37a06969bbf7721fd583eea686575b98ccf75243eb45ba603b1dfa1de2c5e",
+      "independentReason": "Психологический термин понятен не всем с первого слуха, есть равнозначные варианты «стадный инстинкт», «групповое мышление», «эффект большинства». Три табу дают ещё менее точные объяснения. Лучше короткое разговорное понятие с чётким отличителем, не экзамен по психологии.",
+      "hardFailures": [
+        "alias-abstract-ambiguity"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-imposter-redflags-01",
+    "id": "constructor:v44-b-imposter-redflags-01",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Давление в отношениях",
+    "payloadProposal": {
+      "id": "v44-b-imposter-redflags-01",
+      "game": "imposter",
+      "prompt": "Давление в отношениях",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "pair": [
+        "Ультиматум партнёру",
+        "Шантаж партнёра"
+      ]
+    },
+    "payloadProposalDigest": "9f2a1694f473a2e559cca7f3604f8cf87bd8fc939cbc15d14482a1a80e4ccb1f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Two parallel recognizable coercive demands, shared clue space of pressure and threats but distinct all-or-nothing terms vs leverage; fictional descriptions only, no real wrongdoing instructions.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7619047619047619,
+        "constructor:b02-im-003",
+        "Проверки в отношениях"
+      ],
+      [
+        0.631578947368421,
+        "constructor:b02-im-001",
+        "Граница отношений"
+      ],
+      [
+        0.5333333333333333,
+        "constructor:b11-im-007",
+        "Прикрепление к сообщению"
+      ],
+      [
+        0.47619047619047616,
+        "constructor:b16-im-023",
+        "Красные флаги общения"
+      ],
+      [
+        0.47368421052631576,
+        "constructor:b11-im-032",
+        "Соперник в романе"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "8a1c8f3d2def8a4f03be09870cbbb0019eb870f28afdecf383138e259ef52c54",
+      "independentReason": "Обесценивание — способ поведения, зависть — чувство; одно можно испытывать молча, другое демонстрируют поступком. Подсказки о реакции/достижениях быстро различают роли, а два абстрактных термина требуют психологии. Для redFlags нужны два сопоставимых конкретных нездоровых действия. Серьёзный контекст, не намеренная шутка.",
+      "hardFailures": [
+        "imposter-asymmetric-abstraction"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-imposter-students-02",
+    "id": "constructor:v44-b-imposter-students-02",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Занятия в универе",
+    "payloadProposal": {
+      "id": "v44-b-imposter-students-02",
+      "game": "imposter",
+      "prompt": "Занятия в универе",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "pair": [
+        "Семинар",
+        "Лабораторная"
+      ]
+    },
+    "payloadProposalDigest": "97fbde7f5511ad8181eccb8c5f843e639d575661d8425818f0bf74628319aa29",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Two actual student class formats with overlap in classmates, preparation, instructor and differences in discussion vs practical work; concise.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.48484848484848486,
+        "constructor:b16-im-022",
+        "Романтика в чате"
+      ],
+      [
+        0.4375,
+        "ordinary:imposter:holiday:e8b0994cfeef33d088a1",
+        "Оливье / Винегрет"
+      ],
+      [
+        0.43243243243243246,
+        "constructor:b11-im-005",
+        "Праздничное угощение"
+      ],
+      [
+        0.42857142857142855,
+        "constructor:v43-b-imposter-chats-01",
+        "Два действия с сообщением"
+      ],
+      [
+        0.42105263157894735,
+        "ordinary:imposter:smart:05570135f2c011d53b36",
+        "Резервная копия / Архив"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "8817029ce6bf60153c7bf90046c8e72cc39bda1dddb168cb925e4d8257a98e54",
+      "independentReason": "Маршрутка и электричка подходят любым пассажирам; секретные слова сами по себе не студенческие. Тема «Дорога на пару» не заменяет фактическую игру с двумя обычными видами транспорта. Для строгого students нужны две узнаваемые именно учебные/общежитские вещи или ситуации.",
+      "hardFailures": [
+        "topic-fit-mismatch"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-spy-love-02",
+    "id": "constructor:v44-b-spy-love-02",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Квест-комната для свидания",
+    "payloadProposal": {
+      "id": "v44-b-spy-love-02",
+      "game": "spy",
+      "prompt": "Квест-комната для свидания",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Первый участник свидания",
+        "Второй участник свидания",
+        "Администратор",
+        "Оператор камер",
+        "Актёр квеста",
+        "Техник"
+      ]
+    },
+    "payloadProposalDigest": "22b09d75913dedb322691a5f32c2a8b46318ceccaa0fcdbb30ba1fbf4abec0bf",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "One shared romantic outing and coherent six distinct roles, not another dance lesson or blind-date venue.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5217391304347826,
+        "ordinary:spy:spicy:125cc16af55ad760e452",
+        "Отель после свидания"
+      ],
+      [
+        0.4666666666666667,
+        "constructor:b16-sp-031",
+        "Музей истории корсета для взрослых"
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b18-sp-028",
+        "Репетиция комедии о провальном свидании"
+      ],
+      [
+        0.45901639344262296,
+        "constructor:b16-sp-028",
+        "Кастинг пародийной рекламы свиданий"
+      ],
+      [
+        0.45714285714285713,
+        "constructor:b11-sp-030",
+        "Студия комедийного фотосета для взрослых пар"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "770c7039cb02a5cde87ad153eff75ebedbc3eabe245a9a36326adcac66689c94",
+      "independentReason": "В существующем Spy уже b18-sp-027 «Урок танцев для взрослых пар» и b10-sp-015 «Клуб любителей парных танцев». Танго с теми же двумя учениками/инструктором/администратором лишь меняет вид танца, не создаёт новый ложный контекст. Нужна другая конкретная локация про отношения.",
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-identity-students-01",
+    "id": "constructor:v44-b-identity-students-01",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Абитуриент",
+    "payloadProposal": {
+      "id": "v44-b-identity-students-01",
+      "game": "identity",
+      "prompt": "Абитуриент",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "b157c15e7e9d9f380e2dedd4b582431eac44b6eced87339028b9b2c48eef6845",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Stable familiar university role, deducible via admission/exams/applicant questions rather than impossible accessory.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.47058823529411764,
+        "constructor:b06-id-010",
+        "Стример"
+      ],
+      [
+        0.45454545454545453,
+        "ordinary:identity:smart:dbeeab3c69048ad6345c",
+        "Робот-курьер"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:identity:holiday:b679df610fa8f1e4584f",
+        "Мандарин"
+      ],
+      [
+        0.43478260869565216,
+        "ordinary:identity:party:9935800b0da0661588ee",
+        "Кассир в кино"
+      ],
+      [
+        0.43243243243243246,
+        "constructor:b10-id-010",
+        "Папа с набором инструментов"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "342c0a4ace2ebbfd9b4ed840112e6623f6f4037f5a137f14342b4e958b5b2d4c",
+      "independentReason": "В Identity можно угадать «студент», «старшекурсник», но именно чужую зачётку нельзя вывести из обычных да/нет вопросов. Это одноразовая комбинация неизвестных деталей, а не угадываемая личность. Сократить до устойчивой роли или конкретно привычной профессии; не повторять invalid b16-id-004.",
+      "hardFailures": [
+        "identity-over-specific"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-auction-greenflags-01",
+    "id": "constructor:v44-b-auction-greenflags-01",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сколько вещей можно сделать за пять минут, чтобы помочь другу собраться на экзамен?",
+    "payloadProposal": {
+      "id": "v44-b-auction-greenflags-01",
+      "game": "auction",
+      "prompt": "Сколько вещей можно сделать за пять минут, чтобы помочь другу собраться на экзамен?",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "4e9d7d01e0e437873710b0de177e987bda32f4e7610c9896e113d45ac2b6ca41",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Bounded time and goal: find pen, pack water, check schedule, call taxi if asked; actual countable voluntary supportive gestures, not generic encouragement.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5058823529411764,
+        "constructor:b11-au-035",
+        "Сколько слов можно добавить к встрече с бывшими, чтобы она превратилась в собрание жильцов?"
+      ],
+      [
+        0.4861111111111111,
+        "constructor:b16-au-005",
+        "Сколько вещей может случайно оказаться на ёлке вместо украшений?"
+      ],
+      [
+        0.4691358024691358,
+        "constructor:b10-au-003",
+        "Сколько вещей, которые могут случайно застрять под автомобильным сиденьем, назовёшь?"
+      ],
+      [
+        0.4581005586592179,
+        "constructor:b06-au-016",
+        "Сколько двусмысленных автозамен слова «люблю» можно придумать, чтобы запороть романтическое сообщение?"
+      ],
+      [
+        0.4567901234567901,
+        "constructor:b06-au-003",
+        "Сколько странных вещей, которые можно найти в автомобильном кармане двери, назовёшь?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "9bc2b922e6e8fc52557d4bd618f9d069f19c7d2b1c238df9cb4a0c4fe5023957",
+      "independentReason": "Хорошая тема для тихой поддержки, но способы поддержать друга после неудачи охватывают вообще любое общение/помощь и плохо различаются при подсчёте ставки. Не задаёт комического или конкретного ограничителя категории. Серьёзный green flag, не шутка; нужна проверяемая серия конкретных заботливых действий, например ограниченных местом/временем.",
+      "hardFailures": [
+        "auction-weak-boundedness"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-auction-greenflags-02",
+    "id": "constructor:v44-b-auction-greenflags-02",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сколько конкретных дел можно сделать после вечеринки, чтобы хозяин быстрее убрал квартиру?",
+    "payloadProposal": {
+      "id": "v44-b-auction-greenflags-02",
+      "game": "auction",
+      "prompt": "Сколько конкретных дел можно сделать после вечеринки, чтобы хозяин быстрее убрал квартиру?",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "430af49eef42a75c217ff9724a88666f9df447d0a65fb7067a6bf0ec03c50620",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Bounded location and task; distinct actions such as clear plates, tie rubbish bags, wipe table, collect bottles. Green flag via considerate guest help.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5325443786982249,
+        "constructor:v44-b-auction-greenflags-01",
+        "Сколько вещей можно сделать за пять минут, чтобы помочь другу собраться на экзамен?"
+      ],
+      [
+        0.519774011299435,
+        "constructor:b11-au-035",
+        "Сколько слов можно добавить к встрече с бывшими, чтобы она превратилась в собрание жильцов?"
+      ],
+      [
+        0.4968152866242038,
+        "constructor:b11-au-006",
+        "Сколько несуразных предметов можно прислать Деду Морозу вместо письма?"
+      ],
+      [
+        0.47953216374269003,
+        "constructor:b10-au-004",
+        "Сколько совершенно бесполезных фраз можно написать в шпаргалке, чтобы выглядеть умно?"
+      ],
+      [
+        0.4691358024691358,
+        "constructor:b10-au-035",
+        "Сколько неприличных вторых смыслов можно придумать для слов «ремонт кровати»?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "df56f1f0b273d4c77eaf7472488ece2badc0407660befb897351130cbd051ce0",
+      "independentReason": "«Не испортить» — практически бесконечный список бездействий, трудно определить, что считается новым честным ответом. Не ясно, что за выходной и почему говорящий ответственен за него. Лучше конкретная помощь человеку, который отдыхает, с игровой границей и разными действиями.",
+      "hardFailures": [
+        "auction-weak-boundedness"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-ranking-psychology-02",
+    "id": "constructor:v44-b-ranking-psychology-02",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "psychology"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Насколько легко тебе оправдать покупку на всю зарплату?",
+    "payloadProposal": {
+      "id": "v44-b-ranking-psychology-02",
+      "game": "ranking",
+      "prompt": "Насколько легко тебе оправдать покупку на всю зарплату?",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "2607c1228616829072d8e53a77172cd553563f33327ae88b0b8807c4c9ed6f34",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Direct personal 1–10 scale, recognizable justification/cognitive dissonance, no abstract third-person speed or financial recommendation.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5384615384615384,
+        "ordinary:ranking:holiday:ad152471dac51677dc0c",
+        "Насколько хочется остаться дома вместо корпоратива?"
+      ],
+      [
+        0.5242718446601942,
+        "ordinary:ranking:smart:6258c37e1546daaab32d",
+        "Насколько тебя затянет документалка вместо фильма?"
+      ],
+      [
+        0.5225225225225225,
+        "ordinary:ranking:memes:5c0701a55938ed34b9f3",
+        "Насколько кринжово поставить AI-ролик с собой на аватарку?"
+      ],
+      [
+        0.5178571428571429,
+        "ordinary:ranking:smart:d371752e3c79c47c611c",
+        "Насколько доверишь ИИ написать отмазку за пропущенную пару?"
+      ],
+      [
+        0.5137614678899083,
+        "constructor:b02-ra-003",
+        "Насколько неловко назвать начальника папой на совещании?"
+      ]
+    ],
+    "priorHold": {
+      "candidatePayloadDigest": "de79461de0df6d6297cffe6c79cf5b19fa1a2e5b9bbd43cfd86b9f9a3eff6f82",
+      "independentReason": "Слабая формулировка для угадывания личной шкалы: «насколько быстро человек» — неизвестный человек, скорость может быть день или минута; 1–10 без понятного субъективного якоря. Лучше «Насколько легко тебе оправдать покупку на всю зарплату?» — личная готовность, а не общая теория об абстрактном человеке.",
+      "hardFailures": [
+        "scale-personal-ambiguity"
+      ]
+    }
+  }
+]

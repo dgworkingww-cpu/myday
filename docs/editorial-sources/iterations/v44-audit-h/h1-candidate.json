@@ -1,0 +1,1375 @@
+[
+  {
+    "index": 0,
+    "inventoryId": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+    "id": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подкат",
+    "beforePayload": {
+      "word": "Подкат",
+      "forbidden": [
+        "знакомство",
+        "фраза",
+        "флирт"
+      ]
+    },
+    "beforeDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Секс на первом свидании",
+    "afterPayload": {
+      "word": "Секс на первом свидании",
+      "forbidden": [
+        "постель",
+        "встреча",
+        "сразу"
+      ]
+    },
+    "afterPayloadDigest": "e7b44617465bf508e2864b1acf4366c643651325fca89af00133245de945ce05",
+    "afterPromptDigest": "e52a27f819186d648245edef89992a3ced67f60f9175598c82979a86b2760db4",
+    "reason": "Concrete adult dating dilemma; explain through expectations, intimacy, no need to discuss actual experience.",
+    "nearestSameGame": [
+      [
+        0.2,
+        "ordinary:alias:spicy:df5b84f099d5c576ba0d",
+        "Секс-шоп"
+      ],
+      [
+        0.2,
+        "constructor:b09-al-033",
+        "Секс-игрушка"
+      ],
+      [
+        0.2,
+        "constructor:b06-al-016",
+        "Ночной секс"
+      ],
+      [
+        0.167,
+        "ordinary:alias:party:c9f3d92f480b52c4ff8a",
+        "Купон на скидку"
+      ],
+      [
+        0.167,
+        "ordinary:alias:party:3ef072990ebc4c2084f0",
+        "Пельмени на ночь"
+      ],
+      [
+        0.167,
+        "constructor:b18-al-027",
+        "Серенада на балконе"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 3,
+    "inventoryId": "ordinary:alias:memes:3bd6fb7eb2bdf409ca91",
+    "id": "ordinary:alias:memes:3bd6fb7eb2bdf409ca91",
+    "scope": "ordinary",
+    "game": "alias",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Летсплей",
+    "beforePayload": {
+      "word": "Летсплей",
+      "forbidden": [
+        "игра",
+        "видео",
+        "проходить"
+      ]
+    },
+    "beforeDigest": "09af706c1612b332e2dabf376f95e3c13ab9a2b0139400310d297650d15e4d54",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "09af706c1612b332e2dabf376f95e3c13ab9a2b0139400310d297650d15e4d54"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "No fresh nonduplicate meme word verified for same Alias pool yet."
+  },
+  {
+    "index": 4,
+    "inventoryId": "constructor:b09-al-024",
+    "id": "b09-al-024",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Анонимное любовное сообщение",
+    "beforePayload": {
+      "id": "b09-al-024",
+      "game": "alias",
+      "prompt": "Анонимное любовное сообщение",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "секрет",
+        "симпатия",
+        "отправитель"
+      ]
+    },
+    "beforeDigest": "9406ab47dc97f7fe104a1b1770eadd0c44119d3bcd4b173073e837ff8381688d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "9406ab47dc97f7fe104a1b1770eadd0c44119d3bcd4b173073e837ff8381688d"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Секстинг с крашем",
+    "afterPayload": {
+      "id": "b09-al-024",
+      "game": "alias",
+      "prompt": "Секстинг с крашем",
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "переписка",
+        "пошлый",
+        "симпатия"
+      ]
+    },
+    "afterPayloadDigest": "381d42ade7035bb7c357c05e884b632c8a60c16306dac5993f59de02c7fbc30f",
+    "afterPromptDigest": "99932b42dce66bc17fb2da85496e4ded5c00cc8324395badf2af469b65a26c37",
+    "reason": "Specific consensual digital intimacy rather than ordinary anonymous declaration.",
+    "nearestSameGame": [
+      [
+        0.2,
+        "ordinary:alias:party:85bea3ba085a33b86d7c",
+        "Пакет с пакетами"
+      ],
+      [
+        0.2,
+        "constructor:b18-al-009",
+        "Привидение с портфелем"
+      ],
+      [
+        0.167,
+        "constructor:b09-al-026",
+        "Бюстгальтер с пуш-апом"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+        "Подкат"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+        "Сообщение после секса"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:df5b84f099d5c576ba0d",
+        "Секс-шоп"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 5,
+    "inventoryId": "constructor:b06-al-013",
+    "id": "b06-al-013",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Соблазнитель",
+    "beforePayload": {
+      "id": "b06-al-013",
+      "game": "alias",
+      "prompt": "Соблазнитель",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "флирт",
+        "привлечь",
+        "покорить"
+      ]
+    },
+    "beforeDigest": "05291b621cf8ba44ad58177d10f2c3c975e73ce79c8d327e4b863a1b50fef539",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "05291b621cf8ba44ad58177d10f2c3c975e73ce79c8d327e4b863a1b50fef539"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Засос от краша",
+    "afterPayload": {
+      "id": "b06-al-013",
+      "game": "alias",
+      "prompt": "Засос от краша",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "шея",
+        "поцелуй",
+        "синяк"
+      ]
+    },
+    "afterPayloadDigest": "df1ccf0908443f999ce56bf585e84c5db350ed5786cfd8ca7e09fc41f11b97ba",
+    "afterPromptDigest": "cdda00984af23a652bb071f5ca96f5465923d2fd787ad4dffb0d87a6748d6ae2",
+    "reason": "Recognizable adult flirting aftermath, concrete physical result; no action required.",
+    "nearestSameGame": [
+      [
+        0.333,
+        "ordinary:alias:spicy:6da6d4ff45f8f0cce0cc",
+        "Засос"
+      ],
+      [
+        0.2,
+        "constructor:v42-b-alias-parties-01",
+        "Пробка от шампанского"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+        "Подкат"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+        "Сообщение после секса"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:df5b84f099d5c576ba0d",
+        "Секс-шоп"
+      ],
+      [
+        0.0,
+        "ordinary:alias:spicy:b69cc4108f6daa7f6b76",
+        "Похмелье"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 8,
+    "inventoryId": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+    "id": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+    "scope": "ordinary",
+    "game": "auction",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Причины отписаться от бывшего",
+    "beforePayload": "Причины отписаться от бывшего",
+    "beforeDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Причины не возвращаться к бывшему даже ради секса",
+    "afterPayload": "Причины не возвращаться к бывшему даже ради секса",
+    "afterPayloadDigest": "985f940de5e0dd0a8d7f13a0ed44fbcd661b3c8000edc529ea226cd9c8b2e486",
+    "afterPromptDigest": "19e46b206b58d0d77ad3cda0cd01174d582d83a547917f0033941766f5109c1a",
+    "reason": "Adult relationship dilemma, concrete bounded reasons, can answer invented.",
+    "nearestSameGame": [
+      [
+        0.2,
+        "ordinary:auction:holiday:2bb71a117464f50c16e0",
+        "Причины опоздать к курантам"
+      ],
+      [
+        0.1,
+        "ordinary:auction:party:bcc33675e38b5bab762f",
+        "Причины отменить планы"
+      ],
+      [
+        0.1,
+        "ordinary:auction:party:0fa3854fe82ab9271ce2",
+        "Причины вызвать такси"
+      ],
+      [
+        0.091,
+        "ordinary:auction:spicy:34972022a50bf07f75d2",
+        "Неловкие причины отменить свидание"
+      ],
+      [
+        0.083,
+        "ordinary:auction:holiday:edb12711776095abb1ad",
+        "Причины сбежать с новогоднего корпоратива"
+      ],
+      [
+        0.077,
+        "ordinary:auction:smart:a20b4bb694cdd240a7bb",
+        "Вещи, которые не работают без интернета"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 11,
+    "inventoryId": "constructor:b16-au-036",
+    "id": "b16-au-036",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько офисных вещей можно превратить в реквизит для пародии на неудачное свидание?",
+    "beforePayload": {
+      "id": "b16-au-036",
+      "game": "auction",
+      "prompt": "Сколько офисных вещей можно превратить в реквизит для пародии на неудачное свидание?",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "de75081ac0827c36455058fe95449ea6c75bbb7a5f85358b164f9602c2b2d88d",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "de75081ac0827c36455058fe95449ea6c75bbb7a5f85358b164f9602c2b2d88d"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Сколько фраз можно сказать на свидании, чтобы вежливо отказаться ехать к нему на ночь?",
+    "afterPayload": {
+      "id": "b16-au-036",
+      "game": "auction",
+      "prompt": "Сколько фраз можно сказать на свидании, чтобы вежливо отказаться ехать к нему на ночь?",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "a2207b02da87ede3d66c75d043fdd0f0311bd2503cc465bcdc5d6e925e7ffc74",
+    "afterPromptDigest": "ac7a4e58685d8e595873f139c42c75060f6e57b7f1167e633eaea902a13e9d54",
+    "reason": "Realistic adult dating situation and creative distinct verbal refusals, no pressure or exposure.",
+    "nearestSameGame": [
+      [
+        0.211,
+        "constructor:b10-au-009",
+        "Сколько фраз можно сказать в обзоре пустого холодильника, изображая блогера?"
+      ],
+      [
+        0.2,
+        "constructor:b10-au-030",
+        "Сколько фраз на свидании звучат так, будто собеседник продаёт тебе кредит?"
+      ],
+      [
+        0.2,
+        "constructor:b10-au-004",
+        "Сколько совершенно бесполезных фраз можно написать в шпаргалке, чтобы выглядеть умно?"
+      ],
+      [
+        0.174,
+        "constructor:b11-au-035",
+        "Сколько слов можно добавить к встрече с бывшими, чтобы она превратилась в собрание жильцов?"
+      ],
+      [
+        0.167,
+        "constructor:b16-au-011",
+        "Сколько нелепых фраз может сказать призрак своему соседу?"
+      ],
+      [
+        0.158,
+        "constructor:b10-au-036",
+        "Сколько неловких фраз ухажёра можно произнести в новогоднем поздравлении?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 12,
+    "inventoryId": "constructor:b10-au-037",
+    "id": "b10-au-037",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "adult",
+      "noBrakes",
+      "doNotTell",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько смешных названий для носков с пошлой надписью, случайно подаренных на ёлке, придумаешь?",
+    "beforePayload": {
+      "id": "b10-au-037",
+      "game": "auction",
+      "prompt": "Сколько смешных названий для носков с пошлой надписью, случайно подаренных на ёлке, придумаешь?",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "fad354cbcfaa1657fceea8750ef0efe777b024b5edb672f80078f6fdec239c80",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "fad354cbcfaa1657fceea8750ef0efe777b024b5edb672f80078f6fdec239c80"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Сколько кодовых названий для секс-игрушки можно придумать, чтобы подписать подарок под ёлкой?",
+    "afterPayload": {
+      "id": "b10-au-037",
+      "game": "auction",
+      "prompt": "Сколько кодовых названий для секс-игрушки можно придумать, чтобы подписать подарок под ёлкой?",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "f18efa8b92d18f633432e5f22dd7d5a7d1929a118bc3bb7e313ec36852e39ddb",
+    "afterPromptDigest": "0511e27f137854beb38fff4f4e6b18a3cbe9b7299705888fddc7bf578f4670dc",
+    "reason": "Fictional gift naming, adult secret and New Year exact; optional creative game.",
+    "nearestSameGame": [
+      [
+        0.263,
+        "constructor:b16-au-033",
+        "Сколько смешных приличных названий можно придумать для недвусмысленно взрослого театрального фестиваля?"
+      ],
+      [
+        0.25,
+        "constructor:b16-au-026",
+        "Сколько пафосных, но приличных названий можно придумать для ночного конкурса дерзких каламбуров?"
+      ],
+      [
+        0.238,
+        "constructor:b11-au-031",
+        "Сколько названий ночного кафе можно придумать, чтобы в них слышался пошлый второй смысл?"
+      ],
+      [
+        0.222,
+        "constructor:b16-au-021",
+        "Сколько смешных названий для секс-шопа в общаге придумаешь?"
+      ],
+      [
+        0.211,
+        "constructor:b16-au-008",
+        "Сколько шуточных должностей можно придумать для команды, идущей за пиццей?"
+      ],
+      [
+        0.211,
+        "constructor:b10-au-035",
+        "Сколько неприличных вторых смыслов можно придумать для слов «ремонт кровати»?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 13,
+    "inventoryId": "constructor:b10-au-032",
+    "id": "b10-au-032",
+    "scope": "constructor",
+    "game": "auction",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultChats",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Сколько странных тем можно случайно вставить в любовное голосовое, если рядом громко работает телевизор?",
+    "beforePayload": {
+      "id": "b10-au-032",
+      "game": "auction",
+      "prompt": "Сколько странных тем можно случайно вставить в любовное голосовое, если рядом громко работает телевизор?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "6d6293be012c40895f8f8ce36944062f453d920fdb0bc253b34f00fd3029d8d9",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "6d6293be012c40895f8f8ce36944062f453d920fdb0bc253b34f00fd3029d8d9"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Сколько оправданий придумаешь за случайное пошлое голосовое в рабочем чате?",
+    "afterPayload": {
+      "id": "b10-au-032",
+      "game": "auction",
+      "prompt": "Сколько оправданий придумаешь за случайное пошлое голосовое в рабочем чате?",
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0799b8da7ff5c377f5739e416549083b327c482eec42d5e7355aa30950c20f90",
+    "afterPromptDigest": "9f42d5a7ab85e805ceeeff8c659213945be8a3f0795c9a69ac7afed37a250549",
+    "reason": "Specific misdirected adult message, multiple distinct excuses. Not asking to send actual message.",
+    "nearestSameGame": [
+      [
+        0.267,
+        "constructor:b11-au-003",
+        "Сколько бессмысленных должностей в офисе придумаешь за 20 секунд?"
+      ],
+      [
+        0.267,
+        "constructor:b06-au-010",
+        "Сколько отмазок за неловкую покупку в секс-шопе придумаешь?"
+      ],
+      [
+        0.214,
+        "constructor:b16-au-030",
+        "Сколько нелепых автозамен в признании крашу придумаешь?"
+      ],
+      [
+        0.214,
+        "constructor:b11-au-037",
+        "Сколько причин испортить признание в любви придумаешь?"
+      ],
+      [
+        0.188,
+        "constructor:b16-au-022",
+        "Сколько смешных ответов на пошлый подкат в чате назовёшь?"
+      ],
+      [
+        0.188,
+        "constructor:b16-au-021",
+        "Сколько смешных названий для секс-шопа в общаге придумаешь?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 20,
+    "inventoryId": "caption:caption-photo-v21-b4-santa:holiday",
+    "id": "caption:caption-photo-v21-b4-santa:holiday",
+    "scope": "caption",
+    "game": "caption",
+    "mood": "holiday",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Почему в этом году вместо оленей появился минивэн? Придумай подпись.",
+    "beforePayload": {
+      "sceneId": "caption-photo-v21-b4-santa",
+      "tag": "holiday"
+    },
+    "beforeDigest": "f4f20249b020fd0b2678d6f8ea3d9393dc6c838b8993694c818ae6566b703eb8",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "missing-media-rights"
+      ],
+      "reviewDigest": "f4f20249b020fd0b2678d6f8ea3d9393dc6c838b8993694c818ae6566b703eb8"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "Existing page declares CC0 but screenshot provenance uncertain; hold asset not assert violation."
+  },
+  {
+    "index": 22,
+    "inventoryId": "ordinary:charades:spicy:4ccb48fdcb896060aeba",
+    "id": "ordinary:charades:spicy:4ccb48fdcb896060aeba",
+    "scope": "ordinary",
+    "game": "charades",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Застегнуть чужой лифчик",
+    "beforePayload": "Застегнуть чужой лифчик",
+    "beforeDigest": "50930eaeba546894bb6b6c95753a75b8d6fae481093299c184cfd8e1411004ff",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "reviewDigest": "50930eaeba546894bb6b6c95753a75b8d6fae481093299c184cfd8e1411004ff"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "No uniquely playable nonduplicated adult mime found."
+  },
+  {
+    "index": 25,
+    "inventoryId": "constructor:b09-ch-029",
+    "id": "b09-ch-029",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "adultFlirt"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подкат с поклоном",
+    "beforePayload": {
+      "id": "b09-ch-029",
+      "game": "charades",
+      "prompt": "Подкат с поклоном",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ee0faf8229f1b8545cfe61558cda7fda03a7e0879ed6c93ef4097d43af1d9eab",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "ee0faf8229f1b8545cfe61558cda7fda03a7e0879ed6c93ef4097d43af1d9eab"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "No clear nonduplicated ≤3-word adult flirt mime found."
+  },
+  {
+    "index": 26,
+    "inventoryId": "constructor:b04-ch-015",
+    "id": "b04-ch-015",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кассир секс-шопа",
+    "beforePayload": {
+      "id": "b04-ch-015",
+      "game": "charades",
+      "prompt": "Кассир секс-шопа",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "reviewDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Сдулась секс-кукла",
+    "afterPayload": {
+      "id": "b04-ch-015",
+      "game": "charades",
+      "prompt": "Сдулась секс-кукла",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "5a864f85970a90d61d9e1d4b1b4decc6b358c32a6c8498583afcf8b838153afd",
+    "afterPromptDigest": "3ea72a7e675282f7ffcdc9d33916a142757a34c796d69b2a2f3745015b72837e",
+    "reason": "Visible pantomime of collapsing inflatable object, no real prop required; adult joke.",
+    "nearestSameGame": [
+      [
+        0.4,
+        "constructor:b12-ch-031",
+        "Секс-кукла под ёлкой"
+      ],
+      [
+        0.25,
+        "ordinary:charades:party:f1775d111a5469b67c0a",
+        "Ростовая кукла"
+      ],
+      [
+        0.2,
+        "constructor:b17-ch-015",
+        "Кукла на качелях"
+      ],
+      [
+        0.2,
+        "constructor:b05-ch-024",
+        "Витрина секс-шопа"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:febce62313a6a1fbcda2",
+        "Защемил молнией пах"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:f35aa1da5f8fc974c061",
+        "Трусы сползли"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 27,
+    "inventoryId": "constructor:b04-ch-021",
+    "id": "b04-ch-021",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Подкат в автобусе",
+    "beforePayload": {
+      "id": "b04-ch-021",
+      "game": "charades",
+      "prompt": "Подкат в автобусе",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "bd1854275e9c037e4cec1132acee97b0fae0ac27cb88cb351b534b3b38e87306",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "bd1854275e9c037e4cec1132acee97b0fae0ac27cb88cb351b534b3b38e87306"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "No clear nonduplicated ≤3-word adult flirt mime found."
+  },
+  {
+    "index": 37,
+    "inventoryId": "ordinary:dare:spicy:4234622973e69170430d",
+    "id": "ordinary:dare:spicy:4234622973e69170430d",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+    "beforePayload": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+    "beforeDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Изобрази, как оправдывается человек, назвавший партнёра именем бывшего во время секса.",
+    "afterPayload": "Изобрази, как оправдывается человек, назвавший партнёра именем бывшего во время секса.",
+    "afterPayloadDigest": "d8cf8b7cc01049cfe37a0a6b7797525e8195b10171340b22336211826d32f6a0",
+    "afterPromptDigest": "7944f44345084926727529daaef28b0b0dc86acf7c5c945dc132c9066dff85a1",
+    "reason": "Fictional verbal acting, consensual adult awkwardness, no real people or action.",
+    "nearestSameGame": [
+      [
+        0.312,
+        "ordinary:dare:spicy:74d34e61362ec5710b39",
+        "Изобрази оправдания человека, который во время секса перепутал имя партнёра."
+      ],
+      [
+        0.111,
+        "ordinary:dare:party:e315f940488085911307",
+        "Ответь «алло» как человек, который только что выиграл миллион."
+      ],
+      [
+        0.111,
+        "constructor:b03-da-025",
+        "Изобрази, как пытаешься флиртовать с бариста, заказывая седьмой кофе."
+      ],
+      [
+        0.105,
+        "ordinary:dare:party:9d2b8796d7dc95bdc576",
+        "Пять секунд улыбайся как человек, которому ошибочно дали VIP-билет."
+      ],
+      [
+        0.105,
+        "ordinary:dare:party:8a3d0e04ebd62932958f",
+        "Изобрази, как курьер понимает, что этажей в доме бесконечно много."
+      ],
+      [
+        0.1,
+        "ordinary:dare:party:81076da29cc62975ab68",
+        "Изобрази, как ты увидел свою старую аватарку впервые за пять лет."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 39,
+    "inventoryId": "ordinary:dare:memes:47e89ea636699adc4793",
+    "id": "ordinary:dare:memes:47e89ea636699adc4793",
+    "scope": "ordinary",
+    "game": "dare",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Покажи человека, который случайно отправил стикер начальнику.",
+    "beforePayload": "Покажи человека, который случайно отправил стикер начальнику.",
+    "beforeDigest": "10b1e46bdc85c895fdc79af902b3328686c0c1ed0cc29aec7eb6341161f1c611",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "10b1e46bdc85c895fdc79af902b3328686c0c1ed0cc29aec7eb6341161f1c611"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "No newly verified distinct current meme performance found; avoid duplicating recent dramatic tree or bees."
+  },
+  {
+    "index": 40,
+    "inventoryId": "constructor:b18-da-019",
+    "id": "b18-da-019",
+    "scope": "constructor",
+    "game": "dare",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Придумай театральное заявление от предмета, который забыли у бывшего после расставания.",
+    "beforePayload": {
+      "id": "b18-da-019",
+      "game": "dare",
+      "prompt": "Придумай театральное заявление от предмета, который забыли у бывшего после расставания.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "bd11ed3bec058fbce2d1020ab2e3c4067ddd433466d2763282c374da32b14433",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "bd11ed3bec058fbce2d1020ab2e3c4067ddd433466d2763282c374da32b14433"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Озвучь, как человек объясняет новому партнёру, почему у него до сих пор лежат презервативы с прошлых отношений.",
+    "afterPayload": {
+      "id": "b18-da-019",
+      "game": "dare",
+      "prompt": "Озвучь, как человек объясняет новому партнёру, почему у него до сих пор лежат презервативы с прошлых отношений.",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "edc0b7586ea9840291039fb7298d0035b00ad00f799eae03ba0b7cacdcd22dec",
+    "afterPromptDigest": "2be028c643249f8f3a7b5c74b0b41a9f466320993ee87e627f86a3ed11a65980",
+    "reason": "Fictional adult ex-related confession, no actual possessions requested.",
+    "nearestSameGame": [
+      [
+        0.111,
+        "constructor:b03-da-021",
+        "Сыграй влюблённого, который требует объяснить, с каких пор подушка обнимает партнёра чаще него."
+      ],
+      [
+        0.091,
+        "ordinary:dare:spicy:4435998fd58480155be9",
+        "Прорекламируй презервативы с голосом комментатора Формулы-1."
+      ],
+      [
+        0.091,
+        "ordinary:dare:memes:6c1161d3e3fbea9178e8",
+        "Озвучь как ведущий закрытие сезона «Верните 2016»."
+      ],
+      [
+        0.087,
+        "ordinary:dare:party:b5d0a365b08b0464ce69",
+        "Скажи «до остановки, пожалуйста» как признание в любви."
+      ],
+      [
+        0.087,
+        "constructor:b18-da-021",
+        "Озвучь рекламный слоган трусов с функцией «отключить неловкость»."
+      ],
+      [
+        0.087,
+        "constructor:b18-da-015",
+        "Озвучь переговоры плюшевого медведя с игрушечной железной дорогой."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 43,
+    "inventoryId": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+    "id": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+    "scope": "ordinary",
+    "game": "five",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Три худших подката в баре",
+    "beforePayload": "Три худших подката в баре",
+    "beforeDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Три комплимента, после которых в постели хочется одеться.",
+    "afterPayload": "Три комплимента, после которых в постели хочется одеться.",
+    "afterPayloadDigest": "0100a41fec01a38b0c1890804c3f0899db711009baab497b4d39864bce3c0433",
+    "afterPromptDigest": "36ee2d36ddd0edf61f25beb2f4ec3bdf6dea4928193bc0b9a7cb1f99430dc57c",
+    "reason": "Short bounded adult awkward improvisation; no personal info.",
+    "nearestSameGame": [
+      [
+        0.556,
+        "constructor:b17-fi-031",
+        "Три комплимента, после которых хочется исчезнуть."
+      ],
+      [
+        0.455,
+        "ordinary:five:spicy:81e9d1850daa4088e499",
+        "Три слова, после которых в постели наступает тишина."
+      ],
+      [
+        0.333,
+        "ordinary:five:spicy:7e2d3fd72c247b526273",
+        "Три предмета, которые не хочется видеть в постели"
+      ],
+      [
+        0.308,
+        "ordinary:five:memes:5c907637f43ad72415e4",
+        "Назови три вещи, после которых аура уходит в минус"
+      ],
+      [
+        0.25,
+        "ordinary:five:memes:8cb2467acf00fe3606e0",
+        "Три звука, которые хочется вставить в реакцию."
+      ],
+      [
+        0.25,
+        "ordinary:five:holiday:bb59d5c5cce045ecad09",
+        "Три вещи, которые хочется забыть в 2026"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  }
+]

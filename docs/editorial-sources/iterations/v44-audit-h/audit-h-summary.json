@@ -1,0 +1,125 @@
+{
+  "base": "V43 sparse+G23 local candidate, actual catalog47 selectors (not production claim)",
+  "catalog": 47,
+  "sampleSha256": "dfe3f92507de76f9385d6641a62bd5dea6db8b7e469835449d496e5d8b5eaa87",
+  "ledgerSha256": "ac7ea296743cd0e3ad472765b9f237506220446a36465778eed20e86413845be",
+  "counts": {
+    "revise": 67,
+    "pass": 83
+  },
+  "byGame": {
+    "alias": {
+      "revise": 4,
+      "pass": 3
+    },
+    "auction": {
+      "pass": 3,
+      "revise": 4
+    },
+    "caption": {
+      "pass": 6,
+      "revise": 1
+    },
+    "charades": {
+      "pass": 4,
+      "revise": 4
+    },
+    "court": {
+      "pass": 7
+    },
+    "dare": {
+      "pass": 4,
+      "revise": 3
+    },
+    "five": {
+      "revise": 4,
+      "pass": 3
+    },
+    "flag": {
+      "pass": 5,
+      "revise": 2
+    },
+    "identity": {
+      "pass": 5,
+      "revise": 2
+    },
+    "imposter": {
+      "revise": 3,
+      "pass": 4
+    },
+    "lie": {
+      "pass": 3,
+      "revise": 4
+    },
+    "never": {
+      "pass": 4,
+      "revise": 3
+    },
+    "phone": {
+      "revise": 5,
+      "pass": 2
+    },
+    "ranking": {
+      "revise": 6,
+      "pass": 1
+    },
+    "spy": {
+      "pass": 4,
+      "revise": 3
+    },
+    "story": {
+      "pass": 5,
+      "revise": 2
+    },
+    "svoyak": {
+      "pass": 5,
+      "revise": 3
+    },
+    "sync": {
+      "pass": 4,
+      "revise": 3
+    },
+    "truth": {
+      "pass": 4,
+      "revise": 3
+    },
+    "who": {
+      "pass": 5,
+      "revise": 3
+    },
+    "wrong": {
+      "revise": 5,
+      "pass": 2
+    }
+  },
+  "adult": {
+    "revise": 52,
+    "pass": 46
+  },
+  "adultConstructorIntensity": {
+    "4": {
+      "revise": 26,
+      "pass": 5
+    },
+    "5": {
+      "pass": 10,
+      "revise": 16
+    }
+  },
+  "hardStops": {
+    "age-mismatch": 46,
+    "theme-mismatch": 10,
+    "missing-media-rights": 1,
+    "unplayable-mechanic": 3,
+    "duplicate-concept": 1,
+    "obvious-answer": 1
+  },
+  "mediaDistinct": 11,
+  "mediaQuestionRows": 11,
+  "mediaRightsHold": 1,
+  "factSourcesChecked": 8,
+  "trendSourceRows": 10,
+  "stricterGate": "All applicable independently scored axes must individually be at least 8. Humor null only objectively factual quiz #114.",
+  "selection": "98 adult rows, 57 constructor intensity4–5 prioritized. 7 per mechanism, charades/who/svoyak 8; ordinary2 spicy+1 party+1 memes, 3 constructor adult when feasible; distinct Caption assets; quiz low tiers and media/text. Prior 870 and available candidate/held IDs, slots and prompt/payload hashes excluded.",
+  "limits": "Actual candidate selector snapshot, not production or whole-bank claim. 10 decoded photos,1 silent video full decode. One source screenshot provenance held despite declared CC0. No protected files downloaded or played. Current meme references verified only where explicitly asserted, no platform-wide popularity claim."
+}

@@ -1,0 +1,174 @@
+{
+  "catalogBase": 48,
+  "draftCatalog": 49,
+  "checkedAt": "2026-12-25",
+  "authorStatus": "Independent gate passed five exact rows; distinct complete theme approved for integration pending runtime validation.",
+  "historicalScan": {
+    "quizSelectable48": 1005,
+    "quizDefault48": 992,
+    "distinctHistoricalBodies24to45": 1452,
+    "previous46to48": 40,
+    "noExactPromptDuplicate": true,
+    "currentQuestionDumpSHA256": "191e95f0b16da4764288c8a71256ece318e88f5356ed0ec8b6a5c27cb95114a1",
+    "semanticReviewNotes": "Checked current active48 plus archive historical24–45 and proposed46–48; no prior concepts for these 5. Excluded banana, Khimki dancing fir, feeder, Yakutsk two-faced Santa and Kuchenland as repeats. No trend rank claims."
+  },
+  "themes": [
+    {
+      "name": "Декабрь: мемы и вирусные истории",
+      "context": "memes",
+      "description": "Five distinct December 2026 Russian-language reported meme/viral stories, no live ranking, three documented meme or meme-derived items plus two explicitly viral public stories. Text only; original media not rights-cleared.",
+      "rows": [
+        {
+          "id": "v49-draft-3-1",
+          "tier": 1,
+          "q": {
+            "prompt": "В декабре коробка из коллаба «Кино» и «Бургер Кинга» изображала что?",
+            "choices": [
+              "Панельную пятиэтажку",
+              "Барабанную установку",
+              "Трамвай",
+              "Телевизор"
+            ],
+            "correct": 0,
+            "explanation": "Комбо упаковали в коробку в виде советской панельной пятиэтажки. Сувениры из коллаборации разошлись по соцсетям.",
+            "reference": "https://cybersport.metaratings.ru/news/pyatietazhki-voppery-i-pesni-coya-burger-king-zapustil-kollaboraciyu-s-gruppoi-kino-676503/"
+          },
+          "sourceEvidence": {
+            "reference": "https://cybersport.metaratings.ru/news/pyatietazhki-voppery-i-pesni-coya-burger-king-zapustil-kollaboraciyu-s-gruppoi-kino-676503/",
+            "fact": "1 Dec 2026 direct CyberMeta describes boxes like five-storey Soviet apartment buildings; Fontanka Dec2 https://www.fontanka.ru/2026/12/02/76806116/ documents viral souvenirs. Brand official https://burgerkingrus.ru/kino verifies actual collab. Text-only; no music, no endorsement.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only, no unlicensed original media retrieved"
+          },
+          "difficultyReason": "Recent recognizable promotion, playful package clue and nostalgic options.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "577df7a27dd008a670a0aa9346a54ad02190db939afb2ea0e6992007946164cb",
+          "promptSHA256": "22d2e13955dee83c08df8e23e1c209f5864c362ec95b5c13a8427c5080fa6a9b",
+          "canonicalPromptDigest": "51fbd0435c72a5a8e13e60bf7e7363f119f9feb783b93e7b921e45ade52f2764"
+        },
+        {
+          "id": "v49-draft-3-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Чьи фигуры с музыкальными инструментами в Волгограде прозвали «адским оркестром»?",
+            "choices": [
+              "Оленей",
+              "Снеговиков",
+              "Щелкунчиков",
+              "Гномов"
+            ],
+            "correct": 1,
+            "explanation": "Так обсуждали старые новогодние фигуры снеговиков-музыкантов на площади Советской. В декабре их потрёпанный вид стал поводом для шуток.",
+            "reference": "https://volgograd1.ru/gorod/zhiteli-volgograda-nazvali-snegovikov-adskim-orkestrom-id76844797/"
+          },
+          "sourceEvidence": {
+            "reference": "https://volgograd1.ru/gorod/zhiteli-volgograda-nazvali-snegovikov-adskim-orkestrom-id76844797/",
+            "fact": "Volgograd1 Dec19 lines81–110 identifies exact figures and nickname. Dec8 regional Telegram mirror https://tvgram.ru/volgograd_smi/40202 explicitly viral video; no claim exact first appearance, no rumors about storage.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only, no unlicensed original media retrieved"
+          },
+          "difficultyReason": "Recent absurd seasonal décor, concrete question and plausible alternatives.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "4b78295d411707796132225ef5d417dc2ee4359db5fafad4d9386de24e8bb385",
+          "promptSHA256": "34837a3ca1b0f01dc6023097e89ed680855ca525ebd2a74d12878cc8c04d795c",
+          "canonicalPromptDigest": "729c852f20af5dbf80da1464649d32927d00a41690bc54714251039302b06929"
+        },
+        {
+          "id": "v49-draft-3-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Какое блюдо заказала няня Ники Хилтон в истории, которая превратилась в мем?",
+            "choices": [
+              "Карпаччо",
+              "Салат с лобстером",
+              "Утку по-пекински",
+              "Бургер с трюфелем"
+            ],
+            "correct": 1,
+            "explanation": "В подкасте Ники Хилтон вспомнила заказ дорогого салата. В декабре пользователи стали шутить о праве на маленькие радости и делать свои версии блюда.",
+            "reference": "https://bg.ru/bg/city/social-media/34723-lobster-salad"
+          },
+          "sourceEvidence": {
+            "reference": "https://bg.ru/bg/city/social-media/34723-lobster-salad",
+            "fact": "Big City Dec16 lines21–37 exact restaurant order, independent RBC Dec10 https://www.rbc.ru/life/news/6b1a8505a6f1d8f1ae251e00. Historic anecdote as told by Hilton, not verified claims about nanny. No material retrieved.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only, no unlicensed original media retrieved"
+          },
+          "difficultyReason": "Actual shareable meme, specific food, four plausible choices.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "47defad2c1b8df59276387c2428b538a19f5e17079a84f1150a87786cd02efba",
+          "promptSHA256": "416eee52b77b08873ba344871e4fcb17ddee30a378ef840c958033c9c7a9aa0b",
+          "canonicalPromptDigest": "1c23c06afe955a93da648c12cadaa91a267a07f918817628a54849ee30479106"
+        },
+        {
+          "id": "v49-draft-3-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Какой город из мемов про бесконечные панельки и туман превратили в хоррор про курьера?",
+            "choices": [
+              "Мурино",
+              "Мытищи",
+              "Кудрово",
+              "Балашиху"
+            ],
+            "correct": 0,
+            "explanation": "В 2026 году разработчики выпустили демоверсию MURINO: The Fog Is Coming. Герой доставляет заказы по районным лабиринтам из мемного фольклора.",
+            "reference": "https://paperpaper.io/v-steam-vyhodit-igra-pro-vyzhivanie-v-memnoj/"
+          },
+          "sourceEvidence": {
+            "reference": "https://paperpaper.io/v-steam-vyhodit-igra-pro-vyzhivanie-v-memnoj/",
+            "fact": "Бумага Dec22 interview lines19–33 with game developer about meme inspiration and courier. Primary creator storefront https://store.steampowered.com/app/4530030?l=russian confirms role. No game video/audio retrieval; demo, not claimed released full game.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only, no unlicensed original media retrieved"
+          },
+          "difficultyReason": "Several plausible suburbs; exact meme world and December creator interview.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "989cf64f2bd337f26cfe44174555e6fc73daeeb598f00582bce88be147f388ff",
+          "promptSHA256": "312c255fdf53dbcfa820cf583894e87c524557ca179b89ceb0e1d9b4e45d3963",
+          "canonicalPromptDigest": "bf1649546aeab66e3fbf23f2126ca4d94ad14b8d92bda6f1f2131a42bc2a48ea"
+        },
+        {
+          "id": "v49-draft-3-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Из чего получился огромный «латте-арт» на море в вирусных кадрах с Сахалина?",
+            "choices": [
+              "Морской пены",
+              "Пыльцы",
+              "Ледяной кашицы",
+              "Водорослей"
+            ],
+            "correct": 2,
+            "explanation": "Небольшие кристаллы льда слились в светлую кашицу. Волны и течения закрутили её на поверхности Охотского моря, а декабрьский репост вернул видео в ленты.",
+            "reference": "https://scientica.ru/news/kadry-prirodnogo-yavleniya-na-sakhaline-zavirusilis-2026-12-01"
+          },
+          "sourceEvidence": {
+            "reference": "https://scientica.ru/news/kadry-prirodnogo-yavleniya-na-sakhaline-zavirusilis-2026-12-01",
+            "fact": "Scientica 1 Dec lines34–43 specifies actual video by Konstantin Efimov, footage earlier, viral AccuWeather repost, ice crystals. Regional ASTV same date https://www.astv.ru/news/society/2026-12-01-gigantskij-latte-art-v-ohotskom-more-kadry-sahalinskogo-videografa-pokorili-mirovye-smi indexed (direct open inaccessible). Viral actual visual story, not asserted named meme; only text.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only, no unlicensed original media retrieved"
+          },
+          "difficultyReason": "More unusual physical explanation, all plausible-looking natural material.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "53862022de2266bf0ca7dd7d167bdae24505363361b45d78bfd906f4ced067c3",
+          "promptSHA256": "a41bc7b97a5899c6602fa07ee7861553f92ce0a2129b5df41285fc4943a39b87",
+          "canonicalPromptDigest": "129a7f0a466fd7b0cb797ae52400e233bf21eef83156b24ed321142001136589"
+        }
+      ]
+    }
+  ],
+  "media": {},
+  "heldSourceNotes": [
+    "December theme is a mix of actual meme-derived/viral stories, not all five distinct image memes; no original media rights verified, therefore text-only. If current meme-only scope rejects viral news, hold entire theme."
+  ],
+  "reround": {
+    "originalSHA256": "a1ea466a457476d6da1a147d2f41757ced89e88a9d048b78287c6b71ae250c1f",
+    "changedThemeName": {
+      "before": "Декабрь: лента опять чудит",
+      "after": "Декабрь: мемы и вирусные истории"
+    },
+    "unchangedRows": 5,
+    "unchangedMedia": true,
+    "note": "Canonical prompt digests depend only on runtime payload/media/source, not theme name, so remain exact. Final theme-bound IDs generated at integration; no content or source changes."
+  },
+  "acceptedFromCandidateSha256": "fe3668f0efe5ef6eb0fc93ec7d7e2448bf1fe57d11538fbeb08dc2919bcccda1"
+}

@@ -1,0 +1,449 @@
+[
+  {
+    "index": 127,
+    "inventoryId": "constructor:b03-sy-024",
+    "id": "b03-sy-024",
+    "scope": "constructor",
+    "game": "sync",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "uncensored"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какой магазин мог бы случайно называться как сомнительное ночное заведение?",
+    "beforePayload": {
+      "id": "b03-sy-024",
+      "game": "sync",
+      "prompt": "Какой магазин мог бы случайно называться как сомнительное ночное заведение?",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Пять сантиметров",
+        "Включи погромче",
+        "Пункт выдачи страсти"
+      ]
+    },
+    "beforeDigest": "ead507984e2b685bcf3ddf59728def0256dbb425fdb2fa0d3cc5fd8096908b49",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "ead507984e2b685bcf3ddf59728def0256dbb425fdb2fa0d3cc5fd8096908b49"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Что нелепее всего увидеть в гарантии на секс-игрушку?",
+    "afterPayload": {
+      "id": "b03-sy-024",
+      "game": "sync",
+      "prompt": "Что нелепее всего увидеть в гарантии на секс-игрушку?",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Не для командной работы",
+        "Выдерживает три расставания",
+        "Не хранить рядом с бывшими"
+      ]
+    },
+    "afterPayloadDigest": "0fdea273b2b48c72feacd2136c05f9327531e63d9cf34ce559fdd8b049521d1d",
+    "afterPromptDigest": "70b6eee9a24d6ec6b834526c2740f1f22cc73927da2573d9fb33ac9da0c21555",
+    "reason": "Concrete adult product joke, comparable options, fictional guarantee.",
+    "nearestSameGame": [
+      [
+        0.308,
+        "constructor:b03-sy-017",
+        "Что нелепее всего услышать от консультанта секс-шопа?"
+      ],
+      [
+        0.25,
+        "constructor:b05-sy-001",
+        "Что лучше всего пряталось в детстве?"
+      ],
+      [
+        0.235,
+        "constructor:b02-sy-010",
+        "На коробке из секс-шопа крупно напечатали твоё имя. Что смешнее всего?"
+      ],
+      [
+        0.214,
+        "constructor:b15-sy-032",
+        "Что бывшие персонажи могли бы делить нелепее всего?"
+      ],
+      [
+        0.2,
+        "ordinary:sync:spicy:245e4d182b1e0dea1632",
+        "Ты в секс-шопе встретил бывшего препода. Что делаешь?"
+      ],
+      [
+        0.2,
+        "constructor:b15-sy-019",
+        "Что быстрее всего превратит первое свидание в рабочее совещание?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Три разных абсурдных пункта гарантии на явно взрослый предмет: командная работа, расставания, хранение рядом с бывшими. Выбор зависит от чувства юмора игрока; не просто туманная вывеска. Отличимо от консультанта секс-шопа, тут фиктивный документ и юридический тон. Нет использования предмета или реальных интимных подробностей.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 141,
+    "inventoryId": "constructor:b19-wh-026",
+    "id": "b19-wh-026",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кто случайно мог бы подписать секретный романтический подарок номером подъезда?",
+    "beforePayload": {
+      "id": "b19-wh-026",
+      "game": "who",
+      "prompt": "Кто случайно мог бы подписать секретный романтический подарок номером подъезда?",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "d801ff58800c2e7f6af3acd07a0e56138e3357ea67d927db8b27f583bd16fd19",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "d801ff58800c2e7f6af3acd07a0e56138e3357ea67d927db8b27f583bd16fd19"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Кто из нас подпишет коробку с секс-игрушкой «строго служебное» и забудет её в офисе?",
+    "afterPayload": {
+      "id": "b19-wh-026",
+      "game": "who",
+      "prompt": "Кто из нас подпишет коробку с секс-игрушкой «строго служебное» и забудет её в офисе?",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "675a682a92a8de6174ce4aee5a858681b8e07ff39998728fae7b6170a71ec707",
+    "afterPromptDigest": "241c269b33b793c95191550cf15f2e5b7d3cd90719205eb6f4a1e748dee01e83",
+    "reason": "Adult secret fictional object in public, group vote only, no real exposure.",
+    "nearestSameGame": [
+      [
+        0.273,
+        "constructor:b04-wh-015",
+        "Кто из нас в секс-шопе спросит про кешбэк и бонусы для пенсионеров?"
+      ],
+      [
+        0.261,
+        "constructor:b15-wh-022",
+        "Кто из нас напишет вымышленное признание в симпатии и закончит его словами «с уважением»?"
+      ],
+      [
+        0.261,
+        "constructor:b07-wh-007",
+        "Кто из нас назовёт машину человеческим именем и первым делом познакомит её с друзьями?"
+      ],
+      [
+        0.25,
+        "constructor:b05-wh-040",
+        "Кто из нас способен превратить возврат вещей бывшему в шоу с сертификатами и гарантийным талоном?"
+      ],
+      [
+        0.238,
+        "constructor:b15-wh-021",
+        "Кто зайдёт в секс-шоп за компанию и уйдёт с пакетом?"
+      ],
+      [
+        0.238,
+        "constructor:b07-wh-003",
+        "Кто из нас принесёт на экзамен бутерброд и случайно забудет ручку?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Секретный интимный товар оказывается в офисе под абсурдной служебной маркировкой, ясный повод выбрать конкретного друга. Это другой сюжет, чем гарантия/оплата в магазине и формальная любовная фраза. Все теги выполнены, исключительно гипотетический вопрос, не показывать реальные покупки или скрытые предметы.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 146,
+    "inventoryId": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+    "id": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Крид не сдержал слёз. Что потекло из глаз?",
+    "beforePayload": [
+      "Крид не сдержал слёз. Что потекло из глаз?",
+      "Слёзы"
+    ],
+    "beforeDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obvious-answer"
+      ],
+      "reviewDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "verified 2026 meme text, no media",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.mlg.ru/ratings/research/15270/",
+      "sources": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "date": "2026-12-14",
+          "evidence": "Item11 documents teenager shouting the name Danil Kolbasenko on a stream; no original clip fetched."
+        }
+      ]
+    },
+    "afterPrompt": "Какую фамилию кричат в меме про Данила, появившемся на стриме?",
+    "afterPayload": [
+      "Какую фамилию кричат в меме про Данила, появившемся на стриме?",
+      "Колбасенко"
+    ],
+    "afterPayloadDigest": "6f9d60457c320294858f2f1c977136e7a10efe509f118ea4334e79cd45fc81e8",
+    "afterPromptDigest": "aadb7c9dbd287f65045bfbe365adb2a5a048c679d0458636e0d882d3ba5ccd8f",
+    "reason": "Source exact documented meme name, answer hidden, Wrong invites absurd alternate surnames.",
+    "nearestSameGame": [
+      [
+        0.15,
+        "ordinary:wrong:memes:002d2ce23a0faa2a28e6",
+        "Что в меме «Тупая фрукта» висит дома вместо того, чтобы расти на пальме?"
+      ],
+      [
+        0.125,
+        "constructor:b06-wr-014",
+        "На какую часть тела надевают подвязку для чулка?"
+      ],
+      [
+        0.105,
+        "ordinary:wrong:memes:ecdbde44ac2c584ba009",
+        "Что надевают на уши, чтобы ехать в автобусе как мемный кот?"
+      ],
+      [
+        0.105,
+        "ordinary:wrong:memes:73c5dbf929a70a1c6d81",
+        "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?"
+      ],
+      [
+        0.105,
+        "ordinary:wrong:holiday:f13706bee35bd7486f8b",
+        "Какой праздник отмечают в ночь с 31 декабря на 1 января?"
+      ],
+      [
+        0.105,
+        "constructor:b11-wr-021",
+        "Какую кнопку нажмёшь, если интимное фото улетело не в тот чат?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "В категории мемов имя Данил и стрим задают конкретный известный рефлекс фамилии, не obscure числовая деталь; один правильный ответ и множество смешных неверных фамилий. Подтверждено годовым рейтингом, не утверждение о неделе. Отдельная викторинная механика Wrong, не повтор той же строки в игре. Нет исходного клипа или личных сведений помимо публичного мемного имени.",
+    "sourceVerification": [
+      {
+        "url": "https://www.mlg.ru/ratings/research/15270/",
+        "observed": "14 Dec 2026: lines105,131–138 #11 annual broad Russian-language social mention ranking, Jan1–Dec12. Public source names meme and stream utterance.",
+        "checked": "2026-12-25",
+        "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

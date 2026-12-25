@@ -485,6 +485,71 @@ for(const [i,r] of auditG.entries()){
  add(row,r.decision,v.mean,r.hardFailures,r.reason,auditGDir+'audit-g-review.json',i);
 }
 
+
+// V44 independently accepted NEW strict single-topic (plus compulsory adult umbrella) cards.
+const sparse44Dir='docs/editorial-sources/iterations/v44-sparse-social/';
+const sparse44Ledger=load(sparse44Dir+'ledger.json'),sparse44By=new Map(sparse44Ledger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(sparse44Ledger.files)){load(sparse44Dir+file);if(inputs[sparse44Dir+file]!==hash)throw Error('Sparse44 exact source mismatch '+file);}
+const sparse44Seen=new Set(),sparse44All=new Map();
+for(const batch of sparse44Ledger.batches){
+ const candidates=load(sparse44Dir+batch.candidate),gate=load(sparse44Dir+batch.gate),accepted=load(sparse44Dir+batch.accepted),cb=new Map(candidates.map(r=>[r.id,r])),gb=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cb.size!==batch.candidateCount||gb.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||gate.candidateSHA256!==inputs[sparse44Dir+batch.candidate])throw Error('Sparse44 gate linkage '+batch.batch);
+ for(const c of candidates){if(digest(c.payloadProposal)!==c.payloadProposalDigest)throw Error('Sparse44 author digest '+c.id);const r=gate.rows.find(x=>x.id===c.id);if(!r||r.payloadProposalDigest!==c.payloadProposalDigest||JSON.stringify(r.payloadProposal)!==JSON.stringify(c.payloadProposal))throw Error('Sparse44 gate exact preimage '+c.id);const earlier=sparse44All.get(c.id)??[];if(c.priorHold&&!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.priorHold.candidatePayloadDigest))throw Error('Sparse44 missing prior held preimage '+c.id);if(c.priorReroundHold&&!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.priorReroundHold.candidatePayloadDigest))throw Error('Sparse44 missing prior reround preimage '+c.id);sparse44All.set(c.id,earlier.concat(r));}
+ for(const [i,r] of accepted.entries()){
+  const c=cb.get(r.id),g=gb.get(r.id),l=sparse44By.get(r.id);
+  if(!c||!g||!l||sparse44Seen.has(r.id)||JSON.stringify(g)!==JSON.stringify(r)||r.scope!=='constructor'||r.topics.length!==(r.adult?2:1)||r.topics.includes('adult')!==r.adult||r.decision!=='pass'||r.hardFailures.length||r.mean<8||l.score!==r.mean||l.batch!==batch.batch||l.acceptedIndex!==i||l.proposalDigest!==r.payloadProposalDigest)throw Error('Sparse44 independent gate mismatch '+r.id);
+  const values=Object.values(r.scores10).filter(x=>x!==null);if(Object.keys(r.scores10).length!==10||values.some(x=>!Number.isFinite(x)||x<8||x>10)||Math.abs(values.reduce((a,b)=>a+b,0)/values.length-r.mean)>.006)throw Error('Sparse44 invalid score '+r.id);
+  const {quality,...draft}=l.after,s=r.scores10,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5)));
+  const expected={interest:half((s.mechanicFit+s.replayDesire)/4),originality:half(s.originality/2),emotionalReaction:half(s.emotionalReaction/2),relevance:half((s.categoryFit+s.relevance)/4),naturalness:half(s.naturalness/2)};
+  if(digest(r.payloadProposal)!==r.payloadProposalDigest||JSON.stringify(draft)!==JSON.stringify(r.payloadProposal)||JSON.stringify(c.payloadProposal)!==JSON.stringify(r.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Sparse44 payload mismatch '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Sparse44 runtime mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,sparse44Dir+batch.accepted,i);sparse44Seen.add(r.id);
+ }
+}
+if(sparse44Seen.size!==sparse44By.size||sparse44Ledger.afterConstructor-sparse44Ledger.beforeConstructor!==sparse44Seen.size)throw Error('Sparse44 exact count');
+for(const [id,versions] of sparse44All)if(!sparse44Seen.has(id)&&by.has(id))throw Error('Sparse44 held id integrated '+id);
+
+
+// Eighth disjoint audit H: exact independently accepted local replacements only.
+const auditHDir='docs/editorial-sources/iterations/v44-audit-h/';
+const auditHLedger=load(auditHDir+'ledger.json'),auditHBy=new Map(auditHLedger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(auditHLedger.files)){load(auditHDir+file);if(inputs[auditHDir+file]!==hash)throw Error('Audit-H exact source mismatch '+file);}
+if(auditHBy.size!==auditHLedger.rows.length||auditHLedger.beforeConstructor!==auditHLedger.afterConstructor)throw Error('Audit-H exact counts');
+const previousHHolds=new Map();
+for(const batch of auditHLedger.batches){
+ const candidates=load(auditHDir+batch.candidate),gate=load(auditHDir+batch.gate),accepted=load(auditHDir+batch.accepted),cBy=new Map(candidates.map(r=>[r.inventoryId,r])),gBy=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.inventoryId,r]));
+ if(cBy.size!==batch.candidateCount||gBy.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[auditHDir+batch.candidate])throw Error('Audit-H gate linkage '+batch.kind);
+ if(!['h1','h2','h3','h4'].includes(batch.kind)){for(const r of candidates){const old=previousHHolds.get(r.inventoryId);if(!old||old.beforeDigest!==r.beforeDigest||JSON.stringify(old.beforePayload)!==JSON.stringify(r.beforePayload))throw Error('Audit-H reround preimage '+r.id);}}
+ for(const [i,r] of accepted.entries()){
+  const c=cBy.get(r.inventoryId),g=gBy.get(r.inventoryId),l=auditHBy.get(r.inventoryId),scores=Object.values(r.scores10),rated=scores.filter(x=>x!==null);
+  if(!c||!g||JSON.stringify(g)!==JSON.stringify(r)||r.decision!=='pass'||r.hardFailures.length||scores.length!==10||rated.some(x=>!Number.isFinite(x)||x<8||x>10)||r.mean<8||Math.round(rated.reduce((a,b)=>a+b,0)/rated.length*100)/100!==r.mean)throw Error('Audit-H invalid verdict '+r.id);
+  if(r.scope!=='constructor'){if(l)throw Error('Audit-H nonconstructor unexpectedly integrated');continue;}
+  if(!l||l.kind!==batch.kind||l.score!==r.mean||rated.length!==10&&!(rated.length===9&&r.scores10.humor===null&&(r.game==='wrong'||typeof r.humorNotApplicableReason==='string'&&r.humorNotApplicableReason.length>0)))throw Error('Audit-H constructor mismatch '+r.id);
+  for(const key of ['beforePayload','beforeDigest','afterPayload','afterPayloadDigest','afterPromptDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Audit-H candidate changed '+r.id);
+  for(const key of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[key])!==JSON.stringify(r.afterPayload[key]))throw Error('Audit-H scope changed '+r.id);
+  if(digest(r.afterPayload)!==r.afterPayloadDigest||digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforeDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforeDigest)throw Error('Audit-H exact linkage '+r.id);
+  const row=exact(r.inventoryId,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Audit-H selector mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,auditHDir+batch.accepted,i);
+ }
+ for(const r of gate.rows){if(r.decision==='pass')previousHHolds.delete(r.inventoryId);else previousHHolds.set(r.inventoryId,r);}
+}
+if(JSON.stringify([...previousHHolds.keys()])!==JSON.stringify(auditHLedger.heldFinalIDs))throw Error('Audit-H hold list mismatch');
+for(const id of previousHHolds.keys()){if(auditHBy.has(id))throw Error('Audit-H held proposal integrated');}
+const auditH=load(auditHDir+'audit-h-review.json'),sampleH=load(auditHDir+'audit-h-sample.json'),checkH=load(auditHDir+'audit-h-check.json'),summaryH=load(auditHDir+'audit-h-summary.json');
+if(auditH.length!==150||sampleH.rows.length!==150||!checkH.ok||summaryH.ledgerSha256!==inputs[auditHDir+'audit-h-review.json']||summaryH.sampleSha256!==inputs[auditHDir+'audit-h-sample.json'])throw Error('Audit-H history linkage');
+const priorHIds=new Set([...audited,...auditB,...auditC,...auditD,...auditE,...auditF,...auditG].map(r=>r.id)),sampleHBy=new Map(sampleH.rows.map(r=>[r.id,r]));
+if(priorHIds.size!==870||new Set(auditH.map(r=>r.id)).size!==150)throw Error('Audit-H historical disjoint count');
+for(const r of auditH){const sr=sampleHBy.get(r.id);if(priorHIds.has(r.id)||!sr||sr.promptDigest!==r.promptDigest||JSON.stringify(sr.payload)!==JSON.stringify(r.actualPayload)||sr.prompt!==r.actualPrompt)throw Error('Audit-H disjoint/sample mismatch '+r.id);}
+const origH=checkLedgerV2(sampleH,auditH);if(!origH.ok)throw Error('Audit-H original evidence invalid '+JSON.stringify(origH.issues));
+const beforeH={...inv,rows:inv.rows.map(r=>{const l=auditHBy.get(r.id);return l?{...r,prompt:l.before.prompt,payload:l.before,promptDigest:l.priorDigest}:r;})};
+const currentH=checkLedgerV2(beforeH,auditH.filter(r=>r.reviewContext.scope==='constructor'));if(!currentH.ok)throw Error('Audit-H original constructor mismatch '+JSON.stringify(currentH.issues));
+for(const [i,r] of auditH.entries()){
+ const row=exact(r.id,r.promptDigest,r.reviewContext);if(!row)continue;
+ if(JSON.stringify(r.actualPayload)!==JSON.stringify(row.payload)||r.actualPrompt!==row.prompt)throw Error('Audit-H current payload mismatch '+r.id);
+ const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit-H row '+r.id);
+ add(row,r.decision,v.mean,r.hardFailures,r.reason,auditHDir+'audit-h-review.json',i);
+}
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

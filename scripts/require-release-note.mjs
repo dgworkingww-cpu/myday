@@ -117,6 +117,19 @@ const tusnyaRelated = file => tusnyaRuntime(file)
       "frontend-next/public/svoyak/media/v16/m-fcf6abfee5a8da.webp",
       "frontend-next/public/svoyak/media/v43/m-3d86f65fc57def340d.webp",
       "frontend-next/public/svoyak/media/v43/m-4238a28ae51150565f.webp"].includes(file)
+  || ["frontend-next/public/svoyak/media/v16/m-0da3e94cd219b9.webp",
+      "frontend-next/public/svoyak/media/v16/m-0df3379604c34d.webp",
+      "frontend-next/public/svoyak/media/v16/m-1fbd7a5e6e06ab.webp",
+      "frontend-next/public/svoyak/media/v16/m-490e5f0ea3cd65.webp",
+      "frontend-next/public/svoyak/media/v16/m-a29a5c56c3a5d4.mp4",
+      "frontend-next/public/svoyak/media/v16/m-be781e06a183de.webp",
+      "frontend-next/public/svoyak/media/v16/m-c4f98aaf087475.webp",
+      "frontend-next/public/svoyak/media/v16/m-dd8dedc83d26a1.webp",
+      "frontend-next/public/svoyak/media/v16/m-eb5326d4390874.webp",
+      "frontend-next/public/svoyak/media/v16/m-f02cf58b6ff76b.webp",
+      "frontend-next/scripts/v44-audit-h-pool-compare.mjs",
+      "frontend-next/scripts/v44-final-pool-compare.mjs",
+      "frontend-next/scripts/v44-sparse-pool-compare.mjs"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",

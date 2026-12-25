@@ -1,0 +1,132 @@
+[
+  {
+    "index": 77,
+    "inventoryId": "constructor:b06-li-015",
+    "id": "b06-li-015",
+    "scope": "constructor",
+    "game": "lie",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultJealousy"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+    "beforePayload": {
+      "id": "b06-li-015",
+      "game": "lie",
+      "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "beforeDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe"
+    },
+    "author": "catalog-draft-v44-h",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Две реально услышанные ревнивые фразы про твой прошлый сексуальный опыт и одну выдумай.",
+    "afterPayload": {
+      "id": "b06-li-015",
+      "game": "lie",
+      "prompt": "Две реально услышанные ревнивые фразы про твой прошлый сексуальный опыт и одну выдумай.",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      }
+    },
+    "afterPayloadDigest": "031232ab9abde2c8285af2267a5d6e58bcb3000bca3749d0134e2cb13718e5f3",
+    "afterPromptDigest": "6624d1dff6eef7035cf612ae1a127442f9386e77345b446c31d88433fdb28c1a",
+    "reason": "Specific controlling adult relationship language with jealousy, two heard examples and one invented, optional no names or private exposure.",
+    "nearestSameGame": [
+      [
+        0.222,
+        "constructor:b09-li-028",
+        "Две случайно пошлые фразы из жизни и одну выдуманную."
+      ],
+      [
+        0.217,
+        "constructor:t15-lie-002",
+        "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+      ],
+      [
+        0.217,
+        "constructor:b02-li-007",
+        "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную."
+      ],
+      [
+        0.217,
+        "constructor:b02-li-001",
+        "Две фразы, которые ты реально ляпнул при встрече с бывшими на людях, и одну выдуманную."
+      ],
+      [
+        0.211,
+        "constructor:b18-li-020",
+        "Две реально слышанные нелепые подводки к знакомству и одну сочини."
+      ],
+      [
+        0.2,
+        "constructor:v42-b-lie-exes-02",
+        "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Теперь две реальные услышанные ревнивые фразы конкретно про сексуальное прошлое и одна выдумка, явное событие, а не абстрактный «повод». Точные adultJealousy/adultRedFlags, добровольный 18+; можно пропустить, не требуется рассказывать реальные события или назвать людей.",
+    "exactBeforeVerified": true,
+    "exactAfterVerified": true,
+    "humorNotApplicableReason": null
+  }
+]

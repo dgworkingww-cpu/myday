@@ -1,0 +1,1426 @@
+[
+  {
+    "index": 147,
+    "inventoryId": "constructor:b06-wr-012",
+    "id": "b06-wr-012",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultExes",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как юридически называется официальное прекращение брака?",
+    "beforePayload": {
+      "id": "b06-wr-012",
+      "game": "wrong",
+      "prompt": "Как юридически называется официальное прекращение брака?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Развод"
+    },
+    "beforeDigest": "b64f699c9012c6af23af651cc0cb064d1bc0fad64dfc082fac1fa37b5989d3e7",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "b64f699c9012c6af23af651cc0cb064d1bc0fad64dfc082fac1fa37b5989d3e7"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "На свидании бывший хвастается, что продержался в постели 60 секунд. Сколько это минут?",
+    "afterPayload": {
+      "id": "b06-wr-012",
+      "game": "wrong",
+      "prompt": "На свидании бывший хвастается, что продержался в постели 60 секунд. Сколько это минут?",
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Одна (1)"
+    },
+    "afterPromptDigest": "3c24b6d533ee85c1acdd25e90bf92e8f9d101a90d53695c6ad28af2757d4f6af",
+    "afterPayloadDigest": "e8a3d08af122b6f854678ccdbff3fffd57086d592ca42f0e1f649eac67ec18ac",
+    "reason": "Obvious single numerical answer, adult exes + bad date through embarrassing fictional boast, not a trivia term or personal demand. No literal correct answer in prompt.",
+    "nearestSameGame": [
+      [
+        0.39316239316239315,
+        "constructor:b11-wr-009",
+        "Как называется сердечко под постом?"
+      ],
+      [
+        0.37209302325581395,
+        "constructor:b06-wr-004",
+        "Как называется перерыв между школьными уроками?"
+      ],
+      [
+        0.36231884057971014,
+        "constructor:b06-wr-011",
+        "Как называется жидкое средство для интимного скольжения?"
+      ],
+      [
+        0.3576158940397351,
+        "constructor:b11-wr-002",
+        "Как называется перерыв, когда сотрудники едят в середине рабочего дня?"
+      ],
+      [
+        0.34965034965034963,
+        "constructor:b11-wr-037",
+        "Как зовут известного в мифах стреляющего в сердца бога любви?"
+      ],
+      [
+        0.34782608695652173,
+        "constructor:b11-wr-025",
+        "Как на тусовочном сленге зовут вечеринку после основной?"
+      ],
+      [
+        0.3466666666666667,
+        "ordinary:wrong:smart:7cc420175e869bf7c740",
+        "Что вводят, чтобы подключиться к Wi-Fi с названием «Не для халявщиков»?"
+      ],
+      [
+        0.3464566929133858,
+        "ordinary:wrong:spicy:c362a86c41acb6025cac",
+        "Как называется бельё с тонкой полоской сзади?"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 6,
+      "newSub3Affected": 432,
+      "examples": [
+        {
+          "game": "wrong",
+          "topics": [
+            "adultExes",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 4,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b06-wr-012"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultExes",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 4,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b06-wr-012"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultExes",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b06-wr-012"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultExes",
+            "badDate"
+          ],
+          "audience": "adult",
+          "intensity": 4,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b06-wr-012"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Простой эталон 60 секунд = одна минута; он не буквально дан в вопросе, поэтому Wrong работает как рефлекс и даёт место нелепой ложной цифре. Смешная выдуманная похвальба бывшего на провальном свидании выполняет взрослый контекст, не требует рассказывать чей-то реальный сексуальный опыт. Не обычная юридическая проверка, нет второго вопроса.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 148,
+    "inventoryId": "constructor:b11-wr-030",
+    "id": "b11-wr-030",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как обычно называют романтическую песню под окном?",
+    "beforePayload": {
+      "id": "b11-wr-030",
+      "game": "wrong",
+      "prompt": "Как обычно называют романтическую песню под окном?",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Серенада"
+    },
+    "beforeDigest": "60d3b76ba277c4eaa7aeccd55a309a730e981f531928ed542ee0db4427535472",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "60d3b76ba277c4eaa7aeccd55a309a730e981f531928ed542ee0db4427535472"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Вместо пошлого эмодзи парень принёс на свидание настоящий баклажан. Какого цвета обычно этот овощ?",
+    "afterPayload": {
+      "id": "b11-wr-030",
+      "game": "wrong",
+      "prompt": "Вместо пошлого эмодзи парень принёс на свидание настоящий баклажан. Какого цвета обычно этот овощ?",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Фиолетовый"
+    },
+    "afterPromptDigest": "82a1c9c2ede17655b828d25fbc46265abad8bca0d4d47c70fe5c5720c61f4879",
+    "afterPayloadDigest": "5d92b32e23741eb8acabc2514aadb8ee43cd333139143134726120649a789dac",
+    "reason": "Canonical common color to rapid-answer clue; adult flirt bad date via absurd physical translation of a suggestive message. Text only, no emoji or image asset, no actual exposure.",
+    "nearestSameGame": [
+      [
+        0.3974358974358974,
+        "ordinary:wrong:memes:73c5dbf929a70a1c6d81",
+        "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?"
+      ],
+      [
+        0.34285714285714286,
+        "constructor:b11-wr-036",
+        "Что нажимают возле двери, если в три ночи приехали к любовнику, а он не открывает?"
+      ],
+      [
+        0.33962264150943394,
+        "constructor:b06-wr-010",
+        "Если вместо шапки надеть сито, какая часть тела окажется под ним?"
+      ],
+      [
+        0.3375,
+        "constructor:b11-wr-032",
+        "Что снимают с безымянного пальца, изображая на свидании холостяка?"
+      ],
+      [
+        0.33548387096774196,
+        "constructor:b10-wr-002",
+        "Что в офисе зажевало договор и теперь просит новый картридж?"
+      ],
+      [
+        0.3312883435582822,
+        "ordinary:wrong:smart:7cc420175e869bf7c740",
+        "Что вводят, чтобы подключиться к Wi-Fi с названием «Не для халявщиков»?"
+      ],
+      [
+        0.323943661971831,
+        "ordinary:wrong:memes:eb3a2681801b108e9e0f",
+        "Тупая фрукта дозрела. Какого цвета спелый банан?"
+      ],
+      [
+        0.32167832167832167,
+        "ordinary:wrong:spicy:475d94f75b8ae61aaf8b",
+        "Что накрывает наутро после перебора с алкоголем?"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 6,
+      "newSub3Affected": 216,
+      "examples": [
+        {
+          "game": "wrong",
+          "topics": [
+            "adultFlirt",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 4,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b11-wr-030"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultFlirt",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 4,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b11-wr-030"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultFlirt",
+            "badDate"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b11-wr-030"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "adultFlirt",
+            "badDate"
+          ],
+          "audience": "adult",
+          "intensity": 4,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b11-wr-030"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 8,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Известная двусмысленность эмодзи превращается в нелепый реальный подарок на выдуманном свидании; привычный визуальный цвет баклажана фиолетовый, слово «обычно» исключает редкие сорта как эталон. Две короткие связанные фразы, немного длиннее идеального Wrong, но простая цветовая реакция, без вариантов и без ответа в тексте. Дерзкий флирт/провальный дейт без реального действия.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 149,
+    "inventoryId": "constructor:b10-wr-023",
+    "id": "b10-wr-023",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют застёжку-аксессуар для удержания чулок на ноге?",
+    "beforePayload": {
+      "id": "b10-wr-023",
+      "game": "wrong",
+      "prompt": "Как называют застёжку-аксессуар для удержания чулок на ноге?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Подвязка"
+    },
+    "beforeDigest": "5ffcf8275e80cfbf9386c9e63b38df56e2d5054b43beffcb82cd4b19264d5e80",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "5ffcf8275e80cfbf9386c9e63b38df56e2d5054b43beffcb82cd4b19264d5e80"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "На вечеринке кто-то ртом надул презерватив вместо шарика. Что теперь внутри?",
+    "afterPayload": {
+      "id": "b10-wr-023",
+      "game": "wrong",
+      "prompt": "На вечеринке кто-то ртом надул презерватив вместо шарика. Что теперь внутри?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Воздух"
+    },
+    "afterPromptDigest": "3e60f3df3caefcf92b2cc87283190380b485543ed7cb60004d6b337fbe90a6c9",
+    "afterPayloadDigest": "a902dfb0a70614f90976e0fb913dab5d7c301cb2351cd14812065bb2f29d6156",
+    "reason": "Obvious one-word substance, fictional bawdy party absurdity, no explicit sexual acts or real dare, no answer literal.",
+    "nearestSameGame": [
+      [
+        0.37606837606837606,
+        "ordinary:wrong:holiday:22fb42af30a2558eba09",
+        "Чем обычно накрывают подарок, чтобы не видно?"
+      ],
+      [
+        0.36496350364963503,
+        "ordinary:wrong:spicy:1c28bf24a4e388b4d252",
+        "Как называется косметика, оставляющая цветной след после поцелуя?"
+      ],
+      [
+        0.3597122302158273,
+        "constructor:b10-wr-039",
+        "Что в кабаре носят на плечах как декоративный аксессуар из перьев?"
+      ],
+      [
+        0.35668789808917195,
+        "constructor:b06-wr-016",
+        "Что обычно надевают на голое тело после душа в гостинице для пар: халат или кастрюлю?"
+      ],
+      [
+        0.3511450381679389,
+        "ordinary:wrong:memes:ecdbde44ac2c584ba009",
+        "Что надевают на уши, чтобы ехать в автобусе как мемный кот?"
+      ],
+      [
+        0.35036496350364965,
+        "constructor:b06-wr-010",
+        "Если вместо шапки надеть сито, какая часть тела окажется под ним?"
+      ],
+      [
+        0.34838709677419355,
+        "constructor:b11-wr-003",
+        "Что открыл горе-водитель вместо багажника, когда собрался сложить покупки на мотор?"
+      ],
+      [
+        0.3458646616541353,
+        "ordinary:wrong:spicy:ca1b78c6c12341a6a472",
+        "Как называется список, куда добавляют бывших, чтобы не писали?"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 0,
+      "newSub3Affected": 4,
+      "examples": [
+        {
+          "game": "wrong",
+          "topics": [
+            "bawdy",
+            "dirtyHumor"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b10-wr-023"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "bawdy",
+            "dirtyHumor"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b10-wr-023"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "bawdy",
+            "dirtyHumor"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b10-wr-023"
+          ],
+          "restored": []
+        },
+        {
+          "game": "wrong",
+          "topics": [
+            "bawdy",
+            "dirtyHumor"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b10-wr-023"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Фиктивная нарочито нелепая замена шарика предметом секс-шопа, правильный бытовой ответ «воздух» однозначен, но не назван в тексте. Отличный рефлекс Wrong для смешного неверного наполнителя, а не знание редкого термина. Только вопрос о вымышленной сцене, не предложение на самом деле что-либо надувать или выполнять задание.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 105,
+    "inventoryId": "constructor:b10-sp-033",
+    "id": "b10-sp-033",
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets",
+      "newYear"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Праздничная витрина бельевого магазина для взрослых",
+    "beforePayload": {
+      "id": "b10-sp-033",
+      "game": "spy",
+      "prompt": "Праздничная витрина бельевого магазина для взрослых",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Мерчендайзер",
+        "Кассир",
+        "Покупатель",
+        "Консультант",
+        "Декоратор",
+        "Курьер"
+      ]
+    },
+    "beforeDigest": "fa03c37ecf4e01b4912e7045fe462c52199733a8b3303aabbd7a7426e489d28e",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "fa03c37ecf4e01b4912e7045fe462c52199733a8b3303aabbd7a7426e489d28e"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Студия новогоднего шоу «Чей секс-подарок?»",
+    "afterPayload": {
+      "id": "b10-sp-033",
+      "game": "spy",
+      "prompt": "Студия новогоднего шоу «Чей секс-подарок?»",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Ведущий шоу",
+        "Гость с тайным подарком",
+        "Участник викторины",
+        "Оператор",
+        "Реквизитор",
+        "Режиссёр"
+      ]
+    },
+    "afterPromptDigest": "f77c6cc855d98151b47cba6ea8e17cd6d08103117048392fc2f468a11af9f7ee",
+    "afterPayloadDigest": "f98a4e48a7d27271151a7613f26594d44c75eae030b4e4ead56db4f3e24f25c2",
+    "reason": "Concrete fictional New Year adult show location, secret anonymous gift and six plausible production/player roles, different from generic shop, holiday packaging and dating-event settings.",
+    "nearestSameGame": [
+      [
+        0.4927536231884058,
+        "constructor:b06-sp-010",
+        "Студия обзоров нелепых покупок"
+      ],
+      [
+        0.4819277108433735,
+        "constructor:b11-sp-030",
+        "Студия комедийного фотосета для взрослых пар"
+      ],
+      [
+        0.4819277108433735,
+        "constructor:b02-sp-007",
+        "Пункт выдачи неловких романтических подарков"
+      ],
+      [
+        0.4666666666666667,
+        "ordinary:spy:holiday:12e4b06130fc1fde047e",
+        "Новогодний корпоратив"
+      ],
+      [
+        0.45454545454545453,
+        "ordinary:spy:memes:d214d282951585d053c7",
+        "Студия смешного YouTube-шоу"
+      ],
+      [
+        0.4507042253521127,
+        "constructor:b10-sp-016",
+        "Новогодняя съёмка танцующей ёлки"
+      ],
+      [
+        0.4482758620689655,
+        "ordinary:spy:holiday:f45cd71e3635b26b0f08",
+        "Новогодний ресторан"
+      ],
+      [
+        0.4266666666666667,
+        "constructor:b10-sp-018",
+        "Новогодняя студия семейных нейрофото"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 8,
+      "newSub3Affected": 66,
+      "examples": [
+        {
+          "game": "spy",
+          "topics": [
+            "bawdy",
+            "newYear"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b10-sp-033"
+          ],
+          "restored": []
+        },
+        {
+          "game": "spy",
+          "topics": [
+            "bawdy",
+            "newYear"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b10-sp-033"
+          ],
+          "restored": []
+        },
+        {
+          "game": "spy",
+          "topics": [
+            "bawdy",
+            "newYear"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b10-sp-033"
+          ],
+          "restored": []
+        },
+        {
+          "game": "spy",
+          "topics": [
+            "bawdy",
+            "newYear"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 1,
+          "after": 0,
+          "removed": [
+            "b10-sp-033"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Чёткая выдуманная студия новогоднего шоу с тайными взрослыми подарками, шесть разнообразных подходящих ролей (ведущий, гость, участник, оператор, реквизитор, режиссёр). Можно задавать общие вопросы о съёмке, сюрпризе, реквизите, тайне, сезонной атмосфере. Не магазин/упаковочная мастерская и не аукцион подарков бывших: именно игровое секретное шоу. Нет реальных подарочных требований.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 26,
+    "inventoryId": "constructor:b04-ch-015",
+    "id": "b04-ch-015",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "noBrakes"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кассир секс-шопа",
+    "beforePayload": {
+      "id": "b04-ch-015",
+      "game": "charades",
+      "prompt": "Кассир секс-шопа",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "reviewDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Стриптиз в наручниках",
+    "afterPayload": {
+      "id": "b04-ch-015",
+      "game": "charades",
+      "prompt": "Стриптиз в наручниках",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPromptDigest": "d104fedc22772f5423f8bc6add58dde1cc7e05404b64d8d4e17bfad07900b9cf",
+    "afterPayloadDigest": "986311c587caddee010b0728f9e296b345e4d52fcfd01def7897bb713c21235a",
+    "reason": "Three-word visible one-person fully dressed imaginary mime: wrists together and theatrical dance, no actual restraint, removing clothes, touching or sexual acts. Distinct from existing crooked dance by obvious restriction.",
+    "nearestSameGame": [
+      [
+        0.5,
+        "constructor:b12-ch-037",
+        "Лифчик в рукаве"
+      ],
+      [
+        0.5,
+        "constructor:b03-ch-015",
+        "Встретил бывших"
+      ],
+      [
+        0.47368421052631576,
+        "constructor:b12-ch-017",
+        "Павлин на роликах"
+      ],
+      [
+        0.45714285714285713,
+        "constructor:b04-ch-002",
+        "Забытый ручник"
+      ],
+      [
+        0.45454545454545453,
+        "constructor:b09-ch-014",
+        "Споткнувшийся начальник"
+      ],
+      [
+        0.45,
+        "ordinary:charades:party:450b92f99adf8eaa267a",
+        "Застрять в футболке"
+      ],
+      [
+        0.45,
+        "ordinary:charades:memes:5f764907548316ee803c",
+        "Румпель на цыпочках"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b05-ch-031",
+        "Кривой стриптиз"
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 0,
+      "newSub3Affected": 4,
+      "examples": [
+        {
+          "game": "charades",
+          "topics": [
+            "dirtyHumor",
+            "noBrakes"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b04-ch-015"
+          ],
+          "restored": []
+        },
+        {
+          "game": "charades",
+          "topics": [
+            "dirtyHumor",
+            "noBrakes"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b04-ch-015"
+          ],
+          "restored": []
+        },
+        {
+          "game": "charades",
+          "topics": [
+            "dirtyHumor",
+            "noBrakes"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b04-ch-015"
+          ],
+          "restored": []
+        },
+        {
+          "game": "charades",
+          "topics": [
+            "dirtyHumor",
+            "noBrakes"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 3,
+          "after": 2,
+          "removed": [
+            "b04-ch-015"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три слова и визуально отличимый физический комический ограничитель: изобразить танец с воображаемо сцеплёнными запястьями, жестами намекнуть на сценический стриптиз полностью одетым. Отличается от «Кривой стриптиз» конкретным видимым ограничением движения, не невидимое бельё. Не использовать настоящие наручники, не раздеваться, не касаться людей; свободный пропуск и фактические правила жестами без слов/звуков.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 89,
+    "inventoryId": "constructor:b17-ph-028",
+    "id": "b17-ph-028",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "intimateSecrets",
+      "doNotTell"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "В сейфе лежат плюшевое сердце и трусы.",
+    "beforePayload": {
+      "id": "b17-ph-028",
+      "game": "phone",
+      "prompt": "В сейфе лежат плюшевое сердце и трусы.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "58400307e6ae0eae8b72c57642f2da8e2a54085ed7777083446169c1c584ee8c",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "58400307e6ae0eae8b72c57642f2da8e2a54085ed7777083446169c1c584ee8c"
+    },
+    "sourceContext": {
+      "classification": "original fictional adult party prompt; no real media, factual/trend claim, real contact or exposure",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "В гостях у родителей человек запихивает секс-куклу под диван, а снаружи торчат надувные ноги.",
+    "afterPayload": {
+      "id": "b17-ph-028",
+      "game": "phone",
+      "prompt": "В гостях у родителей человек запихивает секс-куклу под диван, а снаружи торчат надувные ноги.",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPromptDigest": "a9568aa404c8c9d5ec63486311fc2b47d5bc803e8865eeccd775835c8535f106",
+    "afterPayloadDigest": "28467f34ef05a6504c8d6fada6978dad3ccd49d7b40ecb5559a828a97437a82a",
+    "reason": "Fictional private adult object with visible awkward concealment, unmistakable comic shape; no actual exposure or sexual acts, distinct from boxes and lingerie.",
+    "nearestSameGame": [
+      [
+        0.4,
+        "ordinary:phone:spicy:1142f5326882f3ff0270",
+        "На свидании человек чихнул и потерял накладные ресницы."
+      ],
+      [
+        0.3829787234042553,
+        "constructor:b11-ph-037",
+        "Влюблённый записывает признание в огромный наушник."
+      ],
+      [
+        0.37142857142857144,
+        "constructor:b10-ph-037",
+        "Гость прячет коробку белья под праздничным столом."
+      ],
+      [
+        0.36942675159235666,
+        "constructor:b11-ph-016",
+        "Футболист протягивает сопернику кубок, пока его команда отвернулась."
+      ],
+      [
+        0.36470588235294116,
+        "constructor:t15-phone-007",
+        "Сосед пришёл жаловаться на скрип кровати, а ему предложили стать её настройщиком."
+      ],
+      [
+        0.3609022556390977,
+        "constructor:t15-phone-005",
+        "На кладбище скелет задувает свечи на торте."
+      ],
+      [
+        0.3597122302158273,
+        "constructor:b12-ph-005",
+        "Ёлка в кроссовках перепрыгивает коробки подарков."
+      ],
+      [
+        0.358974358974359,
+        "constructor:b03-ph-011",
+        "Мама раскрывает коробку из секс-шопа прямо на семейной фотографии."
+      ]
+    ],
+    "strictDeficit": {
+      "newEmptyAffected": 0,
+      "newSub3Affected": 4,
+      "examples": [
+        {
+          "game": "phone",
+          "topics": [
+            "doNotTell",
+            "intimateSecrets"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 4,
+          "after": 2,
+          "removed": [
+            "b12-ph-026",
+            "b17-ph-028"
+          ],
+          "restored": []
+        },
+        {
+          "game": "phone",
+          "topics": [
+            "doNotTell",
+            "intimateSecrets"
+          ],
+          "audience": "mixed",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 4,
+          "after": 2,
+          "removed": [
+            "b12-ph-026",
+            "b17-ph-028"
+          ],
+          "restored": []
+        },
+        {
+          "game": "phone",
+          "topics": [
+            "doNotTell",
+            "intimateSecrets"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": false,
+          "match": "all",
+          "before": 4,
+          "after": 2,
+          "removed": [
+            "b12-ph-026",
+            "b17-ph-028"
+          ],
+          "restored": []
+        },
+        {
+          "game": "phone",
+          "topics": [
+            "doNotTell",
+            "intimateSecrets"
+          ],
+          "audience": "adult",
+          "intensity": 5,
+          "exactIntensity": true,
+          "match": "all",
+          "before": 4,
+          "after": 2,
+          "removed": [
+            "b12-ph-026",
+            "b17-ph-028"
+          ],
+          "restored": []
+        }
+      ]
+    },
+    "priorHeld": true,
+    "author": "V44-H-hardstop-repair",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor only",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Ясная зрительная комедия: целая вымышленная надувная кукла скрывается под диваном, нелепые ноги торчат снаружи; родители можно нарисовать рядом. Даже грубый пальцевый рисунок передаст ключевой гэг, точное узнавание не является оценкой в Phone. Иная композиция, чем кукла-директор: скрытие и семейная неловкость, не персонаж за столом. Только условные предметы без наготы/реальных людей/фото, добровольный 18+.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

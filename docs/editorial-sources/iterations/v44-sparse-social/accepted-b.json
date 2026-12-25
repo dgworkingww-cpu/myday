@@ -1,0 +1,1652 @@
+[
+  {
+    "inventoryId": "constructor:v44-b-alias-love-01",
+    "id": "constructor:v44-b-alias-love-01",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Записка с признанием",
+    "payloadProposal": {
+      "id": "v44-b-alias-love-01",
+      "game": "alias",
+      "prompt": "Записка с признанием",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "бумага",
+        "любовь",
+        "написать"
+      ]
+    },
+    "payloadProposalDigest": "4f09efa58721c0d2f5dd18096478418bba72d7b169442bb336d2970d3d2ee8e2",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable romantic artifact, three useful taboos; can describe anonymous note with hearts.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4864864864864865,
+        "constructor:b18-al-030",
+        "Признание не туда"
+      ],
+      [
+        0.45161290322580644,
+        "constructor:b02-al-001",
+        "Расставание"
+      ],
+      [
+        0.45,
+        "constructor:b18-al-020",
+        "Романтическая анкета"
+      ],
+      [
+        0.4375,
+        "constructor:b02-al-003",
+        "Подмигивание"
+      ],
+      [
+        0.42857142857142855,
+        "constructor:b18-al-009",
+        "Привидение с портфелем"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три слова, объясняем через послание симпатии/сердечко/secret admirer даже с табу «бумага, любовь, написать». В контексте love понятен романтический смысл. Отличима от ошибочного адресата «Признание не туда», не требуется раскрывать реальные письма.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-al-001"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-alias-love-02",
+    "id": "constructor:v44-b-alias-love-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Первый поцелуй",
+    "payloadProposal": {
+      "id": "v44-b-alias-love-02",
+      "game": "alias",
+      "prompt": "Первый поцелуй",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "губы",
+        "свидание",
+        "первый"
+      ]
+    },
+    "payloadProposalDigest": "b4a02f82332adea5f0269431c5649a42430120954b388a34000db615745688cd",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Specific milestone, three meaningful cues, explainable via nervous romantic moment.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7096774193548387,
+        "constructor:b09-al-016",
+        "Воздушный поцелуй"
+      ],
+      [
+        0.5806451612903226,
+        "constructor:b09-al-034",
+        "Разводный процесс"
+      ],
+      [
+        0.5161290322580645,
+        "constructor:b18-al-028",
+        "Провальный подкат"
+      ],
+      [
+        0.5,
+        "ordinary:alias:spicy:b360b085176abcae2ea2",
+        "Кринжовый дейт"
+      ],
+      [
+        0.48484848484848486,
+        "ordinary:alias:smart:d474f83876d0bcd9b40e",
+        "Электронный кошелёк"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Короткое устойчивое словосочетание, узнаваемая любовная веха. Табу дают смешные обходные подсказки про неловкий момент/опыт/сближение; остаётся различитель от воздушного поцелуя. Нет требования реально целовать человека.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-al-001"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-alias-psychology-02",
+    "id": "constructor:v44-b-alias-psychology-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "psychology"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Самообман",
+    "payloadProposal": {
+      "id": "v44-b-alias-psychology-02",
+      "game": "alias",
+      "prompt": "Самообман",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "врать",
+        "себя",
+        "правда"
+      ]
+    },
+    "payloadProposalDigest": "4052e6b38ad1c577f6f580a92729dc719c81859cbc810bc74b059b1fcc67119d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Everyday psychological defense with recognizable one-word target.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5263157894736842,
+        "ordinary:alias:party:b8470527ad3ff0f2159e",
+        "Самокатчик"
+      ],
+      [
+        0.5,
+        "ordinary:alias:party:9b21790801ff1cc12829",
+        "Домофон"
+      ],
+      [
+        0.47619047619047616,
+        "constructor:b06-al-013",
+        "Соблазнитель"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:alias:party:e18f99ecfd16849d81fd",
+        "Фотобудка"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:alias:party:574a71398daad47605e9",
+        "Пауэрбанк"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Одно обычное психологическое понятие, объяснимо без табу через оправдание своих поступков, неверную картину или отрицание очевидного. Не требует специальной терминологии или точного длинного ответа.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-al-002"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-alias-students-01",
+    "id": "constructor:v44-b-alias-students-01",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Шпора",
+    "payloadProposal": {
+      "id": "v44-b-alias-students-01",
+      "game": "alias",
+      "prompt": "Шпора",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "экзамен",
+        "подсказка",
+        "списать"
+      ]
+    },
+    "payloadProposalDigest": "a1a128c9e08e6b19cb51909d60a62627b93a36267a556214ef72de8568cd7e4a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Common student artifact, intuitive descriptive clues.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.7272727272727273,
+        "ordinary:alias:party:21a31eb46c0150b7f12e",
+        "Штопор"
+      ],
+      [
+        0.6153846153846154,
+        "constructor:b09-al-014",
+        "Прожарка"
+      ],
+      [
+        0.6,
+        "ordinary:alias:memes:c23cce9e0e399bddbb5f",
+        "Шортс"
+      ],
+      [
+        0.5454545454545454,
+        "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+        "Подкат"
+      ],
+      [
+        0.5454545454545454,
+        "ordinary:alias:party:21dbb29259ee37cfc297",
+        "Шаурма"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Студенческое разговорное слово, легко объяснить через маленький листок/формулы/прячут в рукаве. Возможный омоним «шпора» у всадника отсекается студенческой темой, допустим синоним «шпаргалка». Не инструкция списывать.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b06-al-004",
+      "constructor:b09-al-005",
+      "constructor:b18-al-003"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-alias-students-02",
+    "id": "constructor:v44-b-alias-students-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Стипендия",
+    "payloadProposal": {
+      "id": "v44-b-alias-students-02",
+      "game": "alias",
+      "prompt": "Стипендия",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "деньги",
+        "студент",
+        "учёба"
+      ]
+    },
+    "payloadProposalDigest": "a55d7b57fef5c05defcd55525c730b0f3f05295486299858952d8868121d7167",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable student payment, describable via monthly university allowance.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.625,
+        "ordinary:alias:spicy:89a3697702796d38503a",
+        "Стринги"
+      ],
+      [
+        0.5882352941176471,
+        "ordinary:alias:spicy:b35f9cb2436568130da9",
+        "Стриптиз"
+      ],
+      [
+        0.5217391304347826,
+        "ordinary:alias:party:abf3834cdfe1a964388b",
+        "Прокрастинация"
+      ],
+      [
+        0.47058823529411764,
+        "ordinary:alias:party:f3decbd73ef6b69e72d7",
+        "Стритфуд"
+      ],
+      [
+        0.47058823529411764,
+        "constructor:b09-al-029",
+        "Серенада"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Устойчивое узнаваемое слово из студенчества. Табу оставляют подсказки «ежемесячная выплата», «за хорошие оценки», «сумма», «бюджет». Не фактологический вопрос о конкретном размере или правилах выплат.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b06-al-004",
+      "constructor:b09-al-005",
+      "constructor:b18-al-003"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-imposter-students-01",
+    "id": "constructor:v44-b-imposter-students-01",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Студенческий дедлайн",
+    "payloadProposal": {
+      "id": "v44-b-imposter-students-01",
+      "game": "imposter",
+      "prompt": "Студенческий дедлайн",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "pair": [
+        "Реферат",
+        "Курсовая"
+      ]
+    },
+    "payloadProposalDigest": "6834cfe8e5cf974a7c6674d029bf0a165d5b1d30ddc460da38f6aa1a12d99c76",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Both assignments, overlapping clues but different scale/duration.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4444444444444444,
+        "constructor:b16-im-008",
+        "Вечеринка друзей"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b11-im-015",
+        "Тонкий романтический жест"
+      ],
+      [
+        0.41025641025641024,
+        "constructor:b16-im-017",
+        "Картинка из детства"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b06-im-004",
+        "Университетский разговор"
+      ],
+      [
+        0.39215686274509803,
+        "ordinary:imposter:spicy:b02c2fb6914743143cb2",
+        "Эротический массаж / Массаж спины"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Две письменные студенческие работы, много общих честных подсказок (защита, страницы, преподаватель, дедлайн), различают объём и уровень подготовки. Не та же пара «реферат/доклад»: доклад может быть устным, курсовая другая письменная форма и иной отличитель. Баланс приемлем.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b06-im-004",
+      "constructor:b11-im-004",
+      "constructor:b16-im-004"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-spy-love-01",
+    "id": "constructor:v44-b-spy-love-01",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Съёмка предложения руки и сердца",
+    "payloadProposal": {
+      "id": "v44-b-spy-love-01",
+      "game": "spy",
+      "prompt": "Съёмка предложения руки и сердца",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Влюблённый с кольцом",
+        "Партнёр",
+        "Оператор",
+        "Фотограф",
+        "Помощник с цветами",
+        "Друг, который отвлекает партнёра"
+      ]
+    },
+    "payloadProposalDigest": "d349489732efa9d2c936b10598be96b3e1acc10356054a90494c0d284ab45936",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Six concrete roles sharing one surprise romantic event; plausible location with no duplicate card.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5185185185185185,
+        "ordinary:spy:memes:6d1b77108847393b351f",
+        "Съёмка реакции на мемы"
+      ],
+      [
+        0.47058823529411764,
+        "constructor:b11-sp-015",
+        "Школа приготовления десертов для пар"
+      ],
+      [
+        0.4642857142857143,
+        "ordinary:spy:smart:71c5ae3b96427e81397a",
+        "Школа приготовления кофе"
+      ],
+      [
+        0.4642857142857143,
+        "constructor:b06-sp-012",
+        "Съёмки фильма про развод"
+      ],
+      [
+        0.45714285714285713,
+        "constructor:b11-sp-014",
+        "Мастерская переделки обручальных колец"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная постановочная съёмка романтического предложения; шесть ролей реальны/различны (герои, два типа камеры, цветы, отвлечение). У шпиона общий разговор о сюрпризе, месте, времени, реквизите. Не только обычная студия и никаких реальных предложений или обязательств.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-sp-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-identity-students-02",
+    "id": "constructor:v44-b-identity-students-02",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "students"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Студент на пересдаче",
+    "payloadProposal": {
+      "id": "v44-b-identity-students-02",
+      "game": "identity",
+      "prompt": "Студент на пересдаче",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "0baf9b0ca831da25a1a6e2633045b5c1f748aef69e4eee77d0449a42aa5c6f2d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Recognizable role, short distinction from professor/students in exam.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4864864864864865,
+        "constructor:b06-id-009",
+        "Свидетель на суде"
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b02-id-005",
+        "Тамада на похоронах"
+      ],
+      [
+        0.45,
+        "constructor:b10-id-004",
+        "Староста на экзамене"
+      ],
+      [
+        0.42424242424242425,
+        "ordinary:identity:party:5cdf4aa492379683d271",
+        "Сотрудник ПВЗ"
+      ],
+      [
+        0.4166666666666667,
+        "constructor:b06-id-011",
+        "Консультант по презервативам"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Узнаваемая учебная роль/ситуация, да/нет подсказки про экзамен, неудачу, второй шанс, преподавателя. Отличима от старосты, коменданта и преподавателя, не требует угадать секретный предмет или случайный поступок.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b06-id-004",
+      "constructor:b10-id-004",
+      "constructor:b11-id-004"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "identity",
+      "topics": [
+        "students"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-court-love-01",
+    "id": "constructor:v44-b-court-love-01",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый заказал серенаду, но музыканты спели её бывшему за соседним столом.",
+    "payloadProposal": {
+      "id": "v44-b-court-love-01",
+      "game": "court",
+      "prompt": "Подсудимый заказал серенаду, но музыканты спели её бывшему за соседним столом.",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "0d3cc9d281abdbd8df57dbbd8245d828ba4f724283e7939a869785441c8fc7fc",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Fictional romantic gesture misfire, plausible defense/witness debate.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5210084033613446,
+        "ordinary:court:party:f7520b1ff11ad215d697",
+        "Подсудимый заказал пиццу и съел все бортики."
+      ],
+      [
+        0.48120300751879697,
+        "constructor:b12-co-020",
+        "Подсудимый указал в резюме «мастер непрочитанных сообщений»."
+      ],
+      [
+        0.47692307692307695,
+        "constructor:b16-co-032",
+        "Подсудимый кот остался жить попеременно у обоих бывших."
+      ],
+      [
+        0.47619047619047616,
+        "constructor:b12-co-034",
+        "Подсудимый предъявил бывшему претензию за исчезновение общего плейлиста."
+      ],
+      [
+        0.4625,
+        "constructor:b12-co-013",
+        "Подсудимый заказал именной кубок за навык приходить ровно в момент окончания встречи."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 8,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Романтическая серенада досталась бывшему за соседним столом; понятный абсурдный промах с выбором адресата, есть интересные оправдания и реакция. Не обычная ошибочная переписка: публичная музыка/заказ выступления. Фикция; никакая реальная музыка не нужна.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-co-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-court-love-02",
+    "id": "constructor:v44-b-court-love-02",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый заказал кольцо с признанием в любви, а на гравировке осталось «Введите имя».",
+    "payloadProposal": {
+      "id": "v44-b-court-love-02",
+      "game": "court",
+      "prompt": "Подсудимый заказал кольцо с признанием в любви, а на гравировке осталось «Введите имя».",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "efbf5dabfb614d66da243d9fa3b12d86ebb5763c6be4a51ec0e6dafe14ae571a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Fictional romantic gift with concrete printing mistake; defense can blame order form or negligence.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.49206349206349204,
+        "ordinary:court:party:f7520b1ff11ad215d697",
+        "Подсудимый заказал пиццу и съел все бортики."
+      ],
+      [
+        0.46987951807228917,
+        "constructor:b16-co-010",
+        "Подсудимый пакет пакетов обвиняется в захвате всего шкафа на правах старшего пакета."
+      ],
+      [
+        0.46808510638297873,
+        "ordinary:court:memes:56c97263f0b1acb442af",
+        "Подсудимый превратил лицо соседа в стикер и завалил им чат."
+      ],
+      [
+        0.4585987261146497,
+        "constructor:b09-co-021",
+        "Подсудимый пришёл на свидание с цветами, а на них оставил ценник «для коллег»."
+      ],
+      [
+        0.4539877300613497,
+        "ordinary:court:spicy:9ead03190ec93b486ca8",
+        "Подсудимый назвал новую симпатию именем бывших и требует считать это автозаменой."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Аккуратная персонализация кольца оказалась заполнителем «Введите имя», романтический эпик-фейл. Материал обвинения ясен, защита может быть про универсальность/программу/сюрприз. Не повторяет другие карточки о неправильной заявке/переписке.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-co-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-court-greenflags-01",
+    "id": "constructor:v44-b-court-greenflags-01",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый выслушал весь пересказ чужого сериала и не проверил телефон ни разу. Обвинение: слишком внимательный.",
+    "payloadProposal": {
+      "id": "v44-b-court-greenflags-01",
+      "game": "court",
+      "prompt": "Подсудимый выслушал весь пересказ чужого сериала и не проверил телефон ни разу. Обвинение: слишком внимательный.",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "bf219f47ac6a4d858b169fab590885156eaefa2d99ca6027a41b295cfdb7852f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Comic trial of good listener, attorneys can argue patience or self-interest.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4756756756756757,
+        "ordinary:court:smart:60105f1e0ecc321af879",
+        "Подсудимый засунул в калькулятор общий счёт и объявил чаевые научной ошибкой."
+      ],
+      [
+        0.45989304812834225,
+        "constructor:b09-co-009",
+        "Подсудимый выложил обзор чужого балкона и присвоил себе авторство вида на двор."
+      ],
+      [
+        0.43373493975903615,
+        "constructor:b16-co-035",
+        "Подсудимый выдал покупку из секс-шопа в прозрачном пакете."
+      ],
+      [
+        0.4293193717277487,
+        "constructor:b06-co-006",
+        "Подсудимый выдал Черемшу за сторожевого кота и теперь не может найти дверь в сарай."
+      ],
+      [
+        0.42857142857142855,
+        "constructor:b09-co-007",
+        "Подсудимый ответил в семейном чате стикером, который не имел отношения ни к одному слову."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 8,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Ироничный суд осуждает добрую привычку внимательно слушать длинный пересказ сериала, неоднозначно смешное обвинение «слишком внимательный». Никакого нарушения границ, greenFlags ясно. «Чужого сериала» понятно как рассказ другого о его просмотре; текст чуть необычный, но не мешает защититься.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-co-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-court-greenflags-02",
+    "id": "constructor:v44-b-court-greenflags-02",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Подсудимый помнит заказ партнёра в кафе лучше, чем свой пароль. Обвинение: подозрительно заботливый.",
+    "payloadProposal": {
+      "id": "v44-b-court-greenflags-02",
+      "game": "court",
+      "prompt": "Подсудимый помнит заказ партнёра в кафе лучше, чем свой пароль. Обвинение: подозрительно заботливый.",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "eac4c4b0437f88d89c0355664244fd1e593869115e7b32b33a05f955e7bd500a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Specific caring green flag, open comic defense, no real private data.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.47435897435897434,
+        "constructor:b12-co-004",
+        "Подсудимый выдал список домашних дел за план курсовой работы."
+      ],
+      [
+        0.45348837209302323,
+        "constructor:b09-co-011",
+        "Подсудимый написал завещание, оставив всем друзьям свои неоплаченные подписки."
+      ],
+      [
+        0.44692737430167595,
+        "constructor:b16-co-009",
+        "Подсудимый фильтр камеры обвиняется в создании трёх новых подбородков на одном лице."
+      ],
+      [
+        0.44,
+        "constructor:b16-co-023",
+        "Подсудимый приревновал партнёра ко второму ежедневнику."
+      ],
+      [
+        0.43575418994413406,
+        "constructor:v44-b-court-love-02",
+        "Подсудимый заказал кольцо с признанием в любви, а на гравировке осталось «Введите имя»."
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Контраст личного пароля с запомненным заказом партнёра создаёт понятный смешной повод для условного суда. Green flag внимания и заботы, ясная фиктивная роль. Нет запроса показывать пароли или реальные данные.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-co-014"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-auction-reputation-01",
+    "id": "constructor:v44-b-auction-reputation-01",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "reputation"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сколько нелепых причин получить пожизненный бан в караоке назовёшь?",
+    "payloadProposal": {
+      "id": "v44-b-auction-reputation-01",
+      "game": "auction",
+      "prompt": "Сколько нелепых причин получить пожизненный бан в караоке назовёшь?",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "8b30106b53591befe6f1dc0a1232950fee0eb64fcbd502b43dda831d6a67b015",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Countable fictional reputation mishaps, punchlines by players.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6165413533834586,
+        "constructor:b10-au-002",
+        "Сколько самых нелепых причин назначить совещание в лифте придумаешь?"
+      ],
+      [
+        0.6060606060606061,
+        "constructor:b11-au-014",
+        "Сколько нелепых способов заслужить премию «главный опоздун» назовёшь?"
+      ],
+      [
+        0.5899280575539568,
+        "constructor:b11-au-017",
+        "Сколько необычных причин обменяться с бывшим одной забытой вещью назовёшь?"
+      ],
+      [
+        0.5826771653543307,
+        "constructor:b02-au-004",
+        "Сколько смешных причин сбежать со свидания с бывшими назовёшь?"
+      ],
+      [
+        0.5815602836879432,
+        "constructor:b11-au-028",
+        "Сколько нелепых причин закончить первый флирт фразой «продолжим в другой раз»?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Пожизненный бан в караоке — понятный абсурдный результат, разнообразные смешные причины (путает слова, забирает микрофон, бесконечный припев без исполнения защищённой музыки). Категория репутации и ставки, всё словесная фикция, не стимул нарушать правила настоящего места.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-au-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-auction-reputation-02",
+    "id": "constructor:v44-b-auction-reputation-02",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "reputation"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сколько безобидных поступков могут сделать тебя легендой общаги за один вечер?",
+    "payloadProposal": {
+      "id": "v44-b-auction-reputation-02",
+      "game": "auction",
+      "prompt": "Сколько безобидных поступков могут сделать тебя легендой общаги за один вечер?",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "9c6ecb735a58f9cf63de593836a23e1f85cbe4e595b1a6b72b4ba54b5809176c",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Countable fictional actions for campus reputation, no forced real-world action.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5503355704697986,
+        "constructor:b10-au-026",
+        "Сколько безобидных упаковок могли бы принять за коробку интимного товара?"
+      ],
+      [
+        0.5106382978723404,
+        "constructor:b10-au-013",
+        "Сколько бесполезных достижений можно вписать в пародийное резюме?"
+      ],
+      [
+        0.4931506849315068,
+        "constructor:b11-au-006",
+        "Сколько несуразных предметов можно прислать Деду Морозу вместо письма?"
+      ],
+      [
+        0.48951048951048953,
+        "constructor:b11-au-014",
+        "Сколько нелепых способов заслужить премию «главный опоздун» назовёшь?"
+      ],
+      [
+        0.4892086330935252,
+        "constructor:b11-au-026",
+        "Сколько смешных контактных имён могут спалить роман на стороне?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Граница «безобидно», общага и один вечер дают широкий, но судимый список, например принёс еду всем, устроил нелепый конкурс, починил чайник. Не реальные опасные задания и не просто любое достижение из резюме. Хороший спор о легендарности/репутации.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b16-au-016"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "reputation"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v44-b-ranking-psychology-01",
+    "id": "constructor:v44-b-ranking-psychology-01",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "psychology"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Насколько легко поверить сплетне, если её рассказывают три разных человека?",
+    "payloadProposal": {
+      "id": "v44-b-ranking-psychology-01",
+      "game": "ranking",
+      "prompt": "Насколько легко поверить сплетне, если её рассказывают три разных человека?",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "542ef46cbaa23241d59ffaab39d182263100c9d06a59dec3e0516ea12358f166",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "Discussion of confirmation and social proof, relatable subjective rating.",
+    "author": "v44-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.49295774647887325,
+        "constructor:b12-ra-015",
+        "Насколько палевно проходить мимо любимого места симпатии в третий раз?"
+      ],
+      [
+        0.49230769230769234,
+        "ordinary:ranking:memes:5c0701a55938ed34b9f3",
+        "Насколько кринжово поставить AI-ролик с собой на аватарку?"
+      ],
+      [
+        0.48175182481751827,
+        "constructor:b12-ra-006",
+        "Насколько странно оставить ёлку наряженной до майских праздников?"
+      ],
+      [
+        0.48120300751879697,
+        "constructor:b19-ra-028",
+        "Насколько стыдно получить нижнее бельё в подарок при друзьях?"
+      ],
+      [
+        0.4755244755244755,
+        "constructor:b18-ra-030",
+        "Насколько неприятно получить «передумал» сразу после красивого признания?"
+      ]
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.89,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Психологический эффект повторного сообщения из нескольких источников как субъективная доверчивость, разумная шкала 1–10 и угадывание оценки знакомого. Не утверждает, что три человека гарантируют правду; собственное мнение, серьёзная механика совпадения.",
+    "humorNotApplicableReason": "serious relationship/psychological judgment, not intended joke",
+    "baselineExactIDs": [
+      "constructor:b02-ra-002"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "psychology"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  }
+]

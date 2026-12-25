@@ -1,0 +1,1879 @@
+{
+  "schemaVersion": 1,
+  "authorBaselineInventorySHA256": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+  "beforeConstructor": 3349,
+  "afterConstructor": 3416,
+  "batches": [
+    {
+      "batch": "a",
+      "candidate": "candidate-a.json",
+      "gate": "independent-gate-a.json",
+      "accepted": "accepted-a.json",
+      "candidateCount": 22,
+      "acceptedCount": 13
+    },
+    {
+      "batch": "b",
+      "candidate": "candidate-b.json",
+      "gate": "independent-gate-b.json",
+      "accepted": "accepted-b.json",
+      "candidateCount": 24,
+      "acceptedCount": 15
+    },
+    {
+      "batch": "c",
+      "candidate": "candidate-c.json",
+      "gate": "independent-gate-c.json",
+      "accepted": "accepted-c.json",
+      "candidateCount": 24,
+      "acceptedCount": 19
+    },
+    {
+      "batch": "a-reround7",
+      "candidate": "candidate-a-reround7.json",
+      "gate": "independent-gate-a-reround7.json",
+      "accepted": "accepted-a-reround7.json",
+      "candidateCount": 7,
+      "acceptedCount": 6
+    },
+    {
+      "batch": "a-last1",
+      "candidate": "candidate-a-last1.json",
+      "gate": "independent-gate-a-last1.json",
+      "accepted": "accepted-a-last1.json",
+      "candidateCount": 1,
+      "acceptedCount": 1
+    },
+    {
+      "batch": "b-reround8",
+      "candidate": "candidate-b-reround8.json",
+      "gate": "independent-gate-b-reround8.json",
+      "accepted": "accepted-b-reround8.json",
+      "candidateCount": 8,
+      "acceptedCount": 8
+    },
+    {
+      "batch": "c-reround5",
+      "candidate": "candidate-c-reround5.json",
+      "gate": "independent-gate-c-reround5.json",
+      "accepted": "accepted-c-reround5.json",
+      "candidateCount": 5,
+      "acceptedCount": 5
+    }
+  ],
+  "files": {
+    "candidate-a.json": "0ed9a9db2bd93c8d989d7507929a153cbc867e859214e728b860044e7d00b06d",
+    "independent-gate-a.json": "b320e620384df78e072b48a71d2d28690f97c31a79d7c035ec7dc7883f5adcd1",
+    "accepted-a.json": "4f6d0dc1a47e9dd3423a827bfc08f78245e5b470871a92b5a318dc5fa65478bd",
+    "candidate-b.json": "a31f97912337a2089b427bc9bb8b03f65e1dfef7af4f816bcad33f0ed10cfbb0",
+    "independent-gate-b.json": "d783c21db44270a987f42d3d33ee3c381e534575eaa4f3500ec87f3ca8821f75",
+    "accepted-b.json": "6a4b2f8308f546ee7c8903fdb65fa7c26b09c3bd6735c59b1607dfbfe2a01405",
+    "candidate-c.json": "5f6b6a08786c8bb1350433ea440a9bc695dc2ceb5a4bd09cf72e634f349b11fd",
+    "independent-gate-c.json": "7dde0ae6132d1cbdbc02956b03618c043641e8180c12bd37fab7d8276a1b2a17",
+    "accepted-c.json": "1b40774e83ed7a080ec7cc61c26eeefc7317648bb823c306bc8ffaf355f2ff0c",
+    "candidate-a-reround7.json": "610045d7578e3d2296786711b94a2332731f16ab95bbba8ed74ed8083f075ff5",
+    "independent-gate-a-reround7.json": "d3cbd8d226e0fa3a1f6ecaf00248347b26b71076929399ee1b5e26be4802d71d",
+    "accepted-a-reround7.json": "73bab980370bca6783aa2335a814ec78d63587e5ee9af4b1b9c03ce1f154266e",
+    "candidate-a-last1.json": "479601e91be43e7b1bfe0cdb6ba853d5e49f14cf99c73a6ba647f3a8ab34595c",
+    "independent-gate-a-last1.json": "7cec225123598c726342064ab5450468b30b6f54444c3c82f212ec6425ba02fa",
+    "accepted-a-last1.json": "86ce93b90efb22898784e7b545290a6587932cf03d0969528b618e7e3a0dcfb3",
+    "candidate-b-reround8.json": "f08bface1bb51def5b5d855a3c3a06d48c8a6defd46a230967ae621710e84c06",
+    "independent-gate-b-reround8.json": "1a62acf2c694a1e6d4a3d44ac73bb657e50a9a308cd36928778676092c52b85f",
+    "accepted-b-reround8.json": "be96fccdaded325df2dd5de66c599ebdca1dd7ec1ed579071fd6eb809b54d879",
+    "candidate-c-reround5.json": "cf69aa454016c432d09aabdb534f259db1e8537f42d883090c0bdbfe3e171ee3",
+    "independent-gate-c-reround5.json": "407ca77bda26a1262a4a173dd035e00f6b505c943ab6a64c7282e5d857d7c97b",
+    "accepted-c-reround5.json": "b0e2f58383cb6e3187f978f0ed50b7ec3738b6d35ad3d833fccfcfac03655c39",
+    "pools-before.json": "6e9a981f862765990dec48ca97b485d5cdc42425781a369029c669dc31e91f41",
+    "previous-priority-proof.json": "867715fec7618063b8814e3eedc2cafd83796de7a4d37862e15851ec7283e31e"
+  },
+  "rows": [
+    {
+      "id": "constructor:v44-a-phone-love-01",
+      "batch": "a",
+      "acceptedIndex": 0,
+      "proposalDigest": "5cffb99f29e9c20922527187209812ae2ffd86c53b237e91ef4c73a23a03f516",
+      "score": 9.3,
+      "after": {
+        "id": "v44-a-phone-love-01",
+        "game": "phone",
+        "prompt": "Влюблённые пытаются поцеловаться в мотоциклетных шлемах.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b925e885e67e139ca6657b3b93a8bb67df16e56db107356effec8c8d1d8e7edc"
+    },
+    {
+      "id": "constructor:v44-a-phone-love-02",
+      "batch": "a",
+      "acceptedIndex": 1,
+      "proposalDigest": "f5fdde5fda1f6ff0170409ad7611f581e4814d8d6de86e2db4267744e6cdd940",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-phone-love-02",
+        "game": "phone",
+        "prompt": "Парень дарит девушке сердце из картошки фри, а чайка уносит половину.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "f8ce7866dc2f204553cfe46af6e5d62a38d53cd579231972d4c0f8b0f8aabfe3"
+    },
+    {
+      "id": "constructor:v44-a-dare-betrayal-01",
+      "batch": "a",
+      "acceptedIndex": 2,
+      "proposalDigest": "d84cff486f1a25d59b06e6bc38e8c2a7c877475d732380a46de34aa7f4817b39",
+      "score": 8.9,
+      "after": {
+        "id": "v44-a-dare-betrayal-01",
+        "game": "dare",
+        "prompt": "Сыграй царя, который продал своего рыцаря врагам за бесплатную шаурму.",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "fa4947e4f2de80ef755a3f43c7634985fda819b0f5a7cc71e5a762d46795f3a2"
+    },
+    {
+      "id": "constructor:v44-a-dare-betrayal-02",
+      "batch": "a",
+      "acceptedIndex": 3,
+      "proposalDigest": "8ff34fd272716a747c1791eb28c193219c788543c0795acb7fc71bbdf68c635e",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-dare-betrayal-02",
+        "game": "dare",
+        "prompt": "Сыграй капитана, который сдал врагу карту сокровищ и уверяет команду, что так и было задумано.",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "59a0825fc9e63f7962bafbb0a349186fe9fa994020a1806899cbe82b15619e59"
+    },
+    {
+      "id": "constructor:v44-a-dare-jealousy-01",
+      "batch": "a",
+      "acceptedIndex": 4,
+      "proposalDigest": "65c5da0e633c8352e25b786c05d61cd0d4c94582ced550468f3e1774b1b132b6",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-dare-jealousy-01",
+        "game": "dare",
+        "prompt": "Сыграй человека, который ревнует парня к его любимой игре. Устрой дуэль с геймпадом.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4cbcd03ddab38d7606d12cf8cc253a364f4820ba192fcdd351990e8874cc9153"
+    },
+    {
+      "id": "constructor:v44-a-dare-redflags-02",
+      "batch": "a",
+      "acceptedIndex": 5,
+      "proposalDigest": "f821b4fe68c9817e1779ea864aaeaa062eec92fa1dfd8cac352562a6a5c20dbb",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-dare-redflags-02",
+        "game": "dare",
+        "prompt": "Изобрази свидание с человеком, который назначает штраф за каждую минуту опоздания.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c802e4c555c907f35dac057f8953616fb49b48a27a4edc2a84a791f2e70c3486"
+    },
+    {
+      "id": "constructor:v44-a-who-cheating-02",
+      "batch": "a",
+      "acceptedIndex": 6,
+      "proposalDigest": "d17b5518d6780aa5c5ffcb270b5d5834814b862aae1b6e95077d7cbaa5eb9216",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-who-cheating-02",
+        "game": "who",
+        "prompt": "Кто из нас в комедии про изменщика сыграет друга, который сдаст его за бесплатный билет на концерт?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9ba3ee9b92085679d965006fedee286edf18d0581f49c0e6ac0fd99ec670aa82"
+    },
+    {
+      "id": "constructor:v44-a-lie-students-01",
+      "batch": "a",
+      "acceptedIndex": 7,
+      "proposalDigest": "76fb0719063f68f01af90eebc9186df73437d830c073db190cc97e78a747261d",
+      "score": 8.8,
+      "after": {
+        "id": "v44-a-lie-students-01",
+        "game": "lie",
+        "prompt": "Два реально смешных случая на защите работы и один выдуманный.",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b9dfcb6eb3e3176104d9f571976b27ffd83e75b2f06d383155e2733bc4919df2"
+    },
+    {
+      "id": "constructor:v44-a-lie-students-02",
+      "batch": "a",
+      "acceptedIndex": 8,
+      "proposalDigest": "d3f1c97b495b887e6a5333bad3b502f6a851c1bed465834496d43614a0e4707e",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-lie-students-02",
+        "game": "lie",
+        "prompt": "Два прозвища преподавателей, которые ты реально слышал, и одно придумай.",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "47f0716e3b856aa1e9a3b29188a71413ce6f003bc939a16553e3da48bdd57e29"
+    },
+    {
+      "id": "constructor:v44-a-five-redflags-02",
+      "batch": "a",
+      "acceptedIndex": 9,
+      "proposalDigest": "411c48a0e81cb91644b6eba2f489fbd9cd35d2768cd8ba81d2877e85ea649610",
+      "score": 8.7,
+      "after": {
+        "id": "v44-a-five-redflags-02",
+        "game": "five",
+        "prompt": "Три причины, которыми токсичный партнёр оправдывает слежку.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5f1ecbc87dfb21c7c8b5eb79e2cee9916026a46992922088c1e5009809751dbb"
+    },
+    {
+      "id": "constructor:v44-a-five-donottell-01",
+      "batch": "a",
+      "acceptedIndex": 10,
+      "proposalDigest": "8ca1f213f68e04612a780669cc63851ec11c37ec61d234af63079105e84a7627",
+      "score": 9.2,
+      "after": {
+        "id": "v44-a-five-donottell-01",
+        "game": "five",
+        "prompt": "Три идиотские отговорки, если кто-то заметил коробку презервативов на кухне.",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ce454af7b09e6a304a3e2eeca980d1501b4704e02f2b2b08bd217b56ee36b4a8"
+    },
+    {
+      "id": "constructor:v44-a-five-donottell-02",
+      "batch": "a",
+      "acceptedIndex": 11,
+      "proposalDigest": "9afb3841096d7cff8b46bc4565132927ed6d85650949da857ef966f73bdb942a",
+      "score": 8.6,
+      "after": {
+        "id": "v44-a-five-donottell-02",
+        "game": "five",
+        "prompt": "Три фразы про секс, которые страшно произнести в лифте при соседях.",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c6cc605732bdc27a250ba0cd98b1f9235f989cdf949b3c43fc3f70fccd42f950"
+    },
+    {
+      "id": "constructor:v44-a-story-adultcheating-01",
+      "batch": "a",
+      "acceptedIndex": 12,
+      "proposalDigest": "943678602118c7af7ea1f6e778c8a168cad04908d45cffda025f70fe6fb3b121",
+      "score": 9.3,
+      "after": {
+        "id": "v44-a-story-adultcheating-01",
+        "game": "story",
+        "prompt": "Герой оформил любовнику подарок, а электронный чек пришёл партнёру. Как он выкрутится?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7c5fee186ed994d09321f19421af0c8affba7ccbb8be2acf17c818cd73c39bd5"
+    },
+    {
+      "id": "constructor:v44-b-alias-love-01",
+      "batch": "b",
+      "acceptedIndex": 0,
+      "proposalDigest": "4f09efa58721c0d2f5dd18096478418bba72d7b169442bb336d2970d3d2ee8e2",
+      "score": 8.5,
+      "after": {
+        "id": "v44-b-alias-love-01",
+        "game": "alias",
+        "prompt": "Записка с признанием",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "бумага",
+          "любовь",
+          "написать"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e24ec6a21200828eaf08c478edde595b89cd70c8aa6db1403940ac4e07f93e84"
+    },
+    {
+      "id": "constructor:v44-b-alias-love-02",
+      "batch": "b",
+      "acceptedIndex": 1,
+      "proposalDigest": "b4a02f82332adea5f0269431c5649a42430120954b388a34000db615745688cd",
+      "score": 8.8,
+      "after": {
+        "id": "v44-b-alias-love-02",
+        "game": "alias",
+        "prompt": "Первый поцелуй",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "губы",
+          "свидание",
+          "первый"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6b0243ea73d8c9e0a721af97f8ffeee2531e7faabf2992e9ca30ee1dfdc9cdd2"
+    },
+    {
+      "id": "constructor:v44-b-alias-psychology-02",
+      "batch": "b",
+      "acceptedIndex": 2,
+      "proposalDigest": "4052e6b38ad1c577f6f580a92729dc719c81859cbc810bc74b059b1fcc67119d",
+      "score": 8.6,
+      "after": {
+        "id": "v44-b-alias-psychology-02",
+        "game": "alias",
+        "prompt": "Самообман",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "врать",
+          "себя",
+          "правда"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ccaef8bc8d2a50841a05c16eafdeabf0b2a6b9fbbe4971bd4b1caef20c19ff2f"
+    },
+    {
+      "id": "constructor:v44-b-alias-students-01",
+      "batch": "b",
+      "acceptedIndex": 3,
+      "proposalDigest": "a1a128c9e08e6b19cb51909d60a62627b93a36267a556214ef72de8568cd7e4a",
+      "score": 8.7,
+      "after": {
+        "id": "v44-b-alias-students-01",
+        "game": "alias",
+        "prompt": "Шпора",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "экзамен",
+          "подсказка",
+          "списать"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9bd3aa6532f44ce401b2c26b2bb47199a9f5757cfe0afb9af022187496035920"
+    },
+    {
+      "id": "constructor:v44-b-alias-students-02",
+      "batch": "b",
+      "acceptedIndex": 4,
+      "proposalDigest": "a55d7b57fef5c05defcd55525c730b0f3f05295486299858952d8868121d7167",
+      "score": 8.8,
+      "after": {
+        "id": "v44-b-alias-students-02",
+        "game": "alias",
+        "prompt": "Стипендия",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "деньги",
+          "студент",
+          "учёба"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c649b6380b85db981e73a02e9824e3372210f40e5c74a69d12bc3d1ddf038851"
+    },
+    {
+      "id": "constructor:v44-b-imposter-students-01",
+      "batch": "b",
+      "acceptedIndex": 5,
+      "proposalDigest": "6834cfe8e5cf974a7c6674d029bf0a165d5b1d30ddc460da38f6aa1a12d99c76",
+      "score": 8.6,
+      "after": {
+        "id": "v44-b-imposter-students-01",
+        "game": "imposter",
+        "prompt": "Студенческий дедлайн",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Реферат",
+          "Курсовая"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "38f515b45085b9b24211640aa652cc98683634367a80f6d0f429d015e57f265a"
+    },
+    {
+      "id": "constructor:v44-b-spy-love-01",
+      "batch": "b",
+      "acceptedIndex": 6,
+      "proposalDigest": "d349489732efa9d2c936b10598be96b3e1acc10356054a90494c0d284ab45936",
+      "score": 9.1,
+      "after": {
+        "id": "v44-b-spy-love-01",
+        "game": "spy",
+        "prompt": "Съёмка предложения руки и сердца",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Влюблённый с кольцом",
+          "Партнёр",
+          "Оператор",
+          "Фотограф",
+          "Помощник с цветами",
+          "Друг, который отвлекает партнёра"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "27899fbd222c2ae51a82d78f995f91cad65646c3e97ae29e0f5cfd109a45b95d"
+    },
+    {
+      "id": "constructor:v44-b-identity-students-02",
+      "batch": "b",
+      "acceptedIndex": 7,
+      "proposalDigest": "0baf9b0ca831da25a1a6e2633045b5c1f748aef69e4eee77d0449a42aa5c6f2d",
+      "score": 8.6,
+      "after": {
+        "id": "v44-b-identity-students-02",
+        "game": "identity",
+        "prompt": "Студент на пересдаче",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "08dd27c03984fa44ae650c50664918778c902577d078b6887152cc3131fc9e0c"
+    },
+    {
+      "id": "constructor:v44-b-court-love-01",
+      "batch": "b",
+      "acceptedIndex": 8,
+      "proposalDigest": "0d3cc9d281abdbd8df57dbbd8245d828ba4f724283e7939a869785441c8fc7fc",
+      "score": 8.9,
+      "after": {
+        "id": "v44-b-court-love-01",
+        "game": "court",
+        "prompt": "Подсудимый заказал серенаду, но музыканты спели её бывшему за соседним столом.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "caa070585ff3f11a69fe38dc7f6a0df6b69f4ac2d42d9950d9c2f71f5d2820db"
+    },
+    {
+      "id": "constructor:v44-b-court-love-02",
+      "batch": "b",
+      "acceptedIndex": 9,
+      "proposalDigest": "efbf5dabfb614d66da243d9fa3b12d86ebb5763c6be4a51ec0e6dafe14ae571a",
+      "score": 9.1,
+      "after": {
+        "id": "v44-b-court-love-02",
+        "game": "court",
+        "prompt": "Подсудимый заказал кольцо с признанием в любви, а на гравировке осталось «Введите имя».",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "568bf221bace33fd0cfcea15a4da3376a47d9dc06e4af0bdb281d6168e1baf2a"
+    },
+    {
+      "id": "constructor:v44-b-court-greenflags-01",
+      "batch": "b",
+      "acceptedIndex": 10,
+      "proposalDigest": "bf219f47ac6a4d858b169fab590885156eaefa2d99ca6027a41b295cfdb7852f",
+      "score": 8.6,
+      "after": {
+        "id": "v44-b-court-greenflags-01",
+        "game": "court",
+        "prompt": "Подсудимый выслушал весь пересказ чужого сериала и не проверил телефон ни разу. Обвинение: слишком внимательный.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "128721e1011cd4b1c516063f92b1996dc716269762acde62c7fc3bcddcb90c48"
+    },
+    {
+      "id": "constructor:v44-b-court-greenflags-02",
+      "batch": "b",
+      "acceptedIndex": 11,
+      "proposalDigest": "eac4c4b0437f88d89c0355664244fd1e593869115e7b32b33a05f955e7bd500a",
+      "score": 9.1,
+      "after": {
+        "id": "v44-b-court-greenflags-02",
+        "game": "court",
+        "prompt": "Подсудимый помнит заказ партнёра в кафе лучше, чем свой пароль. Обвинение: подозрительно заботливый.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "76611b452f17856e743be90cead876c3d307461d1a74d64ee90bf0665c47913d"
+    },
+    {
+      "id": "constructor:v44-b-auction-reputation-01",
+      "batch": "b",
+      "acceptedIndex": 12,
+      "proposalDigest": "8b30106b53591befe6f1dc0a1232950fee0eb64fcbd502b43dda831d6a67b015",
+      "score": 9.1,
+      "after": {
+        "id": "v44-b-auction-reputation-01",
+        "game": "auction",
+        "prompt": "Сколько нелепых причин получить пожизненный бан в караоке назовёшь?",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "f1a89f4de8ba91f17be4768e6b78324aee2f5fb0d23661617f65e0bcbeb62d2c"
+    },
+    {
+      "id": "constructor:v44-b-auction-reputation-02",
+      "batch": "b",
+      "acceptedIndex": 13,
+      "proposalDigest": "9c6ecb735a58f9cf63de593836a23e1f85cbe4e595b1a6b72b4ba54b5809176c",
+      "score": 8.9,
+      "after": {
+        "id": "v44-b-auction-reputation-02",
+        "game": "auction",
+        "prompt": "Сколько безобидных поступков могут сделать тебя легендой общаги за один вечер?",
+        "topics": [
+          "reputation"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6d77f15c6fee3fd30347bbdbf75a7a2a31609ebf510a6510f34f4659db0cdcf9"
+    },
+    {
+      "id": "constructor:v44-b-ranking-psychology-01",
+      "batch": "b",
+      "acceptedIndex": 14,
+      "proposalDigest": "542ef46cbaa23241d59ffaab39d182263100c9d06a59dec3e0516ea12358f166",
+      "score": 8.89,
+      "after": {
+        "id": "v44-b-ranking-psychology-01",
+        "game": "ranking",
+        "prompt": "Насколько легко поверить сплетне, если её рассказывают три разных человека?",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2ee6718e38fc968b9eb8031687e0a2578a5656a98d65d89351e13a3e101b078a"
+    },
+    {
+      "id": "constructor:v44-c-never-exes-01",
+      "batch": "c",
+      "acceptedIndex": 0,
+      "proposalDigest": "7e64e0e7b59a33b620be3931f538341a588ae829e2fc800e22894e625aa2935c",
+      "score": 9.2,
+      "after": {
+        "id": "v44-c-never-exes-01",
+        "game": "never",
+        "prompt": "Удалял общий плейлист с бывшими, а потом восстанавливал ради одной песни.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "987d7b7af3e3646dcc4a318b1299ea59ba9545b0497d9d0532e4efca73efffc2"
+    },
+    {
+      "id": "constructor:v44-c-never-cheating-01",
+      "batch": "c",
+      "acceptedIndex": 1,
+      "proposalDigest": "443ef9699cf8c5643a740cb36eda3a3a3c09022918f0806aa29b403b7709c99e",
+      "score": 9.11,
+      "after": {
+        "id": "v44-c-never-cheating-01",
+        "game": "never",
+        "prompt": "Узнавал про измену раньше пары и не понимал, стоит ли вообще об этом говорить.",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5e02c51c6caf0a76bb4ffe3eca379b6e71612a44e1e30b2924a877ee88bbe7a2"
+    },
+    {
+      "id": "constructor:v44-c-never-cheating-02",
+      "batch": "c",
+      "acceptedIndex": 2,
+      "proposalDigest": "0c7b4b6d3094d37a29a40f851311661904b15543c1ffbd2f3d26a555e96e93d7",
+      "score": 8.56,
+      "after": {
+        "id": "v44-c-never-cheating-02",
+        "game": "never",
+        "prompt": "Встречал человека, который уверял, что свободен, а потом выяснялось обратное.",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "runtimeDigest": "3ac7816f3366be9565c107e4d6ae6372272338ff9cc231bf3956fe6484d2fd01"
+    },
+    {
+      "id": "constructor:v44-c-never-provocations-01",
+      "batch": "c",
+      "acceptedIndex": 3,
+      "proposalDigest": "c2b9e1663fd8e5642209390b1a207dc91d8b41916936da30247dd01ec3fe9678",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-never-provocations-01",
+        "game": "never",
+        "prompt": "Специально спрашивал спорщика, уверен ли он на сто процентов, чтобы разжечь спор.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a858128691b708807e8f9ee83a79093bed71fd37215852bba192b3db6f850d82"
+    },
+    {
+      "id": "constructor:v44-c-truth-exes-01",
+      "batch": "c",
+      "acceptedIndex": 4,
+      "proposalDigest": "be42ee026b82db0e2654be07db0e74b4263b23683a3e0465513652e38af5d141",
+      "score": 8.8,
+      "after": {
+        "id": "v44-c-truth-exes-01",
+        "game": "truth",
+        "prompt": "Какой комплимент бывшего сейчас звучит смешнее всего?",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7ba8af581dee70fd0e3e4ec055a7a995a65cc6fccd0935d60449328a79f43f37"
+    },
+    {
+      "id": "constructor:v44-c-truth-couples-01",
+      "batch": "c",
+      "acceptedIndex": 5,
+      "proposalDigest": "83fcae6c15dd3db81333b16a334c6b1abbe633512102fccccde6802fc59550f1",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-truth-couples-01",
+        "game": "truth",
+        "prompt": "Из-за какой ерунды вы вдвоём спорили как на заседании суда?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0dd34b8eb2f8989e22745d7316883f63e244882356acaf3eafe2066808b02329"
+    },
+    {
+      "id": "constructor:v44-c-truth-couples-02",
+      "batch": "c",
+      "acceptedIndex": 6,
+      "proposalDigest": "367f60068260a7614edd65e6e3a879f1bc2955d4a98e5d2a96b3d93dfa43c7f8",
+      "score": 8.89,
+      "after": {
+        "id": "v44-c-truth-couples-02",
+        "game": "truth",
+        "prompt": "Какой бытовой поступок партнёра оказался неожиданно романтичным?",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6f3f6fb7de83b39532ad9a4fc48d89bc56d3a643d571c6043662656d1a3e2623"
+    },
+    {
+      "id": "constructor:v44-c-flag-jealousy-01",
+      "batch": "c",
+      "acceptedIndex": 7,
+      "proposalDigest": "385b2e11112a7b5807f5c1c1c629763503fcad14d3f601da70bbba910c3f2ef6",
+      "score": 9.2,
+      "after": {
+        "id": "v44-c-flag-jealousy-01",
+        "game": "flag",
+        "prompt": "Ревнует даже к твоему персонажу в игре, если у него роман по сюжету.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "434d01320e7a5927c985425e2750ecdabc93df45e18959c6f5a6450c4aee4774"
+    },
+    {
+      "id": "constructor:v44-c-flag-jealousy-02",
+      "batch": "c",
+      "acceptedIndex": 8,
+      "proposalDigest": "d736a99f0a17c96a5ac4d01727c0d600ddbcb971bd967870058774a9e35c9b24",
+      "score": 9.0,
+      "after": {
+        "id": "v44-c-flag-jealousy-02",
+        "game": "flag",
+        "prompt": "Устраивает разбор из-за того, что ты сохранил смешную открытку от бывшего.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "89aa8b82cb0bb8b6780b8a018a08def9cd39c9666e909be125af7cedd6a0e5be"
+    },
+    {
+      "id": "constructor:v44-c-flag-provocations-02",
+      "batch": "c",
+      "acceptedIndex": 9,
+      "proposalDigest": "c99971cf8695467ce5879f8abeca31d72c755cf9136c7ee8fa58f9b323674770",
+      "score": 8.8,
+      "after": {
+        "id": "v44-c-flag-provocations-02",
+        "game": "flag",
+        "prompt": "В споре двух друзей спокойно спрашивает: «Ну и кто из вас прав?» — и заказывает попкорн.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "5e2564eb00dbcef1bc29ac35cfc0a1f3d441e690f092fddc45234724d1b4895b"
+    },
+    {
+      "id": "constructor:v44-c-flag-nonsense-01",
+      "batch": "c",
+      "acceptedIndex": 10,
+      "proposalDigest": "db286ae3fa2d156b1f151cb95a9a668c761765b88c8943fbff2b1479499335b5",
+      "score": 9.0,
+      "after": {
+        "id": "v44-c-flag-nonsense-01",
+        "game": "flag",
+        "prompt": "Достаёт из сумки свою дверную ручку перед входом в гости.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6b3e09a3322c2267e6180959dd897b954ebfc6966c47cfcce95274f92441f4c1"
+    },
+    {
+      "id": "constructor:v44-c-flag-nonsense-02",
+      "batch": "c",
+      "acceptedIndex": 11,
+      "proposalDigest": "3b9b0d0e91971efc39cefda9d69039efc8aa1c638718139e19d5274fb8f791b9",
+      "score": 9.2,
+      "after": {
+        "id": "v44-c-flag-nonsense-02",
+        "game": "flag",
+        "prompt": "Чистит мандарин ложкой и требует не нарушать его систему.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "85bac1e90d426db00728c82cb067bffc89e01a4c83724e3cdf66bb66ee960f0c"
+    },
+    {
+      "id": "constructor:v44-c-sync-betrayal-01",
+      "batch": "c",
+      "acceptedIndex": 12,
+      "proposalDigest": "f9f139bc9e09a522e437381692e390ddb705569d86aaa355a4054d8a2a3143e4",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-sync-betrayal-01",
+        "game": "sync",
+        "prompt": "Друг сдал твой секрет за смешной приз. Что обиднее всего?",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Сам приз копеечный",
+          "Он рассказал при всех",
+          "Обещал молчать за минуту до этого"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "faaba7de60d96db8f73ab20784d7ac456e55115f7bccdc36b96ea87afdede38e"
+    },
+    {
+      "id": "constructor:v44-c-phone-greenflags-02",
+      "batch": "c",
+      "acceptedIndex": 13,
+      "proposalDigest": "fac08b5d90dc46bc8455dd3350c28438d0fb397268e9f0f3d3dd3371c83a78ad",
+      "score": 9.3,
+      "after": {
+        "id": "v44-c-phone-greenflags-02",
+        "game": "phone",
+        "prompt": "В дождь человек даёт другому зонт, а сам прикрывается листом салата.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "389c28f0dd819e61f61fdb2efee368cf4f3c0abf11e9218b325f4e69d7554986"
+    },
+    {
+      "id": "constructor:v44-c-story-provocations-01",
+      "batch": "c",
+      "acceptedIndex": 14,
+      "proposalDigest": "706485ef0324390dab49cc6485c01926b247454375941705e21fab1aed200aac",
+      "score": 9.4,
+      "after": {
+        "id": "v44-c-story-provocations-01",
+        "game": "story",
+        "prompt": "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6de4e3d0102e51d0e633266f88cd0605d8aae6657d97f0cbe8a5d2869501cd43"
+    },
+    {
+      "id": "constructor:v44-c-ranking-betrayal-01",
+      "batch": "c",
+      "acceptedIndex": 15,
+      "proposalDigest": "b760ccfce0caac0b03248136ab6388fa4b2f0534915bd809a1e821dceab0d070",
+      "score": 9.0,
+      "after": {
+        "id": "v44-c-ranking-betrayal-01",
+        "game": "ranking",
+        "prompt": "Насколько подло, если друг пообещал быть свидетелем, а на шуточном суде перешёл на сторону обвинения?",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "3fc31708f0106c579bde922e0984302b8331f248b30a09221317b2f6b96a4180"
+    },
+    {
+      "id": "constructor:v44-c-ranking-betrayal-02",
+      "batch": "c",
+      "acceptedIndex": 16,
+      "proposalDigest": "53abe0736cd30e5784a40c7cfdee106153c9bae0bf330237688a9f61fadf9241",
+      "score": 9.0,
+      "after": {
+        "id": "v44-c-ranking-betrayal-02",
+        "game": "ranking",
+        "prompt": "Насколько подло оставить лучшего друга объясняться с хозяином съёмной квартиры после своей вечеринки?",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "309f6279ebd2f560aacd1acd33471b636f2f24f45f572a1029584abb70989522"
+    },
+    {
+      "id": "constructor:v44-c-lie-midnight-01",
+      "batch": "c",
+      "acceptedIndex": 17,
+      "proposalDigest": "c7c6304df791f8816d85295112b2765672d23e5aa17f78dafa77aebfb7dbd668",
+      "score": 9.2,
+      "after": {
+        "id": "v44-c-lie-midnight-01",
+        "game": "lie",
+        "prompt": "Два слова, от которых у тебя в постели реально пропадает настроение, и одно выдуманное.",
+        "topics": [
+          "adult",
+          "midnight"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "7b645918d4ed2ebe0b802f68ad4de7f4daac766f1d6a43b0f4770c957b61a4f4"
+    },
+    {
+      "id": "constructor:v44-c-lie-midnight-02",
+      "batch": "c",
+      "acceptedIndex": 18,
+      "proposalDigest": "0628867e840bc1c7d26bbab0a3ed3dc503b99d7e20bc4ff869c290d176840c59",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-lie-midnight-02",
+        "game": "lie",
+        "prompt": "Два реально смешных повода прервать близость, которые ты сам пережил, и один придумай.",
+        "topics": [
+          "adult",
+          "midnight"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b76cbabe6581ef1b42e445c04e14232d36fa4d43bb3fac95ad6a3104bde243d3"
+    },
+    {
+      "id": "constructor:v44-a-phone-jealousy-01",
+      "batch": "a-reround7",
+      "acceptedIndex": 0,
+      "proposalDigest": "aca72d90c169db67a292552a2bc5ecc1b5925812cc6f35df5d0a95ed0c462373",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-phone-jealousy-01",
+        "game": "phone",
+        "prompt": "Парень ревнует девушку к коту и надевает кошачьи уши, пока она гладит кота.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "8e240de8fe34b57e115d6b12665a01ca17768c861724bb56be96417f5e45e26f"
+    },
+    {
+      "id": "constructor:v44-a-dare-jealousy-02",
+      "batch": "a-reround7",
+      "acceptedIndex": 1,
+      "proposalDigest": "5b490fd9063901a912b2a1a2aef8659cf5ebed952d0ad0e2eac4df3f0fbf14c2",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-dare-jealousy-02",
+        "game": "dare",
+        "prompt": "Сыграй ревнивого принца: спорь с художником, чтобы тот убрал соперника с портрета девушки.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6c0716b88c8db4c032c70faa60cf90bfc76be335cba4a51bae4f48226ce7c6ea"
+    },
+    {
+      "id": "constructor:v44-a-dare-redflags-01",
+      "batch": "a-reround7",
+      "acceptedIndex": 2,
+      "proposalDigest": "749435f03a232d43f65795b0c458b15274115b2e9d301ccec8826307d97bceba",
+      "score": 9.0,
+      "after": {
+        "id": "v44-a-dare-redflags-01",
+        "game": "dare",
+        "prompt": "Как ведущий брачного шоу, представь жениха, который требует пароль от телефона.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "082852d97b4da6233b2594a4b54e045fe3e26ce1f84ba647936e1ee30d2875e1"
+    },
+    {
+      "id": "constructor:v44-a-who-cheating-01",
+      "batch": "a-reround7",
+      "acceptedIndex": 3,
+      "proposalDigest": "da2c1b49cf54b8d423d58f7ab2e241a0c6c712c1363c1ba7a2feb019de46f9aa",
+      "score": 9.0,
+      "after": {
+        "id": "v44-a-who-cheating-01",
+        "game": "who",
+        "prompt": "Кто из нас в комедии про изменщика пригласит любовника на семейный праздник под видом аниматора?",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "1b3098fb384b7509c963b8e8a43c779f0d6ce7eda9a6ca49f583853d62784e9b"
+    },
+    {
+      "id": "constructor:v44-a-sync-jealousy-01",
+      "batch": "a-reround7",
+      "acceptedIndex": 4,
+      "proposalDigest": "f6c12f1c58e27dc37bc766dee0d8fcaa7dbf49ceb3ed1d64ed3f87d278ad0006",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-sync-jealousy-01",
+        "game": "sync",
+        "prompt": "Партнёр смеётся над комплиментом незнакомца. Как ты выдашь ревность?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Засмеюсь громче него",
+          "Скажу «очень смешно» без улыбки",
+          "Вставлю «а я вообще-то тоже здесь»"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c24b6274f9bc7b7740d72079ba68dad13ebce4c29bfae9309661d79f07e2f6be"
+    },
+    {
+      "id": "constructor:v44-a-ranking-adultcheating-01",
+      "batch": "a-reround7",
+      "acceptedIndex": 5,
+      "proposalDigest": "54715a1c2defe01dd5657d66fa3961c48fc3fdddf6e6ca3224024ac2cd9b961e",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-ranking-adultcheating-01",
+        "game": "ranking",
+        "prompt": "Насколько тупо подарить любовнику рамку, не убрав из неё фото своей свадьбы?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "49bbf22cf5f6a511920d2c9e44fcbfe1a572cd3614a7ec0af8165aea84093427"
+    },
+    {
+      "id": "constructor:v44-a-ranking-adultcheating-02",
+      "batch": "a-last1",
+      "acceptedIndex": 0,
+      "proposalDigest": "0df5e6021bd0a919ac8422333b829cbad032e83ae74eca662c89288b8336cf11",
+      "score": 9.1,
+      "after": {
+        "id": "v44-a-ranking-adultcheating-02",
+        "game": "ranking",
+        "prompt": "Насколько палевно, если на свидании с любовником на телефоне всплывает «Годовщина брака»?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d9b03ab8800b126071dc0db494420d22ea9bc9e06afa000b64ad58184f68d01f"
+    },
+    {
+      "id": "constructor:v44-b-alias-psychology-01",
+      "batch": "b-reround8",
+      "acceptedIndex": 0,
+      "proposalDigest": "2a931729f0908f0a093b6855481e47b70f8d0ea3ea25a23931d0442400a929dd",
+      "score": 8.8,
+      "after": {
+        "id": "v44-b-alias-psychology-01",
+        "game": "alias",
+        "prompt": "Самооценка",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "уверенность",
+          "себя",
+          "ценность"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "cbba4224ff89bc186d70a36a3cf37c8c84e9386ef1f460496d1edb51740a68f7"
+    },
+    {
+      "id": "constructor:v44-b-imposter-redflags-01",
+      "batch": "b-reround8",
+      "acceptedIndex": 1,
+      "proposalDigest": "9f2a1694f473a2e559cca7f3604f8cf87bd8fc939cbc15d14482a1a80e4ccb1f",
+      "score": 8.89,
+      "after": {
+        "id": "v44-b-imposter-redflags-01",
+        "game": "imposter",
+        "prompt": "Давление в отношениях",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "pair": [
+          "Ультиматум партнёру",
+          "Шантаж партнёра"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e1e69c60bd3499550d64b77c07e53f06dd3293770a4d1a9afb5d9cb92d21130b"
+    },
+    {
+      "id": "constructor:v44-b-imposter-students-02",
+      "batch": "b-reround8",
+      "acceptedIndex": 2,
+      "proposalDigest": "97fbde7f5511ad8181eccb8c5f843e639d575661d8425818f0bf74628319aa29",
+      "score": 8.8,
+      "after": {
+        "id": "v44-b-imposter-students-02",
+        "game": "imposter",
+        "prompt": "Занятия в универе",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Семинар",
+          "Лабораторная"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "00bb6666f83032e04b8dec22fe18bc1b3cad10c20b9b4b886c01f9a6639e4975"
+    },
+    {
+      "id": "constructor:v44-b-spy-love-02",
+      "batch": "b-reround8",
+      "acceptedIndex": 3,
+      "proposalDigest": "22b09d75913dedb322691a5f32c2a8b46318ceccaa0fcdbb30ba1fbf4abec0bf",
+      "score": 9.1,
+      "after": {
+        "id": "v44-b-spy-love-02",
+        "game": "spy",
+        "prompt": "Квест-комната для свидания",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Первый участник свидания",
+          "Второй участник свидания",
+          "Администратор",
+          "Оператор камер",
+          "Актёр квеста",
+          "Техник"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "caa388f439f88304e1e3748a9dde91cde374d14708e8957c893cc43b6c55d059"
+    },
+    {
+      "id": "constructor:v44-b-identity-students-01",
+      "batch": "b-reround8",
+      "acceptedIndex": 4,
+      "proposalDigest": "b157c15e7e9d9f380e2dedd4b582431eac44b6eced87339028b9b2c48eef6845",
+      "score": 8.7,
+      "after": {
+        "id": "v44-b-identity-students-01",
+        "game": "identity",
+        "prompt": "Абитуриент",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2de517512f1cdc20ed492c4a621671d640127f1aeab6fdc90f4483a2739753eb"
+    },
+    {
+      "id": "constructor:v44-b-auction-greenflags-01",
+      "batch": "b-reround8",
+      "acceptedIndex": 5,
+      "proposalDigest": "4e9d7d01e0e437873710b0de177e987bda32f4e7610c9896e113d45ac2b6ca41",
+      "score": 8.78,
+      "after": {
+        "id": "v44-b-auction-greenflags-01",
+        "game": "auction",
+        "prompt": "Сколько вещей можно сделать за пять минут, чтобы помочь другу собраться на экзамен?",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "3bc45317d7e742656a984b3c44ce3c042f454197825b2b25739825eb0c757447"
+    },
+    {
+      "id": "constructor:v44-b-auction-greenflags-02",
+      "batch": "b-reround8",
+      "acceptedIndex": 6,
+      "proposalDigest": "430af49eef42a75c217ff9724a88666f9df447d0a65fb7067a6bf0ec03c50620",
+      "score": 8.78,
+      "after": {
+        "id": "v44-b-auction-greenflags-02",
+        "game": "auction",
+        "prompt": "Сколько конкретных дел можно сделать после вечеринки, чтобы хозяин быстрее убрал квартиру?",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ed93d9acac96866ee0930833fd7ef5fb1aefd0bc975f930becf2fe9c41b6c343"
+    },
+    {
+      "id": "constructor:v44-b-ranking-psychology-02",
+      "batch": "b-reround8",
+      "acceptedIndex": 7,
+      "proposalDigest": "2607c1228616829072d8e53a77172cd553563f33327ae88b0b8807c4c9ed6f34",
+      "score": 9.22,
+      "after": {
+        "id": "v44-b-ranking-psychology-02",
+        "game": "ranking",
+        "prompt": "Насколько легко тебе оправдать покупку на всю зарплату?",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "92165d2e818d4efd00210a418b8a4639dc3e0c7b641a93a02fb4f8196cd4dcd6"
+    },
+    {
+      "id": "constructor:v44-c-never-provocations-02",
+      "batch": "c-reround5",
+      "acceptedIndex": 0,
+      "proposalDigest": "b56f8cb8dd19dcb45c71ab66da4d819ddac023b1d7b51ebf0df0aecac986bb7a",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-never-provocations-02",
+        "game": "never",
+        "prompt": "Специально соглашался с двумя спорящими друзьями по очереди, чтобы спор продолжался.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e91b69d46911c1f7c3b9236ac0b1cb9997a525ba1cff0fd08d37d61c855f9156"
+    },
+    {
+      "id": "constructor:v44-c-flag-provocations-01",
+      "batch": "c-reround5",
+      "acceptedIndex": 1,
+      "proposalDigest": "923c1c6e43d10e30247328d918d217b691450bd0f7372a9eab6d2ea4560edf42",
+      "score": 9.3,
+      "after": {
+        "id": "v44-c-flag-provocations-01",
+        "game": "flag",
+        "prompt": "За семейным столом составляет рейтинг любимых родственников и объявляет результаты вслух.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d8f9d2cb7d5830709ddccb4d2f2df3cd2f99bdcc855cdd51c8551c92a14c4807"
+    },
+    {
+      "id": "constructor:v44-c-sync-betrayal-02",
+      "batch": "c-reround5",
+      "acceptedIndex": 2,
+      "proposalDigest": "d254d56de25e31b476cc02686cf2b2cc7249893d7827731b8aa62ae9e7e917db",
+      "score": 9.0,
+      "after": {
+        "id": "v44-c-sync-betrayal-02",
+        "game": "sync",
+        "prompt": "Друг подставил тебя на работе. Что убедит, что это не случайность?",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Заранее обещал твоё место другому",
+          "Сохранил черновик с ложным обвинением",
+          "Похвастался после случившегося"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e673a1072b44cb184eb46a8e5537621f7423d94c3596316989cd4d4d29400e17"
+    },
+    {
+      "id": "constructor:v44-c-phone-greenflags-01",
+      "batch": "c-reround5",
+      "acceptedIndex": 3,
+      "proposalDigest": "a3fec7798edd7e41e0529865f58bdd447f4c40b8e606bf000a4e7c9d4188da30",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-phone-greenflags-01",
+        "game": "phone",
+        "prompt": "Друг подкладывает огромного плюшевого медведя под голову приятелю, уснувшему в автобусе.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "d9c33c732c45d094ca1f49cfaf4dd830bae6908eef4bb72bcbc9de9668845e80"
+    },
+    {
+      "id": "constructor:v44-c-story-parties-01",
+      "batch": "c-reround5",
+      "acceptedIndex": 4,
+      "proposalDigest": "9dbcb19f4dea66159b48906c2095a94dd4bf24767cc4b230a67f2721916e6b0f",
+      "score": 9.1,
+      "after": {
+        "id": "v44-c-story-parties-01",
+        "game": "story",
+        "prompt": "Микрофон на тусовке начал выводить над гостями смешные титры. Какой титр сорвал праздник и что случилось дальше?",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "db48203a03801c0882af5704173585e943601a2093b3dfaa3035d3e67abcaad6"
+    }
+  ],
+  "uniqueHeld": [
+    {
+      "id": "constructor:v44-a-five-redflags-01",
+      "versions": [
+        {
+          "batch": "a",
+          "digest": "a3dafa5ebf7aa92dcd1b865d2bd82153eef0c508944c054ede7a5c9ce3801c19",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v44-a-sync-jealousy-02",
+      "versions": [
+        {
+          "batch": "a",
+          "digest": "a750e89901b044d1d0f2d4b77f7ea608d9a2a0e08d82f249f439bb428b6b59e6",
+          "decision": "revise"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v44-b-imposter-redflags-02",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "5e26caff9695eaee1fde3d2db93dc0c0a0400e0ffa1da2af185edd91d6655a57",
+          "decision": "hold"
+        }
+      ]
+    }
+  ],
+  "qualityMapping": "Independent protocol10 scores, legacy 5-axis mapped half-up per approved criteria; no author rating. All actual weights only exact runtime payloads."
+}

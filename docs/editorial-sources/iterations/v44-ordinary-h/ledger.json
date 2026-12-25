@@ -1,0 +1,1046 @@
+{
+  "acceptedSourceSHA256": {
+    "tusnya-v44-catalog-h-candidate62/accepted-1-17.json": "3c70337662807f2d07ddfd3e0ad6af7c7d7e7b8e18fb35efcd089eedea6e2608",
+    "tusnya-v44-catalog-h-candidate62/accepted-2-17.json": "4aad97dc2ff362dc5d6cc106ac0e55dc145833ec7531601de3bb2fb038a4232d",
+    "tusnya-v44-catalog-h-candidate62/accepted-reround-final13.json": "8b682fbc5e9c1e9ea748192daa45cb560320115d402897ef7f0e8b421c2310e4",
+    "tusnya-v44-catalog-h-candidate62/accepted-reround1-6.json": "48d7848f9cd3410c166eb8e83646844535379d7e2a90468600ff193c1f5d98cb",
+    "tusnya-v44-catalog-h-candidate62/accepted-reround2-4.json": "a5ba511e442c4b702012f536c171137c4f50d186657391ea881266c7a5902032",
+    "tusnya-v44-h-tranche3-independent/accepted-only.json": "f10adbe93f566a87c54076bba32f49a351b452b3b786fd4a26be10f572906745",
+    "tusnya-v44-h4-independent/accepted-only.json": "e4277ba0ebbdf2fc5cac13113aecf961945600d0a3878e8925b529566a54bebf"
+  },
+  "sources": [
+    {
+      "index": 0,
+      "inventoryId": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+      "id": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Подкат",
+      "beforePayload": {
+        "word": "Подкат",
+        "forbidden": [
+          "знакомство",
+          "фраза",
+          "флирт"
+        ]
+      },
+      "beforeDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Секс на первом свидании",
+      "afterPayload": {
+        "word": "Секс на первом свидании",
+        "forbidden": [
+          "постель",
+          "встреча",
+          "сразу"
+        ]
+      },
+      "afterPayloadDigest": "e7b44617465bf508e2864b1acf4366c643651325fca89af00133245de945ce05",
+      "afterPromptDigest": "e52a27f819186d648245edef89992a3ced67f60f9175598c82979a86b2760db4",
+      "reason": "Concrete adult dating dilemma; explain through expectations, intimacy, no need to discuss actual experience.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:alias:spicy:df5b84f099d5c576ba0d",
+          "Секс-шоп"
+        ],
+        [
+          0.2,
+          "constructor:b09-al-033",
+          "Секс-игрушка"
+        ],
+        [
+          0.2,
+          "constructor:b06-al-016",
+          "Ночной секс"
+        ],
+        [
+          0.167,
+          "ordinary:alias:party:c9f3d92f480b52c4ff8a",
+          "Купон на скидку"
+        ],
+        [
+          0.167,
+          "ordinary:alias:party:3ef072990ebc4c2084f0",
+          "Пельмени на ночь"
+        ],
+        [
+          0.167,
+          "constructor:b18-al-027",
+          "Серенада на балконе"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Вместо нейтрального Подкат — реальная взрослая ситуация, короткое узнаваемое выражение, три полезных табу не совпадают с ответом. Достаточно способов объяснить без запрещённых слов и личных признаний.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 8,
+      "inventoryId": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+      "id": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Причины отписаться от бывшего",
+      "beforePayload": "Причины отписаться от бывшего",
+      "beforeDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Причины не возвращаться к бывшему даже ради секса",
+      "afterPayload": "Причины не возвращаться к бывшему даже ради секса",
+      "afterPayloadDigest": "985f940de5e0dd0a8d7f13a0ed44fbcd661b3c8000edc529ea226cd9c8b2e486",
+      "afterPromptDigest": "19e46b206b58d0d77ad3cda0cd01174d582d83a547917f0033941766f5109c1a",
+      "reason": "Adult relationship dilemma, concrete bounded reasons, can answer invented.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:auction:holiday:2bb71a117464f50c16e0",
+          "Причины опоздать к курантам"
+        ],
+        [
+          0.1,
+          "ordinary:auction:party:bcc33675e38b5bab762f",
+          "Причины отменить планы"
+        ],
+        [
+          0.1,
+          "ordinary:auction:party:0fa3854fe82ab9271ce2",
+          "Причины вызвать такси"
+        ],
+        [
+          0.091,
+          "ordinary:auction:spicy:34972022a50bf07f75d2",
+          "Неловкие причины отменить свидание"
+        ],
+        [
+          0.083,
+          "ordinary:auction:holiday:edb12711776095abb1ad",
+          "Причины сбежать с новогоднего корпоратива"
+        ],
+        [
+          0.077,
+          "ordinary:auction:smart:a20b4bb694cdd240a7bb",
+          "Вещи, которые не работают без интернета"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Конкретный взрослый выбор между возвращением к бывшему и сексом, много независимых бытовых/эмоциональных причин, лёгкое ограничение для аукциона, без реального призыва.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 37,
+      "inventoryId": "ordinary:dare:spicy:4234622973e69170430d",
+      "id": "ordinary:dare:spicy:4234622973e69170430d",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+      "beforePayload": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+      "beforeDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Произнеси торжественную клятву вымышленного клуба «С бывшими больше не спим».",
+      "afterPayload": "Произнеси торжественную клятву вымышленного клуба «С бывшими больше не спим».",
+      "afterPayloadDigest": "0e5e06af1b4d6220be4f7dd8f5e4b28a767ad735868cd8dbf3fc4d8260a69519",
+      "afterPromptDigest": "3320e875cf3e25e125075f7dc97dd78c60b64d24b247d6cf070f53ac3a170a2f",
+      "reason": "Solo fictional adult oath about voluntarily not returning to exes, humorous solemn delivery; no physical action, contact, message or disclosure.",
+      "nearestSameGame": [
+        [
+          0.133,
+          "constructor:v43-c-dare-exes-03",
+          "Продай воображаемым бывшим подписку «Больше не встречаемся»."
+        ],
+        [
+          0.125,
+          "ordinary:dare:memes:782b27c231d08c49dd9f",
+          "Проведи экскурсию по бэкрумс, не вставая с дивана."
+        ],
+        [
+          0.118,
+          "ordinary:dare:spicy:89f0291279ec36e82604",
+          "Продай компании духи с названием «Наутро лучше не спрашивать»."
+        ],
+        [
+          0.111,
+          "constructor:v43-c-dare-exes-02",
+          "Произнеси победную речь от человека, который месяц не писал бывшим."
+        ],
+        [
+          0.111,
+          "constructor:t15-dare-012",
+          "Сделай воображаемый обзор трусов с функцией «не спалиться перед мамой»."
+        ],
+        [
+          0.1,
+          "constructor:b15-da-013",
+          "Представь вымышленного чемпиона компании по умению откладывать дела. Не называй реальных игроков."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Торжественная вымышленная клятва не спать с бывшими — ясная самостоятельная импровизация. Не прежний спортивный финал, не реальное обязательство. От старого «Продай бывшим подписку Больше не встречаемся» отличается способом игры, смыслом сексуальной клятвы, а не только названием.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 43,
+      "inventoryId": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+      "id": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три худших подката в баре",
+      "beforePayload": "Три худших подката в баре",
+      "beforeDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три бытовых дела, которые невозможно делать сексуально.",
+      "afterPayload": "Три бытовых дела, которые невозможно делать сексуально.",
+      "afterPayloadDigest": "c7f697f36b08c7b26e76aeaa08b8a1e4f273bf2d7474b79f5d9ff42030ccf4dc",
+      "afterPromptDigest": "fbb7dc7485e348c88f86cbc2785956005f8b92c15ed55f0781b03b33600e10a0",
+      "reason": "Quick distinct everyday activities instead of repeated phrases or compliments; creative adult contrast.",
+      "nearestSameGame": [
+        [
+          0.273,
+          "constructor:b03-fi-006",
+          "Три дела, которые стыдно поручить своему призраку."
+        ],
+        [
+          0.182,
+          "ordinary:five:spicy:3a473f811cfdaec8da3e",
+          "Три звука, которые убивают всю романтику."
+        ],
+        [
+          0.182,
+          "ordinary:five:smart:6f0d5d5a01c17d606f38",
+          "Три вещи, которые холодильник должен напоминать."
+        ],
+        [
+          0.182,
+          "ordinary:five:holiday:0631fec4a0dede5f260a",
+          "Три новогодних фильма, которые знают все."
+        ],
+        [
+          0.182,
+          "constructor:b19-fi-043",
+          "Три звука, которые испортят романтическую ночь."
+        ],
+        [
+          0.182,
+          "constructor:b17-fi-023",
+          "Три вещи, которые неудобно возвращать бывшим."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Три бытовых действия, которые смешно представить в сексуальной манере, быстро называются и спорно обсуждаются. Новая задача, не прежние слова/комплименты в постели; не требует выполнять их.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 92,
+      "inventoryId": "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+      "id": "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Насколько стыдно получить игнор после смелого подката?",
+      "beforePayload": "Насколько стыдно получить игнор после смелого подката?",
+      "beforeDigest": "095eb0123957fc0940219ed9627c7088c58d6b14b52beb7070e042a511776477",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "095eb0123957fc0940219ed9627c7088c58d6b14b52beb7070e042a511776477"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Насколько стыдно получить на пошлое предложение ответ «Это автозамена?»",
+      "afterPayload": "Насколько стыдно получить на пошлое предложение ответ «Это автозамена?»",
+      "afterPayloadDigest": "4a56caf4fad3dc920d564b18575680a2a66b4386e2919306c8705c506a335f23",
+      "afterPromptDigest": "51f8d35bc49380676a6bc77121369afbd183275c02efda11ffeb5b7db91f6872",
+      "reason": "Specific adult flirt reaction, easy subjective rank.",
+      "nearestSameGame": [
+        [
+          0.308,
+          "constructor:b19-ra-032",
+          "Насколько обидно получить «принято» в ответ на признание?"
+        ],
+        [
+          0.2,
+          "constructor:b19-ra-028",
+          "Насколько стыдно получить нижнее бельё в подарок при друзьях?"
+        ],
+        [
+          0.167,
+          "constructor:b12-ra-035",
+          "Насколько стыдно получить счёт от отеля, где отдельной строкой указан сломанный матрас?"
+        ],
+        [
+          0.15,
+          "ordinary:ranking:holiday:a5fb9ed1fd745a8aee51",
+          "Насколько стыдно, если на Новый год включат твоё видео с ёлкой из 2016-го?"
+        ],
+        [
+          0.15,
+          "constructor:b06-ra-015",
+          "Насколько стыдно утром на остановке встретить продавца, который продал тебе ярко-розовый халат ночью?"
+        ],
+        [
+          0.15,
+          "constructor:b06-ra-011",
+          "Насколько стыдно назвать в ресторане одинаковыми ласковыми прозвищами текущего и бывшего на соседнем столике?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "exactBeforeVerified": true,
+      "reviewer": "independent H tranche3",
+      "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Прямой узнаваемый комический ответ на неловкий взрослый подкат, ясное субъективное «насколько стыдно». Не требует реальной переписки, контакта или демонстрации. Похожая тема признаний есть, но именно отговорки автозаменой при пошлом предложении в Ranking нет.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 93,
+      "inventoryId": "ordinary:ranking:spicy:9f048ae82fa81fff185e",
+      "id": "ordinary:ranking:spicy:9f048ae82fa81fff185e",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Насколько неловко услышать комплимент при бывших?",
+      "beforePayload": "Насколько неловко услышать комплимент при бывших?",
+      "beforeDigest": "af5e4794cb15fa495d12cf7a53f9ca9dead39e1375516853bdad7e94c4e12a86",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "af5e4794cb15fa495d12cf7a53f9ca9dead39e1375516853bdad7e94c4e12a86"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Насколько неловко услышать от бывшего при новом партнёре: «А в постели ты не изменился»?",
+      "afterPayload": "Насколько неловко услышать от бывшего при новом партнёре: «А в постели ты не изменился»?",
+      "afterPayloadDigest": "b76b9f57e3b3b911e23857c881e86ce1fcbe5c91396d8318a8221c2271171b60",
+      "afterPromptDigest": "d24f19da899e2ba0c067379e2a8d7dda534728cac65b81497ccce15331041ac5",
+      "reason": "Explicit adult relational awkwardness, fictional scenario.",
+      "nearestSameGame": [
+        [
+          0.211,
+          "constructor:b19-ra-043",
+          "Насколько неловко получить интимный подарок в коробке от кастрюли?"
+        ],
+        [
+          0.208,
+          "constructor:b12-ra-037",
+          "Насколько неловко, если кассир спросил пакет для интимной покупки, а ты ответил «в подарок бабушке»?"
+        ],
+        [
+          0.19,
+          "constructor:b18-ra-019",
+          "Насколько неловко встретить бывшего в куртке, которую он считал своей потерянной?"
+        ],
+        [
+          0.19,
+          "constructor:b12-ra-014",
+          "Насколько неловко встретить бывшего в магазине с его же забытым пакетом?"
+        ],
+        [
+          0.174,
+          "constructor:b02-ra-002",
+          "Насколько нормально, если партнёр скрывает сторис от бывшего, но оставляет его в подписках?"
+        ],
+        [
+          0.167,
+          "ordinary:ranking:spicy:efcea053b10db93967f6",
+          "Насколько неловко, если продавец секс-шопа — твой бывший, а ты пришёл с новым партнёром?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "exactBeforeVerified": true,
+      "reviewer": "independent H tranche3",
+      "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Вымышленная острая ситуация: бывший демонстрирует при новом партнёре знание прошлого интимного опыта, возможно специально провоцирует двусмысленностью. Конкретная фраза, сильная реакция без необходимости раскрывать историю/сведения о реальном человеке. b12-ra-028 про публичный отзыв о навыках в постели, здесь иной контекст трёх собеседников и живой реплики, действительного повторения нет.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 146,
+      "inventoryId": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+      "id": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Крид не сдержал слёз. Что потекло из глаз?",
+      "beforePayload": [
+        "Крид не сдержал слёз. Что потекло из глаз?",
+        "Слёзы"
+      ],
+      "beforeDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obvious-answer"
+        ],
+        "reviewDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme text, no media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Item11 documents teenager shouting the name Danil Kolbasenko on a stream; no original clip fetched."
+          }
+        ]
+      },
+      "afterPrompt": "Какую фамилию кричат в меме про Данила, появившемся на стриме?",
+      "afterPayload": [
+        "Какую фамилию кричат в меме про Данила, появившемся на стриме?",
+        "Колбасенко"
+      ],
+      "afterPayloadDigest": "6f9d60457c320294858f2f1c977136e7a10efe509f118ea4334e79cd45fc81e8",
+      "afterPromptDigest": "aadb7c9dbd287f65045bfbe365adb2a5a048c679d0458636e0d882d3ba5ccd8f",
+      "reason": "Source exact documented meme name, answer hidden, Wrong invites absurd alternate surnames.",
+      "nearestSameGame": [
+        [
+          0.15,
+          "ordinary:wrong:memes:002d2ce23a0faa2a28e6",
+          "Что в меме «Тупая фрукта» висит дома вместо того, чтобы расти на пальме?"
+        ],
+        [
+          0.125,
+          "constructor:b06-wr-014",
+          "На какую часть тела надевают подвязку для чулка?"
+        ],
+        [
+          0.105,
+          "ordinary:wrong:memes:ecdbde44ac2c584ba009",
+          "Что надевают на уши, чтобы ехать в автобусе как мемный кот?"
+        ],
+        [
+          0.105,
+          "ordinary:wrong:memes:73c5dbf929a70a1c6d81",
+          "Кто стоит в болоте на оригинальной картинке мема «Муся, это ты?»?"
+        ],
+        [
+          0.105,
+          "ordinary:wrong:holiday:f13706bee35bd7486f8b",
+          "Какой праздник отмечают в ночь с 31 декабря на 1 января?"
+        ],
+        [
+          0.105,
+          "constructor:b11-wr-021",
+          "Какую кнопку нажмёшь, если интимное фото улетело не в тот чат?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "В категории мемов имя Данил и стрим задают конкретный известный рефлекс фамилии, не obscure числовая деталь; один правильный ответ и множество смешных неверных фамилий. Подтверждено годовым рейтингом, не утверждение о неделе. Отдельная викторинная механика Wrong, не повтор той же строки в игре. Нет исходного клипа или личных сведений помимо публичного мемного имени.",
+      "sourceVerification": [
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "observed": "14 Dec 2026: lines105,131–138 #11 annual broad Russian-language social mention ranking, Jan1–Dec12. Public source names meme and stream utterance.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "wrong",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ],
+  "heldSharedAdult": [
+    {
+      "index": 64,
+      "inventoryId": "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+      "id": "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Нижнее бельё / Пижама",
+      "beforePayload": [
+        "Нижнее бельё",
+        "Пижама"
+      ],
+      "beforeDigest": "d3b03d723c5136a9ab5fe00d75facdbdd6adc2229cb3122a2fbef78f24c0a72f",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "d3b03d723c5136a9ab5fe00d75facdbdd6adc2229cb3122a2fbef78f24c0a72f"
+      },
+      "author": "catalog-draft-v44-h",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Эротический костюм / Карнавальный костюм",
+      "afterPayload": [
+        "Эротический костюм",
+        "Карнавальный костюм"
+      ],
+      "afterPayloadDigest": "3f2316e3e124d9125cadd9c265f31f3ac13882235a77d0d7d39090515c660d54",
+      "afterPromptDigest": "c55f668cc029e0572ce82aa946900da22a654f30110dd17dde255255d7fc9947",
+      "reason": "Pair shares costume and roleplay but distinct adult/private vs festive setting.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:imposter:spicy:b02c2fb6914743143cb2",
+          "Эротический массаж / Массаж спины"
+        ],
+        [
+          0.167,
+          "ordinary:imposter:memes:c5238fdfc45a2d8886d6",
+          "Косплей / Костюм на Хеллоуин"
+        ],
+        [
+          0.143,
+          "ordinary:imposter:holiday:ba4c10369df156282ef5",
+          "Новогодний костюм Деда Мороза / Новогодний костюм снеговика"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+          "Странный фетиш / Странная привычка"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:dd94348ac0270ba6ea46",
+          "Похмелье / Недосып"
+        ],
+        [
+          0.0,
+          "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+          "Пьяное признание / Пьяная голосовуха"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.89,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два похожих костюма с разным основным контекстом (эротический vs карнавальный), общие подсказки «переодеться, образ, аксессуары», различимые не только одним словом. Принимается именно как пара, не как взаимоисключающая классификация одежды. Действующий косплей/Хэллоуин другой контекст.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": "Noncomic consent/choice task, no joke intended"
+    }
+  ],
+  "heldReason": "Imposter standalone/Hub adult state pinned to bank21; local parity and prior rooms remain exact; no Party25 or unsafe adult scope changes",
+  "backendClosureHashes": {
+    "supabase/functions/tusnya-party/bank-v14.ts": "d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40",
+    "supabase/functions/tusnya-party/bank-v11.ts": "aad5b12f5ea43654f95d7a007148e82e786a427dc8b8c268ffbf2b326de6282b",
+    "supabase/functions/tusnya-party/bank-v12.ts": "1e6306dd81fe3e072f9382c6591f74a1c8eae3e9ca18cfafe4dfb590873dee9d",
+    "supabase/functions/tusnya-party/bank-v18.ts": "daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e",
+    "supabase/functions/tusnya-party/engine.ts": "6f93c9367ad25c68076643ab9c19b827af1d17b358b89be126d4a27697f38dc0",
+    "supabase/functions/tusnya-party/bank-v21.ts": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+    "supabase/functions/tusnya-party/telegram-auth.ts": "d09fc32a0cd95056064da213299c2f39af338c4cd60e3f34ba3252fabc83c485",
+    "supabase/functions/tusnya-party/api.ts": "7df732ded9c083269cd18594f54c1f05781b49be1fd4634cab540d6f678705a0",
+    "supabase/functions/tusnya-party/bank.ts": "3fa5a911220c300865092a8ef45723aa48e078291d6e0ada51c4223b2a1e3b7e",
+    "supabase/functions/tusnya-party/index.ts": "7641db1fb2042dac614212fa85bd9fe37d5ad8a31c697590377fc09c96973639",
+    "supabase/functions/tusnya-party/bank-v19.ts": "4011751db8aca0a58f5556a37b8530d9d9fccad7f02f18807281e4632d58d833",
+    "supabase/functions/tusnya-party/bank-v15.ts": "1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4",
+    "supabase/functions/tusnya-party/bank-v20.ts": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+    "supabase/functions/tusnya-party/bank-v24.ts": "2ee4aafc4d1e16e2973d92a5d6a7ed8fbfc3f43b77a597bd0323e52d7c8bb5d3",
+    "supabase/functions/tusnya-party/bank-v13.ts": "75516bc543b44f443a2c71538189946e2ca5cdf13d7787c9291e0fa91c352c7f",
+    "supabase/functions/tusnya-party/bank-v22.ts": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+    "supabase/functions/tusnya-party/bank-v9.ts": "cab5c1436893b7935e1bc69878a0d58fb7d838131aeacf666dbb7c245513fa97",
+    "supabase/functions/tusnya-party/bank-v16.ts": "0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff",
+    "supabase/functions/tusnya-party/bank-v17.ts": "3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff",
+    "supabase/functions/tusnya-party/bank-v23.ts": "3248b8dcfb394677ca1007167326f70cd7f3d753fc8cd4dc30886e27c0c4869b",
+    "supabase/functions/myday-svoyak/packs.ts": "a5ea77ee19b83f056bd262b3f038653c3d42dbee3f6e3f11976fb6dde5ff1b5b",
+    "supabase/functions/myday-svoyak/tusnya.ts": "fe3746b2e790230a3822479cff215ecc5a62ad0ef0c302d0377f2471e4405de7",
+    "supabase/functions/myday-svoyak/engine.ts": "81cccae6f460c66621e0370c8ccf436361ec037fa80aa9c873cd3a232447d304",
+    "supabase/functions/myday-svoyak/deck.ts": "9fd716cc2162230de6c740603ec373a60e6dd2eb60d49d25cddeb57f2cc1ce08",
+    "supabase/functions/myday-svoyak/telegram-auth.ts": "b1c119cd3f0f74843a6a216c953aba24ef98f63e0d4dd55da8c447eec80d0f48",
+    "supabase/functions/myday-svoyak/party-modifiers.ts": "05bca5b7709fbfee84324769133ab48ebaf2792dfb204ae95afdcb6f0f8b50de",
+    "supabase/functions/myday-svoyak/index.ts": "cbd6e028a94b541020b4a0d75ea9874cc9cb81016083f9ab850ce4612d05015f",
+    "supabase/functions/myday-svoyak/invite.ts": "ca64313394bbd14e5a03ea0cbc71e3dd7e41e648f3a3bb1c63787d26b96c6eb3",
+    "supabase/functions/myday-svoyak/reveal-media.ts": "bf890a646dbb4a5879e5f7043bc0864ea208b34c69dc9c0965632ee20c7b2eed",
+    "supabase/functions/myday-svoyak/arena.ts": "3e11b2774ef54abcdd2e51cf0c9cc8a55f7a6033f6749fc37eebe3f138a6008b",
+    "supabase/functions/myday-svoyak/rules.ts": "90cc12d165d81de74ea04af7449656b0341e697a7fffbd1a7fa5fa477540154b",
+    "supabase/functions/myday-bot/language.ts": "b8a7c109513e83699647a165f5adae9de9c1ce397d2039141d21f0646b0e4c41",
+    "supabase/functions/myday-bot/timetable.ts": "40c3feb902c212d971a16fef0c3c2e54bd823382a0822e66da871e7f17f71b4a",
+    "supabase/functions/myday-bot/website-research.ts": "602009239a2a0be5f30a459f155844b8a494af87996ac84c14346b9ba2ecd126",
+    "supabase/functions/myday-bot/onboarding.ts": "d9e13ce01fda985ce58d0a9bcfb27a0ecdcc9201d90b5cd5d0acd41c3363e882",
+    "supabase/functions/myday-bot/schedule-parser.ts": "161aa101fcf4b11105d0612a1e1089aca05906a6b9aeee4f96da28c75eadc766",
+    "supabase/functions/myday-bot/index.ts": "345d16034c0c31ddbcb9c46ffcfed4930b40b1f066a83d7576fd04f4ce3eeaae",
+    "supabase/functions/myday-bot/review.ts": "66d3a50cf21c35b0b075b9cacbd1d0b5458649f6eda91e5b8f997ebbdf7ada83",
+    "supabase/functions/myday-bot/profile-merge.ts": "b8b7150a85887133c8aed36f995a1f2fcf4ae3bcc9f1962a84ff7cc56edcc982",
+    "supabase/functions/myday-bot/event-helpers.ts": "a020c81a825cbccd3b83566f3ba7b51c6e6f82ca636c82b6241f7a0b9f406148",
+    "supabase/functions/myday-bot/document-parser.ts": "e64d644326b49df5f022fcd13a1625f30b0184387ea30947b74e18bd614c72f4",
+    "supabase/functions/myday-bot/assistant-intents.ts": "a25a24dc4cc6afeeccc810dc1969f62b156a8e6abde5ade065530f6228b791ee",
+    "supabase/functions/_shared/ai-gateway.ts": "fc4f513c928a471cce7b6041d81db49d6617d787d5f4a0f7259296c6a4cc7b89",
+    "supabase/functions/_shared/profile-timezone.ts": "98900f5d9b782a0f02b2e0b2a08e316acd01b2f24392b0aace2004b6ed15ecff",
+    "supabase/functions/_shared/user-memory.ts": "4093f965c100ebef6f0be4cbdf0fb1e59b64292878a754e8bee63313a9fafdc6",
+    "supabase/functions/_shared/knowledge-retrieval.ts": "7989c7d0c6e8e2abec8031000b3fef6beadd11ca534a3d3f2222feb31ea5d47c",
+    "supabase/functions/_shared/unknown-signal.ts": "01249cd94dd39c294a990bafa894ddf97e5acd3a0bdf388cd95726a2192985a0",
+    "supabase/functions/myday-sync/telegram-auth.ts": "b1c119cd3f0f74843a6a216c953aba24ef98f63e0d4dd55da8c447eec80d0f48",
+    "supabase/functions/myday-sync/index.ts": "9d5b2b8f8b54c65da42ebcb1c35c2ff5f0c78939ac3886838d54b786c77bfa0a",
+    "supabase/functions/myday-pdf-parser/index.ts": "6be74fbe12bf956f5d6c31f33c06bdc8754ddb2084667c7cb9c9b755d349b966",
+    "supabase/functions/tusnya-hub/caption-visual-data.ts": "c1e1db74331d08fb5aa600ca52d30f5f788a31c0aefe790ffabce5f7a9b53cb8",
+    "supabase/functions/tusnya-hub/adapter.ts": "5681fb3b85be0befe6bbfd25c3247632fd280b8fb0bd4ec10b05748a38cc3205",
+    "supabase/functions/tusnya-hub/engine.ts": "59dd0bbde1cc1cc46bc33900e80ebb79ff04ccf574e0611c0aca5d6ad8387164",
+    "supabase/functions/tusnya-hub/telegram-auth.ts": "d09fc32a0cd95056064da213299c2f39af338c4cd60e3f34ba3252fabc83c485",
+    "supabase/functions/tusnya-hub/caption-engine.ts": "9666e9cc8dfadd28e0cf3627da7f736234693a7a2ec4e4e642528f6e1249d0a5",
+    "supabase/functions/tusnya-hub/caption-visual-extra-v43.ts": "5e41514b8ca2caf0a943f98cd9279b2e1faee79f8873a1fe53dde876e84b594a",
+    "supabase/functions/tusnya-hub/api.ts": "c208d791820b40c6fc48e47edd492963d15f61a6e57f1bcde972de561c283b53",
+    "supabase/functions/tusnya-hub/index.ts": "afefb6e2e85ce586b0621a84bd1b5cfc74bb8550eda5c97e3e8e88719ce43259",
+    "supabase/functions/tusnya-hub/caption-visual-editorial.ts": "16d6f794ac4c0c3794ce2a5a41adf101683a1dced042f2dcc9c757ab00829ee7",
+    "supabase/functions/tusnya-hub/phone-engine.ts": "4f30e39d567bf28aecaff09e39361429b938f67a4dd9526975b2a7eefa16522f",
+    "supabase/functions/tusnya-hub/svoyak-adapter.ts": "3378b10780b29b775da05696a88bb073d4d5b61a43e40f213700ea844cf9f547",
+    "supabase/functions/tusnya-hub/caption-visual-extra-v26.ts": "cbbc6f5ac1700475acdd4ea96a90559ad439de7556e66240605402e7e63836c5",
+    "supabase/functions/tusnya-hub/caption-bank.ts": "d2274354bfb26c96b5322f3a208f1165e53fe49746e78c796cf407ae69837b43",
+    "supabase/functions/tusnya-hub/caption-visual-model.ts": "0e7d3c7ac416a54297990f02dea1176522d1bdeae57d00e4e1693234cd572cc4",
+    "supabase/functions/tusnya-hub/lie-engine.ts": "aad4d2a279755246c246dfcf6ffd1e843c0d305e68b2f3169012c28175dbfae7",
+    "supabase/functions/tusnya-hub/caption-visual-engine.ts": "1bbacfb497590db9a46c419b0f8741ddd7695d74e0196585934fab06f0193ce3",
+    "supabase/functions/myday-reminders/release-dispatch.ts": "34f277cedf2ce52c3d4a4edea037a993492a6ba64bdd2a0e1927e8f1a383499f",
+    "supabase/functions/myday-reminders/schedule-digests.ts": "5d09f3c6ac41ce0b71919c21e707fd25884ca7ed09bf82284519d64893480d55",
+    "supabase/functions/myday-reminders/index.ts": "2c326a0525bd9047dd399a496cf05449dd4df0d81ca7a423c8d839c059dceffd",
+    "supabase/functions/myday-reminders/planning-intelligence.ts": "95a22fef080f7354364946d7f08184dba99bbc9580e7b1afc23c6beaea28f31c",
+    "supabase/functions/myday-reminders/release-notifications.ts": "54fef9f56612213f0713a5011e8ff9042720a0d99664609944e960d4038bd269",
+    "supabase/functions/myday-document-analyze/index.ts": "cc587bffb4512ab6e2519e760e83cc48824423b81422eaa69ecdfc0af70b612d",
+    "supabase/functions/myday-svoyak/bank/party-finals-22.ts": "d138c7d60389062235f49417fbe8df5de034b7c7aefcf87c9ea8212ee4416534",
+    "supabase/functions/myday-svoyak/bank/editorial-41.ts": "61e632299f9b4346160b322ee0fbdb47d0b132828183442e7c44472b998d910a",
+    "supabase/functions/myday-svoyak/bank/factual-a.ts": "4ee6f625bd684600b2a2e50dc5716bae5a2505f5dd1a1813eaf78fc9fff906e9",
+    "supabase/functions/myday-svoyak/bank/party-editorial-14.ts": "4409eb22e10b9331f2b9f99b29db01b0c56639bc2882db6d8a1d04c5671f05bd",
+    "supabase/functions/myday-svoyak/bank/factual-cohorts-28.ts": "ac731622ee218d035aca32561cbd5c9965d0f827c793d6c8860b668b9f8e9a8f",
+    "supabase/functions/myday-svoyak/bank/quality-40.ts": "cd60d6e599dd429ea09eebb6cb45de3e8d5048f86ce7de94650511b8aaa31f2a",
+    "supabase/functions/myday-svoyak/bank/studio-shorts.ts": "8d1a0fc1fd337ccdf358b8e5fa8772eb6837888e251abafdcd6642516889fb3c",
+    "supabase/functions/myday-svoyak/bank/quality-37.ts": "1b85c183b481a7ff8fa4e494de4f8d60f9e57f82813854b06973938c7b46168c",
+    "supabase/functions/myday-svoyak/bank/factual-c.ts": "13b331ffe78eef9d89d59eb543fe6180a88e5263707e4ab80e797847803c5778",
+    "supabase/functions/myday-svoyak/bank/chaos.ts": "b7f54d9c85264db83f76add98bf1ea1856926470b1ce172c787338455ec4e50a",
+    "supabase/functions/myday-svoyak/bank/party-extra-themes.ts": "b814123bbde8a2d838270cc3c2ddb132563d88c6f0fed6b865b6d4e139385940",
+    "supabase/functions/myday-svoyak/bank/media-32-batch7.ts": "6e24863d729290c211d486221a8a2c81d759c2f626fcbe13774203d1e2c5676f",
+    "supabase/functions/myday-svoyak/bank/quality-31.ts": "e2280c6af8266bdc1a3f8b6d5f101bc15b24ddabb18c908cbd239993a3a43257",
+    "supabase/functions/myday-svoyak/bank/import-chart.ts": "b82bb7e03dfc256b92d788f882e88a7e54f5d296f58592ccd365aa4467e94c10",
+    "supabase/functions/myday-svoyak/bank/media-27-batch2.ts": "2f17767d1a80bed8ffe13af56928f67ad5acdba1adfd181e47d3b715b19afb69",
+    "supabase/functions/myday-svoyak/bank/editorial-27.ts": "ba86e7a7435c842ae3dd34ac4a34b22e6e12ad3281d0d2bf0c3f76e1f5c9835c",
+    "supabase/functions/myday-svoyak/bank/meme-registry-extension02.ts": "ce16ae50e93c32b2c4959be22a4e1f3b5529f75182c23b494876fb9eac7cbd4f",
+    "supabase/functions/myday-svoyak/bank/party-editorial-20.ts": "e8172457fc3981bda97ed16fa253df1ff80dec229c0c9f60dc80fb75d316fc2f",
+    "supabase/functions/myday-svoyak/bank/media.ts": "7eb0ababbd00cc2cbd9697ea7cb276fa74105550d6c1adc8eea1d15d44ea18f7",
+    "supabase/functions/myday-svoyak/bank/party-editorial-17.ts": "6259e9ec6df1191003a413c9a63e11084ac52e2fd91e84b8786f7860c3522428",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-b-tail.ts": "4de408eab699cf9e4c7c465cf4f1c2a352f2638dea7b03a47cff922a40337ba8",
+    "supabase/functions/myday-svoyak/bank/quality-39.ts": "a17ad52c6a5a341795d61dae6863524c3aaaa386e27fec1828bf1ea7969c6ce2",
+    "supabase/functions/myday-svoyak/bank/rewrite22-records.ts": "001d6aefcd16775de87280642a0a3e0cedf18c3784d9431b29ba4d7845d1f2b3",
+    "supabase/functions/myday-svoyak/bank/editorial-44.ts": "1a4a232a957a3426bd58da569e7827d1a3b603a5a27d017d5c65c205bcef61af",
+    "supabase/functions/myday-svoyak/bank/editorial-29.ts": "cac9bd1638bb4d685975a1922a0b2764f87c2778b9e04f52cde8826b55774d57",
+    "supabase/functions/myday-svoyak/bank/editorial-37.ts": "2c04f1dae40550dfa39d6fb7ce48340edd20e2aad7d52d8b29d24292e2347c08",
+    "supabase/functions/myday-svoyak/bank/editorial-40.ts": "f114a66ff6ae7f18f6046c79a58f8e7b8548c422bbeb838aaab0f33700e441a2",
+    "supabase/functions/myday-svoyak/bank/renew-hooks.ts": "314d69c7d0e3496300999d2291d39660bbdb08cf13665a50e4d8add1172d4b94",
+    "supabase/functions/myday-svoyak/bank/editorial-45.ts": "6ffac4563a63e62cb27b6c4adb2adad609123945ee988c2c5a04ed08f576df0c",
+    "supabase/functions/myday-svoyak/bank/editorial-24.ts": "defcd02b120a1010bb4d82aec7c6480fdbc1ebcf427be875c190dce96132025d",
+    "supabase/functions/myday-svoyak/bank/quality-38.ts": "eabf4548cd77cfc0601ad56cb4170d99f3c92ed45b92150876ca36dcb6e888a4",
+    "supabase/functions/myday-svoyak/bank/quality-33.ts": "a07a11f5195e83b8ada6ed7ede7877dbe669797820b22480c426be8646f89f4f",
+    "supabase/functions/myday-svoyak/bank/chart-2026.ts": "5cce2bc22633769a3e5f6882c6f57396b88abdb1200d7c35ac6a7ba895ef2acb",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-29.ts": "ecc0a8520e22bb7e6489892bbc1a24fbed5854e3000dbf0d5119ef7699da0e40",
+    "supabase/functions/myday-svoyak/bank/editorial-36.ts": "1f741b5875bb2bdb748475316c2d790d3176040f3149df17551615f4bc1789a5",
+    "supabase/functions/myday-svoyak/bank/holiday-23.ts": "ce9f6ded27dfc9180520f465446e2d08f9ed91fd6fbaf13d01dbf2b8b4726577",
+    "supabase/functions/myday-svoyak/bank/editorial-30.ts": "72ab391a60103a7a8378bdff421fa3f215535a596277cd623a9f7fc03939b7d2",
+    "supabase/functions/myday-svoyak/bank/quality-35.ts": "cb62cc4816295fc00e221693104e2d9371012efc357089a8aa4e26ef66b8076a",
+    "supabase/functions/myday-svoyak/bank/editorial-28.ts": "4f53e2b8861923b5139ca7e130a44f6484f816afd8b5bfce2b5c3df9c59428e3",
+    "supabase/functions/myday-svoyak/bank/visual-volume.ts": "281fc2a329991d38cd2272e471e0cdf01ceb5b6e7bc5539e1e39d11e4428f7b7",
+    "supabase/functions/myday-svoyak/bank/quality-34.ts": "a6741518fb011b5e3223662f28aaa88369c84c26bde553638a20ca5e08caf5d1",
+    "supabase/functions/myday-svoyak/bank/editorial-33.ts": "04f4fa245fbc9529812aec9cec1063dc0a105d85805138a9c9dd154da69bc5f2",
+    "supabase/functions/myday-svoyak/bank/quality-41.ts": "6ef05de9f571833308822f3b3a76217c67e2faad38b18be9d6d9ac5448624224",
+    "supabase/functions/myday-svoyak/bank/inline-videos-14.ts": "5458f284bf523501fac7c8ffb51532217403abaeb9b72e70001027e612b69b79",
+    "supabase/functions/myday-svoyak/bank/media-29-batch4.ts": "fe6c22940b51f2ce1a1e46464e0b91851b0e9c20af9426f50594cb41d31fa29e",
+    "supabase/functions/myday-svoyak/bank/dec23-chart.ts": "8cfea1e23f4ad1a8b8b52cd5792127dad1463b0e7e72ff4ba2cc50dedeaa3c6b",
+    "supabase/functions/myday-svoyak/bank/media-34-v27.ts": "c69cfd92b76ba7962bc454a23a3617e93fdde3c4d8e3ec67ef4e11d5685e7bec",
+    "supabase/functions/myday-svoyak/bank/editorial-38.ts": "ae998e2dee7fe561a15c496a3755ba5fa5496f59301895d8ef10bfb47790af16",
+    "supabase/functions/myday-svoyak/bank/party-editorial-18.ts": "0d6f1a27797b2b53d32eaaa12361b851a2f0ea4cf320b11cf8056bdf38d0e1dd",
+    "supabase/functions/myday-svoyak/bank/party-editorial-16.ts": "c2ec1876390064d1e68e274349389d71dfed53755ed829bcb80133bfb0f73a3a",
+    "supabase/functions/myday-svoyak/bank/editorial-34.ts": "81b119f0743b6cc38af3fb2fbc7d65074eaea6d4d37525a0908b59290f2b3f38",
+    "supabase/functions/myday-svoyak/bank/party-dj.ts": "c86b493d20386067426c880312386414b208d46b81734a45fd0d8333bd514fd3",
+    "supabase/functions/myday-svoyak/bank/editorial-46.ts": "92855d0285b2e237925b3f293dd6c1c0a29cf5abce741c1ce6d654834d02a19b",
+    "supabase/functions/myday-svoyak/bank/media-31-batch6.ts": "666506158d291a0777f36a305be93e4775bf1a9e8ad47bd5a4e5dc274a8cc337",
+    "supabase/functions/myday-svoyak/bank/december.ts": "9e24ff7d73faec2c3e47cf8eec296f95feec9eb179d447def60061b713623f29",
+    "supabase/functions/myday-svoyak/bank/editorial-43.ts": "d5a3dd646277d830e33f82e0f37274ecbaa5c6b8e7d31388b1b8096dba00805d",
+    "supabase/functions/myday-svoyak/bank/editorial-48.ts": "7e6d118943be6884a8db843c6f14b4c5580a5909680c8861f0a43c8c120dd1fb",
+    "supabase/functions/myday-svoyak/bank/youth-media.ts": "2dba293f3ad485d7c44063cdcd9a4d3ca9b617bdc590507e9a199d2d0c09095f",
+    "supabase/functions/myday-svoyak/bank/editorial-47.ts": "312b3ebc493734b9af072fa444517f49c74bec6ca2c76756980eb06728e20910",
+    "supabase/functions/myday-svoyak/bank/editorial-39.ts": "a2e354d53e843727ca012fc56159bcbd736edcd5ee13aa6edcc99f27b65de5f4",
+    "supabase/functions/myday-svoyak/bank/party-fresh.ts": "53a31cbbde5320dba0836f0b67a61fc07aee0f4abc99b80fc3d8473e615486ee",
+    "supabase/functions/myday-svoyak/bank/late-trends-15.ts": "311af96843906600531f041deb6f9331d44c3bfc1917ab3608330185a34a518b",
+    "supabase/functions/myday-svoyak/bank/late-b.ts": "21dd96bf53d54838a8ce078e18bd6def4486f941bd89e8440f185f87471874a9",
+    "supabase/functions/myday-svoyak/bank/party-loop-02.ts": "37ad7c748c4c12d9a93a3bdb9c53a6a4d1546ac3985c7f429ebe99289a371482",
+    "supabase/functions/myday-svoyak/bank/editorial-35.ts": "7453671cdc9836f57f37a0a425d4ff71f9e5734c9a298e17f7cb3bcd77481472",
+    "supabase/functions/myday-svoyak/bank/hybrids.ts": "7c4b926f2c66fcc09b1d5c7f977a2b239af09ecf09bab1d12f28fef86dd81cf2",
+    "supabase/functions/myday-svoyak/bank/quality-42.ts": "eb5cec3dbf3b433e6f109722c30bda7cabf2477c0b7bc33ff6cbae76402d7444",
+    "supabase/functions/myday-svoyak/bank/party-editorial-19.ts": "86050464cd7325e9effd43ee567743698a4b6532eee47598316456c4addc8762",
+    "supabase/functions/myday-svoyak/bank/quality-36.ts": "8517f7c73e3c6a403803bc781d9da78920006a09a20b46ee690e5d40ee9db2a2",
+    "supabase/functions/myday-svoyak/bank/additional-photos.ts": "db9e19a1e816c3a0f1d95e565d34a7ff5c1438cb6fb01612cb6b4cf7b6a65a23",
+    "supabase/functions/myday-svoyak/bank/editorial-31.ts": "9842226ca686da0b68d36c0e5f195de776f839678f21e154d67603b6c61c2c4b",
+    "supabase/functions/myday-svoyak/bank/current-chart-extra.ts": "94349c1b606703fbc098dd34b66ad9c2d8d58cd754f9285a5b64c9ef90e761af",
+    "supabase/functions/myday-svoyak/bank/party-editorial-21.ts": "648502c4b185eac2ac304faef124266c5120ee99c8d1e73b8c8e5a92542e1f2e",
+    "supabase/functions/myday-svoyak/bank/short.ts": "1dcec341f082c8b9b7abe0b7110299e24a0656c3d6d1a8826870e4380ce5c2fe",
+    "supabase/functions/myday-svoyak/bank/inline-trends-15.ts": "22bb76cf344a0d50baa3b229c6ff8d125b43db771d24eb57b5ace2d6e5154dd0",
+    "supabase/functions/myday-svoyak/bank/youth.ts": "57b204b28eb9098e0b084f7608e042b94355eb17952b7076fc791752e19cb039",
+    "supabase/functions/myday-svoyak/bank/quality-32.ts": "3a94a6d0ed0a887440cbbdcde3384e2631028eedba50abc9b30edbdf1313ee4a",
+    "supabase/functions/myday-svoyak/bank/party-editorial-13.ts": "2071f2e4cbbbd6bea45ceb1f5a63946b2b5e525bb5f83c3caf2188b6d93a4724",
+    "supabase/functions/myday-svoyak/bank/film-credits.ts": "85ea8dee946acfc52101e1b9732c8781e99b7039fe233817d4147ab081334d6a",
+    "supabase/functions/myday-svoyak/bank/party-editorial-22.ts": "f4aa1455e4e25533ce2afb907d5a7811483106c8f417ae3e119ec70162814c1c",
+    "supabase/functions/myday-svoyak/bank/after-hours.ts": "167e140392883dbfa74daba3c2de058058b5c6ed2ff67ae85ca4149633abb496",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-b.ts": "945447590b3a8ba7d7c5f896c7fd72037f9ae5c86281c1f61d726c2f38c1e9b1",
+    "supabase/functions/myday-svoyak/bank/editorial-25.ts": "1954def80f2ed4edbb2f0b3bb843a78dd284df34c95ddd5271bef5dee257e336",
+    "supabase/functions/myday-svoyak/bank/inline-clips-14.ts": "9fd5a8385e4f7352eeec7c50d4df20ace68b27a1e9dfca578017b35b910e8e4d",
+    "supabase/functions/myday-svoyak/bank/party-loop-01.ts": "6a92d789491f7cf758159d7172d6e939bfb68b942219183941c92c6848caa232",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-27.ts": "050e53b73605ac23e54aef0c1eb73a7f1bdf6fe59a44ae0aa41b7db918a83a2c",
+    "supabase/functions/myday-svoyak/bank/editorial-26.ts": "4b97c2a71b82ce256e925c68b4bfac968ced13c4be2237dc069b1c858467ee1c",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-30.ts": "37cb9e9d1cb8fe17b5c07adf66991cb2e786bf6eca1126014ad035a6390d6247",
+    "supabase/functions/myday-svoyak/bank/editorial.ts": "6a8dbc29eaf3e38a7d618d6a55a6932d710719ce8768274547f780281e1f7c19",
+    "supabase/functions/myday-svoyak/bank/inline-clips.ts": "823d814acd9fc384fa0eeb026aa1d08729d753b369ad7d215df86a138d3c201a",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-a.ts": "eeadb2324b050da3d461a7c7f95d0b0d3387e0603b8841e25adbbbedaa28b779",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-28.ts": "5a66acf3f38987487b0007569188cbb6072cc55d45a2e22d8da05a9258cd4a86",
+    "supabase/functions/myday-svoyak/bank/real-party.ts": "c35c7e119adbe0561c8a577cb205eb4ba5286165be959d8944eb08f95923ad56",
+    "supabase/functions/myday-svoyak/bank/editorial-42.ts": "fcc0254c433eb9115b6f880ba25d3917ea0e6857c67feac7485e0476eb79502d",
+    "supabase/functions/myday-svoyak/bank/party-rewrite-22-a-dark.ts": "f1f8947580736762e769e72f9b864b946e2be797b5beb5b7f6c554fe883eafdb",
+    "supabase/functions/myday-svoyak/bank/meme-registry-bank.ts": "145704573f837a674254ca006cd04c864d5db7adbc9643bf9cb3c3c2eeee13ac",
+    "supabase/functions/myday-svoyak/bank/media-28-batch3.ts": "6697c47aed234ae63db604f5698400f5dd4c97970427bda29f25142331fb7ebd",
+    "supabase/functions/myday-svoyak/bank/easy.ts": "fe249ef471badb5acc5d2fe13547b1cc5bdb3d844f7bdc5e147d9264ae913b27",
+    "supabase/functions/myday-svoyak/bank/fusion-rebus-35-v28.ts": "57ba484e156307aff1275649544693b859459d3fc10403b7534daed5839c91a3",
+    "supabase/functions/myday-svoyak/bank/factual-b.ts": "f5991097e43e7c23c31d757c5efd43b3174e3d281eae0027c5df3eafd9d732b9",
+    "supabase/functions/myday-svoyak/bank/editorial-32.ts": "a097d0bbd6a3ef1af92d7ccf33e9f17c323a26f939f706b97f24c54f376fcd16",
+    "supabase/functions/myday-svoyak/bank/renew-photo.ts": "07dfd370ceba54bbd17eea79578fbf9077dfcdbccf815785028e3a15d08bcd3b",
+    "supabase/functions/myday-svoyak/bank/media-26.ts": "a24254cac0c1e243b345f814b487433785862aa48a463f12784f1a7a8b12c94d",
+    "supabase/functions/myday-svoyak/bank/late-a.ts": "edbe56eaa6bf590eff001495ec42aec669cafdd45338348f0e8b9027cd7862c8",
+    "supabase/functions/myday-svoyak/bank/media-30-batch5.ts": "0515ebeaa0f4d6e9c016a102722ae99becd942a98f82fa98a9966e19ed5ae0b4",
+    "supabase/functions/myday-svoyak/bank/late-december.ts": "e6e09bfe1b61c2de60c143e824d80d997ace40ad2b36e9e182e3791f2528c4d5",
+    "supabase/functions/myday-svoyak/bank/studio-photos.ts": "b6b819750d6093e5bb594a0ca208579022fe503194e4723bbd675a1a6c18354b",
+    "supabase/functions/myday-svoyak/bank/renew.ts": "8b5a458673709f6242551a6dd6caa5b64d60947bb626c94e0f166d6eedfc71b5"
+  },
+  "actualInventory": {
+    "before": 6213,
+    "after": 6213,
+    "removed": [
+      "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+      "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+      "ordinary:dare:spicy:4234622973e69170430d",
+      "ordinary:five:spicy:3cc3a03488f281ea6e85",
+      "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+      "ordinary:ranking:spicy:9f048ae82fa81fff185e",
+      "ordinary:wrong:memes:c1e07221bc8b8905a8a2"
+    ],
+    "added": [
+      "ordinary:alias:spicy:e7b44617465bf508e286",
+      "ordinary:auction:spicy:985f940de5e0dd0a8d7f",
+      "ordinary:dare:spicy:0e5e06af1b4d6220be4f",
+      "ordinary:five:spicy:c7f697f36b08c7b26e76",
+      "ordinary:ranking:spicy:4a56caf4fad3dc920d56",
+      "ordinary:ranking:spicy:b76b9f57e3b3b911e238",
+      "ordinary:wrong:memes:6f9d60457c320294858f"
+    ],
+    "commonChanged": 0,
+    "pairs": [
+      {
+        "oldId": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+        "newId": "ordinary:alias:spicy:e7b44617465bf508e286",
+        "beforeDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c",
+        "afterDigest": "e52a27f819186d648245edef89992a3ced67f60f9175598c82979a86b2760db4"
+      },
+      {
+        "oldId": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+        "newId": "ordinary:auction:spicy:985f940de5e0dd0a8d7f",
+        "beforeDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a",
+        "afterDigest": "19e46b206b58d0d77ad3cda0cd01174d582d83a547917f0033941766f5109c1a"
+      },
+      {
+        "oldId": "ordinary:dare:spicy:4234622973e69170430d",
+        "newId": "ordinary:dare:spicy:0e5e06af1b4d6220be4f",
+        "beforeDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643",
+        "afterDigest": "3320e875cf3e25e125075f7dc97dd78c60b64d24b247d6cf070f53ac3a170a2f"
+      },
+      {
+        "oldId": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+        "newId": "ordinary:five:spicy:c7f697f36b08c7b26e76",
+        "beforeDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75",
+        "afterDigest": "fbb7dc7485e348c88f86cbc2785956005f8b92c15ed55f0781b03b33600e10a0"
+      },
+      {
+        "oldId": "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+        "newId": "ordinary:ranking:spicy:4a56caf4fad3dc920d56",
+        "beforeDigest": "095eb0123957fc0940219ed9627c7088c58d6b14b52beb7070e042a511776477",
+        "afterDigest": "51f8d35bc49380676a6bc77121369afbd183275c02efda11ffeb5b7db91f6872"
+      },
+      {
+        "oldId": "ordinary:ranking:spicy:9f048ae82fa81fff185e",
+        "newId": "ordinary:ranking:spicy:b76b9f57e3b3b911e238",
+        "beforeDigest": "af5e4794cb15fa495d12cf7a53f9ca9dead39e1375516853bdad7e94c4e12a86",
+        "afterDigest": "d24f19da899e2ba0c067379e2a8d7dda534728cac65b81497ccce15331041ac5"
+      },
+      {
+        "oldId": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+        "newId": "ordinary:wrong:memes:6f9d60457c320294858f",
+        "beforeDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e",
+        "afterDigest": "aadb7c9dbd287f65045bfbe365adb2a5a048c679d0458636e0d882d3ba5ccd8f"
+      }
+    ]
+  }
+}
