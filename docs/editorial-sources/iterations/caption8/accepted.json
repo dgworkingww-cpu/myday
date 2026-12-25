@@ -1,0 +1,79 @@
+{
+  "sampleIndex": 14,
+  "id": "caption:caption-photo-v21-mayonnaise:party",
+  "auditedId": "caption:caption-photo-v21-mayonnaise:party",
+  "scope": "caption",
+  "game": "caption",
+  "mood": "party",
+  "topics": null,
+  "adult": false,
+  "availability": "active",
+  "beforePrompt": "Как назвать этот десерт в меню дорогого ресторана?",
+  "beforePayload": {
+    "sceneId": "caption-photo-v21-mayonnaise",
+    "tag": "food"
+  },
+  "beforePromptDigest": "d00b5918b7cdce477e9e455b509fd5418f035d8ddb14e18c002a6400f95105f8",
+  "beforeMedia": "media/v16/m-1591df787d10c9.webp",
+  "beforeSource": "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+  "beforeLicense": "https://creativecommons.org/licenses/by/4.0",
+  "afterPrompt": "Придумай тост, который эти двое скажут, если аппарат заработает.",
+  "afterPayload": {
+    "sceneId": "caption-photo-v21-mayonnaise",
+    "tag": "food"
+  },
+  "afterPromptDigest": "f2ea1e5d23dd2131502f527c1297881187883dda5ea46a4c1bc95801f2188abb",
+  "afterMedia": "media/v16/m-1591df787d10c9.webp",
+  "afterSource": "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+  "afterLicense": "https://creativecommons.org/licenses/by/4.0",
+  "authorReason": "Image-based creative caption: actual two makers inspecting equipment, no claim of finished dessert or invented malfunction; conditional toast, distinct from smart headline and reactions startup finale.",
+  "previousHardStops": [
+    "media-mismatch"
+  ],
+  "sourceEvidence": {
+    "role": "actual source author photograph, not claimed viral",
+    "url": "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+    "checkedAt": "2026-12-25",
+    "evidence": "Direct Commons source lines114–142 Tessa Bury own work 18 July 2026 CC BY4.0; actual image shows two makers inspecting equipment before product. Existing bytes unchanged.",
+    "mediaSha256": "d16fad3321f2c027f672e27b48ba3f7242043ddae18f7e7cd0f2207df02fad52",
+    "license": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "status": "author proposal only; independent gate pending",
+  "futureVersion": "Caption8 or later only, local and online new rooms; <=7 existing historical prompts/media unchanged; same scene siblings smart/reactions unchanged, no new original media.",
+  "decision": "pass",
+  "scores10": {
+    "originality": 9,
+    "humor": 9,
+    "clarity": 10,
+    "emotionalReaction": 9,
+    "categoryFit": 10,
+    "mechanicFit": 10,
+    "relevance": 9,
+    "discussionPotential": 9,
+    "naturalness": 10,
+    "replayDesire": 9
+  },
+  "mean": 9.4,
+  "minApplicable": 9,
+  "hardFailures": [],
+  "independentReason": "На настоящем фото два человека смотрят на аппарат для мягкого мороженого, продукта ещё нет. Условный смешной тост по поводу запуска прямо опирается на видимый момент, не выдаёт ложное утверждение о словах участников и не требует угадывать отсутствующий десерт.",
+  "sourceVerification": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mayonnaise_Soft-Serve_Preparation.jpg",
+      "observed": "Direct lines114–142 identifies William Osman/Hank Green inspecting machine before soft-serve creation July18 2026; author Tessa Bury own work, CC BY4.0 with credit/license/change indication. Actual existing bitmap inspected, hash unchanged. Fictional caption only, no claim of actual speech.",
+      "checked": "2026-12-25"
+    }
+  ],
+  "reviewContext": {
+    "scope": "caption",
+    "game": "caption",
+    "mood": "party",
+    "availability": "active",
+    "topics": [],
+    "intensity": null,
+    "adult": false
+  },
+  "exactActiveBaselineVerified": true,
+  "exactAfterHashesVerified": true,
+  "reviewer": "independent QA"
+}

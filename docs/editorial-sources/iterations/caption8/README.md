@@ -1,0 +1,1 @@
+Caption8 exact party-only prompt correction, same source and photo, old prompt preserved in <=7 pinned room. Independent gate input SHA d5bbf44bcff693a1f2109fc5be0a456668888a03a667126fdeed25abf4232e25. No new media asset.

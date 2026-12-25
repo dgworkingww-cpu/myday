@@ -1,0 +1,336 @@
+[
+  {
+    "sampleIndex": 33,
+    "id": "constructor:b12-co-033",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "availability": "active",
+    "beforePrompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+    "beforePayload": {
+      "id": "b12-co-033",
+      "game": "court",
+      "prompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforePromptDigest": "3324ce31443670e2c42c6e7dc182c02a5dd090788b14a6550184295f6319aa84",
+    "afterPrompt": "Подсудимый по ошибке отдал другу кейс с секс-игрушкой вместо одолженной дрели.",
+    "afterPayload": {
+      "id": "b12-co-033",
+      "game": "court",
+      "prompt": "Подсудимый по ошибке отдал другу кейс с секс-игрушкой вместо одолженной дрели.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPromptDigest": "45dfe41f15c1d585e086f1ed92b0599fdc0a5def9bba608affca7ce53771beb8",
+    "authorReason": "Exact prior reviewer concern fixed: friend intended to borrow a drill and got an intimate item, not merely a box. A bounded fictional misunderstanding.",
+    "previousHardStops": [
+      "age-mismatch"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "reroundOfCandidateSHA256": "835b82f66d6481418b023eb483fbc6dc00b15637671aecb4072d1625c9ac1e07",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Теперь явно передан кейс с интимным предметом вместо инструмента. У обвинения есть конкретная ошибка/вручение чужого предмета, у защиты случайно перепутанные кейсы. Это не прежняя денежная претензия за секс и не расплывчатое хранение личной вещи. Только вымышленное дело.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "sampleIndex": 68,
+    "id": "constructor:b11-im-036",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "adult",
+      "dirtyHumor",
+      "afterDark"
+    ],
+    "adult": true,
+    "availability": "active",
+    "beforePrompt": "Ночная романтика",
+    "beforePayload": {
+      "id": "b11-im-036",
+      "game": "imposter",
+      "prompt": "Ночная романтика",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Халат",
+        "Кимоно"
+      ]
+    },
+    "beforePromptDigest": "a60ca9a7806e1b3169305cc27059319a48018c0c8c4d86f66a73be3f5d7344a5",
+    "afterPrompt": "Ночь без кровати",
+    "afterPayload": {
+      "id": "b11-im-036",
+      "game": "imposter",
+      "prompt": "Ночь без кровати",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Ночной секс в машине",
+        "Ночной секс в палатке"
+      ]
+    },
+    "afterPromptDigest": "2d04c818c84478ea63779b4612730c612f870d3cbf78d66ff529e8d23df8aab8",
+    "authorReason": "Actual secret pair explicitly nocturnal, distinct locations rather than duplicated floor/sofa rest. Both cramped but clues about temperature, rain, seats, fabric, privacy differentiate without direct answer.",
+    "previousHardStops": [
+      "age-mismatch"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "reroundOfCandidateSHA256": "835b82f66d6481418b023eb483fbc6dc00b15637671aecb4072d1625c9ac1e07",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Оба реально видимых слова теперь прямо содержат ночь. Сопоставимые тесные места вне кровати, но различимые признаки: сиденья, ткань, погода, закрытое пространство. Это не прежняя пара ночёвок на разных поверхностях. Никаких требований рассказывать о реальном сексуальном опыте.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "sampleIndex": 139,
+    "id": "constructor:b18-wh-037",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "adult",
+      "midnight",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "availability": "active",
+    "beforePrompt": "Кто в гостинице для романтического вечера выдаст халату имя и представит его соседям?",
+    "beforePayload": {
+      "id": "b18-wh-037",
+      "game": "who",
+      "prompt": "Кто в гостинице для романтического вечера выдаст халату имя и представит его соседям?",
+      "topics": [
+        "adult",
+        "midnight",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforePromptDigest": "9f3629b6684e128bc00629e530c673c98b2fac92d82e06a686f5435a230b3883",
+    "afterPrompt": "Кто после секса в три ночи спросит у Алисы, сколько калорий сгорело?",
+    "afterPayload": {
+      "id": "b18-wh-037",
+      "game": "who",
+      "prompt": "Кто после секса в три ночи спросит у Алисы, сколько калорий сгорело?",
+      "topics": [
+        "adult",
+        "midnight",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPromptDigest": "ab458ea1e5846388a9e28409ae0788cf22727b60d971126d2a579099060cb37e",
+    "authorReason": "New fictional late-night voice assistant calorie-tracking absurdity; no package masking, no actual recording or performance disclosure.",
+    "previousHardStops": [
+      "age-mismatch"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "reroundOfCandidateSHA256": "835b82f66d6481418b023eb483fbc6dc00b15637671aecb4072d1625c9ac1e07",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная и понятная абсурдная привычка: трактовать интимный момент как тренировку и спрашивать голосового помощника о калориях. Все категории прямо выражены, вопрос короткий и гипотетический. Не просит включать устройство или раскрывать реальные данные, не повторяет техническую этикетку на интимной посылке.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "adult",
+        "midnight",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "base": "8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e",
   "previousOverlayBase": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
-  "currentCatalog": 51,
+  "currentCatalog": 52,
   "repairBasePatch": "0779bfc4c8bbb1356478652b1a3a063ec2615af889265ddbe354848fe9d6f5b7",
-  "actualInventoryDigest": "b5f8ab9c743fe697befd9284c061d59154356b5be3a6ed6edb97783936328c08",
+  "actualInventoryDigest": "1cc2c69469ea9a5ca22064e9eed08ad9246ca870ba5cc619505e652aa8f72764",
   "inputs": {
     "docs/tusnya-editorial-baseline-current128.json": "18410bc21b40f2b1de1099122f084c53bf99f42da082361cf34dd58762eaa01a",
     "docs/tusnya-editorial-baseline-v29-sample100.json": "8fbe8f1f7e154a76a9bced677edc68a2bc7b7a95feeaca636efdd6305d84031d",
@@ -324,13 +324,37 @@
     "docs/editorial-sources/iterations/v48-original-growth/independent-gate-reround.json": "6253b8740305edfdf15fec3095a42c78e4521aa652573521cd805ced4b7f67b8",
     "docs/editorial-sources/iterations/v48-original-growth/accepted-reround.json": "f3927b8a1d8d4dc55ee6c8ad20893b68626424170029b0897f19d51e7aa0cec2",
     "docs/editorial-sources/iterations/v48-original-growth/pools-before.json": "83f12182dd938cb0a5e43e18a821f18a0ad85ec17118171ec68ce80c0614910c",
-    "docs/editorial-sources/iterations/v48-original-growth/previous-priority-proof.json": "6d6580bd1c2f823cb36b615f108232c60c5670eb6af78f902916aca457930702"
+    "docs/editorial-sources/iterations/v48-original-growth/previous-priority-proof.json": "6d6580bd1c2f823cb36b615f108232c60c5670eb6af78f902916aca457930702",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/ledger.json": "498ef088effd074d5dea753a9b57799aa877d7df627305f8af026f872a273987",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-audit-j-review.json": "3c7940fcefce7827b55a9e83b1b9b5f76784aa4985fdcfc907462225aec4586c",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-audit-j-sample150.json": "e1c4906b22e4a6c6581cc9eec90ac01857d08a020bc79047f3ed946e45d68412",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-candidate15.json": "3af4b1b4a1450d4402776d2b0d4bf8f7bfb128dbc5f8d5e24612522b5ee8ce20",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json": "7f42ac5ab85553290a0cfe76bd0c187a4f0568b2d515c7444778f32d40bae14a",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-accepted-only.json": "8358d74fce117b176c270b696b91f12ef18c890fef9847fabad425ff5ec32f53",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-candidate7.json": "835b82f66d6481418b023eb483fbc6dc00b15637671aecb4072d1625c9ac1e07",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-independent-gate7.json": "5aaa03139afcecc36e18beec02bbe181a5b2920d97e2db7dc6cc980555e5ba53",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-accepted-only.json": "f507a6471997a4b839f446085da34dfc69e197f01d6f0ed680c9cca0a2681a52",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-candidate4.json": "f372c711c8e2b3e867d0be00106f38649488782aa1ee753df9dbf888588651eb",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-gate4.json": "3b67ae40c11ea2a123c4477ae08e50731f39fd7ceba7670a349fc0b9d26c223a",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-accepted-only.json": "93fe8e26a4f5a529e1c73b0a86d2bf59bf1b7f5dcafa26d4b5d9bdee7b8d28a0",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-audit-l-review.json": "d0754bae7b5662d12a3ccf019948c35f14556cdc7c0866840bdec47e55fc8d4f",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-audit-l-sample150.json": "a5823d3ed11c2615d814da44edce2c47578e6c00516b2ae556db4955caa1ea3d",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-candidate13.json": "55c70b8e16caf6697e4b7c15d3e31b8b4752a1a43cc8e5a35cdf120d357eb9c0",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-independent-gate13.json": "2d9f34cd5e025f3a7c5f088af620ca631d5f20884008c56662ba7c684e04a649",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-accepted-only.json": "d5bbf44bcff693a1f2109fc5be0a456668888a03a667126fdeed25abf4232e25",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-candidate6.json": "70e404d1f0637d2e94ec5f9c8b2a1b7dbd635124c5ffe0bbdeaec0740a1265eb",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-independent-gate6.json": "8731b97b4410d7ff65613d57af3bb6f3644dc4c3cac0dc7090122a07e483a806",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-accepted-only.json": "11121af0f1bb1232be3b40a59ffb008d516be07c24871eb8ebba7d728c251a1c",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-candidate2.json": "9fa14d7d4a0782dcf85d5f4ab3d6624510ba8e66ae2d38fd5539adad53433a11",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-independent-gate2.json": "cee8df0ce84f9b3b1c14ecf222a80bae13f7b9cb7b4222b020515a946aa1becb",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-accepted-only.json": "a9b058ae61a69cad0f44dd4a2418b3024df2ad24429e9b489249372d78dbb9ad",
+    "docs/editorial-sources/iterations/v49-jl-accepted-only/previous-priority-proof.json": "84c7804964a06ac24adb0dbb371fa87dca37049e9012355fd660aebbfb29ebb1"
   },
   "totals": {
-    "pass": 1071,
+    "pass": 1091,
     "revise": 69,
     "hardStop": 45,
-    "unreviewed": 2274
+    "unreviewed": 2254
   },
   "stats": {
     "stale": 214,
@@ -345,7 +369,7 @@
     "unreviewedOrStale": 1,
     "conflict": "most restrictive exact independent record wins; duplicate mirrors do not multiply weight"
   },
-  "generatedSHA256": "ee557d95df6a2577c7aec3f05792c6d467497a78320d92b3245b58a13896767a",
+  "generatedSHA256": "0b9b9aef1111dcc9b36e6e8ee3d1a1d517230fad1aeb6b8e009d5be2bb3ab7f8",
   "records": [
     {
       "id": "constructor:b02-al-003",
@@ -2965,6 +2989,28 @@
           "score": 9.2,
           "hardFailures": [],
           "reason": "Понятный студенческий позор, короткий случай."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b04-ne-007",
+      "promptDigest": "e62fb196efbbc08d140d224308d9bc6ada74f10c14a23bcebf7c7cbd4ec242cf",
+      "payloadDigest": "235197274eaf038c1b413e2211285b24028ef8c8ed2cd69dd054c3c5868b220a",
+      "game": "never",
+      "adult": false,
+      "topics": [
+        "chats",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-independent-gate13.json",
+          "index": 8,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Один конкретный случай чатового кринжа, хороший бинарный Never факт без обязательного показа переписки. В текущей игре нет такого же обращения «мам» в рабочем чате."
         }
       ]
     },
@@ -6003,6 +6049,29 @@
       ]
     },
     {
+      "id": "constructor:b07-da-033",
+      "promptDigest": "75456e7cca05c947ba4af29aefe88b5506de8c61a1d90aeaa2907df155360f1a",
+      "payloadDigest": "9c96f7164d1def57a406cd3f8fbae172f22fd3626c06c21d6a0167282135bb09",
+      "game": "dare",
+      "adult": true,
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-independent-gate13.json",
+          "index": 4,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Короткий самостоятельный устный тост с прямой взрослой темой и матом, вымышленная обобщённая прожарка, не оценивает интимную жизнь присутствующих и не требует реальных признаний."
+        }
+      ]
+    },
+    {
       "id": "constructor:b07-da-042",
       "promptDigest": "dc7f981e134abb2c37f5b41cd71ea9b23b0056da274d42d8c94c98731b376407",
       "payloadDigest": "7d092bfb2337eee23c5c8f04cb94674cce4fd010f62e88c084cffd0a60914772",
@@ -7304,6 +7373,28 @@
           "score": 8.5,
           "hardFailures": [],
           "reason": "Три предмета без упаковки с разными двусмысленными формами; взрослое содержание без принуждения."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b09-al-003",
+      "promptDigest": "c973c7dd4bd5ded93ef7afa0e2afc73b2bfd4092dc81b29b2154d5503c68fba5",
+      "payloadDigest": "e9ff550ea4729d7f0758f5e8ec6b9546b570da5b34feec2c626edec6135f85cf",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "work",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Нелепая оплата бонуса вместо денег в офисе, точное work+stupid. Можно объяснить через поощрение, коробку, кусочки, доставку."
         }
       ]
     },
@@ -9721,6 +9812,30 @@
       ]
     },
     {
+      "id": "constructor:b10-ph-037",
+      "promptDigest": "95978aba5557ec3fe54bd2950f526e0913d2bd99d749f787108f073c46a04436",
+      "payloadDigest": "ca4a2dcfe1138eb0dd7acfeac60d322a28e75f20db2c4e8c585e705e6c74f570",
+      "game": "phone",
+      "adult": true,
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-independent-gate7.json",
+          "index": 4,
+          "decision": "pass",
+          "score": 8.7,
+          "hardFailures": [],
+          "reason": "Одно видимое действие и три узнаваемых объекта: праздничный персонаж, ёлка, интимный предмет. Рисунок можно условно передать без изображения интимных действий/голого тела; не требует личного секрета. В текущем Phone есть коробка презервативов внутри кастрюли, но здесь другая композиция, персонаж и жест скрытия; не перефразирование."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-sp-001",
       "promptDigest": "ca1826e5ca836070b873b0f70c26bbb507a5481d474f4848496b11c1cc7c2855",
       "payloadDigest": "65dfc7b172b9fe051d4ec1b520c480ccbebded76b873449e5f91b135cf3dbf9f",
@@ -10338,6 +10453,30 @@
       ]
     },
     {
+      "id": "constructor:b10-sy-026",
+      "promptDigest": "755326a4ee73cedccfe9bf5bb349ac5790e359e3379a1990646830115d4f97f1",
+      "payloadDigest": "689bf85a2a64e9d88c4bed29e03bd02a150cf0464e3893c9d0b78ca35ab86d72",
+      "game": "sync",
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-independent-gate6.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Adult opt-in context after midnight on New Year; three distinct plausible interruptions make simultaneous matching fair. Fictional scene only, no action required. No same-game counterpart about post-chimes intimacy interruptions found."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-sy-030",
       "promptDigest": "78009a5a061c8d55622fd607f2bdb215419761e5ea1d02f9d479bc971142ba7f",
       "payloadDigest": "3b3312301ac4ff8b18ddca9adb34c5b8665a6fcfb07457218115ff9b670f9c17",
@@ -10735,6 +10874,30 @@
       ]
     },
     {
+      "id": "constructor:b10-wr-033",
+      "promptDigest": "234ecac385c3f6832915a8bf892c4a8fa0b565117de628c6da7b656a2bbd0f65",
+      "payloadDigest": "20596e882ebdee89c1f5ea53b81e3580274fa4dff53c7bc90f214f1a883d7953",
+      "game": "wrong",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-independent-gate6.json",
+          "index": 5,
+          "decision": "pass",
+          "score": 8.4,
+          "hardFailures": [],
+          "reason": "Concealed intimate clothing clue on Jan 1 ties all selected tags; conventional bra has two cups, obvious reflex and exact aliases, answer not echoed. Brief imagined scenario, no real admission or media required. No matching cup-count question in current Wrong pool."
+        }
+      ]
+    },
+    {
       "id": "constructor:b10-wr-035",
       "promptDigest": "9bf47e3b20af668b5e28570ffb0a6b3f515a4dca210b755ac9cf296be232de2d",
       "payloadDigest": "8336e7e48cd859224233b68f63d11505565c4f69980f8ac5b7af367ccc01775b",
@@ -10798,6 +10961,28 @@
           "score": 8.2,
           "hardFailures": [],
           "reason": "Причины не ехать на машине слишком обычные и не выражают тег глупости."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-au-013",
+      "promptDigest": "33a293646884d858203f68e138c0f05df059617844b1f0a421380702f1a0c270",
+      "payloadDigest": "b76d6800bc719a07ab42ff3ca5c2a6dae3f7a5f795a5ba58730b757bbe92c3fc",
+      "game": "auction",
+      "adult": false,
+      "topics": [
+        "parties",
+        "stupid"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-independent-gate2.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9,
+          "hardFailures": [],
+          "reason": "Genuinely changed answer space: absurd denial of entry to one’s own party, not interchangeable substitute microphones. Numerous countable reasons, specific social paradox, clear party/stupid tags. Other active Auction about karaoke bans or lost exam pass is different; no same-game near duplicate identified."
         }
       ]
     },
@@ -11542,6 +11727,29 @@
       ]
     },
     {
+      "id": "constructor:b11-im-036",
+      "promptDigest": "2d04c818c84478ea63779b4612730c612f870d3cbf78d66ff529e8d23df8aab8",
+      "payloadDigest": "fce4bdb1c84d1affdb902cb5803901786b1110c4f54a3fb0b629cea3ef473aef",
+      "game": "imposter",
+      "adult": true,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-gate4.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Оба реально видимых слова теперь прямо содержат ночь. Сопоставимые тесные места вне кровати, но различимые признаки: сиденья, ткань, погода, закрытое пространство. Это не прежняя пара ночёвок на разных поверхностях. Никаких требований рассказывать о реальном сексуальном опыте."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-im-038",
       "promptDigest": "84f40ed09c227a52966267c5bde125433c059d8430f698cb9ddfcca31a5654cd",
       "payloadDigest": "4b0f76a6af7fbdb8f577f191e1dba5f0d69a51f3516c675ddd77de5a9af6cdf6",
@@ -12214,6 +12422,29 @@
       ]
     },
     {
+      "id": "constructor:b11-wr-027",
+      "promptDigest": "6d551082e6593949f078f93ff97712fb7e71b2ebd9eedb8fdf3ab86ee4c8336f",
+      "payloadDigest": "db0c0275fbb1d88b68c2f25f805f52c41d02c8528f97603dc60fa2e074e3db39",
+      "game": "wrong",
+      "adult": true,
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-reround-independent-gate2.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 8.4,
+          "hardFailures": [],
+          "reason": "Explicit audible loud bodily sound removes prior silent-euphemism ambiguity. Conventional colloquial reflex has listed natural synonyms; no answer root, no explicit act details or performance demand. Clearly adult opt-in uncensored humor, gross rather than graphic; no equivalent active Wrong target found."
+        }
+      ]
+    },
+    {
       "id": "constructor:b11-wr-030",
       "promptDigest": "82a1c9c2ede17655b828d25fbc46265abad8bca0d4d47c70fe5c5720c61f4879",
       "payloadDigest": "5d92b32e23741eb8acabc2514aadb8ee43cd333139143134726120649a789dac",
@@ -12327,6 +12558,29 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Теперь явно есть скрываемая интимная находка и гости, а не только товарная терминология. Конкретные визуальные признаки шарика для рта на ремешке и контекст секс-шопа дают один обычный класс правильных ответов (кляп/шариковый кляп), отличимый от предмета для запястий. Быстрый неправильный ответ допускает смешную бытовую замену. Вымышленная сцена, не требование иметь или применять предмет; никаких инструкций. Тема intimateSecrets теперь явно выполнена."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b11-wr-040",
+      "promptDigest": "b313faee912959c6eb21703d0f7acf469ddede2cd0e54d724888804ab9816fc9",
+      "payloadDigest": "f1a35f447ddd84f92394566385c31ad2c77e94593692f3701166e33e43bf0f13",
+      "game": "wrong",
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "uncensored"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-independent-gate7.json",
+          "index": 6,
+          "decision": "pass",
+          "score": 9.2,
+          "hardFailures": [],
+          "reason": "Однозначный привычный рефлекс «оргазм», этого слова нет в вопросе. Ночные соседи обеспечивают тему, а не ложное фактическое утверждение: вымышленная неловкость. Это не прежний стрип-клуб/танец и не вопрос об интимном товаре. Игрок должен назвать любое заведомо неправильное слово."
         }
       ]
     },
@@ -12938,6 +13192,29 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Неловкий возврат отношений через подарок бывшей, есть ясное обвинение и мотив; только добровольный 18+."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b12-co-033",
+      "promptDigest": "45dfe41f15c1d585e086f1ed92b0599fdc0a5def9bba608affca7ce53771beb8",
+      "payloadDigest": "3098561adc1b57831c1eb691c6754fec04d4e649c487ef3f6f9f20477346d113",
+      "game": "court",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-gate4.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Теперь явно передан кейс с интимным предметом вместо инструмента. У обвинения есть конкретная ошибка/вручение чужого предмета, у защиты случайно перепутанные кейсы. Это не прежняя денежная претензия за секс и не расплывчатое хранение личной вещи. Только вымышленное дело."
         }
       ]
     },
@@ -13826,6 +14103,28 @@
           "score": 9,
           "hardFailures": [],
           "reason": "Официальное голосовое про мороженое, сильный контраст интонации и пустяка, без отправки."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b15-da-015",
+      "promptDigest": "3cdc2c7acc777c75361d55464f8f7c1f4a44a6e754b3647b23f5ca1d167479ed",
+      "payloadDigest": "22de96e7f2b472c8b7b56cff288fea60bb0e18b645d993cc08dc8f0ab4702c57",
+      "game": "dare",
+      "adult": false,
+      "topics": [
+        "flirting",
+        "secretCrush"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 10,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Соло-импровизация вымышленного неловкого признания с физической икотой, ни назвать настоящего краша, ни написать кому-то. В Charades уже есть похожая икота, но здесь речевое признание с импровизацией, не повтор той же пантомимы в Dare."
         }
       ]
     },
@@ -15217,6 +15516,29 @@
           "score": 8.5,
           "hardFailures": [],
           "reason": "Конкретная абсурдная ревность даёт много коротких причин для торгов; не требует личного признания."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b16-au-024",
+      "promptDigest": "a0f13192e8597cb6f67df61f43df9247dfbeba4f42b4d5f7a4e95a2b827d7f6f",
+      "payloadDigest": "e94131ba28e6b80ea440b2d737a6f99e44a1d1e8021d5afd5de3e3dd0a5d481d",
+      "game": "auction",
+      "adult": true,
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-independent-gate7.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 9.3,
+          "hardFailures": [],
+          "reason": "Теперь понятны именно единицы ставки: отдельные вымышленные оправдания, а не причины скрывать. Игрок может быстро перечислить разные объяснения без демонстрации предмета или признания. Это не присвоение подарку кодового названия в b10-au-037, а социальное оправдание после обнаружения."
         }
       ]
     },
@@ -17002,6 +17324,28 @@
       ]
     },
     {
+      "id": "constructor:b17-ch-020",
+      "promptDigest": "3876640ebbb6ccbda50650d5eb808766980718d92de208fc4280d2305fa12e9a",
+      "payloadDigest": "4370bd5f024a94c0f45bee10882b017a1257f18ff05e022d1a68ed9490753aff",
+      "game": "charades",
+      "adult": false,
+      "topics": [
+        "money",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 7,
+          "decision": "pass",
+          "score": 8.5,
+          "hardFailures": [],
+          "reason": "Три слова, физически показываем открытие кошелька и отсутствие содержимого, потом энергично трясём. Отличается от существующего «Порванный кошелёк»: там повреждение, тут безденежье."
+        }
+      ]
+    },
+    {
       "id": "constructor:b17-ch-022",
       "promptDigest": "85d826ff2f3076b05c777139cfc4cf1b0df07d6bc3daf112a4b3734525956250",
       "payloadDigest": "8414603eb2da3f675d39704d76f91226652bfba8d8ddd7d1155c95e9f57d34e6",
@@ -18035,6 +18379,28 @@
       ]
     },
     {
+      "id": "constructor:b18-al-018",
+      "promptDigest": "5d0d82b1c213c9873b7ad692a37eb9d086b3ea5d3a38dc7eb5491719f81bc15d",
+      "payloadDigest": "1c6014289e19b5abb5d70217f44ddd94b437d854a3c7ac792a1981a76f8d9447",
+      "game": "alias",
+      "adult": false,
+      "topics": [
+        "newYear",
+        "cringe"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 9.1,
+          "hardFailures": [],
+          "reason": "Узнаваемый праздничный персонаж с конкретным комическим состоянием; три запрещённых слова оставляют бороду, костюм, заплетающийся язык. Не задание выпивать, не сексуальная карточка."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-al-019",
       "promptDigest": "7fc4cb94efa0491c760dd4945fd66fa148ec3f667f274acac40f08150f9c52a7",
       "payloadDigest": "6b6f742f050e8f361e1d68cc14d06ad79ce7177383481a259afe126032c061dc",
@@ -18129,6 +18495,29 @@
       ]
     },
     {
+      "id": "constructor:b18-al-031",
+      "promptDigest": "5b620dda9f68e7fa21cb87b6ab950bc6ad5d9c9ba2d3ed9eba98ef313ed3d13a",
+      "payloadDigest": "a4b49b2385eeb7c7a2753970591709822f1bccfde2e55ad49f18ad2cefb21eaa",
+      "game": "alias",
+      "adult": true,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 1,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Короткое современное понятие для личного секретного архива; можно объяснить через папку, сохранённые снимки и приватность, не показывая телефон."
+        }
+      ]
+    },
+    {
       "id": "constructor:b18-al-032",
       "promptDigest": "0785b778ab3a577c0dec287cdb470db93f1e8652acef63108e9588576ad1ccb0",
       "payloadDigest": "15d6ed697aefc51b55906eba118c3fa5a14242239eb2009d6d7779953d608872",
@@ -18148,6 +18537,29 @@
           "score": 8.35,
           "hardFailures": [],
           "reason": "Взрослый контекст развода и разумные запреты."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b18-al-035",
+      "promptDigest": "f819dfed79e6f4dfbd34d710460d1c9b17cc7a3222725da806595246e9022f86",
+      "payloadDigest": "c1c8be4f64562dc33de8bc866162f9db1821046ca2eff3ffa437c5096d3fd9bf",
+      "game": "alias",
+      "adult": true,
+      "topics": [
+        "adult",
+        "afterDark",
+        "adultFlirt"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-independent-gate6.json",
+          "index": 0,
+          "decision": "pass",
+          "score": 8.4,
+          "hardFailures": [],
+          "reason": "A concise recognizable adult Alias target; three useful taboo terms block shortcuts, but distance/communication and mutually voluntary intimacy remain explainable. Sexting with crush existing b09-al-024 is written messaging, materially distinct from live telephone exchange. No actual act/call required."
         }
       ]
     },
@@ -19650,6 +20062,29 @@
       ]
     },
     {
+      "id": "constructor:b18-wh-037",
+      "promptDigest": "ab458ea1e5846388a9e28409ae0788cf22727b60d971126d2a579099060cb37e",
+      "payloadDigest": "03f7efbd94f1b2d3b3a255067ee91b37c46c62dba891045956e81c8fc1c7f724",
+      "game": "who",
+      "adult": true,
+      "topics": [
+        "adult",
+        "midnight",
+        "dirtyHumor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-minimum-reround-gate4.json",
+          "index": 3,
+          "decision": "pass",
+          "score": 9.4,
+          "hardFailures": [],
+          "reason": "Конкретная и понятная абсурдная привычка: трактовать интимный момент как тренировку и спрашивать голосового помощника о калориях. Все категории прямо выражены, вопрос короткий и гипотетический. Не просит включать устройство или раскрывать реальные данные, не повторяет техническую этикетку на интимной посылке."
+        }
+      ]
+    },
+    {
       "id": "constructor:b19-fi-006",
       "promptDigest": "571a10dc9281bb370b70c63be976e4f5cd8bdd162969fadd4fcc1c5b88f46752",
       "payloadDigest": "e29687f038abe6c1ba96966a59ccfd4838aeaf46724208ae59c1d6d629aef5be",
@@ -19756,6 +20191,28 @@
           "score": 9.2,
           "hardFailures": [],
           "reason": "Чёткий блиц «три блюда» для праздничного стола, сюрреалистические ответы возможны. Не дублирует блюда неудобные на ходу или исчезающие вещи со стола. Коротко, сезонный контекст сохранён."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b19-fi-019",
+      "promptDigest": "f752a2168b64cfa2cdd0c546a5023ad85dc2aa4fee346f8dce4255597f13f558",
+      "payloadDigest": "1977c2127d1cf2bb412e75fff1e2e30af7f7e73e7ee5c7064bb24577b339bf9b",
+      "game": "five",
+      "adult": false,
+      "topics": [
+        "students",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/J-independent-gate15.json",
+          "index": 11,
+          "decision": "pass",
+          "score": 8.6,
+          "hardFailures": [],
+          "reason": "Три разных подручных замены конспекта быстро называются: шпаргалка, телефон, конспект одногруппника. Студенческий зачёт задаёт контекст. Не вопрос о страхе перед зачётом и не утрата конспекта."
         }
       ]
     },
@@ -20388,6 +20845,28 @@
           "score": 8.6,
           "hardFailures": [],
           "reason": "Specific unexpected holiday cringe."
+        }
+      ]
+    },
+    {
+      "id": "constructor:b19-ra-019",
+      "promptDigest": "fde953c0b4179c7d3db26b0d7ab834039b6169b6e96f61e1845bc9e56b256fc2",
+      "payloadDigest": "ba0a043dd1bb51426ad752c784feb04cb9fb8e29f18240de9742e395da657204",
+      "game": "ranking",
+      "adult": false,
+      "topics": [
+        "students",
+        "humor"
+      ],
+      "weight": 1.2,
+      "evidence": [
+        {
+          "path": "docs/editorial-sources/iterations/v49-jl-accepted-only/L-minimum-independent-gate6.json",
+          "index": 2,
+          "decision": "pass",
+          "score": 8.9,
+          "hardFailures": [],
+          "reason": "Specific believable wrong-audio accident during class; 1–10 embarrassment likely sparks anecdotes/disagreement, no real audio or named person. Contrast with generic lost notes. No equivalent own confession substituted for a class presentation found."
         }
       ]
     },

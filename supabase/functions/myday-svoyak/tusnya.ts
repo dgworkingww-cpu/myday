@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=scale49";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality50";
 export const TUSNYA_NEWS = {
- version: "Запас для новых игр · 49",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/fb33114afec7037d8a632c09c349bf3da2d805b8/frontend-next/public/tusnya/news/scale-v49.jpg",
- caption: "🔥 ТУСНЯ 49 — ЗАПАС ДЛЯ НОВЫХ ИГР\n\n• Серверный пакет общих комнат уменьшен с 4,94 до 3,16 МБ, примерно на 36%. Это даёт запас для новых вопросов и функций.\n• Содержимое всех 18 исторических наборов сохранено в точности. Прежние игровые комнаты и правила не изменились.\n• Проверены новые и старые клиенты, включая игры с нескольких телефонов. Вопросы в этой версии не добавлялись и не удалялись.\n\nПродолжаем развивать ТУСНЮ!"
+ version: "Более живые вопросы · 50",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/a658d1bc1c51796ecb4c0e2ef0d49ce514b4b9de/frontend-next/public/tusnya/news/quality-v50.jpg",
+ caption: "🔥 ТУСНЯ 50 — БОЛЕЕ ЖИВЫЕ ВОПРОСЫ\n\n• 29 карточек переработаны в разных играх: больше узнаваемых ситуаций, короче формулировки и яснее условия.\n• В Свояке исправлена неоднозначность визуального ребуса, в мем-баттле вопрос теперь соответствует фотографии.\n• В «Две правды, одна ложь» чётко сформулировано, что нужно сказать две правдивые вещи и одну выдуманную.\n• Старые онлайн-комнаты совместимы. Проверены все строгие тематические настройки без ухудшений.\n\nДаёшь ещё больше весёлых игр!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

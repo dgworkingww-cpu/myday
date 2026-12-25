@@ -1,0 +1,609 @@
+{
+  "candidateSHA256": "70e404d1f0637d2e94ec5f9c8b2a1b7dbd635124c5ffe0bbdeaec0740a1265eb",
+  "baselineInventorySHA256": "8231d1b8b220c9afa87b7abf54cd193641b9878c9168b2e2f938f1116135780b",
+  "auditSHA256": "d0754bae7b5662d12a3ccf019948c35f14556cdc7c0866840bdec47e55fc8d4f",
+  "reviewer": "independent-editor-L-minimum",
+  "criteria": "all ten applicable >=8; no hard stop; no quota",
+  "rows": [
+    {
+      "id": "constructor:b18-al-035",
+      "sampleIndex": 4,
+      "beforePromptDigest": "0819e964ed1a344e9c32411fe88f0f37699eaa571e71b74b2fd04edf6ac31e06",
+      "afterPromptDigest": "f819dfed79e6f4dfbd34d710460d1c9b17cc7a3222725da806595246e9022f86",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.4,
+      "hardFailures": [],
+      "reason": "A concise recognizable adult Alias target; three useful taboo terms block shortcuts, but distance/communication and mutually voluntary intimacy remain explainable. Sexting with crush existing b09-al-024 is written messaging, materially distinct from live telephone exchange. No actual act/call required.",
+      "exactCandidate": {
+        "sampleIndex": 4,
+        "id": "constructor:b18-al-035",
+        "scope": "constructor",
+        "game": "alias",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Свидание в темноте",
+        "beforePayload": {
+          "id": "b18-al-035",
+          "game": "alias",
+          "prompt": "Свидание в темноте",
+          "topics": [
+            "adult",
+            "afterDark",
+            "adultFlirt"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5,
+          "forbidden": [
+            "ночь",
+            "романтика",
+            "встреча"
+          ]
+        },
+        "beforePromptDigest": "0819e964ed1a344e9c32411fe88f0f37699eaa571e71b74b2fd04edf6ac31e06",
+        "afterPrompt": "Секс по телефону",
+        "afterPayload": {
+          "id": "b18-al-035",
+          "game": "alias",
+          "prompt": "Секс по телефону",
+          "topics": [
+            "adult",
+            "afterDark",
+            "adultFlirt"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5,
+          "forbidden": [
+            "звонок",
+            "голос",
+            "возбуждение"
+          ]
+        },
+        "afterPromptDigest": "f819dfed79e6f4dfbd34d710460d1c9b17cc7a3222725da806595246e9022f86",
+        "authorReason": "Recognizable adult verbal flirt with remote live interaction; distinctive from existing voice message and sexting. No real call.",
+        "previousHardStops": [
+          "category"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    },
+    {
+      "id": "constructor:b11-au-013",
+      "sampleIndex": 11,
+      "beforePromptDigest": "f767bc42bf79512b62234b106da86ed3aec717a2cac54dbc0019889692c4c0c4",
+      "afterPromptDigest": "4dea260355287a5443e6d1a486abf70c1dabca1dcecee0e52886c83b52096c24",
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 6
+      },
+      "mean10": 8.0,
+      "hardFailures": [
+        "semantic-duplicate"
+      ],
+      "reason": "The list mechanic and primary answer set repeat existing active constructor:b16-au-001 «Предметы, которыми в детстве заменяли микрофон». Changing childhood to karaoke party does not change spoon/remote/bottle answers. Seek a genuinely different silly party list rather than restore minimum with a near-copy.",
+      "exactCandidate": {
+        "sampleIndex": 11,
+        "id": "constructor:b11-au-013",
+        "scope": "constructor",
+        "game": "auction",
+        "topics": [
+          "parties",
+          "stupid"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Сколько способов встретить гостей без обычного «привет» придумаешь?",
+        "beforePayload": {
+          "id": "b11-au-013",
+          "game": "auction",
+          "prompt": "Сколько способов встретить гостей без обычного «привет» придумаешь?",
+          "topics": [
+            "parties",
+            "stupid"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "f767bc42bf79512b62234b106da86ed3aec717a2cac54dbc0019889692c4c0c4",
+        "afterPrompt": "Самые идиотские предметы вместо микрофона для караоке на тусовке",
+        "afterPayload": {
+          "id": "b11-au-013",
+          "game": "auction",
+          "prompt": "Самые идиотские предметы вместо микрофона для караоке на тусовке",
+          "topics": [
+            "parties",
+            "stupid"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "4dea260355287a5443e6d1a486abf70c1dabca1dcecee0e52886c83b52096c24",
+        "authorReason": "Open concrete auction: ложка, тапок, половник, фен, пульт, банан, бутылка, расчёска. All easy to judge, physical party context, no forced count.",
+        "previousHardStops": [
+          "category"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    },
+    {
+      "id": "constructor:b19-ra-019",
+      "sampleIndex": 92,
+      "beforePromptDigest": "8cd3bcfa04355f2642f8a144465be8a62a4e69c89a2b95836b006a345adb9471",
+      "afterPromptDigest": "fde953c0b4179c7d3db26b0d7ab834039b6169b6e96f61e1845bc9e56b256fc2",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.9,
+      "hardFailures": [],
+      "reason": "Specific believable wrong-audio accident during class; 1–10 embarrassment likely sparks anecdotes/disagreement, no real audio or named person. Contrast with generic lost notes. No equivalent own confession substituted for a class presentation found.",
+      "exactCandidate": {
+        "sampleIndex": 92,
+        "id": "constructor:b19-ra-019",
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "students",
+          "humor"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Насколько страшно признаться, что потерял конспект перед экзаменом?",
+        "beforePayload": {
+          "id": "b19-ra-019",
+          "game": "ranking",
+          "prompt": "Насколько страшно признаться, что потерял конспект перед экзаменом?",
+          "topics": [
+            "students",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "beforePromptDigest": "8cd3bcfa04355f2642f8a144465be8a62a4e69c89a2b95836b006a345adb9471",
+        "afterPrompt": "Насколько неловко, если на паре включил вместо доклада голосовуху «Да я туда вообще не ходил»?",
+        "afterPayload": {
+          "id": "b19-ra-019",
+          "game": "ranking",
+          "prompt": "Насколько неловко, если на паре включил вместо доклада голосовуху «Да я туда вообще не ходил»?",
+          "topics": [
+            "students",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "afterPromptDigest": "fde953c0b4179c7d3db26b0d7ab834039b6169b6e96f61e1845bc9e56b256fc2",
+        "authorReason": "Student seminar, unexpected confession in own hypothetical audio. Rating embarrassment gives meaningful 1–10 disagreements.",
+        "previousHardStops": [
+          "category"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    },
+    {
+      "id": "constructor:b10-sy-026",
+      "sampleIndex": 120,
+      "beforePromptDigest": "7c016bfd9d5985a01c723cc5d1ce724793229d3c7127333e1b1f86e786a27de6",
+      "afterPromptDigest": "755326a4ee73cedccfe9bf5bb349ac5790e359e3379a1990646830115d4f97f1",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 8,
+        "replay": 9
+      },
+      "mean10": 8.9,
+      "hardFailures": [],
+      "reason": "Adult opt-in context after midnight on New Year; three distinct plausible interruptions make simultaneous matching fair. Fictional scene only, no action required. No same-game counterpart about post-chimes intimacy interruptions found.",
+      "exactCandidate": {
+        "sampleIndex": 120,
+        "id": "constructor:b10-sy-026",
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Что смешнее забыть ночью в праздничном такси?",
+        "beforePayload": {
+          "id": "b10-sy-026",
+          "game": "sync",
+          "prompt": "Что смешнее забыть ночью в праздничном такси?",
+          "topics": [
+            "adult",
+            "midnight",
+            "afterDark",
+            "newYear"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "choices": [
+            "Галстук",
+            "Один чулок",
+            "Мишуру"
+          ]
+        },
+        "beforePromptDigest": "7c016bfd9d5985a01c723cc5d1ce724793229d3c7127333e1b1f86e786a27de6",
+        "afterPrompt": "После курантов уже в постели. Что быстрее всего убьёт настрой на секс?",
+        "afterPayload": {
+          "id": "b10-sy-026",
+          "game": "sync",
+          "prompt": "После курантов уже в постели. Что быстрее всего убьёт настрой на секс?",
+          "topics": [
+            "adult",
+            "midnight",
+            "afterDark",
+            "newYear"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "choices": [
+            "Мама звонит",
+            "Хлопушка под кроватью",
+            "Партнёр включает запись курантов"
+          ]
+        },
+        "afterPromptDigest": "755326a4ee73cedccfe9bf5bb349ac5790e359e3379a1990646830115d4f97f1",
+        "authorReason": "Explicit adult intimacy, after midnight, New Year. Three simultaneous choice options plausible and visually memorable; no recording or real activity required.",
+        "previousHardStops": [
+          "category"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    },
+    {
+      "id": "constructor:b11-wr-027",
+      "sampleIndex": 141,
+      "beforePromptDigest": "adbc7046c63a0a2a7a0d0ce96d1b1301dbfc1f97108fddc7c4ac52ebb6d725cc",
+      "afterPromptDigest": "138252cf178ae582ae171935a8ffc90b827610f1aa97d523a27bea464cbdebec",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 7,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 8,
+        "replay": 7
+      },
+      "mean10": 7.8,
+      "hardFailures": [
+        "ambiguous-canonical-clue"
+      ],
+      "reason": "The euphemism «испортил воздух» describes passing gas, which can be silent; the question asks what the sound is called without establishing that a sound occurred. Canonical listed forms refer to act/sound interchangeably, a needless adjudication doubt. Adult context and no answer echo improve baseline, but require one short explicit audible clue, e.g. rework to audible involuntary event in a non-graphic fictional situation; do not approve current exact text.",
+      "exactCandidate": {
+        "sampleIndex": 141,
+        "id": "constructor:b11-wr-027",
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Как называют женскую одежду, утягивающую талию: корсет или каска?",
+        "beforePayload": {
+          "id": "b11-wr-027",
+          "game": "wrong",
+          "prompt": "Как называют женскую одежду, утягивающую талию: корсет или каска?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Корсет"
+        },
+        "beforePromptDigest": "adbc7046c63a0a2a7a0d0ce96d1b1301dbfc1f97108fddc7c4ac52ebb6d725cc",
+        "afterPrompt": "Как называется звук, если партнёр во время секса неожиданно испортил воздух?",
+        "afterPayload": {
+          "id": "b11-wr-027",
+          "game": "wrong",
+          "prompt": "Как называется звук, если партнёр во время секса неожиданно испортил воздух?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Пук, пердёж, пердеж, пуканье"
+        },
+        "afterPromptDigest": "138252cf178ae582ae171935a8ffc90b827610f1aa97d523a27bea464cbdebec",
+        "authorReason": "Obvious conventional social clue but no answer root, explicit adult context; taboo embarrassment, easy aloud, challenge is inventing wrong answer. No physical activity.",
+        "previousHardStops": [
+          "answer-leak"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    },
+    {
+      "id": "constructor:b10-wr-033",
+      "sampleIndex": 143,
+      "beforePromptDigest": "c00aeda46529ee891961feed3f3cd35d3de2859f33f427d96edaf4bfd06d4bb9",
+      "afterPromptDigest": "234ecac385c3f6832915a8bf892c4a8fa0b565117de628c6da7b656a2bbd0f65",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.4,
+      "hardFailures": [],
+      "reason": "Concealed intimate clothing clue on Jan 1 ties all selected tags; conventional bra has two cups, obvious reflex and exact aliases, answer not echoed. Brief imagined scenario, no real admission or media required. No matching cup-count question in current Wrong pool.",
+      "exactCandidate": {
+        "sampleIndex": 143,
+        "id": "constructor:b10-wr-033",
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Как называются высокие чулочные изделия до бедра, которые можно надеть под взрослый костюм Снегурочки?",
+        "beforePayload": {
+          "id": "b10-wr-033",
+          "game": "wrong",
+          "prompt": "Как называются высокие чулочные изделия до бедра, которые можно надеть под взрослый костюм Снегурочки?",
+          "topics": [
+            "adult",
+            "bawdy",
+            "intimateSecrets",
+            "newYear"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Чулки"
+        },
+        "beforePromptDigest": "c00aeda46529ee891961feed3f3cd35d3de2859f33f427d96edaf4bfd06d4bb9",
+        "afterPrompt": "1 января скрываешь, чей лифчик под твоей ёлкой. Сколько у него чашечек?",
+        "afterPayload": {
+          "id": "b10-wr-033",
+          "game": "wrong",
+          "prompt": "1 января скрываешь, чей лифчик под твоей ёлкой. Сколько у него чашечек?",
+          "topics": [
+            "adult",
+            "bawdy",
+            "intimateSecrets",
+            "newYear"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Две, 2"
+        },
+        "afterPromptDigest": "234ecac385c3f6832915a8bf892c4a8fa0b565117de628c6da7b656a2bbd0f65",
+        "authorReason": "Bawdy clothing discovery and intimate secret explicitly concealed, actual New Year setting; single common reflex, no unrelated obscure facts.",
+        "previousHardStops": [
+          "readability"
+        ],
+        "source": {
+          "role": "original fictional social situation; no current meme, media or external factual claim",
+          "mediaRights": "none required"
+        },
+        "status": "prospective author only, independent gate pending"
+      }
+    }
+  ],
+  "remainingUnresolved": [
+    {
+      "sampleIndex": 20,
+      "id": "constructor:b03-ch-012",
+      "reason": "No clear mime can independently communicate adult crush and awkward confession without abstract labels or invisible relationship."
+    },
+    {
+      "sampleIndex": 146,
+      "id": "constructor:b03-ch-015",
+      "reason": "No clear short mime independently communicates a bad date and ex status; relationship not visually identifiable. No filler."
+    }
+  ],
+  "counts": {
+    "pass": 4,
+    "hold": 2
+  }
+}

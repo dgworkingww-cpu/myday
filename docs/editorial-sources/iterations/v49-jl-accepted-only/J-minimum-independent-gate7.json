@@ -1,0 +1,788 @@
+{
+  "candidateSha256": "835b82f66d6481418b023eb483fbc6dc00b15637671aecb4072d1625c9ac1e07",
+  "baselineInventorySha256": "ee0a9c73f398f79adddffeed89f67bd23d7dc7de8e60080312e0ab701931fb34",
+  "baselineRows": 6295,
+  "activeRows": 6282,
+  "criteria": "10 equal axes, each applicable >=8, mean>=8, any hard failure holds; subjective independent editorial ratings not evidence of human player reactions",
+  "summary": {
+    "reviewed": 7,
+    "pass": 3,
+    "held": 4
+  },
+  "rows": [
+    {
+      "sampleIndex": 10,
+      "id": "constructor:b16-au-024",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сколько обычных бытовых вещей можно представить в рекламе как «секрет романтического успеха»?",
+      "beforePayload": {
+        "id": "b16-au-024",
+        "game": "auction",
+        "prompt": "Сколько обычных бытовых вещей можно представить в рекламе как «секрет романтического успеха»?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "902533db84c7bdaab1c0ae2ca806c750eb6c7d9cde0923f382aa38827f2e6050",
+      "afterPrompt": "Отмазки, если друг случайно нашёл твою секс-игрушку",
+      "afterPayload": {
+        "id": "b16-au-024",
+        "game": "auction",
+        "prompt": "Отмазки, если друг случайно нашёл твою секс-игрушку",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "a0f13192e8597cb6f67df61f43df9247dfbeba4f42b4d5f7a4e95a2b827d7f6f",
+      "authorReason": "Auction requires countable excuses, not motives. Distinct from holiday code names: medical device, massager, gift, prop, prank, return package; voluntary fiction, not show anything.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Теперь понятны именно единицы ставки: отдельные вымышленные оправдания, а не причины скрывать. Игрок может быстро перечислить разные объяснения без демонстрации предмета или признания. Это не присвоение подарку кодового названия в b10-au-037, а социальное оправдание после обнаружения.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "auction",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 33,
+      "id": "constructor:b12-co-033",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+      "beforePayload": {
+        "id": "b12-co-033",
+        "game": "court",
+        "prompt": "Подсудимый превратил магазин белья в выставку с табличкой «осторожно, предмет хрупкий».",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "3324ce31443670e2c42c6e7dc182c02a5dd090788b14a6550184295f6319aa84",
+      "afterPrompt": "Подсудимый спрятал секс-игрушку в коробке от дрели, а друг одолжил дрель.",
+      "afterPayload": {
+        "id": "b12-co-033",
+        "game": "court",
+        "prompt": "Подсудимый спрятал секс-игрушку в коробке от дрели, а друг одолжил дрель.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "c46689fbd65d2381a58580b7f999c1db9dadeee15ab7064aaa150a4c50e772ea",
+      "authorReason": "Actual two-sided fictional case: misleading box versus borrowing and opening private property. Intimate secret and dirty humor, no real participant accused.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 7,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 7,
+        "replayDesire": 8
+      },
+      "mean": 8.2,
+      "minApplicable": 7,
+      "hardFailures": [
+        "unclear-court-charge"
+      ],
+      "independentReason": "Друг одолжил дрель, а не коробку: не сказано, что он открыл кейс и получил вместо инструмента секс-игрушку. Сейчас спор можно трактовать просто как хранение личного предмета; недостаёт явного курьёза, чтобы обвинение и защита получили один понятный факт. Сформулировать, что подсудимый по ошибке отдал другу кейс с игрушкой вместо дрели, без реального предмета.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 61,
+      "id": "constructor:b10-id-036",
+      "scope": "constructor",
+      "game": "identity",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кавалер на новогоднем балу",
+      "beforePayload": {
+        "id": "b10-id-036",
+        "game": "identity",
+        "prompt": "Кавалер на новогоднем балу",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate",
+          "newYear"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "1750f733fb197e5c41e90dd3298b02b7d906c9a0451bd9c6d2346b97133b5026",
+      "afterPrompt": "Голый Дед Мороз на свидании",
+      "afterPayload": {
+        "id": "b10-id-036",
+        "game": "identity",
+        "prompt": "Голый Дед Мороз на свидании",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate",
+          "newYear"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "f499804892c24f4abf1c57511a4d91efb33e1f6417bb14917ae9ea9c43d75603",
+      "authorReason": "Identity guessable via costume/holiday, date, missing clothing; clearly fictional ridiculous bad-date character and not neutral ballroom role.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/about-alias/rules/",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 7,
+        "replayDesire": 6
+      },
+      "mean": 7.6,
+      "minApplicable": 6,
+      "hardFailures": [
+        "unfair-identity-composite"
+      ],
+      "independentReason": "Видимый абсурд хорош для рисунка, но Identity — секретная идентичность, которую угадывают вопросами. Здесь одновременно нужно случайно определить персонажа, отсутствие одежды и свидание. «Голый Дед Мороз» угадывается проще, но сам по себе не даёт badDate/adultFlirt; текущая комбинация неестественная роль. Не сохранять формальную категорию ценой угадываемости.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "identity",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate",
+          "newYear"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 68,
+      "id": "constructor:b11-im-036",
+      "scope": "constructor",
+      "game": "imposter",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Ночная романтика",
+      "beforePayload": {
+        "id": "b11-im-036",
+        "game": "imposter",
+        "prompt": "Ночная романтика",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Халат",
+          "Кимоно"
+        ]
+      },
+      "beforePromptDigest": "a60ca9a7806e1b3169305cc27059319a48018c0c8c4d86f66a73be3f5d7344a5",
+      "afterPrompt": "Секс после полуночи",
+      "afterPayload": {
+        "id": "b11-im-036",
+        "game": "imposter",
+        "prompt": "Секс после полуночи",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Секс на диване",
+          "Секс на полу"
+        ]
+      },
+      "afterPromptDigest": "738f5bce7b8cf8583da49e98dbe1cc520e48d7b9b859a69021d7b6caddb96eac",
+      "authorReason": "Same intimate activity, different surface; clues can overlap (room, no bed, comfort, trouble with furniture) without making same object. After-dark prompt, adult no private disclosure.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 6,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.0,
+      "minApplicable": 6,
+      "hardFailures": [
+        "theme-mismatch",
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В игре показываются именно секретные пары, а не заголовок. В словах «Секс на диване» и «Секс на полу» нет afterDark, ночь только в скрытой метке. Уже действует обычная пара «Ночёвка на диване / Ночёвка на полу» (тот же механизм различения поверхностей). Не подклеивать ночной тег к нейтральному по времени действию.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "imposter",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 89,
+      "id": "constructor:b10-ph-037",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell",
+        "newYear"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Гость прячет коробку белья под праздничным столом.",
+      "beforePayload": {
+        "id": "b10-ph-037",
+        "game": "phone",
+        "prompt": "Гость прячет коробку белья под праздничным столом.",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "e4f64a1b8c7998c5f7d9f93717a1e2a91abf39db33fc7bab4b61ddd01bc7ad20",
+      "afterPrompt": "Дед Мороз прячет секс-игрушку за ёлкой.",
+      "afterPayload": {
+        "id": "b10-ph-037",
+        "game": "phone",
+        "prompt": "Дед Мороз прячет секс-игрушку за ёлкой.",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "95978aba5557ec3fe54bd2950f526e0913d2bd99d749f787108f073c46a04436",
+      "authorReason": "Distinct holiday drawing: Santa, tree, recognizably intimate object, hiding. No nudity, no actual personal story or explicit sex act.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://garticphone.com/draw",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Одно видимое действие и три узнаваемых объекта: праздничный персонаж, ёлка, интимный предмет. Рисунок можно условно передать без изображения интимных действий/голого тела; не требует личного секрета. В текущем Phone есть коробка презервативов внутри кастрюли, но здесь другая композиция, персонаж и жест скрытия; не перефразирование.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 139,
+      "id": "constructor:b18-wh-037",
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "adult",
+        "midnight",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кто в гостинице для романтического вечера выдаст халату имя и представит его соседям?",
+      "beforePayload": {
+        "id": "b18-wh-037",
+        "game": "who",
+        "prompt": "Кто в гостинице для романтического вечера выдаст халату имя и представит его соседям?",
+        "topics": [
+          "adult",
+          "midnight",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "9f3629b6684e128bc00629e530c673c98b2fac92d82e06a686f5435a230b3883",
+      "afterPrompt": "Кто в три ночи закажет презервативы и попросит подписать пакет «детали для ремонта»?",
+      "afterPayload": {
+        "id": "b18-wh-037",
+        "game": "who",
+        "prompt": "Кто в три ночи закажет презервативы и попросит подписать пакет «детали для ремонта»?",
+        "topics": [
+          "adult",
+          "midnight",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "aceffc530f730473d38a04cca88e67f6a0efa2df0459ccf56c80455d8fabbd42",
+      "authorReason": "Specific hypothetical absurd concealment; late-night explicit adult theme, no actual delivery or disclosure.",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.3,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В действующем Who уже есть b19-wh-026: подпишет коробку с секс-игрушкой «строго служебное» и забудет в офисе. Здесь снова маркировка интимной покупки как служебно-технической вещи, с другим предметом и временем. Одинаковая шутка о маскировке пакета, ночь не исправляет повтор.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "who",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "midnight",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 147,
+      "id": "constructor:b11-wr-040",
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "adult",
+        "midnight",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Как называется ночное заведение, где танцуют стриптиз?",
+      "beforePayload": {
+        "id": "b11-wr-040",
+        "game": "wrong",
+        "prompt": "Как называется ночное заведение, где танцуют стриптиз?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Стриптиз-клуб, стрипклуб"
+      },
+      "beforePromptDigest": "8a594223fc2befe3c22297196d076017d690a74e7a764052fd88f4346f8dd70d",
+      "afterPrompt": "Как называют кульминацию секса, из-за которой соседи проснулись ночью?",
+      "afterPayload": {
+        "id": "b11-wr-040",
+        "game": "wrong",
+        "prompt": "Как называют кульминацию секса, из-за которой соседи проснулись ночью?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Оргазм"
+      },
+      "afterPromptDigest": "b313faee912959c6eb21703d0f7acf469ddede2cd0e54d724888804ab9816fc9",
+      "authorReason": "Conventional single answer, easy spoken reflex rather than same existing striptease/condom/lubricant/nude-photo question; comic apartment situation, adult opt-in.",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic context only; original fictional prompt, no factual trend claim",
+        "mediaRights": "none required"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Однозначный привычный рефлекс «оргазм», этого слова нет в вопросе. Ночные соседи обеспечивают тему, а не ложное фактическое утверждение: вымышленная неловкость. Это не прежний стрип-клуб/танец и не вопрос об интимном товаре. Игрок должен назвать любое заведомо неправильное слово.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "wrong",
+        "mood": null,
+        "availability": "active",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

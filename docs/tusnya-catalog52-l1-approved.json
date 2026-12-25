@@ -1,0 +1,123 @@
+{
+  "acceptedOnlySHA256": "d5bbf44bcff693a1f2109fc5be0a456668888a03a667126fdeed25abf4232e25",
+  "accepted": [
+    {
+      "sampleIndex": 113,
+      "id": "svoyak:51:Шлакоблокунь: фотоэкспертиза:3:7b74c100a06bdc347c65",
+      "auditedId": "svoyak:51:Шлакоблокунь: фотоэкспертиза:3:7b74c100a06bdc347c65",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Кто вышел на маршрут без водительских прав?",
+      "beforePayload": {
+        "choices": [
+          "Котрамвай",
+          "Трамвайкот",
+          "Коттрамвай",
+          "Котровай"
+        ],
+        "correct": 0,
+        "explanation": "Кот + трамвай = Котрамвай."
+      },
+      "beforePromptDigest": "375df57656ce938b74663f1a44d6e0f0b3d59316b28944e7f1b0c3a5b0cacbc0",
+      "beforeMedia": "hybrid/qa17-06.webp",
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Что за пассажирский гибрид? Склей слова, не повторяя общий стык.",
+      "afterPayload": {
+        "choices": [
+          "Котрамвай",
+          "Трамвайкот",
+          "Котобус",
+          "Котовагон"
+        ],
+        "correct": 0,
+        "explanation": "Ко[т] + [т]рамвай: общий «т» пишется один раз."
+      },
+      "afterPromptDigest": "e5d8775cb42fc994c3d62cadf1251f0c88c0bb8091e5cf702963ccd161570859",
+      "afterMedia": "hybrid/qa17-06.webp",
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Existing original AI cat-tram illustration, explicit shared stitch; removed second valid no-overlap combination; distractors distinct vehicle types or reverse order without overlap. Preserve exact existing nonviral credit.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "existing original generated rebus asset; no factual external source or meme claim",
+        "mediaSha256": "d686f51d6d1e2d3ae5614cb0d322a6e130f9c7b2bcc72b94b9f29c3237542abd",
+        "rights": "existing TUSNYA original AI artwork"
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Кто вышел на маршрут без водительских прав?",
+        "choices": [
+          "Котрамвай",
+          "Трамвайкот",
+          "Коттрамвай",
+          "Котровай"
+        ],
+        "correct": 0,
+        "explanation": "Кот + трамвай = Котрамвай.",
+        "photo": "hybrid/qa17-06.webp",
+        "alt": "Сюрреалистический гибрид: визуальная загадка.",
+        "credit": "Оригинальная вымышленная иллюстрация, создана для ТУСНИ."
+      },
+      "beforeFullQuestionSHA256": "cd925ed3c52226ee58f5e50ca1ada5c4236a964c0552c732ec48eff56c2f2f09",
+      "afterFullQuestion": {
+        "prompt": "Что за пассажирский гибрид? Склей слова, не повторяя общий стык.",
+        "choices": [
+          "Котрамвай",
+          "Трамвайкот",
+          "Котобус",
+          "Котовагон"
+        ],
+        "correct": 0,
+        "explanation": "Ко[т] + [т]рамвай: общий «т» пишется один раз.",
+        "photo": "hybrid/qa17-06.webp",
+        "alt": "Сюрреалистический гибрид: визуальная загадка.",
+        "credit": "Оригинальная вымышленная иллюстрация, создана для ТУСНИ."
+      },
+      "afterFullQuestionSHA256": "f4e6549f6eda8e82f4b1e54d7c8de1dfb1bae7ddd944af243d3c42cfa6b173d0",
+      "theme": "Шлакоблокунь: фотоэкспертиза",
+      "tier": 3,
+      "futureVersion": "catalog52 or later only, new local+standalone+Hub; immutable <=51, preserve complete cohort, no new media count",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "На фактическом оригинальном ИИ-изображении кот и трамвай с пантографом. При одном общем т получается Котрамвай; Трамвайкот не содержит общего стыка, Котобус и Котовагон подменяют транспорт. Alt нейтральное, ответ в изображении не напечатан.",
+      "sourceVerification": [
+        {
+          "observed": "Existing original AI visual d686f51d6d1e2d3ae5614cb0d322a6e130f9c7b2bcc72b94b9f29c3237542abd inspected; clear cat/tram, no answer text, same file and credit."
+        }
+      ],
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    }
+  ]
+}
