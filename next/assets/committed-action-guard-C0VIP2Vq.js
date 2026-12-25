@@ -1,2 +1,0 @@
-import{c as e,u as t}from"./telegram-BqmoLmxm.js";var n=t(e(),1);function r(e){let t=e,n=!1;return{commit(e){e!==t&&(t=e,n=!1)},take(e){return e!==t||n?!1:(n=!0,!0)}}}function i(e){let t=(0,n.useRef)(r(e));return(0,n.useLayoutEffect)(()=>{t.current.commit(e)},[e]),()=>t.current.take(e)}export{i as t};
-//# sourceMappingURL=committed-action-guard-C0VIP2Vq.js.map
