@@ -1,0 +1,649 @@
+[
+  {
+    "index": 1,
+    "id": "constructor:t15-lie-006",
+    "inventoryId": "constructor:t15-lie-006",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "flirting",
+      "cringe"
+    ],
+    "adult": false,
+    "beforePrompt": "Три самых странных комплимента, которые я получал или только что придумал.",
+    "beforePayload": {
+      "id": "t15-lie-006",
+      "game": "lie",
+      "prompt": "Три самых странных комплимента, которые я получал или только что придумал.",
+      "topics": [
+        "flirting",
+        "cringe"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "5b78332609988462622cac6cf43849552ac9101e1b62e5f1f3b8731c168f3086",
+    "afterPrompt": "Два кринжовых подката, которые ты слышал, и один выдуманный.",
+    "afterPayload": {
+      "id": "t15-lie-006",
+      "game": "lie",
+      "prompt": "Два кринжовых подката, которые ты слышал, и один выдуманный.",
+      "topics": [
+        "flirting",
+        "cringe"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0968f5f89e603be99658c123e1edd1b27a39e4ec672924be6b0e9007b7f5b174",
+    "afterPromptDigest": "3030761c5b18ebeceae2333f0f55f5967eff88adcd8a4ead2e0f953a45d36639",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37",
+      "reason": "«или только что придумал» не гарантирует ровно две правды и одну ложь; правила должны задать состав.",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Exactly two heard in real life and one invented; recognizable flirting mishaps, no identification or intimate disclosure.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.7288135593220338,
+        "ordinary:lie:party:eb2181e8a32ba64fb59c",
+        "Два странных предмета, которые тебе подарили, и один выдуманный."
+      ],
+      [
+        0.7213114754098361,
+        "constructor:b18-li-011",
+        "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+      ],
+      [
+        0.6870229007633588,
+        "constructor:b09-li-009",
+        "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+      ],
+      [
+        0.6788990825688074,
+        "ordinary:lie:memes:96446d5451eb85fd9f51",
+        "Два челленджа, которые ты пробовал, и один придуманный."
+      ],
+      [
+        0.6774193548387096,
+        "constructor:b18-li-006",
+        "Два нелепых заголовка постов, которые ты встречал, и один придуманный."
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  },
+  {
+    "index": 2,
+    "id": "constructor:b11-wr-016",
+    "inventoryId": "constructor:b11-wr-016",
+    "scope": "constructor",
+    "game": "wrong",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "adult": false,
+    "beforePrompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+    "beforePayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Предатель"
+    },
+    "beforeDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+    "afterPrompt": "Сколько лиц у двуличного друга, который сдаёт тебя за лайк?",
+    "afterPayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Сколько лиц у двуличного друга, который сдаёт тебя за лайк?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Два"
+    },
+    "afterPayloadDigest": "9bfe1dbfb53245e3d92d7ed016288a403ea3ca079102c78c15a0122283489d48",
+    "afterPromptDigest": "f4f0f8a7c8a86f7ff2d2b5b2bb49619c8ad621a7dc23bce7129dcd57a3654bfb",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Предатель, перебежчик или изменник — несколько честных верных слов, в обратном блице судья рискует засчитать одно как неправильное.",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Fast reflex numerical pun, one canonical answer (2), double-dealing betrayal and ethics. No written wrong alternatives.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5039370078740157,
+        "constructor:b11-wr-025",
+        "Как называют человека у стойки ночного бара, который смешивает коктейли?"
+      ],
+      [
+        0.4827586206896552,
+        "ordinary:wrong:party:002ee88e81cd36e1500f",
+        "Сколько колёс у обычного такси?"
+      ],
+      [
+        0.38596491228070173,
+        "ordinary:wrong:party:15770e1bdfc3a7e476ee",
+        "Как называют деньги, которые друг обещал вернуть ещё вчера?"
+      ],
+      [
+        0.3724137931034483,
+        "constructor:b11-wr-026",
+        "Как называют выдуманное оправдание, которым герой объясняет любовную переписку на стороне?"
+      ],
+      [
+        0.368,
+        "ordinary:wrong:spicy:dff6dda32c4959f22eb3",
+        "Как называют того, с кем человек тайно встречается за спиной партнёра?"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  },
+  {
+    "index": 3,
+    "id": "constructor:b10-sp-036",
+    "inventoryId": "constructor:b10-sp-036",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate",
+      "newYear"
+    ],
+    "adult": true,
+    "beforePrompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+    "beforePayload": {
+      "id": "b10-sp-036",
+      "game": "spy",
+      "prompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Официант",
+        "Гость",
+        "Ведущий",
+        "Бармен",
+        "Повар",
+        "Организатор"
+      ]
+    },
+    "beforeDigest": "859ea44467757fb7f16e667637ee37dca13a2ca44cb7b23e1434121c1d434cef",
+    "afterPrompt": "Сцена новогоднего конкурса худших подкатов 18+",
+    "afterPayload": {
+      "id": "b10-sp-036",
+      "game": "spy",
+      "prompt": "Сцена новогоднего конкурса худших подкатов 18+",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Участник конкурса",
+        "Ведущий",
+        "Член жюри",
+        "Фотограф",
+        "Зритель",
+        "Диджей"
+      ]
+    },
+    "afterPayloadDigest": "9977349df5a46d9325e51133d863a54906d53ff85401956727a79797d5207063",
+    "afterPromptDigest": "f61f7a70d7f17e83c26de40db3e81bef7bc5e13e95f7db14fbf6f9f81bb2b02e",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Праздничный ресторан с вечеринкой знакомств слишком длинно, почти те же роли и ситуация как бар знакомств предыдущей карточки.",
+      "hardFailures": [
+        "readability-compound"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concrete fictional festive event, bad flirt comedy and explicit adult gate; six distinct natural roles, not another bar.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5151515151515151,
+        "ordinary:spy:holiday:12e4b06130fc1fde047e",
+        "Новогодний корпоратив"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b10-sp-018",
+        "Новогодняя студия семейных нейрофото"
+      ],
+      [
+        0.4358974358974359,
+        "constructor:b10-sp-035",
+        "Сцена взрослого комедийного клуба"
+      ],
+      [
+        0.42696629213483145,
+        "constructor:b02-sp-007",
+        "Пункт выдачи неловких романтических подарков"
+      ],
+      [
+        0.42424242424242425,
+        "ordinary:spy:holiday:f15a3fe2e7ee7b1c8fc8",
+        "Новогодняя фотостудия"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  },
+  {
+    "index": 4,
+    "id": "constructor:t15-five-002",
+    "inventoryId": "constructor:t15-five-002",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "memes",
+      "absurd"
+    ],
+    "adult": false,
+    "beforePrompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+    "beforePayload": {
+      "id": "t15-five-002",
+      "game": "five",
+      "prompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "a8f451ac0ef4b960a05c685150ca9bfc3017b0acc141efed6e0053a3259f66bf",
+    "afterPrompt": "Три места, где фольговый Дед Мороз будет лишним.",
+    "afterPayload": {
+      "id": "t15-five-002",
+      "game": "five",
+      "prompt": "Три места, где фольговый Дед Мороз будет лишним.",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "9a7d4c91da72f26e681f97a9baf7c9b898265d561727d3baef27f8630889f1fd",
+    "afterPromptDigest": "596cd1affc70a14724a0d1061367a4abe972310296379846dca4ccf4f679930e",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37",
+      "reason": "Фольговый Дед Мороз и внезапное появление слишком сложны для пятисекундного списка, убрать нагромождение.",
+      "hardFailures": [
+        "readability-compound"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "source-inspired original prompt, not quoted or factual quiz",
+      "claimsCurrentMeme": false,
+      "factSource": {
+        "url": "https://media.halvacard.ru/entertainment/gugu-gaga-mem",
+        "date": "2026-03-12",
+        "status": "verified dated reporting",
+        "evidence": "January 2026 foiled chocolate Santa figurine used as absurd startling image; March 12 article describes visual gag. No song/media downloaded or claim of current ranking."
+      }
+    },
+    "reason": "Fast three-location list, one visual meme cue, no need to identify the origin; annual source-backed absurd context.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5544554455445545,
+        "ordinary:five:holiday:27abda38d05dea22eaf5",
+        "Три костюма, в которых Дед Мороз не пройдёт фейсконтроль."
+      ],
+      [
+        0.5057471264367817,
+        "constructor:b19-fi-026",
+        "Три места, где прячут подарок для взрослых."
+      ],
+      [
+        0.49382716049382713,
+        "ordinary:five:spicy:c057eaf25643e85d60cc",
+        "Три места, где подкатить — плохая идея."
+      ],
+      [
+        0.46464646464646464,
+        "ordinary:five:party:1bd8eac95f2d1adeb437",
+        "Назови три места, где танцевать будет особенно неловко"
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b19-fi-002",
+        "Три предмета, которыми студент заменит линейку."
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  },
+  {
+    "index": 5,
+    "id": "constructor:b09-al-025",
+    "inventoryId": "constructor:b09-al-025",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "beforePrompt": "Любовный треугольник",
+    "beforePayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Любовный треугольник",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "трое",
+        "ревность",
+        "отношения"
+      ]
+    },
+    "beforeDigest": "d5eaa9894eaeb9b4218ae0e70a83e93578adc363c44b9645d7bea5520e68e132",
+    "afterPrompt": "Спрятанное обручальное кольцо",
+    "afterPayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Спрятанное обручальное кольцо",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "Брак",
+        "Палец",
+        "Снять"
+      ]
+    },
+    "afterPayloadDigest": "bc49eeec086ef29c86649fdb87a45fb39dd2c20c5866b127495cd1d847a4c6fe",
+    "afterPromptDigest": "c789c04cf8d00bf113130d5da42c1d5d32adf237cfc8ab85c60a4a3d3fbe5689",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Тот же целевой ответ уже в обычной spicy-колоде; смена запретов не создаёт независимый новый образ.",
+      "hardFailures": [
+        "duplicate-concept"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concealing a marital symbol during flirtation is a jealousy/red-flag scenario; three helpful taboo clues and no repeated target since previous ring cards concern returns/divorce.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5416666666666666,
+        "constructor:b09-al-022",
+        "Возвращённое кольцо"
+      ],
+      [
+        0.45614035087719296,
+        "constructor:b09-al-024",
+        "Анонимное любовное сообщение"
+      ],
+      [
+        0.4166666666666667,
+        "constructor:b18-al-027",
+        "Серенада на балконе"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b09-al-028",
+        "Кружевное бельё"
+      ],
+      [
+        0.391304347826087,
+        "constructor:b18-al-030",
+        "Признание не туда"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  },
+  {
+    "index": 6,
+    "id": "constructor:b16-id-031",
+    "inventoryId": "constructor:b16-id-031",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "beforePrompt": "Модельер винтажного белья",
+    "beforePayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Модельер винтажного белья",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "c742254673d1463eb842bddcaf1fade74dd119bf1fafb5166427c3132b069c47",
+    "afterPrompt": "Вибратор",
+    "afterPayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Вибратор",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "9da768ee4642c3ec6044e5255dacb03892c2103080d3aaa4980f80bbb8994b75",
+    "afterPromptDigest": "921a07e1fe848733ace031417c60c3f3c38a3cf5fb86aa18940ff59298096b25",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Очень узкий модельер именно винтажного белья, большинству не вывести два дополнительных признака честно.",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Short recognizable adult intimate object; yes/no questions classify purpose, batteries, shape, private ownership. No narrow profession.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5555555555555556,
+        "constructor:b10-id-006",
+        "Инкассатор"
+      ],
+      [
+        0.5217391304347826,
+        "constructor:b11-id-019",
+        "Ведущий дебатов"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b06-id-003",
+        "Водитель эвакуатора"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:identity:holiday:f2b4f05826ba423b144b",
+        "Мишура"
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b11-id-020",
+        "Гравировщик"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only"
+  }
+]

@@ -1,0 +1,332 @@
+{
+  "basePatchSHA256": "0779bfc4c8bbb1356478652b1a3a063ec2615af889265ddbe354848fe9d6f5b7",
+  "count": 6,
+  "sourceCounts": {
+    "initial": 4,
+    "revised": 2
+  },
+  "files": {
+    "candidate6.json": "0aba8243e484a0782750ff79f8d24d18cecd660c41774a00f328573bd7f2c128",
+    "gate6.json": "a75e4dd6a18fd378afbda769e889b41fc7f1a22554b8064f3f9ed3191b691131",
+    "accepted4.json": "d47dc0c7e56be9a7352990bf4cf2b2113cab821783543b4d0b1c42d60ceb8a59",
+    "candidate2-revised.json": "3aaffca6822821f8744b3d9ee636e3aa3c40a67c07bde6c5df576e300d2a3f09",
+    "gate2-revised.json": "7b0a3a966f9f77db1c66c43d94322a8b2bfbedb3a8ff7c0d79a7bb315ea2c1a1",
+    "accepted2-revised.json": "f29cf707aec52361c7e5fac3df9329f7b36b8e09c1eabff744654c647b7ce7b5"
+  },
+  "rows": [
+    {
+      "id": "constructor:t15-lie-006",
+      "kind": "initial",
+      "before": {
+        "id": "t15-lie-006",
+        "game": "lie",
+        "prompt": "Три самых странных комплимента, которые я получал или только что придумал.",
+        "topics": [
+          "flirting",
+          "cringe"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-lie-006",
+        "game": "lie",
+        "prompt": "Два кринжовых подката, которые ты слышал, и один выдуманный.",
+        "topics": [
+          "flirting",
+          "cringe"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "5b78332609988462622cac6cf43849552ac9101e1b62e5f1f3b8731c168f3086",
+      "runtimeDigest": "3030761c5b18ebeceae2333f0f55f5967eff88adcd8a4ead2e0f953a45d36639",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:t15-five-002",
+      "kind": "initial",
+      "before": {
+        "id": "t15-five-002",
+        "game": "five",
+        "prompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+        "topics": [
+          "memes",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-five-002",
+        "game": "five",
+        "prompt": "Три места, где фольговый Дед Мороз будет лишним.",
+        "topics": [
+          "memes",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "a8f451ac0ef4b960a05c685150ca9bfc3017b0acc141efed6e0053a3259f66bf",
+      "runtimeDigest": "596cd1affc70a14724a0d1061367a4abe972310296379846dca4ccf4f679930e",
+      "score": 8.5
+    },
+    {
+      "id": "constructor:b09-al-025",
+      "kind": "initial",
+      "before": {
+        "id": "b09-al-025",
+        "game": "alias",
+        "prompt": "Любовный треугольник",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "трое",
+          "ревность",
+          "отношения"
+        ]
+      },
+      "after": {
+        "id": "b09-al-025",
+        "game": "alias",
+        "prompt": "Спрятанное обручальное кольцо",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "Брак",
+          "Палец",
+          "Снять"
+        ]
+      },
+      "priorDigest": "d5eaa9894eaeb9b4218ae0e70a83e93578adc363c44b9645d7bea5520e68e132",
+      "runtimeDigest": "c789c04cf8d00bf113130d5da42c1d5d32adf237cfc8ab85c60a4a3d3fbe5689",
+      "score": 8.7
+    },
+    {
+      "id": "constructor:b16-id-031",
+      "kind": "initial",
+      "before": {
+        "id": "b16-id-031",
+        "game": "identity",
+        "prompt": "Модельер винтажного белья",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b16-id-031",
+        "game": "identity",
+        "prompt": "Вибратор",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "c742254673d1463eb842bddcaf1fade74dd119bf1fafb5166427c3132b069c47",
+      "runtimeDigest": "921a07e1fe848733ace031417c60c3f3c38a3cf5fb86aa18940ff59298096b25",
+      "score": 8.9
+    },
+    {
+      "id": "constructor:b11-wr-016",
+      "kind": "revised",
+      "before": {
+        "id": "b11-wr-016",
+        "game": "wrong",
+        "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+        "topics": [
+          "betrayal",
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "answer": "Предатель"
+      },
+      "after": {
+        "id": "b11-wr-016",
+        "game": "wrong",
+        "prompt": "Друг обещал молчать, но слил твой секрет. Он сдержал слово?",
+        "topics": [
+          "betrayal",
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "answer": "Нет"
+      },
+      "priorDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+      "runtimeDigest": "5790342447c262c614c44356ca542e39f62ecb235f6f01304560da4cbbf1af3b",
+      "score": 8.6
+    },
+    {
+      "id": "constructor:b10-sp-036",
+      "kind": "revised",
+      "before": {
+        "id": "b10-sp-036",
+        "game": "spy",
+        "prompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate",
+          "newYear"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Официант",
+          "Гость",
+          "Ведущий",
+          "Бармен",
+          "Повар",
+          "Организатор"
+        ]
+      },
+      "after": {
+        "id": "b10-sp-036",
+        "game": "spy",
+        "prompt": "Новогоднее свидание в отеле 18+: на ресепшене бывший.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate",
+          "newYear"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Гость на свидании",
+          "Спутник гостя",
+          "Администратор — бывший",
+          "Горничная",
+          "Охранник",
+          "Бармен"
+        ]
+      },
+      "priorDigest": "859ea44467757fb7f16e667637ee37dca13a2ca44cb7b23e1434121c1d434cef",
+      "runtimeDigest": "7378a910dd2a007e320f0f308fe72761bb2e03cf555224c1732f310c388fadc4",
+      "score": 8.9
+    }
+  ]
+}

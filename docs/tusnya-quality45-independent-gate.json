@@ -1,0 +1,398 @@
+{
+  "version": "V38-visual-quiz-shortening-independent-gate",
+  "date": "2026-12-25",
+  "candidateSha256": "0bdb3e98918843189cd3a2af467273e6c8ad74b5cdbda072cbcf256ed1840031",
+  "summary": {
+    "pass": 3,
+    "hold": 2
+  },
+  "policy": "10 equally weighted criteria, mean>=8, no hard stop; humor null only objectively noncomedic factual clue. Exact local/backend catalog44 old payload/digest/media/source preserved and after digest independently verified. Existing silent visible media only, no protected files fetched. Held not approval of existing weak baseline. No runtime edits/deploy.",
+  "rows": [
+    {
+      "index": 1,
+      "id": "svoyak:44:Числа, слова и звуки:1:4b0b609035639d562479",
+      "inventoryId": "svoyak:44:Числа, слова и звуки:1:4b0b609035639d562479",
+      "scope": "quiz",
+      "game": "svoyak",
+      "theme": "Числа, слова и звуки",
+      "tier": 1,
+      "mood": "memes",
+      "adult": false,
+      "beforePrompt": "Без звука: какую пару цифр обычно сопровождает этот жест руками?",
+      "beforePayload": {
+        "choices": [
+          "4–2",
+          "3–8",
+          "8–1",
+          "6–7"
+        ],
+        "correct": 3,
+        "explanation": "6–7: чередующиеся движения ладонями. Это настоящее лицензированное исполнение мемного жеста от января 2026 года, не исходный вирусный ролик; звук удалён."
+      },
+      "beforeDigest": "73f2f2a688c2ec53d0cf16fcee8c8cfe5a01439f5a0ebc2b4b3383db7e0a2633",
+      "afterPrompt": "Какой мем показывают руками?",
+      "afterPayload": {
+        "choices": [
+          "4–2",
+          "3–8",
+          "8–1",
+          "6–7"
+        ],
+        "correct": 3,
+        "explanation": "6–7: чередующиеся движения ладонями. Это настоящее лицензированное исполнение мемного жеста от января 2026 года, не исходный вирусный ролик; звук удалён."
+      },
+      "afterDigest": "8851327afed2e69b96456443193ed8619292c7faee23059c8d9eaeb43750faa6",
+      "afterPromptHash": "a7043ba2bd351aa697eaf5ce8f27e4e0b8bc3f94d15f000b13883372fa5e57e3",
+      "media": "media/v16/m-331a6f677a0dc6.mp4",
+      "mediaSha256": "331a6f677a0dc6facf971eda2faefd62b710a694a834bd1879fe8f3efc587fc9",
+      "source": "https://commons.wikimedia.org/wiki/File:67_Meme_Performance_(6-7%2C_6_7).webm",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "classification": "licensed actual performance, not original",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:67_Meme_Performance_(6-7%2C_6_7).webm",
+          "role": "exact media provenance and license"
+        },
+        {
+          "url": "https://www.mlg.ru/ratings/research/15270/",
+          "role": "Russian year-end 2026 trend evidence"
+        }
+      ],
+      "sourceCheckedAt": "2026-12-25",
+      "oldLength": 64,
+      "newLength": 28,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.2,
+      "humorNotApplicableReason": null,
+      "hardStop": null,
+      "independentReason": "Простой T1, числовые варианты объясняют формат, реальный жест надо распознать. Медиалогия годовой рейтинг 14 Dec подтверждает 6–7, это не исходный вирусный кадр; звук отсутствует.",
+      "independentEvidence": "Exact local/backend44 payload, source, media hash verified; silent clip ffprobe video-only and actual frames viewed. Commons exact file metadata directly opened; Medialogia 14.12 annual research lines85,131–138 6–7 gestures #1 mention count Jan–Dec, no daily telemetry or song playback.",
+      "verifiedExactExistingPayload": true,
+      "mediaHashVerified": true
+    },
+    {
+      "index": 2,
+      "id": "svoyak:44:Мемы года: не просто слова:1:a1d1099aedcb75dd8177",
+      "inventoryId": "svoyak:44:Мемы года: не просто слова:1:a1d1099aedcb75dd8177",
+      "scope": "quiz",
+      "game": "svoyak",
+      "theme": "Мемы года: не просто слова",
+      "tier": 1,
+      "mood": "memes",
+      "adult": false,
+      "beforePrompt": "Лунная трансляция NASA, апрель 2026: что внезапно влетело в кадр и стало мемом?",
+      "beforePayload": {
+        "choices": [
+          "Банка арахисовой пасты",
+          "Банка Nutella",
+          "Тюбик зубной пасты",
+          "Пакет кофе"
+        ],
+        "correct": 1,
+        "explanation": "6 апреля 2026 года в прямой трансляции Artemis II банка шоколадно-ореховой пасты проплыла перед камерой. Этот реальный кадр NASA разошёлся как мем о неожиданной рекламе; агентство не заявляло рекламного контракта, игра не рекламирует продукт."
+      },
+      "beforeDigest": "e79e9ccd6fec38794c419b1c9b6ccb393e4afeee5580657581561287c9c86d28",
+      "afterPrompt": "Что влетело в кадр лунной трансляции NASA?",
+      "afterPayload": {
+        "choices": [
+          "Банка арахисовой пасты",
+          "Банка Nutella",
+          "Тюбик зубной пасты",
+          "Пакет кофе"
+        ],
+        "correct": 1,
+        "explanation": "6 апреля 2026 года в прямой трансляции Artemis II банка шоколадно-ореховой пасты проплыла перед камерой. Этот реальный кадр NASA разошёлся как мем о неожиданной рекламе; агентство не заявляло рекламного контракта, игра не рекламирует продукт."
+      },
+      "afterDigest": "8afb5517cb04600dda92220a748b06e89b6d27585e9130658a60fd98bca1d5ff",
+      "afterPromptHash": "00002f2fd7516cc4c219c46de18c67f3820dd80f45b5d435efa65dc9e57b0a59",
+      "media": "media/v16/m-70f212f317c505.mp4",
+      "mediaSha256": "70f212f317c5054b67f6db5b926161a10f236ece48b752db18037728125a647b",
+      "source": "https://commons.wikimedia.org/wiki/File:Levitating_Nutella_in_Artemis_2.gif",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "classification": "original real viral event, April 2026, no advertisement",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Levitating_Nutella_in_Artemis_2.gif",
+          "role": "exact media provenance and license"
+        },
+        {
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "role": "NASA image/video use policy"
+        },
+        {
+          "url": "https://nerdist.com/article/random-jar-of-nutella-photobombs-artemis-ii-livestream/",
+          "role": "April 8 original event viral context"
+        },
+        {
+          "url": "https://kz.kursiv.media/2026-04-07/aina-kak-missiya-artemida-2-prevratila-lunu-v-glavnyi-reklamnyi-trend-goda/",
+          "role": "April 7 Russian-language original event context"
+        }
+      ],
+      "sourceCheckedAt": "2026-12-25",
+      "oldLength": 79,
+      "newLength": 42,
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.4,
+      "humorNotApplicableReason": null,
+      "hardStop": null,
+      "independentReason": "Коротко и ясно, реальный неожиданный объект в NASA-трансляции. Этикетка Nutella видна как часть реального предмета, а не добавленная подсказка; уместно T1 «что влетело». Апрельский мем, не свежая неделя.",
+      "independentEvidence": "Exact local/backend44 payload, source, media hash verified; silent clip ffprobe video-only actual frame at4s confirms visible jar label. Commons exact NASA GIF direct metadata; Nerdist 08.04 reports original 6 Apr camera scene and memes. No source media fetched or soundtrack.",
+      "verifiedExactExistingPayload": true,
+      "mediaHashVerified": true
+    },
+    {
+      "index": 3,
+      "id": "svoyak:44:Видео: реальные кадры и иллюстрации:2:c0c13fc1e04561822d2e",
+      "inventoryId": "svoyak:44:Видео: реальные кадры и иллюстрации:2:c0c13fc1e04561822d2e",
+      "scope": "quiz",
+      "game": "svoyak",
+      "theme": "Видео: реальные кадры и иллюстрации",
+      "tier": 2,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "В каком мемном жанре у людей и предметов срастаются головы и тела?",
+      "beforePayload": {
+        "choices": [
+          "Итальянский брейнрот",
+          "Лиминальные пространства",
+          "Мукбанг",
+          "Соларпанк"
+        ],
+        "correct": 0,
+        "explanation": "Файл — авторская иллюстрация Italian Brainrot для Wikimedia, не оригинальный мем."
+      },
+      "beforeDigest": "9fe85d5ddd236bb1895c1248c3b2e311c1caf0c225d6c12c99d09df07342e460",
+      "afterPrompt": "Как называют мемы с такими безумными гибридами?",
+      "afterPayload": {
+        "choices": [
+          "Итальянский брейнрот",
+          "Лиминальные пространства",
+          "Мукбанг",
+          "Соларпанк"
+        ],
+        "correct": 0,
+        "explanation": "Файл — авторская иллюстрация Italian Brainrot для Wikimedia, не оригинальный мем."
+      },
+      "afterDigest": "fcf5c7e8a9d5b2fffbe20e28d7d4004a752aebaeacfde9a41e88bdc8f46dd827",
+      "afterPromptHash": "191deef928a3249ddf35d29b39f232fc86fe268e65433edb9866cf001eff0e14",
+      "media": "media/tv1531.mp4",
+      "mediaSha256": "c4d689eb9cd84580553c14d67a0c06e1f953f72260219658c4a5dbbe5d407941",
+      "source": "https://commons.wikimedia.org/wiki/File:Italian_Brainrot_by_404_for_the_Wikimedia_Foundation.webm",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "classification": "author-made explanatory depiction, not original meme",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Italian_Brainrot_by_404_for_the_Wikimedia_Foundation.webm",
+          "role": "exact media provenance and license"
+        },
+        {
+          "url": "https://www.instagram.com/p/DY152r-OCTG/",
+          "role": "original commissioned Wikimedia social video linked by Commons; not played"
+        }
+      ],
+      "sourceCheckedAt": "2026-12-25",
+      "oldLength": 66,
+      "newLength": 47,
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 6,
+        "clarity": 9,
+        "emotionalReaction": 6,
+        "categoryFit": 8,
+        "mechanicFit": 5,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "scoreMean": 7.0,
+      "humorNotApplicableReason": null,
+      "hardStop": "visible-answer-leak",
+      "independentReason": "В реальном существующем видео с 3.5с крупно написано Brain rot; также субтитры говорят Brainrot. Из четырёх вариантов один содержит это слово; даже короткая формулировка не исправляет утечку. Hold весь текущий вариант, не просто сохранить старое как проверенное.",
+      "independentEvidence": "Exact local/backend44 payload, source, media hash verified; silent existing 7s video-only; 2fps contact sheet independently shows direct answer word Brain rot from ~3.5s, subtitle too. Commons exact commissioned work metadata directly opened, Instagram not played.",
+      "verifiedExactExistingPayload": true,
+      "mediaHashVerified": true
+    },
+    {
+      "index": 4,
+      "id": "svoyak:44:Гаджеты из параллельной жизни:4:6acc2400e9df06a058a4",
+      "inventoryId": "svoyak:44:Гаджеты из параллельной жизни:4:6acc2400e9df06a058a4",
+      "scope": "quiz",
+      "game": "svoyak",
+      "theme": "Гаджеты из параллельной жизни",
+      "tier": 4,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "Какую новую футбольную игру запустил IShowSpeed на снимке 2026-го?",
+      "beforePayload": {
+        "choices": [
+          "FIFA Heroes",
+          "Football Manager 26",
+          "EA Sports FC 26",
+          "eFootball"
+        ],
+        "correct": 0,
+        "explanation": "В офисе Enver стример играет в FIFA Heroes. Игра вышла 24 июня 2026. Это реальная фотография."
+      },
+      "beforeDigest": "21f5657bb02fbf6928d11057c596929660366984ea488acf1705676680cf12c8",
+      "afterPrompt": "В какую футбольную игру играет IShowSpeed?",
+      "afterPayload": {
+        "choices": [
+          "FIFA Heroes",
+          "Football Manager 26",
+          "EA Sports FC 26",
+          "eFootball"
+        ],
+        "correct": 0,
+        "explanation": "В офисе Enver стример играет в FIFA Heroes. Игра вышла 24 июня 2026. Это реальная фотография."
+      },
+      "afterDigest": "110136ef1d56ab6005d2060de2f426355313e088503f2bbe4e414b8174bb4301",
+      "afterPromptHash": "1a79d50ee94bb1d3108cdfb432abee446ece5bbc637d443ba175c1cf307eb9a8",
+      "media": "media/v16/m-25bc5d9f12d9a2.webp",
+      "mediaSha256": "59a1bbe84e741dae9c51e28e25a9fea9d3563e22254b7bb6d238107414773ef7",
+      "source": "https://commons.wikimedia.org/wiki/File:IShowSpeed_playing_FIFA_Heroes_at_the_ENVER_office.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "classification": "real photo of 2026 game publicity, not proven Russian viral image",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:IShowSpeed_playing_FIFA_Heroes_at_the_ENVER_office.jpg",
+          "role": "exact media provenance and license"
+        },
+        {
+          "url": "https://www.gamespress.com/tr/FIFA-Heroes-is-the-Game-of-the-Summer",
+          "role": "actual game publicity and creator campaign"
+        },
+        {
+          "url": "https://ishowspeed.me/ishowspeed-memes/speed-playing-fifa-heroes/",
+          "role": "unofficial same event fan context, not image rights"
+        }
+      ],
+      "sourceCheckedAt": "2026-12-25",
+      "oldLength": 66,
+      "newLength": 42,
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 6,
+        "categoryFit": 7,
+        "mechanicFit": 5,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "scoreMean": 6.89,
+      "humorNotApplicableReason": "Non-comedic factual pop-culture/food clue; score mean over other nine criteria",
+      "hardStop": "weak-visual-ambiguity",
+      "independentReason": "На реальном фото два человека со смартфонами, точный интерфейс FIFA Heroes неразборчив в кадре. Фото подтверждает мероприятие по источнику, но игрок не может отличить четыре игры без знания конкретного промо; даже T4 слишком нишево. Это не доказанная вирусная картинка.",
+      "independentEvidence": "Exact local/backend44 payload, source, media hash verified; photo visually inspected, Commons exact source opened, GamesPress July2 actual promotional release and campaign corroborates. No evidence Russophone virality; unofficial fan site not needed and not checked separately.",
+      "verifiedExactExistingPayload": true,
+      "mediaHashVerified": true
+    },
+    {
+      "index": 5,
+      "id": "svoyak:44:Десертная лента 2026:3:49cd764501a373daac6f",
+      "inventoryId": "svoyak:44:Десертная лента 2026:3:49cd764501a373daac6f",
+      "scope": "quiz",
+      "game": "svoyak",
+      "theme": "Десертная лента 2026",
+      "tier": 3,
+      "mood": "party",
+      "adult": false,
+      "beforePrompt": "Что прячется внутри корейского Dubai Chewy Cookie, кроме фисташки?",
+      "beforePayload": {
+        "choices": [
+          "Хрустящее тесто катаифи",
+          "Кукурузные хлопья",
+          "Солёные огурцы",
+          "Воздушный рис"
+        ],
+        "correct": 0,
+        "explanation": "В корейской адаптации вирусного дубайского десерта маршмеллоу покрывает хрустящее катаифи с фисташками."
+      },
+      "beforeDigest": "4fbc416cbcb0ff8704a8a5dcd248d52462d4d5f8c847943b5f7ca92a3e1ddc4a",
+      "afterPrompt": "Что хрустит в корейском дубайском печенье?",
+      "afterPayload": {
+        "choices": [
+          "Хрустящее тесто катаифи",
+          "Кукурузные хлопья",
+          "Солёные огурцы",
+          "Воздушный рис"
+        ],
+        "correct": 0,
+        "explanation": "В корейской адаптации вирусного дубайского десерта маршмеллоу покрывает хрустящее катаифи с фисташками."
+      },
+      "afterDigest": "7ff21691ddf11c9b95a8cbe286503e64e9e654e5565a38d82e3242b93b18c1ad",
+      "afterPromptHash": "0e85a65068a48ce4121b2c771b6ea25207ad3ab41f30f6c70b1995ea19b32aea",
+      "media": "media/v16/m-a34aa0bbfb07b2.webp",
+      "mediaSha256": "d44c05ede1acc3db9819aff6ccc7b723b8739cd226d550d3cd10aec545543ec3",
+      "source": "https://commons.wikimedia.org/wiki/File:Dubai_Chewy_Cookie.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0",
+      "classification": "real photo of viral dessert trend, not original viral post",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Dubai_Chewy_Cookie.jpg",
+          "role": "exact media provenance and license"
+        },
+        {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=120&menuSn=929&vcontsId=1570855",
+          "role": "official tourism site confirms pistachio and kadayif"
+        },
+        {
+          "url": "https://bigasia.ru/v-aziatskih-soczsetyah-nabiraet-populyarnost-neobychnyj-desert-dubai-chewy-cookie",
+          "role": "Russian-language source covers Asian social trend"
+        }
+      ],
+      "sourceCheckedAt": "2026-12-25",
+      "oldLength": 66,
+      "newLength": 42,
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.67,
+      "humorNotApplicableReason": "Non-comedic factual pop-culture/food clue; score mean over other nine criteria",
+      "hardStop": null,
+      "independentReason": "Фото ясно показывает нитевидную зелёную начинку, правильный вариант катаифи соответствует источникам; короткий T3 вопрос без утечки, можно предположить по характерной текстуре. Не заявлено как исходный мем.",
+      "independentEvidence": "Exact local/backend44 payload, source, media hash verified; photo directly viewed. Commons own work MichaellaaRubio 03Apr2026 CC BY4, description kataifi pistachio; BigAsia 04Nov corroborates South Korean and shredded fried kataifi. VisitKorea returned waiting page and not treated as verified text.",
+      "verifiedExactExistingPayload": true,
+      "mediaHashVerified": true
+    }
+  ]
+}

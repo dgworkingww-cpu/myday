@@ -25,13 +25,39 @@ export const topicCatalog=createTopicCatalogLoader({local:()=>Promise.all([impor
 
 // Current local constructor overlay; legacy topicCatalog stays pinned for
 // historical exact selector/overlap audits. Only active UI and inventory use this.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV37=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([topicCatalog.load(game),import("./editorial-v37-refill-catalog.ts")]).then(([cards,m])=>{const next=m.reviewV37RefillCatalog(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V38 exact successor; do not mutate the V37 constructor view.
+export const activeTopicCatalogV38=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV37.load(game),import("./editorial-v38-constructor16.ts")]).then(([cards,m])=>{const next=m.reviewV38Constructor16(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V38 strict shortage repair successor; original V37 and V38 exact views stay frozen.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV38.load(game),import("./editorial-v38-strict-repair6.ts")]).then(([cards,m])=>{const next=m.reviewV38StrictRepair6(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

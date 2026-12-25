@@ -1,0 +1,222 @@
+[
+  {
+    "index": 2,
+    "id": "constructor:b11-wr-016",
+    "inventoryId": "constructor:b11-wr-016",
+    "scope": "constructor",
+    "game": "wrong",
+    "topics": [
+      "betrayal",
+      "ethics"
+    ],
+    "adult": false,
+    "beforePrompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+    "beforePayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Как называют того, кто перешёл на вражескую сторону в настолке?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Предатель"
+    },
+    "beforeDigest": "fee71c1dd9303a933b3465fd4fbdbcc467f1b7dfa371d91d1072681762684192",
+    "afterPrompt": "Друг обещал молчать, но слил твой секрет. Он сдержал слово?",
+    "afterPayload": {
+      "id": "b11-wr-016",
+      "game": "wrong",
+      "prompt": "Друг обещал молчать, но слил твой секрет. Он сдержал слово?",
+      "topics": [
+        "betrayal",
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 4
+      },
+      "answer": "Нет"
+    },
+    "afterPayloadDigest": "126e41b5b60bfc7ba4b39a29fe9018ba798ba12f23f3f2b99708a1558511a324",
+    "afterPromptDigest": "5790342447c262c614c44356ca542e39f62ecb235f6f01304560da4cbbf1af3b",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Предатель, перебежчик или изменник — несколько честных верных слов, в обратном блице судья рискует засчитать одно как неправильное.",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Canonical obvious binary contradiction (promised silence, disclosed secret). Betrayal/ethics exact; one short concrete scenario, conscious wrong answer is the reflex challenge. No supplied alternatives.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.391304347826087,
+        "constructor:b10-wr-011",
+        "Куда обычно кладут цветы на кладбище?"
+      ],
+      [
+        0.3877551020408163,
+        "ordinary:wrong:party:7d87017b64caba74dcda",
+        "Что обычно оставляют официанту сверх счёта?"
+      ],
+      [
+        0.3838383838383838,
+        "ordinary:wrong:holiday:4f9929591684cfb91493",
+        "Что обычно чистят перед поеданием мандарина?"
+      ],
+      [
+        0.38181818181818183,
+        "ordinary:wrong:memes:a7b9aaa78099cc52b873",
+        "Что откручивают на бутылке газявы перед первым глотком?"
+      ],
+      [
+        0.3783783783783784,
+        "ordinary:wrong:holiday:f13706bee35bd7486f8b",
+        "Какой праздник отмечают в ночь с 31 декабря на 1 января?"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only",
+    "supersedesCandidateDigest": "f4f0f8a7c8a86f7ff2d2b5b2bb49619c8ad621a7dc23bce7129dcd57a3654bfb"
+  },
+  {
+    "index": 3,
+    "id": "constructor:b10-sp-036",
+    "inventoryId": "constructor:b10-sp-036",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "adult",
+      "adultFlirt",
+      "badDate",
+      "newYear"
+    ],
+    "adult": true,
+    "beforePrompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+    "beforePayload": {
+      "id": "b10-sp-036",
+      "game": "spy",
+      "prompt": "Праздничный ресторан с вечеринкой знакомств для взрослых",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Официант",
+        "Гость",
+        "Ведущий",
+        "Бармен",
+        "Повар",
+        "Организатор"
+      ]
+    },
+    "beforeDigest": "859ea44467757fb7f16e667637ee37dca13a2ca44cb7b23e1434121c1d434cef",
+    "afterPrompt": "Новогоднее свидание в отеле 18+: на ресепшене бывший.",
+    "afterPayload": {
+      "id": "b10-sp-036",
+      "game": "spy",
+      "prompt": "Новогоднее свидание в отеле 18+: на ресепшене бывший.",
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate",
+        "newYear"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Гость на свидании",
+        "Спутник гостя",
+        "Администратор — бывший",
+        "Горничная",
+        "Охранник",
+        "Бармен"
+      ]
+    },
+    "afterPayloadDigest": "e7577ed691c5de1e232515716322812a8b2ce7198f9bd0234cdc9576a71253cf",
+    "afterPromptDigest": "7378a910dd2a007e320f0f308fe72761bb2e03cf555224c1732f310c388fadc4",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Праздничный ресторан с вечеринкой знакомств слишком длинно, почти те же роли и ситуация как бар знакомств предыдущей карточки.",
+      "hardFailures": [
+        "readability-compound"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concrete adult romantic hotel date, New Year explicit; former partner working at reception is an awkward date-specific complication. Six differentiated roles playable without explicit acts.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.4819277108433735,
+        "constructor:b10-sp-020",
+        "Новогодняя вечеринка в стиле 2016"
+      ],
+      [
+        0.46511627906976744,
+        "constructor:b10-sp-034",
+        "Съёмки новогодней мелодрамы о бывших"
+      ],
+      [
+        0.4146341463414634,
+        "constructor:b10-sp-016",
+        "Новогодняя съёмка танцующей ёлки"
+      ],
+      [
+        0.41379310344827586,
+        "constructor:b16-sp-019",
+        "Репетиция шоу «Первое свидание вслепую»"
+      ],
+      [
+        0.4057971014492754,
+        "ordinary:spy:holiday:f45cd71e3635b26b0f08",
+        "Новогодний ресторан"
+      ]
+    ],
+    "decision": "unreviewed",
+    "onlineParity": "local constructor only",
+    "supersedesCandidateDigest": "f61f7a70d7f17e83c26de40db3e81bef7bc5e13e95f7db14fbf6f9f81bb2b02e"
+  }
+]
