@@ -1,0 +1,601 @@
+{
+  "candidateSHA256": "13ab796229fa2505d96018911ec3ce82908d568415f7512810f34c4408b127ae",
+  "gateSHA256": "13ce9dc244b44973b969c93ea55f3057616b46e5c44ae214623a423d7fed2f5c",
+  "rows": [
+    {
+      "sampleIndex": 19,
+      "id": "constructor:b17-ch-011",
+      "auditedId": "constructor:b17-ch-011",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Опоздал на час",
+      "beforePayload": {
+        "id": "b17-ch-011",
+        "game": "charades",
+        "prompt": "Опоздал на час",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "f7836c09f9eebc4a6e951bb24439522133e04d5bd731e3b2acdac07f71a8ea75",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Качок целует бицепс",
+      "afterPayload": {
+        "id": "b17-ch-011",
+        "game": "charades",
+        "prompt": "Качок целует бицепс",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "e244b26ce110c4ba87be46d3cf286a78a40ff2a78f67a5eb91389a4713cb56b7",
+      "authorReason": "Three visible actions/cues: flex muscular pose, admire and kiss own upper-arm muscle. Specific affectionate mockery of fictional self-admiring gym archetype, absurd vanity rather than generic mishap. Mime only, no actual contact with another player.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Lateness duration cannot be communicated reliably without numbers/speech.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6153846153846154,
+          "constructor:b05-ch-012",
+          "Голубь качает бицепс"
+        ],
+        [
+          0.43902439024390244,
+          "constructor:b17-ch-038",
+          "Пикапер любуется собой"
+        ],
+        [
+          0.42424242424242425,
+          "ordinary:charades:memes:6f623d26abcfb4a0a493",
+          "Абсолют синема"
+        ],
+        [
+          0.42424242424242425,
+          "constructor:b17-ch-009",
+          "Скелет на йоге"
+        ],
+        [
+          0.42105263157894735,
+          "constructor:b12-ch-011",
+          "Скелет на дискотеке"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeldAfterPrompt": "Пьёт из ботинка",
+      "priorHeldAfterPayload": {
+        "id": "b17-ch-011",
+        "game": "charades",
+        "prompt": "Пьёт из ботинка",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorHeldAfterPromptDigest": "873d6f94ff44a028093241b3ee36d7e53ee6f9eddfd1ee3a4c9e99e82c67029f",
+      "previousIndependentHoldReason": "Drinking from a shoe is visible and stupid, but no particular roast archetype/person or mockery cue; strict roast+stupid intersection remains weak. Do not equate any silly mime with friendly roast."
+    },
+    {
+      "sampleIndex": 58,
+      "id": "constructor:b11-im-032",
+      "auditedId": "constructor:b11-im-032",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Соперник в романе",
+      "beforePayload": {
+        "id": "b11-im-032",
+        "game": "imposter",
+        "prompt": "Соперник в романе",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Конкурент",
+          "Ревнивец"
+        ]
+      },
+      "beforePromptDigest": "0df998a6960189349221769496a7ea8d06d397b33a0004519b6da6ed2efcb4bc",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Ревнивые допросы",
+      "afterPayload": {
+        "id": "b11-im-032",
+        "game": "imposter",
+        "prompt": "Ревнивые допросы",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Требует показать интимный чат с бывшим",
+          "Требует назвать всех секс-партнёров"
+        ]
+      },
+      "afterPromptDigest": "7f4bdac4f49e4c19a96faed7625f1d1178a32ac806b9372d64b03647cc2fcf8b",
+      "authorReason": "Two explicit jealous-control demands over sexual past. Shared intrusive jealousy theme; clear access-to-digital-conversation versus interrogation/list of partners. Fictional bluffer labels only; never request actual chat or sexual history.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Competitor and jealous person can be the same person, different criteria not balanced distinct identities.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5142857142857142,
+          "constructor:b16-im-024",
+          "Секретные переписки"
+        ],
+        [
+          0.4827586206896552,
+          "constructor:b11-im-001",
+          "Дворовые игры"
+        ],
+        [
+          0.48,
+          "constructor:b11-im-020",
+          "Две доски"
+        ],
+        [
+          0.45714285714285713,
+          "constructor:v50-growth-a-imposter-opinion-02",
+          "Мнение о творчестве"
+        ],
+        [
+          0.45714285714285713,
+          "constructor:b16-im-014",
+          "Свидание на природе"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeldAfterPrompt": "Ревнивые требования к партнёру",
+      "priorHeldAfterPayload": {
+        "id": "b11-im-032",
+        "game": "imposter",
+        "prompt": "Ревнивые требования к партнёру",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Требует показать личные нюдсы",
+          "Требует перечислить всех, с кем спал"
+        ]
+      },
+      "priorHeldAfterPromptDigest": "cda902b3d7dfd17e31a40da30c0ca2624714f20b0379aadb51ab2c4a3557a1b6",
+      "previousIndependentHoldReason": "Requesting private nudes can be pressure/sexual interest but not specifically jealousy, whereas demanding partner count may be interrogation. Their shared red-flag umbrella fits but adultJealousy narrow tag not guaranteed by first private role; pair header does not reliably establish it for deduction. Need two equally clear jealous demands."
+    },
+    {
+      "sampleIndex": 67,
+      "id": "ordinary:lie:spicy:875bfec26c7e4eef1c47",
+      "auditedId": "ordinary:lie:spicy:875bfec26c7e4eef1c47",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Три причины, почему я якобы тащил упаковку белья через весь город.",
+      "beforePayload": "Три причины, почему я якобы тащил упаковку белья через весь город.",
+      "beforePromptDigest": "cbbf42f8d8ddb35e8d4922b9334c17dd7d9556d4df926270e90528321d7fbd5b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две неловкие истории из секс-шопа, которые ты слышал, и одну выдуманную. Без имён.",
+      "afterPayload": "Две неловкие истории из секс-шопа, которые ты слышал, и одну выдуманную. Без имён.",
+      "afterPromptDigest": "5764d79bf7f6a4e74b8e82a2850cf136d8b3ca2d1725e28a00d9ae4d9476f60e",
+      "authorReason": "Reviewer-requested natural exact wording; two heard incidents plus one fabricated story. Adult category, voluntary anecdotes, no personal identifying details.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Three hypothetical reasons could all be invented; truth/lie mechanic not explicit.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6993006993006993,
+          "constructor:b18-li-011",
+          "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+        ],
+        [
+          0.68,
+          "constructor:b18-li-038",
+          "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай."
+        ],
+        [
+          0.6785714285714286,
+          "constructor:t15-lie-009",
+          "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён."
+        ],
+        [
+          0.6222222222222222,
+          "constructor:t15-lie-006",
+          "Два кринжовых подката, которые ты слышал, и один выдуманный."
+        ],
+        [
+          0.6060606060606061,
+          "ordinary:lie:memes:32ccc31f82c0cad3f42d",
+          "Две смешные фотографии, которые ты делал, и одна выдумка."
+        ]
+      ],
+      "futureVersion": "ordinary local prompt only; Lie uses player-entered statements online, verify actual compatibility prior integration",
+      "priorHeldAfterPrompt": "Две реально слышанные неловкие истории из секс-шопа и одну выдуманную. Без имён.",
+      "priorHeldAfterPayload": "Две реально слышанные неловкие истории из секс-шопа и одну выдуманную. Без имён.",
+      "priorHeldAfterPromptDigest": "a7487c81d0ab226140a1f890b412f99e7f1cc8456f686a8f1e226d8abe8871c7",
+      "previousIndependentHoldReason": "Clear two heard anecdotes plus invented third, safe adult no-names framing, but «две реально слышанные неловкие истории» is artificial participial stack. Prefer «Две неловкие истории из секс-шопа, которые ты слышал, и одну выдуманную. Без имён.» Exact wording held for naturalness, not adult topic."
+    },
+    {
+      "sampleIndex": 79,
+      "id": "constructor:b11-ph-027",
+      "auditedId": "constructor:b11-ph-027",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Утюг в трусах гладит галстук.",
+      "beforePayload": {
+        "id": "b11-ph-027",
+        "game": "phone",
+        "prompt": "Утюг в трусах гладит галстук.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "aa4688da157708f902c2b719e4d88cd24d58d5b86fd09e47ee56fdc5bc88812d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Стриптизёр зацепился трусами за шест.",
+      "afterPayload": {
+        "id": "b11-ph-027",
+        "game": "phone",
+        "prompt": "Стриптизёр зацепился трусами за шест.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "bba50d94585693cbb8c05b83ac53a553c3d57c3f4984346d3eb5eb8fe0a593c7",
+      "authorReason": "One visibly recognizable adult stage performer with underwear snagged on a pole; concrete wardrobe malfunction and awkward situation rather than giant body-object shock. Non-graphic comic drawing, no real striptease task.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Anthropomorphic iron in underwear is tame absurdity, not intensity-five adult.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.38235294117647056,
+          "constructor:b17-ph-018",
+          "Автомобиль с брекетами улыбается."
+        ],
+        [
+          0.38095238095238093,
+          "constructor:b12-ph-032",
+          "Принтер выдаёт лист с сердцем и адресом доставки."
+        ],
+        [
+          0.3783783783783784,
+          "constructor:b12-ph-004",
+          "Студент заснул на защите, обняв ноутбук."
+        ],
+        [
+          0.3684210526315789,
+          "constructor:b12-ph-015",
+          "Кавалер дарит цветок роботу на остановке."
+        ],
+        [
+          0.3684210526315789,
+          "constructor:b11-ph-001",
+          "Клоун катается на карусели задом наперёд."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeldAfterPrompt": "Гигантская жопа сбивает спутник.",
+      "priorHeldAfterPayload": {
+        "id": "b11-ph-027",
+        "game": "phone",
+        "prompt": "Гигантская жопа сбивает спутник.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorHeldAfterPromptDigest": "87fdabb77d02b5211d236388833a4aaee5095cb4d9e3e6ac7a3639924d7b4361",
+      "previousIndependentHoldReason": "Visually drawable coarse anatomy plus satellite, but shock relies only on oversized butt and profanity, a juvenile body-object gag rather than strong adult party humor. Need a specific absurd adult social situation with visible punchline, not crude word alone."
+    },
+    {
+      "sampleIndex": 96,
+      "id": "constructor:b11-sp-002",
+      "auditedId": "constructor:b11-sp-002",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Типография небольших визиток",
+      "beforePayload": {
+        "id": "b11-sp-002",
+        "game": "spy",
+        "prompt": "Типография небольших визиток",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Печатник",
+          "Дизайнер",
+          "Заказчик",
+          "Резчик",
+          "Менеджер",
+          "Упаковщик"
+        ]
+      },
+      "beforePromptDigest": "8be38f97ee76769704f1901588a81169c1d096c8a1de807aeb05929fb02e5ad5",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Типография шуточных офисных табличек",
+      "afterPayload": {
+        "id": "b11-sp-002",
+        "game": "spy",
+        "prompt": "Типография шуточных офисных табличек",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Печатник",
+          "Дизайнер",
+          "Заказчик",
+          "Резчик",
+          "Менеджер",
+          "Упаковщик"
+        ]
+      },
+      "afterPromptDigest": "6ec5afd8c2553857acc692cf10ebc93932ac5d40977d9079eb98b5afd67f311c",
+      "authorReason": "Realistic printshop specializing in funny office signs, no specific hidden slogan to infer. Existing six distinct roles remain plausible and unchanged.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "Generic small-business venue; fair roles but no comedy or particularly distinctive angle.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4935064935064935,
+          "constructor:b10-sp-032",
+          "Агентство шуточных романтических открыток"
+        ],
+        [
+          0.475,
+          "constructor:b16-sp-025",
+          "Редакция журнала о неудачных любовных аферах"
+        ],
+        [
+          0.46153846153846156,
+          "constructor:b11-sp-027",
+          "Типография этикеток для интимной продукции"
+        ],
+        [
+          0.4375,
+          "constructor:b18-sp-022",
+          "Мастерская любовных открыток"
+        ],
+        [
+          0.4375,
+          "constructor:b18-sp-015",
+          "Мастерская кукольных домиков"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeldAfterPrompt": "Типография офисных табличек «Не бесить бухгалтера»",
+      "priorHeldAfterPayload": {
+        "id": "b11-sp-002",
+        "game": "spy",
+        "prompt": "Типография офисных табличек «Не бесить бухгалтера»",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Печатник",
+          "Дизайнер",
+          "Заказчик",
+          "Резчик",
+          "Менеджер",
+          "Упаковщик"
+        ]
+      },
+      "priorHeldAfterPromptDigest": "ad74aeaaf7d7dd244833a705e40a0f5dbb5f6666c66f9f015450a6cfa38cb8d6",
+      "previousIndependentHoldReason": "Printing shop specializing in humorous office signs is already a useful location, but exact added slogan creates arbitrary specificity spy cannot infer (many office signs). Remove the exact text to preserve deducible location and include humor via general sign production, not hidden arbitrary quote."
+    }
+  ]
+}

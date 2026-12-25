@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {activeTopicCatalogV51GrowthA,activeTopicCatalogV51GrowthB,activeTopicCatalogV51MOnly,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {activeTopicCatalogV51GrowthA,activeTopicCatalogV51GrowthB,activeTopicCatalogV51MOnly,activeTopicCatalogV52Final as activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
 import {eligibleCards,GAME_IDS,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
 const read=p=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/'+p,import.meta.url)));
@@ -14,7 +14,7 @@ test('actual V52 union contains only 43 independently approved new cards and 11 
  assert.equal(b.size,3501);assert.equal(g.size,3544);assert.equal(mOnly.size,3501);assert.equal(a.size,3544);validateCatalog(actual);
  for(const [id,c] of b){assert.deepEqual(g.get(id),c);assert.deepEqual(mOnly.get(id),repairs.get(id)??c);assert.deepEqual(a.get(id),repairs.get(id)??c);}
  for(const [id,c] of additions){assert.ok(!b.has(id)&&!repairs.has(id));assert.deepEqual(g.get(id),c);assert.deepEqual(a.get(id),c);}
- const prior=read('v51-original-growth-b/previous-priority-proof.json'),proof=read('v37-constructor-priority/proof.json'),w=editorialPriorityFor(actual),by=new Map(proof.records.map(r=>[r.id,r]));
+ const prior=read('v51-original-growth-b/previous-priority-proof.json'),proof=read('v53-original-growth-c/previous-priority-proof.json'),w=editorialPriorityFor(actual),by=new Map(proof.records.map(r=>[r.id,r]));
  assert.equal(prior.records.length,1247);assert.equal(proof.records.length,1301);
  for(const r of prior.records)assert.deepEqual(by.get(r.id),r);
  for(const id of [...additions.keys(),...repairs.keys()])assert.equal(w[id],1.2);
