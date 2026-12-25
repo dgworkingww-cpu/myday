@@ -594,6 +594,55 @@ for(const [i,r] of auditI.entries()){
  add(row,r.decision,v.mean,r.hardFailures,r.reason,auditIDir+'audit-i-review.json',i);
 }
 
+
+// Eleventh disjoint audit K: exact independent constructor review. Held J excluded from runtime.
+const auditKDir='docs/editorial-sources/iterations/v47-audit-k/';
+const auditKLedger=load(auditKDir+'ledger.json'),auditKBy=new Map(auditKLedger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(auditKLedger.files)){load(auditKDir+file);if(inputs[auditKDir+file]!==hash)throw Error('Audit-K exact source mismatch '+file);}
+const candidatesK=load(auditKDir+'candidate15.json').rows,gateK=load(auditKDir+'independent-gate15.json'),acceptedK=load(auditKDir+'accepted-only.json');
+const cK=new Map(candidatesK.map(r=>[r.id,r])),gK=new Map(gateK.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+if(cK.size!==15||gK.size!==12||acceptedK.length!==12||auditKBy.size!==7||gateK.candidateSha256!==inputs[auditKDir+'candidate15.json'])throw Error('Audit-K exact counts/gate linkage');
+for(const [i,r] of acceptedK.entries()){
+ const c=cK.get(r.id),g=gK.get(r.id),l=auditKBy.get(r.id),scores=Object.values(r.scores10);
+ if(!c||!g||JSON.stringify(g)!==JSON.stringify(r)||r.decision!=='pass'||r.hardFailures.length||scores.length!==10||scores.some(x=>!Number.isFinite(x)||x<8||x>10)||r.mean<8||Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100)/100!==r.mean)throw Error('Audit-K invalid verdict '+r.id);
+ if(r.scope!=='constructor'){if(l)throw Error('Audit-K nonconstructor unexpectedly integrated');continue;}
+ if(!l||l.score!==r.mean)throw Error('Audit-K constructor mismatch '+r.id);
+ for(const key of ['beforePayload','beforePromptDigest','afterPayload','afterPromptDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Audit-K candidate changed '+r.id);
+ for(const key of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[key])!==JSON.stringify(r.afterPayload[key]))throw Error('Audit-K scope changed '+r.id);
+ if(digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforePromptDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforePromptDigest)throw Error('Audit-K exact linkage '+r.id);
+ const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Audit-K selector mismatch '+r.id);
+ add(row,'pass',r.mean,[],r.independentReason,auditKDir+'accepted-only.json',i);
+}
+const minimumCK=load(auditKDir+'minimum-candidate5.json').rows,minimumGK=load(auditKDir+'minimum-independent-gate5.json'),minimumAK=load(auditKDir+'minimum-accepted-only.json');
+const cmK=new Map(minimumCK.map(r=>[r.id,r])),gmK=new Map(minimumGK.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+if(cmK.size!==5||gmK.size!==4||minimumAK.length!==4||minimumGK.candidateSha256!==inputs[auditKDir+'minimum-candidate5.json'])throw Error('Audit-K second batch linkage');
+for(const [i,r] of minimumAK.entries()){
+ const c=cmK.get(r.id),g=gmK.get(r.id),l=auditKBy.get(r.id),scores=Object.values(r.scores10);
+ if(!c||!g||JSON.stringify(g)!==JSON.stringify(r)||r.scope!=='constructor'||r.decision!=='pass'||r.hardFailures.length||scores.length!==10||scores.some(x=>!Number.isFinite(x)||x<8||x>10)||r.mean<8||Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100)/100!==r.mean||!l||l.score!==r.mean)throw Error('Audit-K invalid minimum verdict '+r.id);
+ for(const key of ['beforePayload','beforePromptDigest','afterPayload','afterPromptDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Audit-K minimum candidate changed '+r.id);
+ for(const key of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[key])!==JSON.stringify(r.afterPayload[key]))throw Error('Audit-K minimum scope changed '+r.id);
+ if(digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforePromptDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforePromptDigest)throw Error('Audit-K minimum exact linkage '+r.id);
+ const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Audit-K minimum selector mismatch '+r.id);
+ add(row,'pass',r.mean,[],r.independentReason,auditKDir+'minimum-accepted-only.json',i);
+}
+const originalK=load(auditKDir+'audit-k-review.json'),sampleK=load(auditKDir+'audit-k-sample150.json'),adaptK=load(auditKDir+'audit-k-protocol2-adapter.json'),summaryK=load(auditKDir+'audit-k-summary.json'),auditK=adaptK.rows,heldJIds=load(auditKDir+'prior-held-j-disjoint-ids.json');
+if(originalK.length!==150||auditK.length!==150||sampleK.rows.length!==150||summaryK.ledgerSha256!==inputs[auditKDir+'audit-k-review.json']||summaryK.sampleSha256!==inputs[auditKDir+'audit-k-sample150.json']||adaptK.originalSHA256!==summaryK.ledgerSha256||heldJIds.rows.length!==150)throw Error('Audit-K history linkage');
+const priorKIds=new Set([...audited,...auditB,...auditC,...auditD,...auditE,...auditF,...auditG,...auditH,...auditI,...heldJIds.rows].map(r=>r.id)),sampleKBy=new Map(sampleK.rows.map(r=>[r.id,r]));
+if(priorKIds.size!==1320||new Set(auditK.map(r=>r.id)).size!==150)throw Error('Audit-K historical disjoint count');
+for(const [i,r] of auditK.entries()){
+ const o=originalK[i],sr=sampleKBy.get(r.id),adapt=structuredClone(o);adapt.hardFailures=adapt.hardFailures.map(x=>adaptK.hardFailureAliases[x]??x);adapt.readability.reason=adapt.reason;if(adapt.source)adapt.source.status=adaptK.statusAliases[adapt.source.status]??adapt.source.status;if(adapt.media)adapt.media.status=adaptK.statusAliases[adapt.media.status]??adapt.media.status;if(adapt.fact)adapt.fact.status=adaptK.statusAliases[adapt.fact.status]??adapt.fact.status;
+ if(JSON.stringify(adapt)!==JSON.stringify(r)||priorKIds.has(r.id)||!sr||sr.promptDigest!==r.promptDigest||JSON.stringify(sr.payload)!==JSON.stringify(r.actualPayload)||sr.prompt!==r.actualPrompt)throw Error('Audit-K exact protocol adapter/sample mismatch '+r.id);
+}
+const validatedK=checkLedgerV2(sampleK,auditK);if(!validatedK.ok)throw Error('Audit-K evidence invalid '+JSON.stringify(validatedK.issues));
+const beforeK={...inv,rows:inv.rows.map(r=>{const l=auditKBy.get(r.id);return l?{...r,prompt:l.before.prompt,payload:l.before,promptDigest:l.priorDigest}:r;})};
+const currentK=checkLedgerV2(beforeK,auditK.filter(r=>r.reviewContext.scope==='constructor'));if(!currentK.ok)throw Error('Audit-K original constructor mismatch '+JSON.stringify(currentK.issues));
+for(const [i,r] of auditK.entries()){
+ const row=exact(r.id,r.promptDigest,r.reviewContext);if(!row)continue;
+ if(JSON.stringify(r.actualPayload)!==JSON.stringify(row.payload)||r.actualPrompt!==row.prompt)throw Error('Audit-K current payload mismatch '+r.id);
+ const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit-K row '+r.id);
+ add(row,r.decision,v.mean,r.hardFailures,r.reason,auditKDir+'audit-k-protocol2-adapter.json',i);
+}
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

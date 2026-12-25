@@ -1,0 +1,113 @@
+{
+  "base": "V45 frozen actual catalog49 6295 selectors",
+  "catalog": 49,
+  "sampleSha256": "cec9fdc9a7a4ae4aa7af5f8ac0b7d0b5d748d85460c1a8dd4b9ad81eed79d349",
+  "ledgerSha256": "7e40cd8627ed4665671a79b7c7f424c43db25c5c0da3e7db0a8bc707cee8b494",
+  "counts": {
+    "pass": 110,
+    "revise": 40
+  },
+  "byGame": {
+    "alias": {
+      "pass": 5,
+      "revise": 2
+    },
+    "auction": {
+      "pass": 4,
+      "revise": 3
+    },
+    "caption": {
+      "pass": 6,
+      "revise": 1
+    },
+    "charades": {
+      "pass": 5,
+      "revise": 3
+    },
+    "court": {
+      "pass": 7
+    },
+    "dare": {
+      "revise": 3,
+      "pass": 4
+    },
+    "five": {
+      "pass": 5,
+      "revise": 2
+    },
+    "flag": {
+      "pass": 7
+    },
+    "identity": {
+      "pass": 4,
+      "revise": 3
+    },
+    "imposter": {
+      "pass": 7
+    },
+    "lie": {
+      "revise": 2,
+      "pass": 5
+    },
+    "never": {
+      "pass": 6,
+      "revise": 1
+    },
+    "phone": {
+      "pass": 5,
+      "revise": 2
+    },
+    "ranking": {
+      "pass": 6,
+      "revise": 1
+    },
+    "spy": {
+      "pass": 5,
+      "revise": 2
+    },
+    "story": {
+      "pass": 6,
+      "revise": 1
+    },
+    "svoyak": {
+      "pass": 4,
+      "revise": 4
+    },
+    "sync": {
+      "revise": 3,
+      "pass": 4
+    },
+    "truth": {
+      "pass": 6,
+      "revise": 1
+    },
+    "who": {
+      "pass": 6,
+      "revise": 2
+    },
+    "wrong": {
+      "pass": 3,
+      "revise": 4
+    }
+  },
+  "adult": {
+    "revise": 12,
+    "pass": 26
+  },
+  "hardStops": {
+    "category": 20,
+    "mechanic": 12,
+    "privacy-minimization": 1,
+    "audio-audition-pending": 1,
+    "ambiguity": 4,
+    "answer-leak": 2
+  },
+  "mediaDistinct": 11,
+  "visualDecodedInspected": 10,
+  "audioNotPlayed": 1,
+  "factSourcesChecked": 6,
+  "trendSourceRows": 11,
+  "strictGate": "Every applicable axis >=8, mean >=8 and no hard stop. Manual editorial judgment, not human party playtesting.",
+  "selection": "Prior A–J IDs, payload digests, stable quiz slots excluded; all exact active previously unreviewed 150; 21 mechanics; adult/safe party and low-tier mix, not uniform random.",
+  "limits": "Source text verified, no external protected music/footage downloaded or played. 8 real creative/photo clue assets, two generated rebus images accurately classified, one existing nonmusic audio decoded not physically auditioned. No runtime edits/deploy."
+}

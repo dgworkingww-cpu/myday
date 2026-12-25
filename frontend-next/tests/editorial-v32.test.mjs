@@ -1,3 +1,4 @@
+import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
 import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {reviewOrdinaryV44} from "../src/games/editorial-ordinary-v44.ts";
 import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
@@ -24,7 +25,7 @@ test('12 gate-approved replacements: 11 memes and one spicy, same payloads/count
   const all=moods.flatMap(m=>get(game,m));assert.equal(new Set(all.map(c=>stockKey(game,c))).size,all.length,game);
   const mix=get(game,'mix').map(key),clean=['party','memes','smart'].flatMap(m=>get(game,m)).map(key);assert.deepEqual([...mix].sort(),clean.sort());
   for(const r of stockChangesV32.filter(r=>r.game===game)){
-   const [effective]=reviewOrdinaryV45(game,r.mood,reviewOrdinaryV44(game,r.mood,[r.after]));const deck=get(game,r.mood).map(key);assert.equal(deck.filter(x=>x===key(effective)).length,1,game+' '+key(r.after));assert.ok(!deck.includes(key(r.before)));
+   const [effective]=reviewOrdinaryV47K(game,r.mood,reviewOrdinaryV45(game,r.mood,reviewOrdinaryV44(game,r.mood,[r.after])));const deck=get(game,r.mood).map(key);assert.equal(deck.filter(x=>x===key(effective)).length,1,game+' '+key(r.after));assert.ok(!deck.includes(key(r.before)));
    assert.deepEqual(reviewV32Stock(game,r.mood,[r.before]),[r.after]);
    assert.equal(mix.includes(key(effective)),r.mood==='memes');
    for(const m of moods.filter(m=>m!==r.mood))assert.ok(!get(game,m).map(key).includes(key(effective)),game+' '+m+' leakage');

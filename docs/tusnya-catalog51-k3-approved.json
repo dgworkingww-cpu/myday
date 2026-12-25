@@ -1,0 +1,389 @@
+{
+  "acceptedOnlySHA256": "df271b2e1f166f915c6bf818d3e21a0f2a28293757719982aa27efb8f85d0de2",
+  "accepted": [
+    {
+      "sampleIndex": 116,
+      "id": "svoyak:50:Шлакоблокунь: Быт после апокалипсиса:2:86c667319b6de9d36823",
+      "auditedId": "svoyak:49:Шлакоблокунь: Быт после апокалипсиса:2:86c667319b6de9d36823",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Куда звонить, если телефон неожиданно начал поливать газон? Склей слова: общий стык один раз.",
+      "beforePayload": {
+        "choices": [
+          "Телефонтанчик",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления."
+      },
+      "beforePromptDigest": "2119a78e082a7329aa5039ff2db55f6570b30a4141ab5ecd0ae52af7472cf6ba",
+      "beforeMedia": "media/v16/m-06adfa3892832a.webp",
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Что за гибрид на экране? Склей слова: общий стык один раз.",
+      "afterPayload": {
+        "choices": [
+          "Телеливень",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления."
+      },
+      "afterPromptDigest": "f962f3e9d9d727e57f237a3a745d86e2e0e2a476186fa23174119688c4d7b656",
+      "afterMedia": "media/v16/m-06adfa3892832a.webp",
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Replace valid competing diminutive answer with non-fusion; existing original AI hybrid shown, one exact shared фон, preserve choice answer/credit/aliases and typed=false.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "existing original generated rebus asset; no factual external source or meme claim",
+        "mediaSha256": "06adfa3892832af83b66a4c93d5faccdbaa6317c818b24c3f7b659ef52aee612",
+        "rights": "existing TUSNYA original AI artwork"
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Куда звонить, если телефон неожиданно начал поливать газон? Склей слова: общий стык один раз.",
+        "choices": [
+          "Телефонтанчик",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления.",
+        "photo": "media/v16/m-06adfa3892832a.webp",
+        "alt": "Смартфон со струёй воды, встроенной вместо экрана, как фонтан.",
+        "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+        "aliases": [
+          "Телефонтан",
+          "телефонтан",
+          "телефон тан"
+        ],
+        "typed": false
+      },
+      "beforeFullQuestionSHA256": "d791aa0023be30b407619ec91392dcc344034d5f0e915fad15f08f5216bf1880",
+      "afterFullQuestion": {
+        "prompt": "Что за гибрид на экране? Склей слова: общий стык один раз.",
+        "choices": [
+          "Телеливень",
+          "Телефонтан",
+          "Телефонфонтан",
+          "Фонтанотелефон"
+        ],
+        "correct": 1,
+        "explanation": "теле[фон] + [фон]тан. Сухой чехол не спасёт от обновления.",
+        "photo": "media/v16/m-06adfa3892832a.webp",
+        "alt": "Смартфон со струёй воды, встроенной вместо экрана, как фонтан.",
+        "credit": "Оригинальная ИИ-иллюстрация ТУСНИ (ребус, не фото мема)",
+        "aliases": [
+          "Телефонтан",
+          "телефонтан",
+          "телефон тан"
+        ],
+        "typed": false
+      },
+      "afterFullQuestionSHA256": "12f5150f2ed5b97e46801b6f8b113e1e974f0c777e86af116db43557eafe8cd5",
+      "theme": "Шлакоблокунь: Быт после апокалипсиса",
+      "tier": 2,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Фактически изображены смартфон и фонтан; при одном общем фон получается Телефонтан. Телеливень не объединяет оба предмета, Телефонфонтан повторяет стык, Фонтанотелефон меняет порядок. Alt описывает предметы, не выдаёт итоговое слово. Реальный оригинальный ИИ-ребус, без ложного мема.",
+      "sourceVerification": [
+        {
+          "observed": "Existing original AI illustration byte hash 06adfa3892832af83b66a4c93d5faccdbaa6317c818b24c3f7b659ef52aee612; actual image visual inspection confirms source objects; no external media."
+        }
+      ],
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 118,
+      "id": "svoyak:50:Автомат продаёт ЧТО?:3:5d5065aab646e801ba63",
+      "auditedId": "svoyak:49:Автомат продаёт ЧТО?:3:5d5065aab646e801ba63",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что продаёт этот японский автомат, будто это напитки?",
+      "beforePayload": {
+        "choices": [
+          "Сухой шампунь",
+          "Витамины",
+          "Ароматизированную воду",
+          "Парфюм"
+        ],
+        "correct": 3,
+        "explanation": "В 2026 сфотографирован автомат с духами. Это настоящий автомат, а не концепт."
+      },
+      "beforePromptDigest": "e8e148f3198aeb5960841e1b75639b141faefdf9fb16a6c9ff254ebf82bf7035",
+      "beforeMedia": "media/v16/m-487b6838eb40d9.webp",
+      "beforeSource": "https://commons.wikimedia.org/wiki/File:Perfume_vending_machine_exterior_in_Japan,_2026.jpg",
+      "beforeLicense": "https://creativecommons.org/licenses/by-sa/4.0",
+      "afterPrompt": "В японском городе Куре автомат продаёт бутылки с целой рыбой внутри. Что там за жидкость?",
+      "afterPayload": {
+        "choices": [
+          "Рыбный бульон для готовки",
+          "Рисовый лимонад",
+          "Морская вода для аквариума",
+          "Чай с водорослями"
+        ],
+        "correct": 0,
+        "explanation": "Это жидкая приправа даси: производитель Dashi Doraku кладёт в бутылку целую жареную летучую рыбу. Такой автомат работает в Куре."
+      },
+      "afterPromptDigest": "73650ccb736f3a1451f1682beaae47fcc8cca4aafd4e73e46902a392a3c2403e",
+      "afterMedia": null,
+      "afterSource": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/",
+      "afterLicense": null,
+      "authorReason": "Replace answer-leaking photograph and internally discrepant source date with a specific strange real vending product, manufacturer confirms whole fish & tourism guide exact machine. Text only; no new photo claimed. Preserve complete theme tier3. Old image/room retained unchanged.",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "sourceEvidence": {
+        "role": "factual primary local tourism guide + manufacturer product description",
+        "url": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/",
+        "corroboration": "https://dashidouraku.com/product/",
+        "checkedAt": "2026-12-25",
+        "evidence": "Tourism direct line44 identifies Kure machine and fish/kelp broth; manufacturer direct line56 confirms whole roasted flying fish in PET bottle. No current viral claim; no photo extracted.",
+        "heldOldPhoto": "prominent English answer in pixels and inconsistent March/April date, no infringement claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Что продаёт этот японский автомат, будто это напитки?",
+        "choices": [
+          "Сухой шампунь",
+          "Витамины",
+          "Ароматизированную воду",
+          "Парфюм"
+        ],
+        "correct": 3,
+        "explanation": "В 2026 сфотографирован автомат с духами. Это настоящий автомат, а не концепт.",
+        "alt": "Торговый аппарат с маленькими позициями.",
+        "credit": "Perfume vending machine exterior in Japan, 2026.jpg — 河口 耀星 | CC BY-SA 4.0 | resized/converted to WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Perfume_vending_machine_exterior_in_Japan,_2026.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "photo": "media/v16/m-487b6838eb40d9.webp"
+      },
+      "beforeFullQuestionSHA256": "a541b8b21d612cbb8c9b9080161f20c93998e408f3fce13e0acf990f11179429",
+      "afterFullQuestion": {
+        "prompt": "В японском городе Куре автомат продаёт бутылки с целой рыбой внутри. Что там за жидкость?",
+        "choices": [
+          "Рыбный бульон для готовки",
+          "Рисовый лимонад",
+          "Морская вода для аквариума",
+          "Чай с водорослями"
+        ],
+        "correct": 0,
+        "explanation": "Это жидкая приправа даси: производитель Dashi Doraku кладёт в бутылку целую жареную летучую рыбу. Такой автомат работает в Куре.",
+        "reference": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/"
+      },
+      "afterFullQuestionSHA256": "9b68932e237d66b1d439a850fabcc473679f34e442ed5412901eb5046e55e358",
+      "theme": "Автомат продаёт ЧТО?",
+      "tier": 3,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Факт прямо подтверждают туристическое ведомство/производитель; среди четырёх вариантов только бульон соответствует продукту. Странный реальный автомат сохраняет тематический tier3 и не выдаёт ответ текстом на фото. Это текстовая замена, а не ещё одна медиа-карточка.",
+      "sourceVerification": [
+        {
+          "url": "https://joyinhiroshima.com/todo/food-stores/dashi-doraku-vending-machines/",
+          "observed": "Lines37–40 confirms actual bottled dashi vending machine in Kure and fish/kelp ingredients.",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://dashidouraku.com/product/",
+          "observed": "Lines49–56 manufacturer confirms whole roasted flying fish in PET bottle, soy-based dashi.",
+          "checked": "2026-12-25"
+        }
+      ],
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 119,
+      "id": "svoyak:50:Нейрозвери:4:153493d8fad983791386",
+      "auditedId": "svoyak:49:Нейрозвери:4:153493d8fad983791386",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какое мемное слово с суффиксом «-ость» стало ярлыком кошачьего сленга?",
+      "beforePayload": {
+        "choices": [
+          "Плаксик",
+          "Бурмалда",
+          "Котость",
+          "Черемша"
+        ],
+        "correct": 2,
+        "explanation": "Котость. Нелепые слова с приставками и суффиксами «муринского» словаря."
+      },
+      "beforePromptDigest": "9e2ed0377157c7f9164d64bcca31efd6607dac3a09d844d6e9d1e5b6b7c49b34",
+      "beforeMedia": null,
+      "beforeSource": "https://www.mlg.ru/ratings/research/15270/",
+      "beforeLicense": null,
+      "afterPrompt": "Сёмга в советском нейробрейнроте вообще не рыба. Каких двух зверей в ней объединили?",
+      "afterPayload": {
+        "choices": [
+          "Тигра и кролика",
+          "Льва и ежа",
+          "Лису и мышь",
+          "Медведя и белку"
+        ],
+        "correct": 0,
+        "explanation": "Сёмга — тигрокролик из выдуманных ИИ-историй про СССР, где к Черемше присоединились другие гибриды."
+      },
+      "afterPromptDigest": "68b6319ae087e157839604f689f16a2b7ee8d6150b538b1c059116f6ca922f04",
+      "afterMedia": null,
+      "afterSource": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+      "afterLicense": null,
+      "authorReason": "Specific body-composition fact, no suffix answer echo. Source MLG first-half report lines139–145 directly says tiger-rabbit. Existing question about Sёмга hiding in batteries is distinct fact, not this body identity. No claim December rank, no music/video.",
+      "previousHardStops": [
+        "answer-leak"
+      ],
+      "sourceEvidence": {
+        "role": "dated first-half social-media trend report, direct text",
+        "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "checkedAt": "2026-12-25",
+        "evidence": "MLG direct line145 calls Sёмga tiger-rabbit; line119 context pseudo-nostalgic AI stories. No original media retrieved."
+      },
+      "status": "author proposal only; independent gate pending",
+      "beforeFullQuestion": {
+        "prompt": "Какое мемное слово с суффиксом «-ость» стало ярлыком кошачьего сленга?",
+        "choices": [
+          "Плаксик",
+          "Бурмалда",
+          "Котость",
+          "Черемша"
+        ],
+        "correct": 2,
+        "explanation": "Котость. Нелепые слова с приставками и суффиксами «муринского» словаря.",
+        "reference": "https://www.mlg.ru/ratings/research/15270/",
+        "aliases": [
+          "котость",
+          "Котость"
+        ]
+      },
+      "beforeFullQuestionSHA256": "b815133b6b8ec7cbc4594c2113d8217516541f81f0b545a40942ed86fd185f61",
+      "afterFullQuestion": {
+        "prompt": "Сёмга в советском нейробрейнроте вообще не рыба. Каких двух зверей в ней объединили?",
+        "choices": [
+          "Тигра и кролика",
+          "Льва и ежа",
+          "Лису и мышь",
+          "Медведя и белку"
+        ],
+        "correct": 0,
+        "explanation": "Сёмга — тигрокролик из выдуманных ИИ-историй про СССР, где к Черемше присоединились другие гибриды.",
+        "reference": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+        "aliases": [
+          "тигра и кролика",
+          "тигр и кролик",
+          "тигрокролик"
+        ]
+      },
+      "afterFullQuestionSHA256": "19a5f6fca3750840aa4f08e0deba3c66c2771f6255382ff9dafffac4efa8606f",
+      "theme": "Нейрозвери",
+      "tier": 4,
+      "futureVersion": "catalog51 only, corresponding local + standalone + Hub; immutable <=50, preserve complete cohort",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Точное определение из отчёта первого полугодия: тигрокролик. Все четыре варианта одинаковой формы, единственная правильная комбинация. Не выдаёт ответ суффиксом и не приписывает мему декабрьский рейтинг.",
+      "sourceVerification": [
+        {
+          "url": "https://www.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/",
+          "observed": "Lines139–145 explicitly identifies Sёмga as tiger-rabbit among other AI crossover creatures.",
+          "checked": "2026-12-25"
+        }
+      ],
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "mood": "memes",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    }
+  ]
+}

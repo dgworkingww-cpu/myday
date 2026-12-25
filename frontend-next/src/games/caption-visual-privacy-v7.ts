@@ -1,0 +1,3 @@
+import type {CaptionScene} from "./caption-visual-data.ts";
+/** Caption7: independently reviewed privacy-minimizing crop, same scene and prompts. Old revisions keep original. */
+export function captionSceneV7(scene:CaptionScene):CaptionScene {return scene.id==="caption-photo-v21-dogs"&&scene.sha256==="2ad4f20e7883318c2aa3e8b35e60ad8b7d11edd2c500f79b9079ee6ccdde9b7a"?{...scene,file:"media/v16/m-7ce879e6db0002.webp",sha256:"7ce879e6db000218a786f09c644a607cbf2dc0d71920b9d40c2ab82bf0860714",bytes:76856,width:535,height:331,credit:"Olgierd Rudak / Wikimedia Commons / CC BY-SA 4.0; 2026-08-20; обрезана для исключения номера, WebP",edit:"crop of existing licensed WebP (excludes registration entirely); WebP quality92, metadata stripped"}:scene;}

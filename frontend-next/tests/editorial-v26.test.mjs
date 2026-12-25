@@ -1,3 +1,4 @@
+import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
 import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {reviewOrdinaryV43} from "../src/games/editorial-ordinary-v43.ts";
 import {reviewV31Stock} from "../src/games/editorial-stock-v31.ts";
@@ -75,7 +76,7 @@ test('57 precise replacements are delivered by real ordinary deck selectors acro
   const patches=stockChangesV26.filter(r=>r.game===game);assert.equal(patches.length,3);
   assert.deepEqual(patches.map(r=>r.mood),['party','memes','spicy']);
   for(const p of patches){
-   const [effective]=reviewOrdinaryV45(game,p.mood,reviewOrdinaryV43(game,p.mood,reviewThroughV39Stock(game,p.mood,[p.after])));const deck=get(game,p.mood).map(key);assert.ok(deck.includes(key(effective)),game+' '+p.mood+' '+key(p.after));
+   const [effective]=reviewOrdinaryV47K(game,p.mood,reviewOrdinaryV45(game,p.mood,reviewOrdinaryV43(game,p.mood,reviewThroughV39Stock(game,p.mood,[p.after]))));const deck=get(game,p.mood).map(key);assert.ok(deck.includes(key(effective)),game+' '+p.mood+' '+key(p.after));
    assert.ok(!deck.includes(key(p.before)),game+' obsolete');
    assert.deepEqual(reviewV26Stock(game,p.mood,[p.before]),[p.after]);assert.deepEqual(reviewV26Stock(game,'holiday',[p.before]),[p.before]);
    assert.deepEqual(reviewV26Stock(game,p.mood,[{unchanged:true}]),[{unchanged:true}]);

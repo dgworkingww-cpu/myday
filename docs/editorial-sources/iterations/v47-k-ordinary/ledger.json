@@ -1,0 +1,394 @@
+{
+  "acceptedSourceSHA256": "df271b2e1f166f915c6bf818d3e21a0f2a28293757719982aa27efb8f85d0de2",
+  "sources": [
+    {
+      "sampleIndex": 36,
+      "id": "ordinary:dare:party:97f0580d1c345fe135d4",
+      "auditedId": "ordinary:dare:party:97f0580d1c345fe135d4",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Изобрази человека, которому автозамена разрушила тост.",
+      "beforePayload": "Изобрази человека, которому автозамена разрушила тост.",
+      "beforePromptDigest": "a20a0a6ede3fa0d7036673b345748d8bef947c9aff1e9c0a421aa332abbe9137",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Произнеси тост, будто автозамена вставила в него слово «пылесос».",
+      "afterPayload": "Произнеси тост, будто автозамена вставила в него слово «пылесос».",
+      "afterPromptDigest": "13c10ba02052ef369f400463816f1a515fcb82a5694d27640cec73cb04c0b1d7",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete spoken action with single absurd constraint; no need to guess invisible autocorrect.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Один ясный разговорный перформанс: тост с неожиданным словом. Не нужен телефон, не надо изображать непонятную автозамену или отправлять сообщение.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "dare",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 71,
+      "id": "ordinary:lie:party:62f1bc66be51d9e09183",
+      "auditedId": "ordinary:lie:party:62f1bc66be51d9e09183",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Мой случай с невероятно удачным совпадением.",
+      "beforePayload": "Мой случай с невероятно удачным совпадением.",
+      "beforePromptDigest": "5a02b8343bb45c3b427ef125ec3f6bd0f3da183da83fd7f2f298fed2f7b64066",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два совпадения, от которых ты обалдел, и одно выдуманное.",
+      "afterPayload": "Два совпадения, от которых ты обалдел, и одно выдуманное.",
+      "afterPromptDigest": "6574002ece66d74a90a0f2498cdeacc7fff3ae730582cbba6596b6c72782c024",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two actual personal coincidences and one invented; explicitly matches Lie, voluntary no names.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary only; online Lie/Phone use player-authored entries, not this stock selector",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два правдивых совпадения и одно выдуманное — полный понятный цикл игры. Формулировка живее, нет требования назвать конкретного человека или личные детали.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 88,
+      "id": "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+      "auditedId": "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Бывший пришёл на свидание в чужих трусах.",
+      "beforePayload": "Бывший пришёл на свидание в чужих трусах.",
+      "beforePromptDigest": "c078a172fe34081a14b56c7ff7b33dd137b66f072aad939e2fc6b4bd5aeec858",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "На свидании девушка достаёт букет из бюстгальтеров.",
+      "afterPayload": "На свидании девушка достаёт букет из бюстгальтеров.",
+      "afterPromptDigest": "3925d87c57fb33a80f4c0403dcd73540b70f406af86995407994a6af1297d6ff",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Visible restaurant/date scene and bouquet made of bras; playful adult visual without showing bodies, no invisible ownership/ex status.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary only; online Lie/Phone use player-authored entries, not this stock selector",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 8,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Вместо неугадываемого статуса бывшего и чужой собственности два ясно рисуемых компонента: свидание и букет из лифчиков. Абсурдная взрослая шутка без голого тела или реального унижения, у обычного spicy режима нет отдельного уровня5.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "phone",
+        "mood": "spicy",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 121,
+      "id": "ordinary:sync:party:271d4e31b6c3b2094d12",
+      "auditedId": "ordinary:sync:party:271d4e31b6c3b2094d12",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Пришли на чужой юбилей. Что делаем?",
+      "beforePayload": {
+        "prompt": "Пришли на чужой юбилей. Что делаем?",
+        "choices": [
+          "Уходим",
+          "Поздравляем и уходим",
+          "Селфи на память"
+        ]
+      },
+      "beforePromptDigest": "d7e471cfce70d66f20ad73b10c3d84eb815c91f7e0bfb103543af9660e0bf78f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Пришли на чужой юбилей. Что делаем?",
+      "afterPayload": {
+        "prompt": "Пришли на чужой юбилей. Что делаем?",
+        "choices": [
+          "Ищем выход",
+          "Садимся за стол",
+          "Притворяемся персоналом"
+        ]
+      },
+      "afterPromptDigest": "d69b7df291d3d0631ef93248d9d9a5fdd85553e9216c6e6c458167bad4da38da",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "All three choices materially distinct, same premise, no subset overlap. Requires versioned online parity.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "new Party26 or later exact matching bank, ordinary local selector and Hub/standalone new-room parity; old<=25 immutable",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три взаимоисключающие установки в конкретной неловкой ситуации: уйти, присоединиться, притвориться персоналом. Синхронно выбирать легко, остальные ответы больше не подмножества. Только новая версия Party26 с локальной/серверной паритетностью и прежними пинами.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "sync",
+        "mood": "party",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 149,
+      "id": "ordinary:wrong:holiday:12978881bb85e18bbca6",
+      "auditedId": "ordinary:wrong:holiday:12978881bb85e18bbca6",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "holiday",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "На чём едут с горки?",
+      "beforePayload": [
+        "На чём едут с горки?",
+        "Санки, ватрушка"
+      ],
+      "beforePromptDigest": "d323f68a21917cb7eb140eb50f89e1cd7ec2105f7585fbdde6b7fd158101a36f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Как зовут надувной «бублик», на котором улетают с горки?",
+      "afterPayload": [
+        "Как зовут надувной «бублик», на котором улетают с горки?",
+        "Ватрушка, тюбинг"
+      ],
+      "afterPromptDigest": "2fed079585fd4ce30b3aa132e83f622c89458dbe3c023b9c6e48b06543035324",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clear specific object, canonical synonyms, no sled/skis ambiguity; winter holiday reflex, not safety advice.",
+      "previousHardStops": [
+        "ambiguity"
+      ],
+      "sourceEvidence": {
+        "role": "original fictional or personal party prompt, no third-party content copied; no media required"
+      },
+      "status": "author proposal only; independent gate pending",
+      "futureVersion": "local ordinary selector only (game not among Party25 bank adapters)",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Круглый надувной предмет на зимней горке даёт привычный ответ ватрушка/тюбинг, корень не звучит в вопросе. Блиц Wrong больше не допускает лыжи/санки как альтернативные верные ответы.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "wrong",
+        "mood": "holiday",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "reviewer": "independent QA"
+    }
+  ],
+  "exactSlots": [
+    {
+      "game": "sync",
+      "mood": "party",
+      "index": 13
+    },
+    {
+      "game": "sync",
+      "mood": "mix",
+      "index": 13
+    }
+  ],
+  "pinnedBankHashes": {
+    "bank-v14.ts": "d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40",
+    "bank-v11.ts": "aad5b12f5ea43654f95d7a007148e82e786a427dc8b8c268ffbf2b326de6282b",
+    "bank-v12.ts": "1e6306dd81fe3e072f9382c6591f74a1c8eae3e9ca18cfafe4dfb590873dee9d",
+    "bank-v18.ts": "daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e",
+    "bank-v25.ts": "95166c501d9b41f638913a188f38880d70bac07380bb82f1e82ddf12fa3ace0b",
+    "bank-v21.ts": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+    "bank.ts": "3fa5a911220c300865092a8ef45723aa48e078291d6e0ada51c4223b2a1e3b7e",
+    "bank-v19.ts": "4011751db8aca0a58f5556a37b8530d9d9fccad7f02f18807281e4632d58d833",
+    "bank-v15.ts": "1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4",
+    "bank-v20.ts": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+    "bank-v24.ts": "2ee4aafc4d1e16e2973d92a5d6a7ed8fbfc3f43b77a597bd0323e52d7c8bb5d3",
+    "bank-v13.ts": "75516bc543b44f443a2c71538189946e2ca5cdf13d7787c9291e0fa91c352c7f",
+    "bank-v22.ts": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+    "bank-v9.ts": "cab5c1436893b7935e1bc69878a0d58fb7d838131aeacf666dbb7c245513fa97",
+    "bank-v16.ts": "0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff",
+    "bank-v17.ts": "3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff",
+    "bank-v23.ts": "3248b8dcfb394677ca1007167326f70cd7f3d753fc8cd4dc30886e27c0c4869b"
+  },
+  "engineVersionTransition": {
+    "path": "supabase/functions/tusnya-party/engine.ts",
+    "before": "e7d0843d4890def25836951124cea162498e0d97b588847835e8bda98890ff86",
+    "after": "0fa2161837fbb0527d8562bac93855752faf97061985a54b25dac54e56c2e6d8"
+  },
+  "scope": "four local-only ordinary repairs; safe Sync Party26; adult shared pinned21; other accepted K rows not included",
+  "actualInventory": {
+    "before": 6315,
+    "after": 6315,
+    "active": 6302,
+    "removed": [
+      "ordinary:dare:party:97f0580d1c345fe135d4",
+      "ordinary:lie:party:62f1bc66be51d9e09183",
+      "ordinary:phone:spicy:fbbda7c7c7eb8be69108",
+      "ordinary:sync:party:271d4e31b6c3b2094d12",
+      "ordinary:wrong:holiday:12978881bb85e18bbca6"
+    ],
+    "added": [
+      "ordinary:dare:party:1be82a7eb7a7e8201476",
+      "ordinary:lie:party:a38cc96d6cb13431cd99",
+      "ordinary:phone:spicy:cbd1e9ec48ef4c4a3ac1",
+      "ordinary:sync:party:6e5514c1283c489a9362",
+      "ordinary:wrong:holiday:e59604d706ebabc696da"
+    ],
+    "commonChanged": 0,
+    "beforeSHA256": "0b4942ec97fdec6e21c3d16c628339bf1f70b64c3ddcfb764f0f94bd5fcbc2df",
+    "afterSHA256": "b3793962c777d01c9822d6fafdcfb366380cef6b1fc8c4e3e9093340b4b58fbc"
+  }
+}

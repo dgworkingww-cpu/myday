@@ -1,0 +1,417 @@
+{
+  "status": "HOLD NOT RELEASE ELIGIBLE",
+  "inventoryRows": 6315,
+  "approvedConstructorChanges": 3,
+  "strictCases": 1252650,
+  "strictRawSha256": "c7ad41cd2042f434b6115b1b5ad652c35859f998b0467994a624d588667557d6",
+  "quarantineIds": [
+    "b06-id-002",
+    "b06-id-007",
+    "b06-wr-003",
+    "b08-sy-005",
+    "b09-ch-001",
+    "b10-sy-003",
+    "b11-id-037",
+    "b11-wr-037",
+    "b12-ch-036",
+    "b15-wh-024",
+    "b16-au-019",
+    "b17-ph-026",
+    "b18-al-019",
+    "b18-sp-005",
+    "b19-fi-032",
+    "t15-truth-015"
+  ],
+  "allDecreasesExactNamedQuarantine": true,
+  "rawDecreases": 10006,
+  "newEmpty": 24,
+  "newBelow3": 146,
+  "actualMinimumThresholds": {
+    "identity": 2,
+    "five": 3,
+    "lie": 3,
+    "wrong": 3
+  },
+  "actualMinCrossings": 22,
+  "crossings": [
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 1,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 1,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "safe",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 1,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 1,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "charades",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "audience": "mixed",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 1,
+      "after": 0,
+      "removed": [
+        "b09-ch-001"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "safe",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "safe",
+      "intensity": 2,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "safe",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "safe",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "safe",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "mixed",
+      "intensity": 2,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "mixed",
+      "intensity": 2,
+      "exactIntensity": true,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "mixed",
+      "intensity": 3,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "mixed",
+      "intensity": 4,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    },
+    {
+      "game": "wrong",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "audience": "mixed",
+      "intensity": 5,
+      "exactIntensity": false,
+      "match": "all",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        "b06-wr-003"
+      ],
+      "restored": []
+    }
+  ],
+  "blockingIDs": [
+    "b09-ch-001",
+    "b06-wr-003"
+  ],
+  "reason": "Previously playable singleton Charades and equal-share Wrong lost minimum eligible cards. Five exact proposals awaiting independent review. Held prior J unchanged."
+}

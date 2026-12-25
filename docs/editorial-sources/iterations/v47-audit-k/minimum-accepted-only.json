@@ -1,0 +1,412 @@
+[
+  {
+    "sampleIndex": 28,
+    "id": "constructor:b09-ch-001",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "childhood",
+      "humor"
+    ],
+    "adult": false,
+    "availability": "active",
+    "beforePrompt": "Съезд с горки",
+    "beforePayload": {
+      "id": "b09-ch-001",
+      "game": "charades",
+      "prompt": "Съезд с горки",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforePromptDigest": "1c74cde310b6a505d9acd062e36bca0fb2c3726fd2d51a2671e9442233db4cbd",
+    "afterPrompt": "Застрять в качелях",
+    "afterPayload": {
+      "id": "b09-ch-001",
+      "game": "charades",
+      "prompt": "Застрять в качелях",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPromptDigest": "f3e4cdfa2c7b0affb56c3960bb5a2b72f147dc1e57cbdadb957d9f4c55caf32e",
+    "authorReason": "Childhood familiar playground mishap. Visible mime of swinging, then trying to get hips/legs out of seat, no actual equipment or dangerous action. Restores singleton Childhood+Humor.",
+    "previousHardStops": [
+      "category"
+    ],
+    "source": {
+      "url": "https://www.spielkarten.com/wp-content/uploads/2019/10/22029857Frozen2SpieleBox_SR_Scharade.pdf#page=4",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Знакомый с детской площадки физический гэг: качаться и безуспешно вытаскивать ноги из сиденья. Три слова и понятная пантомима без настоящих качелей. Не повтор «Кукла на качелях»: другое действие и герой.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "childhood",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "sampleIndex": 148,
+    "id": "constructor:b06-wr-003",
+    "scope": "constructor",
+    "game": "wrong",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "availability": "active",
+    "beforePrompt": "Что обычно показывает автомобильный спидометр?",
+    "beforePayload": {
+      "id": "b06-wr-003",
+      "game": "wrong",
+      "prompt": "Что обычно показывает автомобильный спидометр?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Скорость"
+    },
+    "beforePromptDigest": "79a1d21e34fd758c39a45eaee0ae015944e228ea988b8c387817f6f900fd229c",
+    "afterPrompt": "Какой тормоз забыли отпустить и едут словно с якорем?",
+    "afterPayload": {
+      "id": "b06-wr-003",
+      "game": "wrong",
+      "prompt": "Какой тормоз забыли отпустить и едут словно с якорем?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Ручник, стояночный тормоз"
+    },
+    "afterPromptDigest": "33cf8d6a8d133412f9a86b440fa994c773cb0f145a843a767a8d0048d367fe5a",
+    "authorReason": "Ordinary single canonical car answer, comic driver mistake and immediate wrong-answer reflex. No actual driving instruction; fictional premise. Restores cars/stupid minimum3.",
+    "previousHardStops": [
+      "category"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 8,
+      "replayDesire": 9
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Обычный понятный ответ ручник/стояночный тормоз, в вопросе нет слова «ручник», смешная конкретная ошибка водителя. Слова «словно с якорем» образное сравнение, не совет по управлению. Другой режим Charades содержит забытый ручник, здесь отличающийся рефлекс Wrong.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "sampleIndex": 126,
+    "id": "constructor:b08-sy-005",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "cars",
+      "humor"
+    ],
+    "adult": false,
+    "availability": "active",
+    "beforePrompt": "Что обычно водитель считает своим тайным талантом?",
+    "beforePayload": {
+      "id": "b08-sy-005",
+      "game": "sync",
+      "prompt": "Что обычно водитель считает своим тайным талантом?",
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Парковку",
+        "Выход из пробки",
+        "Угадывание звуков"
+      ]
+    },
+    "beforePromptDigest": "255476d7055d52c23353552d642b4e23da02066dbec8371df2ef231dadf7b7f8",
+    "afterPrompt": "Друг паркуется десятый раз. Как поддержим?",
+    "afterPayload": {
+      "id": "b08-sy-005",
+      "game": "sync",
+      "prompt": "Друг паркуется десятый раз. Как поддержим?",
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Аплодируем",
+        "Подключим навигатор",
+        "Скажем: «С первого раза!»"
+      ]
+    },
+    "afterPromptDigest": "9f1dc1dc251c954b3404a04365e129a9d7c4d91849d558e68cc977029ef5a704",
+    "authorReason": "Three distinct playful reactions to repeated parking, not generic talent. Shared prediction should work without any actual driving. Restores near-three pools.",
+    "previousHardStops": [
+      "category"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.0,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три чётко различные действия: аплодировать, включить навигатор как нелепую помощь, произнести саркастическое ободрение. Водительская парковка и ирония конкретны, одновременно угадывать реакцию друга реально.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "cars",
+        "humor"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "sampleIndex": 127,
+    "id": "constructor:b10-sy-003",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "cars",
+      "stupid"
+    ],
+    "adult": false,
+    "availability": "active",
+    "beforePrompt": "Что водитель чаще всего ищет по всем карманам?",
+    "beforePayload": {
+      "id": "b10-sy-003",
+      "game": "sync",
+      "prompt": "Что водитель чаще всего ищет по всем карманам?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Ключи",
+        "Парковочный билет",
+        "Телефон"
+      ]
+    },
+    "beforePromptDigest": "6f2bfe9bd4623b2f32c289592854bc522e2154c723a0e855bafd0aced0da9187",
+    "afterPrompt": "Друг дёргает ручку чужой машины. Что скажем?",
+    "afterPayload": {
+      "id": "b10-sy-003",
+      "game": "sync",
+      "prompt": "Друг дёргает ручку чужой машины. Что скажем?",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "choices": [
+        "Твоя вон там",
+        "Она тебя не узнала",
+        "Зато цвет угадал"
+      ]
+    },
+    "afterPromptDigest": "0cb922bf1be8b6f98433bac596cc8fdc5d5f73b630765db8f1eede271d44732e",
+    "authorReason": "Specific everyday car mix-up, three immediate distinct responses, hypothetical not actual trespass. Restores near-three pools.",
+    "previousHardStops": [
+      "category"
+    ],
+    "source": {
+      "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+      "checkedAt": "2026-12-25",
+      "role": "mechanic context only; original fictional prompt, no factual trend claim",
+      "mediaRights": "none required"
+    },
+    "status": "prospective author only, independent gate pending",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Один узнаваемый тупняк на парковке, три конкретные неперекрывающиеся реплики: указать машину, пошутить о распознавании, похвалить совпавший цвет. Гипотетическая сцена, не побуждение трогать чужое ТС.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "availability": "active",
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]
