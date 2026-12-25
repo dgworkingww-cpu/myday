@@ -1,0 +1,165 @@
+{
+  "catalogBase": 49,
+  "draftCatalog": 50,
+  "checkedAt": "2026-12-25",
+  "authorStatus": "independently accepted exact complete supplemental theme; not integrated",
+  "priorCandidateSHA256": "ec9209aa2ecaef04b21060e242d842d8f5f5836cdc5759a4de85509dac2f2472",
+  "historicalScan": {
+    "quizSelectable49": 1020,
+    "currentQuestionDumpSHA256": "eaea301b3b19ee6cb6422912d1684a312dc0dbbf6a7b5eb4b9bab3f6b4454e39",
+    "distinctHistoricalBodies24to45": 1452,
+    "previous46to49": 55,
+    "noExactPromptDuplicate": true,
+    "semanticReviewNotes": "All five actual concepts absent exact current49, historical24–45 and candidate15. Distinct from dancing fir, banana, Santa face/letters earlier. No music retrieval."
+  },
+  "themes": [
+    {
+      "name": "Тренды декабря: мультяшки и абсурд",
+      "context": "memes",
+      "description": "Five actual international TikTok/short-video trends documented in Russian-language sources Dec21–23 2026 and corroborated independently. No claim measured Russia-wide rank; text only, no unlicensed music/footage. AI formats explicitly identified.",
+      "rows": [
+        {
+          "id": "v50-draft-4-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Из какого мультсериала Рэнди Марш пританцовывает к двери бара в декабрьском меме?",
+            "choices": [
+              "Симпсоны",
+              "Южный Парк",
+              "Гриффины",
+              "Рик и Морти"
+            ],
+            "correct": 1,
+            "explanation": "В зацикленном ролике использована сцена с Рэнди из «Южного Парка». В декабре 2026 авторы рисовали собственных персонажей с этим танцем.",
+            "reference": "https://interlab.app/trends/randy-marsh-dance"
+          },
+          "sourceEvidence": {
+            "reference": "https://interlab.app/trends/randy-marsh-dance",
+            "fact": "InterLAB Dec21 lines13–29 exact source/dance, original creator uploaded Nov25; MemeStand Dec21 https://memestand.com/meme/randy-marsh-dance/ documents reposts and animations. No original copyrighted frame, soundtrack, or clip retrieved.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only; no protected music/footage/artwork retrieved"
+          },
+          "difficultyReason": "Easy named character/series recognition, familiar cartoons.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "fa2e43ae102eee29476cde97cc6b0a9f8e20bab19ad0d5df9d661980982bd8eb",
+          "promptSHA256": "afbcc2fb073370a241bfe58b98d958f1d93281fad0ea34ae43682c8e2a513ace",
+          "canonicalPromptDigest": "b90f7ad40910eaa4f8eb28c6c9a30cb80ebead9746de6cafaecece049cd5c157"
+        },
+        {
+          "id": "v50-draft-4-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Какого мультяшного изобретателя с высокой причёской перенесли в декабрьский ИИ-танец?",
+            "choices": [
+              "Диппер Пайнс",
+              "Дэнни-призрак",
+              "Барт Симпсон",
+              "Джимми Нейтрон"
+            ],
+            "correct": 3,
+            "explanation": "В ролике @reqdeca от 7 декабря 2026 года персонажи «Джимми Нейтрона» повторяют движения настоящего группового танца.",
+            "reference": "https://interlab.app/trends/jimmy-neutron-wassup-dance"
+          },
+          "sourceEvidence": {
+            "reference": "https://interlab.app/trends/jimmy-neutron-wassup-dance",
+            "fact": "InterLAB Russian Dec23 lines13–18 identifies actual AI trend and author; meme.com https://meme.com/memes/jimmy-neutron-wassup-dance corroborates exact character transformation and creator, KYM link there. No music, lyrics, artwork or footage retrieved.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only; no protected music/footage/artwork retrieved"
+          },
+          "difficultyReason": "Easy distinctive hair and inventor clue, four familiar cartoon protagonists.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "c7412690a77c3022f721e736c60f9127f7613b26bf0a1cd23cbce19632182c79",
+          "promptSHA256": "c9b35e73237e2aef5f4581918e323f09d27bc00db74583cc4043198ac0e75530",
+          "canonicalPromptDigest": "acf3fac792f441690fcf4bf22750a67c9220d6a40c8a72e39820e59963af4d42"
+        },
+        {
+          "id": "v50-draft-4-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Что появляется изо рта в декабрьском TikTok-тренде про пасту единорога?",
+            "choices": [
+              "Радужное свечение",
+              "Мыльные пузыри",
+              "Бумажные звёзды",
+              "Красный пар"
+            ],
+            "correct": 0,
+            "explanation": "В тренде Unicorn Toothpaste люди используют специальный фильтр: из открытого рта будто льётся яркий свет. Это эффект, а не зубная паста.",
+            "reference": "https://interlab.app/trends/unicorn-toothpaste-trend"
+          },
+          "sourceEvidence": {
+            "reference": "https://interlab.app/trends/unicorn-toothpaste-trend",
+            "fact": "InterLAB Dec20 updated, effect Rainbow Breath; Virlo measured sample article Dec23 https://virlo.ai/trends/unicorn-toothpaste-glow-effect confirms glowing mouth format, and TrendRundown https://trendrundown.com/x/what-is-the-unicorn-toothpaste-trend confirms joke not real toothpaste. No audio, no lyric excerpt.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only; no protected music/footage/artwork retrieved"
+          },
+          "difficultyReason": "Recognizable silly effect with plausible visual alternatives.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "99fd7e7cf48ae6dd69dcf76196da3194f551a55423895165f85b6916c94d96b1",
+          "promptSHA256": "35b340e47bded8e373786c841527b304bd82fc3fdc503c44019708611172789f",
+          "canonicalPromptDigest": "54de16470fbbed12292bd56a6441d345451e37f57b52d18a70542cfce6cb31e6"
+        },
+        {
+          "id": "v50-draft-4-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Что в декабрьском ИИ-тренде происходит с маленькой фигуркой Санты после падения в ванну?",
+            "choices": [
+              "Она начинает светиться как гирлянда",
+              "Она превращается в мандарин",
+              "Она становится накачанным Сантой в полный рост",
+              "Она распадается на снежинки"
+            ],
+            "correct": 2,
+            "explanation": "Buff Santa Bathtub — нейросетевой трюк: игрушка падает в воду, а в пене появляется огромный накачанный Санта. Не настоящий товар или съёмка.",
+            "reference": "https://interlab.app/trends/buff-santa-bathtub"
+          },
+          "sourceEvidence": {
+            "reference": "https://interlab.app/trends/buff-santa-bathtub",
+            "fact": "InterLAB Dec23 lines13–28 describes exact format, documented Dec20 creator @barbaraperez3652; independently DoTheTrend Dec22 https://dothetrend.ai/templates/buff-santa-bathtub-ai-trend says toy→full-size muscular Santa. No how-to, no music/video, no purchase claim. Russian-language explanation, no Russia ranking.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only; no protected music/footage/artwork retrieved"
+          },
+          "difficultyReason": "Specific unexpected visual punchline, four absurd plausible AI transformations.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "a3d07c1fc7b279a50b881af606748d5562953b360ab40af5f176a11d7182770a",
+          "promptSHA256": "a0b44d5e1e0a452bfc88acfde082bd67d849eb45bec6ab30d1e2895ad6aea6b8",
+          "canonicalPromptDigest": "9b77a10cc588bee415d18a86273296c102361052fa9d1037b035cd906d05c6fb"
+        },
+        {
+          "id": "v50-draft-4-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Что достаёт в декабрьском меме баскетболист, которому так и не передали мяч?",
+            "choices": [
+              "Мыльные пузыри",
+              "Блокфлейту",
+              "Игровой геймпад",
+              "Шахматную доску"
+            ],
+            "correct": 1,
+            "explanation": "В формате Recorder in the Corner спортсмен шутит, что его забыли в углу площадки, а на следующем кадре появляется с блокфлейтой.",
+            "reference": "https://interlab.app/trends/recorder-in-the-corner"
+          },
+          "sourceEvidence": {
+            "reference": "https://interlab.app/trends/recorder-in-the-corner",
+            "fact": "InterLAB Dec23 lines13–23 explicit basketball format, first creator unknown; independent stupidDOPE Dec21 https://stupiddope.com/2026/12/recorder-in-the-corner-explained/ and HussHuss Dec20 https://husshuss.wtf/meme/recorder-in-the-corner describe two-photo AI edit. No lyrics or music/audio/footage fetched.",
+            "mediaKey": null,
+            "mediaPolicy": "Text only; no protected music/footage/artwork retrieved"
+          },
+          "difficultyReason": "Specific current sports reaction meme, absurd answer and plausible downtime distractors.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "093bf28cddb80d3d728b248c2a98224842a537771a7756d1d0777633dde2726a",
+          "promptSHA256": "10c5562bc4a0d7f6a21a5a8d2c749bc04d891641b288e5400b065292c1ea9e3c",
+          "canonicalPromptDigest": "efbb18c160de02c7177832baf9a78526e8fce7449cd90711670474529c9bdbef"
+        }
+      ]
+    }
+  ],
+  "media": {},
+  "heldSourceNotes": [
+    "International trends documented by Russian-language outlet and independent dated sources; not claiming RF-specific distribution. No original images/music rights, text only."
+  ],
+  "independentGateSHA256": "b1356a8fe30fd4f8bada7b7d6e978734f8a7e875bec3ce137b217e722a97bbe7",
+  "candidateSHA256": "508d8e6456027e4183d3cd285ea77a075ea43b9a9fe93597ded4d508b4b3e569"
+}

@@ -1,0 +1,914 @@
+{
+  "candidateSha256": "5e3daf4b14e3a4898b9f85bf6507d8496e9da3028e89fdc11f6da018d8a61f1f",
+  "reviewer": "independent source/visual editor",
+  "checkedAt": "2026-12-25",
+  "pass": 15,
+  "held": 0,
+  "completeThemes": [
+    {
+      "name": "Лента 2026: первое полугодие",
+      "complete": true,
+      "rowPass": 5,
+      "reason": "All 5 exact source/visual/rights/digests pass; metadata corrected to verified scope."
+    },
+    {
+      "name": "Геймпад, ты точно нормальный?",
+      "complete": true,
+      "rowPass": 5,
+      "reason": "All 5 exact source/visual/rights/digests pass."
+    },
+    {
+      "name": "Япония: бытовуха из будущего",
+      "complete": true,
+      "rowPass": 5,
+      "reason": "All 5 exact source/visual/rights/digests pass; metadata corrected to verified scope."
+    }
+  ],
+  "actualAssetsChecked": 10,
+  "historicalSemanticDuplicateReview": "Current49 exact dump and distinct1452 historical bodies24–45 scanned; only different Sims cheat and capsule vending concepts overlap. No semantic duplicate found.",
+  "rows": [
+    {
+      "id": "v50-draft-1-1",
+      "tier": 1,
+      "q": {
+        "prompt": "В меме с котиком в белых наушниках над ним висит зелёный ромб. Из какой игры?",
+        "choices": [
+          "The Sims",
+          "Roblox",
+          "Minecraft",
+          "GTA"
+        ],
+        "correct": 0,
+        "explanation": "Зелёный ромб — пламбоб из The Sims, который висит над персонажем. Анимация котика стала особенно популярной в начале 2026 года.",
+        "reference": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/"
+      },
+      "sourceEvidence": {
+        "reference": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+        "fact": "Afisha Dec16 lines158–164 confirms green plumbob and 2026 meme; period source https://www.parents.ru/stil-zhizni/kotenok-v-naushnikakh-v-avtobuse-chto-za-mem-otkuda-poyavilsya-i-kto-poet-za-kadrom-id6908523/. Sources differ on original animation date/vehicle, neither asserted. Prior Sims motherlode fact different. No music or image fetched.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+      },
+      "difficultyReason": "Easy icon recognition, four familiar games.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "93e65078897b1f55bd5ffb69eedf90dcf2ad69d8abd64eec51e1851b68c7e7db",
+      "promptSHA256": "8bce44e75b2e6421ae8a349bbe186f6e97aec8fb42a1dfbf16bf427961199094",
+      "canonicalPromptDigest": "ad5b6d8347b2d226f67c3e916e5e0e22190ec57ef2bf1cf6536269f34f1df92e",
+      "theme": "Лента 2026: первое полугодие",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 8,
+      "independentReason": "Afisha annual recap Dec16 lines158–164 verifies white headphones, green plumbob and Russian meme became popular late February 2026. Familiar visual clue in text; distinct from historical Sims cheat. No lyric or protected recordings fetched. Refrozen theme title correctly covers first half of 2026.",
+      "hardFailures": [],
+      "assetCheck": null,
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-1-2",
+      "tier": 2,
+      "q": {
+        "prompt": "Какой транспорт в июньских мемах стал способом найти себе девушку для совместных прогулок?",
+        "choices": [
+          "Электросамокат",
+          "Моноколесо",
+          "Гироскутер",
+          "Велосипед"
+        ],
+        "correct": 1,
+        "explanation": "В начале лета мемы о моноколёсниках стали особенно заметны. В шутках люди искали себе пару, чтобы вместе кататься на моноколёсах.",
+        "reference": "https://daily.afisha.ru/infoporn/32749-oni-nam-zaviduyut-pochemu-monokolesnikov-trollyat-i-chto-oni-sami-dumayut-ob-etom/"
+      },
+      "sourceEvidence": {
+        "reference": "https://daily.afisha.ru/infoporn/32749-oni-nam-zaviduyut-pochemu-monokolesnikov-trollyat-i-chto-oni-sami-dumayut-ob-etom/",
+        "fact": "Afisha interview published June2026 describes actual meme phenomenon; July9 recap https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/ lines41–48 explicitly describes searching for girlfriend on monowheel. Not a claim about all riders or actual dating advice.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+      },
+      "difficultyReason": "Concrete contemporary transportation internet joke; no brand or age ridicule.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "7e91dbf1a0ceb31b5125716b9c5ad35076936ed3937ec89dafb005b324b0cef5",
+      "promptSHA256": "1e2fbe111ab6ecc71717e1e1c35b39298df57e65ad0d72aeb70034df50a36e3c",
+      "canonicalPromptDigest": "320bf80876d75b842c44aaddb718a4184a50612c49f05004c674ea2b6b265bfb",
+      "theme": "Лента 2026: первое полугодие",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "independentReason": "Direct June Afisha interview lines38–43 and July9 recap lines41–48 explicitly establish the monowheel girlfriend meme, not a population-wide dating claim. Distinct vehicles, accessible tier2.",
+      "hardFailures": [],
+      "assetCheck": null,
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-1-3",
+      "tier": 3,
+      "q": {
+        "prompt": "Кто стал мемом из-за селфи с ошарашенным лицом с концерта Канье в Стамбуле?",
+        "choices": [
+          "Гарик Харламов",
+          "Сергей Бурунов",
+          "Павел Воля",
+          "Дмитрий Нагиев"
+        ],
+        "correct": 1,
+        "explanation": "Сергей Бурунов опубликовал селфи после выступления 30 мая 2026 года. Его удивлённое выражение лица стало интернет-шаблоном.",
+        "reference": "https://kino.mail.ru/news/127428-sergej-burunov-stal-geroem-memov-posle-koncerta-kane-uesta/"
+      },
+      "sourceEvidence": {
+        "reference": "https://kino.mail.ru/news/127428-sergej-burunov-stal-geroem-memov-posle-koncerta-kane-uesta/",
+        "fact": "Kino Mail report confirms selfie and meme; MUZ-TV June2 https://muz-tv.ru/news/sergey-burunov-podelilsya-vpechatleniyami-ot-koncerta-kane-uesta-v-stambule-ya-ofigel-tovarishchi/ exact show date; Afisha July9 lines49–67. Distinct from existing Dec Natal Chart Burunov meme and general Kanye wait. No copyrighted concert audio/video retrieved.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+      },
+      "difficultyReason": "Recognizable specific meme scene among plausible public comedians.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "1e8284c4fa0f04979cda31fdf3744f62ecc1e10d7c0f420180c04045206a610a",
+      "promptSHA256": "5589f559e2a397201c513a87156b90219eaa43036bbe2ac6fe4fc518349fb5cb",
+      "canonicalPromptDigest": "2eceb6f83ba1485a09a5d4cd19e26c5285501cdfaa60c7074abc1174785e907b",
+      "theme": "Лента 2026: первое полугодие",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 9,
+      "independentReason": "Kino Mail direct lines234–251 confirms Burunov selfie/viral template, Afisha July9 lines49–65 verifies May30 Istanbul concert and selfie after it. Distinct from existing natal chart/other Kanye facts. No concert audio/footage fetched.",
+      "hardFailures": [],
+      "assetCheck": null,
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-1-4",
+      "tier": 4,
+      "q": {
+        "prompt": "Кто дал мему «Вы никогда не увидите меня вот так в бою» свою мотивационную речь?",
+        "choices": [
+          "Хабиб Нурмагомедов",
+          "Конор Макгрегор",
+          "Джон Джонс",
+          "Ислам Махачев"
+        ],
+        "correct": 2,
+        "explanation": "Фрагмент с Джоном Джонсом из бойцовского реалити-шоу ALF стал шаблоном о разнице между ожиданием и реальностью.",
+        "reference": "https://memepedia.world/vy-nikogda-ne-uvidite-menya-vot-tak-v-boyu/"
+      },
+      "sourceEvidence": {
+        "reference": "https://memepedia.world/vy-nikogda-ne-uvidite-menya-vot-tak-v-boyu/",
+        "fact": "Memepedia direct source verifies exact meme and show; Afisha July9 lines79–84 and Sports.ru https://www.sports.ru/mediafootball/1117315654-kokorin-povtoril-glavnyj-mem-leta-ot-dzhona-dzhonsa-vylozhiv-video-na-.html confirm. Short spoken quote only (not lyrics); nothing fetched. Non-instructional sports context.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+      },
+      "difficultyReason": "Specific speaker recognition, four familiar UFC names.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "f9559eb28686e28517b8cb9fa9cbe3791dcf575488a8611a24470c16695d275a",
+      "promptSHA256": "a96d2d430a440162c57012fc7a15f97a6caefd54e4b960c11ef1d3134247f146",
+      "canonicalPromptDigest": "2c07ddb51fd49af8a4f969b49e29bb3071c1c524c6bab6222644055d22bb8952",
+      "theme": "Лента 2026: первое полугодие",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "independentReason": "Memepedia Sept13 lines38–48 direct exact spoken phrase and ALF context; Afisha July9 lines79–84 and Brand Analytics Q2 corroborate. Awkward but understandable phrasing; choice contrast clear tier4. No footage/audio fetched, no lyrics.",
+      "hardFailures": [],
+      "assetCheck": null,
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-1-5",
+      "tier": 5,
+      "q": {
+        "prompt": "Какого форварда сравнивали с титаном из аниме после рывка к иракскому защитнику?",
+        "choices": [
+          "Килиана Мбаппе",
+          "Эрлинга Холанна",
+          "Эндрика",
+          "Винисиуса Жуниора"
+        ],
+        "correct": 1,
+        "explanation": "На чемпионате мира 2026 кадр рывка Эрлинга Холанна в матче Норвегии с Ираком сравнивали с титанами из «Атаки титанов».",
+        "reference": "https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/"
+      },
+      "sourceEvidence": {
+        "reference": "https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/",
+        "fact": "Afisha July9 lines85–92 specifies match, viral footage and anime comparison. Separate Russian recap https://media.halvacard.ru/sport/world-cup-2026-memes corroborates, no ranking claim or actual clip. Prior award/football facts different.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+      },
+      "difficultyReason": "Harder specific football meme event, but distinctive description, famous players.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "7908f2b1e1dc5b3eaffaaeb3ed2594480f015449a82fa5fd274e0de20efb7f44",
+      "promptSHA256": "87010345287541432742eff379a58ad93b43fa1330e1cebc0e02f9823c093f2b",
+      "canonicalPromptDigest": "01cd557094ffa7100e32de7ca82a9a5e726b6d1b90dd06a9d57b0db057d380fd",
+      "theme": "Лента 2026: первое полугодие",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 9,
+      "independentReason": "Afisha July9 lines85–92 directly describes Norway/Iraq comparison to Attack on Titan. Familiar football and anime contrast, harder contextual recall tier5. No asserted current rank or protected footage.",
+      "hardFailures": [],
+      "assetCheck": null,
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-2-1",
+      "tier": 1,
+      "q": {
+        "prompt": "Как на этой платформе для Wii управляли персонажем?",
+        "choices": [
+          "Переносили вес с ноги на ногу",
+          "Водили пальцем по экрану",
+          "Крутили её как руль",
+          "Хлопали по ней ладонями"
+        ],
+        "correct": 0,
+        "explanation": "Wii Balance Board определяла изменение давления и перенос веса. Игроки управляли действием на экране движениями тела.",
+        "reference": "https://www.nintendo.com/en-gb/News/2012/It-s-official-Nintendo-s-Wii-Balance-Board-is-a-record-breaker--253133.html",
+        "credit": "Dddeco / Wikimedia Commons, CC BY 2.5; 2007-12-01; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Wii_Balance_Board.JPG",
+        "license": "https://creativecommons.org/licenses/by/2.5/",
+        "photo": "media/v16/m-0ea2861f47becb.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.nintendo.com/en-gb/News/2012/It-s-official-Nintendo-s-Wii-Balance-Board-is-a-record-breaker--253133.html",
+        "fact": "Nintendo official 2012 release confirms sensors detect weight shifts, players stand and move body. Source actual 2007 Dddeco photo clearly shows marked two foot positions. No health/fitness advice.",
+        "mediaKey": "balance",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Easy shape and foot-position clue, familiar console.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "c8bad44726711dd0d743a5be758b497f8f6e19f877edc8cec993614173e92897",
+      "promptSHA256": "ed5c16c74407e9ff5d08c26ef8bded50b6602ed9289f100300b6b1fb9a701901",
+      "canonicalPromptDigest": "50c7ddf6188f3fae3a0099f196dd8463eac4d295c7d9fd40ed52d21dc46ea652",
+      "theme": "Геймпад, ты точно нормальный?",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "independentReason": "Nintendo official 2012 lines90–93 confirms weight shifting. Commons Dddeco own work Dec1 2007 CC BY2.5 alternative licensing valid. Actual image two foot positions, answer not printed; easy tier1.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "0ea2861f47becbd462edd18adf4c7a1a54746b03e944f4efcfb6c34b658d4298",
+        "sourceSha256": "b8aeeb497390736548b759cf4915b6f7c3eea9585d192a6bf523b26526f710dc",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          2.379157986111111,
+          2.2199913194444445,
+          2.6401417824074076
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-2-2",
+      "tier": 2,
+      "q": {
+        "prompt": "Для какой игры придумали этот контроллер с настоящей ручкой катушки?",
+        "choices": [
+          "Гонки",
+          "Теннис",
+          "Рыбалка",
+          "Боулинг"
+        ],
+        "correct": 2,
+        "explanation": "Mad Catz выпустила рыболовный контроллер для Dreamcast. Катушка помогала имитировать вываживание рыбы.",
+        "reference": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+        "credit": "Mika1h / Wikimedia Commons, CC BY-SA 3.0; 2010-01-02; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-5950ed23f4c909.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+        "fact": "Direct source owns photo of Mad Catz Dreamcast fishing controller, bent rod as documented. Digital Game Museum https://www.digitalgamemuseum.org/consolecontrollerevolution/esoteric/dreamcastfishing/ confirms class of controller and reel; no claim exact manufacturer product specs. Source isolated clear body with crank, initial museum-labelled photo held.",
+        "mediaKey": "fishalt",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Recognizable crank and fishing rod clue, easy genre.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "b1802cd84a503a925f88b180683a3bef26744f32d65152ada19346102d1ddcd8",
+      "promptSHA256": "230ba053a84d6239daba7f5229a64db3d12ef95d37796de4e6bdac75eb75efe2",
+      "canonicalPromptDigest": "25259419f0236d3b6c96cb5faa182dd420b92f6bc83dae11c047585a7bce7d58",
+      "theme": "Геймпад, ты точно нормальный?",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "independentReason": "Actual Commons Mika1h Jan2 2010 own work CC BY-SA3.0 lines122–132; Digital Game Museum lines31–33 confirms Dreamcast fishing controller type/reel. Exact replacement preview shows reel crank without placard; fishing use unambiguous.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "5950ed23f4c909027b5b17268d0514068968a35aa4a86b5c734903fe31f09650",
+        "sourceSha256": "04c5b8874d2f8a1eb162ff1146b48fc80fe02be46734183948dbdae5f38902af",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          1.8500385542168674,
+          1.7608722891566264,
+          1.9374795180722892
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-2-3",
+      "tier": 3,
+      "q": {
+        "prompt": "Что ещё кроме ударов по барабанам распознавал этот контроллер Donkey Konga?",
+        "choices": [
+          "Свист",
+          "Хлопки в ладоши",
+          "Топот ног",
+          "Щёлканье пальцами"
+        ],
+        "correct": 1,
+        "explanation": "Встроенный микрофон DK Bongos распознавал хлопки. Они были одним из игровых действий наряду с ударами по барабанам.",
+        "reference": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Donkey-Konga-267906.html",
+        "credit": "Digital Game Museum / Wikimedia Commons, CC BY 2.0; 2012-08-31; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Donkey_Kong_bongos.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "photo": "media/v16/m-0e4f3ad75cee5d.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Donkey-Konga-267906.html",
+        "fact": "Nintendo official game page explicitly documents built-in microphone detecting clapping. Digital Game Museum source photo real bongos; adjacent label gives product name already in prompt, not Russian answer. No audio/music fetched.",
+        "mediaKey": "bongo",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Surprising additional input, plausible body sounds.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "8418f2e7dfcea2e58df47c9720aaf1dc1d2c88d816aa735285257f5ced598934",
+      "promptSHA256": "701316e4d7aeb6e9191669045bf3523171af6f27c58c3cce53f229e77925af62",
+      "canonicalPromptDigest": "d6d7ea0c94f2ac2873a6bfac0e5555a0e3f2e7d0125520030233770f6cc46cb4",
+      "theme": "Геймпад, ты точно нормальный?",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "independentReason": "Nintendo direct line209 confirms microphone recognizes claps. Commons Digital Game Museum Aug31 2012 CC BY2.0 Flickr review Mar1 2018. Actual photo label says controller name present in prompt, not answer. Tier3 specific gameplay.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "0e4f3ad75cee5d33852f9ba0d09b315b0c5fde6b978c360acb1df5efdda272bc",
+        "sourceSha256": "7439eba2b2b6cbabdfad012fb45f9ac839f8ca32fbb6d995b23c442d6355ae0f",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          1.8714593114241,
+          1.7641639769170578,
+          2.0045579029733958
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-2-4",
+      "tier": 4,
+      "q": {
+        "prompt": "Как этим странным геймпадом поворачивали машину в гонках?",
+        "choices": [
+          "Крутили обе половинки относительно друг друга",
+          "Двигали его по столу",
+          "Тянули кабель",
+          "Нажимали только верхние кнопки"
+        ],
+        "correct": 0,
+        "explanation": "У Namco neGcon для PlayStation две половинки соединены шарниром. В совместимых гонках их поворот использовался для руления.",
+        "reference": "https://www.computinghistory.org.uk/det/21581/Namco-neGcon-Controller/",
+        "credit": "Blake Patterson / Wikimedia Commons, CC BY 2.0; 2008-04-01; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Namco_neGcon_controller_-_Twisted.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "photo": "media/v16/m-b1d2acabb08d9a.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.computinghistory.org.uk/det/21581/Namco-neGcon-Controller/",
+        "fact": "Computing History Museum confirms swivel joint and analogue twist. Original game manual scan indexed https://www.videogamemanual.com/ps1/Namco%20Museum%20Vol.%201%20%28USA%29.pdf#page=24 confirms steering use. Actual twisted controller photo, clear hand demonstrating rotation; no game audio.",
+        "mediaKey": "negcon",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Visible twist clues unusual input; higher-tier specific racing usage.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "1ce77b4964f7039199754bd601ae2d6fef48333a9b72ffcd7629b505a7dbd2e0",
+      "promptSHA256": "b51e567475ee6f4e2817136c43986bb3f2d734a480d07d9bcb52fc3872212379",
+      "canonicalPromptDigest": "aaf271f4183751c9d494f48dd55e72bd3fe8b255fe1bb35c6fa3fa4c2836a7e7",
+      "theme": "Геймпад, ты точно нормальный?",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "independentReason": "Center for Computing History direct54–57 confirms swivel analogue movement; manufacturer game manual indexed corroboration. Commons Blake Patterson Apr1 2008 CC BY2.0 Flickr review. Actual twisted hand-held controller visibly demonstrates motion without printing answer, niche tier4 with inferable clue.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "b1d2acabb08d9a78af1f6e99e2910102dbcb6c9201989d56781ceff26c5fecf5",
+        "sourceSha256": "071caa29e9164f7f6952d7e3390da8dc0e5c1bc7676d42ba89566cd2a319435c",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          2.0256163194444445,
+          1.8806394675925926,
+          2.3951707175925927
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-2-5",
+      "tier": 5,
+      "q": {
+        "prompt": "Какими получались фотографии с этой камеры для Game Boy?",
+        "choices": [
+          "Цветными",
+          "С четырьмя оттенками серого",
+          "Только чёрными силуэтами",
+          "С автоматическим эффектом сепии"
+        ],
+        "correct": 1,
+        "explanation": "Game Boy Camera записывала маленькие снимки с четырьмя оттенками серого. Это был цифровой фотоаксессуар для портативной консоли.",
+        "reference": "https://collection.sciencemuseumgroup.org.uk/objects/co8997673/nintendo-game-boy-camera",
+        "credit": "Evan-Amos / Wikimedia Commons, PD-self; 2010-12-14; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-Camera.jpg",
+        "license": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "photo": "media/v16/m-a9601fa99882e6.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://collection.sciencemuseumgroup.org.uk/objects/co8997673/nintendo-game-boy-camera",
+        "fact": "Science Museum Group official archive confirms 128×112 grayscale using 4-color palette; Nintendo official support confirms photo capability. Evan-Amos public-domain actual product photo; name Camera visible but not answer. Barcode is device product identifier not personal information.",
+        "mediaKey": "camera",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Specific old hardware fact, plausible choices and screen-era inference.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "fe2f95d20c0d39049c6e7e1c996f15f21047927f55bdb91bcc28315b41c67105",
+      "promptSHA256": "af37c8d160f8c096b238a74a080795b30610aa1dbc472b1ac747d1a7ca143a27",
+      "canonicalPromptDigest": "379636adfcbed8da1ac748b5cdcd7816cd239da13f0532f13157699c26f83232",
+      "theme": "Геймпад, ты точно нормальный?",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "independentReason": "Science Museum Group direct line87 confirms four grayscale tones; Commons Evan-Amos 2010 Dec14 PD-self lines118–131. Actual photo camera label given in prompt; no palette answer on photo. Fair specific tier5.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "a9601fa99882e6f275c55ad069a826f933018589335328e492a745590cc0832d",
+        "sourceSha256": "1bd1bc9c24440b5a316fcbe3e1e316017e56c966250b5bb0af6500a4f7b50b7e",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          1.943092186041943,
+          1.863125583222828,
+          1.9324001768086048
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-3-1",
+      "tier": 1,
+      "q": {
+        "prompt": "За что платят в гостинице с такими маленькими «ячейками»?",
+        "choices": [
+          "За хранение чемодана",
+          "За просмотр кино",
+          "За место для сна",
+          "За аренду компьютера"
+        ],
+        "correct": 2,
+        "explanation": "Это капсульный отель: в таких небольших ячейках гости ночуют, а общими удобствами пользуются отдельно.",
+        "reference": "https://www.japan.travel/en/guide/capsule-hotels/",
+        "credit": "kallerna / Wikimedia Commons, CC BY-SA 3.0; 2017-01-21; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Capsule_hotel_Tokyo.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-cd98f28ff8dcfb.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.japan.travel/en/guide/capsule-hotels/",
+        "fact": "JNTO guide explicitly states its information is current as of March 2019 and describes bed-sized private sleeping spaces. 2017 source photo shows stacked capsules with real bedding, no identifiable person.",
+        "mediaKey": "capsule",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Clear visual bedding clue, easy.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "5052876ff15ed99b6c5c83621b31bd725a4ae51a0b1c0a1728a58114bd083a02",
+      "promptSHA256": "708a1c692d78b258cfa74d644cc33393b84c44ea1c391c617620947d38d6806a",
+      "canonicalPromptDigest": "9f2abceeb90e635d9c012ac71cd2373b304fdd59c9ed656ca25ad34dadd9c7b0",
+      "theme": "Япония: бытовуха из будущего",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "independentReason": "JNTO official direct595–597 verifies capsule guest beds; direct677 states information correct March2019, now accurately reflected. Commons own work kallerna Jan21 2017 CC BY-SA3.0 lines119–142; actual capsules clear.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "cd98f28ff8dcfb7b4157767361a9742ca3807510eaed7e86bc8fcac7fa5248fb",
+        "sourceSha256": "c665c8f8ee161ccc1fe037817e83269c2cb878956d237bccce81f3083638f73e",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          1.8769603587962962,
+          1.7077951388888888,
+          2.0484331597222223
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-3-2",
+      "tier": 2,
+      "q": {
+        "prompt": "Зачем в Японии низкий стол оборачивают таким толстым одеялом?",
+        "choices": [
+          "Чтобы не было слышно телевизор",
+          "Чтобы удерживать тепло для ног",
+          "Чтобы стол не царапал пол",
+          "Чтобы прятать провода"
+        ],
+        "correct": 1,
+        "explanation": "Под столом котацу расположен нагреватель. Одеяло удерживает тепло вокруг коленей и ног сидящих.",
+        "reference": "https://japanupclose.web-japan.org/culture/c20220105_5.html",
+        "credit": "Tim Notari (tastefulTN) / Wikimedia Commons, CC BY-SA 2.0; 2005-11-20; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Kotatsu-tastefulTN.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "photo": "media/v16/m-1ac0f2ba6ea140.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://japanupclose.web-japan.org/culture/c20220105_5.html",
+        "fact": "Japan Up Close culture 2022 exact explanation. Actual 2005 home photo shows low table, thick blanket, screen and computer; original cat-only photo held. No instructions about using heater.",
+        "mediaKey": "kotatsualt",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "The blanket is visibly central, plausible home-use distractors.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "739ccb3b0ceca317e14ee89cf7979f4490d5551313daacf42265c161e77626a7",
+      "promptSHA256": "3598dcdea95f7c0f13b16680ef2b836f708ca67df7c8404a8baf6ecc10431054",
+      "canonicalPromptDigest": "0a2d05ef671e4be69bc7c33920450c816ca26f02ab483bc1173b9cd19b8a5ee3",
+      "theme": "Япония: бытовуха из будущего",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "independentReason": "Japan Up Close Jan5 2022 line33 verifies heated blanket function. Commons Tim Notari Nov20 2005 CC BY-SA2.0 lines113–128 Flickr review Mar27 2007, source crop disclosed. Exact final photo full table and blue blanket, not earlier held cat-only shot.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "1ac0f2ba6ea140f13ee51d7fe274f30da58284c19d29afde01cd160d55010068",
+        "sourceSha256": "3213489a42cad583e961bff290fe134295d14fa5c12f726f6f8c666e80259d74",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          2.4635124223602483,
+          2.1695403726708076,
+          2.8835714285714285
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-3-3",
+      "tier": 3,
+      "q": {
+        "prompt": "Куда уходит вода с этой маленькой раковины над туалетным бачком?",
+        "choices": [
+          "В слив на полу",
+          "На подогрев сиденья",
+          "В бачок для следующего смыва",
+          "В отдельный фильтр для питья"
+        ],
+        "correct": 2,
+        "explanation": "Такой кран подаёт воду при наполнении бачка. Вода с раковины затем используется для смыва.",
+        "reference": "https://jp.toto.com/support/repair/toilet/rt_lowtankwashbasin/",
+        "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-03, дата съёмки не указана; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:WaterSavingToiletJapan.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-3552ef9dfc82ba.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://jp.toto.com/support/repair/toilet/rt_lowtankwashbasin/",
+        "fact": "TOTO primary support confirms handbasin water passes into low tank; direct interview https://www.fnn.jp/articles/FNN/487771 confirms reuse. Chris 73 actual photograph shows tap and top basin, source caption documents exact mechanism. No hygiene/soap advice, no claim water is drinkable.",
+        "mediaKey": "sink",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "The tap is a distinctive clue; unexpected reuse.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "e38d0031c56ae581013491f5ea738dad1af89fb7947cc83fa02fe21f1b73ebff",
+      "promptSHA256": "49976f181bbef656be15db2ec5ef280cc005c172e8c1fae10bd1b9a7b597d6c5",
+      "canonicalPromptDigest": "d2dc393d93ad23c64211b770cd5b4f81ed587fcba1a3d38e941fae03159b8a76",
+      "theme": "Япония: бытовуха из будущего",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "independentReason": "TOTO official support direct66 confirms handbasin water passes into low tank; Commons Chris 73 CC BY-SA3.0 lines115–136 publication Nov3 2004, author and Wikimedia source links/modified credit required. Actual tap and small ceramic sink over tank; answer not on image.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "3552ef9dfc82ba3131bbe0c91f4c35778cd500acf38a5155c032bccb26420702",
+        "sourceSha256": "42949930412c1644a5956fbb07d606ff6d0a1f489757b790b11cca889d9c2a0e",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          2.2252296587926508,
+          2.0059383202099736,
+          2.30940780839895
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-3-4",
+      "tier": 4,
+      "q": {
+        "prompt": "Зачем в японском туалете эта коробочка с динамиком?",
+        "choices": [
+          "Вызывает уборщика",
+          "Включает музыку для рук",
+          "Имитирует звук смыва",
+          "Объявляет, что кабинка свободна"
+        ],
+        "correct": 2,
+        "explanation": "Otohime воспроизводит звук текущей воды, чтобы не приходилось лишний раз смывать ради приватности.",
+        "reference": "https://jp.toto.com/company/sustainability/activities/usefulinformation/otohime/",
+        "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-01, дата съёмки не указана; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:OtoHimeSoundMaker.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-d1dc78d1278df7.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://jp.toto.com/company/sustainability/activities/usefulinformation/otohime/",
+        "fact": "TOTO manufacturer 2026 company feature confirms electronic water sound for privacy and water conservation; original 2004 Chris 73 authorized showroom photo depicts motion sensor unit, no occupants or private exposure. Japanese label not Russian answer, no actual sound/music downloaded.",
+        "mediaKey": "otohime",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Unexpected everyday embarrassment solution; actual speaker visible.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "404b1cb63c18adfeaf47425f3e091857c2e12241615aa86949ba50ec1d22f207",
+      "promptSHA256": "cb2c03636a889d2ce2c6f6e0c401af45126c446e98c31369b47c495537a01982",
+      "canonicalPromptDigest": "381e2c07dd7ac4102615bafa30906d6e0de3a172a870f78eb74f91b35990e9a8",
+      "theme": "Япония: бытовуха из будущего",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "independentReason": "TOTO official company feature Sept2026 update direct51–59 confirms electronic water sound for privacy; Commons Chris 73 CC BY-SA3.0 direct113–128 confirms showroom staff permitted entry; publication Nov1 2004 not capture date. Actual device Japanese label, no answer in Russian. No audio fetched.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "d1dc78d1278df7e5a1ff6611c11825ede6505bf6bc7f5ed477c61d5c2693e83a",
+        "sourceSha256": "1bc5f6671f96be51cdf4f48b4690b40bed9f17fbf8fdaa6a966a57ebee36b83d",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          1.8475380067567568,
+          1.5589653716216216,
+          2.0085768581081083
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    },
+    {
+      "id": "v50-draft-3-5",
+      "tier": 5,
+      "q": {
+        "prompt": "Куда эта автоматическая будка убирает велосипед, пока хозяин гуляет?",
+        "choices": [
+          "В подземное хранилище",
+          "На крышу соседнего здания",
+          "В моечный тоннель",
+          "На конвейер доставки"
+        ],
+        "correct": 0,
+        "explanation": "В подземной версии ECO Cycle небольшая наземная будка принимает велосипед, а автомат помещает его в хранилище под землёй.",
+        "reference": "https://www.giken.com/en/news-cat/release/22_jun_2026/",
+        "credit": "Hanonimas / Wikimedia Commons, CC BY-SA 3.0; 2016-04-04; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:ECO_Cycle.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-98f1c5b93164a9.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "sourceEvidence": {
+        "reference": "https://www.giken.com/en/news-cat/release/22_jun_2026/",
+        "fact": "Source photo Tokyo 2016 identifies underground bike parking; 2026 manufacturer Kobe announcement documents same underground ECO Cycle class and mechanism, not identical location or new photo. Source photo clearly shows surface booths with no visible bicycle (prompt explicitly supplies intended object). No invented location/count.",
+        "mediaKey": "ecocycle",
+        "mediaPolicy": "Actual source photo, not meme or AI"
+      },
+      "difficultyReason": "Harder surprising invisible underground mechanism; not mere geography.",
+      "reviewStatus": "pending independent review",
+      "payloadSHA256": "68ec720f8bff89b1eed09f288d9c139c17b10dfbd4360ee38457522b0a3da4dc",
+      "promptSHA256": "b199ac730a7a0b3bd015b0a1f1d7fd7dd2a450d3e8702ecb6f9d8bfbcee4517b",
+      "canonicalPromptDigest": "97c72c551979a2296f397f96a4fc2cac0a553e229bb08d993948de0a78ecb376",
+      "theme": "Япония: бытовуха из будущего",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "independentReason": "GIKEN Jun22 2026 direct137–140/160 confirms underground ECO Cycle; Commons exact Hanonimas own work Apr4 2016 CC BY-SA3.0 lines121–144, distinct Tokyo archive photo. Small booth with no clearly visible written answer; bicycle identified in prompt, fair tier5.",
+      "hardFailures": [],
+      "assetCheck": {
+        "assetSha256": "98f1c5b93164a9df2e33f6dd45f8f336ad413e77d38855d2f8946be3f2ef7d87",
+        "sourceSha256": "b9474bcb2ec8d5c369342daf34072d49a81745be5e638334f4f308c87e1cd8f7",
+        "decoded": true,
+        "meanAbsRGBDiff": [
+          2.2679137731481482,
+          2.1267390046296297,
+          2.5165205439814815
+        ],
+        "sourceAndLicenseVerified": true,
+        "visualChecked": true
+      },
+      "exactPayloadVerified": true,
+      "semanticDuplicate": false
+    }
+  ],
+  "initialCandidateSha256": "ec9209aa2ecaef04b21060e242d842d8f5f5836cdc5759a4de85509dac2f2472",
+  "passCount": 15,
+  "allRuntimePayloadsAndAssetsUnchanged": true
+}

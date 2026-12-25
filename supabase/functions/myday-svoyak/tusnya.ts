@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=flow45";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=memes46";
 export const TUSNYA_NEWS = {
- version: "Игра без лишних нажатий · 45",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/84c00aea5a9d76beaa54136b92fcaa32ef9e9c94/frontend-next/public/tusnya/news/flow-v45.jpg",
- caption: "🔥 ТУСНЯ 45 — ИГРА БЕЗ ЛИШНИХ НАЖАТИЙ\n\n• 28 карточек переработаны: больше конкретных жизненных ситуаций и неловких взрослых тем, короче задания для компании.\n• Исправлены двойные нажатия в «Красном флаге» и «Кто я?»: игрок больше не пропускает чужой ход.\n• В «На одной волне» кнопка следующего вопроса теперь сразу после общего результата. Не нужно прокручивать весь список, даже если вас десять.\n• Обновлена одна обычная локация «Шпиона» в локальной и онлайн-игре, старые комнаты сохранены.\n\nСобирай компанию и жми играть!"
+ version: "Мемы и необычные фото · 46",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/e3e604ef013777b697e43d1e49cbeb7a18ac7b95/frontend-next/public/tusnya/news/memes-v46.jpg",
+ caption: "🔥 ТУСНЯ 46 — МЕМЫ И НЕОБЫЧНЫЕ ФОТО\n\n• 20 новых вопросов Свояка в четырёх темах: мемы 2026 года, декабрьские интернет-тренды, необычные игровые гаджеты и Япония.\n• 10 реальных фотографий с проверенными правами, 10 текстовых вопросов по подтверждённым мемам. Не выдуманные картинки и не заглушки.\n• Три задания в «Скажи иначе», «Крокодиле» и «Рейтинге» переработаны.\n• Проверены фильтры, комнаты, общий экран и совместимость со старой версией. Никаких неподходящих тем для заполнения пула.\n\nСобирай компанию и выбирай новые категории!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

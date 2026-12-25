@@ -1,0 +1,750 @@
+{
+  "catalogBase": 49,
+  "draftCatalog": 50,
+  "checkedAt": "2026-12-25",
+  "authorStatus": "independently accepted exact three complete themes; not integrated",
+  "historicalScan": {
+    "quizSelectable49": 1020,
+    "quizDefault49": 1007,
+    "distinctHistoricalBodies24to45": 1452,
+    "previous46to49": 55,
+    "noExactPromptDuplicate": true,
+    "currentQuestionDumpSHA256": "eaea301b3b19ee6cb6422912d1684a312dc0dbbf6a7b5eb4b9bab3f6b4454e39",
+    "semanticReviewNotes": "Distinct from historical and current quiz; Sims motherlode already used, this is green plumbob meme, distinct. Burunov natal chart and Kanye show waiting already used, actual selfie episode distinct. Prior gaming hardware 2026 controllers and console comparison, this is different retro peripherals. Prior architecture/fruit/nature/audio themes all avoided. No new claim December trending."
+  },
+  "themes": [
+    {
+      "name": "Лента 2026: первое полугодие",
+      "context": "memes",
+      "description": "Actual Russian-language meme formats of February–June 2026, confirmed by original-period reports and year recap December16. Historical/year2026, NOT December trend ranking; text only.",
+      "rows": [
+        {
+          "id": "v50-draft-1-1",
+          "tier": 1,
+          "q": {
+            "prompt": "В меме с котиком в белых наушниках над ним висит зелёный ромб. Из какой игры?",
+            "choices": [
+              "The Sims",
+              "Roblox",
+              "Minecraft",
+              "GTA"
+            ],
+            "correct": 0,
+            "explanation": "Зелёный ромб — пламбоб из The Sims, который висит над персонажем. Анимация котика стала особенно популярной в начале 2026 года.",
+            "reference": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/"
+          },
+          "sourceEvidence": {
+            "reference": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/",
+            "fact": "Afisha Dec16 lines158–164 confirms green plumbob and 2026 meme; period source https://www.parents.ru/stil-zhizni/kotenok-v-naushnikakh-v-avtobuse-chto-za-mem-otkuda-poyavilsya-i-kto-poet-za-kadrom-id6908523/. Sources differ on original animation date/vehicle, neither asserted. Prior Sims motherlode fact different. No music or image fetched.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+          },
+          "difficultyReason": "Easy icon recognition, four familiar games.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "93e65078897b1f55bd5ffb69eedf90dcf2ad69d8abd64eec51e1851b68c7e7db",
+          "promptSHA256": "8bce44e75b2e6421ae8a349bbe186f6e97aec8fb42a1dfbf16bf427961199094",
+          "canonicalPromptDigest": "ad5b6d8347b2d226f67c3e916e5e0e22190ec57ef2bf1cf6536269f34f1df92e"
+        },
+        {
+          "id": "v50-draft-1-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Какой транспорт в июньских мемах стал способом найти себе девушку для совместных прогулок?",
+            "choices": [
+              "Электросамокат",
+              "Моноколесо",
+              "Гироскутер",
+              "Велосипед"
+            ],
+            "correct": 1,
+            "explanation": "В начале лета мемы о моноколёсниках стали особенно заметны. В шутках люди искали себе пару, чтобы вместе кататься на моноколёсах.",
+            "reference": "https://daily.afisha.ru/infoporn/32749-oni-nam-zaviduyut-pochemu-monokolesnikov-trollyat-i-chto-oni-sami-dumayut-ob-etom/"
+          },
+          "sourceEvidence": {
+            "reference": "https://daily.afisha.ru/infoporn/32749-oni-nam-zaviduyut-pochemu-monokolesnikov-trollyat-i-chto-oni-sami-dumayut-ob-etom/",
+            "fact": "Afisha interview published June2026 describes actual meme phenomenon; July9 recap https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/ lines41–48 explicitly describes searching for girlfriend on monowheel. Not a claim about all riders or actual dating advice.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+          },
+          "difficultyReason": "Concrete contemporary transportation internet joke; no brand or age ridicule.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "7e91dbf1a0ceb31b5125716b9c5ad35076936ed3937ec89dafb005b324b0cef5",
+          "promptSHA256": "1e2fbe111ab6ecc71717e1e1c35b39298df57e65ad0d72aeb70034df50a36e3c",
+          "canonicalPromptDigest": "320bf80876d75b842c44aaddb718a4184a50612c49f05004c674ea2b6b265bfb"
+        },
+        {
+          "id": "v50-draft-1-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Кто стал мемом из-за селфи с ошарашенным лицом с концерта Канье в Стамбуле?",
+            "choices": [
+              "Гарик Харламов",
+              "Сергей Бурунов",
+              "Павел Воля",
+              "Дмитрий Нагиев"
+            ],
+            "correct": 1,
+            "explanation": "Сергей Бурунов опубликовал селфи после выступления 30 мая 2026 года. Его удивлённое выражение лица стало интернет-шаблоном.",
+            "reference": "https://kino.mail.ru/news/127428-sergej-burunov-stal-geroem-memov-posle-koncerta-kane-uesta/"
+          },
+          "sourceEvidence": {
+            "reference": "https://kino.mail.ru/news/127428-sergej-burunov-stal-geroem-memov-posle-koncerta-kane-uesta/",
+            "fact": "Kino Mail report confirms selfie and meme; MUZ-TV June2 https://muz-tv.ru/news/sergey-burunov-podelilsya-vpechatleniyami-ot-koncerta-kane-uesta-v-stambule-ya-ofigel-tovarishchi/ exact show date; Afisha July9 lines49–67. Distinct from existing Dec Natal Chart Burunov meme and general Kanye wait. No copyrighted concert audio/video retrieved.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+          },
+          "difficultyReason": "Recognizable specific meme scene among plausible public comedians.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "1e8284c4fa0f04979cda31fdf3744f62ecc1e10d7c0f420180c04045206a610a",
+          "promptSHA256": "5589f559e2a397201c513a87156b90219eaa43036bbe2ac6fe4fc518349fb5cb",
+          "canonicalPromptDigest": "2eceb6f83ba1485a09a5d4cd19e26c5285501cdfaa60c7074abc1174785e907b"
+        },
+        {
+          "id": "v50-draft-1-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Кто дал мему «Вы никогда не увидите меня вот так в бою» свою мотивационную речь?",
+            "choices": [
+              "Хабиб Нурмагомедов",
+              "Конор Макгрегор",
+              "Джон Джонс",
+              "Ислам Махачев"
+            ],
+            "correct": 2,
+            "explanation": "Фрагмент с Джоном Джонсом из бойцовского реалити-шоу ALF стал шаблоном о разнице между ожиданием и реальностью.",
+            "reference": "https://memepedia.world/vy-nikogda-ne-uvidite-menya-vot-tak-v-boyu/"
+          },
+          "sourceEvidence": {
+            "reference": "https://memepedia.world/vy-nikogda-ne-uvidite-menya-vot-tak-v-boyu/",
+            "fact": "Memepedia direct source verifies exact meme and show; Afisha July9 lines79–84 and Sports.ru https://www.sports.ru/mediafootball/1117315654-kokorin-povtoril-glavnyj-mem-leta-ot-dzhona-dzhonsa-vylozhiv-video-na-.html confirm. Short spoken quote only (not lyrics); nothing fetched. Non-instructional sports context.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+          },
+          "difficultyReason": "Specific speaker recognition, four familiar UFC names.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "f9559eb28686e28517b8cb9fa9cbe3791dcf575488a8611a24470c16695d275a",
+          "promptSHA256": "a96d2d430a440162c57012fc7a15f97a6caefd54e4b960c11ef1d3134247f146",
+          "canonicalPromptDigest": "2c07ddb51fd49af8a4f969b49e29bb3071c1c524c6bab6222644055d22bb8952"
+        },
+        {
+          "id": "v50-draft-1-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Какого форварда сравнивали с титаном из аниме после рывка к иракскому защитнику?",
+            "choices": [
+              "Килиана Мбаппе",
+              "Эрлинга Холанна",
+              "Эндрика",
+              "Винисиуса Жуниора"
+            ],
+            "correct": 1,
+            "explanation": "На чемпионате мира 2026 кадр рывка Эрлинга Холанна в матче Норвегии с Ираком сравнивали с титанами из «Атаки титанов».",
+            "reference": "https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/"
+          },
+          "sourceEvidence": {
+            "reference": "https://daily.afisha.ru/infoporn/33011-puhososov-net-zato-est-erling-holann-i-monokoleso-glavnye-memy-iyunya/",
+            "fact": "Afisha July9 lines85–92 specifies match, viral footage and anime comparison. Separate Russian recap https://media.halvacard.ru/sport/world-cup-2026-memes corroborates, no ranking claim or actual clip. Prior award/football facts different.",
+            "mediaKey": null,
+            "mediaPolicy": "Text-only sourced fact; no unlicensed media or music retrieved"
+          },
+          "difficultyReason": "Harder specific football meme event, but distinctive description, famous players.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "7908f2b1e1dc5b3eaffaaeb3ed2594480f015449a82fa5fd274e0de20efb7f44",
+          "promptSHA256": "87010345287541432742eff379a58ad93b43fa1330e1cebc0e02f9823c093f2b",
+          "canonicalPromptDigest": "01cd557094ffa7100e32de7ca82a9a5e726b6d1b90dd06a9d57b0db057d380fd"
+        }
+      ]
+    },
+    {
+      "name": "Геймпад, ты точно нормальный?",
+      "context": "party",
+      "description": "Actual source photos of unusual historical gaming peripherals; no song or game footage, no false recency. Objects materially identify how players used devices.",
+      "rows": [
+        {
+          "id": "v50-draft-2-1",
+          "tier": 1,
+          "q": {
+            "prompt": "Как на этой платформе для Wii управляли персонажем?",
+            "choices": [
+              "Переносили вес с ноги на ногу",
+              "Водили пальцем по экрану",
+              "Крутили её как руль",
+              "Хлопали по ней ладонями"
+            ],
+            "correct": 0,
+            "explanation": "Wii Balance Board определяла изменение давления и перенос веса. Игроки управляли действием на экране движениями тела.",
+            "reference": "https://www.nintendo.com/en-gb/News/2012/It-s-official-Nintendo-s-Wii-Balance-Board-is-a-record-breaker--253133.html",
+            "credit": "Dddeco / Wikimedia Commons, CC BY 2.5; 2007-12-01; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Wii_Balance_Board.JPG",
+            "license": "https://creativecommons.org/licenses/by/2.5/",
+            "photo": "media/v16/m-0ea2861f47becb.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.nintendo.com/en-gb/News/2012/It-s-official-Nintendo-s-Wii-Balance-Board-is-a-record-breaker--253133.html",
+            "fact": "Nintendo official 2012 release confirms sensors detect weight shifts, players stand and move body. Source actual 2007 Dddeco photo clearly shows marked two foot positions. No health/fitness advice.",
+            "mediaKey": "balance",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Easy shape and foot-position clue, familiar console.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "c8bad44726711dd0d743a5be758b497f8f6e19f877edc8cec993614173e92897",
+          "promptSHA256": "ed5c16c74407e9ff5d08c26ef8bded50b6602ed9289f100300b6b1fb9a701901",
+          "canonicalPromptDigest": "50c7ddf6188f3fae3a0099f196dd8463eac4d295c7d9fd40ed52d21dc46ea652"
+        },
+        {
+          "id": "v50-draft-2-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Для какой игры придумали этот контроллер с настоящей ручкой катушки?",
+            "choices": [
+              "Гонки",
+              "Теннис",
+              "Рыбалка",
+              "Боулинг"
+            ],
+            "correct": 2,
+            "explanation": "Mad Catz выпустила рыболовный контроллер для Dreamcast. Катушка помогала имитировать вываживание рыбы.",
+            "reference": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+            "credit": "Mika1h / Wikimedia Commons, CC BY-SA 3.0; 2010-01-02; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-5950ed23f4c909.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+            "fact": "Direct source owns photo of Mad Catz Dreamcast fishing controller, bent rod as documented. Digital Game Museum https://www.digitalgamemuseum.org/consolecontrollerevolution/esoteric/dreamcastfishing/ confirms class of controller and reel; no claim exact manufacturer product specs. Source isolated clear body with crank, initial museum-labelled photo held.",
+            "mediaKey": "fishalt",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Recognizable crank and fishing rod clue, easy genre.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "b1802cd84a503a925f88b180683a3bef26744f32d65152ada19346102d1ddcd8",
+          "promptSHA256": "230ba053a84d6239daba7f5229a64db3d12ef95d37796de4e6bdac75eb75efe2",
+          "canonicalPromptDigest": "25259419f0236d3b6c96cb5faa182dd420b92f6bc83dae11c047585a7bce7d58"
+        },
+        {
+          "id": "v50-draft-2-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Что ещё кроме ударов по барабанам распознавал этот контроллер Donkey Konga?",
+            "choices": [
+              "Свист",
+              "Хлопки в ладоши",
+              "Топот ног",
+              "Щёлканье пальцами"
+            ],
+            "correct": 1,
+            "explanation": "Встроенный микрофон DK Bongos распознавал хлопки. Они были одним из игровых действий наряду с ударами по барабанам.",
+            "reference": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Donkey-Konga-267906.html",
+            "credit": "Digital Game Museum / Wikimedia Commons, CC BY 2.0; 2012-08-31; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Donkey_Kong_bongos.jpg",
+            "license": "https://creativecommons.org/licenses/by/2.0/",
+            "photo": "media/v16/m-0e4f3ad75cee5d.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Donkey-Konga-267906.html",
+            "fact": "Nintendo official game page explicitly documents built-in microphone detecting clapping. Digital Game Museum source photo real bongos; adjacent label gives product name already in prompt, not Russian answer. No audio/music fetched.",
+            "mediaKey": "bongo",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Surprising additional input, plausible body sounds.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "8418f2e7dfcea2e58df47c9720aaf1dc1d2c88d816aa735285257f5ced598934",
+          "promptSHA256": "701316e4d7aeb6e9191669045bf3523171af6f27c58c3cce53f229e77925af62",
+          "canonicalPromptDigest": "d6d7ea0c94f2ac2873a6bfac0e5555a0e3f2e7d0125520030233770f6cc46cb4"
+        },
+        {
+          "id": "v50-draft-2-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Как этим странным геймпадом поворачивали машину в гонках?",
+            "choices": [
+              "Крутили обе половинки относительно друг друга",
+              "Двигали его по столу",
+              "Тянули кабель",
+              "Нажимали только верхние кнопки"
+            ],
+            "correct": 0,
+            "explanation": "У Namco neGcon для PlayStation две половинки соединены шарниром. В совместимых гонках их поворот использовался для руления.",
+            "reference": "https://www.computinghistory.org.uk/det/21581/Namco-neGcon-Controller/",
+            "credit": "Blake Patterson / Wikimedia Commons, CC BY 2.0; 2008-04-01; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Namco_neGcon_controller_-_Twisted.jpg",
+            "license": "https://creativecommons.org/licenses/by/2.0/",
+            "photo": "media/v16/m-b1d2acabb08d9a.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.computinghistory.org.uk/det/21581/Namco-neGcon-Controller/",
+            "fact": "Computing History Museum confirms swivel joint and analogue twist. Original game manual scan indexed https://www.videogamemanual.com/ps1/Namco%20Museum%20Vol.%201%20%28USA%29.pdf#page=24 confirms steering use. Actual twisted controller photo, clear hand demonstrating rotation; no game audio.",
+            "mediaKey": "negcon",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Visible twist clues unusual input; higher-tier specific racing usage.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "1ce77b4964f7039199754bd601ae2d6fef48333a9b72ffcd7629b505a7dbd2e0",
+          "promptSHA256": "b51e567475ee6f4e2817136c43986bb3f2d734a480d07d9bcb52fc3872212379",
+          "canonicalPromptDigest": "aaf271f4183751c9d494f48dd55e72bd3fe8b255fe1bb35c6fa3fa4c2836a7e7"
+        },
+        {
+          "id": "v50-draft-2-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Какими получались фотографии с этой камеры для Game Boy?",
+            "choices": [
+              "Цветными",
+              "С четырьмя оттенками серого",
+              "Только чёрными силуэтами",
+              "С автоматическим эффектом сепии"
+            ],
+            "correct": 1,
+            "explanation": "Game Boy Camera записывала маленькие снимки с четырьмя оттенками серого. Это был цифровой фотоаксессуар для портативной консоли.",
+            "reference": "https://collection.sciencemuseumgroup.org.uk/objects/co8997673/nintendo-game-boy-camera",
+            "credit": "Evan-Amos / Wikimedia Commons, PD-self; 2010-12-14; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-Camera.jpg",
+            "license": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "photo": "media/v16/m-a9601fa99882e6.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://collection.sciencemuseumgroup.org.uk/objects/co8997673/nintendo-game-boy-camera",
+            "fact": "Science Museum Group official archive confirms 128×112 grayscale using 4-color palette; Nintendo official support confirms photo capability. Evan-Amos public-domain actual product photo; name Camera visible but not answer. Barcode is device product identifier not personal information.",
+            "mediaKey": "camera",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Specific old hardware fact, plausible choices and screen-era inference.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "fe2f95d20c0d39049c6e7e1c996f15f21047927f55bdb91bcc28315b41c67105",
+          "promptSHA256": "af37c8d160f8c096b238a74a080795b30610aa1dbc472b1ac747d1a7ca143a27",
+          "canonicalPromptDigest": "379636adfcbed8da1ac748b5cdcd7816cd239da13f0532f13157699c26f83232"
+        }
+      ]
+    },
+    {
+      "name": "Япония: бытовуха из будущего",
+      "context": "party",
+      "description": "Actual Japanese everyday design, source-dated photographs are historical where indicated. Hotel context from JNTO guide current as of March 2019; contemporary 2026 official context for Otohime and underground parking, not claimed viral memes.",
+      "rows": [
+        {
+          "id": "v50-draft-3-1",
+          "tier": 1,
+          "q": {
+            "prompt": "За что платят в гостинице с такими маленькими «ячейками»?",
+            "choices": [
+              "За хранение чемодана",
+              "За просмотр кино",
+              "За место для сна",
+              "За аренду компьютера"
+            ],
+            "correct": 2,
+            "explanation": "Это капсульный отель: в таких небольших ячейках гости ночуют, а общими удобствами пользуются отдельно.",
+            "reference": "https://www.japan.travel/en/guide/capsule-hotels/",
+            "credit": "kallerna / Wikimedia Commons, CC BY-SA 3.0; 2017-01-21; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Capsule_hotel_Tokyo.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-cd98f28ff8dcfb.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.japan.travel/en/guide/capsule-hotels/",
+            "fact": "JNTO guide explicitly states its information is current as of March 2019 and describes bed-sized private sleeping spaces. 2017 source photo shows stacked capsules with real bedding, no identifiable person.",
+            "mediaKey": "capsule",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Clear visual bedding clue, easy.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "5052876ff15ed99b6c5c83621b31bd725a4ae51a0b1c0a1728a58114bd083a02",
+          "promptSHA256": "708a1c692d78b258cfa74d644cc33393b84c44ea1c391c617620947d38d6806a",
+          "canonicalPromptDigest": "9f2abceeb90e635d9c012ac71cd2373b304fdd59c9ed656ca25ad34dadd9c7b0"
+        },
+        {
+          "id": "v50-draft-3-2",
+          "tier": 2,
+          "q": {
+            "prompt": "Зачем в Японии низкий стол оборачивают таким толстым одеялом?",
+            "choices": [
+              "Чтобы не было слышно телевизор",
+              "Чтобы удерживать тепло для ног",
+              "Чтобы стол не царапал пол",
+              "Чтобы прятать провода"
+            ],
+            "correct": 1,
+            "explanation": "Под столом котацу расположен нагреватель. Одеяло удерживает тепло вокруг коленей и ног сидящих.",
+            "reference": "https://japanupclose.web-japan.org/culture/c20220105_5.html",
+            "credit": "Tim Notari (tastefulTN) / Wikimedia Commons, CC BY-SA 2.0; 2005-11-20; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:Kotatsu-tastefulTN.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "photo": "media/v16/m-1ac0f2ba6ea140.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://japanupclose.web-japan.org/culture/c20220105_5.html",
+            "fact": "Japan Up Close culture 2022 exact explanation. Actual 2005 home photo shows low table, thick blanket, screen and computer; original cat-only photo held. No instructions about using heater.",
+            "mediaKey": "kotatsualt",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "The blanket is visibly central, plausible home-use distractors.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "739ccb3b0ceca317e14ee89cf7979f4490d5551313daacf42265c161e77626a7",
+          "promptSHA256": "3598dcdea95f7c0f13b16680ef2b836f708ca67df7c8404a8baf6ecc10431054",
+          "canonicalPromptDigest": "0a2d05ef671e4be69bc7c33920450c816ca26f02ab483bc1173b9cd19b8a5ee3"
+        },
+        {
+          "id": "v50-draft-3-3",
+          "tier": 3,
+          "q": {
+            "prompt": "Куда уходит вода с этой маленькой раковины над туалетным бачком?",
+            "choices": [
+              "В слив на полу",
+              "На подогрев сиденья",
+              "В бачок для следующего смыва",
+              "В отдельный фильтр для питья"
+            ],
+            "correct": 2,
+            "explanation": "Такой кран подаёт воду при наполнении бачка. Вода с раковины затем используется для смыва.",
+            "reference": "https://jp.toto.com/support/repair/toilet/rt_lowtankwashbasin/",
+            "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-03, дата съёмки не указана; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:WaterSavingToiletJapan.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-3552ef9dfc82ba.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://jp.toto.com/support/repair/toilet/rt_lowtankwashbasin/",
+            "fact": "TOTO primary support confirms handbasin water passes into low tank; direct interview https://www.fnn.jp/articles/FNN/487771 confirms reuse. Chris 73 actual photograph shows tap and top basin, source caption documents exact mechanism. No hygiene/soap advice, no claim water is drinkable.",
+            "mediaKey": "sink",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "The tap is a distinctive clue; unexpected reuse.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "e38d0031c56ae581013491f5ea738dad1af89fb7947cc83fa02fe21f1b73ebff",
+          "promptSHA256": "49976f181bbef656be15db2ec5ef280cc005c172e8c1fae10bd1b9a7b597d6c5",
+          "canonicalPromptDigest": "d2dc393d93ad23c64211b770cd5b4f81ed587fcba1a3d38e941fae03159b8a76"
+        },
+        {
+          "id": "v50-draft-3-4",
+          "tier": 4,
+          "q": {
+            "prompt": "Зачем в японском туалете эта коробочка с динамиком?",
+            "choices": [
+              "Вызывает уборщика",
+              "Включает музыку для рук",
+              "Имитирует звук смыва",
+              "Объявляет, что кабинка свободна"
+            ],
+            "correct": 2,
+            "explanation": "Otohime воспроизводит звук текущей воды, чтобы не приходилось лишний раз смывать ради приватности.",
+            "reference": "https://jp.toto.com/company/sustainability/activities/usefulinformation/otohime/",
+            "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-01, дата съёмки не указана; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:OtoHimeSoundMaker.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-d1dc78d1278df7.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://jp.toto.com/company/sustainability/activities/usefulinformation/otohime/",
+            "fact": "TOTO manufacturer 2026 company feature confirms electronic water sound for privacy and water conservation; original 2004 Chris 73 authorized showroom photo depicts motion sensor unit, no occupants or private exposure. Japanese label not Russian answer, no actual sound/music downloaded.",
+            "mediaKey": "otohime",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Unexpected everyday embarrassment solution; actual speaker visible.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "404b1cb63c18adfeaf47425f3e091857c2e12241615aa86949ba50ec1d22f207",
+          "promptSHA256": "cb2c03636a889d2ce2c6f6e0c401af45126c446e98c31369b47c495537a01982",
+          "canonicalPromptDigest": "381e2c07dd7ac4102615bafa30906d6e0de3a172a870f78eb74f91b35990e9a8"
+        },
+        {
+          "id": "v50-draft-3-5",
+          "tier": 5,
+          "q": {
+            "prompt": "Куда эта автоматическая будка убирает велосипед, пока хозяин гуляет?",
+            "choices": [
+              "В подземное хранилище",
+              "На крышу соседнего здания",
+              "В моечный тоннель",
+              "На конвейер доставки"
+            ],
+            "correct": 0,
+            "explanation": "В подземной версии ECO Cycle небольшая наземная будка принимает велосипед, а автомат помещает его в хранилище под землёй.",
+            "reference": "https://www.giken.com/en/news-cat/release/22_jun_2026/",
+            "credit": "Hanonimas / Wikimedia Commons, CC BY-SA 3.0; 2016-04-04; уменьшенная фотография, WebP",
+            "source": "https://commons.wikimedia.org/wiki/File:ECO_Cycle.jpg",
+            "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "photo": "media/v16/m-98f1c5b93164a9.webp",
+            "alt": "Фотография для вопроса"
+          },
+          "sourceEvidence": {
+            "reference": "https://www.giken.com/en/news-cat/release/22_jun_2026/",
+            "fact": "Source photo Tokyo 2016 identifies underground bike parking; 2026 manufacturer Kobe announcement documents same underground ECO Cycle class and mechanism, not identical location or new photo. Source photo clearly shows surface booths with no visible bicycle (prompt explicitly supplies intended object). No invented location/count.",
+            "mediaKey": "ecocycle",
+            "mediaPolicy": "Actual source photo, not meme or AI"
+          },
+          "difficultyReason": "Harder surprising invisible underground mechanism; not mere geography.",
+          "reviewStatus": "pending independent review",
+          "payloadSHA256": "68ec720f8bff89b1eed09f288d9c139c17b10dfbd4360ee38457522b0a3da4dc",
+          "promptSHA256": "b199ac730a7a0b3bd015b0a1f1d7fd7dd2a450d3e8702ecb6f9d8bfbcee4517b",
+          "canonicalPromptDigest": "97c72c551979a2296f397f96a4fc2cac0a553e229bb08d993948de0a78ecb376"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "bongo": {
+      "key": "bongo",
+      "author": "Digital Game Museum",
+      "date": "2012-08-31",
+      "licenseText": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Donkey_Kong_bongos.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Donkey_Kong_bongos.jpg/960px-Donkey_Kong_bongos.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Donkey_Kong_bongos.jpg",
+      "sourcePath": "source/bongo-preview.jpg",
+      "sourceSha256": "7439eba2b2b6cbabdfad012fb45f9ac839f8ca32fbb6d995b23c442d6355ae0f",
+      "sourceBytes": 121198,
+      "kind": "image",
+      "file": "media/v16/m-0e4f3ad75cee5d.webp",
+      "localPath": "media/m-0e4f3ad75cee5d.webp",
+      "sha256": "0e4f3ad75cee5d33852f9ba0d09b315b0c5fde6b978c360acb1df5efdda272bc",
+      "outputBytes": 59542,
+      "width": 960,
+      "height": 852,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Digital Game Museum / Wikimedia Commons, CC BY 2.0; 2012-08-31; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "camera": {
+      "key": "camera",
+      "author": "Evan-Amos",
+      "date": "2010-12-14",
+      "licenseText": "PD-self",
+      "license": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-Camera.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Game-Boy-Camera.jpg/330px-Game-Boy-Camera.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Game-Boy-Camera.jpg",
+      "sourcePath": "source/camera-preview.jpg",
+      "sourceSha256": "1bd1bc9c24440b5a316fcbe3e1e316017e56c966250b5bb0af6500a4f7b50b7e",
+      "sourceBytes": 43668,
+      "kind": "image",
+      "file": "media/v16/m-a9601fa99882e6.webp",
+      "localPath": "media/m-a9601fa99882e6.webp",
+      "sha256": "a9601fa99882e6f275c55ad069a826f933018589335328e492a745590cc0832d",
+      "outputBytes": 27618,
+      "width": 330,
+      "height": 617,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Evan-Amos / Wikimedia Commons, PD-self; 2010-12-14; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "negcon": {
+      "key": "negcon",
+      "author": "Blake Patterson",
+      "date": "2008-04-01",
+      "licenseText": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Namco_neGcon_controller_-_Twisted.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Namco_neGcon_controller_-_Twisted.jpg/960px-Namco_neGcon_controller_-_Twisted.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Namco_neGcon_controller_-_Twisted.jpg",
+      "sourcePath": "source/negcon-preview.jpg",
+      "sourceSha256": "071caa29e9164f7f6952d7e3390da8dc0e5c1bc7676d42ba89566cd2a319435c",
+      "sourceBytes": 139174,
+      "kind": "image",
+      "file": "media/v16/m-b1d2acabb08d9a.webp",
+      "localPath": "media/m-b1d2acabb08d9a.webp",
+      "sha256": "b1d2acabb08d9a78af1f6e99e2910102dbcb6c9201989d56781ceff26c5fecf5",
+      "outputBytes": 87024,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Blake Patterson / Wikimedia Commons, CC BY 2.0; 2008-04-01; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "balance": {
+      "key": "balance",
+      "author": "Dddeco",
+      "date": "2007-12-01",
+      "licenseText": "CC BY 2.5",
+      "license": "https://creativecommons.org/licenses/by/2.5/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii_Balance_Board.JPG",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Wii_Balance_Board.JPG/960px-Wii_Balance_Board.JPG",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Wii_Balance_Board.JPG",
+      "sourcePath": "source/balance-preview.jpg",
+      "sourceSha256": "b8aeeb497390736548b759cf4915b6f7c3eea9585d192a6bf523b26526f710dc",
+      "sourceBytes": 156209,
+      "kind": "image",
+      "file": "media/v16/m-0ea2861f47becb.webp",
+      "localPath": "media/m-0ea2861f47becb.webp",
+      "sha256": "0ea2861f47becbd462edd18adf4c7a1a54746b03e944f4efcfb6c34b658d4298",
+      "outputBytes": 126812,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Dddeco / Wikimedia Commons, CC BY 2.5; 2007-12-01; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "fishalt": {
+      "key": "fishalt",
+      "author": "Mika1h",
+      "date": "2010-01-02",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dreamcast_Mad_Catz_fishing_controller.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dreamcast_Mad_Catz_fishing_controller.jpg/250px-Dreamcast_Mad_Catz_fishing_controller.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Dreamcast_Mad_Catz_fishing_controller.jpg",
+      "sourcePath": "source/fishalt-preview.jpg",
+      "sourceSha256": "04c5b8874d2f8a1eb162ff1146b48fc80fe02be46734183948dbdae5f38902af",
+      "sourceBytes": 32916,
+      "kind": "image",
+      "file": "media/v16/m-5950ed23f4c909.webp",
+      "localPath": "media/m-5950ed23f4c909.webp",
+      "sha256": "5950ed23f4c909027b5b17268d0514068968a35aa4a86b5c734903fe31f09650",
+      "outputBytes": 14700,
+      "width": 250,
+      "height": 830,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Mika1h / Wikimedia Commons, CC BY-SA 3.0; 2010-01-02; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "capsule": {
+      "key": "capsule",
+      "author": "kallerna",
+      "date": "2017-01-21",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Capsule_hotel_Tokyo.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Capsule_hotel_Tokyo.jpg/960px-Capsule_hotel_Tokyo.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Capsule_hotel_Tokyo.jpg",
+      "sourcePath": "source/capsule-preview.jpg",
+      "sourceSha256": "c665c8f8ee161ccc1fe037817e83269c2cb878956d237bccce81f3083638f73e",
+      "sourceBytes": 130012,
+      "kind": "image",
+      "file": "media/v16/m-cd98f28ff8dcfb.webp",
+      "localPath": "media/m-cd98f28ff8dcfb.webp",
+      "sha256": "cd98f28ff8dcfb7b4157767361a9742ca3807510eaed7e86bc8fcac7fa5248fb",
+      "outputBytes": 75158,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "kallerna / Wikimedia Commons, CC BY-SA 3.0; 2017-01-21; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "sink": {
+      "key": "sink",
+      "author": "Chris 73",
+      "date": "публикация 2004-11-03, дата съёмки не указана",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:WaterSavingToiletJapan.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/WaterSavingToiletJapan.jpg/960px-WaterSavingToiletJapan.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/WaterSavingToiletJapan.jpg",
+      "sourcePath": "source/sink-preview.jpg",
+      "sourceSha256": "42949930412c1644a5956fbb07d606ff6d0a1f489757b790b11cca889d9c2a0e",
+      "sourceBytes": 114127,
+      "kind": "image",
+      "file": "media/v16/m-3552ef9dfc82ba.webp",
+      "localPath": "media/m-3552ef9dfc82ba.webp",
+      "sha256": "3552ef9dfc82ba3131bbe0c91f4c35778cd500acf38a5155c032bccb26420702",
+      "outputBytes": 71316,
+      "width": 960,
+      "height": 635,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-03, дата съёмки не указана; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "otohime": {
+      "key": "otohime",
+      "author": "Chris 73",
+      "date": "публикация 2004-11-01, дата съёмки не указана",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:OtoHimeSoundMaker.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/OtoHimeSoundMaker.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/OtoHimeSoundMaker.jpg",
+      "sourcePath": "source/otohime-preview.jpg",
+      "sourceSha256": "1bc5f6671f96be51cdf4f48b4690b40bed9f17fbf8fdaa6a966a57ebee36b83d",
+      "sourceBytes": 59745,
+      "kind": "image",
+      "file": "media/v16/m-d1dc78d1278df7.webp",
+      "localPath": "media/m-d1dc78d1278df7.webp",
+      "sha256": "d1dc78d1278df7e5a1ff6611c11825ede6505bf6bc7f5ed477c61d5c2693e83a",
+      "outputBytes": 26250,
+      "width": 800,
+      "height": 592,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Chris 73 / Wikimedia Commons, CC BY-SA 3.0; публикация 2004-11-01, дата съёмки не указана; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "ecocycle": {
+      "key": "ecocycle",
+      "author": "Hanonimas",
+      "date": "2016-04-04",
+      "licenseText": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ECO_Cycle.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ECO_Cycle.jpg/960px-ECO_Cycle.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/ECO_Cycle.jpg",
+      "sourcePath": "source/ecocycle-preview.jpg",
+      "sourceSha256": "b9474bcb2ec8d5c369342daf34072d49a81745be5e638334f4f308c87e1cd8f7",
+      "sourceBytes": 216962,
+      "kind": "image",
+      "file": "media/v16/m-98f1c5b93164a9.webp",
+      "localPath": "media/m-98f1c5b93164a9.webp",
+      "sha256": "98f1c5b93164a9df2e33f6dd45f8f336ad413e77d38855d2f8946be3f2ef7d87",
+      "outputBytes": 166420,
+      "width": 960,
+      "height": 720,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Hanonimas / Wikimedia Commons, CC BY-SA 3.0; 2016-04-04; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    },
+    "kotatsualt": {
+      "key": "kotatsualt",
+      "author": "Tim Notari (tastefulTN)",
+      "date": "2005-11-20",
+      "licenseText": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kotatsu-tastefulTN.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kotatsu-tastefulTN.jpg/500px-Kotatsu-tastefulTN.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Kotatsu-tastefulTN.jpg",
+      "sourcePath": "source/kotatsualt-preview.jpg",
+      "sourceSha256": "3213489a42cad583e961bff290fe134295d14fa5c12f726f6f8c666e80259d74",
+      "sourceBytes": 89092,
+      "kind": "image",
+      "file": "media/v16/m-1ac0f2ba6ea140.webp",
+      "localPath": "media/m-1ac0f2ba6ea140.webp",
+      "sha256": "1ac0f2ba6ea140f13ee51d7fe274f30da58284c19d29afde01cd160d55010068",
+      "outputBytes": 61618,
+      "width": 500,
+      "height": 644,
+      "duration": null,
+      "transform": "Source-page Wikimedia licensed preview (not necessarily full-resolution original); converted to WebP, max960, metadata stripped, same license; no color adjustment.",
+      "credit": "Tim Notari (tastefulTN) / Wikimedia Commons, CC BY-SA 2.0; 2005-11-20; уменьшенная фотография, WebP",
+      "classification": "actual source photo, not meme or AI",
+      "status": "author proposal, independent rights/visual gate pending"
+    }
+  },
+  "heldSourceNotes": [
+    "No copyrighted music, lyrics, game footage or video fetched. Initial labelled museum fishing photo held, replaced isolated Mad Catz actual photo. Initial cat-only kotatsu photo held, replaced full heated table. The EcoCycle surface kiosk image contextual rather than showing underground machinery; independent fair-play gate may hold. Self-inflation and hamster weapon meme held to avoid using sensitive context / source-only quote blind question. No forced fourth theme: 15 candidate, not claimed20."
+  ],
+  "independentGateSHA256": "e0e799fc7789510bce0653d36cf736581d05f98e54129ebc94d282e1f7be83d6",
+  "candidateSHA256": "5e3daf4b14e3a4898b9f85bf6507d8496e9da3028e89fdc11f6da018d8a61f1f"
+}
