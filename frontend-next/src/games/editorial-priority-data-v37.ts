@@ -91,6 +91,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b02-fi-004",
+    "{\"id\":\"b02-fi-004\",\"game\":\"five\",\"prompt\":\"Три фразы начальника, после которых премию можно не ждать.\",\"topics\":[\"work\",\"money\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b02-fi-005",
     "{\"id\":\"b02-fi-005\",\"game\":\"five\",\"prompt\":\"Три причины, за которые друзья выгонят из общего чата.\",\"topics\":[\"hardcore\",\"provocations\"],\"intensity\":3,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -996,6 +1001,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     0
   ],
   [
+    "b06-id-010",
+    "{\"id\":\"b06-id-010\",\"game\":\"identity\",\"prompt\":\"Блогер, озвучивающий котов\",\"topics\":[\"socialMedia\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b06-id-017",
     "{\"id\":\"b06-id-017\",\"game\":\"identity\",\"prompt\":\"Автор неловких любовных писем\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     0
@@ -1303,6 +1313,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b07-ne-040",
     "{\"id\":\"b07-ne-040\",\"game\":\"never\",\"prompt\":\"Заказывал интимный товар по телефону и случайно включил громкую связь.\",\"topics\":[\"adult\",\"dirtyHumor\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b07-ne-041",
+    "{\"id\":\"b07-ne-041\",\"game\":\"never\",\"prompt\":\"На свидании ляпнул пошлый подкат ровно в тот момент, когда подошёл официант.\",\"topics\":[\"adult\",\"adultFlirt\",\"badDate\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -2291,6 +2306,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b10-wr-038",
+    "{\"id\":\"b10-wr-038\",\"game\":\"wrong\",\"prompt\":\"Краш хвалится сексом с двумя бывшими и ещё коллегой. Сколько партнёров назвал?\",\"topics\":[\"adult\",\"adultRedFlags\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"answer\":\"Три\"}",
+    1.2
+  ],
+  [
     "b11-au-002",
     "{\"id\":\"b11-au-002\",\"game\":\"auction\",\"prompt\":\"Сколько необычных материалов использовали дети для строительства шалашей?\",\"topics\":[\"childhood\",\"family\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":4}}",
     0.55
@@ -2631,6 +2651,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b11-wr-031",
+    "{\"id\":\"b11-wr-031\",\"game\":\"wrong\",\"prompt\":\"Стриптизёр выронил деньги из трусов, и они зазвенели. Что выпало?\",\"topics\":[\"adult\",\"dirtyHumor\",\"bawdy\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"answer\":\"Монеты\"}",
+    1.2
+  ],
+  [
     "b11-wr-032",
     "{\"id\":\"b11-wr-032\",\"game\":\"wrong\",\"prompt\":\"Что снимают с безымянного пальца, изображая на свидании холостяка?\",\"topics\":[\"adult\",\"adultJealousy\",\"adultRedFlags\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"answer\":\"Обручальное кольцо, кольцо\"}",
     1.2
@@ -2653,6 +2678,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b11-wr-040",
     "{\"id\":\"b11-wr-040\",\"game\":\"wrong\",\"prompt\":\"Как называют кульминацию секса, из-за которой соседи проснулись ночью?\",\"topics\":[\"adult\",\"midnight\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"answer\":\"Оргазм\"}",
+    1.2
+  ],
+  [
+    "b12-ch-001",
+    "{\"id\":\"b12-ch-001\",\"game\":\"charades\",\"prompt\":\"Шарик электризует волосы\",\"topics\":[\"family\",\"childhood\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -2768,6 +2798,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b12-co-025",
     "{\"id\":\"b12-co-025\",\"game\":\"court\",\"prompt\":\"Подсудимый попросил заменить официанта на свидании: партнёр слишком широко улыбнулся первому.\",\"topics\":[\"adult\",\"adultJealousy\",\"adultRedFlags\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b12-co-026",
+    "{\"id\":\"b12-co-026\",\"game\":\"court\",\"prompt\":\"Подсудимый выдал дневник своих ночёвок с любовниками за журнал показаний счётчика.\",\"topics\":[\"adult\",\"intimateSecrets\",\"doNotTell\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -3391,6 +3426,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b16-id-002",
+    "{\"id\":\"b16-id-002\",\"game\":\"identity\",\"prompt\":\"Курьер на офисном кресле\",\"topics\":[\"work\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
     "b16-id-003",
     "{\"id\":\"b16-id-003\",\"game\":\"identity\",\"prompt\":\"Инструктор по парковке игрушечных машин\",\"topics\":[\"cars\",\"stupid\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
@@ -3816,6 +3856,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b17-ph-043",
+    "{\"id\":\"b17-ph-043\",\"game\":\"phone\",\"prompt\":\"Презерватив-супергерой ловит аиста над городом.\",\"topics\":[\"adult\",\"bawdy\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5}",
+    1.2
+  ],
+  [
     "b17-wh-015",
     "{\"id\":\"b17-wh-015\",\"game\":\"who\",\"prompt\":\"Кто на семейной прогулке первым полезет на детскую карусель?\",\"topics\":[\"childhood\",\"family\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     0.55
@@ -4123,6 +4168,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b18-ra-025",
     "{\"id\":\"b18-ra-025\",\"game\":\"ranking\",\"prompt\":\"Оцени тупость героя сериала, который назначил два свидания в одном кинотеатре.\",\"topics\":[\"adult\",\"adultCheating\",\"adultChats\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
+    "b18-ra-026",
+    "{\"id\":\"b18-ra-026\",\"game\":\"ranking\",\"prompt\":\"Насколько кринжово, если на свадебном торте вместо фигурок стоят две секс-игрушки?\",\"topics\":[\"adult\",\"uncensored\",\"dirtyHumor\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5}",
     1.2
   ],
   [
@@ -4438,6 +4488,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b19-ra-019",
     "{\"id\":\"b19-ra-019\",\"game\":\"ranking\",\"prompt\":\"Насколько неловко, если на паре включил вместо доклада голосовуху «Да я туда вообще не ходил»?\",\"topics\":[\"students\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
+    "b19-ra-022",
+    "{\"id\":\"b19-ra-022\",\"game\":\"ranking\",\"prompt\":\"Насколько неловко, если на первом свидании человек принёс расписание секса на месяц?\",\"topics\":[\"adult\",\"adultFlirt\",\"badDate\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
   ],
   [
@@ -6233,6 +6288,221 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "v50-growth-a-wrong-socialmedia-01",
     "{\"id\":\"v50-growth-a-wrong-socialmedia-01\",\"game\":\"wrong\",\"prompt\":\"Выложил позорный танец в соцсети на 24 часа. Что это за формат?\",\"topics\":[\"socialMedia\"],\"intensity\":2,\"adult\":false,\"answer\":\"Сторис, история\",\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-couples-01",
+    "{\"id\":\"v51-growth-b-alias-couples-01\",\"game\":\"alias\",\"prompt\":\"Годовщина отношений\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"Дата\",\"Год\",\"Пара\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-couples-02",
+    "{\"id\":\"v51-growth-b-alias-couples-02\",\"game\":\"alias\",\"prompt\":\"Парные аватарки\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"Фото\",\"Профиль\",\"Одинаковые\"],\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-couples-03",
+    "{\"id\":\"v51-growth-b-alias-couples-03\",\"game\":\"alias\",\"prompt\":\"Съехаться\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"вместе\",\"жить\",\"квартира\"],\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-redflags-01",
+    "{\"id\":\"v51-growth-b-alias-redflags-01\",\"game\":\"alias\",\"prompt\":\"Эмоциональный шантаж\",\"topics\":[\"redFlags\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"Угроза\",\"Вина\",\"Манипуляция\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-redflags-02",
+    "{\"id\":\"v51-growth-b-alias-redflags-02\",\"game\":\"alias\",\"prompt\":\"Контроль переписок\",\"topics\":[\"redFlags\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"Телефон\",\"Проверять\",\"Сообщения\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-alias-redflags-03",
+    "{\"id\":\"v51-growth-b-alias-redflags-03\",\"game\":\"alias\",\"prompt\":\"Двойные стандарты\",\"topics\":[\"redFlags\"],\"intensity\":2,\"adult\":false,\"forbidden\":[\"Правила\",\"Себе\",\"Другим\"],\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-auction-opinion-01",
+    "{\"id\":\"v51-growth-b-auction-opinion-01\",\"game\":\"auction\",\"prompt\":\"Аргументы за то, чтобы отменить фразу «давай без подарков» перед днём рождения.\",\"topics\":[\"opinion\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-auction-opinion-02",
+    "{\"id\":\"v51-growth-b-auction-opinion-02\",\"game\":\"auction\",\"prompt\":\"Аргументы за то, чтобы в караоке оценивали не голос, а уверенность.\",\"topics\":[\"opinion\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-auction-secrets-01",
+    "{\"id\":\"v51-growth-b-auction-secrets-01\",\"game\":\"auction\",\"prompt\":\"Кодовые названия для сюрприза, который обсуждаешь рядом с именинником.\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-auction-secrets-02",
+    "{\"id\":\"v51-growth-b-auction-secrets-02\",\"game\":\"auction\",\"prompt\":\"Самые нелепые места, где герой спрячет дневник от любопытных гостей.\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-auction-secrets-03",
+    "{\"id\":\"v51-growth-b-auction-secrets-03\",\"game\":\"auction\",\"prompt\":\"Идиотские вопросы, которыми отвлечёшь именинника, пока за его спиной несут сюрприз.\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-couples-01",
+    "{\"id\":\"v51-growth-b-court-couples-01\",\"game\":\"court\",\"prompt\":\"Подсудимый выдавал партнёру талончик на каждое объятие.\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-couples-02",
+    "{\"id\":\"v51-growth-b-court-couples-02\",\"game\":\"court\",\"prompt\":\"Подсудимый предложил брать залог за пользование чужой половиной одеяла.\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-couples-03",
+    "{\"id\":\"v51-growth-b-court-couples-03\",\"game\":\"court\",\"prompt\":\"Подсудимый завёл протокол переговоров о том, кто встанет выключать свет.\",\"topics\":[\"couples\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-jealousy-01",
+    "{\"id\":\"v51-growth-b-court-jealousy-01\",\"game\":\"court\",\"prompt\":\"Подсудимый потребовал доказательств, что бариста рисует сердечки на кофе всем клиентам.\",\"topics\":[\"jealousy\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-jealousy-02",
+    "{\"id\":\"v51-growth-b-court-jealousy-02\",\"game\":\"court\",\"prompt\":\"Подсудимый обиделся, что питомец первым бежит встречать партнёра.\",\"topics\":[\"jealousy\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-court-jealousy-03",
+    "{\"id\":\"v51-growth-b-court-jealousy-03\",\"game\":\"court\",\"prompt\":\"Подсудимый потребовал убрать из навигатора красивый мужской голос, чтобы партнёр его не слушал.\",\"topics\":[\"jealousy\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":4}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-five-exes-01",
+    "{\"id\":\"v51-growth-b-five-exes-01\",\"game\":\"five\",\"prompt\":\"Три смешных названия для архива переписки с бывшими.\",\"topics\":[\"exes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-five-exes-02",
+    "{\"id\":\"v51-growth-b-five-exes-02\",\"game\":\"five\",\"prompt\":\"Три отмазки бывшего, который хочет снова пользоваться твоей подпиской на кино.\",\"topics\":[\"exes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-five-exes-03",
+    "{\"id\":\"v51-growth-b-five-exes-03\",\"game\":\"five\",\"prompt\":\"Три вопроса, которые бывший задаст, если случайно пришёл на твою свадьбу.\",\"topics\":[\"exes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-five-opinion-01",
+    "{\"id\":\"v51-growth-b-five-opinion-01\",\"game\":\"five\",\"prompt\":\"Три модные вещи, за которые ты не заплатил бы даже половину цены.\",\"topics\":[\"opinion\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-five-provocations-01",
+    "{\"id\":\"v51-growth-b-five-provocations-01\",\"game\":\"five\",\"prompt\":\"Три фразы, которыми взбесишь друга, только что купившего айфон.\",\"topics\":[\"provocations\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-adultcheating-01",
+    "{\"id\":\"v51-growth-b-imposter-adultcheating-01\",\"game\":\"imposter\",\"prompt\":\"Разоблачённая измена\",\"topics\":[\"adult\",\"adultCheating\"],\"intensity\":4,\"adult\":true,\"pair\":[\"Признался в измене\",\"Друг раскрыл измену\"],\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-greenflags-01",
+    "{\"id\":\"v51-growth-b-imposter-greenflags-01\",\"game\":\"imposter\",\"prompt\":\"Поддержка близкого\",\"topics\":[\"greenFlags\"],\"intensity\":2,\"adult\":false,\"pair\":[\"Выслушать без советов\",\"Предложить помощь\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-jealousy-01",
+    "{\"id\":\"v51-growth-b-imposter-jealousy-01\",\"game\":\"imposter\",\"prompt\":\"К кому ревнуют\",\"topics\":[\"jealousy\"],\"intensity\":3,\"adult\":false,\"pair\":[\"Близкий друг партнёра\",\"Бывший партнёра\"],\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-reputation-01",
+    "{\"id\":\"v51-growth-b-imposter-reputation-01\",\"game\":\"imposter\",\"prompt\":\"Что портит репутацию\",\"topics\":[\"reputation\"],\"intensity\":2,\"adult\":false,\"pair\":[\"Публичный скандал\",\"Позорный слух\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-secrets-01",
+    "{\"id\":\"v51-growth-b-imposter-secrets-01\",\"game\":\"imposter\",\"prompt\":\"Личные записи\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"pair\":[\"Бумажный дневник\",\"Закрытая заметка в телефоне\"],\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-secrets-02",
+    "{\"id\":\"v51-growth-b-imposter-secrets-02\",\"game\":\"imposter\",\"prompt\":\"Скрытый сюрприз\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"pair\":[\"Тайный подарок\",\"Сюрприз-вечеринка\"],\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-imposter-secrets-03",
+    "{\"id\":\"v51-growth-b-imposter-secrets-03\",\"game\":\"imposter\",\"prompt\":\"Чужая тайна\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"pair\":[\"Случайно подслушать\",\"Случайно увидеть переписку\"],\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-lie-parents-01",
+    "{\"id\":\"v51-growth-b-lie-parents-01\",\"game\":\"lie\",\"prompt\":\"Два смешных правила, которые реально действовали у тебя дома при родителях, и одно выдуманное.\",\"topics\":[\"parents\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-lie-redflags-01",
+    "{\"id\":\"v51-growth-b-lie-redflags-01\",\"game\":\"lie\",\"prompt\":\"Два запрета из историй про отношения, которые ты реально слышал, и один выдуманный.\",\"topics\":[\"redFlags\"],\"intensity\":3,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-lie-roast-01",
+    "{\"id\":\"v51-growth-b-lie-roast-01\",\"game\":\"lie\",\"prompt\":\"Два случая, когда друзья по-доброму подкололи твой наряд, и один выдуманный.\",\"topics\":[\"roast\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-phone-secrets-01",
+    "{\"id\":\"v51-growth-b-phone-secrets-01\",\"game\":\"phone\",\"prompt\":\"Хомяк запирает дневник на огромный замок.\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-phone-secrets-02",
+    "{\"id\":\"v51-growth-b-phone-secrets-02\",\"game\":\"phone\",\"prompt\":\"Двое шепчутся, а попугай держит мегафон.\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-ranking-greenflags-01",
+    "{\"id\":\"v51-growth-b-ranking-greenflags-01\",\"game\":\"ranking\",\"prompt\":\"Насколько ценишь, когда друг перестаёт шутить, заметив, что тебе не смешно?\",\"topics\":[\"greenFlags\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-ranking-secretcrush-01",
+    "{\"id\":\"v51-growth-b-ranking-secretcrush-01\",\"game\":\"ranking\",\"prompt\":\"Насколько палевно поздравить тайную симпатию ровно в полночь, а остальных — к вечеру?\",\"topics\":[\"secretCrush\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":4}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-ranking-secrets-01",
+    "{\"id\":\"v51-growth-b-ranking-secrets-01\",\"game\":\"ranking\",\"prompt\":\"Насколько палевно, если друг перед сюрпризом спросил размер головы и больше ничего?\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-ranking-secrets-02",
+    "{\"id\":\"v51-growth-b-ranking-secrets-02\",\"game\":\"ranking\",\"prompt\":\"Насколько легко скрыть сюрприз, если курьер звонит имениннику вместо тебя?\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-ranking-secrets-03",
+    "{\"id\":\"v51-growth-b-ranking-secrets-03\",\"game\":\"ranking\",\"prompt\":\"Насколько неловко, если мама при друзьях выдала твой тайный детский ник?\",\"topics\":[\"secrets\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-story-love-01",
+    "{\"id\":\"v51-growth-b-story-love-01\",\"game\":\"story\",\"prompt\":\"Герой признался в любви, а умная колонка ответила «Я тоже». Что дальше?\",\"topics\":[\"love\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-story-love-02",
+    "{\"id\":\"v51-growth-b-story-love-02\",\"game\":\"story\",\"prompt\":\"Влюблённый заказал именной торт, а пекарь ошибся именем. Что дальше?\",\"topics\":[\"love\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-story-love-03",
+    "{\"id\":\"v51-growth-b-story-love-03\",\"game\":\"story\",\"prompt\":\"На открытке с признанием оказался QR-код на меню шаурмы. Что дальше?\",\"topics\":[\"love\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "v51-growth-b-story-provocations-01",
+    "{\"id\":\"v51-growth-b-story-provocations-01\",\"game\":\"story\",\"prompt\":\"Друг объявил: кто отвечает неправильно, платит ему аренду за стул. Что дальше?\",\"topics\":[\"provocations\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ]
 ];

@@ -1,0 +1,389 @@
+{
+  "candidateSHA256": "60a9b4c88ea6a15dc6640a333246e1a05149bb821ef509160acdf52f61086896",
+  "baseInventorySHA256": "04e75eeab12048414bb61e6072766c1195be3b398b45b877a93765389e9a0f9f",
+  "auditMSHA256": "18ca07cc27119fcbc1cbf9b5ad39ed50104af60a19aa785bc010fe9d6dca4085",
+  "growthAInventorySHA256": "9aab0af6b195d309305f78e04612f2273b2186205c1eddae7169551ae4039f2b",
+  "priorGateSHA256": "252e691e0a30da714b0674f25c35fb68ea4e6b539c5771141f15a14e479c27e1",
+  "reviewer": "independent-editor-M-reround3",
+  "criteria": "all applicable axes>=8 and no hard stop; no quota",
+  "rows": [
+    {
+      "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+      "sampleIndex": 66,
+      "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+      "afterPromptDigest": "1bfe5420713c69d0307f8fc5e590d7f5327baf57a80e13d060e71256bfc2ca57",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.6,
+      "hardFailures": [],
+      "reason": "Explicit two actual incidents of misunderstanding memes and one invented incident, no need to invent meme itself. Shared internet culture, discussion-ready memories, no contemporary rank or media claim. Other new Lie wrong sticker and lost aura have different events.",
+      "exactCandidate": {
+        "sampleIndex": 66,
+        "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "auditedId": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "memes",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePayload": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+        "afterPayload": "Два реальных случая, когда ты не понял мем, и один выдуманный.",
+        "afterPromptDigest": "1bfe5420713c69d0307f8fc5e590d7f5327baf57a80e13d060e71256bfc2ca57",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Explicit two real personal incidents and one fabricated incident, not fake meme terminology.",
+        "previousHardStops": [
+          "mechanic"
+        ],
+        "priorIndependentReason": "Hypothetical single high-view video not two truths/one lie; also no explicit actual meme experience.",
+        "status": "author reround only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.796875,
+            "constructor:v47-growth-a-lie-greenflags-01",
+            "Два реальных случая, когда тебя выручили без просьбы, и один выдуманный."
+          ],
+          [
+            0.7692307692307693,
+            "constructor:b06-li-009",
+            "Два случая, когда ты менял команду в игре, и один выдуманный."
+          ],
+          [
+            0.743801652892562,
+            "ordinary:lie:smart:4150c20835e84a97aa57",
+            "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+          ],
+          [
+            0.7394957983193278,
+            "constructor:v50-growth-a-lie-chats-02",
+            "Два случая, когда ты отправил не тот стикер, и один выдуманный."
+          ],
+          [
+            0.7361111111111112,
+            "ordinary:lie:memes:43da94a5f38b35fcca06",
+            "Расскажи два реальных случая, когда ты потерял ауру на глазах у всех, и один выдуманный."
+          ]
+        ],
+        "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history",
+        "priorHeldAfterPrompt": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "priorHeldAfterPayload": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "priorHeldAfterPromptDigest": "69a9fdd2ab3d3a59281ebb77a38f572d6f1f35f0ea134e0c9aaaadfcb17b486d",
+        "previousIndependentHoldReason": "«Одно выдуманное» grammatically modifies meme expression itself, making the lie potentially a fake meme rather than a fabricated personal misunderstanding. Existing meme expressions might instantly expose invented term. Ask for two real misunderstandings of memes and one invented incident, not necessarily invent a phrase."
+      }
+    },
+    {
+      "id": "constructor:b07-ne-041",
+      "sampleIndex": 75,
+      "beforePromptDigest": "859ef197b244705540b1df9d879d36a0bf106b6b165705c1b23567635644ac42",
+      "afterPromptDigest": "8ab0e29e04d71f39b0f87f3a7af16819c721b25823800610b4a2ee523a99e112",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.9,
+      "hardFailures": [],
+      "reason": "Causal ambiguity removed: waiter arriving just at an adult pickup line, natural awkward date confession. Existing b19-ne-028 generic loud dirty joke making adjacent table silent differs in setting, romantic target and accidental overhearer; not the same incident. No actual disclosure required.",
+      "exactCandidate": {
+        "sampleIndex": 75,
+        "id": "constructor:b07-ne-041",
+        "auditedId": "constructor:b07-ne-041",
+        "scope": "constructor",
+        "game": "never",
+        "mood": null,
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "На первом свидании перепутал направление движения двери и сделал вид, что намеренно её толкал.",
+        "beforePayload": {
+          "id": "b07-ne-041",
+          "game": "never",
+          "prompt": "На первом свидании перепутал направление движения двери и сделал вид, что намеренно её толкал.",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "859ef197b244705540b1df9d879d36a0bf106b6b165705c1b23567635644ac42",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "На свидании ляпнул пошлый подкат ровно в тот момент, когда подошёл официант.",
+        "afterPayload": {
+          "id": "b07-ne-041",
+          "game": "never",
+          "prompt": "На свидании ляпнул пошлый подкат ровно в тот момент, когда подошёл официант.",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "8ab0e29e04d71f39b0f87f3a7af16819c721b25823800610b4a2ee523a99e112",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Specific common awkward overhearing timing, no implication waiter mistakes target; voluntary adult memory.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Door push/pull mishap on first date is generic innocent clumsiness; adult flirt/badDate level4 underfit.",
+        "status": "author reround only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.4594594594594595,
+            "constructor:b05-ne-034",
+            "Узнавал в новом подкате дословно повторённый комплимент из чужого рассказа."
+          ],
+          [
+            0.44,
+            "constructor:b19-ne-028",
+            "Я никогда не ляпнул пошлую шутку так громко, что за соседним столом замолчали."
+          ],
+          [
+            0.42424242424242425,
+            "constructor:b03-ne-023",
+            "После свидания разбирал с друзьями, когда пора было сбежать."
+          ],
+          [
+            0.42105263157894735,
+            "constructor:b05-ne-028",
+            "Печатал очень уверенный подкат и в последний момент заменял всё одним стикером."
+          ],
+          [
+            0.416,
+            "constructor:b19-ne-035",
+            "Я никогда не прятал пошлый подарок от родственников."
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history",
+        "priorHeldAfterPrompt": "На свидании пошло пошутил про секс, а официант решил, что комплимент адресован ему.",
+        "priorHeldAfterPayload": {
+          "id": "b07-ne-041",
+          "game": "never",
+          "prompt": "На свидании пошло пошутил про секс, а официант решил, что комплимент адресован ему.",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "priorHeldAfterPromptDigest": "f51b6aa38e9c4b431f2a7a3e7c2883995f1847fc3f71195000629380beef0598",
+        "previousIndependentHoldReason": "A vague dirty joke about sex turning into a compliment interpreted as addressed to waiter lacks clear causal wording. Personal Never situation too contrived unless the joke is specifically a flirty line accidentally overheard; prior generic door mishap improved adult fit only."
+      }
+    },
+    {
+      "id": "constructor:b10-wr-038",
+      "sampleIndex": 141,
+      "beforePromptDigest": "26dded3c799b702ed8ca3fb25cb67dad545c7e72d513e02389097be7e1ab5e02",
+      "afterPromptDigest": "2e659210e17fd770d18f90cbd7a69a4369b9a4b805e636a330190aae5f5ee0d4",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.6,
+      "hardFailures": [],
+      "reason": "«Ещё коллегой» explicitly adds distinct partner and asks named partners, excludes speaker; quick obvious three not echoed by number word in prompt. Adult red-flag boast by fictional crush and non-graphic humor. Current Wrong alternative numerical underwear cups unrelated.",
+      "exactCandidate": {
+        "sampleIndex": 141,
+        "id": "constructor:b10-wr-038",
+        "auditedId": "constructor:b10-wr-038",
+        "scope": "constructor",
+        "game": "wrong",
+        "mood": null,
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Кого обычно называют самовлюблённым героем древнего мифа: Нарцисса или Геракла?",
+        "beforePayload": {
+          "id": "b10-wr-038",
+          "game": "wrong",
+          "prompt": "Кого обычно называют самовлюблённым героем древнего мифа: Нарцисса или Геракла?",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Нарцисса"
+        },
+        "beforePromptDigest": "26dded3c799b702ed8ca3fb25cb67dad545c7e72d513e02389097be7e1ab5e02",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Краш хвалится сексом с двумя бывшими и ещё коллегой. Сколько партнёров назвал?",
+        "afterPayload": {
+          "id": "b10-wr-038",
+          "game": "wrong",
+          "prompt": "Краш хвалится сексом с двумя бывшими и ещё коллегой. Сколько партнёров назвал?",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Три"
+        },
+        "afterPromptDigest": "2e659210e17fd770d18f90cbd7a69a4369b9a4b805e636a330190aae5f5ee0d4",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Distinct additional partner explicitly indicated by ещё; asks partners named in boast, not entire group or lifetime count. Canonical three, no answer in stem.",
+        "previousHardStops": [
+          "answer-leak"
+        ],
+        "priorIndependentReason": "Correct Narcissus is literally named in binary prompt; adult crush/red flag context not distinct either.",
+        "status": "author reround only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.4444444444444444,
+            "ordinary:wrong:spicy:ca1b78c6c12341a6a472",
+            "Как называется список, куда добавляют бывших, чтобы не писали?"
+          ],
+          [
+            0.4444444444444444,
+            "constructor:b10-wr-033",
+            "1 января скрываешь, чей лифчик под твоей ёлкой. Сколько у него чашечек?"
+          ],
+          [
+            0.42748091603053434,
+            "constructor:b06-wr-011",
+            "Как называется жидкое средство для интимного скольжения?"
+          ],
+          [
+            0.4028776978417266,
+            "ordinary:wrong:spicy:1c28bf24a4e388b4d252",
+            "Как называется косметика, оставляющая цветной след после поцелуя?"
+          ],
+          [
+            0.4027777777777778,
+            "constructor:b11-wr-040",
+            "Как называют кульминацию секса, из-за которой соседи проснулись ночью?"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history",
+        "priorHeldAfterPrompt": "Краш хвалится сексом с двумя бывшими и коллегой. Сколько это людей?",
+        "priorHeldAfterPayload": {
+          "id": "b10-wr-038",
+          "game": "wrong",
+          "prompt": "Краш хвалится сексом с двумя бывшими и коллегой. Сколько это людей?",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Три"
+        },
+        "priorHeldAfterPromptDigest": "336bc44f44bcbeb3058904fcc8dd924b495b513a888596cce67de01caacbd336",
+        "previousIndependentHoldReason": "Three people if counting different partners; but «Сколько это людей?» could include the speaking crush (four) and coworker could also be an ex. Need explicit count of distinct partners (not whole group), unambiguous fast wrong-answer reflex. No answer echo now, but unresolved adjudication."
+      }
+    }
+  ],
+  "counts": {
+    "pass": 3,
+    "hold": 0
+  },
+  "unresolved": [
+    {
+      "sampleIndex": 145,
+      "decision": "hold retained, no new proposal"
+    }
+  ]
+}

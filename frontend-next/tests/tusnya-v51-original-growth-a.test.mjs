@@ -2,13 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {activeTopicCatalogV50Final,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {activeTopicCatalogV50Final,activeTopicCatalogV51GrowthA} from '../src/games/lazy-topic-catalog.ts';
 import {eligibleCards,selectTopicDeck,GAME_IDS,adultTopic,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
 import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
 const read=n=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v51-original-growth-a/'+n,import.meta.url)));
 const ledger=read('ledger.json'),prior=read('previous-priority-proof.json'),oldWeight=Object.fromEntries(prior.records.map(x=>[x.id.slice(12),x.weight]));
 const all=async cat=>(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>cat.load(g)))).flat();
-const before=await all(activeTopicCatalogV50Final),after=await all(activeTopicCatalog),by=new Map(after.map(c=>[c.id,c])),weights=editorialPriorityFor(after),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+const before=await all(activeTopicCatalogV50Final),after=await all(activeTopicCatalogV51GrowthA),by=new Map(after.map(c=>[c.id,c])),weights=Object.fromEntries(JSON.parse(readFileSync(new URL("../../docs/editorial-sources/iterations/v51-original-growth-b/previous-priority-proof.json",import.meta.url))).records.map(r=>[r.id.slice(12),r.weight])),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 test('new exact independently approved sparse cards only; immutable previous ctor and strict adult metadata',()=>{
  assert.equal(before.length,ledger.beforeConstructor);assert.equal(after.length,ledger.afterConstructor);assert.equal(after.length-before.length,changes.size);validateCatalog(after);

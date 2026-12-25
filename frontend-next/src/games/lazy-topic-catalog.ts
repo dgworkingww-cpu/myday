@@ -272,13 +272,52 @@ export const activeTopicCatalogV50Final=(()=>{
 })();
 
 // V51 independent approved original growth A only; V50 final remains pinned.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV51GrowthA=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV50Final.load(game),import("./editorial-v51-original-growth-a.ts")]).then(([cards,m])=>{const next=m.addV51Growth(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V51 independent approved original growth B only; Growth A remains pinned.
+export const activeTopicCatalogV51GrowthB=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV51GrowthA.load(game),import("./editorial-v51-original-growth-b.ts")]).then(([cards,m])=>{const next=m.addV51GrowthB(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V51 M exact accepted repairs only. Unresolved audit not weighted.
+export const activeTopicCatalogV51MOnly=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV51GrowthA.load(game),import("./editorial-v51-m-accepted-only.ts")]).then(([cards,m])=>{const next=m.reviewV51MAccepted(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V52: combine the independently accepted original growth and M corrections. Historical component snapshots remain pinned.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV51GrowthB.load(game),import("./editorial-v51-m-accepted-only.ts")]).then(([cards,m])=>{const next=m.reviewV51MAccepted(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

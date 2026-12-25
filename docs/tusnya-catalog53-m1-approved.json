@@ -1,0 +1,128 @@
+{
+  "acceptedOnlySHA256": "3ab0713207b33a59467bc6555abf4b22c8b7bb04ee347606d832c7842524c6ab",
+  "accepted": [
+    {
+      "sampleIndex": 106,
+      "id": "svoyak:52:Автотусовка: цвет, мощность, спорт:1:a35a887c1c013c342bcd",
+      "auditedId": "svoyak:51:Автотусовка: цвет, мощность, спорт:1:a35a887c1c013c342bcd",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "На какой серийной модели впервые появился фирменный логотип BMW M?",
+      "beforePayload": {
+        "choices": [
+          "BMW M5 E28",
+          "BMW M1",
+          "BMW 2002 Turbo",
+          "BMW M3 E30"
+        ],
+        "correct": 1,
+        "explanation": "BMW M указывает M1 1978 года."
+      },
+      "beforePromptDigest": "1e0e7e84fd0badb3e9abbbe6e70c1d9d43e036126e9dcdc69e7afec1f15bb793",
+      "beforeMedia": null,
+      "beforeSource": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+      "beforeLicense": null,
+      "afterPrompt": "У первой BMW с трёхцветной буквой M были выдвижные фары. Какая это модель?",
+      "afterPayload": {
+        "choices": [
+          "BMW M5 E28",
+          "BMW M1",
+          "BMW 2002 Turbo",
+          "BMW M3 E30"
+        ],
+        "correct": 1,
+        "explanation": "BMW M указывает M1 1978 года."
+      },
+      "afterPromptDigest": "f41583471548fcba891c765c7abeec93e01842f31b52d1962481e19c4b93e410",
+      "afterMedia": null,
+      "afterSource": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+      "afterLicense": null,
+      "authorReason": "Same verified answer and tier, distinctive recognizable visual clue among the four model choices. First familiar striped M on M1 (not early round logo); official BMW M1 headlights fold up.",
+      "previousHardStops": [
+        "difficulty"
+      ],
+      "priorIndependentReason": "Manufacturer fact accurate, but first-tier M-logo historical model is niche specialist recall, not first-tier accessible party clue.",
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.39344262295081966,
+          "svoyak:52:Кухня на слух:5:0b6ec424bd1a1a4634b5",
+          "Какой предмет открыли и закрыли рядом с микрофоном?"
+        ],
+        [
+          0.37037037037037035,
+          "svoyak:52:Природа, что ты творишь?:1:e9af6a46eb9540c569e5",
+          "Кто притворяется листом на этом фото?"
+        ],
+        [
+          0.36486486486486486,
+          "svoyak:52:Марафон сериалов: громкие лица:3:1d093493dab11f9b80c4",
+          "Как называется проект Ивана Китаева с Кариной Разумовской и Артёмом Ткаченко?"
+        ],
+        [
+          0.36257309941520466,
+          "svoyak:52:Декабрь 2026: мемы прямо сейчас:4:973ad63ae7698fd73208",
+          "В декабрьских мемах Егор Крид рыдает над любой бедой. После финала какой игры сняли исходную реакцию?"
+        ],
+        [
+          0.3615819209039548,
+          "svoyak:52:Ремиксы и абсурд октября–декабря 2026:2:b32261f635e6eb147ecd",
+          "В декабрьской рекламной пародии на сцену-концерт Канье гигантский шар сделали из какого новогоднего блюда?"
+        ]
+      ],
+      "theme": "Автотусовка: цвет, мощность, спорт",
+      "tier": 1,
+      "beforeFullQuestion": {
+        "prompt": "На какой серийной модели впервые появился фирменный логотип BMW M?",
+        "choices": [
+          "BMW M5 E28",
+          "BMW M1",
+          "BMW 2002 Turbo",
+          "BMW M3 E30"
+        ],
+        "correct": 1,
+        "explanation": "BMW M указывает M1 1978 года.",
+        "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "source": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "aliases": [
+          "BMW M1",
+          "M1"
+        ],
+        "typed": false
+      },
+      "beforeFullQuestionSHA256": "f89d94b44c8e243ed79a8f102f9ef28f077a089ab2478b9b9a43ac51f5fe746d",
+      "afterFullQuestion": {
+        "prompt": "У первой BMW с трёхцветной буквой M были выдвижные фары. Какая это модель?",
+        "choices": [
+          "BMW M5 E28",
+          "BMW M1",
+          "BMW 2002 Turbo",
+          "BMW M3 E30"
+        ],
+        "correct": 1,
+        "explanation": "BMW M указывает M1 1978 года.",
+        "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "source": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "aliases": [
+          "BMW M1",
+          "M1"
+        ],
+        "typed": false
+      },
+      "afterFullQuestionSHA256": "c59f2bb81c5622f565569e9f66f46943ed258473bdf9409a714494a00a52ad73",
+      "sourceEvidence": {
+        "urls": [
+          "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m1-from-procar-to-icon.html"
+        ],
+        "date": "checked 2026-12-25",
+        "evidence": "Same verified answer and tier, distinctive recognizable visual clue among the four model choices. First familiar striped M on M1 (not early round logo); official BMW M1 headlights fold up."
+      },
+      "futureVersion": "catalog53 or later only; preserve pinned <=52; no new media or count"
+    }
+  ]
+}

@@ -1,0 +1,1365 @@
+{
+  "candidateSHA256": "783fc1acff535a8d128c046ee401d1675f6d7c4c19492e19a7643760b14e3195",
+  "gateSHA256": "30fe6e43b22ff879c283ff2153eb42f62f1abc0664ebeb8c543b1dc209fb3eb6",
+  "rows": [
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-couples-01",
+      "id": "constructor:v51-growth-b-alias-couples-01",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Годовщина отношений",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-couples-01",
+        "game": "alias",
+        "prompt": "Годовщина отношений",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Дата",
+          "Год",
+          "Пара"
+        ]
+      },
+      "payloadProposalDigest": "9663d895832f8f7651ebbb7e6f1d2cbfcc87fc61a411cec8776bc324fc59e59f",
+      "prospectivePromptDigest": "8bbdc1e9c6e76c6b1ad737c92b5aeb20b1756668b94f110cb2e7b82e98cbaba5",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Recognizable shared romantic milestone, easy verbal alternatives.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.42857142857142855,
+          "constructor:b18-al-006",
+          "Голосовое автоответчика"
+        ],
+        [
+          0.42857142857142855,
+          "constructor:b09-al-008",
+          "Голосовое"
+        ],
+        [
+          0.42424242424242425,
+          "ordinary:alias:party:d325dd6e2e7fe61cfbdf",
+          "Доставка ночью"
+        ],
+        [
+          0.42105263157894735,
+          "constructor:v50-growth-a-alias-chats-02",
+          "Позорная автозамена"
+        ],
+        [
+          0.41379310344827586,
+          "constructor:b06-al-003",
+          "Поворотник"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-couples-02",
+      "id": "constructor:v51-growth-b-alias-couples-02",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Парные аватарки",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-couples-02",
+        "game": "alias",
+        "prompt": "Парные аватарки",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Фото",
+          "Профиль",
+          "Одинаковые"
+        ]
+      },
+      "payloadProposalDigest": "c4adb4babfed2ffe56b312e9c826f1fd9357d86e59a037137e20f58a1d7baf46",
+      "prospectivePromptDigest": "5f70c8afa64b8ffc13be7b2337d73e27c5a07bcd57bf8bf8150cdd7d4b04054f",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Specific matching social profile ritual in relationship; explain via coordinated pictures.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.6086956521739131,
+          "constructor:b09-al-010",
+          "Аватарка"
+        ],
+        [
+          0.5384615384615384,
+          "ordinary:alias:spicy:7be401d9e8ee55782565",
+          "Презерватив"
+        ],
+        [
+          0.5384615384615384,
+          "ordinary:alias:smart:8a8d43ea8545ae4361b8",
+          "Нейроаватар"
+        ],
+        [
+          0.5384615384615384,
+          "constructor:b06-al-011",
+          "Презерватив"
+        ],
+        [
+          0.5185185185185185,
+          "ordinary:alias:holiday:70d7c828e449af375371",
+          "Тайный Санта"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-redflags-01",
+      "id": "constructor:v51-growth-b-alias-redflags-01",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Эмоциональный шантаж",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-redflags-01",
+        "game": "alias",
+        "prompt": "Эмоциональный шантаж",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Угроза",
+          "Вина",
+          "Манипуляция"
+        ]
+      },
+      "payloadProposalDigest": "243d4499ec9ca61e6104e9e586599a63a7bdfca2d0edddd0e8ebf5935442b0c9",
+      "prospectivePromptDigest": "454bb2c0b455c48b8f1d40975f2aa7fccaf988b84784123422adc23174181cb0",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Common relationship warning sign, explain via conditional pressure; no real target.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5625,
+          "ordinary:alias:holiday:70d7c828e449af375371",
+          "Тайный Санта"
+        ],
+        [
+          0.5405405405405406,
+          "constructor:b18-al-028",
+          "Провальный подкат"
+        ],
+        [
+          0.5263157894736842,
+          "constructor:b09-al-013",
+          "Танцевальный баттл"
+        ],
+        [
+          0.43243243243243246,
+          "ordinary:alias:party:5378eca286657a68308a",
+          "Парковочный талон"
+        ],
+        [
+          0.42424242424242425,
+          "ordinary:alias:holiday:1ad74682a63b1ad261f4",
+          "Ёлочный базар"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-redflags-02",
+      "id": "constructor:v51-growth-b-alias-redflags-02",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Контроль переписок",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-redflags-02",
+        "game": "alias",
+        "prompt": "Контроль переписок",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Телефон",
+          "Проверять",
+          "Сообщения"
+        ]
+      },
+      "payloadProposalDigest": "17d26a5893d8490362891bbd6dea5e0755a15a660dd6f6281bfa754111972ce7",
+      "prospectivePromptDigest": "74cc43f1a62dbd2207cdb82998a212003cbf0b2adebe2c6256ad4d48046087cf",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Concrete relationship warning sign, not instructions to access private data.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.6190476190476191,
+          "constructor:b18-al-025",
+          "Скрин любовной переписки"
+        ],
+        [
+          0.5882352941176471,
+          "constructor:b09-al-027",
+          "Тайная переписка"
+        ],
+        [
+          0.5454545454545454,
+          "ordinary:alias:party:73c62a56af4bca5d29d7",
+          "Гостевой список"
+        ],
+        [
+          0.5333333333333333,
+          "ordinary:alias:party:8edc527c7c87f6fc3e69",
+          "Фейсконтроль"
+        ],
+        [
+          0.48484848484848486,
+          "constructor:b09-al-032",
+          "Любовное письмо"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-alias-redflags-03",
+      "id": "constructor:v51-growth-b-alias-redflags-03",
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "redFlags"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Двойные стандарты",
+      "payloadProposal": {
+        "id": "v51-growth-b-alias-redflags-03",
+        "game": "alias",
+        "prompt": "Двойные стандарты",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Правила",
+          "Себе",
+          "Другим"
+        ]
+      },
+      "payloadProposalDigest": "d9580b77faaf78362b41ee2c7f1e4870dfd3ad7e49627466c47b8ce4d06d630e",
+      "prospectivePromptDigest": "eb6f5129867cb03eeabe89889a0f0797347f13175e1ba563875101aaa1609bc1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Different rules for oneself and partner; distinct from surveillance.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.4827586206896552,
+          "ordinary:alias:holiday:70d7c828e449af375371",
+          "Тайный Санта"
+        ],
+        [
+          0.47058823529411764,
+          "ordinary:alias:party:5378eca286657a68308a",
+          "Парковочный талон"
+        ],
+        [
+          0.4666666666666667,
+          "ordinary:alias:holiday:1ad74682a63b1ad261f4",
+          "Ёлочный базар"
+        ],
+        [
+          0.4666666666666667,
+          "constructor:b02-al-004",
+          "Двойной агент"
+        ],
+        [
+          0.45161290322580644,
+          "constructor:b09-al-037",
+          "Семейные трусы"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-auction-opinion-01",
+      "id": "constructor:v51-growth-b-auction-opinion-01",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "opinion"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Аргументы за то, чтобы отменить фразу «давай без подарков» перед днём рождения.",
+      "payloadProposal": {
+        "id": "v51-growth-b-auction-opinion-01",
+        "game": "auction",
+        "prompt": "Аргументы за то, чтобы отменить фразу «давай без подарков» перед днём рождения.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "ae1c10a1880fd20691b40c051d8b2f32c21735e021babf8037f404df871b6c13",
+      "prospectivePromptDigest": "6fb939ee7fffec9d9c49ec8efafa4beaf22845057e410ca791c8cf4a320c8793",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "reason": "Open arguments for recognizable annoying social ritual and funny disagreements.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.4094488188976378,
+          "ordinary:auction:smart:ece479d7127a091f1081",
+          "Поводы отключить умную колонку перед приходом гостей"
+        ],
+        [
+          0.3972602739726027,
+          "constructor:b06-au-004",
+          "Сколько причин потерять пропуск ровно перед экзаменом сможешь придумать?"
+        ],
+        [
+          0.3712574850299401,
+          "constructor:b06-au-015",
+          "Сколько неловких предметов пришлось бы объяснять таксисту по дороге с вечеринки для взрослых?"
+        ],
+        [
+          0.358974358974359,
+          "constructor:b16-au-020",
+          "Назови предметы, которые бывшие из ромкома могли бы поделить на абсурдном аукционе."
+        ],
+        [
+          0.35802469135802467,
+          "constructor:b16-au-019",
+          "Сколько максимально неуместных для свидания, но обычных деловых фраз сможешь перечислить?"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-auction-opinion-02",
+      "id": "constructor:v51-growth-b-auction-opinion-02",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "opinion"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Аргументы за то, чтобы в караоке оценивали не голос, а уверенность.",
+      "payloadProposal": {
+        "id": "v51-growth-b-auction-opinion-02",
+        "game": "auction",
+        "prompt": "Аргументы за то, чтобы в караоке оценивали не голос, а уверенность.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "179c817237ea10c2d6d361122ef49a1cf0e59a1533b23aef9cc68af7fc073a83",
+      "prospectivePromptDigest": "a8a662dcb39109281c7ab6e731485aecede1c384e2e3882550601129d5549c61",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "reason": "Plausible comic opinion, many distinct reasons.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.3826086956521739,
+          "ordinary:auction:spicy:bbd39e0726fb71611f44",
+          "Отмазки за романтическое сообщение не тому человеку"
+        ],
+        [
+          0.38028169014084506,
+          "constructor:b06-au-009",
+          "Сколько признаков того, что союзник в настолке внезапно сменил сторону, назовёшь?"
+        ],
+        [
+          0.3776223776223776,
+          "constructor:b16-au-007",
+          "Назови как можно больше смешных названий чатов, в которых никто ничего не решает."
+        ],
+        [
+          0.3724137931034483,
+          "constructor:b16-au-020",
+          "Назови предметы, которые бывшие из ромкома могли бы поделить на абсурдном аукционе."
+        ],
+        [
+          0.3708609271523179,
+          "constructor:b16-au-019",
+          "Сколько максимально неуместных для свидания, но обычных деловых фраз сможешь перечислить?"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-auction-secrets-01",
+      "id": "constructor:v51-growth-b-auction-secrets-01",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Кодовые названия для сюрприза, который обсуждаешь рядом с именинником.",
+      "payloadProposal": {
+        "id": "v51-growth-b-auction-secrets-01",
+        "game": "auction",
+        "prompt": "Кодовые названия для сюрприза, который обсуждаешь рядом с именинником.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "19872350ee037be019d731128f3a0992a14cf1fe04acb8e691bc4bff6e2a5cec",
+      "prospectivePromptDigest": "3bf6d3ff865d396c5bc9403ed6ab0e8fbfa504b1ec88c09a46f749bc4bff3e95",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Countable secret-project names; fictional harmless surprise, no personal disclosure.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.4462809917355372,
+          "constructor:b06-au-013",
+          "Сколько пошлых названий отеля для свиданий придумаешь?"
+        ],
+        [
+          0.42105263157894735,
+          "constructor:b10-au-023",
+          "Сколько двусмысленных названий для магазина сантехники придумаешь?"
+        ],
+        [
+          0.4126984126984127,
+          "constructor:b16-au-021",
+          "Сколько смешных названий для секс-шопа в общаге придумаешь?"
+        ],
+        [
+          0.4,
+          "constructor:b02-au-002",
+          "Сколько неисправностей, которые пугают водителя, сможешь назвать?"
+        ],
+        [
+          0.39603960396039606,
+          "ordinary:auction:holiday:7ed6cde066a0457e0920",
+          "Обещания, которые забудут 2 января"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-auction-secrets-02",
+      "id": "constructor:v51-growth-b-auction-secrets-02",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Самые нелепые места, где герой спрячет дневник от любопытных гостей.",
+      "payloadProposal": {
+        "id": "v51-growth-b-auction-secrets-02",
+        "game": "auction",
+        "prompt": "Самые нелепые места, где герой спрячет дневник от любопытных гостей.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "659e26fc3054e2a3dfb7eb928b1fc7168852e03a5a88572e20cd9bfc1129d239",
+      "prospectivePromptDigest": "4905a8bcb634426353af0eb81c8ec80a117a8c10f3bbe59a5d744c559065d780",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Open-ended humorous fictional hiding places, no real secret required.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.42990654205607476,
+          "constructor:v43-c-auction-love-01",
+          "Неромантичные места для признания в любви"
+        ],
+        [
+          0.4077669902912621,
+          "constructor:b10-au-020",
+          "Мемные фразы вместо новогоднего тоста"
+        ],
+        [
+          0.3684210526315789,
+          "ordinary:auction:holiday:f68038e563aa7e1b7aa6",
+          "Фразы, которые нельзя говорить в новогоднем тосте"
+        ],
+        [
+          0.36666666666666664,
+          "constructor:b16-au-030",
+          "Сколько нелепых автозамен в признании крашу придумаешь?"
+        ],
+        [
+          0.36363636363636365,
+          "constructor:b11-au-032",
+          "Сколько самых смешных причин ревновать любимого к его распорядку дня назовёшь?"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-auction-secrets-03",
+      "id": "constructor:v51-growth-b-auction-secrets-03",
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Идиотские вопросы, которыми отвлечёшь именинника, пока за его спиной несут сюрприз.",
+      "payloadProposal": {
+        "id": "v51-growth-b-auction-secrets-03",
+        "game": "auction",
+        "prompt": "Идиотские вопросы, которыми отвлечёшь именинника, пока за его спиной несут сюрприз.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "4f102c60a3bb7a18d2878d0b3064bb44d7c994f8b4c3ba109e1f2d21c113aea0",
+      "prospectivePromptDigest": "dd3b1854dd952f2f681cdb505e0c415fa95a6bea3a2c57b10cb850a766e2930a",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Distinct dialogue distraction, voluntary fictional situation.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.43410852713178294,
+          "ordinary:auction:memes:10d5a4e2a164279a3061",
+          "Ситуации, в которых уместно ответить «Можно. А зачем?»"
+        ],
+        [
+          0.42105263157894735,
+          "constructor:b11-au-013",
+          "Самые идиотские причины, по которым тебя не пустят на собственную тусовку"
+        ],
+        [
+          0.41830065359477125,
+          "constructor:b06-au-005",
+          "Сколько предметов, которыми можно заменить забытую ёлочную звезду, назовёшь?"
+        ],
+        [
+          0.416,
+          "constructor:b16-au-001",
+          "Предметы, которыми в детстве заменяли микрофон"
+        ],
+        [
+          0.4057971014492754,
+          "ordinary:auction:memes:203eda7a7840a503cfa4",
+          "Бытовые приборы, которым пора сочинить гимн после аэрогриля"
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-couples-01",
+      "id": "constructor:v51-growth-b-court-couples-01",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый выдавал партнёру талончик на каждое объятие.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-couples-01",
+        "game": "court",
+        "prompt": "Подсудимый выдавал партнёру талончик на каждое объятие.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "e5889510c74cee8892fd3d6662b99d5f92e4b7377c00e78fdb710080e47174a3",
+      "prospectivePromptDigest": "e5a00a9a8d0e181248c23aea47d24a1658000560eba183f0a6971743f801970c",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Fictional ridiculous home bureaucracy, charge and defense obvious, no actual touch.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.6386554621848739,
+          "constructor:v40-sparse-court-redflags-01",
+          "Подсудимый выдаёт партнёру штрафные баллы за долгие ответы в чате."
+        ],
+        [
+          0.5666666666666667,
+          "constructor:b02-co-005",
+          "Подсудимый назначил свидание с партнёром и любовником в одном кафе."
+        ],
+        [
+          0.5555555555555556,
+          "constructor:b16-co-023",
+          "Подсудимый приревновал партнёра ко второму ежедневнику."
+        ],
+        [
+          0.5272727272727272,
+          "constructor:b16-co-029",
+          "Подсудимый выдал ключ от номера с пропуском на тихий час."
+        ],
+        [
+          0.515625,
+          "constructor:b12-co-028",
+          "Подсудимый представил ассортимент магазина белья словами «кузов без пробега»."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-couples-02",
+      "id": "constructor:v51-growth-b-court-couples-02",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый предложил брать залог за пользование чужой половиной одеяла.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-couples-02",
+        "game": "court",
+        "prompt": "Подсудимый предложил брать залог за пользование чужой половиной одеяла.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "893b82a982a0fd44ce0c2904e151d0f4c8ab4b4236928fcf07f7fee9026d7b0c",
+      "prospectivePromptDigest": "dedb23176a54792b8e4e6b30dd758153129338d31b8cc046c08ce116b0ae4542",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Fictional relationship dispute and concrete comic rule.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5531914893617021,
+          "constructor:b12-co-034",
+          "Подсудимый предъявил бывшему претензию за исчезновение общего плейлиста."
+        ],
+        [
+          0.5,
+          "ordinary:court:memes:53a32cbbe8e4dfa3012d",
+          "Подсудимый выдал фото с чужим котом за доказательство своей минус ауры."
+        ],
+        [
+          0.5,
+          "constructor:v37-refill-court-07",
+          "Подсудимый продал другу газяву по цене коктейля в баре."
+        ],
+        [
+          0.4968152866242038,
+          "constructor:b06-co-017",
+          "Подсудимый отправил пошлое признание в рабочий чат и подписал его «согласовано сторонами»."
+        ],
+        [
+          0.49586776859504134,
+          "constructor:b06-co-004",
+          "Подсудимый сдал реферат с титульником меню столовой."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-couples-03",
+      "id": "constructor:v51-growth-b-court-couples-03",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый завёл протокол переговоров о том, кто встанет выключать свет.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-couples-03",
+        "game": "court",
+        "prompt": "Подсудимый завёл протокол переговоров о том, кто встанет выключать свет.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "14da229314b381b776a4df9aa329241e2317946bfb53cb2a7173f98099c49cfc",
+      "prospectivePromptDigest": "18593e37ea0e83238661667b01efdee054c16d011e3ab151606c1050a3f739d1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Common couple standoff exaggerated into official document.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.49586776859504134,
+          "constructor:b16-co-034",
+          "Подсудимый провёл пресс-конференцию вместо свидания."
+        ],
+        [
+          0.4931506849315068,
+          "constructor:v47-growth-a-court-exes-01",
+          "Подсудимый потребовал от бывшего вернуть все подаренные букеты в свежем виде."
+        ],
+        [
+          0.47058823529411764,
+          "constructor:b06-co-009",
+          "Подсудимый заключил союз в Монополии, а потом скупил все участки, окружающие союзника."
+        ],
+        [
+          0.46774193548387094,
+          "constructor:b16-co-023",
+          "Подсудимый приревновал партнёра ко второму ежедневнику."
+        ],
+        [
+          0.4657534246575342,
+          "constructor:v50-growth-a-court-newyear-02",
+          "Подсудимый обещал взрослой компании номер Деда Мороза, а устроил стриптиз-шоу."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-jealousy-01",
+      "id": "constructor:v51-growth-b-court-jealousy-01",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый потребовал доказательств, что бариста рисует сердечки на кофе всем клиентам.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-jealousy-01",
+        "game": "court",
+        "prompt": "Подсудимый потребовал доказательств, что бариста рисует сердечки на кофе всем клиентам.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "98fb620b0310345240d822852295f1a5b552d9f32d3a78ce18277c6647ce5432",
+      "prospectivePromptDigest": "be6b2f5a5f7999396a2256ff64138c19d556ee7fd607de155b66751cfbe901f5",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Distinct fictional absurd jealousy trigger; both sides can argue.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5,
+          "constructor:v40-sparse-court-redflags-03",
+          "Подсудимый заблокировал друга за то, что тот не лайкнул его фото."
+        ],
+        [
+          0.49710982658959535,
+          "ordinary:court:smart:ddadf497bd1704d0c047",
+          "Подсудимый попросил ИИ разделить счёт и почему-то назначил больше всех тому, чьё имя на «А»."
+        ],
+        [
+          0.49333333333333335,
+          "constructor:b09-co-006",
+          "Подсудимый потребовал чаевые за то, что выбрал самое дешёвое такси."
+        ],
+        [
+          0.4827586206896552,
+          "ordinary:court:smart:f125164a58aec1562245",
+          "Подсудимый настроил умную колонку так, что она приветствует гостей сообщением о его долгах."
+        ],
+        [
+          0.48120300751879697,
+          "constructor:b16-co-027",
+          "Подсудимый требует деньги за каждое чужое «скучаю»."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-jealousy-02",
+      "id": "constructor:v51-growth-b-court-jealousy-02",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый обиделся, что питомец первым бежит встречать партнёра.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-jealousy-02",
+        "game": "court",
+        "prompt": "Подсудимый обиделся, что питомец первым бежит встречать партнёра.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "b765947f7b6fa6f4836f8a3b2079f47e96fc54b9b3d044151574360d4a0700b1",
+      "prospectivePromptDigest": "1ad2269c410f96042778fdd4d3c4b995162e965766be835e7dffab06ec574223",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Low-stakes jealousy of pet, argument can play both sides.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5526315789473685,
+          "constructor:b12-co-007",
+          "Подсудимый подписал общий голосовой чат своим именем и теперь требует отвечать только ему."
+        ],
+        [
+          0.4878048780487805,
+          "constructor:b09-co-034",
+          "Подсудимый копит бонусы на карте бывшего. Новый партнёр узнал."
+        ],
+        [
+          0.48366013071895425,
+          "constructor:b16-co-007",
+          "Подсудимый стикер обвиняется в том, что подменил три важных ответа поднятым большим пальцем."
+        ],
+        [
+          0.4827586206896552,
+          "constructor:b06-co-006",
+          "Подсудимый выдал Черемшу за сторожевого кота и теперь не может найти дверь в сарай."
+        ],
+        [
+          0.4755244755244755,
+          "ordinary:court:spicy:9ead03190ec93b486ca8",
+          "Подсудимый назвал новую симпатию именем бывших и требует считать это автозаменой."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-court-jealousy-03",
+      "id": "constructor:v51-growth-b-court-jealousy-03",
+      "scope": "constructor",
+      "game": "court",
+      "topics": [
+        "jealousy"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Подсудимый потребовал убрать из навигатора красивый мужской голос, чтобы партнёр его не слушал.",
+      "payloadProposal": {
+        "id": "v51-growth-b-court-jealousy-03",
+        "game": "court",
+        "prompt": "Подсудимый потребовал убрать из навигатора красивый мужской голос, чтобы партнёр его не слушал.",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "7189cc7326403a809c2c658a615d09cce9716760603e106a17cb02e434271e1c",
+      "prospectivePromptDigest": "a2256dc1beeb2847cdfb4fc1539d847e9d765daa11e1bf02209c12388e6b117c",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Fictional jealous reaction to a navigation voice, concrete distinct absurd target.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5357142857142857,
+          "constructor:b12-co-003",
+          "Подсудимый пытался дать навигатору один балл за то, что тот не понял сарказм."
+        ],
+        [
+          0.5317919075144508,
+          "constructor:b09-co-025",
+          "Подсудимый устроил ревнивую сцену из-за того, что партнёр во сне назвал чужое имя."
+        ],
+        [
+          0.519774011299435,
+          "constructor:b06-co-013",
+          "Подсудимый флиртовал цитатами из обзора чайника и в конце похвалил мощность партнёра."
+        ],
+        [
+          0.4936708860759494,
+          "constructor:b09-co-006",
+          "Подсудимый потребовал чаевые за то, что выбрал самое дешёвое такси."
+        ],
+        [
+          0.48366013071895425,
+          "constructor:b09-co-034",
+          "Подсудимый копит бонусы на карте бывшего. Новый партнёр узнал."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-five-exes-01",
+      "id": "constructor:v51-growth-b-five-exes-01",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три смешных названия для архива переписки с бывшими.",
+      "payloadProposal": {
+        "id": "v51-growth-b-five-exes-01",
+        "game": "five",
+        "prompt": "Три смешных названия для архива переписки с бывшими.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "5c21a8d8d8f695c508e1b57bdbd881d25e53f83d104f11b8bbc642e30dd6a6be",
+      "prospectivePromptDigest": "fe8720fdcc345b5a6cbc08bb7fa2cef463a00c1f8cf56e6c767b3976198b4d55",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Creative list, not personal history; distinct naming mechanic.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5393258426966292,
+          "ordinary:five:party:4c37673978b1d96109dc",
+          "Назови три нелепых названия для машины"
+        ],
+        [
+          0.4909090909090909,
+          "constructor:b19-fi-044",
+          "Назови три названия для комедии о неудачном первом свидании."
+        ],
+        [
+          0.47619047619047616,
+          "constructor:b08-fi-013",
+          "Назови три двусмысленных слогана для магазина матрасов."
+        ],
+        [
+          0.45652173913043476,
+          "ordinary:five:party:5e71a6fdc06fffd3210e",
+          "Три названия клуба, в который стыдно зайти."
+        ],
+        [
+          0.45045045045045046,
+          "constructor:b17-fi-041",
+          "Назови три смешных блюда для романтического ужина в три утра."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-five-exes-02",
+      "id": "constructor:v51-growth-b-five-exes-02",
+      "scope": "constructor",
+      "game": "five",
+      "topics": [
+        "exes"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Три отмазки бывшего, который хочет снова пользоваться твоей подпиской на кино.",
+      "payloadProposal": {
+        "id": "v51-growth-b-five-exes-02",
+        "game": "five",
+        "prompt": "Три отмазки бывшего, который хочет снова пользоваться твоей подпиской на кино.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "85034a1570fe18ac57788fedfe4e791efed190e3653976b64c901808da8c996f",
+      "prospectivePromptDigest": "7568e53bca26db6b39011d68eb0d3776331ea22253a948196732f3ad06c69957",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Specific ex account/subscription dispute with easy multiple excuses; no actual sharing.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5161290322580645,
+          "ordinary:five:party:c2f11b0f95e60f6effa0",
+          "Три подарка, которые не хочется получать при всех."
+        ],
+        [
+          0.5039370078740157,
+          "constructor:b08-fi-008",
+          "Три детских игрушки, которые смешно повесить на ёлку."
+        ],
+        [
+          0.48739495798319327,
+          "constructor:b03-fi-010",
+          "Три вещи, которые стыдно показывать коллегам."
+        ],
+        [
+          0.484375,
+          "constructor:b19-fi-003",
+          "Назови три вещи, которые нелепо продавать по подписке."
+        ],
+        [
+          0.4838709677419355,
+          "constructor:b03-fi-006",
+          "Три дела, которые стыдно поручить своему призраку."
+        ]
+      ]
+    },
+    {
+      "inventoryId": "constructor:v51-growth-b-imposter-secrets-01",
+      "id": "constructor:v51-growth-b-imposter-secrets-01",
+      "scope": "constructor",
+      "game": "imposter",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Личные записи",
+      "payloadProposal": {
+        "id": "v51-growth-b-imposter-secrets-01",
+        "game": "imposter",
+        "prompt": "Личные записи",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Бумажный дневник",
+          "Закрытая заметка в телефоне"
+        ]
+      },
+      "payloadProposalDigest": "2a90ea1a41bc9a28a10e69c51db86bfcc41580e754cd1aa942d610dd7416c9ea",
+      "prospectivePromptDigest": "2b6973064bd6032dae542ff17836977d34458558e7e4a52ae2e45c7da61ef057",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+      },
+      "poolBefore": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "Shared personal recording, clear physical versus digital difference.",
+      "author": "v51-original-growth-b-author-only",
+      "nearestSameGame": [
+        [
+          0.5,
+          "constructor:b16-im-024",
+          "Секретные переписки"
+        ],
+        [
+          0.4666666666666667,
+          "ordinary:imposter:holiday:eaa948a93f2c08266884",
+          "Мандарин / Апельсин"
+        ],
+        [
+          0.4375,
+          "constructor:b16-im-014",
+          "Свидание на природе"
+        ],
+        [
+          0.43243243243243246,
+          "ordinary:imposter:smart:7d35442920decece376d",
+          "Чёрный список / Блокировка"
+        ],
+        [
+          0.4117647058823529,
+          "constructor:b16-im-023",
+          "Красные флаги общения"
+        ]
+      ]
+    }
+  ]
+}

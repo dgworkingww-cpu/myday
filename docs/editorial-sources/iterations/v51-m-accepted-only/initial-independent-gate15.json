@@ -1,0 +1,1837 @@
+{
+  "candidateSHA256": "2404d0a384b558843962a38dba6622324f524894328d2b26a12279c02348e3dc",
+  "baseInventorySHA256": "04e75eeab12048414bb61e6072766c1195be3b398b45b877a93765389e9a0f9f",
+  "auditMSHA256": "18ca07cc27119fcbc1cbf9b5ad39ed50104af60a19aa785bc010fe9d6dca4085",
+  "growthAInventorySHA256": "9aab0af6b195d309305f78e04612f2273b2186205c1eddae7169551ae4039f2b",
+  "growthAdditionalRowsChecked": 42,
+  "reviewer": "independent-editor-M-repair15",
+  "criteria": "all applicable axes>=8 and no hard stop; no quota",
+  "rows": [
+    {
+      "id": "constructor:b12-ch-001",
+      "sampleIndex": 19,
+      "beforePromptDigest": "3233c8d4fcb4831699e59bd02715f6610f15c49247fbd29e789622917d822a6c",
+      "afterPromptDigest": "6c11da02978de6b396f2a8bf1a526e32c10865ef46b8751ae9978d4d5d04b455",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 8.8,
+      "hardFailures": [],
+      "reason": "Visually specific childhood static-electricity gag; simulate rubbing balloon and lifting hair without equipment. Three words, no abstract mood or role ownership. No equivalent current Charades.",
+      "exactCandidate": {
+        "sampleIndex": 19,
+        "id": "constructor:b12-ch-001",
+        "auditedId": "constructor:b12-ch-001",
+        "scope": "constructor",
+        "game": "charades",
+        "mood": null,
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Сдувшийся шарик",
+        "beforePayload": {
+          "id": "b12-ch-001",
+          "game": "charades",
+          "prompt": "Сдувшийся шарик",
+          "topics": [
+            "family",
+            "childhood"
+          ],
+          "intensity": 1,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "3233c8d4fcb4831699e59bd02715f6610f15c49247fbd29e789622917d822a6c",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Шарик электризует волосы",
+        "afterPayload": {
+          "id": "b12-ch-001",
+          "game": "charades",
+          "prompt": "Шарик электризует волосы",
+          "topics": [
+            "family",
+            "childhood"
+          ],
+          "intensity": 1,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "6c11da02978de6b396f2a8bf1a526e32c10865ef46b8751ae9978d4d5d04b455",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Three-word childhood physical gag: rub balloon on head, hair stands or sticks, no sound or other player needed.",
+        "previousHardStops": [
+          "filler"
+        ],
+        "priorIndependentReason": "Easy literal balloon deflation, childhood yes but sparse reaction, no unusual visual action.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.43478260869565216,
+            "constructor:b17-ch-038",
+            "Пикапер любуется собой"
+          ],
+          [
+            0.4186046511627907,
+            "constructor:b17-ch-044",
+            "Бывший дарит кактус"
+          ],
+          [
+            0.41025641025641024,
+            "ordinary:charades:memes:09e90aafc51c8bb2d1ac",
+            "Барс тянет лапу"
+          ],
+          [
+            0.4090909090909091,
+            "ordinary:charades:memes:f3f177c821188fe471dd",
+            "Холанд празднует гол"
+          ],
+          [
+            0.3902439024390244,
+            "constructor:b04-ch-004",
+            "Шпаргалка в носке"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b12-co-026",
+      "sampleIndex": 23,
+      "beforePromptDigest": "eeb0021a582753e3c611170cdeb6ff4ed814ba57a3627bc0a12f585bb370cbfe",
+      "afterPromptDigest": "4c95c058448e60ab94384f6808fbd023cff7ae42e30c04169e52e2a72f5bb662",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Specific fictional adult secret diary repurposed as meter log, clear absurd accusation and potential defense. No actual disclosure or coercion, no graphic detail; distinct from existing jealous-of-diary charge.",
+      "exactCandidate": {
+        "sampleIndex": 23,
+        "id": "constructor:b12-co-026",
+        "auditedId": "constructor:b12-co-026",
+        "scope": "constructor",
+        "game": "court",
+        "mood": null,
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Подсудимый положил подарочную коробку из секс-шопа в папку с документами и перепутал на кассе.",
+        "beforePayload": {
+          "id": "b12-co-026",
+          "game": "court",
+          "prompt": "Подсудимый положил подарочную коробку из секс-шопа в папку с документами и перепутал на кассе.",
+          "topics": [
+            "adult",
+            "intimateSecrets",
+            "doNotTell"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "eeb0021a582753e3c611170cdeb6ff4ed814ba57a3627bc0a12f585bb370cbfe",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Подсудимый выдал дневник своих ночёвок с любовниками за журнал показаний счётчика.",
+        "afterPayload": {
+          "id": "b12-co-026",
+          "game": "court",
+          "prompt": "Подсудимый выдал дневник своих ночёвок с любовниками за журнал показаний счётчика.",
+          "topics": [
+            "adult",
+            "intimateSecrets",
+            "doNotTell"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "4c95c058448e60ab94384f6808fbd023cff7ae42e30c04169e52e2a72f5bb662",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "One fictional intimate secret concealed with an absurd bureaucratic cover; no actual disclosure asked.",
+        "previousHardStops": [
+          "clarity"
+        ],
+        "priorIndependentReason": "Mixed box/document folder and checkout sequence unclear, overly elaborate; why secret matters not cleanly presented.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.5170068027210885,
+            "constructor:b02-co-005",
+            "Подсудимый назначил свидание с партнёром и любовником в одном кафе."
+          ],
+          [
+            0.5109489051094891,
+            "constructor:b16-co-029",
+            "Подсудимый выдал ключ от номера с пропуском на тихий час."
+          ],
+          [
+            0.5106382978723404,
+            "constructor:b12-co-004",
+            "Подсудимый выдал список домашних дел за план курсовой работы."
+          ],
+          [
+            0.4966442953020134,
+            "constructor:b12-co-016",
+            "Подсудимый продал место напарника в финале игры за один жалкий бонус."
+          ],
+          [
+            0.4900662251655629,
+            "ordinary:court:memes:53a32cbbe8e4dfa3012d",
+            "Подсудимый выдал фото с чужим котом за доказательство своей минус ауры."
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b02-fi-004",
+      "sampleIndex": 41,
+      "beforePromptDigest": "ba775347622413fb6bc58fc93f27a2611a41d6a9e9dbfe224c0f01b25a82c493",
+      "afterPromptDigest": "5f5a92da0612c985110e203e38023436946ebe66a47f3361506f062ad2350f74",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Short concrete workplace financial joke; many three-item responses under timer, clear boss/premium categories, not generic office-opening phrases.",
+      "exactCandidate": {
+        "sampleIndex": 41,
+        "id": "constructor:b02-fi-004",
+        "auditedId": "constructor:b02-fi-004",
+        "scope": "constructor",
+        "game": "five",
+        "mood": null,
+        "topics": [
+          "work",
+          "money"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Назови три фразы, которые в офисе означают «работа только начинается».",
+        "beforePayload": {
+          "id": "b02-fi-004",
+          "game": "five",
+          "prompt": "Назови три фразы, которые в офисе означают «работа только начинается».",
+          "topics": [
+            "work",
+            "money"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 4,
+            "originality": 4,
+            "emotionalReaction": 5,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "ba775347622413fb6bc58fc93f27a2611a41d6a9e9dbfe224c0f01b25a82c493",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Три фразы начальника, после которых премию можно не ждать.",
+        "afterPayload": {
+          "id": "b02-fi-004",
+          "game": "five",
+          "prompt": "Три фразы начальника, после которых премию можно не ждать.",
+          "topics": [
+            "work",
+            "money"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 4,
+            "originality": 4,
+            "emotionalReaction": 5,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "5f5a92da0612c985110e203e38023436946ebe66a47f3361506f062ad2350f74",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Rapid familiar workplace and money scenario: distinct short responses; no fixed time or invented fact.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Office-start phrases fit work but do not inherently involve money, strict category mismatch.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.5945945945945946,
+            "ordinary:five:party:3c943a4dbffd113f2dca",
+            "Назови три фразы, после которых друзья говорят «точно нет»"
+          ],
+          [
+            0.5471698113207547,
+            "ordinary:five:spicy:81e9d1850daa4088e499",
+            "Три слова, после которых в постели наступает тишина."
+          ],
+          [
+            0.5154639175257731,
+            "ordinary:five:party:5e71a6fdc06fffd3210e",
+            "Три названия клуба, в который стыдно зайти."
+          ],
+          [
+            0.5116279069767442,
+            "ordinary:five:holiday:c149df45f12919b4ee78",
+            "Три фразы, которыми портят тост."
+          ],
+          [
+            0.5094339622641509,
+            "constructor:b19-fi-028",
+            "Три формы белья, в которых страшно увидеть партнёра."
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b16-id-002",
+      "sampleIndex": 51,
+      "beforePromptDigest": "9fe8721acf0ec050149a60a1e67480a6d67ff4b216909ec51914e41f3369b2f2",
+      "afterPromptDigest": "108e6fee543a56d838ab7fdf678a656fb580c2909e60096623847f1ca57d975c",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 8,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.7,
+      "hardFailures": [],
+      "reason": "Absurd but deducible identity, yes/no trajectory work delivery and rolling chair; existing ordinary robot courier and weight-zero plain office courier are materially different. Two concrete distinct modifiers in current category.",
+      "exactCandidate": {
+        "sampleIndex": 51,
+        "id": "constructor:b16-id-002",
+        "auditedId": "constructor:b16-id-002",
+        "scope": "constructor",
+        "game": "identity",
+        "mood": null,
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Офисный наладчик",
+        "beforePayload": {
+          "id": "b16-id-002",
+          "game": "identity",
+          "prompt": "Офисный наладчик",
+          "topics": [
+            "work",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "beforePromptDigest": "9fe8721acf0ec050149a60a1e67480a6d67ff4b216909ec51914e41f3369b2f2",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Курьер на офисном кресле",
+        "afterPayload": {
+          "id": "b16-id-002",
+          "game": "identity",
+          "prompt": "Курьер на офисном кресле",
+          "topics": [
+            "work",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "afterPromptDigest": "108e6fee543a56d838ab7fdf678a656fb580c2909e60096623847f1ca57d975c",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Fictional concrete workplace role plus absurd recognizable means of movement; documents, delivery, wheels, sitting provide fair yes/no clues.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Ordinary office technician, work yes but no comic identity twist.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.5531914893617021,
+            "constructor:b11-id-037",
+            "Курьер любовного букета"
+          ],
+          [
+            0.48,
+            "constructor:b10-id-036",
+            "Кавалер на новогоднем балу"
+          ],
+          [
+            0.47368421052631576,
+            "ordinary:identity:holiday:48bac14f7a5e24ad8cfc",
+            "Курьер с ёлкой"
+          ],
+          [
+            0.46511627906976744,
+            "constructor:b16-id-012",
+            "Диджей на дискотеке"
+          ],
+          [
+            0.46511627906976744,
+            "constructor:b11-id-030",
+            "Пикапер на танцполе"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b06-id-010",
+      "sampleIndex": 53,
+      "beforePromptDigest": "c646b9129cf84ea9995639e35a1a2300d7a1af99de6360db053c4b505686577a",
+      "afterPromptDigest": "1d413f9db980e6e42ca38728cd6b138fe1e7ca03b80ac11bd7005291a094616a",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Specific creator archetype with obvious yes/no clues about cat voiceover, social-media humor, not generic streamer or existing culinary/romantic bloggers.",
+      "exactCandidate": {
+        "sampleIndex": 53,
+        "id": "constructor:b06-id-010",
+        "auditedId": "constructor:b06-id-010",
+        "scope": "constructor",
+        "game": "identity",
+        "mood": null,
+        "topics": [
+          "socialMedia",
+          "humor"
+        ],
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Стример",
+        "beforePayload": {
+          "id": "b06-id-010",
+          "game": "identity",
+          "prompt": "Стример",
+          "topics": [
+            "socialMedia",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "c646b9129cf84ea9995639e35a1a2300d7a1af99de6360db053c4b505686577a",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Блогер, озвучивающий котов",
+        "afterPayload": {
+          "id": "b06-id-010",
+          "game": "identity",
+          "prompt": "Блогер, озвучивающий котов",
+          "topics": [
+            "socialMedia",
+            "humor"
+          ],
+          "intensity": 2,
+          "adult": false,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "1d413f9db980e6e42ca38728cd6b138fe1e7ca03b80ac11bd7005291a094616a",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Concrete recognizable online creator format, distinguishable from generic streamer using pets, dubbing, videos. No claim current trend.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Streamer as plain job not inherently humorous; broad category underfit.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.46511627906976744,
+            "ordinary:identity:smart:8a2045706e5e5c31228d",
+            "Бортовой компьютер"
+          ],
+          [
+            0.45,
+            "constructor:b11-id-019",
+            "Ведущий дебатов"
+          ],
+          [
+            0.4230769230769231,
+            "constructor:b10-id-009",
+            "Блогер с кулинарным обзором"
+          ],
+          [
+            0.4166666666666667,
+            "constructor:b10-id-023",
+            "Промоутер презервативов"
+          ],
+          [
+            0.4,
+            "constructor:v47-growth-a-identity-nonsense-01",
+            "Оживший домофон"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "ordinary:lie:party:67bb49fba52c55ca68b9",
+      "sampleIndex": 64,
+      "beforePromptDigest": "98022e8f57ffaf1db9f0ce6dd23eea16693cc68597dd200cd973e9b8f584b9db",
+      "afterPromptDigest": "b11e0774de76788330e5dc769c8bf0cf6f39e2a4b364deebc85f822289d0d1b6",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.5,
+      "hardFailures": [],
+      "reason": "Explicit two actual unusual trip sleeping locations plus fake, concrete travel memory and group-story prompt. No naming or evidence required; distinct from existing sleepover objects and new growth Lie.",
+      "exactCandidate": {
+        "sampleIndex": 64,
+        "id": "ordinary:lie:party:67bb49fba52c55ca68b9",
+        "auditedId": "ordinary:lie:party:67bb49fba52c55ca68b9",
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "party",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Что происходило в мою самую необычную поездку.",
+        "beforePayload": "Что происходило в мою самую необычную поездку.",
+        "beforePromptDigest": "98022e8f57ffaf1db9f0ce6dd23eea16693cc68597dd200cd973e9b8f584b9db",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+        "afterPayload": "Два нелепых места, где ты ночевал в поездке, и одно выдуманное.",
+        "afterPromptDigest": "b11e0774de76788330e5dc769c8bf0cf6f39e2a4b364deebc85f822289d0d1b6",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Exact two real and one fiction; concrete travel memories distinct from losing belongings, voluntary participation.",
+        "previousHardStops": [
+          "mechanic"
+        ],
+        "priorIndependentReason": "Singular unusual trip invitation lacks two true+one invented; repair explicit count.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.7058823529411765,
+            "constructor:v42-b-lie-exes-03",
+            "Два места, где ты случайно встречал бывших, и одно выдуманное."
+          ],
+          [
+            0.7049180327868853,
+            "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+            "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+          ],
+          [
+            0.6875,
+            "constructor:t15-lie-003",
+            "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+          ],
+          [
+            0.673469387755102,
+            "ordinary:lie:spicy:dc02c30dd521d0c48945",
+            "Два нелепых свидания и одно выдуманное."
+          ],
+          [
+            0.6268656716417911,
+            "constructor:b09-li-009",
+            "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+          ]
+        ],
+        "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history"
+      }
+    },
+    {
+      "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+      "sampleIndex": 66,
+      "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+      "afterPromptDigest": "69a9fdd2ab3d3a59281ebb77a38f572d6f1f35f0ea134e0c9aaaadfcb17b486d",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 7,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 8,
+        "replay": 7
+      },
+      "mean10": 7.9,
+      "hardFailures": [
+        "mechanic"
+      ],
+      "reason": "«Одно выдуманное» grammatically modifies meme expression itself, making the lie potentially a fake meme rather than a fabricated personal misunderstanding. Existing meme expressions might instantly expose invented term. Ask for two real misunderstandings of memes and one invented incident, not necessarily invent a phrase.",
+      "exactCandidate": {
+        "sampleIndex": 66,
+        "id": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "auditedId": "ordinary:lie:memes:dc3ced4819150bdb202d",
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "memes",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePayload": "Какой мой ролик мог бы получить миллион просмотров.",
+        "beforePromptDigest": "5b36ba01a05a95ccb55ac2936a0b089f77d2dafc1a16213130b21eac9218853e",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "afterPayload": "Два мемных выражения, которые ты сначала понял неправильно, и одно выдуманное.",
+        "afterPromptDigest": "69a9fdd2ab3d3a59281ebb77a38f572d6f1f35f0ea134e0c9aaaadfcb17b486d",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Exact two real and one lie; concrete self-confession about internet slang misunderstandings, not generic viral video or fake trend.",
+        "previousHardStops": [
+          "mechanic"
+        ],
+        "priorIndependentReason": "Hypothetical single high-view video not two truths/one lie; also no explicit actual meme experience.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.6666666666666666,
+            "constructor:b18-li-022",
+            "Два неловких сообщения, которые ты реально отправлял крашу, и одно выдуманное."
+          ],
+          [
+            0.6511627906976745,
+            "ordinary:lie:party:a38cc96d6cb13431cd99",
+            "Два совпадения, от которых ты обалдел, и одно выдуманное."
+          ],
+          [
+            0.647887323943662,
+            "ordinary:lie:party:ede937ef5bf962fe2acf",
+            "Две неожиданные вещи, которые ты нашёл под диваном, и одна выдуманная."
+          ],
+          [
+            0.6442953020134228,
+            "constructor:b09-li-009",
+            "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+          ],
+          [
+            0.6433566433566433,
+            "ordinary:lie:holiday:885ac348f187598514c3",
+            "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+          ]
+        ],
+        "futureVersion": "new ordinary bank revision only; verify online/local compatibility and all pinned history"
+      }
+    },
+    {
+      "id": "constructor:b07-ne-041",
+      "sampleIndex": 75,
+      "beforePromptDigest": "859ef197b244705540b1df9d879d36a0bf106b6b165705c1b23567635644ac42",
+      "afterPromptDigest": "f51b6aa38e9c4b431f2a7a3e7c2883995f1847fc3f71195000629380beef0598",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 8,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 7,
+        "replay": 7
+      },
+      "mean10": 7.8,
+      "hardFailures": [
+        "clarity"
+      ],
+      "reason": "A vague dirty joke about sex turning into a compliment interpreted as addressed to waiter lacks clear causal wording. Personal Never situation too contrived unless the joke is specifically a flirty line accidentally overheard; prior generic door mishap improved adult fit only.",
+      "exactCandidate": {
+        "sampleIndex": 75,
+        "id": "constructor:b07-ne-041",
+        "auditedId": "constructor:b07-ne-041",
+        "scope": "constructor",
+        "game": "never",
+        "mood": null,
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "На первом свидании перепутал направление движения двери и сделал вид, что намеренно её толкал.",
+        "beforePayload": {
+          "id": "b07-ne-041",
+          "game": "never",
+          "prompt": "На первом свидании перепутал направление движения двери и сделал вид, что намеренно её толкал.",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "859ef197b244705540b1df9d879d36a0bf106b6b165705c1b23567635644ac42",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "На свидании пошло пошутил про секс, а официант решил, что комплимент адресован ему.",
+        "afterPayload": {
+          "id": "b07-ne-041",
+          "game": "never",
+          "prompt": "На свидании пошло пошутил про секс, а официант решил, что комплимент адресован ему.",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "f51b6aa38e9c4b431f2a7a3e7c2883995f1847fc3f71195000629380beef0598",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Voluntary adult social confession, specific misdirected flirt in a bad-date scene; no real action required.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Door push/pull mishap on first date is generic innocent clumsiness; adult flirt/badDate level4 underfit.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.4155844155844156,
+            "constructor:b05-ne-034",
+            "Узнавал в новом подкате дословно повторённый комплимент из чужого рассказа."
+          ],
+          [
+            0.4125,
+            "constructor:b05-ne-030",
+            "Узнавал симпатию по одному силуэту, а потом понимал, что это совсем другой человек."
+          ],
+          [
+            0.4122137404580153,
+            "constructor:b05-ne-014",
+            "Не мог решить, считается ли чужой комплимент флиртом."
+          ],
+          [
+            0.4027777777777778,
+            "constructor:b07-ne-026",
+            "На свидании пытался красиво сесть и чуть не упал назад со стулом."
+          ],
+          [
+            0.4,
+            "ordinary:never:spicy:94771d9a7e13011643bb",
+            "На свидании пытался вспомнить имя собеседника."
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b18-ra-026",
+      "sampleIndex": 86,
+      "beforePromptDigest": "dcfba934177832b68418f88548237c630daee92133d25bd8222736093f8846da",
+      "afterPromptDigest": "7434ed7110da0c808fef6c101dd61b73c983d117c3db1b22717418bb8b03c438",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Distinct absurd wedding cake decoration, adult opt-in dirty humor rather than explicit erotic description, clear rating criterion. Not duplicate of growth Secret Santa gift or photo-zone decorations.",
+      "exactCandidate": {
+        "sampleIndex": 86,
+        "id": "constructor:b18-ra-026",
+        "auditedId": "constructor:b18-ra-026",
+        "scope": "constructor",
+        "game": "ranking",
+        "mood": null,
+        "topics": [
+          "adult",
+          "uncensored",
+          "dirtyHumor"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Насколько задорно звучит название магазина взрослого белья «Скромность на складе»?",
+        "beforePayload": {
+          "id": "b18-ra-026",
+          "game": "ranking",
+          "prompt": "Насколько задорно звучит название магазина взрослого белья «Скромность на складе»?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "dirtyHumor"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "beforePromptDigest": "dcfba934177832b68418f88548237c630daee92133d25bd8222736093f8846da",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Насколько кринжово, если на свадебном торте вместо фигурок стоят две секс-игрушки?",
+        "afterPayload": {
+          "id": "b18-ra-026",
+          "game": "ranking",
+          "prompt": "Насколько кринжово, если на свадебном торте вместо фигурок стоят две секс-игрушки?",
+          "topics": [
+            "adult",
+            "uncensored",
+            "dirtyHumor"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "afterPromptDigest": "7434ed7110da0c808fef6c101dd61b73c983d117c3db1b22717418bb8b03c438",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Fictional visual dirty joke, single rating axis, not bland product label.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Store name is merely euphemistic brand pun, no strong uncensored dirty humor; rating wording unnatural «задорно».",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.5294117647058824,
+            "constructor:b19-ra-019",
+            "Насколько неловко, если на паре включил вместо доклада голосовуху «Да я туда вообще не ходил»?"
+          ],
+          [
+            0.5131578947368421,
+            "constructor:b19-ra-026",
+            "Насколько неловко, если мама нашла твою секс-игрушку и назвала массажёром?"
+          ],
+          [
+            0.5035971223021583,
+            "constructor:b19-ra-017",
+            "Насколько кринжово читать новогодний тост как деловой отчёт?"
+          ],
+          [
+            0.49696969696969695,
+            "constructor:v44-a-ranking-adultcheating-02",
+            "Насколько палевно, если на свидании с любовником на телефоне всплывает «Годовщина брака»?"
+          ],
+          [
+            0.4968152866242038,
+            "ordinary:ranking:memes:3b93929630dabaad16fe",
+            "Насколько кринжово сказать «Да ты шуешь» вместо единственного аргумента в споре?"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b19-ra-022",
+      "sampleIndex": 88,
+      "beforePromptDigest": "485e6c57015e5dc36bfa37274a4b1fb0e60d72cf94b7adc222e8742c36d58bf4",
+      "afterPromptDigest": "482e896733ea6196416b0d25701fb23b5af7d63b363fefcd8281fb855eaf6d5a",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Memorable first-date overplanning intimacy, adult desire mismatch, concrete cringe scale without actual role or private evidence. Genuine red flag/failed date discussion.",
+      "exactCandidate": {
+        "sampleIndex": 88,
+        "id": "constructor:b19-ra-022",
+        "auditedId": "constructor:b19-ra-022",
+        "scope": "constructor",
+        "game": "ranking",
+        "mood": null,
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Насколько ужасно встретить бывшего препода на свидании?",
+        "beforePayload": {
+          "id": "b19-ra-022",
+          "game": "ranking",
+          "prompt": "Насколько ужасно встретить бывшего препода на свидании?",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "beforePromptDigest": "485e6c57015e5dc36bfa37274a4b1fb0e60d72cf94b7adc222e8742c36d58bf4",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Насколько неловко, если на первом свидании человек принёс расписание секса на месяц?",
+        "afterPayload": {
+          "id": "b19-ra-022",
+          "game": "ranking",
+          "prompt": "Насколько неловко, если на первом свидании человек принёс расписание секса на месяц?",
+          "topics": [
+            "adult",
+            "adultFlirt",
+            "badDate"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 4,
+            "replay": 5
+          },
+          "editorialScore": 9.3
+        },
+        "afterPromptDigest": "482e896733ea6196416b0d25701fb23b5af7d63b363fefcd8281fb855eaf6d5a",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Specific adult fictional dating mismatch; rating asks no real act, exposure or pressure.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Encountering former teacher on date is awkward but not adult flirt or genuinely bad date level4.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.6025641025641025,
+            "constructor:b19-ra-036",
+            "Насколько стрёмно, если на первом свидании просят пароль от папки с нюдсами?"
+          ],
+          [
+            0.5786163522012578,
+            "constructor:v47-growth-b-ranking-donottell-01",
+            "Насколько неловко, если ведущий свадьбы принял записку про секс за текст тоста?"
+          ],
+          [
+            0.5276073619631901,
+            "ordinary:ranking:spicy:ce9aafd5d1023b0a9142",
+            "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?"
+          ],
+          [
+            0.5119047619047619,
+            "ordinary:ranking:smart:bff9f0d56b1f76f75c45",
+            "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?"
+          ],
+          [
+            0.5064935064935064,
+            "constructor:b19-ra-026",
+            "Насколько неловко, если мама нашла твою секс-игрушку и назвала массажёром?"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "svoyak:52:Автотусовка: цвет, мощность, спорт:1:a35a887c1c013c342bcd",
+      "sampleIndex": 106,
+      "beforePromptDigest": "1e0e7e84fd0badb3e9abbbe6e70c1d9d43e036126e9dcdc69e7afec1f15bb793",
+      "afterPromptDigest": "f41583471548fcba891c765c7abeec93e01842f31b52d1962481e19c4b93e410",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean10": 8.444444444444445,
+      "hardFailures": [],
+      "reason": "Manufacturer direct sources confirm M1 1978 first familiar striped M logo and folding headlights. Added distinctive inferable model cue among four named options materially improves accessibility within selected automotive theme, without revealing answer or adding new media. Factual quiz humor not intended.",
+      "exactCandidate": {
+        "sampleIndex": 106,
+        "id": "svoyak:52:Автотусовка: цвет, мощность, спорт:1:a35a887c1c013c342bcd",
+        "auditedId": "svoyak:51:Автотусовка: цвет, мощность, спорт:1:a35a887c1c013c342bcd",
+        "scope": "quiz",
+        "game": "svoyak",
+        "mood": "party",
+        "topics": null,
+        "adult": false,
+        "availability": "active",
+        "beforePrompt": "На какой серийной модели впервые появился фирменный логотип BMW M?",
+        "beforePayload": {
+          "choices": [
+            "BMW M5 E28",
+            "BMW M1",
+            "BMW 2002 Turbo",
+            "BMW M3 E30"
+          ],
+          "correct": 1,
+          "explanation": "BMW M указывает M1 1978 года."
+        },
+        "beforePromptDigest": "1e0e7e84fd0badb3e9abbbe6e70c1d9d43e036126e9dcdc69e7afec1f15bb793",
+        "beforeMedia": null,
+        "beforeSource": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "beforeLicense": null,
+        "afterPrompt": "У первой BMW с трёхцветной буквой M были выдвижные фары. Какая это модель?",
+        "afterPayload": {
+          "choices": [
+            "BMW M5 E28",
+            "BMW M1",
+            "BMW 2002 Turbo",
+            "BMW M3 E30"
+          ],
+          "correct": 1,
+          "explanation": "BMW M указывает M1 1978 года."
+        },
+        "afterPromptDigest": "f41583471548fcba891c765c7abeec93e01842f31b52d1962481e19c4b93e410",
+        "afterMedia": null,
+        "afterSource": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+        "afterLicense": null,
+        "authorReason": "Same verified answer and tier, distinctive recognizable visual clue among the four model choices. First familiar striped M on M1 (not early round logo); official BMW M1 headlights fold up.",
+        "previousHardStops": [
+          "difficulty"
+        ],
+        "priorIndependentReason": "Manufacturer fact accurate, but first-tier M-logo historical model is niche specialist recall, not first-tier accessible party clue.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.39344262295081966,
+            "svoyak:52:Кухня на слух:5:0b6ec424bd1a1a4634b5",
+            "Какой предмет открыли и закрыли рядом с микрофоном?"
+          ],
+          [
+            0.37037037037037035,
+            "svoyak:52:Природа, что ты творишь?:1:e9af6a46eb9540c569e5",
+            "Кто притворяется листом на этом фото?"
+          ],
+          [
+            0.36486486486486486,
+            "svoyak:52:Марафон сериалов: громкие лица:3:1d093493dab11f9b80c4",
+            "Как называется проект Ивана Китаева с Кариной Разумовской и Артёмом Ткаченко?"
+          ],
+          [
+            0.36257309941520466,
+            "svoyak:52:Декабрь 2026: мемы прямо сейчас:4:973ad63ae7698fd73208",
+            "В декабрьских мемах Егор Крид рыдает над любой бедой. После финала какой игры сняли исходную реакцию?"
+          ],
+          [
+            0.3615819209039548,
+            "svoyak:52:Ремиксы и абсурд октября–декабря 2026:2:b32261f635e6eb147ecd",
+            "В декабрьской рекламной пародии на сцену-концерт Канье гигантский шар сделали из какого новогоднего блюда?"
+          ]
+        ],
+        "theme": "Автотусовка: цвет, мощность, спорт",
+        "tier": 1,
+        "beforeFullQuestion": {
+          "prompt": "На какой серийной модели впервые появился фирменный логотип BMW M?",
+          "choices": [
+            "BMW M5 E28",
+            "BMW M1",
+            "BMW 2002 Turbo",
+            "BMW M3 E30"
+          ],
+          "correct": 1,
+          "explanation": "BMW M указывает M1 1978 года.",
+          "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "source": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "aliases": [
+            "BMW M1",
+            "M1"
+          ],
+          "typed": false
+        },
+        "beforeFullQuestionSHA256": "f89d94b44c8e243ed79a8f102f9ef28f077a089ab2478b9b9a43ac51f5fe746d",
+        "afterFullQuestion": {
+          "prompt": "У первой BMW с трёхцветной буквой M были выдвижные фары. Какая это модель?",
+          "choices": [
+            "BMW M5 E28",
+            "BMW M1",
+            "BMW 2002 Turbo",
+            "BMW M3 E30"
+          ],
+          "correct": 1,
+          "explanation": "BMW M указывает M1 1978 года.",
+          "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "source": "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "aliases": [
+            "BMW M1",
+            "M1"
+          ],
+          "typed": false
+        },
+        "afterFullQuestionSHA256": "c59f2bb81c5622f565569e9f66f46943ed258473bdf9409a714494a00a52ad73",
+        "sourceEvidence": {
+          "urls": [
+            "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+            "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m1-from-procar-to-icon.html"
+          ],
+          "date": "checked 2026-12-25",
+          "evidence": "Same verified answer and tier, distinctive recognizable visual clue among the four model choices. First familiar striped M on M1 (not early round logo); official BMW M1 headlights fold up."
+        },
+        "futureVersion": "catalog53 or later only; preserve pinned <=52; no new media or count"
+      },
+      "nonApplicableAxes": {
+        "humor": "factual automobile quiz"
+      },
+      "sourceIndependent": {
+        "status": "direct-text-verified",
+        "urls": [
+          "https://www.bmw-m.com/en/topics/magazine-article-pool/die-geschichte-des-bmw-m-logos.html",
+          "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m1-from-procar-to-icon.html"
+        ],
+        "evidence": "BMW M official Dec18 2023 logo article lines66–72 M1 in1978; BMW M1 official Mar12 2018 article lines97–103 specifically folding headlights. No media copied."
+      }
+    },
+    {
+      "id": "constructor:b10-wr-038",
+      "sampleIndex": 141,
+      "beforePromptDigest": "26dded3c799b702ed8ca3fb25cb67dad545c7e72d513e02389097be7e1ab5e02",
+      "afterPromptDigest": "336bc44f44bcbeb3058904fcc8dd924b495b513a888596cce67de01caacbd336",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 7,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 8,
+        "replay": 7
+      },
+      "mean10": 7.9,
+      "hardFailures": [
+        "ambiguous-canonical"
+      ],
+      "reason": "Three people if counting different partners; but «Сколько это людей?» could include the speaking crush (four) and coworker could also be an ex. Need explicit count of distinct partners (not whole group), unambiguous fast wrong-answer reflex. No answer echo now, but unresolved adjudication.",
+      "exactCandidate": {
+        "sampleIndex": 141,
+        "id": "constructor:b10-wr-038",
+        "auditedId": "constructor:b10-wr-038",
+        "scope": "constructor",
+        "game": "wrong",
+        "mood": null,
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Кого обычно называют самовлюблённым героем древнего мифа: Нарцисса или Геракла?",
+        "beforePayload": {
+          "id": "b10-wr-038",
+          "game": "wrong",
+          "prompt": "Кого обычно называют самовлюблённым героем древнего мифа: Нарцисса или Геракла?",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Нарцисса"
+        },
+        "beforePromptDigest": "26dded3c799b702ed8ca3fb25cb67dad545c7e72d513e02389097be7e1ab5e02",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Краш хвалится сексом с двумя бывшими и коллегой. Сколько это людей?",
+        "afterPayload": {
+          "id": "b10-wr-038",
+          "game": "wrong",
+          "prompt": "Краш хвалится сексом с двумя бывшими и коллегой. Сколько это людей?",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Три"
+        },
+        "afterPromptDigest": "336bc44f44bcbeb3058904fcc8dd924b495b513a888596cce67de01caacbd336",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Fast single arithmetic reflex; adult attraction and red flag is inappropriate unsolicited brag, not sexual history itself. No explicit answer/root in prompt, no actual disclosure.",
+        "previousHardStops": [
+          "answer-leak"
+        ],
+        "priorIndependentReason": "Correct Narcissus is literally named in binary prompt; adult crush/red flag context not distinct either.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.4666666666666667,
+            "constructor:b06-wr-011",
+            "Как называется жидкое средство для интимного скольжения?"
+          ],
+          [
+            0.45161290322580644,
+            "ordinary:wrong:spicy:ca1b78c6c12341a6a472",
+            "Как называется список, куда добавляют бывших, чтобы не писали?"
+          ],
+          [
+            0.43609022556390975,
+            "constructor:b10-wr-033",
+            "1 января скрываешь, чей лифчик под твоей ёлкой. Сколько у него чашечек?"
+          ],
+          [
+            0.416,
+            "constructor:b11-wr-033",
+            "Что означает смайлик с губами на конце флиртующего сообщения?"
+          ],
+          [
+            0.40625,
+            "ordinary:wrong:spicy:1c28bf24a4e388b4d252",
+            "Как называется косметика, оставляющая цветной след после поцелуя?"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b11-wr-031",
+      "sampleIndex": 142,
+      "beforePromptDigest": "75934978559f718a4e45a3509db36952d2404081a09093db26a177c0215f6c8a",
+      "afterPromptDigest": "bdd0bd7dc90b035dd54d6146d3b2d8076d8f0c4902ecc9453402362167190a98",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.0,
+      "hardFailures": [],
+      "reason": "Money that jingled cues coins without supplying exact answer root; single common reflex, adult striptease context and dirty humor without graphic detail or actual performance demand. Distinct from existing adult props.",
+      "exactCandidate": {
+        "sampleIndex": 142,
+        "id": "constructor:b11-wr-031",
+        "auditedId": "constructor:b11-wr-031",
+        "scope": "constructor",
+        "game": "wrong",
+        "mood": null,
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "bawdy"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Что надевают на глаза для декоративного образа в кабаре: маску или капюшон?",
+        "beforePayload": {
+          "id": "b11-wr-031",
+          "game": "wrong",
+          "prompt": "Что надевают на глаза для декоративного образа в кабаре: маску или капюшон?",
+          "topics": [
+            "adult",
+            "dirtyHumor",
+            "bawdy"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Маску"
+        },
+        "beforePromptDigest": "75934978559f718a4e45a3509db36952d2404081a09093db26a177c0215f6c8a",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Стриптизёр выронил деньги из трусов, и они зазвенели. Что выпало?",
+        "afterPayload": {
+          "id": "b11-wr-031",
+          "game": "wrong",
+          "prompt": "Стриптизёр выронил деньги из трусов, и они зазвенели. Что выпало?",
+          "topics": [
+            "adult",
+            "dirtyHumor",
+            "bawdy"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "answer": "Монеты"
+        },
+        "afterPromptDigest": "bdd0bd7dc90b035dd54d6146d3b2d8076d8f0c4902ecc9453402362167190a98",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Fictional bawdy gag with distinctive auditory cue in text, intuitive coins answer without naming it or requiring an actual act.",
+        "previousHardStops": [
+          "answer-leak"
+        ],
+        "priorIndependentReason": "Mask literally included in binary prompt, generic costume context not dirty adult humor.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.3697478991596639,
+            "ordinary:wrong:party:15770e1bdfc3a7e476ee",
+            "Как называют деньги, которые друг обещал вернуть ещё вчера?"
+          ],
+          [
+            0.36507936507936506,
+            "constructor:b10-wr-012",
+            "В чём обычно держат напиток на тусовке: стакане или дырявом тапке?"
+          ],
+          [
+            0.35384615384615387,
+            "constructor:b06-wr-017",
+            "Что первым выключают в видеочате, когда замечают, что в кадре ты голый?"
+          ],
+          [
+            0.3486238532110092,
+            "ordinary:wrong:party:7d8a5c5268b449478370",
+            "Как называется мясо с соусом, завёрнутое в лаваш?"
+          ],
+          [
+            0.3392857142857143,
+            "ordinary:wrong:memes:90ae83c01d540d5a3eb6",
+            "Чем снимают видосы для пруфов, если у тебя не Vertu?"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b05-ch-033",
+      "sampleIndex": 145,
+      "beforePromptDigest": "a7aae9c0b017a1c1f998cbec34044bc42a728c8f6c89ef361fb931805f0ea1a8",
+      "afterPromptDigest": "c5255423e3df047ac36b582ec083881adcfcda57960548de8b3dc7693d887fc7",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 7
+      },
+      "mean10": 8.3,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "reason": "Existing actual constructor:b04-ch-015 «Стриптиз в наручниках» uses same core mime plus awkward accessory, also b05-ch-031 «Кривой стриптиз». Flippers are visually distinct but another constrained striptease performance in same game repeats core answer and reaction; do not inflate count. New motif should be genuinely different voluntary fully-clothed action.",
+      "exactCandidate": {
+        "sampleIndex": 145,
+        "id": "constructor:b05-ch-033",
+        "auditedId": "constructor:b05-ch-033",
+        "scope": "constructor",
+        "game": "charades",
+        "mood": null,
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Дырявые трусы",
+        "beforePayload": {
+          "id": "b05-ch-033",
+          "game": "charades",
+          "prompt": "Дырявые трусы",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "beforePromptDigest": "a7aae9c0b017a1c1f998cbec34044bc42a728c8f6c89ef361fb931805f0ea1a8",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Стриптиз в ластах",
+        "afterPayload": {
+          "id": "b05-ch-033",
+          "game": "charades",
+          "prompt": "Стриптиз в ластах",
+          "topics": [
+            "adult",
+            "uncensored",
+            "noBrakes"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "c5255423e3df047ac36b582ec083881adcfcda57960548de8b3dc7693d887fc7",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "Three words, recognizable absurd slow waddling and pretend dance; no actual undressing/contact, use gestures only.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Hole in underwear visible/mimeable but generic wardrobe damage not inherently uncensored adult noBrakes level5.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.7368421052631579,
+            "constructor:b04-ch-015",
+            "Стриптиз в наручниках"
+          ],
+          [
+            0.5454545454545454,
+            "ordinary:charades:party:007ae2c8732887ea1709",
+            "Застрять в лифте"
+          ],
+          [
+            0.5142857142857142,
+            "constructor:b09-ch-001",
+            "Застрять в качелях"
+          ],
+          [
+            0.5,
+            "constructor:t15-charades-001",
+            "Застрял в лифте"
+          ],
+          [
+            0.5,
+            "constructor:b05-ch-031",
+            "Кривой стриптиз"
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    },
+    {
+      "id": "constructor:b17-ph-043",
+      "sampleIndex": 146,
+      "beforePromptDigest": "24a9e99166ce06df1e42a8e2fc8014f9190f56271591ababba2afd8c4fdd3903",
+      "afterPromptDigest": "b53bcd04cba34a22f73ccb7523a719343236c426dfbea5c884f8d7ec779ba1b6",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 10,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean10": 9.1,
+      "hardFailures": [],
+      "reason": "Visual prophylactic superhero intercepting stork, recognizable symbol and absurd non-graphic adult drawing, specific action/setting; no forced exposure, distinct from existing box/other object images.",
+      "exactCandidate": {
+        "sampleIndex": 146,
+        "id": "constructor:b17-ph-043",
+        "auditedId": "constructor:b17-ph-043",
+        "scope": "constructor",
+        "game": "phone",
+        "mood": null,
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "adult": true,
+        "availability": "active",
+        "beforePrompt": "Две пижамы дерутся подушками.",
+        "beforePayload": {
+          "id": "b17-ph-043",
+          "game": "phone",
+          "prompt": "Две пижамы дерутся подушками.",
+          "topics": [
+            "adult",
+            "bawdy",
+            "uncensored"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "beforePromptDigest": "24a9e99166ce06df1e42a8e2fc8014f9190f56271591ababba2afd8c4fdd3903",
+        "beforeMedia": null,
+        "beforeSource": null,
+        "beforeLicense": null,
+        "afterPrompt": "Презерватив-супергерой ловит аиста над городом.",
+        "afterPayload": {
+          "id": "b17-ph-043",
+          "game": "phone",
+          "prompt": "Презерватив-супергерой ловит аиста над городом.",
+          "topics": [
+            "adult",
+            "bawdy",
+            "uncensored"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "afterPromptDigest": "b53bcd04cba34a22f73ccb7523a719343236c426dfbea5c884f8d7ec779ba1b6",
+        "afterMedia": null,
+        "afterSource": null,
+        "afterLicense": null,
+        "authorReason": "One drawable visual pun on contraception and stork folklore, distinct cape/object/bird; no actual act or exposure.",
+        "previousHardStops": [
+          "category"
+        ],
+        "priorIndependentReason": "Pajamas pillow-fighting is ordinary kids' slumber-party image, adult bawdy category absent.",
+        "status": "author proposal only; independent gate pending",
+        "nearestSameGame": [
+          [
+            0.4423076923076923,
+            "constructor:b12-ph-037",
+            "Коробка презервативов спрятана внутри праздничной кастрюли."
+          ],
+          [
+            0.4329896907216495,
+            "constructor:b11-ph-034",
+            "Коробка презервативов лежит рядом с букетом редисок."
+          ],
+          [
+            0.42696629213483145,
+            "constructor:b06-ph-002",
+            "Стажёр ставит кошачий отпечаток на документ."
+          ],
+          [
+            0.4186046511627907,
+            "constructor:b17-ph-027",
+            "Ревнивец заслоняет статую большим зонтом."
+          ],
+          [
+            0.40860215053763443,
+            "ordinary:phone:smart:ba09967b442c85bce752",
+            "Кот работает курьером и сверяется с навигатором."
+          ]
+        ],
+        "futureVersion": "constructor-only overlay preserving same stable ID/topics/adult/intensity and history"
+      }
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "hold": 4
+  }
+}

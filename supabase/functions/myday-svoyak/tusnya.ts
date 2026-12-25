@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=topics51";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality52";
 export const TUSNYA_NEWS = {
- version: "Больше тем · 51",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/d7c610ea716b811a4683905cd786b65582256d63/frontend-next/public/tusnya/news/topics-v51.jpg",
- caption: "🔥 ТУСНЯ 51 — БОЛЬШЕ ТЕМ, МЕНЬШЕ ТУПИКОВ\n\n• 42 новые карточки в разных играх, прошедшие отдельную редакторскую проверку.\n• Больше вариантов при точном выборе темы: если карточек мало, видно, какое изменение настроек поможет.\n• Ничего не подмешивается автоматически: темы, интенсивность и исключения остаются под твоим контролем.\n• При изменении состава игроков взрослый режим требует повторного согласия.\n\nИграй в своём вайбе!"
+ version: "Новые карточки · 52",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/0e7a98e8228d2e68ee369b6713885a5d0986f38c/frontend-next/public/tusnya/news/quality-v52.jpg",
+ caption: "🔥 ТУСНЯ 52 — ЕЩЁ БОЛЬШЕ НЕОЖИДАННОСТЕЙ\n\n• 43 новые карточки в разных играх, прошедшие отдельную редакторскую проверку.\n• Ещё 14 вопросов переработаны: короче, точнее и ближе к правилам игры.\n• 23 небольшие тематические подборки пополнены без подмешивания чужих тем.\n• В Свояке уточнена автомобильная подсказка; в «Две правды, одна ложь» обновлены задания. Старые онлайн-комнаты совместимы.\n\nСобирай компанию!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
