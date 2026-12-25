@@ -94,7 +94,7 @@ const tusnyaRelated = file => tusnyaRuntime(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
     "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs",
     "frontend-next/scripts/generate-constructor-editorial-priority.mjs",
-    "frontend-next/scripts/v38-strict-pool-compare.mjs"].includes(file)
+    "frontend-next/scripts/v38-strict-pool-compare.mjs", "frontend-next/scripts/v40-audit-c-pool-compare.mjs", "frontend-next/scripts/v41-audit-d-pool-compare.mjs"].includes(file)
   || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
   || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
   || /^tests\/test_tusnya_/.test(file)

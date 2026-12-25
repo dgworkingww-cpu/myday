@@ -12,7 +12,7 @@ const weights=editorialPriorityFor(all),by=new Map(all.map(c=>[c.id,c]));
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const spec=(game,more={})=>({game,count:1,topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false,seed:'v37',...more});
 test('exact source ledger and generated weights, stale payloads neutral and all unreviewed content intact',()=>{
- assert.equal(all.length,3230);assert.equal(Object.keys(weights).length,proof.records.length);
+ assert.equal(all.length,3231);assert.equal(Object.keys(weights).length,proof.records.length);
  assert.equal(sha(readFileSync(new URL('../src/games/editorial-priority-data-v37.ts',import.meta.url))),proof.generatedSHA256);
  for(const [path,digest] of Object.entries(proof.inputs))assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),digest,path);
  for(const r of proof.records){
@@ -104,18 +104,20 @@ test('successor preserves historical selector and only exact 8 ctor replacements
  });
 
  test('strict repair6 exact approved current selector; old hard-stop payload cannot inherit new score',async()=>{
- const {activeTopicCatalogV38}=await import('../src/games/lazy-topic-catalog.ts');
+ const {activeTopicCatalogV38,activeTopicCatalogV38Repair}=await import('../src/games/lazy-topic-catalog.ts');const pinned=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV38Repair.load(g)))).flat();const by=new Map(pinned.map(c=>[c.id,c]));
  const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV38.load(g)))).flat();
  const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v38-strict-repair6/ledger.json',import.meta.url),'utf8'));const changes=new Map(ledger.rows.map(r=>[r.before.id,r]));assert.equal(changes.size,6);assert.equal(previous.length,3211);assert.equal(ledger.rows.filter(r=>r.kind==='initial').length,4);assert.equal(ledger.rows.filter(r=>r.kind==='revised').length,2);
  for(const c of previous){const d=changes.get(c.id);if(!d)assert.deepEqual(by.get(c.id),c);else{assert.deepEqual(c,d.before);assert.deepEqual(by.get(c.id),d.after);assert.equal(weights[c.id],1.2);assert.equal(editorialPriorityFor([c])[c.id],undefined);for(const field of ['id','game','topics','adult','intensity'])assert.deepEqual(d.before[field],d.after[field]);}}
  for(const d of ledger.rows)assert.ok(proof.records.find(r=>r.id===d.id)?.evidence.some(e=>e.path.endsWith('/v38-strict-repair6/'+(d.kind==='initial'?'accepted4.json':'accepted2-revised.json'))));
  });
- test('all 380 previously regressed strict topic configurations recover prior capacity with new exact payloads only',()=>{
+ test('frozen V39 selector keeps all 380 previously regressed strict topic configurations recovered',async()=>{
+ const {activeTopicCatalogV39}=await import('../src/games/lazy-topic-catalog.ts');const historical=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV39.load(g)))).flat();const historicalProof=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c/previous-priority-proof.json',import.meta.url),'utf8'));const oldWeights=Object.fromEntries(historicalProof.records.map(r=>[r.id.slice(12),r.weight]));
  const {cases}=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v38-strict-repair6/shortage-regression-cases.json',import.meta.url),'utf8'));assert.equal(cases.length,380);
- for(const {game,topics,audience,intensity,exactIntensity,match,before,removed} of cases){const cards=all.filter(c=>c.game===game),p=spec(game,{topics,mode:topics.length?'selected':'random',audience,adultConsent:audience!=='safe',intensity,exactIntensity,match,editorialPriority:weights});const pool=eligibleCards(cards,p);assert.ok(pool.length>=before,JSON.stringify({game,topics,audience,intensity,exactIntensity,match,before,after:pool.length}));for(const id of removed)assert.ok(pool.some(c=>c.id===id));}
+ for(const {game,topics,audience,intensity,exactIntensity,match,before,removed} of cases){const cards=historical.filter(c=>c.game===game),p=spec(game,{topics,mode:topics.length?'selected':'random',audience,adultConsent:audience!=='safe',intensity,exactIntensity,match,editorialPriority:oldWeights});const pool=eligibleCards(cards,p);assert.ok(pool.length>=before,JSON.stringify({game,topics,audience,intensity,exactIntensity,match,before,after:pool.length}));for(const id of removed)assert.ok(pool.some(c=>c.id===id));}
  });
 test('V40 adds exactly nineteen independently accepted sparse-topic cards, preserves all 3211 old cards and never widens scope',async()=>{
- const {activeTopicCatalogV38Repair}=await import('../src/games/lazy-topic-catalog.ts');
+ const {activeTopicCatalogV38Repair,activeTopicCatalogV39}=await import('../src/games/lazy-topic-catalog.ts');
+ const all=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV39.load(g)))).flat();const by=new Map(all.map(c=>[c.id,c]));const prior=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c/previous-priority-proof.json',import.meta.url),'utf8'));const weights=Object.fromEntries(prior.records.map(r=>[r.id.slice(12),r.weight]));
  const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV38Repair.load(g)))).flat();
  const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-sparse-social19/ledger.json',import.meta.url),'utf8'));
  const pools=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-sparse-social19/pool-before.json',import.meta.url),'utf8'));
@@ -133,4 +135,73 @@ test('V40 adds exactly nineteen independently accepted sparse-topic cards, prese
    if(after.length){const d=selectTopicDeck(cards,{...p,count:after.length});assert.deepEqual(d.cards.map(c=>c.id).sort(),after.map(c=>c.id).sort());assert.throws(()=>selectTopicDeck(cards,{...p,count:after.length+1}),{code:'INSUFFICIENT_CARDS',available:after.length});}
   }
  }
+});
+
+test('V40 independently approved exact six constructor replacements, one revised Croc and audit C current exact dispositions',async()=>{
+ const {activeTopicCatalogV39,activeTopicCatalogV40AuditC}=await import('../src/games/lazy-topic-catalog.ts');
+ const all=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40AuditC.load(g)))).flat();const by=new Map(all.map(c=>[c.id,c]));const proof=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c-repair4/previous-priority-proof.json',import.meta.url),'utf8'));const weights=Object.fromEntries(proof.records.map(r=>[r.id.slice(12),r.weight]));
+ const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV39.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c/ledger.json',import.meta.url),'utf8'));
+ const changes=new Map(ledger.rows.map(r=>[r.after.id,r]));assert.equal(previous.length,3230);assert.equal(all.length,3231);assert.equal(changes.size,7);
+ for(const old of previous){const d=changes.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{assert.deepEqual(d.before,old);assert.deepEqual(by.get(old.id),d.after);assert.equal(editorialPriorityFor([old])[old.id],undefined);for(const field of ['id','game','topics','intensity','adult'])assert.deepEqual(old[field],d.after[field]);}}
+ for(const r of ledger.rows){assert.deepEqual(by.get(r.after.id),r.after);assert.equal(weights[r.after.id],1.2);}
+ const audit=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c/audit-c-review.json',import.meta.url),'utf8')).filter(r=>r.reviewContext.scope==='constructor');
+ assert.equal(audit.length,57);let active=0,stale=0;
+ for(const r of audit){const card=by.get(r.id.slice(12));assert.ok(card);if(sha(JSON.stringify([card.prompt,card,null,null]))!==r.promptDigest){assert.equal(changes.get(card.id)?.priorDigest,r.promptDigest);stale++;continue;}
+  active++;assert.deepEqual(card,r.actualPayload);const rec=proof.records.find(x=>x.id===r.id);assert.ok(rec.evidence.some(x=>x.path.endsWith('/v40-audit-c/audit-c-review.json')));assert.equal(weights[card.id],r.decision==='pass'?1.2:r.hardFailures.length?0:.55);
+ }
+ assert.equal(active,51);assert.equal(stale,6);
+ const p=spec('charades',{topics:['secondhand'],mode:'selected',intensity:1,editorialPriority:weights});const pool=eligibleCards(all.filter(c=>c.game==='charades'),p);
+ assert.deepEqual(pool.map(c=>c.id).sort(),['v40-sparse-charades-secondhand-01','v40-sparse-charades-secondhand-02']);assert.ok(!by.has('v40-sparse-charades-secondhand-03'));
+});
+
+test('final exact four independently approved repairs restore original strict categories, preserve stable payload identities, stale held prompts inert',async()=>{
+ const {activeTopicCatalogV40AuditC,activeTopicCatalogV40Repair}=await import('../src/games/lazy-topic-catalog.ts');const all=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40Repair.load(g)))).flat();const by=new Map(all.map(c=>[c.id,c]));const priorD=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d/previous-priority-proof.json',import.meta.url),'utf8'));const weights=Object.fromEntries(priorD.records.map(r=>[r.id.slice(12),r.weight]));const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40AuditC.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c-repair4/ledger.json',import.meta.url),'utf8')),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+ const pre=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c-repair4/previous-priority-proof.json',import.meta.url),'utf8'));const oldWeights=Object.fromEntries(pre.records.map(r=>[r.id.slice(12),r.weight]));
+ assert.equal(previous.length,3231);assert.equal(all.length,3231);assert.equal(changes.size,4);
+ for(const old of previous){const d=changes.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{
+  assert.deepEqual(d.before,old);assert.equal(oldWeights[old.id],0);assert.equal(editorialPriorityFor([old])[old.id],undefined);assert.deepEqual(by.get(old.id),d.after);assert.equal(weights[old.id],1.2);
+  for(const field of ['id','game','topics','intensity','adult'])assert.deepEqual(d.before[field],d.after[field]);
+ }}
+ const audit=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v40-audit-c/audit-c-review.json',import.meta.url),'utf8')).filter(r=>r.reviewContext.scope==='constructor');
+ let active=0,stale=0;for(const r of audit){const card=by.get(r.id.slice(12));if(sha(JSON.stringify([card.prompt,card,null,null]))!==r.promptDigest){assert.equal(weights[card.id],1.2);stale++;continue;}
+ active++;assert.deepEqual(card,r.actualPayload);assert.equal(weights[card.id],r.decision==='pass'?1.2:r.hardFailures.length?0:.55);}
+ assert.equal(active,47);assert.equal(stale,10);
+ const wrong=by.get('b10-wr-001');assert.equal(wrong.prompt,'Кто в сказке потерял хрустальную туфельку?');assert.equal(wrong.answer,'Золушка');
+ const p=spec('wrong',{topics:['childhood'],mode:'selected',intensity:1,editorialPriority:weights});
+ assert.deepEqual(eligibleCards(all.filter(c=>c.game==='wrong'),p).map(c=>c.id),['b10-wr-001']);
+ assert.throws(()=>selectTopicDeck(all.filter(c=>c.game==='wrong'),{...p,count:3}),{code:'INSUFFICIENT_CARDS',available:1,requested:3});
+});
+
+test('audit D exact six constructor-only substitutions and fifty-one current reviewed payloads, two held hard-stops remain excluded',async()=>{
+ const {activeTopicCatalogV40Repair,activeTopicCatalogV41AuditD}=await import('../src/games/lazy-topic-catalog.ts');const all=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV41AuditD.load(g)))).flat();const by=new Map(all.map(c=>[c.id,c]));const proof=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d-repair2/previous-priority-proof.json',import.meta.url),'utf8'));const weights=Object.fromEntries(proof.records.map(r=>[r.id.slice(12),r.weight]));const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV40Repair.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d/ledger.json',import.meta.url),'utf8')),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+ assert.equal(previous.length,3231);assert.equal(all.length,3231);assert.equal(changes.size,6);
+ for(const old of previous){const d=changes.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{
+ assert.deepEqual(d.before,old);assert.equal(editorialPriorityFor([old])[old.id],undefined);assert.deepEqual(by.get(old.id),d.after);assert.equal(weights[old.id],1.2);for(const field of ['id','game','topics','intensity','adult'])assert.deepEqual(d.before[field],d.after[field]);
+ }}
+ const audit=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d/audit-d-review.json',import.meta.url),'utf8')).filter(r=>r.reviewContext.scope==='constructor');
+ assert.equal(audit.length,57);let active=0,stale=0,held=0;
+ for(const r of audit){const card=by.get(r.id.slice(12));assert.ok(card);if(sha(JSON.stringify([card.prompt,card,null,null]))!==r.promptDigest){assert.equal(changes.get(card.id)?.priorDigest,r.promptDigest);stale++;continue;}
+ active++;assert.deepEqual(card,r.actualPayload);const rec=proof.records.find(x=>x.id===r.id);assert.ok(rec.evidence.some(x=>x.path.endsWith('/v41-audit-d/audit-d-review.json')));assert.equal(weights[card.id],r.decision==='pass'?1.2:r.hardFailures.length?0:.55);if(r.hardFailures.length)held++;}
+ assert.equal(active,51);assert.equal(stale,6);assert.equal(held,2);assert.equal(weights['b11-wr-011'],0);assert.equal(weights['b10-wr-035'],0);
+});
+
+test('final exact two approved D repairs restore held slots with unchanged tags/age and old exact payloads inert',async()=>{
+ const {activeTopicCatalogV41AuditD}=await import('../src/games/lazy-topic-catalog.ts');const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV41AuditD.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d-repair2/ledger.json',import.meta.url),'utf8')),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+ const pre=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d-repair2/previous-priority-proof.json',import.meta.url),'utf8'));const oldWeights=Object.fromEntries(pre.records.map(r=>[r.id.slice(12),r.weight]));
+ assert.equal(previous.length,3231);assert.equal(all.length,3231);assert.equal(changes.size,2);
+ for(const old of previous){const d=changes.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{
+ assert.deepEqual(d.before,old);assert.equal(oldWeights[old.id],0);assert.equal(editorialPriorityFor([old])[old.id],undefined);assert.deepEqual(by.get(old.id),d.after);assert.equal(weights[old.id],1.2);
+ for(const field of ['id','game','topics','intensity','adult'])assert.deepEqual(d.before[field],d.after[field]);
+ }}
+ const audit=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v41-audit-d/audit-d-review.json',import.meta.url),'utf8')).filter(r=>r.reviewContext.scope==='constructor');
+ let active=0,stale=0;for(const r of audit){const card=by.get(r.id.slice(12));if(sha(JSON.stringify([card.prompt,card,null,null]))!==r.promptDigest){assert.equal(weights[card.id],1.2);stale++;continue;}
+ active++;assert.deepEqual(card,r.actualPayload);assert.equal(weights[card.id],r.decision==='pass'?1.2:r.hardFailures.length?0:.55);}
+ assert.equal(active,49);assert.equal(stale,8);
+ const wrong=all.filter(c=>c.game==='wrong'),safe=spec('wrong',{topics:['darkHumor','absurd'],mode:'selected',match:'all',intensity:3,editorialPriority:weights}),adult=spec('wrong',{topics:['dirtyHumor','uncensored'],mode:'selected',match:'all',intensity:5,audience:'adult',adultConsent:true,editorialPriority:weights});
+ assert.ok(eligibleCards(wrong,safe).some(c=>c.id==='b11-wr-011'&&c.answer==='Ни одной'));assert.ok(eligibleCards(wrong,adult).some(c=>c.id==='b10-wr-035'&&c.answer==='Нисколько'));
+ assert.throws(()=>eligibleCards(wrong,{...adult,adultConsent:false}),{code:'ADULT_CONSENT_REQUIRED'});assert.ok(!eligibleCards(wrong,safe).some(c=>c.adult));
 });

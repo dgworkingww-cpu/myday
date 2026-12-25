@@ -1,0 +1,56 @@
+{
+  "distinctIds": 420,
+  "distinctStableSlots": 420,
+  "distinctPromptDigests": 420,
+  "counts": {
+    "pass": 303,
+    "revise": 117
+  },
+  "audits": [
+    {
+      "sampleSha256": "9a1b863f69f35e9c034c8e812828b6a4fc8087702ea2e54199f488e1bf30fa25",
+      "reviewSha256": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 71,
+        "revise": 34
+      }
+    },
+    {
+      "sampleSha256": "91446f0acd245b8fe8ac8d540050f93e71a51f844aa80d6608dc80ada6115c81",
+      "reviewSha256": "639e44df06954ce617c932f958a59ee0c0a8d3e8c0c71dfc36dcd65e6eafb26c",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 78,
+        "revise": 27
+      }
+    },
+    {
+      "sampleSha256": "99d6156152352818a889ae29b27392772a5e69fcf31c727daac8b22e798d6296",
+      "reviewSha256": "0be348328087b95b5a966505889d244dda16aa525edac7fd4163700ee5484163",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 74,
+        "revise": 31
+      }
+    },
+    {
+      "sampleSha256": "ebbae50d3305f415df0c9cf5435f41bc0ad40af0616bb3510971bcdf9c513209",
+      "reviewSha256": "7e005a8b21150577437d83d069ca57802e3f8abd692cb3734d2917409207ee35",
+      "idOverlapWithEarlier": 0,
+      "slotOverlapWithEarlier": 0,
+      "digestOverlapWithEarlier": 0,
+      "counts": {
+        "pass": 80,
+        "revise": 25
+      }
+    }
+  ],
+  "warning": "Historical sample decisions not all currently unchanged; no present-day coverage claim from sum."
+}

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "baseCatalog": 45,
+  "beforeConstructor": 3230,
+  "afterConstructor": 3231,
+  "files": {
+    "catalog-candidate12.json": "40b9a747776e8ca748cedd42959ed9807c76e76c4782480a6e7183a29e06a2c5",
+    "catalog-gate12.json": "322e2b7a921eb27e45f417317c811d963ccf7a1b9965dcb0a836771637dd1866",
+    "catalog-accepted7.json": "1ca7dc21e3f2a013134051f0aa78035ff6e000f4e53a937e4cca70941b2167a8",
+    "croc-candidate2.json": "d8e70169cc1ce013a30ee9575a7c9271db4be2c763c2d3244bdfe463c4ea329f",
+    "croc-gate2.json": "9a0ca3e064baf63737fc7288507f6fe15f500eaff5b47dc42ff7205a1ac75ad5",
+    "croc-accepted1.json": "70cb99914d08acd4c743bd70d50062aab980410cfe970bd2e66aef354ee194c7",
+    "audit-c-review.json": "0be348328087b95b5a966505889d244dda16aa525edac7fd4163700ee5484163",
+    "audit-c-sample.json": "99d6156152352818a889ae29b27392772a5e69fcf31c727daac8b22e798d6296",
+    "audit-c-check.json": "98d3922f4792634c3607bb74ebe594e22e4b7cd0a42385188aac0f6fa2be80af",
+    "audit-c-summary.json": "64a07a6cf5aac721786b11a1dfc49e826fea8db9e7ea615a9dbc4da74bfaace1",
+    "previous-priority-proof.json": "c899b755a7bca07354e25a1c0268a76727a052a6db5273208aec477fb1798f89"
+  },
+  "counts": {
+    "new": 1,
+    "replacement": 6,
+    "heldOutsideScope": 1
+  },
+  "qualityMapping": "Legacy metadata rounded half-up, interest=(mechanicFit+replayDesire)/4, originality=originality/2, emotionalReaction=emotionalReaction/2, relevance=(categoryFit+relevance)/4, naturalness=naturalness/2. Independent ten-axis proof unchanged.",
+  "rows": [
+    {
+      "id": "constructor:b09-ch-025",
+      "kind": "replacement",
+      "score": 8.3,
+      "before": {
+        "id": "b09-ch-025",
+        "game": "charades",
+        "prompt": "Ревность к манекену",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "e867724bd8e794ea9a714fd1d214f73276e6e75bf112a1c8255549fd2b24ce44",
+      "after": {
+        "id": "b09-ch-025",
+        "game": "charades",
+        "prompt": "Ловит на измене",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "bd34e72e0b308bf0f795a65522fbf970c0357785d54bad664665a3bece1ec135"
+    },
+    {
+      "id": "constructor:b18-da-029",
+      "kind": "replacement",
+      "score": 8.6,
+      "before": {
+        "id": "b18-da-029",
+        "game": "dare",
+        "prompt": "Изобрази ведущего ночного шоу, в котором кот мешает двум влюблённым.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "2541a0087ccf25ef66126a9a9681ab7e496cf7ad4b9769b8ff9443bdb9d4edd5",
+      "after": {
+        "id": "b18-da-029",
+        "game": "dare",
+        "prompt": "Сыграй человека, который утром знакомится с родителями партнёра в чужом халате.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "runtimeDigest": "ff0b9a90c478d854633371fd2ca0ae904a98f9f405bc3cb31ffc73bd1f721e0d"
+    },
+    {
+      "id": "constructor:b17-fi-006",
+      "kind": "replacement",
+      "score": 8.9,
+      "before": {
+        "id": "b17-fi-006",
+        "game": "five",
+        "prompt": "Назови три места, где самопрезентация выглядит нелепо.",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "d2137de174d31d4446d609011a3efe31030a310e469fa9aa6645e5d22369d3ae",
+      "after": {
+        "id": "b17-fi-006",
+        "game": "five",
+        "prompt": "Назови три места, где стрёмно записывать сторис.",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "runtimeDigest": "6d0bfa5a15c0cd0333e7e1f94d16b8d7d621f3353c92527b84dea12377fa411a"
+    },
+    {
+      "id": "constructor:b03-ph-004",
+      "kind": "replacement",
+      "score": 8.8,
+      "before": {
+        "id": "b03-ph-004",
+        "game": "phone",
+        "prompt": "Голосовое сообщение само записало ответ и потребовало оплату за сверхурочные.",
+        "topics": [
+          "chats",
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "8bbac24124e6a2989c3b2d51c4f742a82fda545a59bb6712833c5ad2fa01118b",
+      "after": {
+        "id": "b03-ph-004",
+        "game": "phone",
+        "prompt": "Телефон с ртом диктует сообщение почтовому голубю.",
+        "topics": [
+          "chats",
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4c4adf144a01917cb0a0a1f3de762d81b4f094b1bde1448ab985ac5d4db877f3"
+    },
+    {
+      "id": "constructor:b16-sp-035",
+      "kind": "replacement",
+      "score": 8.7,
+      "before": {
+        "id": "b16-sp-035",
+        "game": "spy",
+        "prompt": "Мастерская шуточных свадебных тортов с дерзкими надписями",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кондитер",
+          "Дизайнер",
+          "Заказчик",
+          "Упаковщик",
+          "Доставщик",
+          "Администратор"
+        ]
+      },
+      "priorDigest": "3f68e0deb64ef386380cc4cfe3eaeeb2fc28626bd3cc515852f1015d55421f4a",
+      "after": {
+        "id": "b16-sp-035",
+        "game": "spy",
+        "prompt": "Кондитерская с пошлыми тортами",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "roles": [
+          "Кондитер",
+          "Дизайнер",
+          "Заказчик",
+          "Упаковщик",
+          "Доставщик",
+          "Администратор"
+        ]
+      },
+      "runtimeDigest": "ef729a92e746ee12d9e3ccdba87b4c3f06f09827b64164a32ea3081fb2805f92"
+    },
+    {
+      "id": "constructor:b05-wh-038",
+      "kind": "replacement",
+      "score": 8.9,
+      "before": {
+        "id": "b05-wh-038",
+        "game": "who",
+        "prompt": "Кто из нас наденет свитер задом наперёд и назовёт это способом привлечь внимание?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "dc7816eac5f1cffb5b5d1ca8a264109b9205637932b5eececb4272bd8a962b41",
+      "after": {
+        "id": "b05-wh-038",
+        "game": "who",
+        "prompt": "Кто из нас на свидании назовёт краша именем бывшего?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b79f5481d5d420f01628e2b28fa5e8551390d0b3ede8bcddf0d831db8b04a7d2"
+    },
+    {
+      "id": "constructor:v40-sparse-charades-secondhand-02",
+      "kind": "new",
+      "score": 8.8,
+      "after": {
+        "id": "v40-sparse-charades-secondhand-02",
+        "game": "charades",
+        "prompt": "Слетел парик",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a66d9c596d3506559d897edef31007db45051b5ac20a40acd96f1f7cef7738be"
+    }
+  ]
+}

@@ -57,3 +57,9 @@
 
 .company-svoyak .cp-clue .mm16-actions button{font-size:13px;overflow-wrap:normal;line-height:1.2}
 @media(max-width:350px){.company-svoyak .cp-clue .mm16-actions{grid-template-columns:1fr}}
+
+.company-svoyak .cp-bulk{display:grid;min-width:0;gap:12px;padding:12px;border:1px solid #ffb36b;border-radius:16px;background:#3a1d27;overflow-wrap:anywhere}
+.company-svoyak .cp-bulk select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--cp-line);border-radius:12px;background:#29151d;color:inherit;font:inherit;text-overflow:ellipsis}
+.company-svoyak .cp-bulk p{margin:0;line-height:1.35}
+
+.company-svoyak .cp-bulk-filename{font-size:12px;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;color:#f8cab2;font-weight:550}

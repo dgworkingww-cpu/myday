@@ -1,0 +1,84 @@
+[
+  {
+    "inventoryId": "constructor:v40-sparse-charades-secondhand-02",
+    "id": "constructor:v40-sparse-charades-secondhand-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "secondhand"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Слетел парик",
+    "payloadProposal": {
+      "id": "v40-sparse-charades-secondhand-02",
+      "game": "charades",
+      "prompt": "Слетел парик",
+      "topics": [
+        "secondhand"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "daa422913b807e8e3dbc8b14819a9bbe3a8deb2877d4092596f2d3bb1fdaba68",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "reason": "Distinct one-beat visual embarrassment: mime lifting hair, sudden fall and touching bare head; exact no other hair/wig target.",
+    "author": "v40-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5384615384615384,
+        "ordinary:charades:holiday:bb165d08c60bc31102b7",
+        "Искать подарок"
+      ],
+      [
+        0.5217391304347826,
+        "ordinary:charades:party:8a170611f46aa077b298",
+        "Петь припев"
+      ],
+      [
+        0.5,
+        "constructor:b09-ch-010",
+        "Селфи на паспорт"
+      ],
+      [
+        0.48,
+        "constructor:b03-ch-013",
+        "Съехал лифчик"
+      ],
+      [
+        0.4666666666666667,
+        "ordinary:charades:holiday:963acf2e3182166ea0fe",
+        "Стрелять хлопушкой"
+      ]
+    ],
+    "decision": "pass",
+    "supersedesCandidateDigest": "6e44fde216673198ac0819a3e811b1bc3af3f73fc7bce90f4fa95e0fa4a5ea80",
+    "oldHoldReason": "В жестах обнять воображаемого манекена неотличимо от объятия человека, в текущем пуле уже Свидание с манекеном и Ревность к манекену. Не добавлять ещё слабый вариант ради количества.",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 7,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "hardFailures": [],
+    "independentReason": "Чёткий один жест: волосы-накладка на голове, внезапное падение, рука на лысине и смущение. Видимый социальный конфуз, без слов и сложной роли. Действующий «Съехал лифчик» отличается предметом и жестами.",
+    "exactPayloadVerified": true,
+    "noLatestActiveIdOrPromptDuplicate": true
+  }
+]

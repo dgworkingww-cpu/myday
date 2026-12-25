@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=media39";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=bulk40";
 export const TUSNYA_NEWS = {
- version: "Свои медиа и компания · 39",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/1c6b539014760155a454439d90e3d3eac7da66fc/frontend-next/public/tusnya/news/media-v39.jpg",
- caption: "🔥 ТУСНЯ 39 — СВОИ МЕДИА И КОМПАНИЯ\n\n• 19 новых карточек, 7 переработаны. Четыре из них обновлены и в онлайн-играх; старые комнаты сохранены.\n• В своём «Свояке» можно прикреплять разрешённые аудио и видео прямо к вопросам, в том числе с эффектами. Файлы остаются на устройстве; после перезапуска их нужно прикрепить заново.\n• Каталог компактнее, быстрые настройки ближе, а компания не сбрасывается, если отменить создание новой.\n\nСобирай друзей и проверяй новые вопросы!"
+ version: "Больше своих медиа · 40",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/899b048b9d8de89c3cdb324bc9f80d9f7d98503b/frontend-next/public/tusnya/news/bulk-v40.jpg",
+ caption: "🔥 ТУСНЯ 40 — БОЛЬШЕ СВОИХ МЕДИА\n\n• 18 карточек переработаны и одна новая добавлена после независимой проверки. Проще формулировки в нескольких играх, точнее темы и взрослые подборки.\n• В своём «Свояке» можно выбрать несколько разрешённых аудио и видео сразу и распределить их по вопросам. При одинаковых именах выбор ручной; файлы остаются только на твоём устройстве. После перезапуска их нужно прикрепить вновь.\n• Проверены фильтры: ни одной новой пустой или уменьшенной подборки.\n\nСобирай компанию и играй!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
