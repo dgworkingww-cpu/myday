@@ -1,12 +1,12 @@
 /** Deterministic stress of the actual local constructor selector; not human
  * testing and not full online game sessions. Caption/Svoyak use other engines. */
 import assert from'node:assert/strict';
-import{topicCatalog}from'../src/games/lazy-topic-catalog.ts';
+import{activeTopicCatalog}from'../src/games/lazy-topic-catalog.ts';
 import{GAME_IDS,TOPICS,adultTopic,eligibleCards,selectTopicDeck,TopicSelectionError}from'../src/games/topics-v15/party-topic-engine.ts';
 const games=GAME_IDS.filter(g=>g!=='caption'&&g!=='svoyak');const iterations=Number(process.argv[2]??1000);
 const out=[];
 for(const game of games){
- const catalog=await topicCatalog.load(game);const topics=[...new Set(catalog.flatMap(c=>c.topics))];let drawn=0,shortage=0,consentStops=0,checks=0;
+ const catalog=await activeTopicCatalog.load(game);const topics=[...new Set(catalog.flatMap(c=>c.topics))];let drawn=0,shortage=0,consentStops=0,checks=0;
  for(let i=0;i<iterations;i++){
   const mode=i%7,adult=mode===4||mode===5,consent=mode!==5;
   const eligibleTopics=topics.filter(t=>adult?adultTopic(t):!adultTopic(t));

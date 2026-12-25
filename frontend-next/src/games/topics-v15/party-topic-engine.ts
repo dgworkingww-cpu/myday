@@ -68,6 +68,9 @@ export interface Selection {
  dislikedIds?:readonly string[]; // personal explicit opt-outs
  feedback?:Readonly<Record<string,CardFeedback>>;
  minimumQuality?:number;
+ // Optional local constructor-only weighting of exact independently reviewed payloads.
+ // Missing means unreviewed/neutral, 0 is an explicit editorial hard-stop.
+ editorialPriority?:Readonly<Record<string,0|0.55|1.2>>;
 }
 export type SelectionErrorCode="INVALID_FILTER"|"ADULT_CONSENT_REQUIRED"|"NO_TOPICS"|"INSUFFICIENT_CARDS"|"INVALID_CATALOG";
 export class TopicSelectionError extends Error {
@@ -114,6 +117,7 @@ function filterInfo(p:Selection){
  assertFilter([1,2,3,4,5].includes(p.intensity),"Invalid intensity");
  assertFilter(p.mode===undefined||["selected","random"].includes(p.mode),"Invalid mode");
  assertFilter(p.match===undefined||["any","all"].includes(p.match),"Invalid topic match");
+ assertFilter(p.editorialPriority===undefined||(typeof p.editorialPriority==="object"&&!Array.isArray(p.editorialPriority)&&p.editorialPriority!==null&&Object.values(p.editorialPriority).every(v=>v===0||v===0.55||v===1.2)),"Invalid editorial priority");
  const chosen=[...new Set(p.topics)],excluded=new Set(p.exclude??[]);
  assertFilter(!chosen.some(t=>excluded.has(t)),"Topic cannot be included and excluded simultaneously");
  if(!chosen.length&&p.mode!=="random")throw new TopicSelectionError("NO_TOPICS","Select a topic or random mode");
@@ -133,7 +137,7 @@ export function eligibleCards(catalog:readonly TopicCard[],p:Selection):TopicCar
  const minimum=p.minimumQuality??3.6;
  const selectedAdult=chosen.filter(adultTopic);
  return catalog.filter(c=>{
-   if(c.game!==p.game||seen.has(c.id)||c.topics.some(t=>excluded.has(t)))return false;
+   if(c.game!==p.game||seen.has(c.id)||c.topics.some(t=>excluded.has(t))||p.editorialPriority?.[c.id]===0)return false;
    if(c.adult&&(!p.adultConsent||p.audience==="safe"))return false;
    // Selecting any adult-specific filter is deliberate: safe cards never silently
    // fill it, even if an ordinary topic is selected as well.
@@ -175,7 +179,7 @@ export function selectTopicDeck(catalog:readonly TopicCard[],p:Selection):Select
     const available=chosen.filter(t=>remaining.some(c=>c.topics.includes(t)));
     if(available.length){const topic=weighted(available,t=>p.weights?.[t]??1,rng);pool=remaining.filter(c=>c.topics.includes(topic));}
    }
-   const next=weighted(pool,c=>feedbackWeight(c,p.feedback?.[c.id]),rng);
+   const next=weighted(pool,c=>feedbackWeight(c,p.feedback?.[c.id])*(p.editorialPriority?.[c.id]??1),rng);
    out.push(next);remaining.splice(remaining.indexOf(next),1);
  }
  return {cards:out,usedIds:out.map(c=>c.id),available:eligible.length,taxonomyVersion:TAXONOMY_VERSION};

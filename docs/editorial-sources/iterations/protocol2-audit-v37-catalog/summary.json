@@ -1,0 +1,107 @@
+{
+  "base": "8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e",
+  "sampleSha256": "9a1b863f69f35e9c034c8e812828b6a4fc8087702ea2e54199f488e1bf30fa25",
+  "ledgerSha256": "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
+  "counts": {
+    "pass": 71,
+    "revise": 34
+  },
+  "byGame": {
+    "alias": {
+      "pass": 4,
+      "revise": 1
+    },
+    "auction": {
+      "pass": 3,
+      "revise": 2
+    },
+    "caption": {
+      "pass": 4,
+      "revise": 1
+    },
+    "charades": {
+      "revise": 3,
+      "pass": 2
+    },
+    "court": {
+      "pass": 4,
+      "revise": 1
+    },
+    "dare": {
+      "pass": 4,
+      "revise": 1
+    },
+    "five": {
+      "pass": 4,
+      "revise": 1
+    },
+    "flag": {
+      "pass": 3,
+      "revise": 2
+    },
+    "identity": {
+      "pass": 2,
+      "revise": 3
+    },
+    "imposter": {
+      "pass": 2,
+      "revise": 3
+    },
+    "lie": {
+      "pass": 3,
+      "revise": 2
+    },
+    "never": {
+      "pass": 5
+    },
+    "phone": {
+      "pass": 3,
+      "revise": 2
+    },
+    "ranking": {
+      "pass": 3,
+      "revise": 2
+    },
+    "spy": {
+      "pass": 4,
+      "revise": 1
+    },
+    "story": {
+      "pass": 4,
+      "revise": 1
+    },
+    "svoyak": {
+      "pass": 2,
+      "revise": 3
+    },
+    "sync": {
+      "pass": 5
+    },
+    "truth": {
+      "pass": 4,
+      "revise": 1
+    },
+    "who": {
+      "revise": 2,
+      "pass": 3
+    },
+    "wrong": {
+      "pass": 3,
+      "revise": 2
+    }
+  },
+  "hardStops": {
+    "theme-mismatch": 4,
+    "unplayable-mechanic": 4,
+    "banal-childish": 1,
+    "readability-compound": 5,
+    "obvious-answer": 1,
+    "unrecognizable-meme": 1,
+    "unfair-answer": 3,
+    "age-mismatch": 1
+  },
+  "mediaDistinct": 4,
+  "factSourcesChecked": 5,
+  "protocol2PriorExclusion": "Committed accepted-all70/local29 plus V56 held-supersession ids/digests; other agents need disjoint reservation. No edits to runtime.",
+  "limits": "Judgment only; does not establish live playback or physical iPhone, no claim of whole bank. All scores independently authored; no automated quality inference."
+}

@@ -1,6 +1,6 @@
 import {useEffect,useState,type ComponentProps} from "react";
 import TopicConstructor from "./TopicConstructor";
-import {topicCatalog} from "./lazy-topic-catalog";
+import {activeTopicCatalog} from "./lazy-topic-catalog";
 import type {TopicCard} from "./topics-v15/party-topic-engine.ts";
 
 type Props=Omit<ComponentProps<typeof TopicConstructor>,"catalog">;
@@ -10,12 +10,12 @@ type Props=Omit<ComponentProps<typeof TopicConstructor>,"catalog">;
 export default function LazyTopicConstructor(props:Props){return <CatalogForGame key={props.game} {...props}/>;}
 function CatalogForGame(props:Props){
  const {game}=props;
- const [catalog,setCatalog]=useState<readonly TopicCard[]|undefined>(()=>topicCatalog.peek(game));
+ const [catalog,setCatalog]=useState<readonly TopicCard[]|undefined>(()=>activeTopicCatalog.peek(game));
  const [error,setError]=useState(false),[attempt,setAttempt]=useState(0);
  useEffect(()=>{
   if(catalog!==undefined)return;
   let active=true;
-  topicCatalog.load(game).then(cards=>{if(active)setCatalog(cards);},()=>{if(active)setError(true);});
+  activeTopicCatalog.load(game).then(cards=>{if(active)setCatalog(cards);},()=>{if(active)setError(true);});
   return ()=>{active=false;};
  },[game,catalog,attempt]);
  if(catalog!==undefined)return <TopicConstructor {...props} catalog={catalog}/>;

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "iteration": "v37-social-recovery",
+  "baseCommit": "8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e",
+  "baseActualInventorySHA256": "e48c00119015e11bfdf339a4f0713e3c758021be0cc16d64d62798d2e32f074a",
+  "candidateSHA256": "2b4d44e180bef9d0846a884ff8c7652fe82c463e57f6c2b0f35a213ea6327806",
+  "gateSHA256": "f9e2e06592d098963597220e9a1064657d124be2191a4a08919776b8dc75d2e5",
+  "acceptedSHA256": "5a0191e4cb19d1fc5ecc889ca3caea3bf25f1c0fe99fd43215cd0f6a8a8acded",
+  "moduleSHA256": "df2ee83536949cdbaee30b3fd2cdb7846093e926bb1b86d17dde337aa6753c5a",
+  "policy": "Exact independent Protocol10 accepted 14 of 25 only; old payload and metadata immutable; no source media, no online bank changes, count neutral. Legacy quality fields unchanged, protocol10 scores preserved separately.",
+  "rows": [
+    {
+      "id": "constructor:b04-tr-008",
+      "beforeDigest": "bd4c7d9d1f10a486c647efe3c18e61681a4fd82f5a7ac06992c8d93e75ab23c5",
+      "afterPromptDigest": "2d21855e9abba47d2deac582c879a795d33c0f83dcd5c9211a2349443ffab9f0",
+      "afterPayloadDigest": "4a3350bec699e2c37a96517dcaaec8537e9660033e8c43530691cea0cfa0c74f",
+      "game": "truth",
+      "topics": [
+        "memes",
+        "opinion"
+      ],
+      "adult": false,
+      "scoreMean": 8.3,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary meme explainer",
+          "date": "2026-10-03; updated 2026-11-05",
+          "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+          "url": "https://memepedia.world/kotenok-s-mechom/"
+        },
+        {
+          "status": "source_text",
+          "role": "secondary unranked annual roundup",
+          "date": "2026-12-14",
+          "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+          "url": "https://t-j.ru/best-memes-2026/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b04-da-009",
+      "beforeDigest": "8cc7f4c75ae76357d42f96e94c361d66b90534bf4df5f87106123d979d2a5786",
+      "afterPromptDigest": "8343924893ad19876dc1986935a6092a6bf444686bce909e0006c81aa4e2d8aa",
+      "afterPayloadDigest": "c9f20c2f3878171e7d25829943bbb0b27257f5075ac4786167733a9b00119451",
+      "game": "dare",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "adult": false,
+      "scoreMean": 8.6,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary unranked annual roundup",
+          "date": "2026-12-14",
+          "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+          "url": "https://t-j.ru/best-memes-2026/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b03-ne-012",
+      "beforeDigest": "a9a5f7e07e165bb6ec3fbc03bda8a766d2cdad5be22db9224351e7103665478a",
+      "afterPromptDigest": "9735fdc15935416724c762dd397d94c6b5db60f98a832a1474aaf914bbcbe263",
+      "afterPayloadDigest": "da4cb4c4ccf12a31c111b2685e252eba8acef4c8e93730d71da07cd43b88be7e",
+      "game": "never",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "adult": false,
+      "scoreMean": 8.4,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary news report",
+          "date": "2026-12-22",
+          "evidence": "Lines 286–288 report Khimki event tree costumed animator dancing apart from group; original broadcast not played. No right granted for media.",
+          "url": "https://www.m24.ru/videos/22122026/978610"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b07-ne-040",
+      "beforeDigest": "48200c7d879258c3b87ae2c7077c8f6cf0b85a4209fc3b0487bb7109ca106573",
+      "afterPromptDigest": "be00e67bb76db79be8af65f5f9305368ed2b9b60fb3bcc19cfd2ea0432ed0086",
+      "afterPayloadDigest": "58c1ce3ca32da7e10813361962008e06f14e2a78356e148a6b9bbd9ae82de765",
+      "game": "never",
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "scoreMean": 8.7,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:t15-lie-005",
+      "beforeDigest": "e666e6c6f5d12f1f0f31a2386017508b4506249deec716db6efd5a121fea6e98",
+      "afterPromptDigest": "3c100f919b199daa185c6792e5e53d1e73f6c76ec51dd681f46c75c4212db2bb",
+      "afterPayloadDigest": "5a6d0ea2dd6aaab2e4d93fff0acbca82051a2f4cbfa9aec63593cb450a768d24",
+      "game": "lie",
+      "topics": [
+        "secrets",
+        "friendship"
+      ],
+      "adult": false,
+      "scoreMean": 8.7,
+      "scores10": {
+        "originality": 8,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:b07-wh-006",
+      "beforeDigest": "4b2d58f7e8327bfd427ea4aff1f49dd2a4a16e553bfc08e225d3dbd176f6b5c4",
+      "afterPromptDigest": "f70f0e5705cb13950aba55f0da1468375100edec7434396194bfaae481856830",
+      "afterPayloadDigest": "e66c344ed6b6d0ec06394727565959e455a3b43505a40aefa857b5d93deba484",
+      "game": "who",
+      "topics": [
+        "whoAmong",
+        "memes"
+      ],
+      "adult": false,
+      "scoreMean": 8.4,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary meme explainer",
+          "date": "2026-12-19; updated 2026-12-23",
+          "evidence": "Lines 38–57 soft drink, snacks, rural leisure, November/December circulation; no song fetched or quoted, no original video opened.",
+          "url": "https://memepedia.world/gazyava/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b18-wh-025",
+      "beforeDigest": "365f98336f5e6905558cc87d97fb925376681ad76c03f272fb1b805e5b02e42a",
+      "afterPromptDigest": "a29ff1f0f9f93812ac864bb5a4634dd82d5055c3816cad075bfa9d83f746a08e",
+      "afterPayloadDigest": "ad170e45e150830b8f86f015bade97740d2e9fb786457c8e9f9ca168163a0266",
+      "game": "who",
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "adult": true,
+      "scoreMean": 8.7,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:b06-al-006",
+      "beforeDigest": "ad2e25b15dbe5a5a413e81d45adbc34a58eedaeb73494f991a9a109643ef4dc4",
+      "afterPromptDigest": "92d9f0edf24255666db708220d939f92a4137d4d24612894f9997a6c2fb5ac5d",
+      "afterPayloadDigest": "2532e1f82f1f187ec7cc6d81c5722662b334057b81298e7bec0a475156f311ec",
+      "game": "alias",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "adult": false,
+      "scoreMean": 8.5,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary meme explainer",
+          "date": "2026-10-03; updated 2026-11-05",
+          "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+          "url": "https://memepedia.world/kotenok-s-mechom/"
+        },
+        {
+          "status": "source_text",
+          "role": "secondary unranked annual roundup",
+          "date": "2026-12-14",
+          "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+          "url": "https://t-j.ru/best-memes-2026/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b16-sp-020",
+      "beforeDigest": "021386456448fc32bd72d7483e7968ee7bc4df7d28526c6181a4e52588092239",
+      "afterPromptDigest": "4cf9977b9fcfe153219fa35a77d28012ce5c999ee208db3ef04cdf5e49e00d26",
+      "afterPayloadDigest": "183c55a55c4136895eeeffb36b4d87a5e429c76414663b8625745dd4266c2db2",
+      "game": "spy",
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "scoreMean": 8.6,
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:b17-fl-038",
+      "beforeDigest": "8fd4774880f01623fc5cfee9d0ed1a98253817c13a8f6071e6ffd041a6c31f9d",
+      "afterPromptDigest": "ed5e1d22a8b283338a242560d7fe4af7559c1001dc3012a08df70c4f44c0cfe3",
+      "afterPayloadDigest": "0c2d2ee51ff321c1eceb57a5c923ce5a3d0b202b9e6eb4945fd505ec0f5f70e9",
+      "game": "flag",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "scoreMean": 8.9,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 10,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:b04-sy-009",
+      "beforeDigest": "67444545c0c2f234196a0199217f904ee24c65a0711dadae347e8857a7a87b5e",
+      "afterPromptDigest": "ee99723f2003770e225f45f0716633e1bc9212a334ea8313420315fd8f9baa1d",
+      "afterPayloadDigest": "4b207ef2604d7e78a037eaed4b444350dda27953ab2f32e2862ed66f0a3e7f64",
+      "game": "sync",
+      "topics": [
+        "socialMedia",
+        "memes"
+      ],
+      "adult": false,
+      "scoreMean": 8.8,
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary unranked annual roundup",
+          "date": "2026-12-14",
+          "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+          "url": "https://t-j.ru/best-memes-2026/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:t15-phone-002",
+      "beforeDigest": "15859037c3666bf89f698f689acc75eb3dbae8050cfac524481750c6315277b5",
+      "afterPromptDigest": "7b8d6a5f3be628bbfc7285422442797b475f7c65a5af6d65634ef5c0b75f0750",
+      "afterPayloadDigest": "ee50fd411fd68cd30fcf70252d3821c51438a973944392d325d8c0b7d1e34a0f",
+      "game": "phone",
+      "topics": [
+        "memes"
+      ],
+      "adult": false,
+      "scoreMean": 9.0,
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "independentEvidence": [
+        {
+          "status": "source_text",
+          "role": "secondary meme explainer",
+          "date": "2026-10-03; updated 2026-11-05",
+          "evidence": "Lines 38–51: AI creator @sickmanai, original August, circulation September, tiny knight signifies courage and endurance; no original clip opened, no media rights asserted.",
+          "url": "https://memepedia.world/kotenok-s-mechom/"
+        },
+        {
+          "status": "source_text",
+          "role": "secondary unranked annual roundup",
+          "date": "2026-12-14",
+          "evidence": "Lines 421–431 knight and 438–455 airfryer; roundup explicitly nonranked at 52. October waves, recognizability described by article, not official TikTok national ranking. No audio or video fetched.",
+          "url": "https://t-j.ru/best-memes-2026/"
+        }
+      ],
+      "sourceClassification": "source-backed fictional/subjective prompt, no media claim"
+    },
+    {
+      "id": "constructor:b16-au-023",
+      "beforeDigest": "bd2dcec1c0ddf670842e532ec2d9e6f897036485e4ea38e637be8c7ea2f81695",
+      "afterPromptDigest": "34618c6858503db2ec0fa38ff3fae12d13c5731864aedc962794e646899b6728",
+      "afterPayloadDigest": "80073feb1374d2b19196738f1cb6f50d88fb26feccd6bb49128d19bcd1b6d59d",
+      "game": "auction",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "scoreMean": 8.5,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    },
+    {
+      "id": "constructor:b12-ra-025",
+      "beforeDigest": "58609493b7cb83db9f78e519721d4a1a03d75e9b86c92c73da6077e3b9d13d4c",
+      "afterPromptDigest": "dd2583509114bb011b728eed52528644e60f30d63368122e909785746abef742",
+      "afterPayloadDigest": "253e978bc58f4a01d15f519a660475c55b220aa447b7e2a898a3b2bedb7ce66c",
+      "game": "ranking",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "scoreMean": 8.6,
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "independentEvidence": [],
+      "sourceClassification": "original fictional/subjective prompt, no factual/media claim"
+    }
+  ],
+  "afterActualInventorySHA256": "23ee5f3038db1deed342e400b903a402589946f48d58f8fc3e8539f4f090072f",
+  "exactDiff": {
+    "beforeRows": 6031,
+    "afterRows": 6031,
+    "changed": [
+      "constructor:b03-ne-012",
+      "constructor:b04-da-009",
+      "constructor:b04-sy-009",
+      "constructor:b04-tr-008",
+      "constructor:b06-al-006",
+      "constructor:b07-ne-040",
+      "constructor:b07-wh-006",
+      "constructor:b12-ra-025",
+      "constructor:b16-au-023",
+      "constructor:b16-sp-020",
+      "constructor:b17-fl-038",
+      "constructor:b18-wh-025",
+      "constructor:t15-lie-005",
+      "constructor:t15-phone-002"
+    ],
+    "unchanged": 6017
+  }
+}

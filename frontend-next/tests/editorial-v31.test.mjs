@@ -1,3 +1,4 @@
+import {constructorChangesV37Social} from "../src/games/editorial-topics-v37-social.ts";
 import {restoreV54V55HistoricalRow} from "./editorial-history-v54-v55.mjs";
 import {restoreAuditedHistoricalOverlaps} from "./editorial-overlap-history-v46-v49.mjs";
 import {test} from 'node:test';
@@ -35,7 +36,7 @@ test('36 strictly accepted ordinary replacements: 34 memes and 2 spicy, same pay
 test('19 strictly accepted stable constructor meme cards appear through actual lazy catalog and all selected topics isolate correctly',async()=>{
  const all=(await Promise.all(GAME_IDS.map(g=>topicCatalog.load(g)))).flat(),by=new Map(constructorChangesV31.map(r=>[r.id,r]));
  assert.equal(by.size,19);assert.equal(all.length,3335);assert.equal(all.filter(c=>c.adult).length,1676);validateCatalog(all);assert.equal(new Set(all.map(c=>norm(c.prompt))).size,3335);
- let n=0;for(let c of all){const p=by.get(c.id);if(!p)continue;c=restoreV54V55HistoricalRow(c);n++;assert.ok(c.topics.includes('memes'));assert.equal(c.adult,false);
+ let n=0;for(let c of all){const p=by.get(c.id);if(!p)continue;const later=constructorChangesV37Social.find(r=>r.id===c.id);if(later){assert.deepEqual(c,later.after,c.id+" exact latest V37Social");c=later.before;}c=restoreV54V55HistoricalRow(c);n++;assert.ok(c.topics.includes('memes'));assert.equal(c.adult,false);
  for(const [k,v] of Object.entries(p.after))assert.deepEqual(c[k],v,c.id+' actual');
  const before={...c,...p.before};assert.deepEqual(reviewV31Topics([before]),[c]);assert.deepEqual({...c,...p.before},before);
  if(c.game==='charades')assert.ok(c.prompt.split(/\s+/).length<=3);if(c.game==='alias')assert.equal(new Set(c.forbidden).size,3);if(c.game==='sync')assert.equal(new Set(c.choices).size,3);if(c.game==='spy')assert.equal(new Set(c.roles).size,6);if(c.game==='imposter')assert.equal(new Set(c.pair).size,2);if(c.game==='wrong')assert.ok(c.prompt.endsWith('?')&&c.answer);

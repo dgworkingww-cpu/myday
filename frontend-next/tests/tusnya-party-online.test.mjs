@@ -191,3 +191,12 @@ test("health exposes current strict bank revision",async()=>{
  const health=await m.handler(new Request("https://example.test/tusnya-party?health=1"));
  assert.equal(health.status,200);assert.deepEqual(await health.json(),{ok:true,bankRevision:21});
 });
+test("Who online intentionally differs from local: abstentions and tied plurality award nobody",async()=>{
+ for(const values of [[1,2,0],[-1,-1,-1]]){
+  const m=mock(),{code,rev}=await lobby(m,"who");
+  const started=await m.send(actors[0],"start",{code,rev});assert.equal(started.status,200);
+  for(let i=0;i<3;i++){const reply=await m.send(actors[i],"vote",{code,round:1,choice:values[i]});assert.equal(reply.status,200);}
+  const current=await m.send(actors[0],"state",{code});const result=await m.send(actors[0],"reveal",{code,rev:current.room.rev});
+  assert.equal(result.status,200);assertPrivate(result.room);assert.equal(result.room.result.winner,null);assert.deepEqual(result.room.players.map(p=>p.points),[0,0,0]);
+ }
+});

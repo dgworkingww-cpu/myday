@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "catalog-candidate.json": "9e448fe7fa0a172a9f945ed844396c34509bedcb1ba76fb6b8bf9b7ceaf4ffc3",
+    "catalog-gate.json": "68dee16e5e0ff957481c55147f5cfe46b8ab7f9196bfa50fbd5a144c5ab1f50e",
+    "catalog-accepted.json": "4f977c99807199858a0d3c9bf568f2b672da055060c9d0e40d85bfbb8aa1ff40",
+    "refill-candidate.json": "444e55376a6b652cdf0559c99886e0cda3356821cdd6069e0a760cab3e1af3e5",
+    "refill-gate.json": "4c0f442c4469036c598e52666096ff1618a22e8f770489e534b86867ff0d3504",
+    "refill-accepted.json": "af2f5c82992f81d538aa966e265eb69c023e927811edec02504c61d80f1eb51e"
+  },
+  "counts": {
+    "new": 9,
+    "replacement": 8,
+    "heldOutsideScope": 5
+  },
+  "qualityMapping": "5-field legacy metadata only: nearest integer half-up (mechanicFit+replayDesire)/4, originality/2, emotionalReaction/2, (categoryFit+relevance)/4, naturalness/2; independent protocol10 scores preserved separately.",
+  "rows": [
+    {
+      "id": "constructor:b18-al-022",
+      "kind": "replacement",
+      "before": {
+        "id": "b18-al-022",
+        "game": "alias",
+        "prompt": "Намёк в сообщении",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Переписка",
+          "Флирт",
+          "Подтекст"
+        ]
+      },
+      "after": {
+        "id": "b18-al-022",
+        "game": "alias",
+        "prompt": "Селфи в белье",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Фото",
+          "Телефон",
+          "Трусы"
+        ]
+      },
+      "priorDigest": "25192e2d885a374e1b38822aa5ad29c7d221870269ee926c1dd7eb819e2c35f2",
+      "runtimeDigest": "22a538b1db523886eec56fbaba4a5b665834e660946a24aaffbc759bc568927d",
+      "source": "catalog",
+      "score": 8.5
+    },
+    {
+      "id": "constructor:b16-au-010",
+      "kind": "replacement",
+      "before": {
+        "id": "b16-au-010",
+        "game": "auction",
+        "prompt": "Сколько подарков можно создать из вещей, которые лежат на даче без дела?",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b16-au-010",
+        "game": "auction",
+        "prompt": "Сколько дачных вещей батя выдаст за подарок?",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "68d72b46529a56cddd2b1a3c115d0057f76d52a48328886bf6ce7e1782976f22",
+      "runtimeDigest": "850902e7e6a4a9c31d8ff9b6e97bbd1e2b81f81f6a649e66329727b28aaf901d",
+      "source": "catalog",
+      "score": 8.7
+    },
+    {
+      "id": "constructor:b12-ch-010",
+      "kind": "replacement",
+      "before": {
+        "id": "b12-ch-010",
+        "game": "charades",
+        "prompt": "Папа красит забор",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "after": {
+        "id": "b12-ch-010",
+        "game": "charades",
+        "prompt": "Папа ругает шуруповёрт",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "priorDigest": "9275c86b544f5f9edab98d35373089996958a810f2ea19aa752b5f0f9ae4b8e8",
+      "runtimeDigest": "537432f9b74dba3df28ab7d39a125e62eaca195f51e444f16ed477d4a4b04ab6",
+      "source": "catalog",
+      "score": 8.4
+    },
+    {
+      "id": "constructor:b05-ch-026",
+      "kind": "replacement",
+      "before": {
+        "id": "b05-ch-026",
+        "game": "charades",
+        "prompt": "Пояс верности",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b05-ch-026",
+        "game": "charades",
+        "prompt": "Прячет засос",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "5f4b703ec453ad8233572964ff35409d28b37fc3c4e3307c7c7fb7893c3e845c",
+      "runtimeDigest": "ef10fff368cc34a21b881f7c8f0722fdc3770bad91493ecf21e47f63d5a6c21d",
+      "source": "catalog",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:b15-fl-020",
+      "kind": "replacement",
+      "before": {
+        "id": "b15-fl-020",
+        "game": "flag",
+        "prompt": "Бывшие спокойно договариваются вернуть вещи, не устраивая спектакля.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b15-fl-020",
+        "game": "flag",
+        "prompt": "Бывший предлагает встретиться ночью, чтобы вернуть вещи.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "b0d46538e6662819005c1d121b1b5be6c3ed020f960ba68f810ebc78032b4556",
+      "runtimeDigest": "c456901a5cd0bdc28e6e94e689383d9e2649f860bbb3a3fb3d0638556b22dfa6",
+      "source": "catalog",
+      "score": 8.9
+    },
+    {
+      "id": "constructor:b11-im-031",
+      "kind": "replacement",
+      "before": {
+        "id": "b11-im-031",
+        "game": "imposter",
+        "prompt": "Неприличная шутка",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Каламбур",
+          "Двусмысленность"
+        ]
+      },
+      "after": {
+        "id": "b11-im-031",
+        "game": "imposter",
+        "prompt": "Пошлые шутки",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Пошлый комплимент",
+          "Пошлый анекдот"
+        ]
+      },
+      "priorDigest": "b0741e03f9b74836d64f47a8ea6ae421434c335a68cdca23103fffcaac6b40bc",
+      "runtimeDigest": "4d6952815823d36961d1a79e880e1264fb2076a4ce34e50d206a92b801083762",
+      "source": "catalog",
+      "score": 8.5
+    },
+    {
+      "id": "constructor:b18-ra-033",
+      "kind": "replacement",
+      "before": {
+        "id": "b18-ra-033",
+        "game": "ranking",
+        "prompt": "Насколько дерзкая идея — выпустить парные халаты «Я ничего не обещал» и «Я всё записала»?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b18-ra-033",
+        "game": "ranking",
+        "prompt": "Насколько кринжово называть секс «выездом специалиста»?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "e927212963ae59547edcfd7a7f01b717f60b8586195be23d910a72ad41073724",
+      "runtimeDigest": "5f6d2783fff11800f002ce4e3ce928c2c81bd02eda1e57dbef4c3a5313739851",
+      "source": "catalog",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:b05-wh-022",
+      "kind": "replacement",
+      "before": {
+        "id": "b05-wh-022",
+        "game": "who",
+        "prompt": "Кто из нас в чужом чате случайно закажет такси на адрес свидания вместо сообщения?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b05-wh-022",
+        "game": "who",
+        "prompt": "Кто из нас скинет переписку с крашем самому крашу?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "172a84699041d63cae20baef067af7d5b0ea112815c3d038ade568589d7e7bc3",
+      "runtimeDigest": "f66e19c43ee7afd626e11900a113f34fb49466c547237b6d2d530645fec45e8f",
+      "source": "catalog",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:v37-refill-phone-02",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-phone-02",
+        "game": "phone",
+        "prompt": "Ведущий выходит на сцену в ластах.",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e91c12bce20799b2b03f03acb447f5e4b83d81929b4f935e92cd8c82f03ab630",
+      "source": "refill",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:v37-refill-phone-03",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-phone-03",
+        "game": "phone",
+        "prompt": "Именинник ловит падающий торт коленями.",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ac25dfbca89877455759101ad7ba71dc69b41d4ba48f2e079eff7722ad59d25a",
+      "source": "refill",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:v37-refill-phone-04",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-phone-04",
+        "game": "phone",
+        "prompt": "Парень машет отражению в витрине.",
+        "topics": [
+          "secondhand"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4257883e83ea597aca0042c7fae6f125b6d3bcecc1b5b7524937328b721ebff0",
+      "source": "refill",
+      "score": 8.4
+    },
+    {
+      "id": "constructor:v37-refill-court-05",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-court-05",
+        "game": "court",
+        "prompt": "Подсудимый требует премию за покупку аэрогриля.",
+        "topics": [
+          "memes"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ade885915670c659472481fd5c7b708d95724390f07f6e1c0abb00a612b00be5",
+      "source": "refill",
+      "score": 8.7
+    },
+    {
+      "id": "constructor:v37-refill-court-07",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-court-07",
+        "game": "court",
+        "prompt": "Подсудимый продал другу газяву по цене коктейля в баре.",
+        "topics": [
+          "memes"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "883f7b36965bff4b384ffefb34ec4c20f3ac534d338b8851b0ace4f11ad82ae8",
+      "source": "refill",
+      "score": 9.0
+    },
+    {
+      "id": "constructor:v37-refill-court-08",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-court-08",
+        "game": "court",
+        "prompt": "Подсудимый с аватаркой котёнка-рыцаря охраняет свою пиццу от всей компании.",
+        "topics": [
+          "memes"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b8dbf5dfaecfdc324cd376588e038812369c33bb2ea1435fc98cdb641eeab6f0",
+      "source": "refill",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:v37-refill-flag-09",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-flag-09",
+        "game": "flag",
+        "prompt": "Пишет «срочно», а сам отвечает только на следующий день.",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4f8ef1b7a8bb6d3c18612d290801e3948ff68a24abb8ecfaa320d052fc13607d",
+      "source": "refill",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:v37-refill-flag-11",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-flag-11",
+        "game": "flag",
+        "prompt": "Кидает в общий чат скрин личной переписки, замазав только имя.",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "cd2a177c448d0cfd65d8a80d3edd413c38ee213da98022b95c5bf182b07c4bfd",
+      "source": "refill",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:v37-refill-flag-12",
+      "kind": "new",
+      "after": {
+        "id": "v37-refill-flag-12",
+        "game": "flag",
+        "prompt": "Сам запускает голосование в чате, но голосовать не приходит.",
+        "topics": [
+          "chats"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "eccd7661fdef7d606f20645ffca8927046933333a83a951261f5eaa88302a8ff",
+      "source": "refill",
+      "score": 9.0
+    }
+  ]
+}
