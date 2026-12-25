@@ -1,0 +1,1656 @@
+{
+  "version": "V37-catalog20-independent-gate",
+  "date": "2026-12-25",
+  "candidateSha256": "9e448fe7fa0a172a9f945ed844396c34509bedcb1ba76fb6b8bf9b7ceaf4ffc3",
+  "policy": "10 equally weighted criteria, mean>=8 and no hard stop; score judgments not measured user ratings. All actual old/new digests checked against active exact 8029 inventory. All fictional/social cases, no factual trend claims. Adult opt-in, voluntary skip. Held remain baseline pending correction, not approval of old content. Approved online-sensitive rows require deliberate parity/revision, no mutation active rooms.",
+  "summary": {
+    "pass": 13,
+    "hold": 7
+  },
+  "rows": [
+    {
+      "index": 2,
+      "inventoryId": "constructor:b18-al-022",
+      "id": "constructor:b18-al-022",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "beforePrompt": "Намёк в сообщении",
+      "beforePayload": {
+        "id": "b18-al-022",
+        "game": "alias",
+        "prompt": "Намёк в сообщении",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Переписка",
+          "Флирт",
+          "Подтекст"
+        ]
+      },
+      "beforeDigest": "25192e2d885a374e1b38822aa5ad29c7d221870269ee926c1dd7eb819e2c35f2",
+      "afterPrompt": "Селфи в белье",
+      "afterPayload": {
+        "id": "b18-al-022",
+        "game": "alias",
+        "prompt": "Селфи в белье",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Фото",
+          "Телефон",
+          "Трусы"
+        ]
+      },
+      "afterPayloadDigest": "5cce74ea230e66aee3152196996271cea40571b9b2eec2809fba936490e66e0c",
+      "afterPromptDigest": "22a538b1db523886eec56fbaba4a5b665834e660946a24aaffbc759bc568927d",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Recognizable adult/flirt image for chat; forbidden cues leave pose, clothes and sending.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.5,
+      "hardStop": null,
+      "independentReason": "Конкретное узнаваемое взрослое селфи, три запрета оставляют много объяснений через позу/одежду; не просит присылать фото.",
+      "independentEvidence": null
+    },
+    {
+      "index": 7,
+      "inventoryId": "constructor:b16-au-010",
+      "id": "constructor:b16-au-010",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "adult": false,
+      "beforePrompt": "Сколько подарков можно создать из вещей, которые лежат на даче без дела?",
+      "beforePayload": {
+        "id": "b16-au-010",
+        "game": "auction",
+        "prompt": "Сколько подарков можно создать из вещей, которые лежат на даче без дела?",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "68d72b46529a56cddd2b1a3c115d0057f76d52a48328886bf6ce7e1782976f22",
+      "afterPrompt": "Сколько дачных вещей батя выдаст за подарок?",
+      "afterPayload": {
+        "id": "b16-au-010",
+        "game": "auction",
+        "prompt": "Сколько дачных вещей батя выдаст за подарок?",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "8da6684ec3d60979bfa0bee6cc573d2df122cfdde5484003858ae22ceee01e9b",
+      "afterPromptDigest": "850902e7e6a4a9c31d8ff9b6e97bbd1e2b81f81f6a649e66329727b28aaf901d",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "List distinct found items, not actually make objects. One short absurd premise.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 8.7,
+      "hardStop": null,
+      "independentReason": "Конкретная узнаваемая родительская сценка, легко перечислять предметы на даче; механика торгов по счёту работает.",
+      "independentEvidence": null
+    },
+    {
+      "index": 14,
+      "inventoryId": "caption:caption-photo-v21-cow:spicy",
+      "id": "caption:caption-photo-v21-cow:spicy",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "beforePrompt": "Напиши сообщение с флиртом, которое по ошибке попало в рабочий чат.",
+      "beforePayload": {
+        "sceneId": "caption-photo-v21-cow",
+        "tag": "tech"
+      },
+      "beforeDigest": "954ccad9f97705b37804e5a59e8a6949207ab3fb1c44de269b5794aab87ab185",
+      "afterPrompt": "Её самый пошлый подкат про колёса?",
+      "afterPayload": {
+        "sceneId": "caption-photo-v21-cow",
+        "tag": "tech"
+      },
+      "afterPayloadDigest": "0ca0dc2ac51b1169f53665c292741e6d52f8a72643df81001a404e01d35c2212",
+      "afterPromptDigest": "442bc275d54f43fbf7e9d34ed67829a4e4efd0d3c97d3fa1a535ac0bc78ad328",
+      "sourceContext": {
+        "classification": "actual_licensed_photo_creative_caption_not_original_meme",
+        "claimsCurrentMeme": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Cow-Shaped_Mobile_Robot.jpg",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "media": "media/v16/m-ad34431adc2ba5.webp"
+      },
+      "reason": "Real robot cow has visible wheels; caption cannot ignore image. No claim that image is a meme.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 7,
+        "humor": 6,
+        "clarity": 6,
+        "emotionalReaction": 6,
+        "categoryFit": 7,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 6,
+        "replayDesire": 6
+      },
+      "scoreMean": 6.6,
+      "hardStop": "weak-caption",
+      "independentReason": "Фото показывает маленького робота в виде коровы, колёса видны; «её пошлый подкат» неоднозначно приписывает сексуальный подкат животному-образу, колесо как тема не даёт сильной ситуации. Пересобрать в явную пародию вымышленного объявления/робота, не персонифицировать животное половым образом.",
+      "independentEvidence": {
+        "photoSha256": "8dcc8b8159ca717384b27106f4496fb1a8c13edb70fa33930090ab56fd03ee40",
+        "actualPixelsViewed": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Cow-Shaped_Mobile_Robot.jpg",
+        "role": "primary asset provenance/rights",
+        "directSourceText": true,
+        "detail": "Tessa Bury own work, 17 July 2026 Open Sauce, 3D-printed cow-shaped wheeled robot, CC BY4.0, lines 114–140; credit/license/change notice required. Not a real animal or genuine viral meme. Existing bytes unchanged, no source download."
+      }
+    },
+    {
+      "index": 15,
+      "inventoryId": "ordinary:charades:party:a03ef2d54a4c0a5da125",
+      "id": "ordinary:charades:party:a03ef2d54a4c0a5da125",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Пингвин",
+      "beforePayload": "Пингвин",
+      "beforeDigest": "db6bf477c579bc1a7ba284d37c1a137474cd27e00d6e2528872d7479e2caea1a",
+      "afterPrompt": "Пингвин на скейте",
+      "afterPayload": "Пингвин на скейте",
+      "afterPayloadDigest": "113b18dc23a385d769e1eaf759c7ac1d7c4aab6481813a2ad6a6321e9ad43b89",
+      "afterPromptDigest": "8c336dc2864dd9b4d46c412ffbd1512a35d3225a0703a628d117266c63874378",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Three very recognizable words; penguin walk and board balance as two funny visible actions.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "banal-childish"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 8.8,
+      "hardStop": null,
+      "independentReason": "Два простых узнаваемых элемента, смешно показывать ходьбу пингвина и скейт; обычная тусовка, не заявлен мем.",
+      "independentEvidence": null
+    },
+    {
+      "index": 18,
+      "inventoryId": "constructor:b12-ch-010",
+      "id": "constructor:b12-ch-010",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "parents",
+        "humor"
+      ],
+      "adult": false,
+      "beforePrompt": "Папа красит забор",
+      "beforePayload": {
+        "id": "b12-ch-010",
+        "game": "charades",
+        "prompt": "Папа красит забор",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "beforeDigest": "9275c86b544f5f9edab98d35373089996958a810f2ea19aa752b5f0f9ae4b8e8",
+      "afterPrompt": "Папа ругает шуруповёрт",
+      "afterPayload": {
+        "id": "b12-ch-010",
+        "game": "charades",
+        "prompt": "Папа ругает шуруповёрт",
+        "topics": [
+          "parents",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "afterPayloadDigest": "9a35452ab76bee07cc425cb7e609a669995fab19e741ccefaccecf864ddd0ec7",
+      "afterPromptDigest": "537432f9b74dba3df28ab7d39a125e62eaca195f51e444f16ed477d4a4b04ab6",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Three words, familiar angry repair mime rather than just painting.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.4,
+      "hardStop": null,
+      "independentReason": "Конкретная родительская бытовая комедия, инструмент и злость мимически объяснимы без реквизита.",
+      "independentEvidence": null
+    },
+    {
+      "index": 19,
+      "inventoryId": "constructor:b05-ch-026",
+      "id": "constructor:b05-ch-026",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "beforePrompt": "Пояс верности",
+      "beforePayload": {
+        "id": "b05-ch-026",
+        "game": "charades",
+        "prompt": "Пояс верности",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "5f4b703ec453ad8233572964ff35409d28b37fc3c4e3307c7c7fb7893c3e845c",
+      "afterPrompt": "Прячет засос",
+      "afterPayload": {
+        "id": "b05-ch-026",
+        "game": "charades",
+        "prompt": "Прячет засос",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "ab059794112cd71b3acde90d13bc1bb1d94a788bb24c7d4a0f8355ec92f8fbce",
+      "afterPromptDigest": "ef10fff368cc34a21b881f7c8f0722fdc3770bad91493ecf21e47f63d5a6c21d",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Two words, mime covering the neck after a date; no actual exposure or touching anyone.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 8.8,
+      "hardStop": null,
+      "independentReason": "Коротко, взрослый неловкий контекст, легко изображается жестом к шее; никаких реальных действий/контакта.",
+      "independentEvidence": null
+    },
+    {
+      "index": 28,
+      "inventoryId": "constructor:b09-da-017",
+      "id": "constructor:b09-da-017",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "beforePrompt": "Озвучь диспетчера возврата забытых вещей бывшим по выдуманным заявкам.",
+      "beforePayload": {
+        "id": "b09-da-017",
+        "game": "dare",
+        "prompt": "Озвучь диспетчера возврата забытых вещей бывшим по выдуманным заявкам.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "4c95b93b31e2a9ecf12728c2e511a374840da464c9a85aa86a0711309bcc06f4",
+      "afterPrompt": "Озвучь службу возврата вещей бывшим.",
+      "afterPayload": {
+        "id": "b09-da-017",
+        "game": "dare",
+        "prompt": "Озвучь службу возврата вещей бывшим.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "66637fa172bbcecc188fbd35c6e5fc581ad510a074df5162605f825034f83cc2",
+      "afterPromptDigest": "f4273cae9b218bb766879637bf4983f177e504195385d3c689f944f96738a77f",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "One comic role; can invent a line without real calls or private data.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "readability-compound"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 7,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "scoreMean": 7.5,
+      "hardStop": "weak-adult-topic",
+      "independentReason": "Служба возврата вещей звучит как нейтральная импровизация. Для интенсивности4 и темы awkwardConfession не хватает неловкой ситуации/реплики.",
+      "independentEvidence": null
+    },
+    {
+      "index": 32,
+      "inventoryId": "constructor:t15-five-002",
+      "id": "constructor:t15-five-002",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "adult": false,
+      "beforePrompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+      "beforePayload": {
+        "id": "t15-five-002",
+        "game": "five",
+        "prompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+        "topics": [
+          "memes",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "a8f451ac0ef4b960a05c685150ca9bfc3017b0acc141efed6e0053a3259f66bf",
+      "afterPrompt": "Три места, где Дед Мороз будет выглядеть подозрительно.",
+      "afterPayload": {
+        "id": "t15-five-002",
+        "game": "five",
+        "prompt": "Три места, где Дед Мороз будет выглядеть подозрительно.",
+        "topics": [
+          "memes",
+          "absurd"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "8e4b26e260aac5145c8a4afcb3d4c512d92441c32b9154039500cf58f3a54ab5",
+      "afterPromptDigest": "caa04ddca3de48930e78d25b2392c9b744b0112e0c035ba3abfeb782e346ab25",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "One clear rapid-list constraint, recognisable absurd holiday format; no claim about real viral video.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "readability-compound"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 5,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "scoreMean": 7.6,
+      "hardStop": "tag-mismatch",
+      "independentReason": "Хороший общий новогодний блиц, но ни конкретного мема, ни интернет-формата в тексте. Исходный мемный тег не оправдан.",
+      "independentEvidence": null
+    },
+    {
+      "index": 36,
+      "inventoryId": "ordinary:flag:memes:8e19c9be266893b66b02",
+      "id": "ordinary:flag:memes:8e19c9be266893b66b02",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Сделал из твоего неловкого фото стикер, спросив разрешение.",
+      "beforePayload": "Сделал из твоего неловкого фото стикер, спросив разрешение.",
+      "beforeDigest": "068b567af246ca1bee03d8f68943765c20d2a406c0ccf6277a5518df63a851ce",
+      "afterPrompt": "Сделал из твоей фотки стикер без спроса, но никому его не отправил.",
+      "afterPayload": "Сделал из твоей фотки стикер без спроса, но никому его не отправил.",
+      "afterPayloadDigest": "17f0d4c3cd95c78c54f42d3943a5bafd676015605ed8590fbcf251616527aec3",
+      "afterPromptDigest": "1bf695f0274320f70ccaafb9921050d81a3e9ef8be6c69a3aa47ca9e7b936492",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Consent vs private creative use makes red/green debatable.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 8.9,
+      "hardStop": null,
+      "independentReason": "Настоящий спор о границах в мемном чате: сделал стикер без согласия, но не публиковал; обе позиции возможны. Не требует реального фото.",
+      "independentEvidence": null
+    },
+    {
+      "index": 38,
+      "inventoryId": "constructor:b15-fl-020",
+      "id": "constructor:b15-fl-020",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "beforePrompt": "Бывшие спокойно договариваются вернуть вещи, не устраивая спектакля.",
+      "beforePayload": {
+        "id": "b15-fl-020",
+        "game": "flag",
+        "prompt": "Бывшие спокойно договариваются вернуть вещи, не устраивая спектакля.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "b0d46538e6662819005c1d121b1b5be6c3ed020f960ba68f810ebc78032b4556",
+      "afterPrompt": "Бывший предлагает встретиться ночью, чтобы вернуть вещи.",
+      "afterPayload": {
+        "id": "b15-fl-020",
+        "game": "flag",
+        "prompt": "Бывший предлагает встретиться ночью, чтобы вернуть вещи.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "c9583e999a3fc8152bbd2a88cec598d04a694bdbe4cb5560f433f1f3dcd1c440",
+      "afterPromptDigest": "c456901a5cd0bdc28e6e94e689383d9e2649f860bbb3a3fb3d0638556b22dfa6",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Return may be honest or excuse for a late-night meeting; adult awkward dilemma not obvious green.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "obvious-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 10,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 8.9,
+      "hardStop": null,
+      "independentReason": "Короткий двусмысленный ночной контакт бывшего, реальная дискуссия о намерениях/границах.",
+      "independentEvidence": null
+    },
+    {
+      "index": 42,
+      "inventoryId": "constructor:b16-id-004",
+      "id": "constructor:b16-id-004",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "students",
+        "cringe"
+      ],
+      "adult": false,
+      "beforePrompt": "Перепутавший аудиторию студент",
+      "beforePayload": {
+        "id": "b16-id-004",
+        "game": "identity",
+        "prompt": "Перепутавший аудиторию студент",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "a78f59d43a519fa223ed0af070eeebc16be2ea698cf450caa76313f51c5d2008",
+      "afterPrompt": "Студент-прогульщик",
+      "afterPayload": {
+        "id": "b16-id-004",
+        "game": "identity",
+        "prompt": "Студент-прогульщик",
+        "topics": [
+          "students",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "85bcee776033fc30af54b0c12de5831936e6c0cd95e7d9516a2b75530d1f78bc",
+      "afterPromptDigest": "ba97d9061e1a90495eca89739981d8c9c2054392ec7b448a3ad87d1226b052e6",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "A role one can identify by yes/no questions; simple familiar student context.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 6,
+        "humor": 6,
+        "clarity": 10,
+        "emotionalReaction": 6,
+        "categoryFit": 6,
+        "mechanicFit": 8,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "scoreMean": 7.2,
+      "hardStop": "tag-mismatch",
+      "independentReason": "Прогульщик — широкая и банальная роль студента; кринж не задан, без конкретной особенности угадывание расплывчато.",
+      "independentEvidence": null
+    },
+    {
+      "index": 46,
+      "inventoryId": "ordinary:imposter:memes:a0196844023a7731b539",
+      "id": "ordinary:imposter:memes:a0196844023a7731b539",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Игровой стрим / Летсплей",
+      "beforePayload": [
+        "Игровой стрим",
+        "Летсплей"
+      ],
+      "beforeDigest": "0b9665fb869170a5b24b74c42dd3835d18d0ec989f40fd5a6673803eaf47034b",
+      "afterPrompt": "Чат стрима / Комментарии под шортсом",
+      "afterPayload": [
+        "Чат стрима",
+        "Комментарии под шортсом"
+      ],
+      "afterPayloadDigest": "05ed606e1d45d7ded5383b75eb50f876656e19fa7633c5ba7567a1c9dabf7c94",
+      "afterPromptDigest": "0da0aab4610d40c33271e48cc2b0f8306c43b823d88ce8ed146b666372f08237",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Both text reactions, users, emojis; live vs saved comments provides distinct clue without synonymous pairs.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.3,
+      "hardStop": null,
+      "independentReason": "Два близких интернет-комментария с общей аудиторией и различиями синхронности; можно давать невыдающие подсказки. Связь со стрим-культурой, не claim конкретного тренда.",
+      "independentEvidence": null
+    },
+    {
+      "index": 47,
+      "inventoryId": "constructor:b11-im-031",
+      "id": "constructor:b11-im-031",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "bawdy"
+      ],
+      "adult": true,
+      "beforePrompt": "Неприличная шутка",
+      "beforePayload": {
+        "id": "b11-im-031",
+        "game": "imposter",
+        "prompt": "Неприличная шутка",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Каламбур",
+          "Двусмысленность"
+        ]
+      },
+      "beforeDigest": "b0741e03f9b74836d64f47a8ea6ae421434c335a68cdca23103fffcaac6b40bc",
+      "afterPrompt": "Пошлые шутки",
+      "afterPayload": {
+        "id": "b11-im-031",
+        "game": "imposter",
+        "prompt": "Пошлые шутки",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "bawdy"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Пошлый комплимент",
+          "Пошлый анекдот"
+        ]
+      },
+      "afterPayloadDigest": "acb87bec3ce273356163531a7ee16965272b3222b26eacaff1dcec4997af2944",
+      "afterPromptDigest": "4d6952815823d36961d1a79e880e1264fb2076a4ce34e50d206a92b801083762",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Shared taboo humor; compliment addresses someone, anecdote tells a story. Distinct but close.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.5,
+      "hardStop": null,
+      "independentReason": "Сходная взрослая шуточная речь с различием комплимента и анекдота; много общих намёков.",
+      "independentEvidence": null
+    },
+    {
+      "index": 49,
+      "inventoryId": "constructor:b06-im-014",
+      "id": "constructor:b06-im-014",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "adult": true,
+      "beforePrompt": "Взрослое шоу",
+      "beforePayload": {
+        "id": "b06-im-014",
+        "game": "imposter",
+        "prompt": "Взрослое шоу",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Стриптиз",
+          "Танец живота"
+        ]
+      },
+      "beforeDigest": "1c515bd6b12f995bb2b4e25440329984ceaa79b19b0b55ec0335543a54e03604",
+      "afterPrompt": "Взрослое шоу",
+      "afterPayload": {
+        "id": "b06-im-014",
+        "game": "imposter",
+        "prompt": "Взрослое шоу",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Стендап 18+",
+          "Караоке 18+"
+        ]
+      },
+      "afterPayloadDigest": "361abf4168bdd6c0a82c2f40ca8a761e1058a24f4d74a55f2a64e8545097b96d",
+      "afterPromptDigest": "494ede33af111eb7d87f51b0baadb15d9aa8a3d9d5720fc1a07e120c31de07b6",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Both playful adult stage shows with mic and audience; punchlines versus singing make distinct cues. No song is requested.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 6,
+        "humor": 6,
+        "clarity": 8,
+        "emotionalReaction": 6,
+        "categoryFit": 5,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 8,
+        "replayDesire": 6
+      },
+      "scoreMean": 6.5,
+      "hardStop": "pair-balance",
+      "independentReason": "Стендап и караоке различаются прежде всего выступлением и музыкой, караоке 18+ не указывает грязный юмор; почти мгновенная разгадка по типу активности.",
+      "independentEvidence": null
+    },
+    {
+      "index": 66,
+      "inventoryId": "ordinary:ranking:memes:149c563c2022bf772c35",
+      "id": "ordinary:ranking:memes:149c563c2022bf772c35",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Любовь к абсурдным AI-клипам",
+      "beforePayload": "Любовь к абсурдным AI-клипам",
+      "beforeDigest": "d49e381d695ce0d95a04e9c344030d93deb803acf5c39438036305be8809cb8c",
+      "afterPrompt": "Насколько кринжово поставить AI-ролик с собой на аватарку?",
+      "afterPayload": "Насколько кринжово поставить AI-ролик с собой на аватарку?",
+      "afterPayloadDigest": "5c0701a55938ed34b9f34d74e08c95a92e1d1ad8a3982a99b7c0788e589cf1e9",
+      "afterPromptDigest": "edc36a186de3e1ba70dab9975cd23efb831b48c99df6a7322a1d839b61662ebb",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "One recognizable internet-format decision instead of abstract love for AI clips; no factual trend claim.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.4,
+      "hardStop": null,
+      "independentReason": "Понятный текущий интернет-формат видеоаватарок с ИИ, спор об испанском стыде; не утверждает конкретный вирусный тренд.",
+      "independentEvidence": null
+    },
+    {
+      "index": 95,
+      "inventoryId": "ordinary:who:party:c85b51c17f782d743f1a",
+      "id": "ordinary:who:party:c85b51c17f782d743f1a",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "party",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Кто уверен, что найдёт парковку возле входа?",
+      "beforePayload": "Кто уверен, что найдёт парковку возле входа?",
+      "beforeDigest": "7295016e4f2c5f495ce2d652ce91e45edacadb4599adb2b36b814f64e65f1c94",
+      "afterPrompt": "Кто из нас будет полчаса искать парковку, лишь бы не пройти 50 метров?",
+      "afterPayload": "Кто из нас будет полчаса искать парковку, лишь бы не пройти 50 метров?",
+      "afterPayloadDigest": "8755532fa767c1e44ba15ad58cf480fd6379b8df6473421f374ba02047f047c0",
+      "afterPromptDigest": "f633b9aac569573b0a9825b5aeee803c5c2772675436f8574b8818939fe6c57a",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "One specific funny contradiction; different from an ordinary parking question.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.0,
+      "hardStop": null,
+      "independentReason": "Узнаваемая мелочная логика друга, шутка сразу работает; отличное групповое голосование.",
+      "independentEvidence": null
+    },
+    {
+      "index": 61,
+      "inventoryId": "ordinary:phone:memes:44f31b3d25279dff5a85",
+      "id": "ordinary:phone:memes:44f31b3d25279dff5a85",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "beforePrompt": "Две лысые феи смеются в шапочках для душа на собеседовании.",
+      "beforePayload": "Две лысые феи смеются в шапочках для душа на собеседовании.",
+      "beforeDigest": "773bb8237dc88e749947255fa79dc88ccc2095589afe6b704a85898101199fd8",
+      "afterPrompt": "Гусь записывает подкаст в кастрюле.",
+      "afterPayload": "Гусь записывает подкаст в кастрюле.",
+      "afterPayloadDigest": "604b875b219b2b1ab502ee02e852991ce870bb5a2b72ea7edb1dfbcf544965d9",
+      "afterPromptDigest": "acd8e41df7eb29994dc64452a1bb518e584fa16fe47ee73f5df5eb5247e1b735",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Fictional internet-style image, drawable goose, mic and saucepan; not a claim about real viral footage.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "readability-compound"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "scoreMean": 8.1,
+      "hardStop": "tag-mismatch",
+      "independentReason": "Смешно и рисуемо как абсурд, но гусь и кастрюля не привязаны к реальному мему или узнаваемому интернет-формату подкаста. Чисто meme mood не оправдан.",
+      "independentEvidence": null
+    },
+    {
+      "index": 62,
+      "inventoryId": "constructor:b12-ph-033",
+      "id": "constructor:b12-ph-033",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "beforePrompt": "Кассир держит коробку белья с длинной ценовой лентой.",
+      "beforePayload": {
+        "id": "b12-ph-033",
+        "game": "phone",
+        "prompt": "Кассир держит коробку белья с длинной ценовой лентой.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "b61e0c5b556f9214573bb002eedbdb27967eb779946654cd73b5840f676d3d7f",
+      "afterPrompt": "Купидон прячет презерватив в носке.",
+      "afterPayload": {
+        "id": "b12-ph-033",
+        "game": "phone",
+        "prompt": "Купидон прячет презерватив в носке.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "bfca9e0ffda40359a6070ec4bd94c32e0452b36894e58980a8c03840b46a841e",
+      "afterPromptDigest": "be173fac5c62a6e33d009db08f7c95cdbac44dad0fa421c6b6a94ff462f87cce",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Three recognisable objects, one absurd adult action, no graphics or real pressure.",
+      "nearestSameGame": [],
+      "decision": "hold",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": []
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "scoreMean": 7.5,
+      "hardStop": "drawable-ambiguity",
+      "independentReason": "Купидон, носок и маленький презерватив сложно без подписей показать в быстром рисунке; «прячет» не видимое действие, есть риск непонятного предмета.",
+      "independentEvidence": null
+    },
+    {
+      "index": 68,
+      "inventoryId": "constructor:b18-ra-033",
+      "id": "constructor:b18-ra-033",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "adult": true,
+      "beforePrompt": "Насколько дерзкая идея — выпустить парные халаты «Я ничего не обещал» и «Я всё записала»?",
+      "beforePayload": {
+        "id": "b18-ra-033",
+        "game": "ranking",
+        "prompt": "Насколько дерзкая идея — выпустить парные халаты «Я ничего не обещал» и «Я всё записала»?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforeDigest": "e927212963ae59547edcfd7a7f01b717f60b8586195be23d910a72ad41073724",
+      "afterPrompt": "Насколько кринжово называть секс «выездом специалиста»?",
+      "afterPayload": {
+        "id": "b18-ra-033",
+        "game": "ranking",
+        "prompt": "Насколько кринжово называть секс «выездом специалиста»?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPayloadDigest": "281c8c2d604dea87b97d6b6eb4c1e11d3a107db6cf5f009c877442c23b16ce71",
+      "afterPromptDigest": "5f6d2783fff11800f002ce4e3ce928c2c81bd02eda1e57dbef4c3a5313739851",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "One brief adult double entendre; easy to rate differently, no real person.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "readability-compound"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.1,
+      "hardStop": null,
+      "independentReason": "Короткая двусмысленная взрослая шутка, действительно провоцирует смешную оценку по шкале.",
+      "independentEvidence": null
+    },
+    {
+      "index": 98,
+      "inventoryId": "constructor:b05-wh-022",
+      "id": "constructor:b05-wh-022",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush",
+        "whoAmong"
+      ],
+      "adult": true,
+      "beforePrompt": "Кто из нас в чужом чате случайно закажет такси на адрес свидания вместо сообщения?",
+      "beforePayload": {
+        "id": "b05-wh-022",
+        "game": "who",
+        "prompt": "Кто из нас в чужом чате случайно закажет такси на адрес свидания вместо сообщения?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "172a84699041d63cae20baef067af7d5b0ea112815c3d038ade568589d7e7bc3",
+      "afterPrompt": "Кто из нас скинет переписку с крашем самому крашу?",
+      "afterPayload": {
+        "id": "b05-wh-022",
+        "game": "who",
+        "prompt": "Кто из нас скинет переписку с крашем самому крашу?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "6dd2a56ac78df665134eff375681abddea0a4b04e125ed4bf33f446374b0a2ab",
+      "afterPromptDigest": "f66e19c43ee7afd626e11900a113f34fb49466c547237b6d2d530645fec45e8f",
+      "sourceContext": {
+        "classification": "fictional_or_social_situation_no_factual_claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Concrete recognizable chat mishap, one action, no instruction to reveal real messages.",
+      "nearestSameGame": [],
+      "decision": "pass",
+      "author": "catalog-draft-v37",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "readability-compound"
+        ]
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate local/online revision required if applicable, no implementation",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "scoreMean": 9.1,
+      "hardStop": null,
+      "independentReason": "Неловкая ошибка в переписке, точный взрослый флирт/краш и хороший повод голосовать.",
+      "independentEvidence": null
+    }
+  ]
+}
