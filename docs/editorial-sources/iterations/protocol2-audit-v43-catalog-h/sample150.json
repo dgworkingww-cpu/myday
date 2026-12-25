@@ -1,0 +1,4955 @@
+{
+  "base": "V43 sparse+G23 local candidate, actual catalog47 selectors (not production claim)",
+  "catalog": 47,
+  "inventorySha256": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+  "seed": "catalog-disjoint-2026-12-25-h",
+  "exclusionLedgerSha256": [
+    "0153928044ee486c04fe6df4608adfab8b5fb97d0f5c05b402356848425a7afd",
+    "038b12a30384f57622dfcec80965958b52c42e7cc9cf986faeed29160b46a6a0",
+    "05d87b5867cb3d7e31e9d7b7add52ba9369ff14fbba8e9a6033a4a93d9a4bed6",
+    "0639d5b7544c53404eb2e05021b4118964baa0b6d167156904861ef761f34bb8",
+    "07823dfe13b30d944f01f7dc4854c1633b602b8efc3505854580b2856cd68a42",
+    "07cf9494a8f513b3703234e740ed9b835a7ee5eb689fcee15a4997894c0c1810",
+    "08468a7292fcb18949bca3ef81ab97aff66d83c39e79c62e092dde3b4e9d0c51",
+    "0aba8243e484a0782750ff79f8d24d18cecd660c41774a00f328573bd7f2c128",
+    "0b4cfa7035a634ae83c939a949457fe849e30bf63d7e67d439d5336cadc880ae",
+    "0b759ae69e0fac44f22eb44606a4ee2e751b376605dd639078a8c40ccc621e46",
+    "0bdb3e98918843189cd3a2af467273e6c8ad74b5cdbda072cbcf256ed1840031",
+    "0be348328087b95b5a966505889d244dda16aa525edac7fd4163700ee5484163",
+    "0e813d02bce4547685e48cbf76eeb096ab04d812da8f34529703b502e1ba77de",
+    "102dc19072298aa3b534049e37fdd541042d8da07ce0b448a2c75f2e2b6fb9a6",
+    "10899e9fa6a086ea14f65512a033475e3755c03226d083b00fdff8d194ed4df4",
+    "10a8dd09b021473ae97ef235204e17c6924aa2033006d490fd3b232f2e199370",
+    "1345a11be647bf17315cba595f43535c6962669e9910bc08a37c6af58246637f",
+    "13d301afdf9667ce267b618a26d45d9069ca7cacdf833c44ce6dc018c76f4ecf",
+    "14f3c8705dabc5559d299355b7012c01aaba3b0d2dc8e5b89a4046932e8d84f9",
+    "169905a4182987f7938c2c5449339c28fc42e2a93c41780e88c2e4d7ec0d211d",
+    "16eb4339e025e051b3376b52d5cb9c5a17a68d90cfcefa95e6e9b43b7682cba0",
+    "17b8ce1f4a18839be7be396d6ad8d9b573cf642be48e9b4a7a33a1c8447b36b2",
+    "186564ea7b6e961dbc5bd60d068ef2946f66702115067117d2beecbd28be0ce9",
+    "18b7284fa15206d681d4541160c77a0a025b5196cb26a626a9b2edfdf7c9d7ae",
+    "18d609c48b10d2e7be215ac4138a183a6b5594b7b1a8a03923d01ccf52833f27",
+    "190986b54f977579e5a6ed3c808273a10a313dec1ae21ff1029e65213fe4ee17",
+    "192633eed96b63aeee7cfb20ccd5eb7424a926c50482bbc100be2d2afdca7d64",
+    "19cb9b2523091c2d18b67eae624370976513749e8273236f37625b89b7c08df9",
+    "19d2ed7257744ccc866a0a9f9a86fdea019a564d0df554713e46ab281627cb4b",
+    "19d8860823ca172a8cf38622b0678145f8b2deaf056223199b653922e889b9f3",
+    "1a101569fa4a9331a1874abcbdbbef6a72be77e2ead551c55d421bb609e43574",
+    "1ab938fb1c2485c78212ea54f53dde85092d5e90656863c233315896f93df594",
+    "1ca18e2c0ad0e397cc251dc3fd5fdbbd4877e8148df1bcf4a2fc4496ecb38b12",
+    "1ca7dc21e3f2a013134051f0aa78035ff6e000f4e53a937e4cca70941b2167a8",
+    "1cb781d9c92ed1d1dba2d7ebc6655dda03ec43fa3d63c9eb49a21b1bd1e49b41",
+    "1d008ff24911e122646933ee96d0aab138c622b96f60aac5c751559e9e34bab3",
+    "2170d8d71b6b81e926f74ad12f5fef8a5600ddd75512c8ffecd453fdce738409",
+    "21e54889ea08c49318c22414d83162ff93125ecac6e402c401cdacf4abbac5e4",
+    "22028e3c9f3af4cb0f4bdb40de7a75d5daa46dca2b95640911610c090df0faaa",
+    "233e67ba0cc06ba06650b51da3e1f4152170ef10253b99aee5be8da599b0c22f",
+    "2390b660accb7c9009ea888ab26fe1852ceeb4455c84e4f5e375fe9d26e3f52d",
+    "23ea6da104d0275a4c822e63d791d863e2bd1999edbbd6fcea8414ad95973882",
+    "243437b33f77618d493fdd2c50b754a8b1a2d3468d7d056d22067647a0e51f77",
+    "245db1e7db6706b5d6f21f6ad2f073621139314007aff95623a31df437f8de40",
+    "2511e31099de211ee4d455af4c1c822101a580e121d2796d6c0f92b4452339c6",
+    "253c4445e19839f224caa8d01bcc932f0e6490b09749e28ff4d4b53c5153a1a3",
+    "25c9e08ba779cc6318a08539f2f05aab36a490ec69d8d8cb495bff6c35ee923d",
+    "28cfadf93a82b9daf62a41f998949b43ecddc97993b0062b2b6c51fb5155a156",
+    "291a7225b5bdf5becc708778cbe284dd7fdf05b058a60507531faa9fcc859960",
+    "297e8fabf2a875fa36e237eb0ff4cea89c9ca2d8b38cc7d0b4a00aded4df95bc",
+    "29af55ef4c225c674bda34b2a16577b38fa1534245fd02b0f304562e240a254e",
+    "2b4d44e180bef9d0846a884ff8c7652fe82c463e57f6c2b0f35a213ea6327806",
+    "2f2ad239ee48f4bbb3bd281a7c48ddbacb555b70c6b884b7cc130a5dc2aa38b5",
+    "2f7d0d2f5a388eb896d9970d529f3db7fd963e53a40aa87e8d629930b3fd32cd",
+    "3021b060b56c2739a7366d71356a0ae787ff0c0b2292f0d2c756f66a6932944c",
+    "322e2b7a921eb27e45f417317c811d963ccf7a1b9965dcb0a836771637dd1866",
+    "327273deca9c525acffb88bea62438449a6ab28a3be63b86830fa72e81d88cca",
+    "32bcae4b69ce7b874d60764f5e356ee79ee7bf82fecd35c07b9bae51aac11618",
+    "333615835b65b7a79545823d85a74ccf845f8b42d44ba30e3faaa70885f1cee4",
+    "337988e13cd2f7bd7e35a28629a73294fabac9b1c4cdcec0037ecca2e33fd8ac",
+    "3413443aaae3d778477d4db3e8f4190cad46d56d8817c89174556e941e72be35",
+    "3430ae18edbee5f707fb78a6d4f628023fa818934bdb7b8f9cadd2baa029a6dc",
+    "364ab1ced77c51974be9a7a868f99966d3d541c7986d366df0d8c9bc7b8e90a4",
+    "36f8f50fee5f1983f2774a3e3d33f9b211912a560bb5e959536495da123aa6af",
+    "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "3909d5d8d88fd0848af64f718d61b186fd57419a5fad367a8c4993c1f5008dbe",
+    "398911546ebc06ae629f332c9fd77067a6de9cbacd26c9e674db65818fcced33",
+    "39fbd513396d8dc05ac2b84df78da87545910a96bcf179d076f2c90fb920917a",
+    "3a2b4c6450998e442b3e69fcd0b9fd61cead20ebec52513e8c99aa525fb243f4",
+    "3aaffca6822821f8744b3d9ee636e3aa3c40a67c07bde6c5df576e300d2a3f09",
+    "3ab475b8f86793bdcf41083e0a69e0b04a7625494bf3d7de2c87642890f46ef3",
+    "3c130c7202c9da5306d0500cb1ac2524a6ed4cce0d4d3864ff088fa1d62d3e56",
+    "3d89ec0ad61e218618f1a4c45ce253ed652e51116af79ba2900b59e6b37cd355",
+    "3e71535dc94ac837568afbbed8989333c010358c0e0665363840fde4c3794a91",
+    "3e7496cde8ce7f3acc8fd9a9a69ca550e0f0e58a4d7c564452ba2952f4fcd984",
+    "3f4da5c1669d5cf48ab806136fdcbc0fdbc9902b9743cc58bf82661a84e9b206",
+    "40b9a747776e8ca748cedd42959ed9807c76e76c4782480a6e7183a29e06a2c5",
+    "41ca8ee5869e8f4b2718ef2d0145c7599172b826751176dd115f7dd0471fdf10",
+    "4235996786ac486aaee966b32cf47a065365cd061ef952c070bdd33c0df7e4fe",
+    "43235448beb64d4f0487f7cc744f1503f6b318f3d94c571b90581f1a2bf878d7",
+    "43325ba2ae505583903d71cc3a986aae11de8146c766f8e6e09ccce3301275a5",
+    "444e55376a6b652cdf0559c99886e0cda3356821cdd6069e0a760cab3e1af3e5",
+    "44fc97a6fa2dda08a3bfdb04f0d43891ed91cea1db0a0842beaa59197e76f2e5",
+    "46a55e8cd3ec64c6c51229bf0e569773b948e69d2c25e54a6e231194282db77a",
+    "46c3cb01dab830943fa2304f241f0317ae091ed7853ba21ead323c1cc7b54734",
+    "472507e4e8c5b96c953c2c3e57fd01ebf8d64e69baed470727b94fa6281076f4",
+    "4781f7988532953976f9fb48c13d54ca90286b2e35141b840afc6b0f4ed2652b",
+    "4842684c6e2855490a1ca9ada7732981341ceabc3febe48f298992c8d04769db",
+    "48ec5106665a44edc4f38c812485b9e1b981467d9ddba1b491d9c1f4a410a323",
+    "4b0ca52d85963009c305e38c0b03ba1a9b20915c0e2faba68a8981abd288a3c9",
+    "4bbac1e10ef36355182877e43c117c933b22a99f9932d28f4e607303feeef2d1",
+    "4c0f442c4469036c598e52666096ff1618a22e8f770489e534b86867ff0d3504",
+    "4cc5dd8dc54f676f3970480b21119407d8fc7d7b8a4196fd5b0725ba976eb001",
+    "4eb02d910356740a0b89573bd43155e42bd52127482dde42a9dee84a8cfc1e06",
+    "4f977c99807199858a0d3c9bf568f2b672da055060c9d0e40d85bfbb8aa1ff40",
+    "4fa2ca462d557951bb806a09809331b0bd255adb0041fe0226dea241901ac75c",
+    "4fe8941fb0abaf23664e6d33802247076a65e1c038ea4f69db412f6a610691dd",
+    "5387e79f8c4cb6b4e59ca0d66d20e3b6c1802ae4c4097ab102a6742dde90debd",
+    "5391a51cace8c9647924330a65b775777c4f95cfb03aef06660904ec43f351f7",
+    "53d3a362dab15ef311aaae696cee8e7418bfb42f754299d4e17e313bf55af8ea",
+    "542180ce051a85471a5a5271c324ab226e6f35712947ae2a05cc3a134f3fde7f",
+    "54782a8cbfb1379846e6fa65b6915555f497421c11d616216464610ac25ecb9b",
+    "578f44436c8ac568dc9b456244452b61aefe08ca519350f8b5fb06b00dec7d86",
+    "58c4863f75d147a2b044e2756a4a813104349003f2c30a5e1620d62cabc3376a",
+    "5a0191e4cb19d1fc5ecc889ca3caea3bf25f1c0fe99fd43215cd0f6a8a8acded",
+    "5bf1d03c476dbf5148b4ef8ee914d82353123b2c293f33c7ff433245fcc4dc27",
+    "5c193946fb5051f955cd5d1b97cb7a3bb0601d08f0d33fbb3513947bd9b369f7",
+    "5c47f5efb1526b42a9774908ed84106b6c4ca32e212ddba84603a7a45a42f76b",
+    "5db7c1bbe25fd78a25d3de924f8e004a518298837fa7bad170037dee03e2c899",
+    "5e1cad1c25ae9ed5935442b590ccfded8e336ecf15f0d4a7982d796aff1b3a28",
+    "5e312e7ff59ffdfd6f0b63318aa75420c306301b6f6a6db395467cda581a9f3f",
+    "5e3cae374f473f73acb8cbc039249f44ee3479bc5862bca081299f9a14fb8464",
+    "5f8d706dc0c908563ad82e4f03afb37dc7539f3b74d86426d4f836892be8b23e",
+    "5fc4d14af1baa0aaae7461a650dd195316a14d741e938fbe36cf114af0753217",
+    "60c0121beb64e86a91cacb8f3e6e06388a4ae2d3f58bc99de783cec6c955d761",
+    "61805610e76d9549f758d262162c9a7131cf47429140ff942f32a4bd8d650211",
+    "629cb58ed32eda3c594f68778e02dfbb47703ac484cfc8fbc81de427e17ba3a4",
+    "639e44df06954ce617c932f958a59ee0c0a8d3e8c0c71dfc36dcd65e6eafb26c",
+    "63b066ca7ecd7d7f38cb19ce54a86a472d8aeb5ead9e796f3a1f9463d22d9da6",
+    "643c26b4c9b801d9659918d1a3aac08ba9a7022b1c97eabe51ae5c851344e83c",
+    "64a07a6cf5aac721786b11a1dfc49e826fea8db9e7ea615a9dbc4da74bfaace1",
+    "65386515a26668aa273bf50d0d4dd422410342f59e63eb57c50ec55e64daf59c",
+    "67922877d85f06631e3a630286a143518f7f2e6f50bfa75c8cb9a62e736311c5",
+    "68aec4ec1d7fc83b831b50202dddcaad5bb490a654b926e2a5bcc28430765129",
+    "68cac301264d6f4e3d70cf6a831b3ad393063cbb1546fa45814b1e93f27b987d",
+    "68dee16e5e0ff957481c55147f5cfe46b8ab7f9196bfa50fbd5a144c5ab1f50e",
+    "695ce45146966f066aca1bbfe0f431ef928f2eb542dc7575ae4e98b7d9ab4baa",
+    "697435e2def3c2158fd9a7d2f80555e59005223e8f628a4a5ec31d79345a9b8f",
+    "69a004d91636ddd8326d1d12654e31973b218b9f9c28b6569c7902a0924953b3",
+    "69e010c496a47723fd34d4da2b11a8dcd97288c007082427106c81eba113bb73",
+    "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+    "6ca9267e320428c22e5e6fa06931abd0730e101987881103f07aeebbcb4c27ec",
+    "6d3464fab26fc1d479e46ef7e42108dd961d4c1549d0a49a0c7196b4072a5bd4",
+    "6ea2f6bb49c0020493e0383fce3a08902f8232b473f40d97f6a1b757ebc99491",
+    "6f897151bd27722ebae7f599c63017e869869bbe5a34f0c9a9cee5fb625e0460",
+    "6fbb4944f8900610eb330ed42ea215aa934bf352806adcd7d7860ecc6578ee75",
+    "6feb233b86bf5e3571f45efdb08bafe86754433b573dba380164f982f624192a",
+    "7061025cb6caf04935dbc6d2423baaf3232fb2b07a79af85d2d9b09802be5be8",
+    "70cb99914d08acd4c743bd70d50062aab980410cfe970bd2e66aef354ee194c7",
+    "713fa72134125c62d177591d19b3f711b6a8d03d510f03363134e8b4bc2e2bd7",
+    "7227c3dadf412ddced2474daa20a780cfce889bbbe3704385cff96ecfa6c68d5",
+    "72e5df973031047b3a77009971a2eb88f10c22095706a83719ce020ec1a62860",
+    "761441add93ee8515aa4c6feadd1b4c6c38e53a458be1e0d8aa1e112ddaccedf",
+    "791c714bf9226800483a6d6db103dcd539e8765920fc45bf727432dab5835bc6",
+    "7996eb8a8c18fa4422e7c10c88ac0571b6fa9f5ce60b82f698466a7b731fb774",
+    "79f98caddad4fdcbec6cd2fabb7b04093dacd59653d1c0d2d46638388c713cd4",
+    "7ab04f9be65206112df95640e5ae51cd0ca69f1d1955518670ce741ccfffb5a6",
+    "7ae114c1d89553cee4ece50743182b5ea8582189b1143aed6aa3d468cbece1a9",
+    "7af80a20e1c0b900ce4334d009c97b444f9c97ae236c6136ef138ef0e521bf68",
+    "7b0a3a966f9f77db1c66c43d94322a8b2bfbedb3a8ff7c0d79a7bb315ea2c1a1",
+    "7c230994b624410ac2b81bb0603ecb1370c53e865c2731f0dbd10c7451a31422",
+    "7cf7982a5577ce3928109a9bddb613fc0ef0705f3a5976489046cbd54fde9097",
+    "7d249b518173dc571381977f6f99fc032177b9dddea6b404d1615a847093f97c",
+    "7df64db79f5997df9ca0d2b56fa2085053af9f1a46fd8c29d293ad35387ad6e3",
+    "7dfefa2af42f9d91620c2d9c8749deb56bf645b4c05f04d6febedff15a7798fa",
+    "7e005a8b21150577437d83d069ca57802e3f8abd692cb3734d2917409207ee35",
+    "7e67c9b733a52087c4851ca77d98e7d521308fbc58e3ce5d158646ebdbe809a6",
+    "7e6bdd176a1424823972356c61af5a4ca11f54cae75b87473b2e65a86460807a",
+    "7f07a446ad1be7e719c3becb9da02da4827ef079d4cb253c3685d9e28cd14b40",
+    "80797e6c92c0e6eb06f0d6e9d75a779849f67d60f652cdf976191709fbd377db",
+    "80fa76bdc3ed252a30f13778cd5d92068fc7fee9197a99944d3c3fb7e57fd1c5",
+    "8151cbea4db5e7f50b17c5448720fa48acf3efd17066effe40aa3cef86594a72",
+    "819346fc8b86e91d2922ec40655e3ec9d806fb19ebbcb9129f0bfb7f8f8067b0",
+    "8214d2d615a53ef065a6b6cfcb2c936b0fd743f36057a9b63f656e535d5f9a85",
+    "82ac961f9cc78c1a34206df5b33ef17ce2f81f79138932e536db65762f283cbe",
+    "84792fafe11dcfe1aea98ca955c5244adf6162e28f50df3ece1c5cbdd3e65fcb",
+    "864962194b7a70d4044f944db2de2d76a563825fd6c0253fdda8e79928fcdb8d",
+    "877bd909223306468c9586da3d3b73689e206c9138f432074a3c80d40d5070d8",
+    "87e37762978532e86ebf77b9e2fac1af1666c1d6c753c0bdab26dc114eafe9e1",
+    "88002896fe8092be85acdce8e911aff0cc2a2c3de6bd81673e6eb3c8fbfd583b",
+    "897cf4f0eab6629733955b0c3c802b6f4293ee7d4d09686206e7d0b5484b5cfd",
+    "89db8c7c75fc9bc24eec472193a622811b1c781c6143fe04041aa656e7c1bdc3",
+    "8a2934f09108437a9f04d0415f741dcb1eefb1850a1a4000b4e74fb10749d796",
+    "8b71092db326686046b57e1e0c9eee907b40088c99dea3cfe7dda0405daf3052",
+    "8bcad6359d2d468c055cf5ae2016b04bd5942fd45bdec3707863079fb8f3b89d",
+    "8e7b5455b521cae072868b36b128e67ac928384772c7c4b50d2856b6bf286d57",
+    "8eedfc14c227ad23c5b0d8cdc83886fb6c8bab04b65ba4f44e9757f7e4549dcf",
+    "908d17fd0acc6f069ff277cc52c7f0ceae6c74276051cdca48c8f665f137a889",
+    "91446f0acd245b8fe8ac8d540050f93e71a51f844aa80d6608dc80ada6115c81",
+    "9390570f1a5861435b62bb7304dfe67790df84952f987937db3938f6c8fef8ef",
+    "94d8e0c52ca81904deb70029d6d6e961db887b294d2e817ee5af0660e5481b28",
+    "9667032e0172d2f72ec8f0818929b0a41b75d17f6aec5edfde704615e7b5a170",
+    "966b148afd000b4a924b9d5c5b6824112c57d48d85e5c37c9b815d0b762bb6b4",
+    "968d78b8f498d0ab8d524d149c581b111f43bdd8f7f60e88d6f7964680ab3cd3",
+    "97ab7f399463043a7d1c0a092e7213804f0db42710d04ecb9eee992686ed8470",
+    "986412b1db7d1a2a68b7a0e6e375301f8673b92e60c50e3adb53c0cf1979e208",
+    "9870f95e64842f43d853656e222168725113b18770f7e0ab3ea0404caf41d375",
+    "988c562a9aed434f1dc4e40c5963f552732f9e2d9e545fab60fee5275d7240aa",
+    "98d30f8c506b03512d571d360131347ca8314ab908b17fb499553e694a6f2145",
+    "98d3922f4792634c3607bb74ebe594e22e4b7cd0a42385188aac0f6fa2be80af",
+    "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+    "994f1ffba08a3d62a19f9758d95c8ddda7c7f279261414bd64d17ef71ae2a040",
+    "99d6156152352818a889ae29b27392772a5e69fcf31c727daac8b22e798d6296",
+    "9a0ca3e064baf63737fc7288507f6fe15f500eaff5b47dc42ff7205a1ac75ad5",
+    "9a1b863f69f35e9c034c8e812828b6a4fc8087702ea2e54199f488e1bf30fa25",
+    "9c9ded3c8ff78ae9cb41cfcc4ceea8196b053d1cd0f62c6c484e6974b55a77ee",
+    "9cce2a6f96b5278f6343d7d4fd25d37cee136c69be6b97cf22eea9c511c3d809",
+    "9e448fe7fa0a172a9f945ed844396c34509bedcb1ba76fb6b8bf9b7ceaf4ffc3",
+    "9e82ea9c6339f712c7eb0fc0fc4be9925f87ed0c21c2351c25ac63b5e05582d3",
+    "a07d94b8a43b510bf13a5e6d321e6105f6a98b8b0a4eadaaea4f1bf2fdfc8c0f",
+    "a093dfad38a78742e4c45f1bdabcfa5d01922f986829fc09bd3156682f5eda04",
+    "a20a2aad3e8b2cc4e14c757d7e062b99dd802fc6b13698a273e6891b733ce052",
+    "a6178395dcf043d74ddc73e2fa848ab531621e508391d1b85c0e2eef554e8d92",
+    "a75e4dd6a18fd378afbda769e889b41fc7f1a22554b8064f3f9ed3191b691131",
+    "a99a7c1d4f6e83ec6468b75a0ba1d3ff8d0023c68a01dc466454afd4b35af55a",
+    "aa3326afd6cb5d9cee59422e24c21a2ac6cc14f4368166fe17c102ce0a4f6961",
+    "aabea8b587a10ee0232aee91f8516c80807306f9d4bfb9d2e3156203b78947f3",
+    "aae1eefbc30303c6ff60404f8d5785c439314672c3daa059bf1a053adb27fccb",
+    "abf9ebd95ac60fafde002627ee8a6700135705f673e3e528bb4a18ec87bccdc1",
+    "ae815481bb13a393318ec4ae85e1e0f471cf1452fe0f59412e8913a63fe7b39b",
+    "af2f5c82992f81d538aa966e265eb69c023e927811edec02504c61d80f1eb51e",
+    "af5969013d5f10981e26ac90e270cd8b2b4dbe41e8cb90ff518233572685acc1",
+    "b18350ec6dc63f6ffb34f8926fbc9b88de4dc84d88888922765714c070f54dbc",
+    "b20c1b9e7f4ddbb7af01b313c0c4941a79dde81c1cb6d5c53579daf93b216b21",
+    "b2ab3d3abd6892a862bfacf9dc460d492d36a1781236091497d673d63af46469",
+    "b36b4740b73701c6ab4a3fd321085c333836041e853380175ea27b0ee48243ef",
+    "b4bd4392ebeade0179747ff8cc49284f88ab5cb44686e84f4f2b392f7962ff0a",
+    "b63af2ffae1b8131d43c456eea2c85e3e30e4f1d2ab55efafc7c64b4e94505e6",
+    "b70772383065204e9a958459376820f5953b3b4eea632ba5123c29795c0e1067",
+    "b7a3f55b0f65e958d6fbf9ad4ccccdeff8f1647af5e9e9f36a6e910637946cea",
+    "b842e880c826287261aaf06c24021006a47e06992a610e917017a3ca90157956",
+    "b9c324ca3bc03e5ae71871b0af78844595cda88e2cacb5c63b8529ac6e91d6c3",
+    "b9da66106343f042c9b3512ca015d0b4e4e473dcc235fc5371eb23b82b6bf807",
+    "b9efe3f67f0e48659b046459be03267e85268afa2876fbfa09cc05640e0135e5",
+    "bb28a7dbb3adb933e570cdadd834e65aa6f755c86bae9e19780460e9aa6371db",
+    "bbaccd2df0908380e5f7535a4cc31e5d077895343769c55693a6aa7f33bd21b6",
+    "bbd938a2ec82b41a8b88cadb43f32256daebcbe1dae55e6057d0e6537657bcc7",
+    "bbf9838df5dd7982919a4356274fa2fce2f86deb1df6e5f74c775b4a5f4854e8",
+    "bbfbe53443031cf4908f230a734fb6abe0f933b9b4ea29c87d377140916238e0",
+    "bdd29465ca61058c31eddf4aedc0821fbce8cb25f0b4996c36b27a0c4445abe5",
+    "bf11631a870cfd563ef24542a7de4618a6f1c63fce81296fe02930abb377386c",
+    "bfb0e2c60cf0b6cd720a72f3ad8cda4d3942f2e23a5dab10e61224d35a882a65",
+    "c039992e2cab3493dbbf9b3c43e44cec9c632a5bfba3a34ee3b25114bde89dd9",
+    "c0483ba1c2eb911d05794a7f2b99cc52bfb5c3636506db1bc618519a0bd9863d",
+    "c0952e4abc407d3480f28836efd7090caa02eded2fb19e1b77fed69fedebe2b1",
+    "c20abfb831818bcc69e447298048f3522014e0c959d02ff64d5530aa5fb500cd",
+    "c23ee2127cbc69ec528f597d3ab82a78025c73ab2fc6619a3edd6ed890983251",
+    "c35a2e8afa81c8546b5d7a17b63d9e16f95d0ed09c953af83ea86d109cdc47f8",
+    "c444ff94eb029b8ee39c8f60d3ea96fbc06b1e7071335b28a5ac4c34c3a61347",
+    "c481c5a64eb5ae66c425aadbd9bd2e4942b76a965638136c6fc0c56a39c79d2d",
+    "c4a699cb0e2ccf788843f62b87a90f4d3fddc66edefc2554be724fd7bd8f71a7",
+    "c5df385f01a9ebb759d5042968932b9dff10f1ccb232f0052f0f6b361f563901",
+    "c68d38ee066597f4d7af946e8f701096a8d2b37e00c1de067a60b9ce89041383",
+    "c6b0c47f6dab4e81760bd6e437d51d25ada4b72d882c27ac2f1340e0b4c61eed",
+    "c899b755a7bca07354e25a1c0268a76727a052a6db5273208aec477fb1798f89",
+    "c9ac08846b62033c064ad8623d718a6e6190715e10b4fb4d6bab33def5b170dd",
+    "cbc8378cee8e8000e6b9509b32c6018cc560d0281138a1548af80417254aba89",
+    "cbd744cedaa1a2acabecf656e89ecaff5434c0992ef06f55716a47bc59233c87",
+    "cc20b8adab45987f127ba1511aebc663ddf67608742c472bb83fe9607735fed0",
+    "cc7452b71c937f18dec6ec79fb37cd1ad032ce6cc435e5726b8cb9edf80aa683",
+    "cc8c5d826b98c44e085f96edc19ce8d97af2ea7116b561b121ea3cc3f3c0ff76",
+    "ce00d20123f2a87d7fe3a6f25842cd701852d559597fe3cd0cbe14cd502f5648",
+    "cf267e1fdcdbea57005366d8af4a6b672d84828c6fd54aa4f3c6376e2097e637",
+    "cfdacc4608fe9842a96e0e69f044868a8d32abc20a6258f8bf09722a459e61a0",
+    "d08cec1d2cd2567e3641c6c8d7bce97a017d4bb58acd68bfe40c7b933424f2e1",
+    "d1ba300f981c1e08729e3726f39a89498c7cec4f4707b558cf7b5db2494c76c1",
+    "d20fd229046a2308301e97793b934094b9277ecd99a0d2b19abf78045d056c46",
+    "d2bffa5e5be885041b4c40333026510d69a62d97380a7255a477ef630c28afb6",
+    "d2f18671db1ebe783fb6199f05071134d1362eaa09c072eef29da0a87cd86c99",
+    "d41972b31f5094397cb7463a18f1d8cd23d502839e11d9dcb0449b9263cda76b",
+    "d47dc0c7e56be9a7352990bf4cf2b2113cab821783543b4d0b1c42d60ceb8a59",
+    "d532509cfe8ec305baf641fba213725fb2970720154d6917840fabeae16cf3f2",
+    "d5621467e1834d7f9059e44dec77a54c25f6178228c2cab0197019f8b90c2725",
+    "d70bb8944e49a0d37734a3d9203dbca036f3b79a0f637adec476fb6ae94a644a",
+    "d7b5172962102349769d6d49d9cb88acd82b6894dd30ebdc923bc1a19a15743a",
+    "d81d21ea51efe15fd4d9c583c4abe5287c433c53adb1b3a9556c6dd9b4d58456",
+    "d8cf2cfa994dbc2749bc5c1b9a6e8f311cdc7204327588ddc0b1e101f378bbfe",
+    "d8e70169cc1ce013a30ee9575a7c9271db4be2c763c2d3244bdfe463c4ea329f",
+    "d9c1745fa1e1ba53090281079daa325203dd5c813c0d07b4c5d6c82be556fb7a",
+    "d9f54c85eb183c4d3acb87765bca473f2c02cd224bbee7a79db3cd60101b3f94",
+    "dacc53fe628d2a1b8864cf604042b7542d0183c332f3766b4568fd80f8f6c89b",
+    "db183a00e38dc64b9a09ca11bd022eaf928a74c8855eec6091a15b3069994e48",
+    "de46e3ef1fe74b3e46cf43d411154b0a6b915ad06ee3a32c796bf84b545a52ab",
+    "df25e9a0e6a07fcdf0ba6189ff0f141427bff91ada5edc615f84b94ee860d749",
+    "df3e1649672c479f0618ad1d9d191042d4a05a43eed30f7f907c70021c9f504f",
+    "df766b6283137eb737a7eab4acbafbf0d042102ddf09feb1f01b1964d5d49d7e",
+    "e09a2c8fff7516d71da705418cee6f068761165838bc0e97834551ce135f1fce",
+    "e0b450b97e25a7feace056dd8827fb3a4303946d04e793ae6111abea9b74fbfa",
+    "e160c64d653fe40fac26ce802d2555dd55dfb46d096efa5afd2d35fca7c17208",
+    "e26820bd5e73d503ebdac2d7b36b735e34be4b53c806dbce79bbef47d0ca0a26",
+    "e32ac4eb114b8bf3756158ae9840ccac91e4977f33bd50905501a671310e2760",
+    "e6331ce6ddefcd40af1a8cb9acb38d6de295941bd240e122d1c4a42f5a166bd5",
+    "e881456b1ccf465d1c3df06b9f5bb668aaf560f6ba0d85d6d3e9ddcd2c01b5fb",
+    "eb7400ed1fffb7679704eea6911d9a9602327f67195307414d984130bffcccec",
+    "ebbae50d3305f415df0c9cf5435f41bc0ad40af0616bb3510971bcdf9c513209",
+    "ec00781acb63297a95fcee53c4cce7220ddee7887b8615d855d3314e1e9be9a6",
+    "ef040f2afbd1788c9986eb98b8846dbdcaf8397e245a1790e35d748d87bad404",
+    "f0eb84814eed3364dfabbe1772cb4b3c979ef189f111540cd18a17eea9805b6e",
+    "f29cf707aec52361c7e5fac3df9329f7b36b8e09c1eabff744654c647b7ce7b5",
+    "f31e5be8c2cbb08f6e408bd4ed7402f183f9761c7b360ee3d4108ef3619254ea",
+    "f35581573eaf5313e9bf3bdbf73652cdd358e184a1ba62c1034550b47531d1a0",
+    "f365bd1508e444b4487b532329d254ee65cc6adf121f9a3a6f3e117c8a973184",
+    "f379021e47643bea0755a588e191717366722940352b6d974c5fa17dec0dcffe",
+    "f47c8627e58ce3443299af7aa721deefd96320f8d8035180aa8dfe6858dc4ebe",
+    "f5ac9306fdc60fe78dcf13c4969009aa5ae94402c92dae83f4bac7631012d2eb",
+    "f9757659c90dbc7d307035c3897d8622ce1f6b8f2ae1980d2ead58b79a01e4a0",
+    "f9e2e06592d098963597220e9a1064657d124be2191a4a08919776b8dc75d2e5",
+    "fa91df12b8f5b0520698ef878d9ffe58b55813cf5d3762b2ab37985ccb498028",
+    "fac3d41dba41ecc41a7cbda88351701ee237129f940e97dc66388bc88c5ef14a",
+    "fb014060095994a3e23edaade028ccd421f7a564be75592ae4db5f237c52ee22",
+    "fbf9540cec6012577c473da6285be2a02c810cbcdaa1b3c9955930f0380d44f7",
+    "fe471984c9f55da4a0772d434429c258b2b22f1759a89cc4fefd2e7979de083a",
+    "fe70d010c97b7cdc117723281f89d3b5122a1fe1e9bf358019ff0f2258c29ebe",
+    "fef7e14e3d82ccc16ab1491349d6216f1dd0edc711be6f0a95da4a731cd2a4b9",
+    "fefb15e15fc8bc400e2101726f6fb117e88af703256ce117dcc219df7ea80a37"
+  ],
+  "excludedIDs": 1887,
+  "excludedDigests": 3591,
+  "excludedQuizSlots": 313,
+  "excludedPrompts": 2374,
+  "rows": [
+    {
+      "id": "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "prompt": "Подкат",
+      "payload": {
+        "word": "Подкат",
+        "forbidden": [
+          "знакомство",
+          "фраза",
+          "флирт"
+        ]
+      },
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "3493df9b7c6586a68525022396538a44ed93c5ca63acb5206f7be4b23970739c",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:alias:spicy:b35f9cb2436568130da9",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "prompt": "Стриптиз",
+      "payload": {
+        "word": "Стриптиз",
+        "forbidden": [
+          "танец",
+          "раздеваться",
+          "сцена"
+        ]
+      },
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "667769a543bd2bbe90bb9e48da8b09f244da42e04f7eb70b5746959bd71d06c8",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:alias:party:84adf56a8b6ab82fdf85",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "party",
+      "prompt": "Мастер-класс",
+      "payload": {
+        "word": "Мастер-класс",
+        "forbidden": [
+          "учиться",
+          "показывать",
+          "группа"
+        ]
+      },
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "3eecfd47fdf3cececca0928b35005f8767f28026d0047a153a2121591161350c",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:alias:memes:3bd6fb7eb2bdf409ca91",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "prompt": "Летсплей",
+      "payload": {
+        "word": "Летсплей",
+        "forbidden": [
+          "игра",
+          "видео",
+          "проходить"
+        ]
+      },
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "09af706c1612b332e2dabf376f95e3c13ab9a2b0139400310d297650d15e4d54",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b09-al-024",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "prompt": "Анонимное любовное сообщение",
+      "payload": {
+        "id": "b09-al-024",
+        "game": "alias",
+        "prompt": "Анонимное любовное сообщение",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "секрет",
+          "симпатия",
+          "отправитель"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "9406ab47dc97f7fe104a1b1770eadd0c44119d3bcd4b173073e837ff8381688d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b06-al-013",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "prompt": "Соблазнитель",
+      "payload": {
+        "id": "b06-al-013",
+        "game": "alias",
+        "prompt": "Соблазнитель",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "флирт",
+          "привлечь",
+          "покорить"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "05291b621cf8ba44ad58177d10f2c3c975e73ce79c8d327e4b863a1b50fef539",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b09-al-039",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "prompt": "Эротический журнал",
+      "payload": {
+        "id": "b09-al-039",
+        "game": "alias",
+        "prompt": "Эротический журнал",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "глянец",
+          "взрослый",
+          "фотография"
+        ]
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "e5a53b4fab464081817e8c5fa46f0b4be3c1429aebc7c235a499e5f32995d016",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:auction:spicy:933758ff903c7791b62c",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "prompt": "Фразы, которые нельзя сказать во время поцелуя",
+      "payload": "Фразы, которые нельзя сказать во время поцелуя",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "ce4ea516fe103a4f099a117bf17ac833d297e4ef13a2dc267fa525840be43e0c",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:auction:spicy:9db0d8ebceb5dd2b8140",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "prompt": "Причины отписаться от бывшего",
+      "payload": "Причины отписаться от бывшего",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "574aadf572ccb8ae40eb05f56ae9763ed3452ec076e4728e99c6a0eff1ed7d8a",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:auction:party:123fea843f35bfae2f99",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "party",
+      "prompt": "Отговорки опоздавшего",
+      "payload": "Отговорки опоздавшего",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "bfc64eb97ca13d5639cd3f3425a802f588b7f6e4e8d8903ddf17bda0d0fe9443",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:auction:memes:e942b303e82ffd7e269e",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "prompt": "Что они добавляют в шаурму, раз тебя снова сюда тянет?",
+      "payload": "Что они добавляют в шаурму, раз тебя снова сюда тянет?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "60724248cad2db593cb301787c1a8a1832290c7598dc4d245fb0c44ced78f561",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-au-036",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "prompt": "Сколько офисных вещей можно превратить в реквизит для пародии на неудачное свидание?",
+      "payload": {
+        "id": "b16-au-036",
+        "game": "auction",
+        "prompt": "Сколько офисных вещей можно превратить в реквизит для пародии на неудачное свидание?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "de75081ac0827c36455058fe95449ea6c75bbb7a5f85358b164f9602c2b2d88d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-au-037",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "prompt": "Сколько смешных названий для носков с пошлой надписью, случайно подаренных на ёлке, придумаешь?",
+      "payload": {
+        "id": "b10-au-037",
+        "game": "auction",
+        "prompt": "Сколько смешных названий для носков с пошлой надписью, случайно подаренных на ёлке, придумаешь?",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell",
+        "newYear"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "fad354cbcfaa1657fceea8750ef0efe777b024b5edb672f80078f6fdec239c80",
+      "mechanicalFlags": [
+        "REVIEW_READALOUD_LENGTH"
+      ],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-au-032",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "prompt": "Сколько странных тем можно случайно вставить в любовное голосовое, если рядом громко работает телевизор?",
+      "payload": {
+        "id": "b10-au-032",
+        "game": "auction",
+        "prompt": "Сколько странных тем можно случайно вставить в любовное голосовое, если рядом громко работает телевизор?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "6d6293be012c40895f8f8ce36944062f453d920fdb0bc253b34f00fd3029d8d9",
+      "mechanicalFlags": [
+        "REVIEW_READALOUD_LENGTH"
+      ],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v21-spacetoilet:spicy",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "prompt": "Что написал другу после ночёвки у краша, увидев эту ванную?",
+      "payload": {
+        "sceneId": "caption-photo-v21-spacetoilet",
+        "tag": "tech"
+      },
+      "adult": true,
+      "media": "media/v16/m-68023d3420c638.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Space_toilet,_CNE_2026.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "a86f9d2a0c958be8d3f167bb162877b97d0264d0279f391f2bd1ea5332434929",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v26-robotfoot:party",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "party",
+      "prompt": "Подпиши матч, когда все друзья пришли играть, но никто не хочет бегать.",
+      "payload": {
+        "sceneId": "caption-photo-v26-robotfoot",
+        "tag": "tech"
+      },
+      "adult": false,
+      "media": "media/v16/m-2191da2a159b2a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Children_play_with_remote-controlled_robots_on_a_small_soccer_field.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0",
+      "availability": "active",
+      "promptDigest": "95a0f48d72f925f03b59fa9ed6afa07f415c76271e94ac8eb8d9dde7e37b846a",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v21-shocked:spicy",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "prompt": "Когда после близости услышал самую неожиданную фразу. Подпиши реакцию.",
+      "payload": {
+        "sceneId": "caption-photo-v21-shocked",
+        "tag": "animals"
+      },
+      "adult": true,
+      "media": "media/v16/m-0c8ef462ad72fa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shocked_cat_in_the_HSS.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "b9757a845eba69ac1073a69894f6351bf568f2154317d2624bf9fbcbbb1c7808",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v26-cybertruck:reactions",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "reactions",
+      "prompt": "Как подписать фото после того, как текстуры в игре не прогрузились?",
+      "payload": {
+        "sceneId": "caption-photo-v26-cybertruck",
+        "tag": "tech"
+      },
+      "adult": false,
+      "media": "media/v16/m-a9c02bbc83bfb9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Cybertruck_Wroc%C5%82aw_Poland_(2026-12-19).jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "6ec369b82fa334e5dadc8f28aed9c8eb6fb40dbcc9dd10c448ae9b5dd1c44d62",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v21-shoes:spicy",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "spicy",
+      "prompt": "Напиши неловкий ответ на фразу «размер не важен» после первого свидания.",
+      "payload": {
+        "sceneId": "caption-photo-v21-shoes",
+        "tag": "absurd"
+      },
+      "adult": true,
+      "media": "media/v16/m-30646fe49fa34b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:World%E2%80%99s_largest_pair_of_shoes_of_November_29_2026_Marikina_01.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0",
+      "availability": "active",
+      "promptDigest": "e7533f13e67f5877e66f31592eead5b0a014cd1e4da9f590d08acce2273bf114",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v26-camera:smart",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "smart",
+      "prompt": "Как объяснить покупку этой камеры бухгалтерии?",
+      "payload": {
+        "sceneId": "caption-photo-v26-camera",
+        "tag": "tech"
+      },
+      "adult": false,
+      "media": "media/v16/m-27aa0df312e3d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Scan_the_Wild_Camera_Array.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0",
+      "availability": "active",
+      "promptDigest": "fd1f7da0adee12d8445f6a6d500f2f0c83c4e572f297c4fd6e6a2ff8835dc6da",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "caption:caption-photo-v21-b4-santa:holiday",
+      "scope": "caption",
+      "game": "caption",
+      "mood": "holiday",
+      "prompt": "Почему в этом году вместо оленей появился минивэн? Придумай подпись.",
+      "payload": {
+        "sceneId": "caption-photo-v21-b4-santa",
+        "tag": "holiday"
+      },
+      "adult": false,
+      "media": "media/v16/m-6b872f8283722a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "availability": "active",
+      "promptDigest": "f4f20249b020fd0b2678d6f8ea3d9393dc6c838b8993694c818ae6566b703eb8",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:charades:spicy:f35aa1da5f8fc974c061",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "spicy",
+      "prompt": "Трусы сползли",
+      "payload": "Трусы сползли",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "5b4b5e3658acabd32f515cec7066e322d9a573bf03d64f22c73e2cd0121f7978",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:charades:spicy:4ccb48fdcb896060aeba",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "spicy",
+      "prompt": "Застегнуть чужой лифчик",
+      "payload": "Застегнуть чужой лифчик",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "50930eaeba546894bb6b6c95753a75b8d6fae481093299c184cfd8e1411004ff",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:charades:party:2ffa7ccf5c29b6d4b96a",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "party",
+      "prompt": "Мойщик машин",
+      "payload": "Мойщик машин",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "9a559f8f2b5ad3c5a7727bda11fb3b7573dd76cf520c730859f5de6f531614d5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:charades:memes:6f623d26abcfb4a0a493",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "prompt": "Абсолют синема",
+      "payload": "Абсолют синема",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "44cea2faa383b495d96692d51c666cb8d81c7e1d644784214c58f619e69bf9f5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b09-ch-029",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "prompt": "Подкат с поклоном",
+      "payload": {
+        "id": "b09-ch-029",
+        "game": "charades",
+        "prompt": "Подкат с поклоном",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "ee0faf8229f1b8545cfe61558cda7fda03a7e0879ed6c93ef4097d43af1d9eab",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b04-ch-015",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "prompt": "Кассир секс-шопа",
+      "payload": {
+        "id": "b04-ch-015",
+        "game": "charades",
+        "prompt": "Кассир секс-шопа",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "40c59b826c3e74c64943c426ca5aae9c41df33966492fb556d31ea1a65c92f48",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b04-ch-021",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "prompt": "Подкат в автобусе",
+      "payload": {
+        "id": "b04-ch-021",
+        "game": "charades",
+        "prompt": "Подкат в автобусе",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "bd1854275e9c037e4cec1132acee97b0fae0ac27cb88cb351b534b3b38e87306",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b09-ch-002",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "prompt": "Папа с пультом",
+      "payload": {
+        "id": "b09-ch-002",
+        "game": "charades",
+        "prompt": "Папа с пультом",
+        "topics": [
+          "family",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "family",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "68d2a5375aab0af15868638dcefe7247259598585665a3a37e61281fbba77965",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:court:spicy:2b86d152150fda6ae50c",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "prompt": "Подсудимый открыл дейтинг-приложение прямо на свидании.",
+      "payload": "Подсудимый открыл дейтинг-приложение прямо на свидании.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "239b557f76da3728ca36601dbbed5db4586c26744667af1e25a36dbfd0f16897",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:court:spicy:acad29b5c762af4eab3a",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "spicy",
+      "prompt": "Назвал бывшего «технической поддержкой».",
+      "payload": "Назвал бывшего «технической поддержкой».",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "0dd95811697a1ac06028fb25a8983b8bb825caa4e4efdb07d03e7970f21d5fc1",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:court:party:7635d4de745a53d8a8ac",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "party",
+      "prompt": "Поставил будильник из крика чайки.",
+      "payload": "Поставил будильник из крика чайки.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "68c7ef704985d2aaadc67bd680c3692b166f064c35c4108489683acddf5837f5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:court:memes:53a32cbbe8e4dfa3012d",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "prompt": "Подсудимый выдал фото с чужим котом за доказательство своей минус ауры.",
+      "payload": "Подсудимый выдал фото с чужим котом за доказательство своей минус ауры.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "f005766f8fc600b4f5970432d3416fedd14d843ffb239d7ef735555522691727",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-co-035",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "prompt": "Подсудимый выдал покупку из секс-шопа в прозрачном пакете.",
+      "payload": {
+        "id": "b16-co-035",
+        "game": "court",
+        "prompt": "Подсудимый выдал покупку из секс-шопа в прозрачном пакете.",
+        "topics": [
+          "adult",
+          "noBrakes",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "noBrakes",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "89f61c73aba1eb2efc49c4788b954b2002d46437968ae84858cc7197b72a8891",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b02-co-006",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "prompt": "Подсудимый на семейном ужине перепутал каталог секс-шопа с меню доставки.",
+      "payload": {
+        "id": "b02-co-006",
+        "game": "court",
+        "prompt": "Подсудимый на семейном ужине перепутал каталог секс-шопа с меню доставки.",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "noBrakes",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "doNotTell",
+        "noBrakes",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d3ec34712476a17942cb492251953e1a30ffa1378f0617c0b7fa1c2de5015df6",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b09-co-039",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "prompt": "Подсудимый внёс в объявление ночного клуба двусмысленную надпись про бесплатную проверку матрасов.",
+      "payload": {
+        "id": "b09-co-039",
+        "game": "court",
+        "prompt": "Подсудимый внёс в объявление ночного клуба двусмысленную надпись про бесплатную проверку матрасов.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "ade52256789c374c4df09e6fb79e50c9ccd079030fe557b1281a2d24efcb023d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:dare:spicy:a2528abc77ccdb5c02c2",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "spicy",
+      "prompt": "Изобрази человека, чьи три анкеты знакомств увидели на первом свидании.",
+      "payload": "Изобрази человека, чьи три анкеты знакомств увидели на первом свидании.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "cbc513fa33412b5df082efc40a4272343e1c3ea4ff31d16cb8ed80eeb6519a4f",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:dare:spicy:4234622973e69170430d",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "spicy",
+      "prompt": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+      "payload": "Скажи «я забыл имя» так, будто пытаешься спасти свидание.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8ed31f97125194c4d5160a190510fc1cb6b028b32a836f155718a2cafc875643",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:dare:party:fdb4ca1ff6e0f307d597",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "party",
+      "prompt": "За 10 секунд продай ближайший предмет как запретный чудо-гаджет.",
+      "payload": "За 10 секунд продай ближайший предмет как запретный чудо-гаджет.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "6ac87aa5218e3a2e30aaa3226da005bbb294310f3ee231e20b845820dec93b36",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:dare:memes:47e89ea636699adc4793",
+      "scope": "ordinary",
+      "game": "dare",
+      "mood": "memes",
+      "prompt": "Покажи человека, который случайно отправил стикер начальнику.",
+      "payload": "Покажи человека, который случайно отправил стикер начальнику.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "10b1e46bdc85c895fdc79af902b3328686c0c1ed0cc29aec7eb6341161f1c611",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-da-019",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "prompt": "Придумай театральное заявление от предмета, который забыли у бывшего после расставания.",
+      "payload": {
+        "id": "b18-da-019",
+        "game": "dare",
+        "prompt": "Придумай театральное заявление от предмета, который забыли у бывшего после расставания.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "bd11ed3bec058fbce2d1020ab2e3c4067ddd433466d2763282c374da32b14433",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b07-da-049",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "prompt": "Прорекламируй кровать с максимально пошлым названием, без действий.",
+      "payload": {
+        "id": "b07-da-049",
+        "game": "dare",
+        "prompt": "Прорекламируй кровать с максимально пошлым названием, без действий.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "noBrakes"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "1a866f3cbf2ee5f558198ce9cf4f2255a35d7736619a6de6113ed3edc20b9b79",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-da-031",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "prompt": "Придумай три максимально неловких названия отдела магазина для взрослых.",
+      "payload": {
+        "id": "b18-da-031",
+        "game": "dare",
+        "prompt": "Придумай три максимально неловких названия отдела магазина для взрослых.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "58224bd309bdadd579bd79bbaf4d79779ee29b8603e99fe3973bb88b461a8d1f",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:five:spicy:3cc3a03488f281ea6e85",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "prompt": "Три худших подката в баре",
+      "payload": "Три худших подката в баре",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "a61a21c31b01cf4dc040991c84a1485536596218faf968d3d7be62a6e7457b75",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:five:spicy:bff54e47a9b6a8179134",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "prompt": "Три оправдания следа помады",
+      "payload": "Три оправдания следа помады",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "77b79e684dce3bf671456ddac12f52f3b9059de2e0bb300c0cad79eb90cb7ef2",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:five:party:5e71a6fdc06fffd3210e",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "party",
+      "prompt": "Три названия клуба, в который стыдно зайти.",
+      "payload": "Три названия клуба, в который стыдно зайти.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "d36525cfa939b02306b10b171f0fe86d954d51fb5059ba132de553e61069d7bd",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:five:memes:b5266b957c2657e530aa",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "prompt": "Три способа потерять ауру при знакомстве.",
+      "payload": "Три способа потерять ауру при знакомстве.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "30f3cef3b43ffc17a648920bba7fa69f5e8bcb449909664e5abab57a52993274",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b17-fi-036",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "prompt": "Три причины беситься, когда бывший счастлив без тебя.",
+      "payload": {
+        "id": "b17-fi-036",
+        "game": "five",
+        "prompt": "Три причины беситься, когда бывший счастлив без тебя.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "9ab324a0ab99888e0c76506a0611eb04b6cf1d545a0817d26c6f59a57888c8f0",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b17-fi-038",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "prompt": "Назови три раздражающих вопроса анкеты знакомств.",
+      "payload": {
+        "id": "b17-fi-038",
+        "game": "five",
+        "prompt": "Назови три раздражающих вопроса анкеты знакомств.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "bdc85f4edd671bd06d573373f4bb88c572c8eaad61436d826ecd4a0dfa9a06c7",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b19-fi-037",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "prompt": "Три прозвища человеку, который клеится ко всем после полуночи.",
+      "payload": {
+        "id": "b19-fi-037",
+        "game": "five",
+        "prompt": "Три прозвища человеку, который клеится ко всем после полуночи.",
+        "topics": [
+          "adult",
+          "afterDark",
+          "adultFlirt"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "afterDark",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "f66143af8d2628e2e605ffd2c9de1266e6ef068eb3e4af6d8d7f2e1075155d56",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:flag:spicy:c125f99e8d32eadd73e4",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "spicy",
+      "prompt": "Пароль от телефона — дата старых отношений, объясняет, что просто удобно.",
+      "payload": "Пароль от телефона — дата старых отношений, объясняет, что просто удобно.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "2fd2fe22dc5e4f25d9e61837848f9dc4b38a334676fef59265118c90c0624c99",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:flag:spicy:d927c234d7851ae692b8",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "spicy",
+      "prompt": "На первом свидании честно предупреждает, что ещё не съехал от бывших.",
+      "payload": "На первом свидании честно предупреждает, что ещё не съехал от бывших.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "3291fc99a4d546f4d90ddc17462737c154783c24e6186398f0070a09ed6326b8",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:flag:party:7c1189dd7bea565079d8",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "party",
+      "prompt": "Принёс на тусу дорогой торт и запретил резать до красивого фото.",
+      "payload": "Принёс на тусу дорогой торт и запретил резать до красивого фото.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "a020c5497e85931b304fae85a67bbaad4f695113758e801b9701a1c942830489",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:flag:memes:375b5260f0e6039a13ff",
+      "scope": "ordinary",
+      "game": "flag",
+      "mood": "memes",
+      "prompt": "Поставил твой неловкий кружок себе на звонок.",
+      "payload": "Поставил твой неловкий кружок себе на звонок.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "fc31f4a62a737696456f61fa8a9205236714f50b0438d9c15212d15e4d88ca52",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b04-fl-023",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "prompt": "После ночного флирта отсылает вместо комплимента чек за такси со словом «инвестиции».",
+      "payload": {
+        "id": "b04-fl-023",
+        "game": "flag",
+        "prompt": "После ночного флирта отсылает вместо комплимента чек за такси со словом «инвестиции».",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "519643bf4505e33f717a7177f295f82657b4681c95d407826f84c17ebaefc876",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b04-fl-018",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "prompt": "Оставляет на столе коробку из секс-шопа и шутит, что это семейный бизнес-план.",
+      "payload": {
+        "id": "b04-fl-018",
+        "game": "flag",
+        "prompt": "Оставляет на столе коробку из секс-шопа и шутит, что это семейный бизнес-план.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "e73c1441e5de2e1ce7770ac855054a64c348a09ff450c7fd5e4b6e939740a22f",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b05-fl-034",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "prompt": "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса.",
+      "payload": {
+        "id": "b05-fl-034",
+        "game": "flag",
+        "prompt": "На свидании постоянно спрашивает, хорошо ли он выглядит с другого ракурса.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "08fe0e4a301c7286c265e0ebc0b3515226bf5884a115c2b94010fb42002b22ac",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:identity:spicy:9cad166397f545f40bdc",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "spicy",
+      "prompt": "Сексолог",
+      "payload": [
+        "Сексолог",
+        "Профессия"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "4b16c997a1b57a65d60349916d19b4dfca133c95b0d51b4b648994c44f95a3f8",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:identity:spicy:36bab38740d66a5f886e",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "spicy",
+      "prompt": "Стриптизёр",
+      "payload": [
+        "Стриптизёр",
+        "Профессия"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "613ede6c0f9b11f17c5522e31b123169b33adb5ea122cdd0210a8c3754b78e2e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:identity:party:7d1705873e972ed48952",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "party",
+      "prompt": "Официант на банкете",
+      "payload": [
+        "Официант на банкете",
+        "Профессия"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "3541f707539100bc9f56047b91dc21edff016d0c3946e6fd45b07a642d9598d4",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:identity:memes:ad2cf5f7f89e17d63621",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "memes",
+      "prompt": "Танцующая ёлка из Химок",
+      "payload": [
+        "Танцующая ёлка из Химок",
+        "Мем"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "0913116e944f70802a71b0b68f9c3aeb2b5acef76301c74b49bb4754b216266e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-id-024",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "prompt": "Неудачливый онлайн-романтик",
+      "payload": {
+        "id": "b10-id-024",
+        "game": "identity",
+        "prompt": "Неудачливый онлайн-романтик",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8b8f72b45c85155526d2b7348509a479bb77cc015607bbbe88c344d0d3821855",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b11-id-029",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "prompt": "Курьер интимных товаров",
+      "payload": {
+        "id": "b11-id-029",
+        "game": "identity",
+        "prompt": "Курьер интимных товаров",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "9569f4f73cfb32fae6ee557b1e6bf100dcc4aa00b23838505b5009089ad95663",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-id-025",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "prompt": "Ревнивый муж из мелодрамы",
+      "payload": {
+        "id": "b10-id-025",
+        "game": "identity",
+        "prompt": "Ревнивый муж из мелодрамы",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "6a4adb4f557db6db9833ed4cc3c4f5cb845d320d4e319faa0f272627a534505e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "spicy",
+      "prompt": "Нижнее бельё / Пижама",
+      "payload": [
+        "Нижнее бельё",
+        "Пижама"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d3b03d723c5136a9ab5fe00d75facdbdd6adc2229cb3122a2fbef78f24c0a72f",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:imposter:spicy:5da448dd51001017c1bf",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "spicy",
+      "prompt": "Засос / Синяк",
+      "payload": [
+        "Засос",
+        "Синяк"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "e07561463a339bf6815dc56cc376118b85748ca8ab2a8ef08935082705d894ed",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:imposter:party:42603a300c19f464dd84",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "party",
+      "prompt": "Разделить счёт / Скинуться на такси",
+      "payload": [
+        "Разделить счёт",
+        "Скинуться на такси"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "50df613a5c55037d920669b9c949b62dfe0e10de2c1c020e7637d9b79802c94d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:imposter:memes:26220e8db779a9ccc1ae",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "prompt": "Плаксик / Грустный кот",
+      "payload": [
+        "Плаксик",
+        "Грустный кот"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "d9642a0081fcc41c9f2bdf6b9de059418146d1f3f80f37dea6f4f37da90431b5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-im-030",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "prompt": "Не в тот чат",
+      "payload": {
+        "id": "b16-im-030",
+        "game": "imposter",
+        "prompt": "Не в тот чат",
+        "topics": [
+          "adult",
+          "awkwardConfession",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Интимное фото",
+          "Скрин интимной переписки"
+        ]
+      },
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "adultChats"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "9a9a3386bb223c6d1d9b184f418403b17d782f626ba9b62792d84620ed88abc2",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-im-027",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "prompt": "Внимание на свидании",
+      "payload": {
+        "id": "b16-im-027",
+        "game": "imposter",
+        "prompt": "Внимание на свидании",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "adultFlirt"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Смущённая улыбка",
+          "Долгий взгляд"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultCrush",
+        "adultFlirt"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "de49b771d2e253c306b939ccc1704d35be678e1f1e659e816c19160656de4559",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-im-029",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "prompt": "Ночное заведение для взрослых",
+      "payload": {
+        "id": "b16-im-029",
+        "game": "imposter",
+        "prompt": "Ночное заведение для взрослых",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Лаунж-бар",
+          "Ночной ресторан"
+        ]
+      },
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "979cc689cf100ec700ee73a1f311ff9b9372d543998787f30c055e76b73ac9ec",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:lie:spicy:dc02c30dd521d0c48945",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "prompt": "Два нелепых свидания и одно выдуманное.",
+      "payload": "Два нелепых свидания и одно выдуманное.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "5245ff932579b0e2a6f004d71007e24e18217f57584cb559b5d1319f68b3f70b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:lie:spicy:f5cb02727be3df81d3df",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "prompt": "Два реальных факта о себе, которые стыдно писать в анкете знакомств, и один ложный.",
+      "payload": "Два реальных факта о себе, которые стыдно писать в анкете знакомств, и один ложный.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "f9a0ddb923c12fc938e07ab35278d81aaf1f257207a0b9ecfa0cfabc036715d9",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:lie:party:3c7079c94b2b1a15a43e",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "prompt": "История о том, как я неожиданно кого-то рассмешил.",
+      "payload": "История о том, как я неожиданно кого-то рассмешил.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "94a65423c6e1f926413c49a2f3ef0ad0c495d8d6709a262062e963f0081c27b0",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:lie:memes:96446d5451eb85fd9f51",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "prompt": "Два челленджа, которые ты пробовал, и один придуманный.",
+      "payload": "Два челленджа, которые ты пробовал, и один придуманный.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "69b2c5e88814db3e57fe130a15ce246b29e330f6680b826878dc53d90f86d922",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-li-038",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "prompt": "Два нелепых подарка для свидания, которые помнишь из кино или жизни, и один придуманный.",
+      "payload": {
+        "id": "b18-li-038",
+        "game": "lie",
+        "prompt": "Два нелепых подарка для свидания, которые помнишь из кино или жизни, и один придуманный.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "6e6b9c0d67aae4c4648bc5ad06fe55ccf9dac8e588254c29ae78bd241b52434b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-li-026",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "prompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+      "payload": {
+        "id": "b18-li-026",
+        "game": "lie",
+        "prompt": "Две нелепые вывески с двусмысленным названием и одна выдумка.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "uncensored",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "286e0e62439eaf1b29e81011cf9d8293f2b5af1f11c17cec962ac22fc9533262",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b06-li-015",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+      "payload": {
+        "id": "b06-li-015",
+        "game": "lie",
+        "prompt": "Две привычки влюблённых, которые ты правда считал красными флагами, и одна вымышленная.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "b3f8299dae0784e5a4aefc148543f25aa2f65ed2ba27f2d1321b1b0b0964ddfe",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:never:spicy:4602b9dfe860fb057466",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "prompt": "Говорил родителям, что ночую у друга, хотя был у краша.",
+      "payload": "Говорил родителям, что ночую у друга, хотя был у краша.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8dd5cde667a2c628f6e0e9d7b937f0707dee69c1486ce751491230310b3ca959",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:never:spicy:09ad96b2513beaa4e036",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "prompt": "Удалял гугл-запрос про секс, чтобы не дать браузеру компромат.",
+      "payload": "Удалял гугл-запрос про секс, чтобы не дать браузеру компромат.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "2e6ce8fa8bdc93c29d09b4e5b8972c7409640840efbc1f550f404075155bdbcf",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:never:party:bd4b0be26f57300e992a",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "party",
+      "prompt": "Садился не в то такси и понимал ошибку по разговору.",
+      "payload": "Садился не в то такси и понимал ошибку по разговору.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "110427ce2d7003edf04d577fac7c142b6c8d14b26785f9270401bc5de8d12502",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:never:memes:43dd2583c42d35d09887",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "memes",
+      "prompt": "Отправлял другу его же ролик, не заметив, кто автор.",
+      "payload": "Отправлял другу его же ролик, не заметив, кто автор.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "64bba41ab06c891d086b9d9502c5f44b9e9aedda6020760d9f55539650d4bb3d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:t15-never-009",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+      "payload": {
+        "id": "t15-never-009",
+        "game": "never",
+        "prompt": "Утром открывал чат с бывшими и с ужасом замечал своё ночное сообщение.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "afterDark"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "c23dcd216c6d0f2e6850d3458d6c02d7e9be80de2cb1119492a2d13357fcc9cb",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b03-ne-015",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "prompt": "Ревновал симпатию, а потом выяснялось, что соперник был её родственником.",
+      "payload": {
+        "id": "b03-ne-015",
+        "game": "never",
+        "prompt": "Ревновал симпатию, а потом выяснялось, что соперник был её родственником.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d4d4476c4b4b54f790754976e071754573b0da37d5b109ce9eca1f1e916dd6c6",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b07-ne-038",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "prompt": "Находил в смешанной папке чек из магазина для взрослых и быстро перекладывал его в другое место.",
+      "payload": {
+        "id": "b07-ne-038",
+        "game": "never",
+        "prompt": "Находил в смешанной папке чек из магазина для взрослых и быстро перекладывал его в другое место.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "654ec113e699ca0e1657678ad6fc979a4c17ff2a3ee343f8dfdc28b3b8649ba5",
+      "mechanicalFlags": [
+        "REVIEW_READALOUD_LENGTH"
+      ],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:phone:spicy:1142f5326882f3ff0270",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "prompt": "На свидании человек чихнул и потерял накладные ресницы.",
+      "payload": "На свидании человек чихнул и потерял накладные ресницы.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "00c92d94bfb426d4d79293120f2a86cfb8e8a699ed14ffc8de41e0be028140dd",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:phone:spicy:aa1e5afbeafe14f36f5f",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "spicy",
+      "prompt": "Бабушка приняла пошлый календарь за кулинарный.",
+      "payload": "Бабушка приняла пошлый календарь за кулинарный.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8b6bac4f8d49aa7136e7e8ceacb13f2e118abe08b1f4e9ab0d9ad9283739ecdb",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:phone:party:119fc224ba3ba7b32837",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "party",
+      "prompt": "Повар упаковывает целый арбуз в коробку от пиццы.",
+      "payload": "Повар упаковывает целый арбуз в коробку от пиццы.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "2e80a650e821758950ba586638dd69ce4c6fb34319c2317065a2402e27e05190",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:phone:memes:7ab5cdb3decca7a5c1d6",
+      "scope": "ordinary",
+      "game": "phone",
+      "mood": "memes",
+      "prompt": "Стример получает огромный донат в виде батона.",
+      "payload": "Стример получает огромный донат в виде батона.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "f21db02354fa89566a84df3fdb3475238b7f51df7eef4c19ea3a8c53ec02c9fe",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b17-ph-028",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "prompt": "В сейфе лежат плюшевое сердце и трусы.",
+      "payload": {
+        "id": "b17-ph-028",
+        "game": "phone",
+        "prompt": "В сейфе лежат плюшевое сердце и трусы.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "58400307e6ae0eae8b72c57642f2da8e2a54085ed7777083446169c1c584ee8c",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b12-ph-035",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "prompt": "Манекен носит огромные семейные трусы поверх пальто.",
+      "payload": {
+        "id": "b12-ph-035",
+        "game": "phone",
+        "prompt": "Манекен носит огромные семейные трусы поверх пальто.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "adab27d21868a113db8d772c98bd52ea11b22912bd54121cee8a8980ff620326",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b12-ph-026",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "prompt": "Покупатель прячет коробку белья за огромным батоном.",
+      "payload": {
+        "id": "b12-ph-026",
+        "game": "phone",
+        "prompt": "Покупатель прячет коробку белья за огромным батоном.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "b35c7b6d45775c101749f2c22cf4d6499804ccfe8a2f99cfda0c236538f7a8f1",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:ranking:spicy:535df39b1b5d4bd79b9f",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "prompt": "Насколько стыдно получить игнор после смелого подката?",
+      "payload": "Насколько стыдно получить игнор после смелого подката?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "095eb0123957fc0940219ed9627c7088c58d6b14b52beb7070e042a511776477",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:ranking:spicy:9f048ae82fa81fff185e",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "prompt": "Насколько неловко услышать комплимент при бывших?",
+      "payload": "Насколько неловко услышать комплимент при бывших?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "af5e4794cb15fa495d12cf7a53f9ca9dead39e1375516853bdad7e94c4e12a86",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:ranking:party:764ebf034ca91163cd3c",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "party",
+      "prompt": "Насколько готов петь дуэтом с другом, который заранее назначил тебя подпевкой?",
+      "payload": "Насколько готов петь дуэтом с другом, который заранее назначил тебя подпевкой?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "7ef3de8141d0915be09e0781993b6ede389ac8525ca44af4a8ae6891874267b1",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:ranking:memes:a1d4ea7c6792f76af87d",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "memes",
+      "prompt": "Насколько кринжово, когда мама присылает мем из вашего чата?",
+      "payload": "Насколько кринжово, когда мама присылает мем из вашего чата?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "bb4c4fd60eb452bdb923657e58d6e789ce109ca38c23673f14d232f78e9c8caf",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b02-ra-005",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "prompt": "Насколько кринжово ревновать краша к человеку, у которого в профиле стоит совместное фото с ним?",
+      "payload": {
+        "id": "b02-ra-005",
+        "game": "ranking",
+        "prompt": "Насколько кринжово ревновать краша к человеку, у которого в профиле стоит совместное фото с ним?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "907d9f3eb697967bb3ec18b332e9eb2ef8951827a2d4098fe1bfa2221d479afc",
+      "mechanicalFlags": [
+        "REVIEW_READALOUD_LENGTH"
+      ],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b12-ra-032",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "prompt": "Насколько неловко, если любовное голосовое начинается с дикторского «уважаемый абонент»?",
+      "payload": {
+        "id": "b12-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если любовное голосовое начинается с дикторского «уважаемый абонент»?",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "160a9e35ddcd236aac37396a9759cd957be86ebbf0053bb7a4bf4ea51f7a0589",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-ra-032",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "prompt": "Насколько смешно ревновать после расставания к новому владельцу общего фикуса?",
+      "payload": {
+        "id": "b18-ra-032",
+        "game": "ranking",
+        "prompt": "Насколько смешно ревновать после расставания к новому владельцу общего фикуса?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "58671d3667bf2f92fecc63db21a9e331d9a83c23da43c5beaae527e95ce8acfb",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:spy:spicy:9c6f5af8dec36a6c41f8",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "prompt": "Съёмки любовного реалити",
+      "payload": [
+        "Съёмки любовного реалити",
+        "Режиссёр",
+        "Оператор",
+        "Ведущий",
+        "Гость",
+        "Гримёр",
+        "Звукарь"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "75590580a3a551b76fa1a5fddf1d4c69117b1b119264791b9da07110fd0b7cf4",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:spy:spicy:fc42236e35e6eeed0d48",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "prompt": "Стриптиз-клуб",
+      "payload": [
+        "Стриптиз-клуб",
+        "Бармен",
+        "Охранник",
+        "Ведущий",
+        "Диджей",
+        "Гость",
+        "Администратор"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d6e70cd881fef04663845fb714e0b9e85b5db40ec5a4016441a4832c3ea2c584",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:spy:party:0e7389e1cb928aab738a",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "party",
+      "prompt": "Пункт возврата Wildberries",
+      "payload": [
+        "Пункт возврата Wildberries",
+        "Покупатель",
+        "Оператор выдачи",
+        "Курьер",
+        "Клиент с возвратом",
+        "Менеджер",
+        "Кладовщик"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "677ea5ee01657986a4acaa6215200d7e312d24c3a8e332ba6b2099540701fe0a",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:spy:memes:160dd679ee6c400b6fbc",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "prompt": "Студия съёмок вертикальных роликов",
+      "payload": [
+        "Студия съёмок вертикальных роликов",
+        "Оператор",
+        "Монтажёр",
+        "Человек перед камерой",
+        "Светотехник",
+        "Автор сценария",
+        "Стажёр"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "e27ab5fc1e1f2a984c31b0792c3033874bfa45cef42d90d074b3aff495085bc4",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b06-sp-015",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "prompt": "Площадка съёмок шоу о ревности",
+      "payload": {
+        "id": "b06-sp-015",
+        "game": "spy",
+        "prompt": "Площадка съёмок шоу о ревности",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "roles": [
+          "Ведущий",
+          "Эксперт",
+          "Участник",
+          "Зритель",
+          "Режиссёр",
+          "Оператор"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "0cf266a170e023c71c7676190293a77e55b3ed794926dd4574c063ce0cbbf805",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b16-sp-032",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "prompt": "Кабинет юриста по разводу из-за ревности",
+      "payload": {
+        "id": "b16-sp-032",
+        "game": "spy",
+        "prompt": "Кабинет юриста по разводу из-за ревности",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "roles": [
+          "Юрист",
+          "Клиент",
+          "Нотариус",
+          "Секретарь",
+          "Помощник",
+          "Переводчик"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "09dc87bd7d3f29757d44e389eb15a69ba9b2c36bb5788b388b475dee18d80f42",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-sp-033",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "prompt": "Праздничная витрина бельевого магазина для взрослых",
+      "payload": {
+        "id": "b10-sp-033",
+        "game": "spy",
+        "prompt": "Праздничная витрина бельевого магазина для взрослых",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Мерчендайзер",
+          "Кассир",
+          "Покупатель",
+          "Консультант",
+          "Декоратор",
+          "Курьер"
+        ]
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "newYear"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "fa03c37ecf4e01b4912e7045fe462c52199733a8b3303aabbd7a7426e489d28e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:spicy:bc2507f04bb34efdb171",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "prompt": "Твой самый смелый флирт случайно появился на экране телевизора.",
+      "payload": "Твой самый смелый флирт случайно появился на экране телевизора.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "a06e8cf017ec9b16c37696d7040107b12b05083413377b29e757f87a1da39638",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:spicy:4e19f7298096272fda34",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "prompt": "В отеле встретил своего бывшего, а администратор выдал вам одинаковые ключи.",
+      "payload": "В отеле встретил своего бывшего, а администратор выдал вам одинаковые ключи.",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "c4c61527acbb2d056bf31459de822ac7d4f9fb9341d96ed167e3f7969d211cc7",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:party:88a5516d87eeac881615",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "party",
+      "prompt": "В общий чат пришло фото вашей кухни, но никто из компании его не делал.",
+      "payload": "В общий чат пришло фото вашей кухни, но никто из компании его не делал.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "429856ce15b05b941cd57d7b44628dbf90a55e8e8164cfe7ec781e29e4b066de",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:story:memes:bc9c6b58ed8d4a59492b",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "memes",
+      "prompt": "Пчёлы пришли выяснить, кто их уважает.",
+      "payload": "Пчёлы пришли выяснить, кто их уважает.",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "0d333f0f8c8ac091d661726e5bddce9bc67799030f66dc9af866034af2f30a6b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b12-st-028",
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "prompt": "На витрину бельевого магазина попала реклама парикмахерской. Как продавцы объяснили новые правила?",
+      "payload": {
+        "id": "b12-st-028",
+        "game": "story",
+        "prompt": "На витрину бельевого магазина попала реклама парикмахерской. Как продавцы объяснили новые правила?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "uncensored",
+        "noBrakes"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d4cf87080f2e50e47ed9414b62ee56bc912197309b963269bc446bf1e934d3f9",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b02-st-005",
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "prompt": "Курьер по ошибке передал записку с пошлым подкатом начальству тайной симпатии. Что сделал её автор?",
+      "payload": {
+        "id": "b02-st-005",
+        "game": "story",
+        "prompt": "Курьер по ошибке передал записку с пошлым подкатом начальству тайной симпатии. Что сделал её автор?",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "97f80e20cc56bc3b0f60200fe930028b786cd86b9c315a0b0b44d914d514239a",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b18-st-038",
+      "scope": "constructor",
+      "game": "story",
+      "mood": null,
+      "prompt": "На свидании человек дарит свечу зажигания.",
+      "payload": {
+        "id": "b18-st-038",
+        "game": "story",
+        "prompt": "На свидании человек дарит свечу зажигания.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "5afaa72d1a992282cf6aec1fbbd62028a95e0c37c088acd7641dec903a0b30c5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Нейрозвери:1:e0601a48004247eabfe9",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Нейрозвери",
+      "tier": 1,
+      "mood": "memes",
+      "prompt": "Как звали кошку, которую пытались опознать в болоте?",
+      "payload": {
+        "choices": [
+          "Муся",
+          "Маруся",
+          "Соня",
+          "Мурка"
+        ],
+        "correct": 0,
+        "explanation": "Муся. Поиск домашнего питомца в абсурдных ситуациях."
+      },
+      "adult": false,
+      "media": null,
+      "source": "https://www.mlg.ru/ratings/research/15270/",
+      "license": null,
+      "availability": "active",
+      "promptDigest": "8cf1a932404f61c602b8c6961c5eb6372129665295c0124295ae365a9d4be4cc",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Движение и оптика:1:2afe88e08a6ee659d957",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Движение и оптика",
+      "tier": 1,
+      "mood": "smart",
+      "prompt": "Какой стиль плавания сняли под водой?",
+      "payload": {
+        "choices": [
+          "Баттерфляй",
+          "Вольный стиль на груди",
+          "На спине",
+          "Брасс"
+        ],
+        "correct": 2,
+        "explanation": "В исходном ролике показан backstroke, плавание на спине."
+      },
+      "adult": false,
+      "media": "media/v16/m-1d9d8c52120e83.mp4",
+      "source": "https://commons.wikimedia.org/wiki/File:Backstroke_Underwater.webm",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "96cd39b1f080b68be609c6f584211db1f476fb7dc428ab2a35848dcc7a95b654",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Мемный быт:2:e4bfa00d4fdeb9944825",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Мемный быт",
+      "tier": 2,
+      "mood": "memes",
+      "prompt": "Как называли воображаемую машину, собирающую тополиный пух?",
+      "payload": {
+        "choices": [
+          "Пухосос",
+          "Снегосос",
+          "Грязесос",
+          "Пылевоз"
+        ],
+        "correct": 0,
+        "explanation": "Пухосос. Мифическая городская техника для тополиного пуха."
+      },
+      "adult": false,
+      "media": null,
+      "source": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+      "license": null,
+      "availability": "active",
+      "promptDigest": "45b16ca0d3a81cd6cf3c7b0136cab90fa45797240001481e878134efff27f7d7",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Архитектор не выспался:2:a8e8fe5b9965e5532f1e",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Архитектор не выспался",
+      "tier": 2,
+      "mood": "party",
+      "prompt": "Что внутри этого гигантского музыкального инструмента во Флориде?",
+      "payload": {
+        "choices": [
+          "Отель",
+          "Консерватория",
+          "Завод струн",
+          "Студия звукозаписи"
+        ],
+        "correct": 0,
+        "explanation": "Это одна из башен комплекса Seminole Hard Rock Hotel, построенная как гитара."
+      },
+      "adult": false,
+      "media": "media/v16/m-6ec0892d200ee4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Casino_Hotel_Fort_Lauderdale_Florida,_June_2021.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0",
+      "availability": "active",
+      "promptDigest": "95e89f8fe988e67fa643230a2df1fd1411507af7e36e47abf09b3685f56ac619",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Интернет-вселенные:3:e61bceb6ac93e17b19f8",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Интернет-вселенные",
+      "tier": 3,
+      "mood": "memes",
+      "prompt": "Из какого мультфильма мемная самопрезентация гения?",
+      "payload": {
+        "choices": [
+          "Смешарики. Пин-код",
+          "Барбоскины",
+          "Гравити Фолз",
+          "Фиксики против кработов"
+        ],
+        "correct": 3,
+        "explanation": "Фиксики против кработов. Ироническая реакция на сомнительное изобретение."
+      },
+      "adult": false,
+      "media": null,
+      "source": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "license": null,
+      "availability": "active",
+      "promptDigest": "70ed1ece0f0bf0e4a646588f7a2502df092731b2f10dcf5496e3347eda6d9d32",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Нереальные места, реальные фото:3:88a6042791c44720438f",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Нереальные места, реальные фото",
+      "tier": 3,
+      "mood": "party",
+      "prompt": "Что спрятано внутри этого огромного зеркального шара в Париже?",
+      "payload": {
+        "choices": [
+          "Фитнес-клуб",
+          "Автосалон",
+          "Кинотеатр",
+          "Аквариум"
+        ],
+        "correct": 2,
+        "explanation": "La Géode — кинотеатр в парке Ла-Виллет; сфера покрыта зеркальными треугольниками. Фото 2026."
+      },
+      "adult": false,
+      "media": "media/v16/m-a3db774e23c9b5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Reflections_of_global_unity_-_La_G%C3%A9ode_at_Parc_de_la_Villette_03.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "96de9f758bdeb7d7fd4a4f084ca681fda4655891154e180871c24132eaf645c3",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Интернет-вселенные:4:eeef88a52fdb214a0d91",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Интернет-вселенные",
+      "tier": 4,
+      "mood": "memes",
+      "prompt": "Из какого мультсериала реплика о включении всех систем?",
+      "payload": {
+        "choices": [
+          "Супер Крылья",
+          "Щенячий патруль",
+          "Фиксики",
+          "Робокар Поли"
+        ],
+        "correct": 0,
+        "explanation": "Супер Крылья. Грандиозный старт мелкой бытовой задачи."
+      },
+      "adult": false,
+      "media": null,
+      "source": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+      "license": null,
+      "availability": "active",
+      "promptDigest": "8eb9d496b332e4a184b3b17f026681ff09829bab0eb05d2431171f585374788a",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "svoyak:47:Улица, ты серьёзно?:5:b4c74fd817e5b1dd3ee5",
+      "scope": "quiz",
+      "game": "svoyak",
+      "catalog": 47,
+      "theme": "Улица, ты серьёзно?",
+      "tier": 5,
+      "mood": "party",
+      "prompt": "Эти огромные круги в Гватемале — не декорации для фильмов. Что это?",
+      "payload": {
+        "choices": [
+          "Паруса лодок",
+          "Крыши павильонов",
+          "Солнечные часы",
+          "Воздушные змеи"
+        ],
+        "correct": 3,
+        "explanation": "На фестивале Сумпанго действительно собирают гигантских воздушных змеев. Фото 1 ноября 2026."
+      },
+      "adult": false,
+      "media": "media/v16/m-dc18d25c3d3dd3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Giant_Kite_and_Crowd_at_the_Sumpango_kite_festival.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "availability": "active",
+      "promptDigest": "abe5a431598c6eeea89bcbbdf26bd6ad093eda1586b786e852cbc3805b6b362d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:sync:spicy:5d291f023e6029314a93",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "spicy",
+      "prompt": "Случайно оставил след помады перед встречей с мамой. Отмазка?",
+      "payload": {
+        "prompt": "Случайно оставил след помады перед встречей с мамой. Отмазка?",
+        "choices": [
+          "Аллергия",
+          "Розовая мороженка",
+          "Никаких объяснений"
+        ]
+      },
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8a519844ec90c61e1faecd83fc5f32efe43d0221de780b0fb655fbda23fb2f11",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:sync:spicy:7f8fe9b698c7d71a5b88",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "spicy",
+      "prompt": "Какой звук убивает романтику?",
+      "payload": {
+        "prompt": "Какой звук убивает романтику?",
+        "choices": [
+          "Пук",
+          "Будильник",
+          "Голос мамы из колонки"
+        ]
+      },
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "8b57678bd625d6c2977251119d8b5576ec6f4ffb133c1b9cdc06204ef04eef7b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:sync:party:03c9d1608cabdd057d5b",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "party",
+      "prompt": "В гостинице только два халата на пятерых.",
+      "payload": {
+        "prompt": "В гостинице только два халата на пятерых.",
+        "choices": [
+          "Устроить аукцион",
+          "Сделать очередь",
+          "Ходить в полотенцах"
+        ]
+      },
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "09784790aaa91b5f483c2983a5273f47385850a1d004bbfe5decf0d1e6185a1f",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:sync:memes:4b82c68d20b35dfb08cd",
+      "scope": "ordinary",
+      "game": "sync",
+      "mood": "memes",
+      "prompt": "Какое видео отправляем после победы в игре?",
+      "payload": {
+        "prompt": "Какое видео отправляем после победы в игре?",
+        "choices": [
+          "Победный танец",
+          "Серьёзное интервью",
+          "Пафосный выход"
+        ]
+      },
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "05c7bdc65631c035bb2747ccd8733d6e9082fda355a3d7415db0394b20d57bf2",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b04-sy-020",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "prompt": "Как двусмысленнее назвать сервис по ремонту кроватей?",
+      "payload": {
+        "id": "b04-sy-020",
+        "game": "sync",
+        "prompt": "Как двусмысленнее назвать сервис по ремонту кроватей?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Без скрипа",
+          "Крепкая ночь",
+          "Горячая сборка"
+        ]
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "fd3d9c3ed9bb292b85b38eb67e904607cd154e670fafed015a3050d0e5d708dd",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-sy-022",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "prompt": "Какой скриншот случайно выдаст роман героя на стороне?",
+      "payload": {
+        "id": "b10-sy-022",
+        "game": "sync",
+        "prompt": "Какой скриншот случайно выдаст роман героя на стороне?",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Два сердечка с именами",
+          "Ночной заказ цветов",
+          "Чужой номер отеля"
+        ]
+      },
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "7020b712d0b594110bb7a4f96e48c10de46491ebbc6684be250b333f93325611",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b03-sy-024",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "prompt": "Какой магазин мог бы случайно называться как сомнительное ночное заведение?",
+      "payload": {
+        "id": "b03-sy-024",
+        "game": "sync",
+        "prompt": "Какой магазин мог бы случайно называться как сомнительное ночное заведение?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Пять сантиметров",
+          "Включи погромче",
+          "Пункт выдачи страсти"
+        ]
+      },
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "ead507984e2b685bcf3ddf59728def0256dbb425fdb2fa0d3cc5fd8096908b49",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:truth:spicy:acf8fae1a785253e20b2",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "spicy",
+      "prompt": "Самый кринжовый поцелуй: что пошло не так?",
+      "payload": "Самый кринжовый поцелуй: что пошло не так?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "49b128c177656be2a03c9ca8a03ac422f30fe4668d499602a86ffc9d80b12840",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:truth:spicy:1e2a0df0dc79695416f6",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "spicy",
+      "prompt": "Что на свидании убило твоё желание быстрее, чем плохой секс?",
+      "payload": "Что на свидании убило твоё желание быстрее, чем плохой секс?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "fd6563fd9e6cf945eedcc6a76914b51618d86e613a7e3a6c40eb1fb542a8ced2",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:truth:party:e567a12dd27efd9d3a38",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "party",
+      "prompt": "Бывало, что ты пришёл не туда и не сразу понял?",
+      "payload": "Бывало, что ты пришёл не туда и не сразу понял?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "ded3af2b7fa0d051f689698753fc0dff6d1c2fab871f25e720bbc9da85b56736",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:truth:memes:5bd2dbc6e886fff1b47d",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "prompt": "Какую фразу из шоу ты теперь говоришь с интонацией ведущего?",
+      "payload": "Какую фразу из шоу ты теперь говоришь с интонацией ведущего?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "db890efeaa97dfcbf03b7dd2c2844d76ce2d4e62180cc8e7f100c0bcee5d1422",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:t15-truth-012",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "prompt": "Какой самый пошлый подкат на свидании ты слышал и почему он вообще не сработал?",
+      "payload": {
+        "id": "t15-truth-012",
+        "game": "truth",
+        "prompt": "Какой самый пошлый подкат на свидании ты слышал и почему он вообще не сработал?",
+        "topics": [
+          "adult",
+          "badDate",
+          "dirtyHumor"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "badDate",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "eb099307161b9a1e9fd3873d84776b77ff997f9b165354a97b6842a654bb3575",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b07-tr-039",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "prompt": "Какую нелепую вещь бывший мог бы забрать в наказание за неудачный расставательный тост?",
+      "payload": {
+        "id": "b07-tr-039",
+        "game": "truth",
+        "prompt": "Какую нелепую вещь бывший мог бы забрать в наказание за неудачный расставательный тост?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "adultJealousy"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "adultJealousy"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "2bd7faa3cd6ad7fecdeb4ac479ab35dac3c6d74f7db611a6be2b1fe2b473eea9",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b15-tr-034",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "prompt": "Какой поступок человека, который тебе нравился, окончательно снял с тебя розовые очки?",
+      "payload": {
+        "id": "b15-tr-034",
+        "game": "truth",
+        "prompt": "Какой поступок человека, который тебе нравился, окончательно снял с тебя розовые очки?",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "aa6c9a754dbe9a9bdb7da40f3a094427c4a6bd9b67fb48df276c9c80137195a5",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:who:spicy:227ffa953cc056884922",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "spicy",
+      "prompt": "Кто в сексе случайно скажет имя бывших и сделает вид, что так и надо?",
+      "payload": "Кто в сексе случайно скажет имя бывших и сделает вид, что так и надо?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "cab379b5e1fc792d522cbd1ee08c23ee4a706fa8814f53145a934b743d3ec495",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:who:spicy:18fc120c7d432e901480",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "spicy",
+      "prompt": "Кому страшнее всего подключать телефон к телеку после тусовки?",
+      "payload": "Кому страшнее всего подключать телефон к телеку после тусовки?",
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "3aa8c9ff727657bba4c5ec37a7dc8c9f0e44df00d1ffad6753b08d68bfc14d7b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:who:party:a9df440fe581780d314a",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "party",
+      "prompt": "Кто подарит другу то, о чём тот говорил полгода назад?",
+      "payload": "Кто подарит другу то, о чём тот говорил полгода назад?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "1b5116bebae6cc032ddb3fd8b8d5a6d28f22b0414e7e79e68807f8298bf04a84",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:who:memes:d401390c50cd4e747424",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "memes",
+      "prompt": "Кто снимет «absolute cinema» про самый позорный момент чужой тусовки?",
+      "payload": "Кто снимет «absolute cinema» про самый позорный момент чужой тусовки?",
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "c68016406b682565b525cb4b8042dc7dc28143e589ba77e57ebf73974b584f6e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b15-wh-041",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "prompt": "Кто из нас озвучит самую подозрительную, но невинную вывеску ночного клуба «Семейный уют»?",
+      "payload": {
+        "id": "b15-wh-041",
+        "game": "who",
+        "prompt": "Кто из нас озвучит самую подозрительную, но невинную вывеску ночного клуба «Семейный уют»?",
+        "topics": [
+          "adult",
+          "midnight",
+          "uncensored",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "midnight",
+        "uncensored",
+        "whoAmong"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "a995b5ca0268694d0d4c0b7c253ef36303f410066c09f907aa863ff51be77f7d",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b15-wh-031",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "prompt": "Кто на свидании купит бельё и забудет снять ценник?",
+      "payload": {
+        "id": "b15-wh-031",
+        "game": "who",
+        "prompt": "Кто на свидании купит бельё и забудет снять ценник?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets",
+          "whoAmong"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets",
+        "whoAmong"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "911573955814baf260e0657581eb732de31701b24bdfdbc138a8f4fb3f3df056",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b19-wh-026",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "prompt": "Кто случайно мог бы подписать секретный романтический подарок номером подъезда?",
+      "payload": {
+        "id": "b19-wh-026",
+        "game": "who",
+        "prompt": "Кто случайно мог бы подписать секретный романтический подарок номером подъезда?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "topics": [
+        "adult",
+        "intimateSecrets",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "d801ff58800c2e7f6af3acd07a0e56138e3357ea67d927db8b27f583bd16fd19",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b19-wh-001",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "prompt": "Кто распечатает список дел и вычеркнет первый пункт «распечатать список»?",
+      "payload": {
+        "id": "b19-wh-001",
+        "game": "who",
+        "prompt": "Кто распечатает список дел и вычеркнет первый пункт «распечатать список»?",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "5486ee458ebdaa88c05c6bcf8e0bcd44038871d3ac7c5db403302159977a545b",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:wrong:spicy:b7dc50a56d18f494f66a",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "spicy",
+      "prompt": "В каком магазине продаются игрушки для взрослых?",
+      "payload": [
+        "В каком магазине продаются игрушки для взрослых?",
+        "Секс-шоп"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "6cf305883f7423f2fe44b2ef3ab439fd4869de74c85860298d1e32a92ae68c06",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:wrong:spicy:ca1b78c6c12341a6a472",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "spicy",
+      "prompt": "Как называется список, куда добавляют бывших, чтобы не писали?",
+      "payload": [
+        "Как называется список, куда добавляют бывших, чтобы не писали?",
+        "Чёрный список"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "c3fcdb95a29d8726d19e68efb6071f99e75a6e174132c7ad7eebd1e6e65dc5c6",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:wrong:party:c263cb08337ead4abf09",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "party",
+      "prompt": "Как называется зимняя обувь из войлока?",
+      "payload": [
+        "Как называется зимняя обувь из войлока?",
+        "Валенки"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "ee70c0f151b47c27e0cc8dc114e484141103caf3aee565e1e0901251b25042db",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "ordinary:wrong:memes:c1e07221bc8b8905a8a2",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "memes",
+      "prompt": "Крид не сдержал слёз. Что потекло из глаз?",
+      "payload": [
+        "Крид не сдержал слёз. Что потекло из глаз?",
+        "Слёзы"
+      ],
+      "adult": false,
+      "availability": "active",
+      "promptDigest": "8b98032a50cc1d8a83430f4d27be5f0d4ecc058ee33638ec926a525acdd1d92e",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b06-wr-012",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "prompt": "Как юридически называется официальное прекращение брака?",
+      "payload": {
+        "id": "b06-wr-012",
+        "game": "wrong",
+        "prompt": "Как юридически называется официальное прекращение брака?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Развод"
+      },
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "b64f699c9012c6af23af651cc0cb064d1bc0fad64dfc082fac1fa37b5989d3e7",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b11-wr-030",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "prompt": "Как обычно называют романтическую песню под окном?",
+      "payload": {
+        "id": "b11-wr-030",
+        "game": "wrong",
+        "prompt": "Как обычно называют романтическую песню под окном?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Серенада"
+      },
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "60d3b76ba277c4eaa7aeccd55a309a730e981f531928ed542ee0db4427535472",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "constructor:b10-wr-023",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "prompt": "Как называют застёжку-аксессуар для удержания чулок на ноге?",
+      "payload": {
+        "id": "b10-wr-023",
+        "game": "wrong",
+        "prompt": "Как называют застёжку-аксессуар для удержания чулок на ноге?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Подвязка"
+      },
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "promptDigest": "5ffcf8275e80cfbf9386c9e63b38df56e2d5054b43beffcb82cd4b19264d5e80",
+      "mechanicalFlags": [],
+      "editorial": {
+        "status": "unreviewed",
+        "score": null,
+        "reviewedAt": null,
+        "reason": null
+      }
+    }
+  ]
+}
