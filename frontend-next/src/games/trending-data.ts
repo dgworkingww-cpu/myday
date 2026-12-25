@@ -1,7 +1,8 @@
+import {reviewOrdinaryV43} from "./editorial-ordinary-v43.ts";
 import {reviewOrdinaryV42} from "./editorial-ordinary-v42.ts";
 import {reviewOrdinaryV41} from "./editorial-ordinary-v41.ts";
 import {reviewOrdinaryV39 as priorOrdinaryV39} from "./editorial-ordinary-v39.ts";
-const reviewOrdinaryV39=<T>(g:string,m:string,c:readonly T[]):T[]=>reviewOrdinaryV42(g,m,reviewOrdinaryV41(g,m,priorOrdinaryV39(g,m,c)));
+const reviewOrdinaryV39=<T>(g:string,m:string,c:readonly T[]):T[]=>reviewOrdinaryV43(g,m,reviewOrdinaryV42(g,m,reviewOrdinaryV41(g,m,priorOrdinaryV39(g,m,c))));
 import {reviewLatestStock} from "./editorial-stock-v46.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import {refineCategory} from "./category-refine-v14.ts";

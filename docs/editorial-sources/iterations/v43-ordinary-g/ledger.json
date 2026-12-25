@@ -1,0 +1,1069 @@
+{
+  "acceptedSourceSHA256": {
+    "tusnya-v43-catalog-g-candidate32/accepted1-16.json": "69a004d91636ddd8326d1d12654e31973b218b9f9c28b6569c7902a0924953b3",
+    "tusnya-v43-g-tranche2-independent/accepted-only.json": "07823dfe13b30d944f01f7dc4854c1633b602b8efc3505854580b2856cd68a42",
+    "tusnya-v43-catalog-g-reround14/accepted-reround1-7.json": "253c4445e19839f224caa8d01bcc932f0e6490b09749e28ff4d4b53c5153a1a3",
+    "tusnya-v43-g-reround2-independent/accepted-only.json": "333615835b65b7a79545823d85a74ccf845f8b42d44ba30e3faaa70885f1cee4",
+    "accepted-five-refreeze.json": "f67217c0090643cdfe05b85b8588d1ece8cbc4118d3d6dbd41b363ca3d8bd259"
+  },
+  "sources": [
+    {
+      "index": 1,
+      "inventoryId": "ordinary:alias:memes:586a740063db6ebdc4e1",
+      "id": "ordinary:alias:memes:586a740063db6ebdc4e1",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Фанкам",
+      "beforePayload": {
+        "word": "Фанкам",
+        "forbidden": [
+          "фанат",
+          "видео",
+          "артист"
+        ]
+      },
+      "beforeDigest": "d62e7333b32cbf0e5c7321abae225c9485c013975d7575ccf939466083717167",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Annual list item12 identifies phrase used for trolling/spam in chats, not generic fan video."
+          }
+        ]
+      },
+      "reason": "Подтверждённая пародийная фраза 2026. Можно объяснить через повторяемую реплику, раздражающие сообщения, мемное обращение, не используя сам ответ.",
+      "semanticScan": [
+        "Есть «Блути-фрути» и «Пчёлок уважать», но нет «Коч братан» в Alias. Другой формат/фраза."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "d62e7333b32cbf0e5c7321abae225c9485c013975d7575ccf939466083717167"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Коч братан",
+      "afterPayload": {
+        "word": "Коч братан",
+        "forbidden": [
+          "спам",
+          "чат",
+          "троллинг"
+        ]
+      },
+      "afterPayloadDigest": "98f57a86641ad80e9246c6e903239c92e71b5386e204a1da53d8cbc9bc238087",
+      "afterPromptDigest": "1ffa2c983170d6e948866ffce6a830a38efe2382ed965e361b20e3c33f4d98f3",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:alias:party:21dbb29259ee37cfc297",
+          "Шаурма"
+        ],
+        [
+          0,
+          "ordinary:alias:party:8edc527c7c87f6fc3e69",
+          "Фейсконтроль"
+        ],
+        [
+          0,
+          "ordinary:alias:party:574a71398daad47605e9",
+          "Пауэрбанк"
+        ],
+        [
+          0,
+          "ordinary:alias:party:356ee657267abcbb9ca4",
+          "Промокод"
+        ],
+        [
+          0,
+          "ordinary:alias:party:9b21790801ff1cc12829",
+          "Домофон"
+        ],
+        [
+          0,
+          "ordinary:alias:party:b8470527ad3ff0f2159e",
+          "Самокатчик"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "MLG 14 Dec actual annual research item12; direct lines107 and131–137 confirms chat trolling/spam phrase. Explain via irritating repeated messages and address to a friend, taboo removes easiest words but does not prevent paraphrase. No fake live rank. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 22,
+      "inventoryId": "ordinary:charades:memes:c4b20d90b461907381dc",
+      "id": "ordinary:charades:memes:c4b20d90b461907381dc",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Грустный эдит",
+      "beforePayload": "Грустный эдит",
+      "beforeDigest": "d2acbf1e1a739ee99e29f807322f3ec3249efb1f5c45d64a4e9bd8da01cac1a0",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+            "date": "2026-10-20",
+            "evidence": "Lines108–115 describe original streamer game card owl jumping rope and subsequent popular ironic meme."
+          }
+        ]
+      },
+      "reason": "Три слова, реальный мем 2026 возник из игры в шарады; можно изображать крылья/совиные глаза и прыжки через воображаемую скакалку. Без аудио и чужого клипа.",
+      "semanticScan": [
+        "Других сов/скакалок в активном Croc нет; источники других игр про этот мем не воспроизводят эту пантомиму."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "d2acbf1e1a739ee99e29f807322f3ec3249efb1f5c45d64a4e9bd8da01cac1a0"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Сова на скакалке",
+      "afterPayload": "Сова на скакалке",
+      "afterPayloadDigest": "ad02025c6895319689776d334c5d9d2f67b264b9299fdf8214ba6659bde67b3f",
+      "afterPromptDigest": "5ce945760f59a01a05a9dd693b7ad9ec3e0dbdd0fd2947085357c290729ac5be",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:charades:party:3561a1180612b6399a86",
+          "Курьер с пиццей"
+        ],
+        [
+          0,
+          "ordinary:charades:party:816a0da4b54dfcedcc67",
+          "Распутать гирлянду"
+        ],
+        [
+          0,
+          "ordinary:charades:party:7523d6964df217fca41f",
+          "Искать носок"
+        ],
+        [
+          0,
+          "ordinary:charades:party:e6b98e2d3c6e3cafd8d1",
+          "Застряла молния"
+        ],
+        [
+          0,
+          "ordinary:charades:party:ddc568f8e522b1478984",
+          "Хомяк"
+        ],
+        [
+          0,
+          "ordinary:charades:party:e92726979b7ce950d2d3",
+          "Парковаться"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Brand Analytics 20 Oct direct lines108–115 documents original streamer charades card and actual ironic meme Q3. The physical action is exactly playable: owl wing/eyes then skipping rope. Text-only; no false claim current December. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 100,
+      "inventoryId": "ordinary:spy:memes:24940bb0ea9314035b64",
+      "id": "ordinary:spy:memes:24940bb0ea9314035b64",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Коворкинг подкастеров",
+      "beforePayload": [
+        "Коворкинг подкастеров",
+        "Ведущий",
+        "Гость выпуска",
+        "Оператор",
+        "Звукарь",
+        "Администратор",
+        "Монтажёр"
+      ],
+      "beforeDigest": "10ce6557dd702cbccd585df88e41e679048adee86beb43905b345a67e73ce44e",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+        "sources": [
+          {
+            "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+            "date": "2026-11-11",
+            "evidence": "Lines98–111 confirm real Bluti-fruti animated bald fairies and social-video parodies using shower caps; fictional set, not actual original filming."
+          }
+        ]
+      },
+      "reason": "Конкретная мемная пародия осени, шесть функциональных ролей, можно обсуждать шапочки, мимику и камеру без воспроизведения оригинального звука/видео.",
+      "semanticScan": [
+        "Есть студия актёрских проб TikTok и коворкинг подкастеров, но нет конкретной площадки пародий на фей."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "10ce6557dd702cbccd585df88e41e679048adee86beb43905b345a67e73ce44e"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Съёмки пародий на лысых фей",
+      "afterPayload": [
+        "Съёмки пародий на лысых фей",
+        "Фея в шапочке для душа",
+        "Вторая фея",
+        "Режиссёр",
+        "Оператор",
+        "Костюмер",
+        "Гримёр"
+      ],
+      "afterPayloadDigest": "092a83e9d41b799ae26b66e0b29c1ef7540a2e249be40d7391d75b7789ed377a",
+      "afterPromptDigest": "027a2c612155bb2bf54a8c1a2a269dbdc4becdbcb15d373554af5bf1d9bf715c",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:spy:spicy:9c6f5af8dec36a6c41f8",
+          "Съёмки любовного реалити"
+        ],
+        [
+          0.2,
+          "constructor:b02-sp-006",
+          "Съёмки шоу, где встречаются бывшие"
+        ],
+        [
+          0.2,
+          "constructor:b06-sp-012",
+          "Съёмки фильма про развод"
+        ],
+        [
+          0.2,
+          "constructor:b11-sp-011",
+          "Съёмки комедии о кладбище"
+        ],
+        [
+          0.2,
+          "constructor:b18-sp-025",
+          "Съёмки детектива об измене"
+        ],
+        [
+          0.2,
+          "constructor:b18-sp-032",
+          "Съёмки шоу о ревнивых бывших"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Пародийная площадка — конкретная локация, отличима от обычной студии. Шесть ролей дают вопросы о реквизите, гриме, шапочках и постановке, не требуя знать за кадром личность автора. Две феи могут иметь разные импровизационные ответы. Это вымышленная площадка на основе реального формата, не оригинальная съёмка.",
+      "sourceVerification": [
+        {
+          "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+          "observed": "11 Nov lines98–111: viral animated bald fairies, first source Oct15; fan parodies using shower caps.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "spy",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 58,
+      "inventoryId": "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+      "id": "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Хидео Кодзима",
+      "beforePayload": [
+        "Хидео Кодзима",
+        "Геймдизайнер"
+      ],
+      "beforeDigest": "f6e0e7e3496fbaf4678687813d9798936705ef4047736c586c114bdd7b00c138",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://t-j.ru/best-memes-2026/",
+        "sources": [
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Lines497–507 explicitly distinguish real snow leopard Himmel from cat Mei-Mei and the edited Snowmei hybrid. Heading of illustration names the snow leopard meme; answer means hybrid meme character, not the real cat or actual zoo name."
+          }
+        ]
+      },
+      "reason": "Уточнён именно визуальный мем снежного барса с глазами кошки (Snowmei), не кличка настоящей кошки. Категория общая, не выдаёт вид до вопросов.",
+      "semanticScan": [
+        "Мэй-Мэй или Сноумэй не найдены в Identity; исходная обычная карточка геймдизайнера заменяется новым конкретным персонажем."
+      ],
+      "author": "catalog-draft-v43-g-reround",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "f6e0e7e3496fbaf4678687813d9798936705ef4047736c586c114bdd7b00c138"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "reroundOf": {
+        "gateSHA256": "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+        "previousAfterPayloadDigest": "25bca0c9f88873da292f08a6d4cb7ca716ef427570462ebeeaa13597fd0fb945",
+        "previousCanonicalAfterPromptDigest": "b67a3d3f521b2ca3428b11dab04c6c780e4ffd9b14c2a5a134054f57afc7d012",
+        "previousIndependentReason": "T—J direct lines497–507 names section Мэй-Мэй but distinguishes real cat Mei-Mei from hybrid Snowmei/irbis Himmel. Target only «Мэй-Мэй» can be guessed as cat or meme hybrid, especially no picture; category «Мемный персонаж» too broad. Specify «Снежный барс Мэй-Мэй» or «Сноумэй» with generic category, not ordinary cat. Ordinary versioned only.",
+        "previousHardFailures": [
+          "ambiguous-meme-identity"
+        ]
+      },
+      "afterPrompt": "Снежный барс Мэй-Мэй",
+      "afterPayload": [
+        "Снежный барс Мэй-Мэй",
+        "Интернет-персонаж"
+      ],
+      "afterPayloadDigest": "706df31d386babb15e5ec925ea8f14b766e63b857560408e7c299f975d3c6cf4",
+      "afterPromptDigest": "5ea3aeae148d7abcfebcbbbbbfb1c161334be3a8f66cfd2a7bb82af88e7339f7",
+      "nearestSameGame": [
+        [
+          0.6666666666666666,
+          "ordinary:identity:memes:cf8f1418668b4cb4f741",
+          "Снежный барс с лапкой"
+        ],
+        [
+          0,
+          "ordinary:identity:party:e23eacb544adef5a5812",
+          "Тамада"
+        ],
+        [
+          0,
+          "ordinary:identity:party:7d1705873e972ed48952",
+          "Официант на банкете"
+        ],
+        [
+          0,
+          "ordinary:identity:party:c6098ef4ccd7a85ee73f",
+          "Автомеханик"
+        ],
+        [
+          0,
+          "ordinary:identity:party:9935800b0da0661588ee",
+          "Кассир в кино"
+        ],
+        [
+          0,
+          "ordinary:identity:party:73f4eee47e2363d012f9",
+          "Тамада в костюме пингвина"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Явно снежный барс Мэй-Мэй, не реальная кошка Mei-Mei и не имя реального ирбиса. T-J 14 Dec lines497–507 называет отредактированную осенью гибридную фигуру Snowmei, знакомый мем с лапой. Категория «Интернет-персонаж» не раскрывает ответ; текстовая role identity, ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 65,
+      "inventoryId": "ordinary:imposter:memes:d235e69e09de71468113",
+      "id": "ordinary:imposter:memes:d235e69e09de71468113",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Шортс / Рилс",
+      "beforePayload": [
+        "Шортс",
+        "Рилс"
+      ],
+      "beforeDigest": "dd5a670c9fe10d1f3a3c11b96a4f2a59a2f9539b5cd3a103c004380ff989ae26",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://t-j.ru/best-memes-2026/",
+        "sources": [
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Lines99–111 document nihilist penguin January meme (lonely route to mountain), lines421–431 knight kitten October meme (AI kitten with sword standing in rain). Both symbolic animal reaction memes about resolve, persistence or dealing with difficult situations. Distinct creature/setting."
+          }
+        ]
+      },
+      "reason": "Два новых для этой механики мемных героя-животных с общей идеей стойкости/выдержки, разные виды/поступки и сюжеты. Возможны общие вопросы про упорство, одиночество, путь/трудности, и различимые ответы про меч/дождь или снег/горы. Не повтор одной Черемши из уже действующей пары.",
+      "semanticScan": [
+        "В Imposter нет ни пингвина-нигилиста, ни котёнка-рыцаря; не повтор Плаксика, Котости, Бурмалды, Черемши и Пиббла."
+      ],
+      "author": "catalog-draft-v43-g-reround",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "dd5a670c9fe10d1f3a3c11b96a4f2a59a2f9539b5cd3a103c004380ff989ae26"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "reroundOf": {
+        "gateSHA256": "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+        "previousAfterPayloadDigest": "7e013147ef9ddb6d8e7285a11a572183c35e0aabd67b8ab4dadfcf2a22455f90",
+        "previousCanonicalAfterPromptDigest": "bc6fd007f40a6431650534f46b6d3622075dba92aa556551e726023ec50decd2",
+        "previousIndependentReason": "Brand Analytics Q2 lines102–103 verifies Brydish and Cheremsha same absurd universe; actual pair with common traits works. But active ordinary pair «Черемша / Бурмалда» already tests one same character and same universe. Replacing only the second with another counterpart repeats the clue domain and shared answer. Choose two genuinely new distinct characters after checking bank. Ordinary versioned only.",
+        "previousHardFailures": [
+          "semantic-near-duplicate-existing"
+        ]
+      },
+      "afterPrompt": "Пингвин-нигилист / Котёнок-рыцарь",
+      "afterPayload": [
+        "Пингвин-нигилист",
+        "Котёнок-рыцарь"
+      ],
+      "afterPayloadDigest": "56b4b9bb4063968463840184e5e6badc0cfd715561a0cb75575e57ef1e2c900c",
+      "afterPromptDigest": "83f68719e8921b16dffa34cfd95d994bb132bbe2a73f2fcb5e0ad1b65c3a9f68",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:imposter:party:380577c50e20ce38a216",
+          "Халат на улице / Пижама на улице"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:1f17022af13208f36898",
+          "Спать у друга / Спать в такси"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:6ff8976006398497ee38",
+          "Забытый пауэрбанк / Забытый кошелёк"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:fb109af262e72566f282",
+          "Ночёвка на диване / Ночёвка на полу"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:f96782da206325ab2a7c",
+          "Картошка фри / Картошка по-деревенски"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:5af83e0facfa540f5d94",
+          "Доставка суши / Доставка пиццы"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "T-J 14 Dec actual January penguin lines99–111 (одиночный герой идёт к цели) и October knight kitten lines421–431 (AI котёнок под дождём, символ стойкости). Общее понятное свойство — животное-метафора упорства/мотивации, но различны среда и вид. Не повторяет Черемшу или её вселенную; fair imposter. No music/clip fetched; ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 72,
+      "inventoryId": "ordinary:lie:memes:fb08b632899e1915ff41",
+      "id": "ordinary:lie:memes:fb08b632899e1915ff41",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Смешная история о групповом чате, без имён.",
+      "beforePayload": "Смешная история о групповом чате, без имён.",
+      "beforeDigest": "0f254b7050f9291a43820badb6e04f0964e25caed96a8ab7307e91e6e26258f7",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+        "sources": [
+          {
+            "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+            "date": "2026-11-11",
+            "evidence": "Lines156–169 verify Vertu without camera as viral excuse for missing proof."
+          }
+        ]
+      },
+      "reason": "Называть две реально когда-либо использованные отмазки за отсутствие доказательств, не две сложные истории про камеру. Третья — выдуманная отмазка как в известном меме: нелепая техническая причина. Можно не раскрывать детали и пропустить.",
+      "semanticScan": [
+        "Есть отмазки за опоздание/сломанный предмет и отсутствие фото как вопрос другой игры; нет этого игрового выбора двух отмазок за отсутствие доказательств через конкретный Vertu-мем."
+      ],
+      "author": "catalog-draft-v43-g-reround",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "0f254b7050f9291a43820badb6e04f0964e25caed96a8ab7307e91e6e26258f7"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "reroundOf": {
+        "gateSHA256": "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+        "previousAfterPayloadDigest": "ff502593baa02410e93a8258a834e3562f3070835efabe30e2b06558457f6dc3",
+        "previousCanonicalAfterPromptDigest": "a60925b53562c77720176345ffaef380008902406f5f745fd08c2f35df531143",
+        "previousIndependentReason": "Истории без фото могут быть абсолютно обычными, а «Как с Vertu» пристёгнуто отдельной фразой. Неясно, какие именно пруфы нужны, и не у всех найдутся две необычные истории. Мем действительно существует; лучше две реальные нелепые отмазки за отсутствие доказательств, с одной выдуманной, и понятная общая игровая рамка.",
+        "previousHardFailures": [
+          "low-reaction",
+          "awkward-meme-integration",
+          "mechanic-specificity"
+        ]
+      },
+      "afterPrompt": "Две реальные отмазки за отсутствие пруфов, и одну придумай в стиле Vertu.",
+      "afterPayload": "Две реальные отмазки за отсутствие пруфов, и одну придумай в стиле Vertu.",
+      "afterPayloadDigest": "869370f526cada2b3c4e404242bda34e04d03c0ad59692b7ec11b5bf6a255d7c",
+      "afterPromptDigest": "a5b8532e1a2b27b233e983b2111fddeb920960565eb01a0059ecce8e17e7d82e",
+      "nearestSameGame": [
+        [
+          0.15384615384615385,
+          "constructor:b18-li-027",
+          "Две реальные попытки намекнуть крашу на ночёвку и одну выдуманную."
+        ],
+        [
+          0.14285714285714285,
+          "ordinary:lie:memes:01e612c3f3b93cbbed35",
+          "Две реальные истории, когда ты пытался «могнуть» друга, и одну выдуманную."
+        ],
+        [
+          0.14285714285714285,
+          "constructor:b18-li-023",
+          "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+        ],
+        [
+          0.14285714285714285,
+          "constructor:b18-li-033",
+          "Две пошлые реплики, которые ты реально слышал на тусовке, и одну придумай."
+        ],
+        [
+          0.14285714285714285,
+          "constructor:v42-b-lie-exes-02",
+          "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+        ],
+        [
+          0.13333333333333333,
+          "constructor:t15-lie-002",
+          "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Теперь понятна единая механика: две настоящие отмазки за отсутствие доказательств, третья намеренно ложная. Vertu интегрирован в её комический формат, а не случайная приписка. Можно рассказывать без реального телефона/пруфов; любой бытовой повод, не обязательно фотосессия. Источник подтверждает именно мемную отмазку.",
+      "sourceVerification": [
+        {
+          "url": "https://www.metronews.ru/lifestyle/reviews/ot-bluti-fruti-do-kapisko-glavnye-memy-tiktok-oseni-2026-goda-2193691/",
+          "observed": "11 Nov lines156–169: Vertu without camera as evidence excuse; parodies in TikTok.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 136,
+      "inventoryId": "ordinary:who:memes:cf511f8dc5d1913ba350",
+      "id": "ordinary:who:memes:cf511f8dc5d1913ba350",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кто выложит идеальный кадр с подписью «случайно»?",
+      "beforePayload": "Кто выложит идеальный кадр с подписью «случайно»?",
+      "beforeDigest": "964e71c670eb81e1733f52c5c96165e66c1dbd146edadf6dd64de8fe2a13f049",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://t-j.ru/best-memes-2026/",
+        "sources": [
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Lines514–524 document December meme actor replacing everybody at jobs and fictional roles; question is speculative friend-game, no real job claim."
+          }
+        ]
+      },
+      "reason": "Конкретная реакция с понятным мотивом: ленивый знакомый воспользуется мемом о Паттинсоне, замещающем профессии, как отмазкой, чтобы поспать. Не обвинение в доверчивости и не заявление о реальной работе актёра.",
+      "semanticScan": [
+        "В Who нет Паттинсона; обычные вопросы про сон/работу не используют эту мемную отмазку."
+      ],
+      "author": "catalog-draft-v43-g-reround",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "964e71c670eb81e1733f52c5c96165e66c1dbd146edadf6dd64de8fe2a13f049"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "reroundOf": {
+        "gateSHA256": "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+        "previousAfterPayloadDigest": "85f5c6b978c7d0a051731fa315b07cf3871e39747d86ce8f8d4b505e8b99b759",
+        "previousCanonicalAfterPromptDigest": "c8bdfc9e88fa9f467ebae361badd0d08864299735284d3e42fe7d18523334575",
+        "previousIndependentReason": "Мем действительно свежий: Паттинсона ставят на любые профессии. Но выбрать друга по тому, кто буквально поверит в заведомо невозможное, — случайная обзывалка про доверчивость, а не смешная игровая ситуация. Лучше конкретная реакция на исчезновение собственной должности/фото подмены. Нет утверждения о реальном трудоустройстве.",
+        "previousHardFailures": [
+          "weak-player-discriminator"
+        ]
+      },
+      "afterPrompt": "Кто из нас объявит, что за него сегодня работает Паттинсон, лишь бы выспаться?",
+      "afterPayload": "Кто из нас объявит, что за него сегодня работает Паттинсон, лишь бы выспаться?",
+      "afterPayloadDigest": "1547f928d33b9ad7a9380acb5f3b44f765a7833dcb2f7da7430450f021566f6a",
+      "afterPromptDigest": "6a91ab50ddf310691e3f3da546f64cba4b3f2a50c5e9381acfc1789c0103e540",
+      "nearestSameGame": [
+        [
+          0.08333333333333333,
+          "constructor:b03-wh-007",
+          "Кто так старательно хранит секрет, что все спрашивают у него, что он скрывает?"
+        ],
+        [
+          0.08333333333333333,
+          "constructor:b15-wh-017",
+          "Кто из нас сможет убедить робот-пылесос, что тот работает без выходных?"
+        ],
+        [
+          0.08333333333333333,
+          "constructor:b17-wh-018",
+          "Кто починит держатель телефона и объявит, что восстановил автомобиль?"
+        ],
+        [
+          0.07692307692307693,
+          "ordinary:who:party:8755532fa767c1e44ba1",
+          "Кто из нас будет полчаса искать парковку, лишь бы не пройти 50 метров?"
+        ],
+        [
+          0.07692307692307693,
+          "ordinary:who:holiday:e3bd02c9d6a8cea2880d",
+          "Кто подарит набор из вещей, которые лежали у него дома?"
+        ],
+        [
+          0.07692307692307693,
+          "constructor:b05-wh-029",
+          "Кто из нас объявит ночную прогулку в халате выездным модным показом?"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Переносится реальная мемная шутка о Паттинсоне, который забирает все профессии, в конкретную дружескую отмазку ради сна. Теперь выбираем человека, который действительно может так пошутить, а не того, кто поверит в невозможное. Никакого утверждения о реальном трудоустройстве актёра.",
+      "sourceVerification": [
+        {
+          "url": "https://t-j.ru/best-memes-2026/",
+          "observed": "14 Dec lines514–524: November news inspired December meme all professions replaced by actor; fictional edits.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "who",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 44,
+      "inventoryId": "ordinary:five:memes:9e236adf544b042e8eb9",
+      "id": "ordinary:five:memes:9e236adf544b042e8eb9",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Назови три причины, почему стример выключил камеру",
+      "beforePayload": "Назови три причины, почему стример выключил камеру",
+      "beforeDigest": "9bc99782937a30d67ca2194b895728dca9245fafdf87cdb242a4b44901417bed",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+        "sources": [
+          {
+            "url": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+            "date": "2026-10-14",
+            "evidence": "Lines62–66 confirm actual 2026 TikTok format of trying out for roles of objects such as socket and cupboard."
+          }
+        ]
+      },
+      "reason": "Убрана неестественная конструкция «прошёл бы пробы»; игрок называет три предмета, роли которых может сыграть, а не угадывает актёра. Осенний формат подтверждён Metro 14.10.2026.",
+      "semanticScan": [
+        "Другие игры знают название тренда и локацию студии, но это отдельная задача назвать три собственные предметные роли; активного Five-дубля нет."
+      ],
+      "author": "G ordinary Five clarity refreeze, not independently graded",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "9bc99782937a30d67ca2194b895728dca9245fafdf87cdb242a4b44901417bed"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "reroundOf": {
+        "gateSHA256": "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+        "previousAfterPayloadDigest": "c1680b60a192872459da7fee76848bfb07dcc79d7a1ea399d650882abc113057",
+        "previousCanonicalAfterPromptDigest": "c56176735bf2c8281bde5c684c4f0002fd719f17a5b1a3d43ffdac7a6d777454",
+        "previousIndependentReason": "Metro 14 Oct lines62–66 confirms *acting as an object*, not naming props to take to auditions. «предмета для ... проб» could mean props; no exact meme cue. Rewrite «Назови три предмета, на роль которых ты бы прошёл мемные кинопробы» or shorter, clearly roles of objects. Ordinary versioned only.",
+        "previousHardFailures": [
+          "ambiguous-role-versus-prop",
+          "theme-context-not-explicit"
+        ]
+      },
+      "afterPrompt": "Назови три предмета, которые ты сыграл бы на мемном кастинге.",
+      "afterPayload": "Назови три предмета, которые ты сыграл бы на мемном кастинге.",
+      "afterPayloadDigest": "063a4878ab1c7b0e3c8c7c742d57aacfb35a78ebe62b8396cc23e31b90822544",
+      "afterPromptDigest": "c1343944c75ac4b22237fdae07b0aec22c79ee3c53028b2f9069d30afc363e59",
+      "nearestSameGame": [
+        [
+          0.2,
+          "ordinary:five:memes:1759d5990f1345c9822d",
+          "Три предмета, из которых вышел бы шлакоблокунь."
+        ],
+        [
+          0.18181818181818182,
+          "ordinary:five:party:ef3ebab493f6483387a6",
+          "Назови три звука, от которых сразу просыпаешься"
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:five:party:40b76adfa97bb1cb4174",
+          "Назови три предмета, которыми можно имитировать микрофон"
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:five:party:5217c2cad4c6bf0461a0",
+          "Назови три предмета, которые бесконечно теряются в машине"
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:five:party:7e1abc8bbc6dd7e99249",
+          "Назови три блюда, для которых нельзя жадничать с салфетками"
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:five:memes:d90470f178427f330156",
+          "Назови три предмета, которые смешно распаковывать как люкс"
+        ]
+      ],
+      "refreezeOf": {
+        "previousAfterPrompt": "Назови три предмета, на роль которых прошёл бы мемные актёрские пробы.",
+        "previousAfterPromptDigest": "656738365783bdce0d21c9f679f5cdc34fed7743c952be3017196a000e8bdf38",
+        "previousAcceptedDocSHA256": "253c4445e19839f224caa8d01bcc932f0e6490b09749e28ff4d4b53c5153a1a3"
+      },
+      "candidateSHA256": "b81ecaaa4182fcabb7220bbdd33d997a136e15f43b7fcdcf7df37c425de884a4",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "hardFailures": [],
+      "independentReason": "Metro 14 Oct2026 direct lines62–66 confirms Russian trend users acting as roles of sockets and cupboards. Corrected «сыграл бы» explicitly distinguishes roles from props. Three objects immediately listable in five seconds (door, chair, kettle), role performance NOT required, recognisable source context and no December ranking assertion. No exact or same gameplay duplicate in current Five. Exact old V42 before and earlier G accepted digest verified; replace previously accepted wording only in new version, preserve actual old pinned revisions. No media or music retrieved."
+    }
+  ],
+  "exactSlots": [
+    {
+      "game": "spy",
+      "mood": "memes",
+      "index": 12
+    },
+    {
+      "game": "spy",
+      "mood": "mix",
+      "index": 40
+    },
+    {
+      "game": "imposter",
+      "mood": "memes",
+      "index": 3
+    },
+    {
+      "game": "imposter",
+      "mood": "mix",
+      "index": 16
+    },
+    {
+      "game": "who",
+      "mood": "memes",
+      "index": 19
+    },
+    {
+      "game": "who",
+      "mood": "mix",
+      "index": 85
+    }
+  ],
+  "heldFive": "Earlier wording held; exact refreeze independently accepted",
+  "pinnedBankHashes": {
+    "bank-v14.ts": "d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40",
+    "bank-v11.ts": "aad5b12f5ea43654f95d7a007148e82e786a427dc8b8c268ffbf2b326de6282b",
+    "bank-v12.ts": "1e6306dd81fe3e072f9382c6591f74a1c8eae3e9ca18cfafe4dfb590873dee9d",
+    "bank-v18.ts": "daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e",
+    "bank-v21.ts": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+    "bank.ts": "3fa5a911220c300865092a8ef45723aa48e078291d6e0ada51c4223b2a1e3b7e",
+    "bank-v19.ts": "4011751db8aca0a58f5556a37b8530d9d9fccad7f02f18807281e4632d58d833",
+    "bank-v15.ts": "1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4",
+    "bank-v20.ts": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+    "bank-v13.ts": "75516bc543b44f443a2c71538189946e2ca5cdf13d7787c9291e0fa91c352c7f",
+    "bank-v22.ts": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+    "bank-v9.ts": "cab5c1436893b7935e1bc69878a0d58fb7d838131aeacf666dbb7c245513fa97",
+    "bank-v16.ts": "0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff",
+    "bank-v17.ts": "3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff",
+    "bank-v23.ts": "3248b8dcfb394677ca1007167326f70cd7f3d753fc8cd4dc30886e27c0c4869b"
+  },
+  "engineVersionTransition": {
+    "before": "372cb56c67b3b0a520427f5ff1931fcad4968e04d1fe419e8174d2617d8fb1a7",
+    "after": "6f93c9367ad25c68076643ab9c19b827af1d17b358b89be126d4a27697f38dc0",
+    "path": "supabase/functions/tusnya-party/engine.ts"
+  },
+  "actualInventory": {
+    "before": 6135,
+    "after": 6135,
+    "removed": [
+      "ordinary:alias:memes:586a740063db6ebdc4e1",
+      "ordinary:charades:memes:c4b20d90b461907381dc",
+      "ordinary:five:memes:9e236adf544b042e8eb9",
+      "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+      "ordinary:imposter:memes:d235e69e09de71468113",
+      "ordinary:lie:memes:fb08b632899e1915ff41",
+      "ordinary:spy:memes:24940bb0ea9314035b64",
+      "ordinary:who:memes:cf511f8dc5d1913ba350"
+    ],
+    "added": [
+      "ordinary:alias:memes:98f57a86641ad80e9246",
+      "ordinary:charades:memes:ad02025c689531968977",
+      "ordinary:five:memes:063a4878ab1c7b0e3c8c",
+      "ordinary:identity:memes:706df31d386babb15e5e",
+      "ordinary:imposter:memes:56b4b9bb406396846384",
+      "ordinary:lie:memes:869370f526cada2b3c4e",
+      "ordinary:spy:memes:092a83e9d41b799ae26b",
+      "ordinary:who:memes:1547f928d33b9ad7a938"
+    ],
+    "commonChanged": 0,
+    "pairs": [
+      {
+        "oldId": "ordinary:alias:memes:586a740063db6ebdc4e1",
+        "newId": "ordinary:alias:memes:98f57a86641ad80e9246",
+        "beforeDigest": "d62e7333b32cbf0e5c7321abae225c9485c013975d7575ccf939466083717167",
+        "afterDigest": "1ffa2c983170d6e948866ffce6a830a38efe2382ed965e361b20e3c33f4d98f3"
+      },
+      {
+        "oldId": "ordinary:charades:memes:c4b20d90b461907381dc",
+        "newId": "ordinary:charades:memes:ad02025c689531968977",
+        "beforeDigest": "d2acbf1e1a739ee99e29f807322f3ec3249efb1f5c45d64a4e9bd8da01cac1a0",
+        "afterDigest": "5ce945760f59a01a05a9dd693b7ad9ec3e0dbdd0fd2947085357c290729ac5be"
+      },
+      {
+        "oldId": "ordinary:spy:memes:24940bb0ea9314035b64",
+        "newId": "ordinary:spy:memes:092a83e9d41b799ae26b",
+        "beforeDigest": "10ce6557dd702cbccd585df88e41e679048adee86beb43905b345a67e73ce44e",
+        "afterDigest": "027a2c612155bb2bf54a8c1a2a269dbdc4becdbcb15d373554af5bf1d9bf715c"
+      },
+      {
+        "oldId": "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+        "newId": "ordinary:identity:memes:706df31d386babb15e5e",
+        "beforeDigest": "f6e0e7e3496fbaf4678687813d9798936705ef4047736c586c114bdd7b00c138",
+        "afterDigest": "5ea3aeae148d7abcfebcbbbbbfb1c161334be3a8f66cfd2a7bb82af88e7339f7"
+      },
+      {
+        "oldId": "ordinary:imposter:memes:d235e69e09de71468113",
+        "newId": "ordinary:imposter:memes:56b4b9bb406396846384",
+        "beforeDigest": "dd5a670c9fe10d1f3a3c11b96a4f2a59a2f9539b5cd3a103c004380ff989ae26",
+        "afterDigest": "83f68719e8921b16dffa34cfd95d994bb132bbe2a73f2fcb5e0ad1b65c3a9f68"
+      },
+      {
+        "oldId": "ordinary:lie:memes:fb08b632899e1915ff41",
+        "newId": "ordinary:lie:memes:869370f526cada2b3c4e",
+        "beforeDigest": "0f254b7050f9291a43820badb6e04f0964e25caed96a8ab7307e91e6e26258f7",
+        "afterDigest": "a5b8532e1a2b27b233e983b2111fddeb920960565eb01a0059ecce8e17e7d82e"
+      },
+      {
+        "oldId": "ordinary:who:memes:cf511f8dc5d1913ba350",
+        "newId": "ordinary:who:memes:1547f928d33b9ad7a938",
+        "beforeDigest": "964e71c670eb81e1733f52c5c96165e66c1dbd146edadf6dd64de8fe2a13f049",
+        "afterDigest": "6a91ab50ddf310691e3f3da546f64cba4b3f2a50c5e9381acfc1789c0103e540"
+      },
+      {
+        "oldId": "ordinary:five:memes:9e236adf544b042e8eb9",
+        "newId": "ordinary:five:memes:063a4878ab1c7b0e3c8c",
+        "beforeDigest": "9bc99782937a30d67ca2194b895728dca9245fafdf87cdb242a4b44901417bed",
+        "afterDigest": "c1343944c75ac4b22237fdae07b0aec22c79ee3c53028b2f9069d30afc363e59"
+      }
+    ]
+  }
+}

@@ -21,7 +21,7 @@ test('exact independently gated single photo prompt replacement, original bytes 
  for(const mood of ['party','memes','smart','spicy','holiday']){
   const old=captionPool(mood,[],4),latest=captionPool(mood,[],5);
   assert.deepEqual(keys(latest),keys(old).map(([id,p])=>[id,wanted(id,p)]));
-  const local=localCaptionPool(mood==='memes'?'reactions':mood);
+  const local=localCaptionPool(mood==='memes'?'reactions':mood,[],5);
   assert.deepEqual(keys(local),keys(latest));
  }
  assert.notEqual(localCaptionPool('memes')[0]?.scene.id,sceneId); // actual original meme feed is separate.
@@ -29,7 +29,7 @@ test('exact independently gated single photo prompt replacement, original bytes 
 test('all six moods ×100 seeds: exact old v4 draw, new v5 prompt parity and quarantine, 600 deterministic sessions',()=>{
  let touched=0;for(const mood of ['party','memes','smart','spicy','holiday','mix']){
  const n=Math.min(6,captionPool(mood,[],4).length);
- for(let i=1;i<=100;i++){const old=visualDeck(mood,n,rng(i),4),next=visualDeck(mood,n,rng(i),5);assert.deepEqual(keys(next),keys(old).map(([id,p])=>[id,wanted(id,p)]));assert.deepEqual(keys(next),keys(drawCaptionRounds(mood,[],[],n,true,rng(i),5)));assert.deepEqual(keys(next),keys(drawLocalCaptionRounds(mood==='memes'?'reactions':mood,[],[],n,true,rng(i))));assert.ok(next.every(x=>x.scene.id!==quarantined));for(const x of next)if(x.scene.id===sceneId&&x.prompt===newPrompt)touched++;const r=createVisualCaption(seats,mood,n,1000,rng(i),5);assert.equal(r.visual.revision,5);const historic=createVisualCaption(seats,mood,n,1000,rng(i),4);assert.deepEqual(r.visual.ids,historic.visual.ids);assert.deepEqual(r.prompts,historic.prompts.map((p,j)=>wanted(historic.visual.ids[j],p)));}
+ for(let i=1;i<=100;i++){const old=visualDeck(mood,n,rng(i),4),next=visualDeck(mood,n,rng(i),5);assert.deepEqual(keys(next),keys(old).map(([id,p])=>[id,wanted(id,p)]));assert.deepEqual(keys(next),keys(drawCaptionRounds(mood,[],[],n,true,rng(i),5)));assert.deepEqual(keys(next),keys(drawLocalCaptionRounds(mood==='memes'?'reactions':mood,[],[],n,true,rng(i),5)));assert.ok(next.every(x=>x.scene.id!==quarantined));for(const x of next)if(x.scene.id===sceneId&&x.prompt===newPrompt)touched++;const r=createVisualCaption(seats,mood,n,1000,rng(i),5);assert.equal(r.visual.revision,5);const historic=createVisualCaption(seats,mood,n,1000,rng(i),4);assert.deepEqual(r.visual.ids,historic.visual.ids);assert.deepEqual(r.prompts,historic.prompts.map((p,j)=>wanted(historic.visual.ids[j],p)));}
  }assert.ok(touched>5);
 });
 function harness(){let row;let now=1000;const store={async health(){return true},async admit(){return true},async create(_c,state){return row={state:structuredClone(state),rev:0,expires_at:'2099-01-01T00:00:00Z'}},async read(){return structuredClone(row)},async cas(_c,rev,state){if(rev!==row.rev)return null;return row={...row,state:structuredClone(state),rev:row.rev+1}}};const handler=createHubHandler({store,now:()=>now,code:()=> 'ABC234',authenticate:async raw=>raw});const send=async(a,action,extra={})=>{const r=await handler(new Request('https://test.invalid',{method:'POST',body:JSON.stringify({action,code:'ABC234',initData:a,adultProtocol:1,captionProtocol:1,captionVisualProtocol:1,captionRevision:5,svoyakCatalog:42,partyBankRevision:20,...extra})}));return {status:r.status,...await r.json()}};return {send,row:()=>structuredClone(row),replace:r=>row=structuredClone(r),time:x=>now=x};}

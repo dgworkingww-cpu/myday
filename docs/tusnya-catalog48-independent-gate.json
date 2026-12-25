@@ -1,0 +1,713 @@
+{
+  "candidateSha256": "8732d51d29ec8531c7eb34c88cdeda9003e760b3f7fc77935d735342f96297f8",
+  "decisionRule": "All applicable 10 axes each >=8 plus no hard stops; complete five tier themes atomic.",
+  "individualPass": 15,
+  "total": 15,
+  "completeThemes": 3,
+  "rows": [
+    {
+      "id": "v48-draft-1-1",
+      "theme": "Лента 2026: реальные шутки и сюжеты",
+      "tier": 1,
+      "payloadSHA256": "54248fe251837b9e3721bddc2ec277f7670bdcc822017a72bbc856818abf2213",
+      "canonicalPromptDigest": "c03242751b2fc1d3bbf10f44aaf1a89f23a3b5d1d753e5ca6ac0df17cfcd6e4c",
+      "q": {
+        "prompt": "В летней мемной шпаргалке подарки на свадьбу считали в литрах чего?",
+        "choices": [
+          "Бензина",
+          "Шампанского",
+          "Молока",
+          "Кваса"
+        ],
+        "correct": 0,
+        "explanation": "В июле шутили, что вместо конверта с деньгами гости должны дарить молодожёнам бензин. Количество зависело от близости отношений.",
+        "reference": "https://t-j.ru/economic-memes-2026/"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.9,
+      "decision": "pass",
+      "reason": "Direct T-J Dec22 annual recap July joke explicitly states wedding gifts measured in liters of fuel. Good fair funny plausible choices; not advice.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://t-j.ru/economic-memes-2026/",
+        "fact": "T—J Dec22 recap lines152–160; 7 July actual source report https://zeh.media/novosti/7029481-rossiyane-nachali-darit-benzin-na-svadbu and Auto Mail https://auto.mail.ru/article/126448-toplivo-dlya-molodozhenov-rossiyane-nachali-darit-benzin-na-svadbu/. Meme, not a real gift recommendation or financial advice; no music retrieved.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+      }
+    },
+    {
+      "id": "v48-draft-1-2",
+      "theme": "Лента 2026: реальные шутки и сюжеты",
+      "tier": 2,
+      "payloadSHA256": "8d559204d27ea4ec5ffaf5338ff6f9ee2e085819eb2bc8e08269c79d8e951f41",
+      "canonicalPromptDigest": "5a1526e7ce3e922490e54a987d2a703ef32b16e80b36cc768da67c3b58fe59b2",
+      "q": {
+        "prompt": "В декабре на рейве в Латвии под электронную музыку вместо танцев делали что?",
+        "choices": [
+          "Собирали пазлы",
+          "Вязали варежки",
+          "Играли в шахматы",
+          "Лепили пельмени"
+        ],
+        "correct": 1,
+        "explanation": "В Лиепае прошёл вязальный рейв: гости вязали под электронную музыку. Спицы и пряжу выдавали на месте.",
+        "reference": "https://likeable.ru/news/v-latviyskoy-liepae-na-reyve-vyazali-2026-12-23"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 8,
+        "mechanic": 9,
+        "relevance": 10,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 9.0,
+      "decision": "pass",
+      "reason": "Dec23 Likeable direct lines14–28 confirms actual knitting mittens under electronic music; LSM Dec21 indexed (direct inaccessible) documents scheduled event, organizer official Liepaja2027 exact event and Lentach Dec23 indexed corroborate. Foreign-origin actual Russian internet story, no claim rank. Pleasant absurd answer rather than arbitrary city.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://likeable.ru/news/v-latviyskoy-liepae-na-reyve-vyazali-2026-12-23",
+        "fact": "Direct Dec23 Likeable reporting actual event; Latvian public broadcaster LSM Dec21 independently documents scheduled knitting rave at Wiktorija https://rus.lsm.lv/statja/kultura/kultura/21.12.2026-peretaskivanie-rozdestvenskogo-polena-viazalnyi-reiv-i-metalliceskie-noski-kulturnye-sobytiia-rozdestvenskoi-nedeli.a677104/. Russian internet curator Dec23 @itsgoneviral https://telemoon.app/ru/channel/itsgoneviral/posts and VK Lentach reports. No claim top trend. Actual funny story, not original footage or music retrieved.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+      },
+      "revisedFrom": "8bc8c83991868487fa41d5990cd048c49af8efd3f1ac7de1030c489a3086bc13"
+    },
+    {
+      "id": "v48-draft-1-3",
+      "theme": "Лента 2026: реальные шутки и сюжеты",
+      "tier": 3,
+      "payloadSHA256": "0465b4ea9bbffb5eff19ca991f2bbe39683529e125d77eb961d1e9a2295e5d32",
+      "canonicalPromptDigest": "ea1df2ec201ff03bab0cf92850dc2e177b04b475dd890b3761f00549ed187a68",
+      "q": {
+        "prompt": "Кого Банк России обвинил в посте из сотен букв «Ы» и «Ф»?",
+        "choices": [
+          "Стажёра",
+          "Кота-админа",
+          "Чат-бота",
+          "Робота-пылесоса"
+        ],
+        "correct": 1,
+        "explanation": "В феврале в канале ЦБ появился бессвязный пост. В шутливом объяснении пресс-служба сослалась на кота, устроившегося за клавиатурой.",
+        "reference": "https://www.m24.ru/news/12022026/873238"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 9.0,
+      "decision": "pass",
+      "reason": "M24 Feb12 and T-J Dec22 explicitly confirm the Central Bank joke blaming its cat; wording correctly distinguishes joke from actuality.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.m24.ru/news/12022026/873238",
+        "fact": "Moscow24 Feb12 and Radio1 https://radio1.ru/news/ekonomika/stalo-izvestno-o-tainstvennom-signale-tsb-rf-pered-resheniem-po-stavke/; December22 T—J lines107–116 year recap. The original joke, not proof of actual animal or employee error.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+      }
+    },
+    {
+      "id": "v48-draft-1-4",
+      "theme": "Лента 2026: реальные шутки и сюжеты",
+      "tier": 4,
+      "payloadSHA256": "1b93fb9858b14b912c92046664fa9f3ac59268ef6e7cc31b5a186a3331d1de8a",
+      "canonicalPromptDigest": "04f34e3cdbfd9d94e7404392b8e53f9f966d0665185ab86ca57c15b7e00ce333",
+      "q": {
+        "prompt": "Как в меме про новогодний бутерброд предложили экономить икру?",
+        "choices": [
+          "Рисовать икринки кетчупом",
+          "Намазывать её через трафарет",
+          "Класть икру по одной икринке с промежутками",
+          "Заменить масло чайной ложкой икры"
+        ],
+        "correct": 2,
+        "explanation": "Авторы шутки предложили оставлять между икринками по полтора сантиметра. Это пародия на праздничную экономию, а не кулинарный совет.",
+        "reference": "https://t-j.ru/economic-memes-2026/"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 9,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 9.0,
+      "decision": "pass",
+      "reason": "Direct T-J Dec22 specifically records spacing caviar 1.5 cm apart; funny visual mental image, distinct choices.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://t-j.ru/economic-memes-2026/",
+        "fact": "T—J Dec22 lines230–242 specifies actual joking instruction with 1.5 cm gaps. No retail price prediction, no image copied. Distractors are original and fictional.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+      }
+    },
+    {
+      "id": "v48-draft-1-5",
+      "theme": "Лента 2026: реальные шутки и сюжеты",
+      "tier": 5,
+      "payloadSHA256": "74a1f6dbe0ca52c2b4093b124595931a3c41d995d990cdc93c32f3204439fb23",
+      "canonicalPromptDigest": "5fff56d537cdb7e77d3542675dcc69c26e00114944ab8c4a032a945470132c75",
+      "q": {
+        "prompt": "Кого из «Фиксиков» озвучивал тот же актёр, что Зуса из «Гравити Фолз»?",
+        "choices": [
+          "Папуса",
+          "Дедуса",
+          "Профессора Чудакова",
+          "ДимДимыча"
+        ],
+        "correct": 2,
+        "explanation": "Профессора Чудакова и Зуса озвучивал Диомид Виноградов. В декабре мемные сообщества вспомнили эту неожиданную связь.",
+        "reference": "https://www.kinopoisk.ru/film/581653/cast/"
+      },
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 8,
+        "category": 8,
+        "mechanic": 8,
+        "relevance": 9,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 8
+      },
+      "mean": 8.3,
+      "decision": "pass",
+      "reason": "Distinct cast-role question rather than copied curator riddle: direct Kinopoisk cast lines10–13 and 24TV biography49–50 verify Diomid voiced both, all alternative characters actual but different performers. Dated curator context independently previously seen. Tier5 hard yet familiar cartoons; no direct audio fetched.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.kinopoisk.ru/film/581653/cast/",
+        "fact": "Direct stable Kinopoisk Fiksiki cast has Chudakov/Diomid Vinogradov; 24TV actor biography https://24h.tv/persons/diomid-vinogradov directly identifies Soos. Independent Vokrug TV https://www.vokrug.tv/person/show/genii_evgenevich_chudakov/ confirms Chudakov. Dec24 curator #2717 documents meme crossover context only, no verbatim phrase or question copied, source mirror https://telemoon.app/channel/memolodjiya/posts. No original sound fetched.",
+        "mediaKey": null,
+        "mediaPolicy": "Text-only sourced fact; no unlicensed image or clip retrieved"
+      },
+      "revisedFrom": "35ca6c2c7af9747af5db05354fd02c9b9cc02698ac807c102652ce228508c192"
+    },
+    {
+      "id": "v48-draft-2-1",
+      "theme": "Автопром: а так вообще можно?",
+      "tier": 1,
+      "payloadSHA256": "26e1ba2319e1703273b613bbf532d2b2070f11282d39388b528ca6283fcf2256",
+      "canonicalPromptDigest": "c33be8f0d5df065bd207263bcc687647d253c437ab88a631366897dd3f3bbe96",
+      "q": {
+        "prompt": "Водитель этой машины промахнулся мимо дороги или всё по плану?",
+        "choices": [
+          "Это затопленная машина на буксире",
+          "Она специально умеет плавать",
+          "Это кузов обычной машины на понтоне",
+          "Это компьютерный монтаж"
+        ],
+        "correct": 1,
+        "explanation": "Это Amphicar 770 — настоящий серийный автомобиль, который мог перемещаться по суше и воде.",
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/amphicar-1964/",
+        "credit": "Valder137 / Wikimedia Commons, CC BY 2.0; 2010-10-16; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Amphicar_770_1965_0479_Morning_swim_01_Lake_Mirror_Cassic_16Oct2010_%2814877015132%29.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "photo": "media/v16/m-167003057ec9d7.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.9,
+      "decision": "pass",
+      "reason": "Lane museum direct verifies amphibious car; actual replacement close source photograph clearly shows wake and car in water. Genuine visual deduction with funny framing.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/amphicar-1964/",
+        "fact": "Actual original photograph of 1965 Amphicar 770 on Lake Mirror, 16 October 2010. Museum verifies amphibious passenger car. Clear car side profile and wake; foreground spectators incidental. Not a suggestion to drive ordinary cars into water.",
+        "mediaKey": "amphicarclose",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-2-2",
+      "theme": "Автопром: а так вообще можно?",
+      "tier": 2,
+      "payloadSHA256": "9b71158fc7a33260799659e5503b10bc9ce4bace3e4c075b1973237dbca3ff41",
+      "canonicalPromptDigest": "4c4a6a0f6f0d03945edc6a3166ab97ab8325b6ffa6d6a777973f6513fb9cd80f",
+      "q": {
+        "prompt": "Как водитель попадал в салон этой маленькой BMW?",
+        "choices": [
+          "Через заднее окно",
+          "Через люк в крыше",
+          "Через обычную боковую дверь",
+          "Через дверь спереди"
+        ],
+        "correct": 3,
+        "explanation": "У BMW Isetta вместо обычного бокового входа открывалась вся передняя часть кузова.",
+        "reference": "https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-1181-1.bmw-isetta-model-series.html",
+        "credit": "Clayton Tang / Wikimedia Commons, CC BY-SA 3.0; 2013-06-11; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:BMW_Classic.JPG",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photo": "media/v16/m-0e3eeaf9eaa5b4.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.7,
+      "decision": "pass",
+      "reason": "BMW Group direct confirms front-door Isetta; visible handle and door seam, alternative exits plausible.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-1181-1.bmw-isetta-model-series.html",
+        "fact": "BMW Group Classic confirms Isetta front door; source photo clearly shows front door seam, handle and side profile, no normal side door. The car door is closed so answer not given outright. Public museum visitors incidental.",
+        "mediaKey": "isetta",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-2-3",
+      "theme": "Автопром: а так вообще можно?",
+      "tier": 3,
+      "payloadSHA256": "90af00da3e71b6433039b00721db0b151fa8fc6732380dfe4e6349742a842d66",
+      "canonicalPromptDigest": "3105c98f45d2c18c78b09509f81e45eace659fb6ea1a244b68b45429d9550a1e",
+      "q": {
+        "prompt": "Зачем этому автомобилю такой огромный пропеллер спереди?",
+        "choices": [
+          "Для охлаждения салона",
+          "Чтобы он ехал вперёд",
+          "Для сдувания снега",
+          "Чтобы заряжать аккумулятор на ветру"
+        ],
+        "correct": 1,
+        "explanation": "У французского Hélica 1921 года тягу создавал передний пропеллер. Машина ездила по земле, но не летала.",
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/leyat-helico-1919/",
+        "credit": "Lomita / Wikimedia Commons, CC BY-SA 4.0; 2017-11-05; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:L0641_-_Mus%C3%A9e_des_Arts_et_M%C3%A9tiers_-_Helica-propeller_car.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-d7909466de59b0.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.7,
+      "decision": "pass",
+      "reason": "Only factual reference changed to direct Lane museum; official indexed French exact object retained. Prior question, visual, options and attribution unchanged.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/leyat-helico-1919/",
+        "fact": "Lane Motor Museum directly opened lines152–159 confirms front-engine propeller propulsion; French museum exact-object index https://www.arts-et-metiers.net/musee/lhelica-fait-peau-neuve retains 1921 exhibit identification support. Same exact photo, prompt/options/explanation. No instructions, dimensions or construction guidance.",
+        "mediaKey": "helica",
+        "mediaPolicy": "Actual source, not a meme"
+      },
+      "revisedFrom": "fb3db3c166f5ee56d1302b27884f3b38ff6535a5675c73d5fead04710450feb2"
+    },
+    {
+      "id": "v48-draft-2-4",
+      "theme": "Автопром: а так вообще можно?",
+      "tier": 4,
+      "payloadSHA256": "10e0d01dbbe975bd793a89fe099ca623493bb032f12f145bdf48d7b147c41353",
+      "canonicalPromptDigest": "0f4b7b9f83fc7dd037235f56b02a26f8c49c48bc5da54815fc0ddff4de438617",
+      "q": {
+        "prompt": "Чего не было у оригинальной крошечной Peel P50, когда надо было парковаться?",
+        "choices": [
+          "Задней передачи",
+          "Ручного тормоза",
+          "Педали газа",
+          "Руля"
+        ],
+        "correct": 0,
+        "explanation": "У оригинальной P50 отсутствовала передача заднего хода. Её перемещали вручную за заднюю ручку.",
+        "reference": "https://www.britishmotormuseum.co.uk/online-collections/details-page?row_id=214724204365",
+        "credit": "Brian Snelson / Wikimedia Commons, CC BY 2.0; 2010-06-25; уменьшенная фотография, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:1964_Peel_P.50_-_Flickr_-_exfordy.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "photo": "media/v16/m-bb27a74d2e06cf.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 8,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.7,
+      "decision": "pass",
+      "reason": "British Motor Museum direct confirms original tiny P50 no reverse; photo materially shows scale and useful funny context; correctly excludes replicas.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.britishmotormuseum.co.uk/online-collections/details-page?row_id=214724204365",
+        "fact": "Photo source 1964 Peel P.50 metadata and British Motor Museum, manufacturer https://www.peelengineering.com/about confirm no reverse gear on original. New replicas differ. Actual red tiny single-seat car.",
+        "mediaKey": "peel",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-2-5",
+      "theme": "Автопром: а так вообще можно?",
+      "tier": 5,
+      "payloadSHA256": "390b6df95e583d75245fc8cf7ea0dfbabb06ba914c66ebfd73d6ca688edbaa3e",
+      "canonicalPromptDigest": "50f2d6f2802064432a7c77b161e28808ab6247c1d6f284e33615d89fc1ef9f62",
+      "q": {
+        "prompt": "Зачем в багажник этого Citroën 2CV поставили второй мотор?",
+        "choices": [
+          "Чтобы греть салон",
+          "Чтобы сделать полный привод",
+          "Чтобы запитать холодильник",
+          "Чтобы получить запасной аккумулятор"
+        ],
+        "correct": 1,
+        "explanation": "У Citroën 2CV Sahara один мотор приводил передние колёса, а второй — задние. Так обычная малолитражка получила полный привод.",
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/citroen-2cv-4x4-sahara-1962/",
+        "credit": "Crwpitman / Wikimedia Commons, CC BY-SA 4.0; 2014-02-24; кадрировано, WebP",
+        "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Sahara_Rear.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photo": "media/v16/m-fcf6abfee5a8da.webp",
+        "alt": "Фотография для вопроса"
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.8,
+      "decision": "pass",
+      "reason": "Lane direct line142 confirms two motors for four-wheel drive. Commons direct120–141 Crwpitman own-work Feb24 2014 CC BY-SA4. Actual 694×532 crop inspected: rear motor visible, placard answer not visible; exact source crop vs output mean pixel absolute difference2.35. Fair inference, grammatical choices.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.lanemotormuseum.org/collection/cars/item/citroen-2cv-4x4-sahara-1962/",
+        "fact": "Actual photo Crwpitman 24 Feb2014, own-work CC BY-SA4 Commons source shows rear lid raised and engine visibly inside trunk. Exact crop excludes museum plaque and peripheral distraction, no new elements. Lane museum accessible lines142–147 directly confirms both engines purpose four-wheel drive; Louwman Museum https://www.louwmanmuseum.nl/en/collections/automobiles/citroen-2cv-4x4-sahara independently confirms. No engineering build instructions.",
+        "mediaKey": "sahara",
+        "mediaPolicy": "Actual source, not a meme"
+      },
+      "revisedFrom": "2f92aec9185124521f3385216cebc2911f9cb62291647ac7ca46752bcd0b8321"
+    },
+    {
+      "id": "v48-draft-3-1",
+      "theme": "Звери, а звучат как техника",
+      "tier": 1,
+      "payloadSHA256": "8c0d85919643ff0784af1f781c92cbc42bdf490b921f5865d67cd43bb2d3cb16",
+      "canonicalPromptDigest": "9507eba7fb6503cbf9b111ba037366dc232cc93bcbcefccbb6684e0342bb2751",
+      "q": {
+        "prompt": "Кто в лесу включил такой «перфоратор»?",
+        "choices": [
+          "Сова",
+          "Дятел",
+          "Кукушка",
+          "Ворона"
+        ],
+        "correct": 1,
+        "explanation": "Это барабанная дробь большого пёстрого дятла. Он стучит по поверхности, чтобы издавать сигнал.",
+        "reference": "https://www.audubon.org/magazine/ask-kenn-can-i-identify-woodpeckers-their-drumming",
+        "credit": "Vladimir Yu. Arkhipov, Arkhivov / Wikimedia Commons, CC BY-SA 3.0; 2009-05-02; фрагмент, MP3",
+        "source": "https://commons.wikimedia.org/wiki/File:Dendrocopos_major.ogg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "media": {
+          "kind": "audio",
+          "file": "media/v16/m-3e573d37e16c82.mp3",
+          "variant": "original"
+        }
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.8,
+      "decision": "pass",
+      "reason": "Audubon direct and exact Arkhipov own recording. Distinct rhythmic percussion; phone proxy 300–8000 RMS -28.5 dBFS due to gaps, burst max200ms -17.9.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.audubon.org/magazine/ask-kenn-can-i-identify-woodpeckers-their-drumming",
+        "fact": "Vladimir Arkhipov own-work recorded in Kaluga region on 2 May 2009, CC BY-SA3.0 source. Actual waveform shows three discrete rapid percussive bursts at 0.3–1,3.3–4.2,8.4–9s. Audubon confirms nonfeeding communication drumming.",
+        "mediaKey": "woodpecker",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-3-2",
+      "theme": "Звери, а звучат как техника",
+      "tier": 2,
+      "payloadSHA256": "e69f8a5abe788a7a8618ff6aa5b5237365ded5ef391891cc3d86efa6cd98363a",
+      "canonicalPromptDigest": "182cc7f9e279982b88948f870d97a9497f9a4a3f326f74842409ce89dbf722e8",
+      "q": {
+        "prompt": "Кто подал этот сигнал, похожий на шуршащую погремушку?",
+        "choices": [
+          "Саранча",
+          "Жук",
+          "Гремучая змея",
+          "Геккон"
+        ],
+        "correct": 2,
+        "explanation": "Так звучит погремушка на хвосте гремучей змеи. Это предупреждающий звук.",
+        "reference": "https://www.nps.gov/grca/learn/nature/rattlesnakes.htm",
+        "credit": "U.S. Fish and Wildlife Service; Commons: Borisblue (conversion) / Wikimedia Commons, PD-USGov-FWS; recording date unknown; Commons 2007-07-04; фрагмент, MP3",
+        "source": "https://commons.wikimedia.org/wiki/File:Rattlesnake.ogg",
+        "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-FWS",
+        "media": {
+          "kind": "audio",
+          "file": "media/v16/m-13d8da2817bdb3.mp3",
+          "variant": "original"
+        }
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.7,
+      "decision": "pass",
+      "reason": "NPS direct warning rattle. Exact PD FWS natural recording, 300–8000 RMS -17.6,max200ms -14.5; clear broadband signal.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.nps.gov/grca/learn/nature/rattlesnakes.htm",
+        "fact": "U.S. Fish and Wildlife Service official-duty recording, PD USGov FWS exact Commons metadata. NPS confirms warning buzzing. Waveform sustained broadband high-frequency rattle. No suggestion to approach/handle animals.",
+        "mediaKey": "rattle",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-3-3",
+      "theme": "Звери, а звучат как техника",
+      "tier": 3,
+      "payloadSHA256": "c9453fe282a9b9913b7e386a3aac09a33316a25379b120d8039979102b43e3de",
+      "canonicalPromptDigest": "a7c04cfbc7eb3d1db0882db8d4b7974b2d02b9a27f3657b41f6d03ee5b1367e7",
+      "q": {
+        "prompt": "Это не тормоза! Кто так свистит в брачный период?",
+        "choices": [
+          "Вапити (олень)",
+          "Волк",
+          "Кабан",
+          "Медведь"
+        ],
+        "correct": 0,
+        "explanation": "Самцы вапити издают необычный высокий протяжный звук во время гона.",
+        "reference": "https://www.nps.gov/romo/learn/nature/elk.htm",
+        "credit": "Jim Pisarowicz / U.S. National Park Service / Wikimedia Commons, PD-USGov-NPS; recording date unknown; Commons 2006-01-14; фрагмент, MP3",
+        "source": "https://commons.wikimedia.org/wiki/File:American_Elk_Bugling.ogg",
+        "license": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS",
+        "media": {
+          "kind": "audio",
+          "file": "media/v16/m-0c006bf06101fb.mp3",
+          "variant": "original"
+        }
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 9,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.9,
+      "decision": "pass",
+      "reason": "NPS direct high mating bugle, exact official duty Jim Pisarowicz recording; rising call RMS -17.5, max -11.6 in phone band.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://www.nps.gov/romo/learn/nature/elk.htm",
+        "fact": "Jim Pisarowicz / NPS official duty recording; source Commons identifies American elk bugling, unknown original recording date. NPS description high-pitched squeal during mating season. Waveform and spectrogram show rising 1–2.5kHz vocal track.",
+        "mediaKey": "elk",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    },
+    {
+      "id": "v48-draft-3-4",
+      "theme": "Звери, а звучат как техника",
+      "tier": 4,
+      "payloadSHA256": "d29e1ce4402c5b12b6961685e80bee0f3237edebde8841b108d23454247b182d",
+      "canonicalPromptDigest": "7f59ae4917874d27e04544ee75943eea8f09c26e2a3abeaeb5acb0ec31690824",
+      "q": {
+        "prompt": "Этот лай записали в английском парке. Кто лает, хотя это не собака?",
+        "choices": [
+          "Барсук",
+          "Лисица",
+          "Косуля",
+          "Сурок"
+        ],
+        "correct": 1,
+        "explanation": "Это обыкновенная рыжая лисица. В архивной записи слышны два коротких лающих сигнала.",
+        "reference": "https://commons.wikimedia.org/wiki/File:Red_Fox_(Vulpes_vulpes)_(W1CDR0001529_BD12).ogg",
+        "credit": "Aubrey John Williams; The British Library Board / Wikimedia Commons, CC BY-SA 4.0; 1977-01-09; фрагмент, MP3",
+        "source": "https://commons.wikimedia.org/wiki/File:Red_Fox_%28Vulpes_vulpes%29_%28W1CDR0001529_BD12%29.ogg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "media": {
+          "kind": "audio",
+          "file": "media/v16/m-3e1f4a6da87ebc.mp3",
+          "variant": "original"
+        }
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.8,
+      "decision": "pass",
+      "reason": "Commons direct117–128 confirms British Library barking red fox Pinbury Park England VRT ticket permission CC BY-SA4. Indexed metadata author Aubrey John Williams Jan9 1977. Independently decoded 8.0 seconds, source excerpt correlation0.999843, peak0.8009; phone-band RMS -26.22 and 200ms peak -12.67 dBFS (500–5000 Hz), markedly audible proxy compared with held alligator. Physical audition not available; no music or new sound.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://commons.wikimedia.org/wiki/File:Red_Fox_(Vulpes_vulpes)_(W1CDR0001529_BD12).ogg",
+        "fact": "British Library recordist Aubrey John Williams, 9 Jan1977, Pinbury Park Gloucestershire England, exact VRT #2015111010010706 CC BY-SA4.0 permission. Source explicitly red fox barks. Source-page MP3 rendition downloaded, eight-second contiguous excerpt from21.8s, no music and no generated sound. Peak0.801, 500–5000Hz full RMS -26.20dBFS (silence gaps), 200ms max -13.14dBFS, supports audibility on small phone speaker proxy much stronger than held alligator -24.4dBFS peak window. Two distinct bursts above 500Hz. Physical audio audition not available, independent gate required.",
+        "mediaKey": "fox",
+        "mediaPolicy": "Actual source, not a meme"
+      },
+      "revisedFrom": "f50d2fb5bee5cff806c5073d38a3076737f8a998bde3fcead10e0d6ec921369b"
+    },
+    {
+      "id": "v48-draft-3-5",
+      "theme": "Звери, а звучат как техника",
+      "tier": 5,
+      "payloadSHA256": "db4000b45cb7bd19cb3d66a319c30fabfd0964f958295cc96997080751326bb3",
+      "canonicalPromptDigest": "8ab40d631e6cddbab9c5d9ac1404de570b206029aa25957496d1e31d69c3fa49",
+      "q": {
+        "prompt": "В лесу Коста-Рики записали этот рёв. Какая обезьяна так звучит?",
+        "choices": [
+          "Капуцин",
+          "Саймири",
+          "Ревун",
+          "Игрунка"
+        ],
+        "correct": 2,
+        "explanation": "Это колумбийский ревун. Громкие низкие крики помогают ревунам сообщать другим группам о своём присутствии.",
+        "reference": "https://animals.sandiegozoo.org/animals/monkey",
+        "credit": "Richard Ranft; The British Library Board / Wikimedia Commons, CC BY 4.0; 1985-05-02; фрагмент, MP3",
+        "source": "https://commons.wikimedia.org/wiki/File:Mantled_Howler_Monkey_%28Alouatta_palliata%29_%28W_ALOUATTA_PALLIATA_R1_C2%29.ogg",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "media": {
+          "kind": "audio",
+          "file": "media/v16/m-431e58cd2cffaf.mp3",
+          "variant": "original"
+        }
+      },
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "reaction": 9,
+        "category": 9,
+        "mechanic": 9,
+        "relevance": 8,
+        "discussion": 8,
+        "naturalness": 9,
+        "replay": 9
+      },
+      "mean": 8.7,
+      "decision": "pass",
+      "reason": "Exact British Library VRT CC BY4 Richard Ranft May2 1985 Costa Rica, San Diego Zoo direct howler signaling. Phone 300–8000 RMS -22.4 max -12.7; 500–5000 RMS -24.9 max -16.2. Distinct bursts.",
+      "hardStops": [],
+      "sourceEvidence": {
+        "reference": "https://animals.sandiegozoo.org/animals/monkey",
+        "fact": "British Library recordist Richard Ranft, 2 May 1985, Santa Rosa National Park Costa Rica, exact VRT confirmed CC BY4 from rightsholder British Library Board. San Diego Zoo confirms unusually loud deep howling. Three bursts in excerpt (14–25s source); rich natural harmonic growls, no obvious music.",
+        "mediaKey": "howler",
+        "mediaPolicy": "Actual source, not a meme"
+      }
+    }
+  ],
+  "mediaProof": {
+    "exact10sourceAndOutputHashes": true,
+    "sourceDerivativeDisclosure": "Wikimedia downloaded licensed 960px photo derivatives, not full-res originals; author-label retained.",
+    "audio": "All five exact supplied files single audio stream, natural wildlife source metadata, decoded transformed vs source correlations .99806–1.0; phone proxy 300–8000 and 500–5000 measurements, not physical audition. No copyrighted music fetched.",
+    "rights": "Exact CC/PD authors/rights source pages independently verified. Not all licensed items appropriate for gameplay.",
+    "limitations": "No physical phone or actual model auditory playback; no live app integration.",
+    "revision": "Eight previous assets exact; Sahara and fox replace held Dymaxion/alligator. New source/output hashes and sizes verified. Actual Sahara crop visually inspected; fox 8.0s decoded source correlation .999843 and phone band metrics above; physical audition unavailable."
+  },
+  "duplicateProof": {
+    "historicalDistinct24to45": 1452,
+    "prior46and47": 25,
+    "actual47Quiz": 990,
+    "exactPromptDuplicates": 0,
+    "exactMediaPathsDuplicated": 0,
+    "semanticSearch": "Compared wedding/fuel, cat admin/Ы letters, caviar, voice roles, all vehicle models and animal calls against historical/current question bodies; no same factual gameplay slot."
+  },
+  "previousGateSha256": "feea1a45d9a4fb01657221d98bf3ec3f57191c815731e6ed24029a82eb52409a",
+  "refreezeSha256": "be34cc1387f94d26024bed81a0bdc78521cd62fba4a49b51220dddfd0182ddba",
+  "limitations": "No physical phone or actual model auditory playback, no runtime integration or prod. Phone-speaker proxy only."
+}

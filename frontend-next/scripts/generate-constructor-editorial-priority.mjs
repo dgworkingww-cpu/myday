@@ -420,6 +420,71 @@ for(const [i,r] of auditF.entries()){
  add(row,r.decision,v.mean,r.hardFailures,r.reason,auditFDir+'audit-f-review.json',i);
 }
 
+
+// V43 independently accepted NEW strict single-topic (plus compulsory adult umbrella) cards.
+const sparse43Dir='docs/editorial-sources/iterations/v43-sparse-social/';
+const sparse43Ledger=load(sparse43Dir+'ledger.json'),sparse43By=new Map(sparse43Ledger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(sparse43Ledger.files)){load(sparse43Dir+file);if(inputs[sparse43Dir+file]!==hash)throw Error('Sparse43 exact source mismatch '+file);}
+const sparse43Seen=new Set(),sparse43All=new Map();
+for(const batch of sparse43Ledger.batches){
+ const candidates=load(sparse43Dir+batch.candidate),gate=load(sparse43Dir+batch.gate),accepted=load(sparse43Dir+batch.accepted),cb=new Map(candidates.map(r=>[r.id,r])),gb=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cb.size!==batch.candidateCount||gb.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||gate.candidateSHA256!==inputs[sparse43Dir+batch.candidate])throw Error('Sparse43 gate linkage '+batch.batch);
+ for(const c of candidates){if(digest(c.payloadProposal)!==c.payloadProposalDigest)throw Error('Sparse43 author digest '+c.id);const r=gate.rows.find(x=>x.id===c.id);if(!r||r.payloadProposalDigest!==c.payloadProposalDigest||JSON.stringify(r.payloadProposal)!==JSON.stringify(c.payloadProposal))throw Error('Sparse43 gate exact preimage '+c.id);const earlier=sparse43All.get(c.id)??[];if(c.reroundOf&&!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.reroundOf.originalPayloadDigest))throw Error('Sparse43 missing prior held preimage '+c.id);sparse43All.set(c.id,earlier.concat(r));}
+ for(const [i,r] of accepted.entries()){
+  const c=cb.get(r.id),g=gb.get(r.id),l=sparse43By.get(r.id);
+  if(!c||!g||!l||sparse43Seen.has(r.id)||JSON.stringify(g)!==JSON.stringify(r)||r.scope!=='constructor'||r.topics.length!==(r.adult?2:1)||r.topics.includes('adult')!==r.adult||r.decision!=='pass'||r.hardFailures.length||r.mean<8||l.score!==r.mean||l.batch!==batch.batch||l.acceptedIndex!==i||l.proposalDigest!==r.payloadProposalDigest)throw Error('Sparse43 independent gate mismatch '+r.id);
+  const values=Object.values(r.scores10).filter(x=>x!==null);if(Object.keys(r.scores10).length!==10||values.some(x=>!Number.isFinite(x)||x<8||x>10)||Math.abs(values.reduce((a,b)=>a+b,0)/values.length-r.mean)>.006)throw Error('Sparse43 invalid score '+r.id);
+  const {quality,...draft}=l.after,s=r.scores10,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5)));
+  const expected={interest:half((s.mechanicFit+s.replayDesire)/4),originality:half(s.originality/2),emotionalReaction:half(s.emotionalReaction/2),relevance:half((s.categoryFit+s.relevance)/4),naturalness:half(s.naturalness/2)};
+  if(digest(r.payloadProposal)!==r.payloadProposalDigest||JSON.stringify(draft)!==JSON.stringify(r.payloadProposal)||JSON.stringify(c.payloadProposal)!==JSON.stringify(r.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Sparse43 payload mismatch '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Sparse43 runtime mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,sparse43Dir+batch.accepted,i);sparse43Seen.add(r.id);
+ }
+}
+if(sparse43Seen.size!==sparse43By.size||sparse43Ledger.afterConstructor-sparse43Ledger.beforeConstructor!==sparse43Seen.size)throw Error('Sparse43 exact count');
+for(const [id,versions] of sparse43All)if(!sparse43Seen.has(id)&&by.has(id))throw Error('Sparse43 held id integrated '+id);
+
+
+// Seventh disjoint audit G: exact independently accepted local replacements only.
+const auditGDir='docs/editorial-sources/iterations/v43-audit-g/';
+const auditGLedger=load(auditGDir+'ledger.json'),auditGBy=new Map(auditGLedger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(auditGLedger.files)){load(auditGDir+file);if(inputs[auditGDir+file]!==hash)throw Error('Audit-G exact source mismatch '+file);}
+if(auditGBy.size!==auditGLedger.rows.length||auditGLedger.beforeConstructor!==auditGLedger.afterConstructor)throw Error('Audit-G exact counts');
+const previousGHolds=new Map();
+for(const batch of auditGLedger.batches){
+ const candidates=load(auditGDir+batch.candidate),gate=load(auditGDir+batch.gate),accepted=load(auditGDir+batch.accepted),cBy=new Map(candidates.map(r=>[r.id,r])),gBy=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cBy.size!==batch.candidateCount||gBy.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[auditGDir+batch.candidate])throw Error('Audit-G gate linkage '+batch.kind);
+ if(!['g1','g2'].includes(batch.kind)){for(const r of candidates){const old=previousGHolds.get(r.id);if(!old||old.beforeDigest!==r.beforeDigest||JSON.stringify(old.beforePayload)!==JSON.stringify(r.beforePayload))throw Error('Audit-G reround preimage '+r.id);}}
+ for(const [i,r] of accepted.entries()){
+  const c=cBy.get(r.id),g=gBy.get(r.id),l=auditGBy.get(r.id),scores=Object.values(r.scores10),rated=scores.filter(x=>x!==null);
+  if(!c||!g||JSON.stringify(g)!==JSON.stringify(r)||r.decision!=='pass'||r.hardFailures.length||scores.length!==10||rated.some(x=>!Number.isFinite(x)||x<8||x>10)||r.mean<8||Math.round(rated.reduce((a,b)=>a+b,0)/rated.length*100)/100!==r.mean)throw Error('Audit-G invalid verdict '+r.id);
+  if(r.scope!=='constructor'){if(l)throw Error('Audit-G nonconstructor unexpectedly integrated');continue;}
+  if(!l||l.kind!==batch.kind||l.score!==r.mean||rated.length!==10&&!(rated.length===9&&r.game==='wrong'&&r.scores10.humor===null))throw Error('Audit-G constructor mismatch '+r.id);
+  for(const key of ['beforePayload','beforeDigest','afterPayload','afterPayloadDigest','afterPromptDigest'])if(JSON.stringify(c[key])!==JSON.stringify(r[key]))throw Error('Audit-G candidate changed '+r.id);
+  for(const key of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[key])!==JSON.stringify(r.afterPayload[key]))throw Error('Audit-G scope changed '+r.id);
+  if(digest(r.afterPayload)!==r.afterPayloadDigest||digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforeDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforeDigest)throw Error('Audit-G exact linkage '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Audit-G selector mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,auditGDir+batch.accepted,i);
+ }
+ for(const r of gate.rows){if(r.decision==='pass')previousGHolds.delete(r.id);else previousGHolds.set(r.id,r);}
+}
+if(JSON.stringify([...previousGHolds.keys()])!==JSON.stringify(auditGLedger.heldFinalIDs))throw Error('Audit-G hold list mismatch');
+for(const id of previousGHolds.keys()){if(auditGBy.has(id))throw Error('Audit-G held proposal integrated');}
+const auditG=load(auditGDir+'audit-g-review.json'),sampleG=load(auditGDir+'audit-g-sample.json'),checkG=load(auditGDir+'audit-g-check.json'),summaryG=load(auditGDir+'audit-g-summary.json');
+if(auditG.length!==150||sampleG.rows.length!==150||!checkG.ok||summaryG.ledgerSha256!==inputs[auditGDir+'audit-g-review.json']||summaryG.sampleSha256!==inputs[auditGDir+'audit-g-sample.json'])throw Error('Audit-G history linkage');
+const priorGIds=new Set([...audited,...auditB,...auditC,...auditD,...auditE,...auditF].map(r=>r.id)),sampleGBy=new Map(sampleG.rows.map(r=>[r.id,r]));
+if(priorGIds.size!==720||new Set(auditG.map(r=>r.id)).size!==150)throw Error('Audit-G historical disjoint count');
+for(const r of auditG){const sr=sampleGBy.get(r.id);if(priorGIds.has(r.id)||!sr||sr.promptDigest!==r.promptDigest||JSON.stringify(sr.payload)!==JSON.stringify(r.actualPayload)||sr.prompt!==r.actualPrompt)throw Error('Audit-G disjoint/sample mismatch '+r.id);}
+const origG=checkLedgerV2(sampleG,auditG);if(!origG.ok)throw Error('Audit-G original evidence invalid '+JSON.stringify(origG.issues));
+const beforeG={...inv,rows:inv.rows.map(r=>{const l=auditGBy.get(r.id);return l?{...r,prompt:l.before.prompt,payload:l.before,promptDigest:l.priorDigest}:r;})};
+const currentG=checkLedgerV2(beforeG,auditG.filter(r=>r.reviewContext.scope==='constructor'));if(!currentG.ok)throw Error('Audit-G original constructor mismatch '+JSON.stringify(currentG.issues));
+for(const [i,r] of auditG.entries()){
+ const row=exact(r.id,r.promptDigest,r.reviewContext);if(!row)continue;
+ if(JSON.stringify(r.actualPayload)!==JSON.stringify(row.payload)||r.actualPrompt!==row.prompt)throw Error('Audit-G current payload mismatch '+r.id);
+ const v=checkReviewV2(row,r);if(v.issues.length)throw Error('Invalid audit-G row '+r.id);
+ add(row,r.decision,v.mean,r.hardFailures,r.reason,auditGDir+'audit-g-review.json',i);
+}
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

@@ -1,3 +1,4 @@
+import MediaCredit from "./MediaCredit";
 import QuestionRevealMedia from "./QuestionRevealMedia";
 import type {RevealMedia} from "../../../supabase/functions/myday-svoyak/reveal-media.ts";
 import {MultimediaClueV16} from "./MultimediaClueV16";
@@ -44,7 +45,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?47:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?48:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -123,7 +124,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  const audible=!!room?.question&&(phase==="buzz"||phase==="answer"||phase==="race"||phase==="final");
  const voiceId=audible&&room?(phase==="final"?room.code+":final":room.code+":"+room.arena?.round+":"+room.clue?.cell):null;
  // New Hub44 media uses the same opaque pilot with unanimous server acknowledgement. Prior pinned Hub rooms keep their former controls.
- const hubMedia44=!!hub&&(room?.rules?.catalog===44||room?.rules?.catalog===45||room?.rules?.catalog===46||room?.rules?.catalog===47)&&!!room.clue;
+ const hubMedia44=!!hub&&(room?.rules?.catalog===44||room?.rules?.catalog===45||room?.rules?.catalog===46||room?.rules?.catalog===47||room?.rules?.catalog===48)&&!!room.clue;
  const pilot=audible&&(!hub||hubMedia44)?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
  const mediaGate=hubMedia44?room?.mediaGate:undefined;
@@ -331,7 +332,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
       </div>
      </dialog>
     </figure>:
-    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={photoAlt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</figcaption>}</figure>)}
+    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={photoAlt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption><MediaCredit credit={q.credit} source={q.source} license={q.license}/></figcaption>}</figure>)}
 
    {isTusnya()&&q.photo&&photoError&&phase!=="reveal"?<p className="online-alt" role="status">Картинка не загрузилась. Ответ не раскрывается.</p>:(photoError||!q.photo)&&photoAlt&&<p className="online-alt">{photoAlt}</p>}
    {isTusnya()&&!q.photo&&(q.visual||legacyPhoto)&&(legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="online-alt" role="status">Картинка недоступна. Ответ не раскрывается.</p>)}
@@ -370,7 +371,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    {audible&&isTusnya()&&!room.reading&&(phase==="buzz"||phase==="answer")&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {phase==="reveal"&&<><div className={"game-explanation sv-reveal-card"+(isTusnya()?" tusnya-feedback":"")} data-outcome={turn.outcome} data-tusnya-result={isTusnya()?turn.outcome==="right"?"right":turn.outcome==="missed"?"miss":undefined:undefined}>
      <span className={"sv-reveal-kicker"+(isTusnya()?" tusnya-feedback-label":"")}>{turn.outcome==="right"?<><Check size={15} aria-hidden="true"/>{nameAt(turn.winner)?"Верно · "+nameAt(turn.winner):"Засчитано"}</>:turn.outcome==="timeout"?<><Timer size={15} aria-hidden="true"/>Время вышло</>:<>{isTusnya()&&turn.outcome==="missed"?<><X size={15} aria-hidden="true"/>Ответ не засчитан</>:<><ListChecks size={15} aria-hidden="true"/>Правильный вариант</>}</>}</span>
-     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{(pilot||q.revealMedia)&&q.credit&&<p className="game-note" style={q.revealMedia?{display:"block"}:undefined}>{q.credit}{q.source&&<> · <a href={q.source} target="_blank" rel="noreferrer">Источник</a></>}{q.license&&<> · <a href={q.license} target="_blank" rel="noreferrer">Лицензия</a></>}</p>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{q.reference==="https://www.justjared.com/2026/11/28/whitney-leavitt-reacts-after-viewers-spot-her-fake-texting-in-all-for-christmas/"?"Источник факта":turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":turn&&["Из русской ленты: ноябрь–декабрь 2026","Декабрьская лента: от котов до абсурда","Какие штуки придумали к Новому году","Декабрь: мемы из игр и не только","Хочу на Тайного Санту: декабрьские странности","Декабрь: чем закончился мем?","Новый год: подарки и декор с приколом"].includes(room.themes[Math.floor(turn.cell/rowSize)])?"Источник факта":"Первичный источник"}</a>}</div>
+     <strong>Ответ: {q.answer??q.choices?.[q.correct??-1]}</strong>{turn.written&&<p>Введённый ответ: {turn.written}</p>}<p>{q.explanation}</p>{(pilot||q.revealMedia)&&q.credit&&<MediaCredit credit={q.credit} source={q.source} license={q.license}/>}{q.reference&&(!pilot||q.reference!==q.source)&&<a href={q.reference} target="_blank" rel="noreferrer">{q.reference==="https://www.justjared.com/2026/11/28/whitney-leavitt-reacts-after-viewers-spot-her-fake-texting-in-all-for-christmas/"?"Источник факта":turn&&room.themes[Math.floor(turn.cell/rowSize)]?.match(/плейлиста|новой школы/i)?"Оригинал / релиз":turn&&["Из русской ленты: ноябрь–декабрь 2026","Декабрьская лента: от котов до абсурда","Какие штуки придумали к Новому году","Декабрь: мемы из игр и не только","Хочу на Тайного Санту: декабрьские странности","Декабрь: чем закончился мем?","Новый год: подарки и декор с приколом"].includes(room.themes[Math.floor(turn.cell/rowSize)])?"Источник факта":"Первичный источник"}</a>}</div>
     {q.revealMedia&&<QuestionRevealMedia source={q.revealMedia} onPlay={voice.hush}/>} {canAdvance&&<button type="button" className="game-primary" disabled={pending} onClick={()=>void act("next")}>Дальше <ChevronRight size={17}/></button>}{!canAdvance&&!room.deadline&&<p className="game-note">Ждём, пока ведущий или игрок с правом хода откроет табло.</p>}</>}
   </article>}
   {phase==="wager"&&<form className="game-card game-finale sv-final-wager" onSubmit={e=>{e.preventDefault();const amount=parseStake(wager,Math.max(me.points,0));if(amount!==null&&room.ownWager===null)void act("wager",{amount});}}>

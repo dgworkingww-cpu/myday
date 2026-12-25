@@ -1,0 +1,559 @@
+[
+  {
+    "inventoryId": "constructor:v43-a-who-jealousy-01",
+    "id": "constructor:v43-a-who-jealousy-01",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас назло купит парфюм, который партнёр похвалил у коллеги?",
+    "payloadProposal": {
+      "id": "v43-a-who-jealousy-01",
+      "game": "who",
+      "prompt": "Кто из нас назло купит парфюм, который партнёр похвалил у коллеги?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "03ae31ae5a55ffb4f50e8065944e1c12818876927cf88781ba5bb33fdf953faf",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific jealous copying rather than vague pronoun or existing compliment",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5196850393700787,
+        "constructor:v42-c-who-jealousy-01",
+        "Кто из нас приревнует к коту, если партнёр зовёт его «мой любимый»?"
+      ],
+      [
+        0.512,
+        "constructor:b17-wh-028",
+        "Кто из нас назовёт интимное фото в галерее «показания счётчика»?"
+      ],
+      [
+        0.5068493150684932,
+        "constructor:b05-wh-025",
+        "Кто из нас снимет пародию на изменщика, который забыл убрать второй букет из машины?"
+      ],
+      [
+        0.5038167938931297,
+        "constructor:b05-wh-003",
+        "Кто из нас покупает тетрадь для каждой пары, а пишет в итоге на чеке?"
+      ],
+      [
+        0.49612403100775193,
+        "constructor:v42-a-who-couples-03",
+        "Кто из нас подарит партнёру два билета на футбол и скажет «это нам»?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 0,
+      "originalPayloadDigest": "7cfa3606723848c1d9c47e4020ac543b2dcebf9ada8e57bae2e94d7dd70deca3",
+      "independentReason": "«Его» может означать партнёра или коллегу, а слово «коллега» само по себе не подчёркивает ревность. Уже есть b02-wh-006 шутка с обращением «коллеги». Нужен однозначный смешной поступок ревнивого друга, не игра слов с неясным адресатом.",
+      "hardFailures": [
+        "unclear-antecedent",
+        "weak-reaction"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-who-jealousy-02",
+    "id": "constructor:v43-a-who-jealousy-02",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас устроит сцену ревности, если пароль от Wi-Fi — день рождения бывшего?",
+    "payloadProposal": {
+      "id": "v43-a-who-jealousy-02",
+      "game": "who",
+      "prompt": "Кто из нас устроит сцену ревности, если пароль от Wi-Fi — день рождения бывшего?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "71f0cc3908ab10bee4a8046d6072d11de7460cf72ec46231adb10172b9734e40",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "distinct symbolic reminder and specific reaction; fictional no request for actual password",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.4892086330935252,
+        "constructor:v42-c-who-jealousy-01",
+        "Кто из нас приревнует к коту, если партнёр зовёт его «мой любимый»?"
+      ],
+      [
+        0.4864864864864865,
+        "constructor:v42-a-who-redflags-03",
+        "Кто из нас поверит, что «я не ревнивый» и 28 пропущенных звонков — совпадение?"
+      ],
+      [
+        0.4864864864864865,
+        "constructor:v42-a-who-redflags-03",
+        "Кто из нас поверит, что «я не ревнивый» и 28 пропущенных звонков — совпадение?"
+      ],
+      [
+        0.47904191616766467,
+        "constructor:b05-wh-033",
+        "Кто из нас предложит странную насадку от пылесоса как свадебный подарок и не увидит подвоха?"
+      ],
+      [
+        0.46153846153846156,
+        "ordinary:who:memes:70147f8fe55df79aea4f",
+        "Кто из нас на серьёзной контрольной увидит ответ 67 и непроизвольно покажет жест?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 1,
+      "originalPayloadDigest": "ca84bc31ccaf4ed1e45c832f192459dd184b78939a5381165bc9818a2d655c8a",
+      "independentReason": "Ревность из-за сердечка уже лежит в b17-wh-029 (вычислит измену по одному сердечку в переписке). В предыдущей партии была также предложена ревность к сердечку коллеге. Стаканчик не меняет суть голосования: герои опять подозревают измену по сердцу. Выбрать другой комический механизм.",
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-charades-redflags-01",
+    "id": "constructor:v43-a-charades-redflags-01",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "redFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Швыряет тарелку",
+    "payloadProposal": {
+      "id": "v43-a-charades-redflags-01",
+      "game": "charades",
+      "prompt": "Швыряет тарелку",
+      "topics": [
+        "redFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "0ca070ccf533093b373dd81ae4daaa1c8fa2a3f060cb5d018555a2f784ad2abb",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "two words visible angry imaginary mime, no actual objects or harm; clear behavior red flag",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5714285714285714,
+        "constructor:b05-ch-033",
+        "Дырявые трусы"
+      ],
+      [
+        0.56,
+        "ordinary:charades:holiday:32a3343480518a865a2f",
+        "Нести ёлку"
+      ],
+      [
+        0.5,
+        "constructor:b12-ch-022",
+        "Корсет на вешалке"
+      ],
+      [
+        0.48484848484848486,
+        "constructor:b12-ch-004",
+        "Шуршащая шпаргалка"
+      ],
+      [
+        0.48484848484848486,
+        "constructor:b03-ch-016",
+        "Ревнует к телефону"
+      ]
+    ],
+    "reroundOf": {
+      "index": 2,
+      "originalPayloadDigest": "6bcd307f06fa1a3ad0ade14622bd2d9de6a5be4e01fa1c282439eca06dc1f306",
+      "independentReason": "Жестами понятно «читать книгу», но дневник, чужая принадлежность и нарушение границ неразличимы без слов. Уже «Подслушивает звонок» в том же строгом пуле: ещё одна тайная проверка. Нужен визуально однозначный красный флаг с узнаваемым предметом/действием.",
+      "hardFailures": [
+        "mime-ambiguity",
+        "weak-humor"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-lie-adultcheating-01",
+    "id": "constructor:v43-a-lie-adultcheating-01",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Два поступка, которые ты реально считаешь изменой, и один придуманный. Пусть угадают ложь.",
+    "payloadProposal": {
+      "id": "v43-a-lie-adultcheating-01",
+      "game": "lie",
+      "prompt": "Два поступка, которые ты реально считаешь изменой, и один придуманный. Пусть угадают ложь.",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "6a0a6e8d03cfe66de276b0d50459cc2e93009aa900c44c3a5116a01bcf7af1f9",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 0
+    },
+    "reason": "two true personal boundaries, one fabricated belief presented as real; no intimate stories",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6134969325153374,
+        "constructor:b18-li-002",
+        "Два странных предмета, которые ты реально видел в багажнике, и один придуманный."
+      ],
+      [
+        0.6103896103896104,
+        "ordinary:lie:memes:55d180f4f8d0a572b0fd",
+        "Два мема из 2016-го, по которым ты реально скучаешь, и один выдуманный."
+      ],
+      [
+        0.6060606060606061,
+        "constructor:v42-b-lie-exes-01",
+        "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный."
+      ],
+      [
+        0.6060606060606061,
+        "constructor:v42-b-lie-exes-01",
+        "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный."
+      ],
+      [
+        0.5987261146496815,
+        "constructor:b09-li-003",
+        "Два звука машины, которые ты реально принял за поломку, и один выдуманный."
+      ]
+    ],
+    "reroundOf": {
+      "index": 3,
+      "originalPayloadDigest": "ce8ce8154ffe89507f6db6fade8eef384db16d3ff9fa4b2a8cf9d53046388e82",
+      "independentReason": "Сильная тема про границу измены, но инструкция требует 2 реально неприемлемых и 1 реально нормальный поступок. Все три честные, а не две правды и одна ложь; игроки отгадывают исключение, не выдумку. Просить именно выдумать свою границу, не принуждать рассказывать прошлый секс. Серьёзный спор, не намеренная шутка.",
+      "hardFailures": [
+        "lie-mechanic-ambiguity"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-lie-midnight-01",
+    "id": "constructor:v43-a-lie-midnight-01",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "adult",
+      "midnight"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Два своих реально пошлых желания, которые озвучил бы только после полуночи, и одно выдуманное.",
+    "payloadProposal": {
+      "id": "v43-a-lie-midnight-01",
+      "game": "lie",
+      "prompt": "Два своих реально пошлых желания, которые озвучил бы только после полуночи, и одно выдуманное.",
+      "topics": [
+        "adult",
+        "midnight"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "781b1c8219f8cb015ed73eb385ccc710e25b46a59a7e4e9240523229b6323fd4",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+    },
+    "reason": "two true adult preferences and one fake; voluntary skip, no actual enactment or intimate stories",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.6037735849056604,
+        "ordinary:lie:holiday:885ac348f187598514c3",
+        "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+      ],
+      [
+        0.5909090909090909,
+        "constructor:b09-li-019",
+        "Два совершенно странных мнения, которыми ты реально удивил компанию, и одно придуманное."
+      ],
+      [
+        0.5862068965517241,
+        "ordinary:lie:holiday:204a1d9ad9b8435e796b",
+        "Два реально странных поздравления с Новым годом, которые ты слышал, и одно выдуманное."
+      ],
+      [
+        0.5837837837837838,
+        "constructor:b09-li-036",
+        "Два нелепых места для первого свидания, которые тебе действительно предлагали, и одно выдуманное."
+      ],
+      [
+        0.5837837837837838,
+        "constructor:b02-li-007",
+        "Две реально отправленные фразы, за которые тебе было стыдно утром после секса, и одну выдуманную."
+      ]
+    ],
+    "reroundOf": {
+      "index": 4,
+      "originalPayloadDigest": "08dc414d9fc5697459164ebdef0c98dec7ab0935eee2774e31b2e58bca559f39",
+      "independentReason": "Два реальных невысказанных желания именно после полуночи и в постели: это искусственная комбинация времени и ситуации, не все смогут назвать два. Уровень5 не достигается автоматически упоминанием постели. Короткий контекст, допускающий две реально смешные услышанные реплики без интимных подробностей, был бы играбельнее; проверить близкий ночной флирт предыдущего набора.",
+      "hardFailures": [
+        "experience-bottleneck",
+        "adult-intensity-weakness"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-alias-childhood-03",
+    "id": "constructor:v43-a-alias-childhood-03",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "childhood"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Зуб под подушкой",
+    "payloadProposal": {
+      "id": "v43-a-alias-childhood-03",
+      "game": "alias",
+      "prompt": "Зуб под подушкой",
+      "topics": [
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "forbidden": [
+        "фея",
+        "деньги",
+        "выпал"
+      ]
+    },
+    "payloadProposalDigest": "aa90d8e05598ef8ae8479acc60ba33c47fb2977d12b1f4f9a71b221d4e2b781a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "three-word recognizable childhood ritual, original taboos",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.48484848484848486,
+        "constructor:b18-al-013",
+        "Селёдка под шубой"
+      ],
+      [
+        0.43478260869565216,
+        "ordinary:alias:party:cffae12e0d61dc71469b",
+        "Попкорн"
+      ],
+      [
+        0.43478260869565216,
+        "ordinary:alias:holiday:42a4e9ec81ff93ba017f",
+        "Подарок"
+      ],
+      [
+        0.42424242424242425,
+        "constructor:b09-al-016",
+        "Воздушный поцелуй"
+      ],
+      [
+        0.41379310344827586,
+        "constructor:b18-al-016",
+        "Чат поддержки"
+      ]
+    ],
+    "reroundOf": {
+      "index": 13,
+      "originalPayloadDigest": "8c912e150e053278de62da9381531e844aee9e0c600553360e46942523f7b5b9",
+      "independentReason": "Четыре слова, табу уже дают детский ритуал, но точное «молочный» придётся долго договаривать. Лучше «Зуб под подушкой» (три слова), сохранить запреты только после независимой проверки. Пользователь просил не замудрённо; идея хороша, сейчас держать.",
+      "hardFailures": [
+        "alias-length-friction"
+      ]
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-a-alias-exes-02",
+    "id": "constructor:v43-a-alias-exes-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "exes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Раздел имущества",
+    "payloadProposal": {
+      "id": "v43-a-alias-exes-02",
+      "game": "alias",
+      "prompt": "Раздел имущества",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "развод",
+        "вещи",
+        "делить"
+      ]
+    },
+    "payloadProposalDigest": "06c73d01b4b3c81fe8132cb37e46ab4da53a0112649b987c05bd6c459593af30",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "two-word common breakup concept, distinguish from divorce process itself",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.46153846153846156,
+        "ordinary:alias:party:9d58fa00e9745ebb1cf8",
+        "Дегустация"
+      ],
+      [
+        0.45161290322580644,
+        "constructor:v42-b-alias-adultcheating-01",
+        "Алиби изменщика"
+      ],
+      [
+        0.45161290322580644,
+        "constructor:v42-b-alias-adultcheating-01",
+        "Алиби изменщика"
+      ],
+      [
+        0.45161290322580644,
+        "constructor:v42-b-alias-adultcheating-01",
+        "Алиби изменщика"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b02-al-001",
+        "Расставание"
+      ]
+    ],
+    "reroundOf": {
+      "index": 15,
+      "originalPayloadDigest": "02c91cb2309d6bea3258b27334c8e9db78d670a2a7df1bd734d0a6ba862a5754",
+      "independentReason": "Четырёхсловное выражение и несколько правдоподобных формулировок (встретить бывшего, столкнулся с бывшими) вместо узнаваемого термина. Неловкость есть, но отгадывание точной длинной формы замедляет лёгкую игру. Сократить до устойчивой короткой фразы.",
+      "hardFailures": [
+        "alias-length-friction",
+        "common-paraphrase-ambiguity"
+      ]
+    }
+  }
+]

@@ -1,0 +1,555 @@
+{
+  "candidateSHA256": "f0eb84814eed3364dfabbe1772cb4b3c979ef189f111540cd18a17eea9805b6e",
+  "baselineInventorySHA256": "ef00f34981e4e47e3c301b2036b1c7cc961b117b9e8d8f5be52b3ee2524f683f",
+  "baselineRows": 6135,
+  "criteria": "Every applicable axis >=8 and no hard stop; proposed payloads verified exactly, current strict pool counts independently recomputed; same-game semantic overlaps examined against current/A/B/C candidates/G accepted. No quota pressure.",
+  "summary": {
+    "reviewed": 5,
+    "accepted": 5,
+    "held": 0
+  },
+  "rows": [
+    {
+      "inventoryId": "constructor:v43-b-phone-couples-02",
+      "id": "constructor:v43-b-phone-couples-02",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Пара целуется под зонтом, который ветер выворачивает наизнанку.",
+      "payloadProposal": {
+        "id": "v43-b-phone-couples-02",
+        "game": "phone",
+        "prompt": "Пара целуется под зонтом, который ветер выворачивает наизнанку.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "66700cbc37b14ad97547c7b8af9c97461d674d363277b7109e3a2aff1a938241",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "distinct visually clear romantic scene and weather interruption, no pet or gift duplication",
+      "author": "v43-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.43548387096774194,
+          "constructor:b10-ph-033",
+          "Из подарка под ёлкой торчат кружевные трусы и розовые наручники."
+        ],
+        [
+          0.41134751773049644,
+          "constructor:b06-ph-013",
+          "Ухажёр заказал оркестр под окном, но музыканты сыграли сигнал прибытия электрички."
+        ],
+        [
+          0.40404040404040403,
+          "constructor:b12-ph-028",
+          "Утка идёт по подиуму в розовом корсете."
+        ],
+        [
+          0.39622641509433965,
+          "constructor:b12-ph-038",
+          "Ухажёр целует собственную фотографию на стене."
+        ],
+        [
+          0.3925233644859813,
+          "constructor:b17-ph-003",
+          "На экзамене лектор вынимает из шляпы шпаргалку."
+        ]
+      ],
+      "reroundOf": {
+        "index": 1,
+        "originalPayloadDigest": "ccf9a8f83aa4a2eab00046063d12c021b11ab2de9e1cd000035897dae3feee62",
+        "independentReason": "В том же узком пуле #1 уже пара+собака ворует предмет; здесь вместо еды тапочка, романтическая связь определяется только одинаковыми пижамами. Для настоящего разнообразия заменить собаку на иной неожиданный исход свидания, например два одинаковых подарка не повторяя чайник.",
+        "hardFailures": [
+          "intra-batch-similar-dog-interruption"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Зонт вывернут ветром во время поцелуя — отчётливо рисуемые три элемента, романтический жест явный. Новая конкретная смешная развязка полностью отличается от принятой собакой и спагеттиной, и от четырёх друзей под зонтом.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-ph-002",
+        "constructor:b03-ph-005"
+      ],
+      "rawInventoryMatchingIDs": [
+        "constructor:b02-ph-002",
+        "constructor:b03-ph-005"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v43-b-phone-couples-03",
+      "id": "constructor:v43-b-phone-couples-03",
+      "scope": "constructor",
+      "game": "phone",
+      "topics": [
+        "couples"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Влюблённые под пледом с сердцем тянут один зарядный провод к своим телефонам.",
+      "payloadProposal": {
+        "id": "v43-b-phone-couples-03",
+        "game": "phone",
+        "prompt": "Влюблённые под пледом с сердцем тянут один зарядный провод к своим телефонам.",
+        "topics": [
+          "couples"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "04ab02ac1997d1c4d4c04971e7f7de08173b0c9d77d65955bc7dd002fb567b63",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "explicit romantic visual cue, one cable unchanged",
+      "author": "v43-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.4444444444444444,
+          "constructor:b02-ph-002",
+          "Влюблённые обменялись подарками, а оба завернули один и тот же чайник."
+        ],
+        [
+          0.40707964601769914,
+          "constructor:b06-ph-015",
+          "Влюблённый ревнует девушку к манекену."
+        ],
+        [
+          0.389937106918239,
+          "constructor:b12-ph-027",
+          "Две девушки одновременно показывают парню одинаковые признания на экранах телефонов."
+        ],
+        [
+          0.3870967741935484,
+          "constructor:b12-ph-024",
+          "Влюблённый держит телефон с гигантским сердечком."
+        ],
+        [
+          0.37681159420289856,
+          "constructor:b11-ph-021",
+          "Ухажёр шлёт пошлый стикер в семейный чат, а мама держит телефон."
+        ]
+      ],
+      "reroundOf": {
+        "index": 2,
+        "originalPayloadDigest": "1f22db6fc2fa86505d1a6c5ee6bf7ae56c38fea274bea212e3257bd61d771a0c",
+        "independentReason": "Двое на диване спорят за зарядку — столь же возможно у соседей/друзей, совместная романтическая связь никак не читается. Добавить конкретный визуальный маркер пары (сердце на общей подушке или романтический пикник) сохранив один кабель.",
+        "hardFailures": [
+          "couples-visual-cue-missing"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Сердце на общем пледе визуально маркирует пару; два телефона и один провод легко изобразить. Теперь не обычная сцена соседей на диване, а бытовая романтическая комедия; отличный отличающийся рисунок.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b02-ph-002",
+        "constructor:b03-ph-005"
+      ],
+      "rawInventoryMatchingIDs": [
+        "constructor:b02-ph-002",
+        "constructor:b03-ph-005"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v43-b-sync-secrets-02",
+      "id": "constructor:v43-b-sync-secrets-02",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "secrets"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Куда страшнее случайно отправить голосовуху с секретом?",
+      "payloadProposal": {
+        "id": "v43-b-sync-secrets-02",
+        "game": "sync",
+        "prompt": "Куда страшнее случайно отправить голосовуху с секретом?",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Домовой чат соседей",
+          "Рабочий чат",
+          "Семейный чат"
+        ]
+      },
+      "payloadProposalDigest": "9a97d90a51c65094bbd5eb860a59765a9057296956a2ea5009d6cbaa4f5500ef",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "three nonoverlapping distinct audiences, exact original prompt",
+      "author": "v43-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5098039215686274,
+          "constructor:b05-sy-030",
+          "Как отмазаться от случайно отправленного подката?"
+        ],
+        [
+          0.48,
+          "constructor:b10-sy-027",
+          "Что страшнее найти в старом любовном голосовом?"
+        ],
+        [
+          0.47058823529411764,
+          "constructor:b15-sy-024",
+          "Что хуже случайно достать при родителях партнёра?"
+        ],
+        [
+          0.46,
+          "constructor:b05-sy-028",
+          "Что неприятнее случайно обнаружить на свидании?"
+        ],
+        [
+          0.45454545454545453,
+          "ordinary:sync:spicy:9910bcc0dd7a41ae211f",
+          "Что страшнее сказать после поцелуя?"
+        ]
+      ],
+      "reroundOf": {
+        "index": 5,
+        "originalPayloadDigest": "0196063065f7e9422b7a7c503c90397ac148a29a06b6cb96a96801b04f8ee458",
+        "independentReason": "«Чат дома» может означать домовой чат соседей, домашний семейный чат или чат партнёров; последний вариант пересекается с роднёй. Заменить явно «Домовой чат соседей», «Рабочий чат», «Семейный чат»; три независимых адресата.",
+        "hardFailures": [
+          "ambiguous-overlapping-choices"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.33,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Три конкретных независимых адресата: домовые соседи, коллеги, семья — устраняет неоднозначность. Понятное современное опасение отправить секрет не туда, не просит прислать настоящий секрет; Sync совпадение мнений.",
+      "humorNotApplicableReason": "deduction/value or prediction task, not intended joke",
+      "baselineExactIDs": [
+        "constructor:b03-sy-008"
+      ],
+      "rawInventoryMatchingIDs": [
+        "constructor:b03-sy-008"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v43-b-sync-roast-02",
+      "id": "constructor:v43-b-sync-roast-02",
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "roast"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Как назвать друга, который приехал на пикник с пустыми руками?",
+      "payloadProposal": {
+        "id": "v43-b-sync-roast-02",
+        "game": "sync",
+        "prompt": "Как назвать друга, который приехал на пикник с пустыми руками?",
+        "topics": [
+          "roast"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "choices": [
+          "Гость на обеспечении",
+          "Главный по пустым рукам",
+          "Контроль качества шашлыка"
+        ]
+      },
+      "payloadProposalDigest": "37f9957858a5f743105f4fa83608f2233fda149682b3723cc63e7fffdcdea731",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "replace ambiguous middle nickname only, three distinct roast choices",
+      "author": "v43-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5040650406504065,
+          "constructor:b15-sy-036",
+          "Как называется сервис, который чинит неудачную фразу на свидании?"
+        ],
+        [
+          0.46464646464646464,
+          "constructor:b04-sy-027",
+          "Как отмазаться в секс-шопе при знакомом?"
+        ],
+        [
+          0.45045045045045046,
+          "ordinary:sync:spicy:b74211cb4deb7cd4bb3e",
+          "Кто-то назвал тебя чужим именем на свидании. Реакция?"
+        ],
+        [
+          0.4470588235294118,
+          "ordinary:sync:party:24af69ecb7b4385a6278",
+          "Как назвать наш общий чат?"
+        ],
+        [
+          0.4329896907216495,
+          "ordinary:sync:holiday:c86fcd0185a153969d40",
+          "Как назвать нашу праздничную компанию?"
+        ]
+      ],
+      "reroundOf": {
+        "index": 8,
+        "originalPayloadDigest": "3fe02f5c8e87ff147e183e603514e0c6e99a17dd2e2467d07f717150d780bd73",
+        "independentReason": "«Пассажир с обедом» неестественное прозвище для пришедшего без еды: непонятно, почему с обедом, кто его везёт. Лучше конкретная роль бесплатного едока без двусмысленности: «Почётный дегустатор» или «Главный по пустым рукам». Другие два ответа понятны.",
+        "hardFailures": [
+          "unclear-option"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "«Главный по пустым рукам» конкретный подкол, другие две альтернативы дают шутливую зависимость или самопровозглашённый контроль шашлыка. Сбалансированные короткие варианты без непонятного пассажира.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b03-sy-003"
+      ],
+      "rawInventoryMatchingIDs": [
+        "constructor:b03-sy-003"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    },
+    {
+      "inventoryId": "constructor:v43-b-identity-parties-02",
+      "id": "constructor:v43-b-identity-parties-02",
+      "scope": "constructor",
+      "game": "identity",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "availability": "new-proposed",
+      "prompt": "Звезда караоке",
+      "payloadProposal": {
+        "id": "v43-b-identity-parties-02",
+        "game": "identity",
+        "prompt": "Звезда караоке",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "fa15cea93f26e8ce4da25766f23b065e243ba38e6cac407b1a62c85e44a7f750",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+      },
+      "poolBefore": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "poolBeforeExactIntensity": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "reason": "recognizable party singer persona, not entrance/security role",
+      "author": "v43-sparse-social-author",
+      "nearestSameGame": [
+        [
+          0.5294117647058824,
+          "ordinary:identity:holiday:644ce0c8a490d4875a21",
+          "Снегурочка в караоке"
+        ],
+        [
+          0.5,
+          "constructor:b16-id-006",
+          "Продавец барахолки"
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b11-id-028",
+          "Казанова из театральной комедии"
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b06-id-016",
+          "Ведущий ночного кабаре"
+        ],
+        [
+          0.4375,
+          "ordinary:identity:holiday:db9ad58ce6b6d295bd28",
+          "Ледяная скульптура"
+        ]
+      ],
+      "reroundOf": {
+        "index": 14,
+        "originalPayloadDigest": "b5bfca56f53e8ff728e9252b7ea0f6ff63c1ee2a1360b53ec3bbbf6e4b294809",
+        "independentReason": "Активный ordinary:identity:party:48f0541d78c941104681 «Вышибала в клубе» практически те же игровые признаки: стоит у входа и решает, кого пустить. Различие должностей слишком тонкое для угадывания. Новый яркий клубный персонаж вместо ещё одного охранника.",
+        "hardFailures": [
+          "semantic-near-duplicate-existing"
+        ]
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Звезда караоке — узнаваемый герой тусовки, роль можно выделить вопросами о микрофоне/пении и поведении. Не охранник и не диджей; существующая «Снегурочка в караоке» отличается праздничной конкретной идентичностью. Лаконично, без стереотипов.",
+      "humorNotApplicableReason": null,
+      "baselineExactIDs": [
+        "constructor:b10-id-012",
+        "constructor:b11-id-012"
+      ],
+      "rawInventoryMatchingIDs": [
+        "constructor:b10-id-012",
+        "constructor:b11-id-012",
+        "constructor:b16-id-012"
+      ],
+      "baselineExactCountsVerified": true,
+      "exactProposalHashVerified": true,
+      "newIDAbsent": true,
+      "exactNormalizedPromptAbsent": true
+    }
+  ]
+}

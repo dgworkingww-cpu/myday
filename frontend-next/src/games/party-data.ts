@@ -1,4 +1,6 @@
-import {reviewOrdinaryV39} from "./editorial-ordinary-v39.ts";
+import {reviewOrdinaryV43} from "./editorial-ordinary-v43.ts";
+import {reviewOrdinaryV39 as priorOrdinaryV39} from "./editorial-ordinary-v39.ts";
+const reviewOrdinaryV39=<T>(g:string,m:string,c:readonly T[]):T[]=>reviewOrdinaryV43(g,m,priorOrdinaryV39(g,m,c));
 import {reviewLatestStock as reviewPriorStock} from "./editorial-stock-v49.ts";
 import {reviewPartyV21} from "./editorial-party-v21.ts";
 import {reviewV54Local} from "./editorial-stock-v54-local.ts";

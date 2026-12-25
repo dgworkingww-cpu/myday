@@ -1,0 +1,436 @@
+[
+  {
+    "index": 112,
+    "inventoryId": "constructor:b16-st-034",
+    "id": "constructor:b16-st-034",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Самоуверенный ухажёр привёл вместо комплимента целый словарь социальных навыков. Как второй герой выбрал нужную страницу?",
+    "beforePayload": {
+      "id": "b16-st-034",
+      "game": "story",
+      "prompt": "Самоуверенный ухажёр привёл вместо комплимента целый словарь социальных навыков. Как второй герой выбрал нужную страницу?",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "864cf1e2da84699b8b8c11cb89c1c502d3aefa8d4dedf7b0ecb0515e3dda02bc",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Ясный вымышленный взрослый красный флаг: краш уже привёз личные вещи и объявил о переезде без согласования. Чемодан устраняет дырку с непонятными ключами, смешная реакция открыта. Не реальные действия/контакт.",
+    "semanticScan": [
+      "В активном Story есть ключи неизвестных домов, бывшие и гостиница, чемодан с родительским багажом, но не этот абсурдный немедленный переезд после секса."
+    ],
+    "author": "catalog-draft-v43-g-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "864cf1e2da84699b8b8c11cb89c1c502d3aefa8d4dedf7b0ecb0515e3dda02bc"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "reroundOf": {
+      "gateSHA256": "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+      "previousAfterPayloadDigest": "32cd94ffebf58bbdaefc2fee68c610687c4ffe701bf62ff9aaab0ece0cbaa6da",
+      "previousCanonicalAfterPromptDigest": "9fed59e08809a07242801bc5982f8d0d0571b1aa238f8e46e72c9f784c4dbd71",
+      "previousIndependentReason": "Корпоративная анкета после близости звучит смешно, но уже есть b18-st-020 анкета оценки ухажёра и v42-b-story-donottell-02 смешной отзыв на секс-игрушку. Новая карточка только соединяет две соседние шутки, и весь ответ снова про отзыв. Нужна иная развязка со взрослым крашем и красным флагом.",
+      "previousHardFailures": [
+        "near-duplicate-concept"
+      ]
+    },
+    "afterPrompt": "Краш пришёл на свидание с чемоданом: «После секса переезжаю». Что герой ответил?",
+    "afterPayload": {
+      "id": "b16-st-034",
+      "game": "story",
+      "prompt": "Краш пришёл на свидание с чемоданом: «После секса переезжаю». Что герой ответил?",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "b47c3b4d043471b39023097f4a4003b5e6424e60d26fbf7d03c01984b17c72ac",
+    "afterPromptDigest": "3c9bdd18fb7c20b07755efc913c103907aac2cc391e5e9cbb2203e08881860dd",
+    "nearestSameGame": [
+      [
+        0.1875,
+        "constructor:b16-st-026",
+        "Наутро после секса герой вышел к гостям в чужих кружевных трусах. Что сказал?"
+      ],
+      [
+        0.125,
+        "ordinary:story:spicy:e9ea8990413083fc2da3",
+        "После секса твой телефон подключился к колонке в соседней комнате. Что он включил?"
+      ],
+      [
+        0.125,
+        "constructor:b12-st-038",
+        "Самовлюблённый герой назначил свидание у огромного зеркала. Что оказалось на другой стороне?"
+      ],
+      [
+        0.11764705882352941,
+        "constructor:b06-st-016",
+        "Симпатия прислала голосовое «всё горячее готово», а герой решил, что это приглашение на свидание. Что его ждало?"
+      ],
+      [
+        0.1111111111111111,
+        "constructor:b18-st-022",
+        "Влюблённый герой отправил признание, а в ответ увидел «Ваша заявка принята». Кто и почему так ответил?"
+      ],
+      [
+        0.10526315789473684,
+        "constructor:b12-st-027",
+        "В комедии о неверности герой отправил два одинаковых приглашения, но одно попало в почтовый ящик пекарни. Кто пришёл?"
+      ]
+    ],
+    "decision": "author-proposed-awaiting-independent-gate",
+    "lastReroundOf": {
+      "previousCandidateSHA256": "43325ba2ae505583903d71cc3a986aae11de8146c766f8e6e09ccce3301275a5",
+      "previousIndependentGateSHA256": "79f98caddad4fdcbec6cd2fabb7b04093dacd59653d1c0d2d46638388c713cd4",
+      "previousAfterPayloadDigest": "d38eecf6bd5a2ea171f778fbb8bd87d319fde04b2f1579ff5057e896793721b6",
+      "previousCanonicalAfterPromptDigest": "5352524daa8a39b3d921e24a4e87de354f34329a84f6268e6e855f98b06d57c1",
+      "previousIndependentReason": "Переезд после секса — смешной красный флаг, но запасные ключи непонятно от чьей квартиры: если человек сам переезжает, зачем принёс свои ключи и куда? Не усложнять картинку логической дырой, заменить ключи чемоданом. Идея отличима от старого отзыва, но точную формулировку держать.",
+      "previousHardFailures": [
+        "scene-logic-ambiguity"
+      ]
+    }
+  },
+  {
+    "index": 134,
+    "inventoryId": "constructor:b19-tr-023",
+    "id": "constructor:b19-tr-023",
+    "scope": "constructor",
+    "game": "truth",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "dirtyHumor"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какую нелепую надпись на белье ты бы купил исключительно ради шутки?",
+    "beforePayload": {
+      "id": "b19-tr-023",
+      "game": "truth",
+      "prompt": "Какую нелепую надпись на белье ты бы купил исключительно ради шутки?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "81b44850f6c7da97ba2cf1a59b2a4a929333afb646fc91aafbe6f16f2c94509f",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Прямой личный вопрос: именно сам участник ляпнул взрослую шутку в неподходящей компании и испытал стыд. Можно рассказать без имён и интимных подробностей, свободно пропустить; природная речь, не словарное определение.",
+    "semanticScan": [
+      "Другой действующий Truth спрашивает любимую тупую шутку про секс (без личной социальной неловкости). Здесь публичный фейл при родственниках, переживание и последствие, не просто любимый анекдот."
+    ],
+    "author": "catalog-draft-v43-g-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "81b44850f6c7da97ba2cf1a59b2a4a929333afb646fc91aafbe6f16f2c94509f"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "reroundOf": {
+      "gateSHA256": "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+      "previousAfterPayloadDigest": "4a2ca89423cfd54781543542ce63474f66911f40a76a335eaef3acb1ebc977c8",
+      "previousCanonicalAfterPromptDigest": "7b0ebc5b680c1edc6b93cf817f51e45ec80fa0f7100cd5f831ec27fb927e0fab",
+      "previousIndependentReason": "Вопрос про эвфемизм может вызвать смешное слово, но по существу обсуждает лексику, а не провокационную неловкую ситуацию. Уровень5 и грязный юмор недовыполнены, многие назовут обычное «переспали». Нужен конкретный контекст, где неудачное слово वास्तवительно вызвало абсурдную реакцию.",
+      "previousHardFailures": [
+        "adult-intensity-mismatch",
+        "weak-reaction"
+      ]
+    },
+    "afterPrompt": "Какую шутку про секс ты ляпнул при родственниках и пожалел?",
+    "afterPayload": {
+      "id": "b19-tr-023",
+      "game": "truth",
+      "prompt": "Какую шутку про секс ты ляпнул при родственниках и пожалел?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "cbc3db94e70e1956413c978401c9651bc1212120621425264983e867261bcaf2",
+    "afterPromptDigest": "9a256ba3bfbef1d28ac8695c3df5137d5651f4204386e197f3323a75b219ee53",
+    "nearestSameGame": [
+      [
+        0.2222222222222222,
+        "ordinary:truth:party:ba70390dddafbda1c3d8",
+        "Какую тусовку ты жёстко пропустил и пожалел?"
+      ],
+      [
+        0.16666666666666666,
+        "constructor:t15-truth-001",
+        "Какую шутку вашей компании невозможно объяснить человеку со стороны?"
+      ],
+      [
+        0.15384615384615385,
+        "constructor:b07-tr-037",
+        "Какую деловую фразу ты ляпнул в переписке с крашем так, что захотел удалить весь чат?"
+      ],
+      [
+        0.14285714285714285,
+        "constructor:b02-tr-014",
+        "Какую пошлую фразу ты ляпнул после полуночи и уже утром понял, что это была катастрофа?"
+      ],
+      [
+        0.125,
+        "ordinary:truth:smart:2992016f4ca8b0f642de",
+        "В чём ты доверился ИИ и моментально пожалел?"
+      ],
+      [
+        0.1,
+        "ordinary:truth:party:048fe9a4c78e9ddfe358",
+        "На какую мелочь ты обижаешься дольше, чем следует?"
+      ]
+    ],
+    "decision": "author-proposed-awaiting-independent-gate",
+    "lastReroundOf": {
+      "previousCandidateSHA256": "43325ba2ae505583903d71cc3a986aae11de8146c766f8e6e09ccce3301275a5",
+      "previousIndependentGateSHA256": "79f98caddad4fdcbec6cd2fabb7b04093dacd59653d1c0d2d46638388c713cd4",
+      "previousAfterPayloadDigest": "5bb070d47db8a6c25d7b5e41fe7a25f1551c14a1752cbf76a965ec93457e1511",
+      "previousCanonicalAfterPromptDigest": "d7c0c9f3eaec6303bdc09cafc8d2e5b1d12da0909bfa604528e63e6378b7d8ca",
+      "previousIndependentReason": "Ситуация с родственниками гораздо сильнее прошлого словарного вопроса, но «какая секс-шутка однажды прозвучала у тебя при родственниках не к месту» звучит вымученно, неясно, кто говорил. Прямое «Какую пошлую шутку ты ляпнул при родственниках?» лучше передаёт личный стыд. Текущий текст не проходит естественность/ясность.",
+      "previousHardFailures": [
+        "unnatural-wording",
+        "unclear-speaker"
+      ]
+    }
+  },
+  {
+    "index": 149,
+    "inventoryId": "constructor:b11-wr-038",
+    "id": "constructor:b11-wr-038",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют лёгкий кружевной женский домашний халат для ночного отдыха?",
+    "beforePayload": {
+      "id": "b11-wr-038",
+      "game": "wrong",
+      "prompt": "Как называют лёгкий кружевной женский домашний халат для ночного отдыха?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Пеньюар"
+    },
+    "beforeDigest": "e9f5b119bc154cad9fcfa79fbf956101db4fe0cf60f04ccd93ef1748709e7fe7",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Чёткий вымышленный интимный секрет, герой скрывает узнаваемую взрослую покупку от гостей; конкретный правильный термин кляп. Не просит использовать предмет, демонстрировать или раскрывать реальный опыт. Смешная задача — назвать заведомо НЕверный вариант, без готового ответа.",
+    "semanticScan": [
+      "В Wrong нет кляпа или шарика на ремешке; действующие вопросы про засос, бельё, презерватив, наручники и маску спрашивают другие предметы. В Lie/Truth есть общие скрытые интимные покупки, здесь конкретный другой объект и отдельная игровая механика."
+    ],
+    "author": "catalog-draft-v43-g-reround",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "e9f5b119bc154cad9fcfa79fbf956101db4fe0cf60f04ccd93ef1748709e7fe7"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "reroundOf": {
+      "gateSHA256": "6c48be5759b588230313341012e25e37294860ed721529af6c1deb1feaa35029",
+      "previousAfterPayloadDigest": "ab8f4cb3d3fea2c034c4af2827c5c6e958ba38315c4c6a29ab4f2c7f0b11b49d",
+      "previousCanonicalAfterPromptDigest": "63148b9eb7d2e15b3d65da8eecab645a2493fd886e8b267c583060da5b172fcf",
+      "previousIndependentReason": "Действующая ordinary:wrong:spicy:4a212eb2909af6c50638 уже спрашивает, что остаётся на шее после усердного поцелуя (засос). Та же ситуация и эталон; смена на «любовник после секса» не создаёт новой задачи. Не включать рядом в разные колоды.",
+      "previousHardFailures": [
+        "duplicate-correct-concept"
+      ]
+    },
+    "afterPrompt": "Герой спрятал от гостей шарик для рта на ремешке из секс-шопа. Что это?",
+    "afterPayload": {
+      "id": "b11-wr-038",
+      "game": "wrong",
+      "prompt": "Герой спрятал от гостей шарик для рта на ремешке из секс-шопа. Что это?",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Кляп, шариковый кляп, кляп-шарик"
+    },
+    "afterPayloadDigest": "8dc29be56d5238f4809eb82a49df7d52480ccb72a951871668745fb0ad02e704",
+    "afterPromptDigest": "f311461a563d06fa709126cd56fced1ca8336d8ae7c111fc6bc7a246e11c235d",
+    "nearestSameGame": [
+      [
+        0.18181818181818182,
+        "constructor:b11-wr-022",
+        "Что из секс-шопа защёлкивается сразу на обоих запястьях?"
+      ],
+      [
+        0.06666666666666667,
+        "constructor:b11-wr-026",
+        "Как называют выдуманное оправдание, которым герой объясняет любовную переписку на стороне?"
+      ],
+      [
+        0,
+        "ordinary:wrong:party:e65bde922e7f980c0793",
+        "Кто приносит тебе заказ из приложения?"
+      ],
+      [
+        0,
+        "ordinary:wrong:party:15770e1bdfc3a7e476ee",
+        "Как называют деньги, которые друг обещал вернуть ещё вчера?"
+      ],
+      [
+        0,
+        "ordinary:wrong:party:6562c49f07ed04731bfd",
+        "Что из мебели отодвигают, чтобы сесть за стол?"
+      ],
+      [
+        0,
+        "ordinary:wrong:party:7d8a5c5268b449478370",
+        "Как называется мясо с соусом, завёрнутое в лаваш?"
+      ]
+    ],
+    "decision": "author-proposed-awaiting-independent-gate",
+    "lastReroundOf": {
+      "previousCandidateSHA256": "43325ba2ae505583903d71cc3a986aae11de8146c766f8e6e09ccce3301275a5",
+      "previousIndependentGateSHA256": "79f98caddad4fdcbec6cd2fabb7b04093dacd59653d1c0d2d46638388c713cd4",
+      "previousAfterPayloadDigest": "042e54f174dbbcb974b6250d30a9ad796c12e8b33b3e658600e96328d04c0e55",
+      "previousCanonicalAfterPromptDigest": "100486ca27749cf96245b5458eabfba47e0b60bf38afc43433ce6ed65444af01",
+      "previousIndependentReason": "Кляп действительно новый эталон, легко описанный и подходящий взрослой пошлости без инструкции использования. Однако тег intimateSecrets не следует из названия предмета: это знание о товаре секс-шопа, а не тайна/неловкая личная ситуация. В этом строгом пуле не подмешивать нейтральную товарную викторину. Можно отдельной проверкой изменить контекст или категории; точный payload пока hold.",
+      "previousHardFailures": [
+        "secondary-topic-mismatch"
+      ]
+    }
+  }
+]

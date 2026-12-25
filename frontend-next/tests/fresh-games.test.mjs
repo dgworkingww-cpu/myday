@@ -1,3 +1,4 @@
+import {reviewOrdinaryV43} from "../src/games/editorial-ordinary-v43.ts";
 import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
 import {reviewLatestStock as reviewPriorStock} from "../src/games/editorial-stock-v49.ts";
 import {reviewRemainingStock} from "../src/games/editorial-local-remaining-v25.ts";
@@ -29,4 +30,4 @@ test("identity points only to correct guesser, never deduct and no duplicate nam
  assert.deepEqual(validFreshNames([" Дима ","Вася"]),["Дима","Вася"]);
 });
 
-function reviewLatestStock(g,m,c){return reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c));}
+function reviewLatestStock(g,m,c){return reviewOrdinaryV43(g,m,reviewOrdinaryV39(g,m,reviewPriorStock(g,m,c)));}

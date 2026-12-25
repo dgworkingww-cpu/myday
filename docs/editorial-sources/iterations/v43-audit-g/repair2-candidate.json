@@ -1,0 +1,187 @@
+[
+  {
+    "index": 27,
+    "inventoryId": "constructor:t15-charades-006",
+    "id": "constructor:t15-charades-006",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Поцелуй мимо",
+    "beforePayload": {
+      "id": "t15-charades-006",
+      "game": "charades",
+      "prompt": "Поцелуй мимо",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41",
+    "sourceContext": {
+      "classification": "original fictional adult awkward mime, no fact or media claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Three words, visible two-cup shape with straps and offering gesture as a bouquet, embarrassed reaction; adult bad-date accidental disclosure of intimate garment, fully dressed imaginary objects only, no touch/exposure. Distinct from putting on or hiding bra.",
+    "semanticScan": [
+      "Сцену невидимого белья невозможно честно исправить лишь сменой фасона: «Свидание: сползли трусы» почти дословно повторяет ordinary «Трусы сползли», а прочие доступные три слова про бельё/ширинку/стриптиз либо дублируют активное, либо не дают однозначного взрослого действия без раздевания. Не форсировать. Нужен действительно новый ясный жест в этих трёх строгих темах."
+    ],
+    "author": "V43-held-repair-author",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "reroundOf": {
+      "gateSHA256": "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+      "previousAfterPayloadDigest": "50b26df9180fb965eebdc2c7f89fd41062136762f69e1ae91e6e1d24e8c74e0b",
+      "previousCanonicalAfterPromptDigest": "0198930bfc8c61edfb8b97bd1953d2a1c26a9132f1aa156831c03783857c339a",
+      "previousIndependentReason": "Broken thong is an invisible specific garment event; miming snapped elastic cannot distinguish thong from ordinary underwear, and date is a second abstract context. Better «Свидание: сползли трусы» (visible action, three words) or similarly distinguishable adult mishap.",
+      "previousHardFailures": [
+        "mime-invisible-specific-detail"
+      ]
+    },
+    "decision": "author-proposed-awaiting-independent-gate",
+    "afterPrompt": "Лифчик вместо букета",
+    "afterPayload": {
+      "id": "t15-charades-006",
+      "game": "charades",
+      "prompt": "Лифчик вместо букета",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "e999460c85df54e40d3e3c3c3ce09d7150fcffd3d5da70955caf3dd611794fb9",
+    "afterPromptDigest": "b2a84241e4ffa6adade789ff2215000f972d5715a71b4c8d67b32e2cc100381d",
+    "priorHeld": {
+      "previousAuthorDecision": "author-hold-no-credible-replacement",
+      "previousAfterPayloadDigest": null,
+      "reviewDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41"
+    },
+    "nearestSameGame": []
+  },
+  {
+    "index": 147,
+    "inventoryId": "constructor:b10-wr-020",
+    "id": "constructor:b10-wr-020",
+    "scope": "constructor",
+    "game": "wrong",
+    "mood": null,
+    "topics": [
+      "memes",
+      "newYear"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Какой хищник с собакой на мемной картинке может обсуждать Новый год?",
+    "beforePayload": {
+      "id": "b10-wr-020",
+      "game": "wrong",
+      "prompt": "Какой хищник с собакой на мемной картинке может обсуждать Новый год?",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Тигр"
+    },
+    "beforeDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349",
+    "sourceContext": {
+      "classification": "verified December 2026 meme text only",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.m24.ru/videos/22122026/978610",
+      "sources": [
+        {
+          "url": "https://www.m24.ru/videos/22122026/978610",
+          "date": "2026-12-22",
+          "evidence": "Direct reopened headline and body lines261-288: video from New Year event in Khimki spread on internet, animator in Christmas tree costume performed separately. No national rank, no media downloaded."
+        }
+      ]
+    },
+    "reason": "Explicit real seasonal meme context/newYear; answer canonical easy for Wrong reflex via New Year tree clue, no answer literal or alternatives, no tiger duplicate.",
+    "semanticScan": [
+      "Проверены существующие Wrong b10-wr-017 и b10-wr-018, G115, quiz quality42 праздничное ничего. Сохранить исходный payload только в hold до доказанного нового подхода."
+    ],
+    "author": "V43-held-repair-author",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "reviewDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "decision": "author-proposed-awaiting-independent-gate",
+    "afterPrompt": "Какое новогоднее дерево изобразил завирусившийся танцор в Химках?",
+    "afterPayload": {
+      "id": "b10-wr-020",
+      "game": "wrong",
+      "prompt": "Какое новогоднее дерево изобразил завирусившийся танцор в Химках?",
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "answer": "Ёлку, ёлка, ель"
+    },
+    "afterPayloadDigest": "872ac2fb976ca1bf644244324561a6eae24fcd8a6ee9554b5b861adaf82056a1",
+    "afterPromptDigest": "8586072f9c9d1b11ad26db10c6391ac4a68a5be3f36c87320f2d2fb7351669b1",
+    "priorHeld": {
+      "previousAuthorDecision": "author-hold-no-credible-replacement",
+      "previousAfterPayloadDigest": null,
+      "reviewDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349"
+    },
+    "nearestSameGame": []
+  }
+]

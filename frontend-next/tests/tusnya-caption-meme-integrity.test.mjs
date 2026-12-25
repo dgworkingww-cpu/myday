@@ -15,7 +15,7 @@ test('explicit creative photo alternative preserves old scenes/prompts except ex
  const expected=r=>r.scene.id==='caption-photo-v21-mayonnaise'?{scene:{...r.scene,prompts:{...r.scene.prompts,smart:fresh}},prompt:r.prompt===old?fresh:r.prompt}:r;
  assert.equal(captionPool('smart').find(r=>r.scene.id==='caption-photo-v21-mayonnaise').prompt,old);
  assert.deepEqual(localCaptionPool('reactions'),captionPool('memes').filter(r=>!isQuarantinedCaption(r)).map(expected));assert.ok(localCaptionPool('reactions').length>0);
- for(const mood of ['mix','party','smart','spicy','holiday'])assert.deepEqual(localCaptionPool(mood),captionPool(mood).filter(r=>!isQuarantinedCaption(r)).map(expected));
+ for(const mood of ['mix','party','smart','spicy','holiday'])assert.deepEqual(localCaptionPool(mood,[],5),captionPool(mood).filter(r=>!isQuarantinedCaption(r)).map(expected));
  const drawn=drawLocalCaptionRounds('reactions',[],[],3,false,()=>.4);assert.equal(drawn.length,3);assert.equal(new Set(drawn.map(r=>r.scene.id)).size,3);assert.ok(drawn.every(r=>!isVerifiedOriginalMeme(r)));
 });
 test('locked adult and other moods do not change; explicit creative alternative is available only in memes evening',()=>{
@@ -31,5 +31,5 @@ test('pending toy copyright scene quarantined in every NEW local pool, count and
    for(let seed=0;seed<20;seed++){const rows=drawLocalCaptionRounds(mood,tags,history,Math.min(3,count.available),repeat,()=>seed/21);assert.ok(rows.every(r=>!isQuarantinedCaption(r)));if(count.available>=3)assert.equal(rows.length,3);}
   }
  }
- assert.equal(new Set(['mix','party','reactions','smart','spicy','holiday'].flatMap(m=>localCaptionPool(m)).map(r=>r.scene.id)).size,29);
+ assert.equal(new Set(['mix','party','reactions','smart','spicy','holiday'].flatMap(m=>localCaptionPool(m)).map(r=>r.scene.id)).size,30);
 });
