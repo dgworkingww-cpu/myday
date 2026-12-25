@@ -105,12 +105,24 @@ const tusnyaRelated = file => tusnyaRuntime(file)
       "frontend-next/public/svoyak/media/v16/m-904dc7b4a5abc4.webp",
       "frontend-next/public/svoyak/media/v16/m-e2d7956cfe336b.webp",
       "frontend-next/public/svoyak/media/v16/m-ff9b889c838e9e.webp"].includes(file)
+  || ["frontend-next/public/svoyak/media/v16/m-0c006bf06101fb.mp3",
+      "frontend-next/public/svoyak/media/v16/m-0e3eeaf9eaa5b4.webp",
+      "frontend-next/public/svoyak/media/v16/m-13d8da2817bdb3.mp3",
+      "frontend-next/public/svoyak/media/v16/m-167003057ec9d7.webp",
+      "frontend-next/public/svoyak/media/v16/m-3e1f4a6da87ebc.mp3",
+      "frontend-next/public/svoyak/media/v16/m-3e573d37e16c82.mp3",
+      "frontend-next/public/svoyak/media/v16/m-431e58cd2cffaf.mp3",
+      "frontend-next/public/svoyak/media/v16/m-bb27a74d2e06cf.webp",
+      "frontend-next/public/svoyak/media/v16/m-d7909466de59b0.webp",
+      "frontend-next/public/svoyak/media/v16/m-fcf6abfee5a8da.webp",
+      "frontend-next/public/svoyak/media/v43/m-3d86f65fc57def340d.webp",
+      "frontend-next/public/svoyak/media/v43/m-4238a28ae51150565f.webp"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
     "frontend-next/scripts/quality-review-v2.mjs", "frontend-next/scripts/simulate-topic-pool-v2.mjs",
     "frontend-next/scripts/generate-constructor-editorial-priority.mjs",
-    "frontend-next/scripts/v38-strict-pool-compare.mjs", "frontend-next/scripts/v40-audit-c-pool-compare.mjs", "frontend-next/scripts/v41-audit-d-pool-compare.mjs", "frontend-next/scripts/v41-audit-e-pool-compare.mjs", "frontend-next/scripts/v42-audit-f-pool-compare.mjs", "frontend-next/scripts/v42-sparse-pool-compare.mjs"].includes(file)
+    "frontend-next/scripts/v38-strict-pool-compare.mjs", "frontend-next/scripts/v40-audit-c-pool-compare.mjs", "frontend-next/scripts/v41-audit-d-pool-compare.mjs", "frontend-next/scripts/v41-audit-e-pool-compare.mjs", "frontend-next/scripts/v42-audit-f-pool-compare.mjs", "frontend-next/scripts/v42-sparse-pool-compare.mjs", "frontend-next/scripts/v43-audit-g-pool-compare.mjs", "frontend-next/scripts/v43-sparse-pool-compare.mjs"].includes(file)
   || /^docs\/(?:editorial-sources\/|research\/tusnya-|releases\/tusnya-|tusnya-)/.test(file)
   || /^scripts\/(?:check-tusnya-|tusnya[_-])/.test(file)
   || /^tests\/test_tusnya_/.test(file)

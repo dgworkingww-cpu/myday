@@ -126,3 +126,6 @@
 @keyframes deck-open{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .app-shell[data-prism-motion=off] .game-question,.app-shell[data-prism-motion=off] .game-special{animation:none}
 @media(prefers-reduced-motion:reduce){.game-question,.game-special{animation:none}}
+
+/* Credit stays readable after judging, even for long license strings at 320px. */
+.game-note.sv-media-credit{display:block;min-width:0;max-width:100%;overflow-wrap:break-word}.sv-media-credit-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:2px}.sv-media-credit-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;white-space:nowrap;word-break:normal;overflow-wrap:normal;text-underline-offset:2px}

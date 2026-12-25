@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=cards42";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=sounds43";
 export const TUSNYA_NEWS = {
- version: "Больше карточек и тем · 42",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/782b38b491186af9c32b8cac9ad53e5d4407d16e/frontend-next/public/tusnya/news/cards-v42.jpg",
- caption: "🔥 ТУСНЯ 42 — БОЛЬШЕ КАРТОЧЕК И ТЕМ\n\n• 56 новых заданий для компании и ещё 10 вопросов «Свояка» с декабрьскими мемами и пятью настоящими фото необычных животных. Ещё 14 карточек переработаны.\n• 20 из 24 выбранных малонаполненных тематических подборок теперь содержат как минимум три задания при максимальном разрешённом уровне.\n• Исправлены пропуски раундов, лишние очки и сбои при быстрых нажатиях в визуальных играх. Если картинка долго не загружается, появляется повторная попытка без штрафа.\n\nВыбирай тему и собирай друзей!"
+ version: "Новые вопросы и звуки · 43",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/a5bc38c471e2629ad45889f1cd36a127f1127aeb/frontend-next/public/tusnya/news/sounds-v43.jpg",
+ caption: "🔥 ТУСНЯ 43 — НОВЫЕ ВОПРОСЫ И ЗВУКИ\n\n• 62 новых задания для компании, 15 вопросов Свояка и две реальные фотокарточки для мем-баттла. В викторине — новые темы про мемы, необычные машины и настоящие звуки животных.\n• Ещё 32 карточки переработаны. Пополнились все 26 выбранных редких подборок: 25 теперь имеют минимум три задания при максимальном разрешённом уровне. Слабый вопрос убран, без подмены категории.\n• Итоговое табло стало компактнее: при нулевом счёте победителей нет, реванш доступен сразу, источники медиа читаются удобнее.\n\nСобирай компанию и выбирай новые темы!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

@@ -1,0 +1,132 @@
+[
+  {
+    "index": 27,
+    "inventoryId": "constructor:t15-charades-006",
+    "id": "constructor:t15-charades-006",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Поцелуй мимо",
+    "beforePayload": {
+      "id": "t15-charades-006",
+      "game": "charades",
+      "prompt": "Поцелуй мимо",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41",
+    "sourceContext": {
+      "classification": "original fictional adult awkward mime, no fact or media claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Three words, visible two-cup shape with straps and offering gesture as a bouquet, embarrassed reaction; adult bad-date accidental disclosure of intimate garment, fully dressed imaginary objects only, no touch/exposure. Distinct from putting on or hiding bra.",
+    "semanticScan": [
+      "Сцену невидимого белья невозможно честно исправить лишь сменой фасона: «Свидание: сползли трусы» почти дословно повторяет ordinary «Трусы сползли», а прочие доступные три слова про бельё/ширинку/стриптиз либо дублируют активное, либо не дают однозначного взрослого действия без раздевания. Не форсировать. Нужен действительно новый ясный жест в этих трёх строгих темах."
+    ],
+    "author": "V43-held-repair-author",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41"
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "constructor local-only",
+    "reroundOf": {
+      "gateSHA256": "98e4abbe92884baab6b873c3e5f53b0bbddaa47d4a67f41d14271231ffb84b7d",
+      "previousAfterPayloadDigest": "50b26df9180fb965eebdc2c7f89fd41062136762f69e1ae91e6e1d24e8c74e0b",
+      "previousCanonicalAfterPromptDigest": "0198930bfc8c61edfb8b97bd1953d2a1c26a9132f1aa156831c03783857c339a",
+      "previousIndependentReason": "Broken thong is an invisible specific garment event; miming snapped elastic cannot distinguish thong from ordinary underwear, and date is a second abstract context. Better «Свидание: сползли трусы» (visible action, three words) or similarly distinguishable adult mishap.",
+      "previousHardFailures": [
+        "mime-invisible-specific-detail"
+      ]
+    },
+    "decision": "pass",
+    "afterPrompt": "Лифчик вместо букета",
+    "afterPayload": {
+      "id": "t15-charades-006",
+      "game": "charades",
+      "prompt": "Лифчик вместо букета",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "e999460c85df54e40d3e3c3c3ce09d7150fcffd3d5da70955caf3dd611794fb9",
+    "afterPromptDigest": "b2a84241e4ffa6adade789ff2215000f972d5715a71b4c8d67b32e2cc100381d",
+    "priorHeld": {
+      "previousAuthorDecision": "author-hold-no-credible-replacement",
+      "previousAfterPayloadDigest": null,
+      "reviewDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41"
+    },
+    "nearestSameGame": [],
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.6,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Три слова, два различимых воображаемых предмета и жест подмены подарка: показать букет, отбросить его, двумя руками показать чашки/бретели бюстгальтера и вручить вместо цветов. Контраст ясно отличает от застёгивания, случайно съехавшего лифчика, предмета на люстре/в рукаве или шапки. Романтический подарок с интимной неловкостью соответствует взрослому провальному свиданию/стыдным признаниям. Только полностью одетая пантомима с воображаемыми предметами, без реального белья, касаний или раздевания; принимаем понятный синоним, не точное слово.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

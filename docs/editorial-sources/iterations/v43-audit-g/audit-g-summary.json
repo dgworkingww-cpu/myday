@@ -1,0 +1,109 @@
+{
+  "base": "V42 ordinary/local composed candidate, actual catalog46 selectors (not production claim)",
+  "catalog": 46,
+  "sampleSha256": "5387e79f8c4cb6b4e59ca0d66d20e3b6c1802ae4c4097ab102a6742dde90debd",
+  "ledgerSha256": "cc20b8adab45987f127ba1511aebc663ddf67608742c472bb83fe9607735fed0",
+  "counts": {
+    "pass": 100,
+    "revise": 50
+  },
+  "byGame": {
+    "alias": {
+      "pass": 4,
+      "revise": 3
+    },
+    "auction": {
+      "pass": 4,
+      "revise": 3
+    },
+    "caption": {
+      "pass": 7
+    },
+    "charades": {
+      "pass": 5,
+      "revise": 3
+    },
+    "court": {
+      "pass": 6,
+      "revise": 1
+    },
+    "dare": {
+      "pass": 6,
+      "revise": 1
+    },
+    "five": {
+      "pass": 5,
+      "revise": 2
+    },
+    "flag": {
+      "pass": 5,
+      "revise": 2
+    },
+    "identity": {
+      "pass": 2,
+      "revise": 5
+    },
+    "imposter": {
+      "pass": 3,
+      "revise": 4
+    },
+    "lie": {
+      "pass": 5,
+      "revise": 2
+    },
+    "never": {
+      "pass": 5,
+      "revise": 2
+    },
+    "phone": {
+      "pass": 6,
+      "revise": 1
+    },
+    "ranking": {
+      "pass": 5,
+      "revise": 2
+    },
+    "spy": {
+      "pass": 4,
+      "revise": 3
+    },
+    "story": {
+      "pass": 6,
+      "revise": 1
+    },
+    "svoyak": {
+      "pass": 4,
+      "revise": 4
+    },
+    "sync": {
+      "pass": 5,
+      "revise": 2
+    },
+    "truth": {
+      "pass": 5,
+      "revise": 2
+    },
+    "who": {
+      "pass": 6,
+      "revise": 2
+    },
+    "wrong": {
+      "pass": 2,
+      "revise": 5
+    }
+  },
+  "hardStops": {
+    "theme-mismatch": 8,
+    "age-mismatch": 17,
+    "unplayable-mechanic": 4,
+    "unfair-answer": 2,
+    "obvious-answer": 1
+  },
+  "mediaDistinct": 11,
+  "mediaQuestionRows": 11,
+  "factSourcesChecked": 8,
+  "trendSourceRows": 19,
+  "stricterGate": "All applicable independently scored axes must individually be at least 8, not only protocol2 mean. Current protocol permits null humor on objective quiz only; nonquiz deduction/serious social assessed game-appropriate humor potential without claiming joke.",
+  "protocol2PriorExclusion": "Recursively extracted IDs, exact prompt/digests, stable quiz theme+tier from current editorial iterations, earlier A-D105 and E/F150, all available accepted/candidate/held V38–42, sparse and catalog46 new. Earlier 34 text audit retained not individually reviewed, and 33 media inventory retained not approved/held eligible. Deterministic 3 ordinary party/memes/holiday + low-intensity ctor 3 +1 adult where feasible, charades/who extra, 7 distinct Caption assets, 8 quiz low-tier balanced text/media including strict memes. All actual active only.",
+  "limits": "Judgment only; candidate actual selector snapshot not production or whole-bank claim. 11 exact media (7 real licensed photos,2 original AI rebus,1 historical licensed animal clip,1 public-domain nonmusic recording). Local images/frames seen, audio decoded not listened, held sound ambiguity. No protected files downloaded or played. 19 explicit trend-related text/source rows; no claim current platform-wide telemetry."
+}

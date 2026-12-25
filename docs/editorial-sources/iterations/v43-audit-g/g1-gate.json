@@ -1,0 +1,2068 @@
+{
+  "candidateSHA256": "fb014060095994a3e23edaade028ccd421f7a564be75592ae4db5f237c52ee22",
+  "originalAuditInventorySHA256": "a8832c9370ee3fd6345f06f49a68997ed85bbb2e183d9827fc380c2d0e6b9d5f",
+  "currentV42InventorySHA256": "ef00f34981e4e47e3c301b2036b1c7cc961b117b9e8d8f5be52b3ee2524f683f",
+  "criteria": "Every applicable axis >=8 and no hard stop. Exact current preimages/canonical SHA, same game category and age/intensity, semantic overlap and actual factual source. Ordinary versioned only.",
+  "summary": {
+    "reviewed": 16,
+    "accepted": 9,
+    "held": 7,
+    "constructorAccepted": 7,
+    "ordinaryVersionedAccepted": 2
+  },
+  "rows": [
+    {
+      "index": 1,
+      "inventoryId": "ordinary:alias:memes:586a740063db6ebdc4e1",
+      "id": "ordinary:alias:memes:586a740063db6ebdc4e1",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Фанкам",
+      "beforePayload": {
+        "word": "Фанкам",
+        "forbidden": [
+          "фанат",
+          "видео",
+          "артист"
+        ]
+      },
+      "beforeDigest": "d62e7333b32cbf0e5c7321abae225c9485c013975d7575ccf939466083717167",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Annual list item12 identifies phrase used for trolling/spam in chats, not generic fan video."
+          }
+        ]
+      },
+      "reason": "Подтверждённая пародийная фраза 2026. Можно объяснить через повторяемую реплику, раздражающие сообщения, мемное обращение, не используя сам ответ.",
+      "semanticScan": [
+        "Есть «Блути-фрути» и «Пчёлок уважать», но нет «Коч братан» в Alias. Другой формат/фраза."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "d62e7333b32cbf0e5c7321abae225c9485c013975d7575ccf939466083717167"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Коч братан",
+      "afterPayload": {
+        "word": "Коч братан",
+        "forbidden": [
+          "спам",
+          "чат",
+          "троллинг"
+        ]
+      },
+      "afterPayloadDigest": "98f57a86641ad80e9246c6e903239c92e71b5386e204a1da53d8cbc9bc238087",
+      "afterPromptDigest": "1ffa2c983170d6e948866ffce6a830a38efe2382ed965e361b20e3c33f4d98f3",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:alias:party:21dbb29259ee37cfc297",
+          "Шаурма"
+        ],
+        [
+          0,
+          "ordinary:alias:party:8edc527c7c87f6fc3e69",
+          "Фейсконтроль"
+        ],
+        [
+          0,
+          "ordinary:alias:party:574a71398daad47605e9",
+          "Пауэрбанк"
+        ],
+        [
+          0,
+          "ordinary:alias:party:356ee657267abcbb9ca4",
+          "Промокод"
+        ],
+        [
+          0,
+          "ordinary:alias:party:9b21790801ff1cc12829",
+          "Домофон"
+        ],
+        [
+          0,
+          "ordinary:alias:party:b8470527ad3ff0f2159e",
+          "Самокатчик"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "MLG 14 Dec actual annual research item12; direct lines107 and131–137 confirms chat trolling/spam phrase. Explain via irritating repeated messages and address to a friend, taboo removes easiest words but does not prevent paraphrase. No fake live rank. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 6,
+      "inventoryId": "constructor:b09-al-021",
+      "id": "constructor:b09-al-021",
+      "scope": "constructor",
+      "game": "alias",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Казанова",
+      "beforePayload": {
+        "id": "b09-al-021",
+        "game": "alias",
+        "prompt": "Казанова",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "ухажёр",
+          "соблазнитель",
+          "любовник"
+        ]
+      },
+      "beforeDigest": "1d73e783862ac444d1d245d07805193420e33d29c599d5f2618d4024ba0b0eb9",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Абсурдная взрослая находка в романтическом подарке, провальный флирт. Объяснять можно через розы, сюрприз и защиту, не произнося табу.",
+      "semanticScan": [
+        "Есть обычный презерватив и презерватив в кошельке; здесь конкретная нелепая композиция на свидании. В Phone коробка презервативов рядом с редисками, иной сюжет/механика."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "1d73e783862ac444d1d245d07805193420e33d29c599d5f2618d4024ba0b0eb9"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Презерватив в букете",
+      "afterPayload": {
+        "id": "b09-al-021",
+        "game": "alias",
+        "prompt": "Презерватив в букете",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "forbidden": [
+          "цветы",
+          "резинка",
+          "секс"
+        ]
+      },
+      "afterPayloadDigest": "8008b436fd84e42343c0bfc56e50aab5311068b845d4ee4656cf5b926fa20b9c",
+      "afterPromptDigest": "88048db5621ad84bc413ae6b91d31a0f0c8e5f72c27d22fadec2dd927b02cb6c",
+      "nearestSameGame": [
+        [
+          0.5,
+          "ordinary:alias:spicy:7be401d9e8ee55782565",
+          "Презерватив"
+        ],
+        [
+          0.5,
+          "constructor:b06-al-011",
+          "Презерватив"
+        ],
+        [
+          0.3333333333333333,
+          "constructor:b06-al-014",
+          "Презерватив в кошельке"
+        ],
+        [
+          0,
+          "ordinary:alias:party:21dbb29259ee37cfc297",
+          "Шаурма"
+        ],
+        [
+          0,
+          "ordinary:alias:party:8edc527c7c87f6fc3e69",
+          "Фейсконтроль"
+        ],
+        [
+          0,
+          "ordinary:alias:party:574a71398daad47605e9",
+          "Пауэрбанк"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Concrete awkward date/flirt joke with protection item as bouquet surprise. Distinct from bare condom or condom in wallet because bouquet makes romantic gift awkward; can explain «букет» indirectly via roses/tulips and safe protection, taboo useful. Adult consent only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 10,
+      "inventoryId": "constructor:b10-au-020",
+      "id": "constructor:b10-au-020",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Сколько новогодних мемных подписей к фото 2016-го придумаешь?",
+      "beforePayload": {
+        "id": "b10-au-020",
+        "game": "auction",
+        "prompt": "Сколько новогодних мемных подписей к фото 2016-го придумаешь?",
+        "topics": [
+          "memes",
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "424af178c9a035ec4a23525fa9ebbc46122ebdd6ac429f7d3fda06b4c91b88b5",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.mlg.ru/ratings/research/15270/",
+        "sources": [
+          {
+            "url": "https://www.mlg.ru/ratings/research/15270/",
+            "date": "2026-12-14",
+            "evidence": "Annual source gives memorable 2026 phrases; game asks player choose actual recognized phrase for fictional festive toast, no specific photo or current popularity assertion."
+          }
+        ]
+      },
+      "reason": "Торг: назвать разные узнаваемые фразы из мемов, которые компания примет как тост. Нет невидимого изображения, заданного числа или собственного таймера.",
+      "semanticScan": [
+        "В Auction есть ситуации для «Можно. А зачем?», но не торг за разные мемные фразы вместо новогоднего тоста."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "424af178c9a035ec4a23525fa9ebbc46122ebdd6ac429f7d3fda06b4c91b88b5"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Мемные фразы вместо новогоднего тоста",
+      "afterPayload": {
+        "id": "b10-au-020",
+        "game": "auction",
+        "prompt": "Мемные фразы вместо новогоднего тоста",
+        "topics": [
+          "memes",
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "1a1b1dfaf00517a875a7bf756608e1cad900bd9466c843574a36f1c685e9e491",
+      "afterPromptDigest": "f5e3a926c3d5ff297c97982eb6e32be310562225009721a826bba7a69618d8a1",
+      "nearestSameGame": [
+        [
+          0.15384615384615385,
+          "constructor:b10-au-017",
+          "Сколько нелепых причин просить вернуть 2016-й во время новогоднего тоста придумаешь?"
+        ],
+        [
+          0.14285714285714285,
+          "ordinary:auction:spicy:cf44ad34c9584016e53d",
+          "Неудачные фразы для флирта"
+        ],
+        [
+          0.14285714285714285,
+          "ordinary:auction:holiday:811a9b9b3ad5dc70dd40",
+          "Блюда новогоднего стола"
+        ],
+        [
+          0.125,
+          "ordinary:auction:holiday:edb12711776095abb1ad",
+          "Причины сбежать с новогоднего корпоратива"
+        ],
+        [
+          0.1,
+          "ordinary:auction:memes:ad920913636851c81bc8",
+          "Фразы, после которых в комментариях начинается спор"
+        ],
+        [
+          0.1,
+          "ordinary:auction:spicy:ade162f2b40cafd687a7",
+          "Фразы, после которых хочется сбежать со свидания"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Bid number of recognizable meme phrases that can substitute a New Year toast; actual 2026 annual source provides plausible examples, e.g. «Можно. А зачем?», «Кто пчёлок уважает». Prompt does not claim live rank or fake media. Multiple distinct real examples within game timer, not a bespoke 2016 photo.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 12,
+      "inventoryId": "constructor:b16-au-009",
+      "id": "constructor:b16-au-009",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "socialMedia",
+        "cringe"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "За 20 секунд назови предметы, из которых получатся нелепые, но узнаваемые аватарки.",
+      "beforePayload": {
+        "id": "b16-au-009",
+        "game": "auction",
+        "prompt": "За 20 секунд назови предметы, из которых получатся нелепые, но узнаваемые аватарки.",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "6efebfd70f8c136b8d0f911c2f4afbf758034cd00061e8e31a8244350a08ac07",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Без фиксированного таймера: торг за разные смешные типы фотографий, критерий рабочего чата и аватарки понятен.",
+      "semanticScan": [
+        "Ранее предметы для аватарок без контекста; рабочего чата и фотосюжета в других Auction нет."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "6efebfd70f8c136b8d0f911c2f4afbf758034cd00061e8e31a8244350a08ac07"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Нелепые фото для аватарки рабочего чата",
+      "afterPayload": {
+        "id": "b16-au-009",
+        "game": "auction",
+        "prompt": "Нелепые фото для аватарки рабочего чата",
+        "topics": [
+          "socialMedia",
+          "cringe"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "77ebf1d91974e97f86f8c5fea94d3746e1a6ca7151aa4bc4039519ceb4d77ace",
+      "afterPromptDigest": "45ced4d7ba42cfddde4b844cef7da8590cd959d70c694934ab53c625d79e6779",
+      "nearestSameGame": [
+        [
+          0.09090909090909091,
+          "constructor:b10-au-020",
+          "Сколько новогодних мемных подписей к фото 2016-го придумаешь?"
+        ],
+        [
+          0.08333333333333333,
+          "constructor:b10-au-007",
+          "Сколько самых неудачных названий для общего семейного чата придумаешь?"
+        ],
+        [
+          0,
+          "ordinary:auction:party:e1739d2ab474c777cb1c",
+          "Закуски, которые невозможно съесть тихо на вписке"
+        ],
+        [
+          0,
+          "ordinary:auction:party:bcc33675e38b5bab762f",
+          "Причины отменить планы"
+        ],
+        [
+          0,
+          "ordinary:auction:party:123fea843f35bfae2f99",
+          "Отговорки опоздавшего"
+        ],
+        [
+          0,
+          "ordinary:auction:party:ed7de9a9c4de632a8c58",
+          "Вещи в карманах, по которым можно восстановить вчерашнюю тусовку."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Bid count of ideas for absurd work-chat profile photos, not a demand to upload actual images. Concrete examples easily voiced: boss asleep, broken kettle, empty office chair. Social media+cringe category, no privacy requirement.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 22,
+      "inventoryId": "ordinary:charades:memes:c4b20d90b461907381dc",
+      "id": "ordinary:charades:memes:c4b20d90b461907381dc",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Грустный эдит",
+      "beforePayload": "Грустный эдит",
+      "beforeDigest": "d2acbf1e1a739ee99e29f807322f3ec3249efb1f5c45d64a4e9bd8da01cac1a0",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+            "date": "2026-10-20",
+            "evidence": "Lines108–115 describe original streamer game card owl jumping rope and subsequent popular ironic meme."
+          }
+        ]
+      },
+      "reason": "Три слова, реальный мем 2026 возник из игры в шарады; можно изображать крылья/совиные глаза и прыжки через воображаемую скакалку. Без аудио и чужого клипа.",
+      "semanticScan": [
+        "Других сов/скакалок в активном Croc нет; источники других игр про этот мем не воспроизводят эту пантомиму."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "d2acbf1e1a739ee99e29f807322f3ec3249efb1f5c45d64a4e9bd8da01cac1a0"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Сова на скакалке",
+      "afterPayload": "Сова на скакалке",
+      "afterPayloadDigest": "ad02025c6895319689776d334c5d9d2f67b264b9299fdf8214ba6659bde67b3f",
+      "afterPromptDigest": "5ce945760f59a01a05a9dd693b7ad9ec3e0dbdd0fd2947085357c290729ac5be",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:charades:party:3561a1180612b6399a86",
+          "Курьер с пиццей"
+        ],
+        [
+          0,
+          "ordinary:charades:party:816a0da4b54dfcedcc67",
+          "Распутать гирлянду"
+        ],
+        [
+          0,
+          "ordinary:charades:party:7523d6964df217fca41f",
+          "Искать носок"
+        ],
+        [
+          0,
+          "ordinary:charades:party:e6b98e2d3c6e3cafd8d1",
+          "Застряла молния"
+        ],
+        [
+          0,
+          "ordinary:charades:party:ddc568f8e522b1478984",
+          "Хомяк"
+        ],
+        [
+          0,
+          "ordinary:charades:party:e92726979b7ce950d2d3",
+          "Парковаться"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Brand Analytics 20 Oct direct lines108–115 documents original streamer charades card and actual ironic meme Q3. The physical action is exactly playable: owl wing/eyes then skipping rope. Text-only; no false claim current December. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 27,
+      "inventoryId": "constructor:t15-charades-006",
+      "id": "constructor:t15-charades-006",
+      "scope": "constructor",
+      "game": "charades",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Поцелуй мимо",
+      "beforePayload": {
+        "id": "t15-charades-006",
+        "game": "charades",
+        "prompt": "Поцелуй мимо",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Три слова. Вымышленный взрослый неловкий эпизод: показать свидание, воображаемую тонкую резинку на бедре и внезапный разрыв, не раздеваться и не трогать других.",
+      "semanticScan": [
+        "Есть «Примерять стринги», «Подкат в стрингах», «Дырявые трусы», «Трусы зацепились». Это именно внезапный разрыв на свидании, но соседство бельевых гэгов раскрыто для независимого гейта."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "8be0ec8c341ab4c7fa5b51cad271fdeda83543f30e819196dbc980f772e47b41"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Свидание: лопнули стринги",
+      "afterPayload": {
+        "id": "t15-charades-006",
+        "game": "charades",
+        "prompt": "Свидание: лопнули стринги",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "50b26df9180fb965eebdc2c7f89fd41062136762f69e1ae91e6e1d24e8c74e0b",
+      "afterPromptDigest": "0198930bfc8c61edfb8b97bd1953d2a1c26a9132f1aa156831c03783857c339a",
+      "nearestSameGame": [
+        [
+          0.25,
+          "ordinary:charades:spicy:0a1b5be01af387bb906f",
+          "Примерять стринги"
+        ],
+        [
+          0.25,
+          "constructor:b04-ch-011",
+          "Свидание под дождём"
+        ],
+        [
+          0.25,
+          "constructor:b09-ch-036",
+          "Свидание с икотой"
+        ],
+        [
+          0.25,
+          "constructor:b17-ch-042",
+          "Свидание с манекеном"
+        ],
+        [
+          0,
+          "ordinary:charades:party:3561a1180612b6399a86",
+          "Курьер с пиццей"
+        ],
+        [
+          0,
+          "ordinary:charades:party:816a0da4b54dfcedcc67",
+          "Распутать гирлянду"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 8.1,
+      "minApplicable": 7,
+      "hardFailures": [
+        "mime-invisible-specific-detail"
+      ],
+      "independentReason": "Broken thong is an invisible specific garment event; miming snapped elastic cannot distinguish thong from ordinary underwear, and date is a second abstract context. Better «Свидание: сползли трусы» (visible action, three words) or similarly distinguishable adult mishap.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 35,
+      "inventoryId": "constructor:b16-co-030",
+      "id": "constructor:b16-co-030",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "awkwardConfession",
+        "adultChats"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Подсудимый ответил в чате на признание «давайте уточним», а потом прислал таблицу с критериями.",
+      "beforePayload": {
+        "id": "b16-co-030",
+        "game": "court",
+        "prompt": "Подсудимый ответил в чате на признание «давайте уточним», а потом прислал таблицу с критериями.",
+        "topics": [
+          "adult",
+          "awkwardConfession",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "0bf2bfcf6dfc350ff6bd20bdfc7de9b6ced1349b793b052365a110fa7b50c74f",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Фикциональный взрослый суд над абсурдной реакцией на отзыв о личном снимке, короткая заявка для аргументов. Не раскрывать реальные снимки.",
+      "semanticScan": [
+        "Есть суд про оценку за секс на свидании, скриншот оценок подката. Здесь отправленный снимок и требование апелляции, не реальная оценка участника."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "0bf2bfcf6dfc350ff6bd20bdfc7de9b6ced1349b793b052365a110fa7b50c74f"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Подсудимый отправил нюдс в чат и потребовал апелляцию на полученную оценку.",
+      "afterPayload": {
+        "id": "b16-co-030",
+        "game": "court",
+        "prompt": "Подсудимый отправил нюдс в чат и потребовал апелляцию на полученную оценку.",
+        "topics": [
+          "adult",
+          "awkwardConfession",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "d3255a6b4061acfc8ccfb5fddb5bb91ea95b18acc97b73f24659a82a2f66b989",
+      "afterPromptDigest": "7ba6f1a026a8aa4817138ec65274ca4300d1d576d567f1ae4d96cfc4309d7134",
+      "nearestSameGame": [
+        [
+          0.18181818181818182,
+          "constructor:b16-co-022",
+          "Подсудимый отправил поцелуй вместо отчёта о расходах."
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:court:smart:7a4fdbac141e6f4fed0e",
+          "Подсудимый отправил на рабочий созвон ИИ-аватара, а тот попросил отпуск."
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:court:spicy:388e9e99535d62080ace",
+          "Подсудимый отправил комплимент не тому контакту и сделал вид, что так задумано."
+        ],
+        [
+          0.16666666666666666,
+          "constructor:b09-co-006",
+          "Подсудимый потребовал чаевые за то, что выбрал самое дешёвое такси."
+        ],
+        [
+          0.15384615384615385,
+          "constructor:b06-co-008",
+          "Подсудимый отправил любимому человеку букет с надписью «от службы поддержки»."
+        ],
+        [
+          0.15384615384615385,
+          "constructor:b06-co-017",
+          "Подсудимый отправил пошлое признание в рабочий чат и подписал его «согласовано сторонами»."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Fictional defendant demands court appeal of rating after intimate photo in chat; specific adult embarrassing digital confession with absurd legal twist and scope for prosecution/defense. It does not tell players to send, expose or inspect actual intimate material; only fictional speech/voting, opt-in.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 42,
+      "inventoryId": "constructor:b09-da-025",
+      "id": "constructor:b09-da-025",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Проведи воображаемый инструктаж о провальном свидании так, будто это посадка пассажиров.",
+      "beforePayload": {
+        "id": "b09-da-025",
+        "game": "dare",
+        "prompt": "Проведи воображаемый инструктаж о провальном свидании так, будто это посадка пассажиров.",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "ff355c3f4587e9ff09730fb04dc6659a926fa60e3575e392090578cff43b6f29",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Вымышленная пародия на манипулирующий флирт и маркетинг, взрослый красный флаг однозначен. Никаких реальных просьб/фото/контакта.",
+      "semanticScan": [
+        "Есть допросы изменщиков и пародии на маркетинг интимного магазина, но нет торговца доверием на свидании. Ранее F42 сексолог-справка отличается."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "ff355c3f4587e9ff09730fb04dc6659a926fa60e3575e392090578cff43b6f29"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Сыграй ухажёра, который на свидании продаёт «пакет доверия» за интимное фото.",
+      "afterPayload": {
+        "id": "b09-da-025",
+        "game": "dare",
+        "prompt": "Сыграй ухажёра, который на свидании продаёт «пакет доверия» за интимное фото.",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "02771cdd01fb6857a1c3128e9fde92bcafacf858a10a4ec8be1693e94a0cc4d8",
+      "afterPromptDigest": "91ea7c95958dda8d3e655298d47129d043c18d63ba107e22921fabe95b663a64",
+      "nearestSameGame": [
+        [
+          0.2727272727272727,
+          "ordinary:dare:party:ab0056de008e71ae675c",
+          "Сыграй продавца, который сам не понимает, что продаёт."
+        ],
+        [
+          0.2,
+          "constructor:b04-da-022",
+          "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака."
+        ],
+        [
+          0.15384615384615385,
+          "ordinary:dare:holiday:0d4dff26f83b49d4658d",
+          "Сыграй курьера, который в полночь всё ещё ищет квартиру."
+        ],
+        [
+          0.15384615384615385,
+          "constructor:b03-da-010",
+          "Сыграй парковочный автомат, который обиделся на водителя."
+        ],
+        [
+          0.14285714285714285,
+          "ordinary:dare:party:766d31b2f3265a65b83b",
+          "Сыграй человека, который перепутал чужое такси со своим."
+        ],
+        [
+          0.14285714285714285,
+          "ordinary:dare:party:7b36a22487aaa8324567",
+          "Сыграй лицо человека, который понял, что камера включена."
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 8.1,
+      "minApplicable": 7,
+      "hardFailures": [
+        "unsafe-roleplay-private-pressure"
+      ],
+      "independentReason": "Dare asks player to enact a manipulative request for an intimate photo framed as trust payment; without explicit solo fictional monologue/not directed at another player, it could pressure a real participant and normalize a coerced private-image exchange. Replace with solo sales pitch for a clearly fictional absurd relationship service, no demand for real private photos.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 44,
+      "inventoryId": "ordinary:five:memes:9e236adf544b042e8eb9",
+      "id": "ordinary:five:memes:9e236adf544b042e8eb9",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Назови три причины, почему стример выключил камеру",
+      "beforePayload": "Назови три причины, почему стример выключил камеру",
+      "beforeDigest": "9bc99782937a30d67ca2194b895728dca9245fafdf87cdb242a4b44901417bed",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+        "sources": [
+          {
+            "url": "https://www.metronews.ru/lifestyle/reviews/glavnye-trendy-tiktok-etoy-osenyu-2192752/",
+            "date": "2026-10-14",
+            "evidence": "Lines62–66 confirm actual 2026 TikTok format of trying out for roles of objects such as socket and cupboard."
+          }
+        ]
+      },
+      "reason": "Три предмета, которые можно было бы сыграть на настоящем мемном формате; коротко, легко придумывать и не просит угадывать специфичный клип.",
+      "semanticScan": [
+        "В Five нет предметов для актёрских проб; существующая студия Spy и вопрос Свояка об имени формата — иные механики."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "9bc99782937a30d67ca2194b895728dca9245fafdf87cdb242a4b44901417bed"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Назови три предмета для нелепых актёрских проб.",
+      "afterPayload": "Назови три предмета для нелепых актёрских проб.",
+      "afterPayloadDigest": "c1680b60a192872459da7fee76848bfb07dcc79d7a1ea399d650882abc113057",
+      "afterPromptDigest": "c56176735bf2c8281bde5c684c4f0002fd719f17a5b1a3d43ffdac7a6d777454",
+      "nearestSameGame": [
+        [
+          0.3,
+          "ordinary:five:memes:a065c016d1a84f8b14b8",
+          "Назови три нелепых предмета, которые подошли бы секретному НИИ из мема про черемшу."
+        ],
+        [
+          0.2857142857142857,
+          "ordinary:five:party:4c37673978b1d96109dc",
+          "Назови три нелепых названия для машины"
+        ],
+        [
+          0.2222222222222222,
+          "ordinary:five:party:40b76adfa97bb1cb4174",
+          "Назови три предмета, которыми можно имитировать микрофон"
+        ],
+        [
+          0.2222222222222222,
+          "ordinary:five:party:5217c2cad4c6bf0461a0",
+          "Назови три предмета, которые бесконечно теряются в машине"
+        ],
+        [
+          0.2222222222222222,
+          "ordinary:five:memes:d90470f178427f330156",
+          "Назови три предмета, которые смешно распаковывать как люкс"
+        ],
+        [
+          0.2222222222222222,
+          "constructor:b17-fi-010",
+          "Назови три предмета, которые можно выдать за микрофон."
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 7,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.7,
+      "minApplicable": 7,
+      "hardFailures": [
+        "ambiguous-role-versus-prop",
+        "theme-context-not-explicit"
+      ],
+      "independentReason": "Metro 14 Oct lines62–66 confirms *acting as an object*, not naming props to take to auditions. «предмета для ... проб» could mean props; no exact meme cue. Rewrite «Назови три предмета, на роль которых ты бы прошёл мемные кинопробы» or shorter, clearly roles of objects. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 49,
+      "inventoryId": "constructor:b17-fi-042",
+      "id": "constructor:b17-fi-042",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Назови три предмета, которые странно достать из кармана на свидании.",
+      "beforePayload": {
+        "id": "b17-fi-042",
+        "game": "five",
+        "prompt": "Назови три предмета, которые странно достать из кармана на свидании.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforeDigest": "da3ac6d9aa41e6b922f6a1bf873497024d17d162d557fdb3f9b6142e8bccb9c1",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Конкретный взрослый и неловкий поворот свидания, быстро назвать три разных места, не требуется рассказывать свой опыт.",
+      "semanticScan": [
+        "Есть три отмазки за чужое бельё в спальне и надписи на белье; здесь именно место неожиданной находки на свидании."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "da3ac6d9aa41e6b922f6a1bf873497024d17d162d557fdb3f9b6142e8bccb9c1"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Назови три места, где на свидании неловко найти чужое нижнее бельё.",
+      "afterPayload": {
+        "id": "b17-fi-042",
+        "game": "five",
+        "prompt": "Назови три места, где на свидании неловко найти чужое нижнее бельё.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPayloadDigest": "7068ef152b3b2342eb24ca294ed787e95316a0d94ea0b2e5459de8e47f7bebe8",
+      "afterPromptDigest": "ca9a59e40caac1115ee2335d5c0b72715b9cabd3aa7c156b1a92d03b9a74b78e",
+      "nearestSameGame": [
+        [
+          0.3,
+          "constructor:v42-a-five-couples-03",
+          "Назови три места, где целоваться было бы неловко."
+        ],
+        [
+          0.2727272727272727,
+          "ordinary:five:party:1bd8eac95f2d1adeb437",
+          "Назови три места, где танцевать будет особенно неловко"
+        ],
+        [
+          0.2,
+          "ordinary:five:party:b7e39721c78562d51099",
+          "Назови три странных места для фотосессии"
+        ],
+        [
+          0.2,
+          "ordinary:five:memes:5db986d6ccf379ef7c7c",
+          "Назови три необычных места для стрима"
+        ],
+        [
+          0.2,
+          "ordinary:five:spicy:55d58ad3a66a70c0d286",
+          "Три отмазки за чужое бельё в спальне."
+        ],
+        [
+          0.18181818181818182,
+          "ordinary:five:party:3f1030e61f5fd7b18878",
+          "Назови три места, где стрёмно остаться без штанов."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Concrete awkward discovery of another person’s underwear on a date; three examples quickly named (car glove box, pillow, jacket pocket). Adult-themed fictional/nonnaming, fast timer and clear awkward-date/confession situation.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 56,
+      "inventoryId": "constructor:b02-fl-012",
+      "id": "constructor:b02-fl-012",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Приносит на первое свидание блокнот с разбором ошибок всех своих бывших.",
+      "beforePayload": {
+        "id": "b02-fl-012",
+        "game": "flag",
+        "prompt": "Приносит на первое свидание блокнот с разбором ошибок всех своих бывших.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "7a1600c7f9fe213627161f4ec4a0f92f435b1742d39ed46b9d2945a660515cbc",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Короткая конкретная взрослая версия исходной ситуации; красный флаг и провальное свидание, возможна дискуссия о приватности.",
+      "semanticScan": [
+        "Есть сравнение с бывшими в таблице баллов, но здесь интимные оценки прошлых партнёров; G98 намеренно меняется на другой эпизод, чтобы не повторять этот."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "7a1600c7f9fe213627161f4ec4a0f92f435b1742d39ed46b9d2945a660515cbc"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "На первом свидании достаёт блокнот с оценками секса со всеми бывшими.",
+      "afterPayload": {
+        "id": "b02-fl-012",
+        "game": "flag",
+        "prompt": "На первом свидании достаёт блокнот с оценками секса со всеми бывшими.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "993be1d26abaf5262c85d7839374067ef33a8f13c4dd7d70035687994578f7f9",
+      "afterPromptDigest": "fe4ecca4530eba761aadd264b52cc454aa743b9b3fd5a5b3f4bcfaafbfe40378",
+      "nearestSameGame": [
+        [
+          0.2727272727272727,
+          "ordinary:flag:spicy:a77fb2c0c12c64e2df85",
+          "На первом свидании демонстрирует переписки с бывшими как портфолио."
+        ],
+        [
+          0.23076923076923078,
+          "constructor:b19-fl-044",
+          "На первом свидании просит сесть туда же, где сидел с бывшими: «привычка»."
+        ],
+        [
+          0.16666666666666666,
+          "ordinary:flag:spicy:d927c234d7851ae692b8",
+          "На первом свидании честно предупреждает, что ещё не съехал от бывших."
+        ],
+        [
+          0.16666666666666666,
+          "constructor:b03-fl-024",
+          "На первом свидании требует оценить его поцелуй по шкале от 1 до 10."
+        ],
+        [
+          0.15384615384615385,
+          "constructor:b02-fl-009",
+          "На свидании предлагает сравнить тебя с бывшими в таблице с баллами."
+        ],
+        [
+          0.15384615384615385,
+          "constructor:b03-fl-016",
+          "Просит на первом свидании помочь ему придумать поздравление для бывших."
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Adult date with notebook rating sex with exes is a clear awkward ex/bad-date situation; unlike broad ex error analysis or merely citing a former partner, absurd quantified private ratings create distinct discussion. Fictional Flag judgement, no real names.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 58,
+      "inventoryId": "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+      "id": "ordinary:identity:memes:4a6ce444f1b20f1cd9de",
+      "scope": "ordinary",
+      "game": "identity",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Хидео Кодзима",
+      "beforePayload": [
+        "Хидео Кодзима",
+        "Геймдизайнер"
+      ],
+      "beforeDigest": "f6e0e7e3496fbaf4678687813d9798936705ef4047736c586c114bdd7b00c138",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://t-j.ru/best-memes-2026/",
+        "sources": [
+          {
+            "url": "https://t-j.ru/best-memes-2026/",
+            "date": "2026-12-14",
+            "evidence": "Lines497–507 explain November meme Snowmei, hybrid of Himmel snow leopard and large eyes of cat Mei-Mei."
+          }
+        ]
+      },
+      "reason": "Узнаваемый интернет-персонаж ноября 2026 для вопросов да/нет: кошачий гибрид, большие глаза, лапа. Не просто имя геймдизайнера, не утверждает настоящее животное с таким именем.",
+      "semanticScan": [
+        "В Identity есть Черемша, Плаксик, другие персонажи, нет Мэй-Мэй. Существующий Свояк про автора фото — другой игровой формат."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "f6e0e7e3496fbaf4678687813d9798936705ef4047736c586c114bdd7b00c138"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Мэй-Мэй",
+      "afterPayload": [
+        "Мэй-Мэй",
+        "Мемный персонаж"
+      ],
+      "afterPayloadDigest": "25bca0c9f88873da292f08a6d4cb7ca716ef427570462ebeeaa13597fd0fb945",
+      "afterPromptDigest": "b67a3d3f521b2ca3428b11dab04c6c780e4ffd9b14c2a5a134054f57afc7d012",
+      "nearestSameGame": [
+        [
+          0,
+          "ordinary:identity:party:e23eacb544adef5a5812",
+          "Тамада"
+        ],
+        [
+          0,
+          "ordinary:identity:party:7d1705873e972ed48952",
+          "Официант на банкете"
+        ],
+        [
+          0,
+          "ordinary:identity:party:c6098ef4ccd7a85ee73f",
+          "Автомеханик"
+        ],
+        [
+          0,
+          "ordinary:identity:party:9935800b0da0661588ee",
+          "Кассир в кино"
+        ],
+        [
+          0,
+          "ordinary:identity:party:73f4eee47e2363d012f9",
+          "Тамада в костюме пингвина"
+        ],
+        [
+          0,
+          "ordinary:identity:party:999e56595544c0833205",
+          "Свадебный фокусник"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 7,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.8,
+      "minApplicable": 7,
+      "hardFailures": [
+        "ambiguous-meme-identity"
+      ],
+      "independentReason": "T—J direct lines497–507 names section Мэй-Мэй but distinguishes real cat Mei-Mei from hybrid Snowmei/irbis Himmel. Target only «Мэй-Мэй» can be guessed as cat or meme hybrid, especially no picture; category «Мемный персонаж» too broad. Specify «Снежный барс Мэй-Мэй» or «Сноумэй» with generic category, not ordinary cat. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 62,
+      "inventoryId": "constructor:b11-id-007",
+      "id": "constructor:b11-id-007",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "chats",
+        "stupid"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Оператор справочной",
+      "beforePayload": {
+        "id": "b11-id-007",
+        "game": "identity",
+        "prompt": "Оператор справочной",
+        "topics": [
+          "chats",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "e28670a8868c462f3527dd7d27d0f122f079a59e527a44e898b775ad77ae79ac",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Комический узнаваемый архетип для вопросов да/нет: управляет чатом, участников нет кроме него, цифровой абсурд. Не сухая обычная профессия.",
+      "semanticScan": [
+        "Есть «Админ семейного чата», «Администратор мемного канала»; в отличие от обычных коллективов здесь один участник и отсутствие группы."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "e28670a8868c462f3527dd7d27d0f122f079a59e527a44e898b775ad77ae79ac"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Админ чата из одного человека",
+      "afterPayload": {
+        "id": "b11-id-007",
+        "game": "identity",
+        "prompt": "Админ чата из одного человека",
+        "topics": [
+          "chats",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "331aeb8c04072a1edbca7323247a8cd704f90b29f0352f57beb42a658d7b194f",
+      "afterPromptDigest": "1668ae6e74161f8ea7ceb8fc49403ff43c9a1ee17233715ccf796ea50b41246e",
+      "nearestSameGame": [
+        [
+          0.4,
+          "constructor:b10-id-007",
+          "Админ семейного чата"
+        ],
+        [
+          0,
+          "ordinary:identity:party:e23eacb544adef5a5812",
+          "Тамада"
+        ],
+        [
+          0,
+          "ordinary:identity:party:7d1705873e972ed48952",
+          "Официант на банкете"
+        ],
+        [
+          0,
+          "ordinary:identity:party:c6098ef4ccd7a85ee73f",
+          "Автомеханик"
+        ],
+        [
+          0,
+          "ordinary:identity:party:9935800b0da0661588ee",
+          "Кассир в кино"
+        ],
+        [
+          0,
+          "ordinary:identity:party:73f4eee47e2363d012f9",
+          "Тамада в костюме пингвина"
+        ]
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "One-person chat admin is a concrete absurd role, can infer through questions «у меня есть участники?», «я пишу сам себе?» Unlike family chat admin, unique lonely group dynamic; clear for identity.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 63,
+      "inventoryId": "constructor:b11-id-026",
+      "id": "constructor:b11-id-026",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultCheating",
+        "adultChats"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Изменщик из мессенджера",
+      "beforePayload": {
+        "id": "b11-id-026",
+        "game": "identity",
+        "prompt": "Изменщик из мессенджера",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "08abe412dcf20535aa6169ce4b271b37509552e3c344e5282fa8a152f62f8996",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Чёткая вымышленная роль: человек в браке, активно ищет другое знакомство онлайн; игроки могут спросить про брак, общение, приложение и намерения. Не утверждает, что всякий женатый пользователь неверен.",
+      "semanticScan": [
+        "Есть «Женатый ухажёр» и «Модератор приложения знакомств»; слишком близкий первый образ и возможная неоднозначность честно отмечены для независимой проверки."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unplayable-mechanic"
+        ],
+        "reviewDigest": "08abe412dcf20535aa6169ce4b271b37509552e3c344e5282fa8a152f62f8996"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Женатый на сайте знакомств",
+      "afterPayload": {
+        "id": "b11-id-026",
+        "game": "identity",
+        "prompt": "Женатый на сайте знакомств",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "adultChats"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "d9bf4db4c80cb2ac0bfa99ed70fb59ff7b1e54a9aff4b8a96bf587a11aebcccd",
+      "afterPromptDigest": "366adbff0bf4623d635ff36ae7cb4395d0a440670a7479c5e9866a1ebfc18231",
+      "nearestSameGame": [
+        [
+          0.25,
+          "constructor:b16-id-019",
+          "Женатый ухажёр"
+        ],
+        [
+          0.2,
+          "constructor:b16-id-022",
+          "Модератор приложения знакомств"
+        ],
+        [
+          0,
+          "ordinary:identity:party:e23eacb544adef5a5812",
+          "Тамада"
+        ],
+        [
+          0,
+          "ordinary:identity:party:7d1705873e972ed48952",
+          "Официант на банкете"
+        ],
+        [
+          0,
+          "ordinary:identity:party:c6098ef4ccd7a85ee73f",
+          "Автомеханик"
+        ],
+        [
+          0,
+          "ordinary:identity:party:9935800b0da0661588ee",
+          "Кассир в кино"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 8,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.0,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate-existing",
+        "adult-chats-not-explicit"
+      ],
+      "independentReason": "b16-id-019 already «Женатый ухажёр»—same person/relationship status, and dating site alone is not necessarily chats. Create a distinctive adult chat character with specific behavior instead of another married suitor.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    },
+    {
+      "index": 65,
+      "inventoryId": "ordinary:imposter:memes:d235e69e09de71468113",
+      "id": "ordinary:imposter:memes:d235e69e09de71468113",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Шортс / Рилс",
+      "beforePayload": [
+        "Шортс",
+        "Рилс"
+      ],
+      "beforeDigest": "dd5a670c9fe10d1f3a3c11b96a4f2a59a2f9539b5cd3a103c004380ff989ae26",
+      "sourceContext": {
+        "classification": "verified_2026_meme_text_context_no_media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+            "date": "2026-07-23",
+            "evidence": "Lines102–103 identify Brydish as fish with dog head in same Soviet absurd universe as Cheremsha; both fictional source-backed memes."
+          }
+        ]
+      },
+      "reason": "Два реально существующих интернет-персонажа одной абсурдной вселенной, общие советские истории и гибридность, отличимые тела/головы. Не два названия платформ.",
+      "semanticScan": [
+        "Есть пары Черемша/Бурмалда, Котость/Пиббл; точной упорядоченной или обратной пары Черемша/Брдыщ нет."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "dd5a670c9fe10d1f3a3c11b96a4f2a59a2f9539b5cd3a103c004380ff989ae26"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required; author draft only",
+      "afterPrompt": "Черемша / Брдыщ",
+      "afterPayload": [
+        "Черемша",
+        "Брдыщ"
+      ],
+      "afterPayloadDigest": "7e013147ef9ddb6d8e7285a11a572183c35e0aabd67b8ab4dadfcf2a22455f90",
+      "afterPromptDigest": "bc6fd007f40a6431650534f46b6d3622075dba92aa556551e726023ec50decd2",
+      "nearestSameGame": [
+        [
+          0.3333333333333333,
+          "ordinary:imposter:memes:e82cb605d475eadb2231",
+          "Черемша / Бурмалда"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:380577c50e20ce38a216",
+          "Халат на улице / Пижама на улице"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:1f17022af13208f36898",
+          "Спать у друга / Спать в такси"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:6ff8976006398497ee38",
+          "Забытый пауэрбанк / Забытый кошелёк"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:fb109af262e72566f282",
+          "Ночёвка на диване / Ночёвка на полу"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:f96782da206325ab2a7c",
+          "Картошка фри / Картошка по-деревенски"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 7,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 8.3,
+      "minApplicable": 7,
+      "hardFailures": [
+        "semantic-near-duplicate-existing"
+      ],
+      "independentReason": "Brand Analytics Q2 lines102–103 verifies Brydish and Cheremsha same absurd universe; actual pair with common traits works. But active ordinary pair «Черемша / Бурмалда» already tests one same character and same universe. Replacing only the second with another counterpart repeats the clue domain and shared answer. Choose two genuinely new distinct characters after checking bank. Ordinary versioned only.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": true
+    },
+    {
+      "index": 70,
+      "inventoryId": "constructor:b16-im-036",
+      "id": "constructor:b16-im-036",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Вечер двоих без экранов",
+      "beforePayload": {
+        "id": "b16-im-036",
+        "game": "imposter",
+        "prompt": "Вечер двоих без экранов",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Романтическая прогулка",
+          "Романтический ужин"
+        ]
+      },
+      "beforeDigest": "27632b96b92618ddd7739e57be14eb5340c0a02dcd44b2d5f887e709f4e4d33e",
+      "sourceContext": {
+        "classification": "original fictional or voluntary social prompt; no factual, current trend or media claim",
+        "claimsCurrentMeme": false,
+        "factSource": null
+      },
+      "reason": "Две близкие взрослые ошибки отправки, различается визуальный и голосовой формат. Вопросы о телефоне, адресате, стыде работают для блефа; явно провальный flirt.",
+      "semanticScan": [
+        "Есть «Свидание в стрип-клубе/секс-шопе» и другие интимные покупки, но нет пары ошибок отправки нюдса/голосового."
+      ],
+      "author": "catalog-draft-v43-g",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "27632b96b92618ddd7739e57be14eb5340c0a02dcd44b2d5f887e709f4e4d33e"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "afterPrompt": "Неловкий флирт не туда",
+      "afterPayload": {
+        "id": "b16-im-036",
+        "game": "imposter",
+        "prompt": "Неловкий флирт не туда",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "pair": [
+          "Нюдс не тому",
+          "Пошлое голосовое не тому"
+        ]
+      },
+      "afterPayloadDigest": "5182c7c5e0e00db94bf77b9f1ab3fe12e08ba97526910965cb89bebba13e5e76",
+      "afterPromptDigest": "d90a5a839346e53ad3be9084751ad3e658b2473dbfd74ae58e281ca2c82d4195",
+      "nearestSameGame": [
+        [
+          0.25,
+          "constructor:b11-im-033",
+          "Флирт издалека"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:380577c50e20ce38a216",
+          "Халат на улице / Пижама на улице"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:1f17022af13208f36898",
+          "Спать у друга / Спать в такси"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:6ff8976006398497ee38",
+          "Забытый пауэрбанк / Забытый кошелёк"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:fb109af262e72566f282",
+          "Ночёвка на диване / Ночёвка на полу"
+        ],
+        [
+          0,
+          "ordinary:imposter:party:f96782da206325ab2a7c",
+          "Картошка фри / Картошка по-деревенски"
+        ]
+      ],
+      "decision": "revise",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 7,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 7,
+      "hardFailures": [
+        "strict-baddate-tag-mismatch"
+      ],
+      "independentReason": "Two mistaken-recipient intimate messages are balanced (same context/format difference), adult flirting clearly matches. But «Нюдс не тому / Пошлое голосовое не тому» and title never indicate a date, so strict badDate can return unrelated situation. Add a concrete shared date context while maintaining two distinct media/message types, or independently retag without silently breaking strict pool.",
+      "exactBeforeBothInventoriesVerified": true,
+      "exactAfterDigestVerified": true,
+      "versionedOnly": false
+    }
+  ]
+}

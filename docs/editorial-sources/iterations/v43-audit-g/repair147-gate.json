@@ -1,0 +1,206 @@
+{
+  "candidateSha256": "3e7496cde8ce7f3acc8fd9a9a69ca550e0f0e58a4d7c564452ba2952f4fcd984",
+  "baselineProof": [
+    {
+      "sha": "9e5b0506d48e07083b6169f3f840d20f95918b619594f75452b6477e7a5fb320",
+      "rows": 6197,
+      "active": 6184,
+      "source": "inventory.json",
+      "related": [
+        {
+          "id": "svoyak:47:Новый год без фотошопа:4:63549250d5466899dc6b",
+          "prompt": "У этого праздничного поезда странная особенность. Из чего он сделан?",
+          "game": "svoyak"
+        }
+      ]
+    },
+    {
+      "sha": "184b6795dd42d1afdc50d9c355d099c09aa4a16aaa6bd4c42d9ce02f82843fb2",
+      "rows": 6197,
+      "active": 6184,
+      "source": "inventory.json",
+      "related": [
+        {
+          "id": "svoyak:47:Новый год без фотошопа:4:63549250d5466899dc6b",
+          "prompt": "У этого праздничного поезда странная особенность. Из чего он сделан?",
+          "game": "svoyak"
+        }
+      ]
+    }
+  ],
+  "priorGateSha256": "864962194b7a70d4044f944db2de2d76a563825fd6c0253fdda8e79928fcdb8d",
+  "criteria": "Every applicable axis >=8 and no hard failures; exact preimage/payload/source, no force.",
+  "summary": {
+    "reviewed": 1,
+    "pass": 0,
+    "held": 1
+  },
+  "rows": [
+    {
+      "index": 147,
+      "inventoryId": "constructor:b10-wr-020",
+      "id": "constructor:b10-wr-020",
+      "scope": "constructor",
+      "game": "wrong",
+      "mood": null,
+      "topics": [
+        "memes",
+        "newYear"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Какой хищник с собакой на мемной картинке может обсуждать Новый год?",
+      "beforePayload": {
+        "id": "b10-wr-020",
+        "game": "wrong",
+        "prompt": "Какой хищник с собакой на мемной картинке может обсуждать Новый год?",
+        "topics": [
+          "memes",
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Тигр"
+      },
+      "beforeDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349",
+      "sourceContext": {
+        "classification": "seasonal classic meme + current 2026 AI remake format described by service providers; text fact about original clip only",
+        "claimsCurrentMeme": false,
+        "factSource": "https://meduza.io/shapito/2019/12/30/uchastniki-gruppy-steklovata-snyalis-v-rimeyke-legendarnogo-klipa-novyy-god-eto-prishel-prazdnichnyy-vecher",
+        "sources": [
+          {
+            "url": "https://meduza.io/shapito/2019/12/30/uchastniki-gruppy-steklovata-snyalis-v-rimeyke-legendarnogo-klipa-novyy-god-eto-prishel-prazdnichnyy-vecher",
+            "date": "2019-12-30",
+            "evidence": "Remake uses three of four original performers plus Santa, original clip from early 2000s."
+          },
+          {
+            "url": "https://trenvi.ru/blog/trend-steklovata-novyy-god-po-foto",
+            "date": "2026-12-20",
+            "evidence": "Provider documents four separate roles in current remake template; commercial source supports availability, not independent viral reach."
+          },
+          {
+            "url": "https://habr.com/ru/companies/ranvik/articles/1115598/",
+            "date": "2026-12 (indexed three weeks before Dec25)",
+            "evidence": "Provider describes four foreground positions in recreation, corroborates active seasonal template; no claim popularity."
+          }
+        ]
+      },
+      "reason": "Single canonical count, short known seasonal classic meme, four positions in original and December remake formats; not a new meme rank, no music or lyrics fetched. Wrong reflex player must give other answer.",
+      "semanticScan": [
+        "Full current inventory 6197 exact text/payload search «стекловат» found one unrelated Svoyak train card (material стекловата), zero Wrong, no same clip question. Khimki event explicitly rejected and excluded."
+      ],
+      "author": "V43-held-repair-author",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "reviewDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349"
+      },
+      "unchangedSourceRights": true,
+      "onlineParity": "constructor local-only",
+      "decision": "hold",
+      "afterPrompt": "Сколько парней поют в мем-клипе «Новый год» группы «Стекловата»?",
+      "afterPayload": {
+        "id": "b10-wr-020",
+        "game": "wrong",
+        "prompt": "Сколько парней поют в мем-клипе «Новый год» группы «Стекловата»?",
+        "topics": [
+          "memes",
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Четыре (4)"
+      },
+      "afterPayloadDigest": "be103c050d741d4f3ccf73481dc2622ad614dd69b7e6705e84397704433f3b06",
+      "afterPromptDigest": "7b3d918a154129c9a0e6df8a478078d494b6214e5d1bb2a835d3bb07a5c50baf",
+      "priorHeld": {
+        "previousAuthorDecision": "independent hard hold duplicate Khimki tree",
+        "previousAfterPayloadDigest": "872ac2fb976ca1bf644244324561a6eae24fcd8a6ee9554b5b861adaf82056a1",
+        "reviewDigest": "7ee0f06a94866bd4a748dfcd994b8c7edc5f5dbffbb31477e7b05f44de81e349"
+      },
+      "nearestSameGame": [],
+      "scores10": {
+        "originality": 8,
+        "humor": 6,
+        "clarity": 7,
+        "emotionalReaction": 6,
+        "categoryFit": 9,
+        "mechanicFit": 6,
+        "relevance": 8,
+        "discussionPotential": 6,
+        "naturalness": 9,
+        "replayDesire": 6
+      },
+      "mean": 7.1,
+      "minApplicable": 6,
+      "hardFailures": [
+        "ambiguous-original-vs-remake",
+        "wrong-reflex-obscure-recall",
+        "weak-reaction"
+      ],
+      "independentReason": "Источник подтверждает четырёх участников оригинального клипа, но в 2019 ремейке трое из четырёх участников группы и человек в костюме Деда Мороза. Вопрос не говорит «в оригинальном клипе», а «сколько парней поют в мем-клипе» может читаться как трое участников группы в ремейке, либо четверо включая Деда Мороза, либо четверо в оригинале. Коммерческие 2026 шаблоны действительно имеют четыре позиции, но не гарантируют пол участников и не подтверждают вирусность среди аудитории. Даже уточнение оригинала не делает число очевидным с первого слуха для Wrong: это точное визуальное воспоминание о старом клипе без показа изображения, а не мгновенная общеизвестная правильная база для смешного неверного ответа. Нет дубля в Wrong, но не догонять количество этой карточкой. Текстовые сведения только, никакого воспроизведения музыки/видео.",
+      "sourceVerification": [
+        {
+          "url": "https://meduza.io/shapito/2019/12/30/uchastniki-gruppy-steklovata-snyalis-v-rimeyke-legendarnogo-klipa-novyy-god-eto-prishel-prazdnichnyy-vecher",
+          "date": "2019-12-30",
+          "observed": "text lines13–21, three of four original performers plus Santa in 2019 remake; original early 2000s, popular 2008.",
+          "status": "verified, ambiguity remains"
+        },
+        {
+          "url": "https://trenvi.ru/blog/trend-steklovata-novyy-god-po-foto",
+          "date": "2026-12-20",
+          "observed": "text lines17–28 and 34–52, template has four portrait slots/roles; line88 roles any gender.",
+          "status": "verified vendor self-description, no independent reach claim"
+        },
+        {
+          "url": "https://habr.com/ru/companies/ranvik/articles/1115598/",
+          "date": "Dec 3 2026",
+          "observed": "text lines10–24, 35–47, provider template positions and four portraits.",
+          "status": "verified promotional text, no independent popularity"
+        }
+      ],
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "semanticSameGameDuplicate": false,
+      "priorHeldVerified": true,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "wrong",
+        "topics": [
+          "memes",
+          "newYear"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "availability": "active"
+      },
+      "reviewer": "independent QA"
+    }
+  ],
+  "publishedEvidenceRedaction": {
+    "originalSha256": "102dc19072298aa3b534049e37fdd541042d8da07ce0b448a2c75f2e2b6fb9a6",
+    "fields": [
+      "baselineProof[0].source",
+      "baselineProof[1].source"
+    ],
+    "reason": "Local working paths replaced with file basenames in published evidence; all decisions and hashes preserved."
+  }
+}

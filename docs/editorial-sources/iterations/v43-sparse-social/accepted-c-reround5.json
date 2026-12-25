@@ -1,0 +1,593 @@
+[
+  {
+    "inventoryId": "constructor:v43-c-dare-secrets-02",
+    "id": "constructor:v43-c-dare-secrets-02",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "secrets"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Сыграй автора анонимного комплимента, который тайком написал его самому себе.",
+    "payloadProposal": {
+      "id": "v43-c-dare-secrets-02",
+      "game": "dare",
+      "prompt": "Сыграй автора анонимного комплимента, который тайком написал его самому себе.",
+      "topics": [
+        "secrets"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "3be49c86d371cdb78c0b4388729ecdbfad5ba89b438173a52ade172ad3907f88",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "nonseasonal funny self-flattery secret; fictional roleplay only",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5421686746987951,
+        "constructor:b07-da-043",
+        "Сыграй автомат по продаже комплиментов, который внезапно начал выдавать только красные флаги."
+      ],
+      [
+        0.5068493150684932,
+        "constructor:b04-da-013",
+        "Сыграй очень уверенного ловеласа, который внезапно забыл собственное имя."
+      ],
+      [
+        0.49032258064516127,
+        "constructor:b03-da-009",
+        "Сыграй ведущего семейного Нового года, которому отказали все самодельные гирлянды."
+      ],
+      [
+        0.4900662251655629,
+        "constructor:b18-da-028",
+        "Сыграй девушку или парня, который вместо флирта начал проводить собеседование."
+      ],
+      [
+        0.475,
+        "constructor:b18-da-019",
+        "Придумай театральное заявление от предмета, который забыли у бывшего после расставания."
+      ]
+    ],
+    "reroundOf": {
+      "index": 4,
+      "originalPayloadDigest": "6c77e93d4802159a1d08cc64af6a0f07f2abad81f75372e71094af3d199174be",
+      "independentReason": "Забавная тайна добровольного самоподарка, но явный сезонный Тайный Санта при наличии отдельной Новогодней категории. Сейчас единственный тег secrets даёт появление в невыбранной/исключённой сезонной теме. Добавить newYear только отдельным согласованным предложением или сделать не сезонный фиктивный подарок.",
+      "hardFailures": [
+        "secondary-topic-leak"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Без сезонной привязки: персонаж анонимно похвалил себя, теперь должен сыграть автора и неловкое разоблачение. Один игрок может демонстрировать притворную скромность, не отправляя сообщения и не раскрывая чужие тайны. Не повторяет автомат по продаже комплиментов.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b07-da-010"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "dare",
+      "topics": [
+        "secrets"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-c-ranking-childhood-01",
+    "id": "constructor:v43-c-ranking-childhood-01",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "childhood"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Насколько богатым ты себя чувствовал в детстве с соткой на жвачки?",
+    "payloadProposal": {
+      "id": "v43-c-ranking-childhood-01",
+      "game": "ranking",
+      "prompt": "Насколько богатым ты себя чувствовал в детстве с соткой на жвачки?",
+      "topics": [
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false
+    },
+    "payloadProposalDigest": "1e714cad578faee4fc9b29a8e03e88d6fbbbe5590a0023671a7faf939e69d21a",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "specific nostalgic feeling and comic wealth scale",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5378151260504201,
+        "constructor:v43-c-ranking-childhood-03",
+        "Насколько страшно было в детстве услышать «неси дневник»?"
+      ],
+      [
+        0.5081967213114754,
+        "ordinary:ranking:memes:5c0701a55938ed34b9f3",
+        "Насколько кринжово поставить AI-ролик с собой на аватарку?"
+      ],
+      [
+        0.49557522123893805,
+        "ordinary:ranking:memes:ccf5e851cb4bc0fb8a4e",
+        "Насколько бесит, когда мем кидают уже в сотый раз?"
+      ],
+      [
+        0.48739495798319327,
+        "constructor:b19-ra-032",
+        "Насколько обидно получить «принято» в ответ на признание?"
+      ],
+      [
+        0.48739495798319327,
+        "constructor:b19-ra-022",
+        "Насколько ужасно встретить бывшего препода на свидании?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 8,
+      "originalPayloadDigest": "397fc67506cc3651327fed8f834fb9cab00ff25522412a1352cd0125968bef94",
+      "independentReason": "«Гулять до темноты» — общее приятное воспоминание, почти все поставят высокий балл. Никакого смешного конфликта, неожиданного предмета или контраста. Для шкалы нужна конкретная смешная мера радости/стыда, а не стандартное детство.",
+      "hardFailures": [
+        "banal-nostalgia",
+        "low-discussion"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Сотка как детское состояние и жвачки создают конкретный смешной масштаб ностальгии. Оценки могут различаться по покупательной способности, опыту и возрасту; никакого фактологического заявления о цене. Не общая прогулка, а яркая бытовая деталь.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b18-ra-015",
+      "constructor:b19-ra-011"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "childhood"
+      ],
+      "intensity": 1,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-c-auction-love-02",
+    "id": "constructor:v43-c-auction-love-02",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Бесполезные мелочи, которые влюблённые хранят годами после первого свидания.",
+    "payloadProposal": {
+      "id": "v43-c-auction-love-02",
+      "game": "auction",
+      "prompt": "Бесполезные мелочи, которые влюблённые хранят годами после первого свидания.",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "93930985e93516a8932f099b010680873fe592d4c2b26810854365cb7ca89fe4",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "poolBeforeExactIntensity": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "countable ordinary keepsakes with comic useless-object boundary",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.5,
+        "ordinary:auction:memes:203eda7a7840a503cfa4",
+        "Бытовые приборы, которым пора сочинить гимн после аэрогриля"
+      ],
+      [
+        0.4507042253521127,
+        "constructor:b10-au-010",
+        "Сколько предметов, которые родители хранят «на всякий случай», вспомнишь?"
+      ],
+      [
+        0.4473684210526316,
+        "constructor:b10-au-038",
+        "Сколько комичных вопросов о себе задаст самый самовлюблённый персонаж свидания?"
+      ],
+      [
+        0.4462809917355372,
+        "ordinary:auction:spicy:ade162f2b40cafd687a7",
+        "Фразы, после которых хочется сбежать со свидания"
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b06-au-001",
+        "Сколько игр, для которых в детстве хватало палки и фантазии, сможешь перечислить?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 16,
+      "originalPayloadDigest": "a8df674b84e370a09f0fe0fb4ed4819fabb4d3ae826b06aa49af95e8ed09b6f3",
+      "independentReason": "Хранить памятные вещи после свидания мило, но открытый список почти любого предмета со встречи, без комического ограничителя и ясной спорной границы. Лучше нелепые вещи, которые влюблённый сохранил бы как реликвии, с понятным критерием судейства.",
+      "hardFailures": [
+        "weak-humor",
+        "weak-boundedness"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "«Бесполезные мелочи» и хранение годами после первого свидания теперь понятны судье: билетик, чек, обёртка, салфетка — разные реальные классы предметов, а не произвольное имущество. Комический конфликт бесполезности и ценности, уместная ставка на количество и узнаваемая любовная ностальгия.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-au-001"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-c-sync-love-01",
+    "id": "constructor:v43-c-sync-love-01",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Какая фраза партнёра для тебя звучит как «люблю»?",
+    "payloadProposal": {
+      "id": "v43-c-sync-love-01",
+      "game": "sync",
+      "prompt": "Какая фраза партнёра для тебя звучит как «люблю»?",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Я оставил тебе последний кусок",
+        "Я зарядил твой телефон",
+        "Я приготовил твой любимый завтрак"
+      ]
+    },
+    "payloadProposalDigest": "5147c002edff87500072f8885cca609af4739ea34ec1c95d4940516536db40f1",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "three distinct everyday actions explicitly from partner, direct natural question",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.47368421052631576,
+        "constructor:v42-a-sync-redflags-03",
+        "Какая фраза насторожит быстрее?"
+      ],
+      [
+        0.47368421052631576,
+        "constructor:v42-a-sync-redflags-03",
+        "Какая фраза насторожит быстрее?"
+      ],
+      [
+        0.4731182795698925,
+        "constructor:v42-c-sync-greenflags-01",
+        "Какой поступок партнёра важнее, когда ты заболел?"
+      ],
+      [
+        0.4731182795698925,
+        "constructor:v42-c-sync-greenflags-01",
+        "Какой поступок партнёра важнее, когда ты заболел?"
+      ],
+      [
+        0.4628099173553719,
+        "constructor:b15-sy-041",
+        "Какая фраза после полуночи заставит тебя пожалеть, что включил громкую связь?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 18,
+      "originalPayloadDigest": "cd2fd54006e82702c318150e429f79b83bb1427d665d7820081f04b52e46c179",
+      "independentReason": "Три повседневных проявления заботы потенциально дают выбор, но «по-бытовому» звучит неестественно, а «я тебя заберу» без контекста не обязательно выражение любви. Сформулировать естественный бытовой вопрос и три ясных равноправных реплики; сейчас не дотягивает по тону.",
+      "hardFailures": [
+        "unnatural-wording",
+        "low-humor"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.22,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Естественный вопрос о любовных жестах: еда, зарядка телефона и приготовление завтрака — три разные конкретные формы заботы, легко сравнить личные предпочтения. Нет смешного исхода по замыслу, это искренний режим совпадения ценностей, не викторина. Не общий вечер или сюрприз без повода из прежнего банка.",
+    "humorNotApplicableReason": "sincere relationship compatibility; not an intended joke",
+    "baselineExactIDs": [
+      "constructor:b02-sy-001",
+      "constructor:b04-sy-011"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  },
+  {
+    "inventoryId": "constructor:v43-c-sync-love-02",
+    "id": "constructor:v43-c-sync-love-02",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Какая смешная любовная традиция лучше?",
+    "payloadProposal": {
+      "id": "v43-c-sync-love-02",
+      "game": "sync",
+      "prompt": "Какая смешная любовная традиция лучше?",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Повторять первый подкат каждый год",
+        "Придумать кодовое слово «люблю»",
+        "Выбирать новый гимн пары на годовщину"
+      ]
+    },
+    "payloadProposalDigest": "ffccd77c661fd89164e23cb2d3a69946e9eac84347486d842627ab4d621a9c36",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend or media claim"
+    },
+    "poolBefore": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "poolBeforeExactIntensity": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "reason": "three distinctly romantic couple rituals, not generic evening activity",
+    "author": "v43-sparse-social-author",
+    "nearestSameGame": [
+      [
+        0.47619047619047616,
+        "constructor:b08-sy-017",
+        "Какая отмазка за сообщение от любовника нелепее?"
+      ],
+      [
+        0.4418604651162791,
+        "constructor:b05-sy-022",
+        "Какое сообщение хуже адресовать симпатии случайно?"
+      ],
+      [
+        0.4358974358974359,
+        "constructor:b04-sy-022",
+        "Как смешнее закончить провальное свидание?"
+      ],
+      [
+        0.43243243243243246,
+        "constructor:b15-sy-022",
+        "Как сухо закончить любовное признание?"
+      ],
+      [
+        0.4057971014492754,
+        "constructor:t15-sync-004",
+        "Какой супернавык нужнее студенту?"
+      ]
+    ],
+    "reroundOf": {
+      "index": 19,
+      "originalPayloadDigest": "223e8e561bab0baaabcd0c8898d3bc37cace8f5a01d94010a8519d2b9f12237a",
+      "independentReason": "Варианты живые, но пение, биографии прохожих и шалаш равно подходят друзьям, детям или соседям. Вопрос о приятном занятии вдвоём почти повторяет b04-sy-011 про уютный вечер вдвоём, не обеспечивает именно любовь. Нужен специфический совместный романтический ритуал/выбор.",
+      "hardFailures": [
+        "topic-fit-overlap"
+      ]
+    },
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Три именно романтические совместные традиции (ежегодно первый подкат, кодовое слово, гимн пары), не обычные дружеские занятия. Каждая даёт разную узнаваемую импровизацию, без реальной обязанности что-либо сделать, можно угадать ответ другого. Смешной контекст, specific love tag.",
+    "humorNotApplicableReason": null,
+    "baselineExactIDs": [
+      "constructor:b02-sy-001",
+      "constructor:b04-sy-011"
+    ],
+    "baselineExactCountsVerified": true,
+    "exactProposalHashVerified": true,
+    "newIDAbsent": true,
+    "exactNormalizedPromptAbsent": true,
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "availability": "new-proposed"
+    },
+    "sourceVerification": {
+      "status": "original hypothetical/voluntary prompt; no fact/trend/media claim"
+    }
+  }
+]

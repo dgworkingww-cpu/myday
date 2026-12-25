@@ -1,0 +1,54 @@
+{
+  "status": "quarantine-approved-for-new-revision-only",
+  "reason": "Commons directly confirms uploader self-asserted own work CC0, but original only 404x314, EXIF Screenshot and Adobe Photoshop 27.10, no capture or underlying provenance. Not proof of infringement: conservative provenance/quality hold. Actual pixels viewed independently: driver in reflection/behind glass, indistinct greenish facial area, Santa costume identification not reliable as visual clue. No music.",
+  "source": "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg",
+  "sourceDirectEvidence": {
+    "ownWorkLicense": "lines124–141: Mp12049, 11 Dec2026, own work CC0; uploaded12 Dec",
+    "sourceMetadata": "lines101–103: 404×314, 51KB. lines150–160 Screenshot; Photoshop 27.10; no source behind screenshot identified."
+  },
+  "exactAssetSha256": "6f3ea08b11801ed9cafba8fccbca87e4dbeb91e315106398a649307f1babfe8e",
+  "asset": "media/v16/m-6b872f8283722a.webp",
+  "exactCaptionId": "caption-photo-v21-b4-santa",
+  "captionRecordSHA256": "2e7dbaa9dfa9d5f08e39ae53f498c8b1725ed2a777b9223a18b206d90ad1a63b",
+  "captionRecord": {
+    "id": "caption-photo-v21-b4-santa",
+    "file": "media/v16/m-6b872f8283722a.webp",
+    "tag": "holiday",
+    "alt": "Человек в костюме Санта-Клауса сидит в белом минивэне.",
+    "prompts": {
+      "holiday": "Почему в этом году вместо оленей появился минивэн? Придумай подпись."
+    },
+    "author": "Mp12049",
+    "credit": "Santa Sighting in Modern Sleigh- December 11 2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseName": "CC0",
+    "date": "2026-12-11 12:47:09",
+    "edit": "resized/converted to WebP",
+    "sha256": "6f3ea08b11801ed9cafba8fccbca87e4dbeb91e315106398a649307f1babfe8e",
+    "bytes": 19058,
+    "width": 404,
+    "height": 314,
+    "relationship": "authentic photograph; original caption task, not a claim of viral origin"
+  },
+  "sameExactLocalAndHubRecord": true,
+  "proposal": {
+    "revision": 6,
+    "removeFromNewRevisionOnly": true,
+    "preserveOldPinsThrough": 5,
+    "preservePhysicalBytes": true,
+    "holidayBefore": 6,
+    "holidayAfter": 5,
+    "sufficientForRequested3And5": true,
+    "countVerification": "author-reported actual 6; require final selector parity test before deployment"
+  },
+  "additionalAffectedCurrentQuiz": [
+    {
+      "id": "svoyak:47:Декабрь: реальность и лента:1:9d1b66179ab43af29a93",
+      "prompt": "Какой транспорт взял Санта, когда олени не вышли на смену?",
+      "catalog": 47,
+      "availability": "active"
+    }
+  ],
+  "additionalAction": "Exclude exact same asset from next new selectable quiz catalog only, without modifying old boards or asset paths; preserve complete theme by existing tier1 substitute or gated new one, otherwise archive incomplete cohort. Do not silently leave new quiz selection with uncertain media. No confirmed infringement, no old-session purge. Runtime integration pending."
+}

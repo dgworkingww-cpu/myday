@@ -1,0 +1,60 @@
+{
+  "type": "exact-one-new-revision-only-quarantine-replacement",
+  "theme": "Декабрь: реальность и лента",
+  "tier": 1,
+  "beforeCatalog": 47,
+  "afterCatalog": 48,
+  "before": {
+    "tier": 1,
+    "q": {
+      "prompt": "Какой транспорт взял Санта, когда олени не вышли на смену?",
+      "choices": [
+        "Самокат",
+        "Снегоход",
+        "Минивэн",
+        "Мотоцикл"
+      ],
+      "correct": 2,
+      "explanation": "Автор фото 11 декабря 2026 подписал увиденное как Santa Sighting in Modern Sleigh.",
+      "alt": "Человек в костюме Санта в автомобиле.",
+      "credit": "Santa Sighting in Modern Sleigh- December 11 2026.jpg — Mp12049 | CC0 | resized/converted to WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Santa_Sighting_in_Modern_Sleigh-_December_11_2026.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "photo": "media/v16/m-6b872f8283722a.webp"
+    }
+  },
+  "after": {
+    "tier": 1,
+    "q": {
+      "prompt": "Из какой бытовой техники Дед Мороз 23 декабря пообещал забрать письма?",
+      "choices": [
+        "Из духовки",
+        "Из морозилки",
+        "Из стиральной машины",
+        "Из микроволновки"
+      ],
+      "correct": 1,
+      "explanation": "На пресс-конференции ТАСС 23 декабря 2026 Дед Мороз назвал морозильники и подоконники необычными местами для писем. Даже морозилка с пельменями не помеха.",
+      "reference": "https://tass.ru/obschestvo/28446263"
+    }
+  },
+  "beforeDigest": "d58e9e719705d6fc471f503c138d9c827dfd9e6eeb71dcc00d94812f8b980331",
+  "afterDigest": "76c4d76145a3e9fab3a06df5e2d1b1bd10428df18930c3d8bba8904dfdd169ae",
+  "sourceEvidence": [
+    {
+      "url": "https://tass.ru/obschestvo/28446263",
+      "date": "2026-12-23",
+      "lines": "82–85",
+      "proof": "Дед Мороз выступал на пресс-конференции ТАСС о Новом годе 2027, назвал морозильники и подоконники местами для писем, заверил что заберёт письма."
+    },
+    {
+      "url": "https://vz.ru/news/2026/12/23/1492883.html",
+      "date": "2026-12-23",
+      "lines": "50–59",
+      "proof": "Вторичная публикация прямо подтверждает ответ; ссылается на тот же ТАСС."
+    }
+  ],
+  "scope": "Text-only, factual recent holiday news, not meme ranking. No photo/audio/video acquisition; no source claim that pельмени appeared in recording: explanation last sentence playful inference. Existing full historical bank searched for Дед Мороз + морозилка/морозильник or same claim; no match.",
+  "oldBytes": "Preserved all catalog<=47 and old media physical bytes.",
+  "gate": "Independent review required before runtime"
+}

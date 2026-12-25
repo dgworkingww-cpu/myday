@@ -1,3 +1,4 @@
+import MediaCredit from "./MediaCredit";
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
 import { AudioLines, CircleAlert, Film, Pause, Play, RotateCcw } from "lucide-react";
 import "./clue-media.css";
@@ -64,6 +65,6 @@ export function ClueMedia({source,mediaRef,onPlay,credit,sourceUrl,license,revea
    </>}
   </div>
   {gestureError&&<small role="status">{compact?"Нажми «Воспроизвести» ещё раз.":"Нажми «Воспроизвести» или кнопку в самом плеере."}</small>}
-  {credit&&<small>{credit}{sourceUrl&&<> · <a href={sourceUrl} target="_blank" rel="noreferrer">Источник</a></>}{license&&<> · <a href={license} target="_blank" rel="noreferrer">Лицензия</a></>}</small>}
+  {credit&&<MediaCredit credit={credit} source={sourceUrl} license={license}/>}
  </figure>;
 }
