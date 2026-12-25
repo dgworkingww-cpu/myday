@@ -1,0 +1,913 @@
+{
+  "beforeConstructor": 3416,
+  "afterConstructor": 3416,
+  "batches": [
+    {
+      "kind": "i1",
+      "candidate": "i1-candidate.json",
+      "gate": "i1-gate.json",
+      "accepted": "i1-accepted.json",
+      "candidateCount": 13,
+      "acceptedCount": 7
+    },
+    {
+      "kind": "i2",
+      "candidate": "i2-candidate.json",
+      "gate": "i2-gate.json",
+      "accepted": "i2-accepted.json",
+      "candidateCount": 13,
+      "acceptedCount": 5
+    },
+    {
+      "kind": "i3",
+      "candidate": "i3-candidate.json",
+      "gate": "i3-gate.json",
+      "accepted": "i3-accepted.json",
+      "candidateCount": 12,
+      "acceptedCount": 5
+    },
+    {
+      "kind": "reround12",
+      "candidate": "reround12-candidate.json",
+      "gate": "reround12-gate.json",
+      "accepted": "reround12-accepted.json",
+      "candidateCount": 5,
+      "acceptedCount": 3
+    },
+    {
+      "kind": "reround3",
+      "candidate": "reround3-candidate.json",
+      "gate": "reround3-gate.json",
+      "accepted": "reround3-accepted.json",
+      "candidateCount": 5,
+      "acceptedCount": 4
+    },
+    {
+      "kind": "strictRepair",
+      "candidate": "strictRepair-candidate.json",
+      "gate": "strictRepair-gate.json",
+      "accepted": "strictRepair-accepted.json",
+      "candidateCount": 10,
+      "acceptedCount": 4
+    },
+    {
+      "kind": "strictReround",
+      "candidate": "strictReround-candidate.json",
+      "gate": "strictReround-gate.json",
+      "accepted": "strictReround-accepted.json",
+      "candidateCount": 5,
+      "acceptedCount": 2
+    },
+    {
+      "kind": "singleton",
+      "candidate": "singleton-candidate.json",
+      "gate": "singleton-gate.json",
+      "accepted": "singleton-accepted.json",
+      "candidateCount": 3,
+      "acceptedCount": 1
+    }
+  ],
+  "files": {
+    "i1-candidate.json": "f338b0a2ad37a57faf55b77988265dacad5623bdc0b66389874420d2a8efcb88",
+    "i1-gate.json": "41287d65abfd7eb9b5c817e98c5b6ad6161d38f1f77879cd9f4ce10b2b771fd5",
+    "i1-accepted.json": "48b14251d04bdd6da592c9b5607b096c0054f2fb559268a4847bb2482cf23b7d",
+    "i2-candidate.json": "39a240b90d877182d5c43ed0b782eeb200d0fcf7eed45e0c8d9f9708243916b5",
+    "i2-gate.json": "72fae901d556515a09b5c3e03781682be337e91b27d8bad4b4587046d6b021b0",
+    "i2-accepted.json": "a777d64faa924f31b9ea54c270c9297fee0e3ecfb5c5ffeb86018a0c774e0061",
+    "i3-candidate.json": "298994fef9a5eda7049316d751f6c30b2d21e71b4c59a174bfa67e1ef65f87b1",
+    "i3-gate.json": "7a2bffbf6adb3e3195024b69bf0f9c19d86b6974a654e12b1628ff3ffc99b186",
+    "i3-accepted.json": "801a6e1b477a17cb7897b1fc2a63f288a67fd2dbc11fcd39c90d6e27ae763735",
+    "reround12-candidate.json": "9c14582a548d4a0167d9ef90f9dc80a28b780b4ce8776c629747a9f8cce78220",
+    "reround12-gate.json": "c369eeafbc95e43df9d7e391c002a47992e4be6499fab4a6b1592d6d4a97196f",
+    "reround12-accepted.json": "b718cebb37d02403d2567b0e9abe3ca72334ba48c70d3c546f4d915c1dca14e6",
+    "reround3-candidate.json": "8bdfa3faf4e71e805dc66a8543a74544908db9d8aedb0890cf501a4cd24c200f",
+    "reround3-gate.json": "60a1e1db35ee073930473d071d125beb22147802c5e04784ca0bc11ae9aa268c",
+    "reround3-accepted.json": "fdb36e8196b1667622aaaed86f3279966ced1e6cf0304e45a3e2ac3389ff49ea",
+    "strictRepair-candidate.json": "5494f0e7f1b7cf0d98b5dc854b428c428dfb75456a231e6716f690253f47a68d",
+    "strictRepair-gate.json": "b46a3a5059eabba2de1fab3a1b6492725563c15fd3676d613aa413bb52918ef0",
+    "strictRepair-accepted.json": "3cb9aa1cf5da9e42de47f90b737e58de3139b7bd617296f9fe40f139ef6336ed",
+    "strictReround-candidate.json": "0b6db6392b492f10efb630615941cfff4b8d1c2945540384493204711f618a05",
+    "strictReround-gate.json": "47e7da32a0c13d9d28f06e0e4079407f0c7e60b9dbd1a77d0bfe6a59677c48aa",
+    "strictReround-accepted.json": "6e1adfd8c7f76997b1d1fdf4ad79909653d0ef525b7fbad537dde4cb9ae39b30",
+    "singleton-candidate.json": "b1a8e82bfb22b915e357c98ff2abb4b4407ea8785f9818062115c88ed72fe9c1",
+    "singleton-gate.json": "3ed5c5351f3f94b83403f092fde93322adfa68741abc90a4ad7830a42c62556b",
+    "singleton-accepted.json": "578e3c864bf3cddf692f2c76abe75041162d24bb1b7f8a346b8443ef0d4ffb17",
+    "audit-i-review.json": "0fc1d12db6b28e93719eac6b23c089e7cb6f85d5b9208a46124373fe136a1f1c",
+    "audit-i-sample.json": "ee3d2001fa60b323467cf5ed9a2bf9d5aeccbdec2acd8abe474becec726ede2a",
+    "audit-i-check.json": "b61022dcb36d032d5ce35cb3623f94e46fdf0e6a23db3ff8a78a68258a50380d",
+    "audit-i-summary.json": "235f849499c9db984f573e348b9aea88e7de65c22775253f1d876938307798b4",
+    "audit-i-disjoint-proof.json": "02e16e5b3b2969a264be08eba43060c26d3ae27e4e6cded55e5247b484d35ad3",
+    "previous-priority-proof.json": "a889024d4e0eb323f19b6b73f714523d06d55aca0616eb23c56f0fd92327043c"
+  },
+  "rows": [
+    {
+      "id": "constructor:b09-da-021",
+      "kind": "i1",
+      "score": 9.3,
+      "priorDigest": "0fac4e5de1a992e0c0b3eaf340781de1d944ced1ba8e1e003fb69195f3e5116f",
+      "runtimeDigest": "ffa110b2e88cc4380bb14e1ac8abe02a1eefabd70ba91919a04d7accbbc09d51",
+      "before": {
+        "id": "b09-da-021",
+        "game": "dare",
+        "prompt": "Презентуй без реквизита вымышленную модель нижнего белья «Модульная система».",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-da-021",
+        "game": "dare",
+        "prompt": "Оправдай вымышленного героя, у которого в резюме случайно появилась строка «Эксперт по сексу».",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b19-fi-041",
+      "kind": "i1",
+      "score": 9.2,
+      "priorDigest": "fa97ea1d300f244b836a2433dc63b7aa1f7660e36a749b3648aeb2521aceb56e",
+      "runtimeDigest": "bd5cd9f0bb5a7001e1bbf6aead523b420ecae71c3d24d8b383f664606ec029bf",
+      "before": {
+        "id": "b19-fi-041",
+        "game": "five",
+        "prompt": "Три детали белья, за которые хочется вернуть товар.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b19-fi-041",
+        "game": "five",
+        "prompt": "Три вещи, которые выглядели бы максимально нелепо как принт на презервативах.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b04-fl-013",
+      "kind": "i1",
+      "score": 9.44,
+      "priorDigest": "2cfce6ae93fd712304d4752486fa69148384ab585d27af31a0b8656b8f66fa96",
+      "runtimeDigest": "c728a26e9bc3b16a29c6dbb7e3d4e8b594400b4e30f291d0e36e415c23c4ad18",
+      "before": {
+        "id": "b04-fl-013",
+        "game": "flag",
+        "prompt": "На первом свидании спрашивает, сколько звёзд ты поставишь его технике флирта.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b04-fl-013",
+        "game": "flag",
+        "prompt": "На первом свидании шутит, что отказ от секса — это предложение уговорить ещё раз.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b03-ne-024",
+      "kind": "i2",
+      "score": 9.1,
+      "priorDigest": "befcc8aeb42238ee7e9b2c1f2daf80fc955fa20e0805424aebab7d7f727f8cc9",
+      "runtimeDigest": "b633cbea951342cfd03653e65a04754c9aecb71ca7745c50751da3e0404b2c97",
+      "before": {
+        "id": "b03-ne-024",
+        "game": "never",
+        "prompt": "Принимал совершенно обычную вещь за товар для взрослых и мысленно проклинал своё воображение.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b03-ne-024",
+        "game": "never",
+        "prompt": "Серьёзно обсуждал название порнофильма так, будто защищал диплом по кинематографу.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b03-sy-015",
+      "kind": "i3",
+      "score": 8.7,
+      "priorDigest": "b82f40859e4a104ccd39fba2595eb272ba5a683b2534bc1706be3115d005fe50",
+      "runtimeDigest": "322b934a6f5352b30cdd8ba56a5fa559eb0a4a74014d8db0d7a2e3cd457ffd5b",
+      "before": {
+        "id": "b03-sy-015",
+        "game": "sync",
+        "prompt": "Бывшие встретились в магазине и оба делают вид, что кого-то ждут. Самая нелепая отмазка?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Жду сантехника",
+          "Жду автобуса в магазин",
+          "Жду открытия кассы"
+        ]
+      },
+      "after": {
+        "id": "b03-sy-015",
+        "game": "sync",
+        "prompt": "Бывший на свидании обещает подарок из секс-шопа. Как отшутиться?",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "У нас гарантия закончилась",
+          "Оставь на следующий сезон",
+          "Сначала покажи чек"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b07-tr-030",
+      "kind": "i3",
+      "score": 9.11,
+      "priorDigest": "0eae6d6a76642fe29b52032bdff98865d46a6945544c9dfc8eb0976ccf9690c4",
+      "runtimeDigest": "d1efdd6a53de8f19cd7f47142d37359eb063f29838b858f5cb99495f001e88d0",
+      "before": {
+        "id": "b07-tr-030",
+        "game": "truth",
+        "prompt": "О какой абсурдной ревности ты бы без имён написал колонку в дешёвой газете?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b07-tr-030",
+        "game": "truth",
+        "prompt": "Какой ревнивый вопрос о твоём прошлом сексуальном опыте показался бы тебе контролем?",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b18-st-029",
+      "kind": "reround3",
+      "score": 9.1,
+      "priorDigest": "651062472f697a49b63740dc361a63daa250762c7989355e22e81cdb6d25b650",
+      "runtimeDigest": "310361d49914846e29ab28a5b5f20ec5b289495fc841fc446269ef4d4647b39c",
+      "before": {
+        "id": "b18-st-029",
+        "game": "story",
+        "prompt": "В отеле паре дали пульт с кнопкой «Тише».",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b18-st-029",
+        "game": "story",
+        "prompt": "После секса в полночь паре принесли кубок «Самый громкий номер». Что дальше?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      }
+    },
+    {
+      "id": "constructor:b15-wh-028",
+      "kind": "reround3",
+      "score": 9.1,
+      "priorDigest": "b4e266b845f04f347850af11074d8e2108702ad8715490f7c716d292e576f025",
+      "runtimeDigest": "b09e2ae5b81b7488c1d8fa541568c92600861b6ba58df546cc5c6ee8a12b2e69",
+      "before": {
+        "id": "b15-wh-028",
+        "game": "who",
+        "prompt": "Кто из нас сможет превратить неловкое свидание двух вымышленных персонажей в кулинарное шоу?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b15-wh-028",
+        "game": "who",
+        "prompt": "Кто из нас на свидании оправдает пошлую шутку: «У тебя нет чувства юмора»?",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      }
+    },
+    {
+      "id": "constructor:b18-al-038",
+      "kind": "strictRepair",
+      "score": 8.2,
+      "priorDigest": "89802b94169b32ac75b7b104530bfd4ec311b7090f10d87dc26dff91e487b143",
+      "runtimeDigest": "5bd52e08929a3e86ee246ba8acf33af2d390baf50efca8ea3a489c47a51e9ab0",
+      "before": {
+        "id": "b18-al-038",
+        "game": "alias",
+        "prompt": "Неудачный комплимент",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "Похвала",
+          "Неловко",
+          "Слова"
+        ]
+      },
+      "after": {
+        "id": "b18-al-038",
+        "game": "alias",
+        "prompt": "Пошлая оговорка на свидании",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "forbidden": [
+          "секс",
+          "перепутать",
+          "слова"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b11-im-002",
+      "kind": "strictRepair",
+      "score": 8.5,
+      "priorDigest": "85c01e0bfbd133d975cbed734e706380c06fecd3b798ddbacd4b3f17ea1be83c",
+      "runtimeDigest": "5c277ff6bb17c40a061e163ae02e8a9dbfc36c69ecd54d528bcd3f72eb1e6394",
+      "before": {
+        "id": "b11-im-002",
+        "game": "imposter",
+        "prompt": "Канцелярская мелочь",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Планер",
+          "Блокнот"
+        ]
+      },
+      "after": {
+        "id": "b11-im-002",
+        "game": "imposter",
+        "prompt": "Причина офисной паники",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Заклинивший принтер",
+          "Заклинивший шредер"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b11-ph-037",
+      "kind": "strictRepair",
+      "score": 8.8,
+      "priorDigest": "9e3cc93a849c1868ac76149017e1c115dc6c1e0cf2c5703fe4dabcb8796c919a",
+      "runtimeDigest": "bdde8baec87b7abcd7146b5c43cbe6e6d572a266e2cecddf4e2ea277a14a5524",
+      "before": {
+        "id": "b11-ph-037",
+        "game": "phone",
+        "prompt": "Влюблённый записывает признание в огромный наушник.",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b11-ph-037",
+        "game": "phone",
+        "prompt": "Парень на одном колене открывает коробку с розовыми наручниками вместо кольца.",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b10-sp-038",
+      "kind": "strictRepair",
+      "score": 8.5,
+      "priorDigest": "557bb836736e786c6cee1c484b94b61d8fd5d03932551ab28b89d9edf958f7fb",
+      "runtimeDigest": "f09bf2a785c62651bcea2644db715fba2ba44eaf1c4ffceb9500262ea07ad0d1",
+      "before": {
+        "id": "b10-sp-038",
+        "game": "spy",
+        "prompt": "Студия пародийных анкет знакомств взрослых",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Копирайтер",
+          "Фотограф",
+          "Актёр",
+          "Режиссёр",
+          "Редактор",
+          "Костюмер"
+        ]
+      },
+      "after": {
+        "id": "b10-sp-038",
+        "game": "spy",
+        "prompt": "Сцена конкурса худших пошлых подкатов",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Ведущий",
+          "Конкурсант",
+          "Член жюри",
+          "Зритель",
+          "Организатор",
+          "Звукооператор"
+        ]
+      }
+    },
+    {
+      "id": "constructor:b12-co-024",
+      "kind": "strictReround",
+      "score": 9.0,
+      "priorDigest": "39b1435e8c5d603a6eb231b1ef9c5e8676b1c565daa446652a9531786c598e20",
+      "runtimeDigest": "3c1edfae363ef9566ce1289ac241f0e398e1ef54ee72e6bb41fe008987c1fbfd",
+      "before": {
+        "id": "b12-co-024",
+        "game": "court",
+        "prompt": "Подсудимый отправил сообщение крашу и через секунду попросил оформить возврат как на маркетплейсе.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-co-024",
+        "game": "court",
+        "prompt": "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:b09-li-021",
+      "kind": "strictReround",
+      "score": 8.6,
+      "priorDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55",
+      "runtimeDigest": "94089de2802526d5431b8ea4a1afce8a8111cba7dcc513aea7fe4cd5135edad1",
+      "before": {
+        "id": "b09-li-021",
+        "game": "lie",
+        "prompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-li-021",
+        "game": "lie",
+        "prompt": "Две сцены из фильмов, где намёк на секс испортил свидание, и одну выдумай.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    },
+    {
+      "id": "constructor:t15-charades-007",
+      "kind": "singleton",
+      "score": 8.9,
+      "priorDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+      "runtimeDigest": "ee1032b2228f4fb5662ea4d0e5a446de4ca1e1ff24b1fda27429b3549270e4a4",
+      "before": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Скрипучая кровать",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-charades-007",
+        "game": "charades",
+        "prompt": "Бармен без штанов",
+        "topics": [
+          "adult",
+          "bawdy",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      }
+    }
+  ],
+  "heldFinalIDs": [
+    "ordinary:charades:memes:d40049e9fd8ccdde5177",
+    "constructor:b06-id-017",
+    "ordinary:imposter:memes:b58fe88f44a2566f7acd",
+    "constructor:b06-im-012",
+    "ordinary:who:memes:d6d076557113364e3607",
+    "ordinary:wrong:spicy:87c67e0aa210c865b734",
+    "constructor:b10-wr-028"
+  ],
+  "scope": "local ctor only; accepted ordinary/quiz excluded here, preserved source proof"
+}

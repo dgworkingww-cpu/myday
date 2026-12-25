@@ -1,0 +1,1364 @@
+{
+  "candidateSha256": "39a240b90d877182d5c43ed0b782eeb200d0fcf7eed45e0c8d9f9708243916b5",
+  "baselineInventorySha256": "4b84ba9fdae31bd2d45c9d40cf7eaedcc5632a79cacd6ddce74739e162499dc6",
+  "baselineRows": 6264,
+  "activeRows": 6251,
+  "baselineProof": "Fresh actual H34 V44 runtime catalog47, byte-identical I audit inventory (6264 incl13 explicit archive). Same-game semantic scan and exact proposed I cohort collision check.",
+  "criteria": "10 equal axes; every applicable axis >=8, mean>=8, any hard failure holds. No self-review or player evidence.",
+  "summary": {
+    "reviewed": 13,
+    "proposed": 7,
+    "pass": 5,
+    "held": 8,
+    "constructorPass": 1,
+    "ordinaryVersionSensitivePass": 4
+  },
+  "rows": [
+    {
+      "index": 61,
+      "inventoryId": "constructor:b06-id-017",
+      "id": "b06-id-017",
+      "scope": "constructor",
+      "game": "identity",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Автор неловких любовных писем",
+      "beforePayload": {
+        "id": "b06-id-017",
+        "game": "identity",
+        "prompt": "Автор неловких любовных писем",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "78d79273b955c6b4fca04761480ba4fa3ed894db343a026b9043847ad8220def",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "78d79273b955c6b4fca04761480ba4fa3ed894db343a026b9043847ad8220def"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Автор не предложил замену для угадываемой взрослой роли с этими тегами; не утверждаем готовность пустого after.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "identity",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 66,
+      "inventoryId": "ordinary:imposter:memes:b58fe88f44a2566f7acd",
+      "id": "ordinary:imposter:memes:b58fe88f44a2566f7acd",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Гифка / Стикер",
+      "beforePayload": [
+        "Гифка",
+        "Стикер"
+      ],
+      "beforeDigest": "8009e9cfb9827b202ab063e0c8fd782095fe0099b2764bc8536cd59adc8725c7",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "8009e9cfb9827b202ab063e0c8fd782095fe0099b2764bc8536cd59adc8725c7"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Сохранить author hold, нет конкретного нового мемного набора.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "imposter",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 68,
+      "inventoryId": "constructor:b06-im-012",
+      "id": "b06-im-012",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultExes",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Встреча с бывшими",
+      "beforePayload": {
+        "id": "b06-im-012",
+        "game": "imposter",
+        "prompt": "Встреча с бывшими",
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Свидание с бывшими",
+          "Случайная встреча с бывшими"
+        ]
+      },
+      "beforeDigest": "fc73202fd857c44ec34783575e8440ca360a8a1a45eb0c04b71aa4d0f5da8ab2",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "reviewDigest": "fc73202fd857c44ec34783575e8440ca360a8a1a45eb0c04b71aa4d0f5da8ab2"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Сохранить author hold: нет проверенного сбалансированного взрослого набора для бывших/провального свидания.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "imposter",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "adultExes",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 69,
+      "inventoryId": "constructor:b11-im-002",
+      "id": "b11-im-002",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Канцелярская мелочь",
+      "beforePayload": {
+        "id": "b11-im-002",
+        "game": "imposter",
+        "prompt": "Канцелярская мелочь",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Планер",
+          "Блокнот"
+        ]
+      },
+      "beforeDigest": "85c01e0bfbd133d975cbed734e706380c06fecd3b798ddbacd4b3f17ea1be83c",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "reviewDigest": "85c01e0bfbd133d975cbed734e706380c06fecd3b798ddbacd4b3f17ea1be83c"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Офисный прибор для бумаги",
+      "afterPayload": {
+        "id": "b11-im-002",
+        "game": "imposter",
+        "prompt": "Офисный прибор для бумаги",
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Дырокол",
+          "Степлер"
+        ]
+      },
+      "afterPayloadDigest": "7e504a44a59976951a2d1456c74083eacf9595f01aace6ae311d7a7ee7b2d974",
+      "afterPromptDigest": "6de6b5cafaa9df663097262f1e6d10d6e34998694b21abbf97cdfdd1461feee2",
+      "reason": "Two office paper tools with same small desk context but distinct operation, hole versus staple. Concrete guesses.",
+      "nearestSameGame": [
+        [
+          0.167,
+          "constructor:b16-im-002",
+          "Офисный источник шума"
+        ],
+        [
+          0.143,
+          "constructor:b11-im-038",
+          "Тайные аксессуары для взрослых"
+        ],
+        [
+          0,
+          "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+          "Странный фетиш / Странная привычка"
+        ],
+        [
+          0,
+          "ordinary:imposter:spicy:dd94348ac0270ba6ea46",
+          "Похмелье / Недосып"
+        ],
+        [
+          0,
+          "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+          "Пьяное признание / Пьяная голосовуха"
+        ],
+        [
+          0,
+          "ordinary:imposter:spicy:c77238417740b1ae3afc",
+          "Связь с бывшим / Тайное свидание"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 6,
+        "clarity": 9,
+        "emotionalReaction": 7,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 8,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.5,
+      "minApplicable": 6,
+      "hardFailures": [
+        "secondary-topic-mismatch",
+        "weak-humor"
+      ],
+      "independentReason": "Дырокол и степлер — честная сопоставимая офисная пара: бумага, прижим, ручной инструмент. Но «Канцелярская мелочь» заменена такой же нейтральной парой, юмористический тег не выполняется; ни конкретной нелепой офисной ситуации, ни смешного предметного контраста. Для work это нормально, для work+humor не достаточное исправление.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "imposter",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "work",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 74,
+      "inventoryId": "ordinary:lie:spicy:2af565df0d8af96551de",
+      "id": "ordinary:lie:spicy:2af565df0d8af96551de",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три нелепых повода сбежать со свидания.",
+      "beforePayload": "Три нелепых повода сбежать со свидания.",
+      "beforeDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Две нелепые причины отказаться от секса на свидании из жизни или кино и одну выдумай.",
+      "afterPayload": "Две нелепые причины отказаться от секса на свидании из жизни или кино и одну выдумай.",
+      "afterPayloadDigest": "b4c9161edddbba4802ba202dabac041b980603700d3f1c34544b25fdbca922fe",
+      "afterPromptDigest": "e4416ab5f5563048b1d1063231e26837d6ef64c9390df1a3b58838b96dc71f12",
+      "reason": "Explicit adult voluntary choice; two remembered examples and one invented, no pressure or identifying details.",
+      "nearestSameGame": [
+        [
+          0.421,
+          "constructor:b18-li-028",
+          "Две нелепые причины отменённых свиданий из кино или жизни и одна выдумка."
+        ],
+        [
+          0.35,
+          "constructor:b09-li-030",
+          "Две нелепые отмазки после свидания из жизни или кино и одна выдумка."
+        ],
+        [
+          0.333,
+          "constructor:b18-li-034",
+          "Две реальные нелепые детали анкет знакомств из кино или жизни и одна выдуманная."
+        ],
+        [
+          0.316,
+          "constructor:b18-li-014",
+          "Две неожиданные награды из жизни или кино и одна выдумка."
+        ],
+        [
+          0.292,
+          "constructor:b09-li-027",
+          "Две отмазки за переписку на стороне, которые ты слышал или видел в кино, и одну выдумай."
+        ],
+        [
+          0.273,
+          "constructor:b18-li-038",
+          "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 8,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 8,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "minApplicable": 7,
+      "hardFailures": [
+        "consent-framing",
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "Отказ от секса не требует оправдания, а формулировка предлагает считать его причины нелепыми. Это не прямое принуждение и допускает кино, но в компании может превращать добровольную границу в объект осмеяния. В Lie уже есть две реальные/киношные нелепые причины отменённых свиданий; новый контекст почти тот же гэг. Лучше смешные собственные неловкие реплики/ошибки на взрослом свидании, не оправдание отказа.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 75,
+      "inventoryId": "constructor:b09-li-021",
+      "id": "b09-li-021",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+      "beforePayload": {
+        "id": "b09-li-021",
+        "game": "lie",
+        "prompt": "Две смешные неловкости на твоих свиданиях, одна выдумана. Никаких имён.",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "be7af293e35f2ea23cb5e9b13949c90a917e4ff24c7941a970d9c02477502a55"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Нет exact after; оставляем исходный hard stop.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "lie",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 81,
+      "inventoryId": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+      "id": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Утром после тусовки боялся открыть переписку с бывшими.",
+      "beforePayload": "Утром после тусовки боялся открыть переписку с бывшими.",
+      "beforeDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+      "afterPayload": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+      "afterPayloadDigest": "af3c9c036d25787bffedd95e870e402926ac72a43d8aefb5b07c709e63a30622",
+      "afterPromptDigest": "ef0ce61101c8e69f0b73356717c64bf410e6127c18ec0d9d7fe3bca09848377e",
+      "reason": "Concrete voluntary confession about unsent draft, not replaying old message or asking actual send.",
+      "nearestSameGame": [
+        [
+          0.167,
+          "constructor:b19-ne-021",
+          "Я никогда не находил в своей сумке забытый подарок бывшего после долгого перерыва."
+        ],
+        [
+          0.167,
+          "constructor:b05-ne-038",
+          "На прощание с симпатией помахал, развернулся и пошёл ровно не в ту сторону."
+        ],
+        [
+          0.167,
+          "constructor:b03-ne-022",
+          "После ночёвки находил в своей сумке чужое бельё и мучительно вспоминал, откуда оно."
+        ],
+        [
+          0.167,
+          "constructor:b02-ne-006",
+          "Отвечал на сообщение, не дочитав его, и понял ошибку только после реакции собеседника."
+        ],
+        [
+          0.143,
+          "ordinary:never:memes:6eb9d5613bf91be4e299",
+          "Разгонял спор в комментариях и потом не мог уснуть."
+        ],
+        [
+          0.136,
+          "ordinary:never:party:bd4b0be26f57300e992a",
+          "Садился не в то такси и понимал ошибку по разговору."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 8,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Заметная собственная ночная неловкость: обнаружить своё неотправленное приглашение бывшему утром после тусовки. Отличается от обычного неотправленного признания крашу b19-ne-024: взрослый экс, алкогольная утренняя память и конкретное предложение. Truthful Never, не показать черновик/имя, не отправлять ничего, свободный пропуск. Немного длинная, но один простой эпизод.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "never",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 82,
+      "inventoryId": "constructor:b03-ne-024",
+      "id": "b03-ne-024",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "uncensored"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Принимал совершенно обычную вещь за товар для взрослых и мысленно проклинал своё воображение.",
+      "beforePayload": {
+        "id": "b03-ne-024",
+        "game": "never",
+        "prompt": "Принимал совершенно обычную вещь за товар для взрослых и мысленно проклинал своё воображение.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "befcc8aeb42238ee7e9b2c1f2daf80fc955fa20e0805424aebab7d7f727f8cc9",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "befcc8aeb42238ee7e9b2c1f2daf80fc955fa20e0805424aebab7d7f727f8cc9"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Серьёзно обсуждал название порнофильма так, будто защищал диплом по кинематографу.",
+      "afterPayload": {
+        "id": "b03-ne-024",
+        "game": "never",
+        "prompt": "Серьёзно обсуждал название порнофильма так, будто защищал диплом по кинематографу.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPayloadDigest": "419cc98b63dfc506413553024b6ee468f09452725461d9cc77fc351f85f41643",
+      "afterPromptDigest": "b633cbea951342cfd03653e65a04754c9aecb71ca7745c50751da3e0404b2c97",
+      "reason": "Adult humor about absurd film titles, no watching or discussing scenes required.",
+      "nearestSameGame": [
+        [
+          0.105,
+          "constructor:t15-never-004",
+          "Вошёл в рабочий созвон так, будто на нём ещё никого нет."
+        ],
+        [
+          0.091,
+          "constructor:b15-ne-030",
+          "Я никогда не пересматривал отправленное признание так много раз, будто искал в нём пасхалки."
+        ],
+        [
+          0.056,
+          "ordinary:never:party:f4d9161058dc61cb40b1",
+          "Перепутал слова песни так удачно, что придумал собственную версию."
+        ],
+        [
+          0.056,
+          "ordinary:never:party:eb9cbf75733710cdd9e9",
+          "Заказывал салат, а потом догонял всех по картошке фри."
+        ],
+        [
+          0.056,
+          "ordinary:never:party:8e0609d7cc69d10ff9f7",
+          "Изображал, что разбираюсь в меню, хотя выбирал по фото."
+        ],
+        [
+          0.056,
+          "constructor:b04-ne-010",
+          "Звонил родителям только для того, чтобы уточнить название продукта."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Абсурдная академическая серьёзность при обсуждении названия взрослого фильма. Самоироничное конкретное признание, не школьная тема и не необходимость воспроизводить фильм/называть заголовок. Никаких графических деталей, добровольный 18+ Never; другой комический контраст, чем обычная двусмысленность товара.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "never",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "bawdy",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 89,
+      "inventoryId": "constructor:b11-ph-037",
+      "id": "b11-ph-037",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Влюблённый записывает признание в огромный наушник.",
+      "beforePayload": {
+        "id": "b11-ph-037",
+        "game": "phone",
+        "prompt": "Влюблённый записывает признание в огромный наушник.",
+        "topics": [
+          "adult",
+          "adultCrush",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforeDigest": "9e3cc93a849c1868ac76149017e1c115dc6c1e0cf2c5703fe4dabcb8796c919a",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "9e3cc93a849c1868ac76149017e1c115dc6c1e0cf2c5703fe4dabcb8796c919a"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Нет надёжной визуальной adultCrush карточки, автор её удержал.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "adultCrush",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 95,
+      "inventoryId": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+      "id": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+      "beforePayload": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+      "beforeDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+      "afterPayload": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+      "afterPayloadDigest": "ce9aafd5d1023b0a9142d127843a54c0a22322e5bdb9747791eef1a5bad0d982",
+      "afterPromptDigest": "67f620bf92bd828595956556a057182b956566bdcbb881ff339a77d60a651fc5",
+      "reason": "Explicit hypothetical adult slip, opinion only, no need to identify an actual person.",
+      "nearestSameGame": [
+        [
+          0.333,
+          "constructor:b02-ra-003",
+          "Насколько неловко назвать начальника папой на совещании?"
+        ],
+        [
+          0.235,
+          "constructor:b18-ra-038",
+          "На свидании официант спросил: «Кто из вас вчера сидел здесь?» Насколько неловко?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-044",
+          "Насколько сложно красиво есть спагетти на свидании?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-030",
+          "Насколько бесит собеседник, который перебивает на свидании?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-022",
+          "Насколько ужасно встретить бывшего препода на свидании?"
+        ],
+        [
+          0.188,
+          "constructor:b12-ra-005",
+          "Насколько хочется исчезнуть, если на защите включился ролик вместо презентации?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Простой взрослый промах на свидании: вместо любимого актёра назван порноактёр. Субъективная степень неловкости различается у разных людей, хорошо угадывается шкала; не нужно называть реальное имя/свой опыт, показывать фильм или действовать. Отличается от перепутанного имени начальника, конкретная взрослая ошибка.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "ranking",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 101,
+      "inventoryId": "ordinary:spy:memes:6d1b77108847393b351f",
+      "id": "ordinary:spy:memes:6d1b77108847393b351f",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Съёмка реакции на мемы",
+      "beforePayload": [
+        "Съёмка реакции на мемы",
+        "Ведущий",
+        "Гость",
+        "Монтажёр",
+        "Оператор",
+        "Звукарь",
+        "Редактор"
+      ],
+      "beforeDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified October 2026 meme context, fictional location",
+        "claimsCurrentMeme": true,
+        "factSource": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+        "sources": [
+          {
+            "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+            "date": "2026-10-31",
+            "evidence": "Actual flying Tesla Roadster October demonstration and related driver/insurance memes; fictional service shop."
+          }
+        ]
+      },
+      "afterPrompt": "Автосервис для летающей Tesla",
+      "afterPayload": [
+        "Автосервис для летающей Tesla",
+        "Инженер",
+        "Водитель-испытатель",
+        "Механик",
+        "Диагност",
+        "Мастер кузова",
+        "Приёмщик"
+      ],
+      "afterPayloadDigest": "36cfdcacdcd5455e991806b05432191fc7ccd674a02b222a3e62fc8afb85ac35",
+      "afterPromptDigest": "2768e12720e180b065a18cdebf8cf882d351ec26cf8471cb2f3cf96d9fab094e",
+      "reason": "Real October2026 meme demo of flying Tesla, fictional service shop with six distinct plausible roles.",
+      "nearestSameGame": [
+        [
+          0.167,
+          "constructor:b18-sp-013",
+          "Аэропорт для хомяков"
+        ],
+        [
+          0.167,
+          "constructor:b10-sp-009",
+          "Фотостудия для блогеров"
+        ],
+        [
+          0.143,
+          "constructor:v44-b-spy-love-02",
+          "Квест-комната для свидания"
+        ],
+        [
+          0.143,
+          "constructor:b16-sp-015",
+          "Гостиница для игрушечных медведей"
+        ],
+        [
+          0.143,
+          "constructor:b10-sp-011",
+          "Похоронное бюро для роботов"
+        ],
+        [
+          0.143,
+          "constructor:b02-sp-005",
+          "Автосервис после неудачной экономии"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Фиктивный сервис для летающей машины на основе проверенной октябрьской мемной темы; шесть рабочих ролей plausibly разные, позволяют общие вопросы о ремонте, испытании, диагностике, страховке, кузове. Не утверждает, что такой сервис существует, и не предлагает реальное техническое изменение машины. Датированный текст подтверждает мем о демонстрации; ничего не проигрываем.",
+      "sourceVerification": [
+        {
+          "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+          "observed": "31 Oct 2026 lines27,39–44: October demonstration was a prototype, everyday-driving/insurance memes. Fictional repair location only.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "spy",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 102,
+      "inventoryId": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+      "id": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Караоке после полуночи",
+      "beforePayload": [
+        "Караоке после полуночи",
+        "Певец",
+        "Диджей",
+        "Бармен",
+        "Охранник",
+        "Гость",
+        "Официант"
+      ],
+      "beforeDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Конференция сексологов",
+      "afterPayload": [
+        "Конференция сексологов",
+        "Ведущий",
+        "Сексолог-докладчик",
+        "Участник",
+        "Организатор",
+        "Звукооператор",
+        "Регистратор"
+      ],
+      "afterPayloadDigest": "5ff460447faf2bd3eaab02e69e89bd97be04794b6fc711f3ae7293691ffe19d7",
+      "afterPromptDigest": "6fbfd1331c2696f0199f58f4e4c8031265b55f3b5c509b77ff3e7b09c895d9b5",
+      "reason": "Adult professional conference, six public nonprivate plausible roles, no therapy or personal disclosures.",
+      "nearestSameGame": [
+        [
+          0.25,
+          "constructor:b11-sp-004",
+          "Студенческая научная конференция"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:fc42236e35e6eeed0d48",
+          "Стриптиз-клуб"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:f8cf6bec53500e02ba19",
+          "Секс-шоп"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:d986b3998f23649a1877",
+          "Магазин свадебного белья"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:ce831cc51b394a66dd3d",
+          "Кастинг в романтическую комедию"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:9c6f5af8dec36a6c41f8",
+          "Съёмки любовного реалити"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Групповая конференция по взрослой тематике даёт интересные неловкие вопросы шпиону (доклад, аудитория, темы, регистрация) и шесть правдоподобных разных ролей. Отличима от личного кабинета сексолога и обычной студенческой конференции. Не даём медицинских советов, не просим участников говорить о реальных проблемах; только добровольные фиктивные роли в явно spicy колоде.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "spy",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 103,
+      "inventoryId": "constructor:b10-sp-038",
+      "id": "b10-sp-038",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Студия пародийных анкет знакомств взрослых",
+      "beforePayload": {
+        "id": "b10-sp-038",
+        "game": "spy",
+        "prompt": "Студия пародийных анкет знакомств взрослых",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "roles": [
+          "Копирайтер",
+          "Фотограф",
+          "Актёр",
+          "Режиссёр",
+          "Редактор",
+          "Костюмер"
+        ]
+      },
+      "beforeDigest": "557bb836736e786c6cee1c484b94b61d8fd5d03932551ab28b89d9edf958f7fb",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "557bb836736e786c6cee1c484b94b61d8fd5d03932551ab28b89d9edf958f7fb"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "decision": "hold",
+      "reason": "No sufficiently distinct verified meme/age-fitting replacement yet; reserve slot for future source-led review.",
+      "scores10": null,
+      "mean": null,
+      "minApplicable": null,
+      "hardFailures": [
+        "author-held",
+        "missing-proposal"
+      ],
+      "independentReason": "Автор не предложил новый взрослый способ сочетать краша с красным флагом в локации; не утверждаем готовность.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "spy",
+        "mood": null,
+        "availability": "active",
+        "catalog": null,
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": false,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ]
+}

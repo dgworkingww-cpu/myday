@@ -1,6 +1,7 @@
+import {reviewOrdinaryV45} from "./editorial-ordinary-v45.ts";
 import {reviewOrdinaryV44} from "./editorial-ordinary-v44.ts";
 import {reviewOrdinaryV39 as priorOrdinaryV39} from "./editorial-ordinary-v39.ts";
-const reviewOrdinaryV39=<T>(g:string,m:string,c:readonly T[]):T[]=>reviewOrdinaryV44(g,m,priorOrdinaryV39(g,m,c));
+const reviewOrdinaryV39=<T>(g:string,m:string,c:readonly T[]):T[]=>reviewOrdinaryV45(g,m,reviewOrdinaryV44(g,m,priorOrdinaryV39(g,m,c)));
 import {reviewLatestStock} from "./editorial-stock-v49.ts";
 import {reviewRemainingStock} from "./editorial-local-remaining-v25.ts";
 import type {Mood} from "./MoodCards";

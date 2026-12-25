@@ -1,3 +1,4 @@
+import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {reviewOrdinaryV43} from "../src/games/editorial-ordinary-v43.ts";
 import {reviewOrdinaryV39} from "../src/games/editorial-ordinary-v39.ts";
 import {reviewPartyV21} from "../src/games/editorial-party-v21.ts";
@@ -135,7 +136,7 @@ test("revision 14 stays frozen; explicit local review overlay mirrors current or
   const want=game==="who"?moodPrompts("who",mood):game==="spy"?moodSpyPlaces(mood):mood==="mix"?["party","memes","smart"].flatMap(m=>reviewRemainingStock(game,groups[m])):reviewRemainingStock(game,groups[mood]);
   const cards=bankV14[game][mood];
   const reviewed=mood==="mix"?["party","memes","smart"].flatMap(m=>reviewRemainingStock(game,refineOrdinaryV25(game,m,bankV14[game][m]))):reviewRemainingStock(game,refineOrdinaryV25(game,mood,cards));
-  assert.deepEqual(uniq(reviewOrdinaryV43(game,mood,reviewOrdinaryV39(game,mood,reviewPartyV21(game,mood,reviewPartyV20(game,mood,reviewLatestStock(game,mood,reviewed)))))),uniq(game==="who"||game==="spy"?want:reviewOrdinaryV43(game,mood,reviewOrdinaryV39(game,mood,reviewPartyV21(game,mood,reviewPartyV20(game,mood,reviewLatestStock(game,mood,want)))))),game+" "+mood);
+  assert.deepEqual(uniq(reviewOrdinaryV45(game,mood,reviewOrdinaryV43(game,mood,reviewOrdinaryV39(game,mood,reviewPartyV21(game,mood,reviewPartyV20(game,mood,reviewLatestStock(game,mood,reviewed))))))),uniq(game==="who"||game==="spy"?want:reviewOrdinaryV43(game,mood,reviewOrdinaryV39(game,mood,reviewPartyV21(game,mood,reviewPartyV20(game,mood,reviewLatestStock(game,mood,want)))))),game+" "+mood);
   assert.equal(norm(cards).size,cards.length);
   if(mood==="mix"){const adult=norm(bankV14[game].spicy);assert.ok(cards.every(x=>!adult.has(JSON.stringify(x))),game);}
  }

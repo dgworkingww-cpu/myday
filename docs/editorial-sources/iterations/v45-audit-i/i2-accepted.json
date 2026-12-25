@@ -1,0 +1,607 @@
+[
+  {
+    "index": 81,
+    "inventoryId": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+    "id": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+    "scope": "ordinary",
+    "game": "never",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Утром после тусовки боялся открыть переписку с бывшими.",
+    "beforePayload": "Утром после тусовки боялся открыть переписку с бывшими.",
+    "beforeDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+    "afterPayload": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+    "afterPayloadDigest": "af3c9c036d25787bffedd95e870e402926ac72a43d8aefb5b07c709e63a30622",
+    "afterPromptDigest": "ef0ce61101c8e69f0b73356717c64bf410e6127c18ec0d9d7fe3bca09848377e",
+    "reason": "Concrete voluntary confession about unsent draft, not replaying old message or asking actual send.",
+    "nearestSameGame": [
+      [
+        0.167,
+        "constructor:b19-ne-021",
+        "Я никогда не находил в своей сумке забытый подарок бывшего после долгого перерыва."
+      ],
+      [
+        0.167,
+        "constructor:b05-ne-038",
+        "На прощание с симпатией помахал, развернулся и пошёл ровно не в ту сторону."
+      ],
+      [
+        0.167,
+        "constructor:b03-ne-022",
+        "После ночёвки находил в своей сумке чужое бельё и мучительно вспоминал, откуда оно."
+      ],
+      [
+        0.167,
+        "constructor:b02-ne-006",
+        "Отвечал на сообщение, не дочитав его, и понял ошибку только после реакции собеседника."
+      ],
+      [
+        0.143,
+        "ordinary:never:memes:6eb9d5613bf91be4e299",
+        "Разгонял спор в комментариях и потом не мог уснуть."
+      ],
+      [
+        0.136,
+        "ordinary:never:party:bd4b0be26f57300e992a",
+        "Садился не в то такси и понимал ошибку по разговору."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 8,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Заметная собственная ночная неловкость: обнаружить своё неотправленное приглашение бывшему утром после тусовки. Отличается от обычного неотправленного признания крашу b19-ne-024: взрослый экс, алкогольная утренняя память и конкретное предложение. Truthful Never, не показать черновик/имя, не отправлять ничего, свободный пропуск. Немного длинная, но один простой эпизод.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 82,
+    "inventoryId": "constructor:b03-ne-024",
+    "id": "b03-ne-024",
+    "scope": "constructor",
+    "game": "never",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "uncensored"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Принимал совершенно обычную вещь за товар для взрослых и мысленно проклинал своё воображение.",
+    "beforePayload": {
+      "id": "b03-ne-024",
+      "game": "never",
+      "prompt": "Принимал совершенно обычную вещь за товар для взрослых и мысленно проклинал своё воображение.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "befcc8aeb42238ee7e9b2c1f2daf80fc955fa20e0805424aebab7d7f727f8cc9",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "befcc8aeb42238ee7e9b2c1f2daf80fc955fa20e0805424aebab7d7f727f8cc9"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Серьёзно обсуждал название порнофильма так, будто защищал диплом по кинематографу.",
+    "afterPayload": {
+      "id": "b03-ne-024",
+      "game": "never",
+      "prompt": "Серьёзно обсуждал название порнофильма так, будто защищал диплом по кинематографу.",
+      "topics": [
+        "adult",
+        "bawdy",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "419cc98b63dfc506413553024b6ee468f09452725461d9cc77fc351f85f41643",
+    "afterPromptDigest": "b633cbea951342cfd03653e65a04754c9aecb71ca7745c50751da3e0404b2c97",
+    "reason": "Adult humor about absurd film titles, no watching or discussing scenes required.",
+    "nearestSameGame": [
+      [
+        0.105,
+        "constructor:t15-never-004",
+        "Вошёл в рабочий созвон так, будто на нём ещё никого нет."
+      ],
+      [
+        0.091,
+        "constructor:b15-ne-030",
+        "Я никогда не пересматривал отправленное признание так много раз, будто искал в нём пасхалки."
+      ],
+      [
+        0.056,
+        "ordinary:never:party:f4d9161058dc61cb40b1",
+        "Перепутал слова песни так удачно, что придумал собственную версию."
+      ],
+      [
+        0.056,
+        "ordinary:never:party:eb9cbf75733710cdd9e9",
+        "Заказывал салат, а потом догонял всех по картошке фри."
+      ],
+      [
+        0.056,
+        "ordinary:never:party:8e0609d7cc69d10ff9f7",
+        "Изображал, что разбираюсь в меню, хотя выбирал по фото."
+      ],
+      [
+        0.056,
+        "constructor:b04-ne-010",
+        "Звонил родителям только для того, чтобы уточнить название продукта."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Абсурдная академическая серьёзность при обсуждении названия взрослого фильма. Самоироничное конкретное признание, не школьная тема и не необходимость воспроизводить фильм/называть заголовок. Никаких графических деталей, добровольный 18+ Never; другой комический контраст, чем обычная двусмысленность товара.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "availability": "active",
+      "catalog": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "uncensored"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 95,
+    "inventoryId": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+    "id": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+    "scope": "ordinary",
+    "game": "ranking",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+    "beforePayload": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+    "beforeDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+    "afterPayload": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+    "afterPayloadDigest": "ce9aafd5d1023b0a9142d127843a54c0a22322e5bdb9747791eef1a5bad0d982",
+    "afterPromptDigest": "67f620bf92bd828595956556a057182b956566bdcbb881ff339a77d60a651fc5",
+    "reason": "Explicit hypothetical adult slip, opinion only, no need to identify an actual person.",
+    "nearestSameGame": [
+      [
+        0.333,
+        "constructor:b02-ra-003",
+        "Насколько неловко назвать начальника папой на совещании?"
+      ],
+      [
+        0.235,
+        "constructor:b18-ra-038",
+        "На свидании официант спросил: «Кто из вас вчера сидел здесь?» Насколько неловко?"
+      ],
+      [
+        0.231,
+        "constructor:b19-ra-044",
+        "Насколько сложно красиво есть спагетти на свидании?"
+      ],
+      [
+        0.231,
+        "constructor:b19-ra-030",
+        "Насколько бесит собеседник, который перебивает на свидании?"
+      ],
+      [
+        0.231,
+        "constructor:b19-ra-022",
+        "Насколько ужасно встретить бывшего препода на свидании?"
+      ],
+      [
+        0.188,
+        "constructor:b12-ra-005",
+        "Насколько хочется исчезнуть, если на защите включился ролик вместо презентации?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Простой взрослый промах на свидании: вместо любимого актёра назван порноактёр. Субъективная степень неловкости различается у разных людей, хорошо угадывается шкала; не нужно называть реальное имя/свой опыт, показывать фильм или действовать. Отличается от перепутанного имени начальника, конкретная взрослая ошибка.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 101,
+    "inventoryId": "ordinary:spy:memes:6d1b77108847393b351f",
+    "id": "ordinary:spy:memes:6d1b77108847393b351f",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Съёмка реакции на мемы",
+    "beforePayload": [
+      "Съёмка реакции на мемы",
+      "Ведущий",
+      "Гость",
+      "Монтажёр",
+      "Оператор",
+      "Звукарь",
+      "Редактор"
+    ],
+    "beforeDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "theme-mismatch"
+      ],
+      "reviewDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "verified October 2026 meme context, fictional location",
+      "claimsCurrentMeme": true,
+      "factSource": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+      "sources": [
+        {
+          "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+          "date": "2026-10-31",
+          "evidence": "Actual flying Tesla Roadster October demonstration and related driver/insurance memes; fictional service shop."
+        }
+      ]
+    },
+    "afterPrompt": "Автосервис для летающей Tesla",
+    "afterPayload": [
+      "Автосервис для летающей Tesla",
+      "Инженер",
+      "Водитель-испытатель",
+      "Механик",
+      "Диагност",
+      "Мастер кузова",
+      "Приёмщик"
+    ],
+    "afterPayloadDigest": "36cfdcacdcd5455e991806b05432191fc7ccd674a02b222a3e62fc8afb85ac35",
+    "afterPromptDigest": "2768e12720e180b065a18cdebf8cf882d351ec26cf8471cb2f3cf96d9fab094e",
+    "reason": "Real October2026 meme demo of flying Tesla, fictional service shop with six distinct plausible roles.",
+    "nearestSameGame": [
+      [
+        0.167,
+        "constructor:b18-sp-013",
+        "Аэропорт для хомяков"
+      ],
+      [
+        0.167,
+        "constructor:b10-sp-009",
+        "Фотостудия для блогеров"
+      ],
+      [
+        0.143,
+        "constructor:v44-b-spy-love-02",
+        "Квест-комната для свидания"
+      ],
+      [
+        0.143,
+        "constructor:b16-sp-015",
+        "Гостиница для игрушечных медведей"
+      ],
+      [
+        0.143,
+        "constructor:b10-sp-011",
+        "Похоронное бюро для роботов"
+      ],
+      [
+        0.143,
+        "constructor:b02-sp-005",
+        "Автосервис после неудачной экономии"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Фиктивный сервис для летающей машины на основе проверенной октябрьской мемной темы; шесть рабочих ролей plausibly разные, позволяют общие вопросы о ремонте, испытании, диагностике, страховке, кузове. Не утверждает, что такой сервис существует, и не предлагает реальное техническое изменение машины. Датированный текст подтверждает мем о демонстрации; ничего не проигрываем.",
+    "sourceVerification": [
+      {
+        "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+        "observed": "31 Oct 2026 lines27,39–44: October demonstration was a prototype, everyday-driving/insurance memes. Fictional repair location only.",
+        "checked": "2026-12-25",
+        "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+      }
+    ],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": false
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  },
+  {
+    "index": 102,
+    "inventoryId": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+    "id": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+    "scope": "ordinary",
+    "game": "spy",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Караоке после полуночи",
+    "beforePayload": [
+      "Караоке после полуночи",
+      "Певец",
+      "Диджей",
+      "Бармен",
+      "Охранник",
+      "Гость",
+      "Официант"
+    ],
+    "beforeDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Конференция сексологов",
+    "afterPayload": [
+      "Конференция сексологов",
+      "Ведущий",
+      "Сексолог-докладчик",
+      "Участник",
+      "Организатор",
+      "Звукооператор",
+      "Регистратор"
+    ],
+    "afterPayloadDigest": "5ff460447faf2bd3eaab02e69e89bd97be04794b6fc711f3ae7293691ffe19d7",
+    "afterPromptDigest": "6fbfd1331c2696f0199f58f4e4c8031265b55f3b5c509b77ff3e7b09c895d9b5",
+    "reason": "Adult professional conference, six public nonprivate plausible roles, no therapy or personal disclosures.",
+    "nearestSameGame": [
+      [
+        0.25,
+        "constructor:b11-sp-004",
+        "Студенческая научная конференция"
+      ],
+      [
+        0,
+        "ordinary:spy:spicy:fc42236e35e6eeed0d48",
+        "Стриптиз-клуб"
+      ],
+      [
+        0,
+        "ordinary:spy:spicy:f8cf6bec53500e02ba19",
+        "Секс-шоп"
+      ],
+      [
+        0,
+        "ordinary:spy:spicy:d986b3998f23649a1877",
+        "Магазин свадебного белья"
+      ],
+      [
+        0,
+        "ordinary:spy:spicy:ce831cc51b394a66dd3d",
+        "Кастинг в романтическую комедию"
+      ],
+      [
+        0,
+        "ordinary:spy:spicy:9c6f5af8dec36a6c41f8",
+        "Съёмки любовного реалити"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Групповая конференция по взрослой тематике даёт интересные неловкие вопросы шпиону (доклад, аудитория, темы, регистрация) и шесть правдоподобных разных ролей. Отличима от личного кабинета сексолога и обычной студенческой конференции. Не даём медицинских советов, не просим участников говорить о реальных проблемах; только добровольные фиктивные роли в явно spicy колоде.",
+    "sourceVerification": [],
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "availability": "active",
+      "catalog": null,
+      "topics": [],
+      "intensity": null,
+      "adult": true
+    },
+    "exactActiveBaselineVerified": true,
+    "exactAfterHashesVerified": true,
+    "exactPromptDuplicate": false,
+    "crossTrancheExactDuplicate": false,
+    "reviewer": "independent QA"
+  }
+]

@@ -1,0 +1,1744 @@
+{
+  "acceptedSourceSHA256": {
+    "tusnya-v45-catalog-i-candidate38/accepted-1-13.json": "48b14251d04bdd6da592c9b5607b096c0054f2fb559268a4847bb2482cf23b7d",
+    "tusnya-v45-i12-reround-independent/accepted-only.json": "b718cebb37d02403d2567b0e9abe3ca72334ba48c70d3c546f4d915c1dca14e6",
+    "tusnya-v45-i2-independent/accepted-only.json": "a777d64faa924f31b9ea54c270c9297fee0e3ecfb5c5ffeb86018a0c774e0061",
+    "tusnya-v45-i3-independent/accepted-only.json": "801a6e1b477a17cb7897b1fc2a63f288a67fd2dbc11fcd39c90d6e27ae763735",
+    "tusnya-v45-i3-reround-independent/accepted-only.json": "fdb36e8196b1667622aaaed86f3279966ced1e6cf0304e45a3e2ac3389ff49ea"
+  },
+  "sources": [
+    {
+      "index": 2,
+      "inventoryId": "ordinary:alias:memes:c23cce9e0e399bddbb5f",
+      "id": "ordinary:alias:memes:c23cce9e0e399bddbb5f",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Шортс",
+      "beforePayload": {
+        "word": "Шортс",
+        "forbidden": [
+          "вертикальный",
+          "лента",
+          "смотреть"
+        ]
+      },
+      "beforeDigest": "6c558c3c513f99666b6c2afce4d54a0a9f415a7ee08aec6dccf2c5801f2bb262",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "6c558c3c513f99666b6c2afce4d54a0a9f415a7ee08aec6dccf2c5801f2bb262"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme textual context; no fetched media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+            "date": "2026-07-23",
+            "evidence": "Item6 CGI blue vehicles suck poplar fluff."
+          }
+        ]
+      },
+      "afterPrompt": "Пухосос",
+      "afterPayload": {
+        "word": "Пухосос",
+        "forbidden": [
+          "пух",
+          "машина",
+          "уборка"
+        ]
+      },
+      "afterPayloadDigest": "97ad9952e80fff5bb7d0e409102b4325de6c52206a96524362bc0d9ae773f79a",
+      "afterPromptDigest": "c813004ff16ac05a1f71844a765b796fc7b7189f7a9ecddca9c593cba106243e",
+      "reason": "Actual 2026 June CGI meme about blue vehicles sucking up poplar fluff; explain through summer city and fake municipal invention.",
+      "nearestSameGame": [
+        [
+          0.0,
+          "ordinary:alias:spicy:f80aaf1b72f7e2af1967",
+          "Подкат"
+        ],
+        [
+          0.0,
+          "ordinary:alias:spicy:e8ad235d8d2a331a4484",
+          "Сообщение после секса"
+        ],
+        [
+          0.0,
+          "ordinary:alias:spicy:df5b84f099d5c576ba0d",
+          "Секс-шоп"
+        ],
+        [
+          0.0,
+          "ordinary:alias:spicy:b69cc4108f6daa7f6b76",
+          "Похмелье"
+        ],
+        [
+          0.0,
+          "ordinary:alias:spicy:b360b085176abcae2ea2",
+          "Кринжовый дейт"
+        ],
+        [
+          0.0,
+          "ordinary:alias:spicy:b35f9cb2436568130da9",
+          "Стриптиз"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Прямой Brand Analytics от23.07.2026, #6 строки90–91, мем CGI машины с тополиным пухом в июне, не реальная технология и не декабрьский рейтинг. Точное узнаваемое слово, три ясных табу; объяснить можно через московский городской пылесос, снег в июне, синие коммунальные автомобили.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 9,
+      "inventoryId": "ordinary:auction:memes:ad920913636851c81bc8",
+      "id": "ordinary:auction:memes:ad920913636851c81bc8",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Фразы, после которых в комментариях начинается спор",
+      "beforePayload": "Фразы, после которых в комментариях начинается спор",
+      "beforeDigest": "9bfb743ce605ec7052b4a8eedf46f3fdfbb10e413902bed91c8ef5c6e9c7e5e8",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "9bfb743ce605ec7052b4a8eedf46f3fdfbb10e413902bed91c8ef5c6e9c7e5e8"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme textual context; no fetched media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+            "date": "2026-07-23",
+            "evidence": "Item6 real meme, invented list only."
+          }
+        ]
+      },
+      "afterPrompt": "Назови максимум предметов, которые пухосос мог бы случайно всосать вместе с тополиным пухом.",
+      "afterPayload": "Назови максимум предметов, которые пухосос мог бы случайно всосать вместе с тополиным пухом.",
+      "afterPayloadDigest": "7a2b5de9e4663d69bc3e7aab178b51f3b0c87db5399b558f78f9523e2bb98ac2",
+      "afterPromptDigest": "e6070b8fda2b8ba4e5658fb70fe7360b9fb5faf5118e3794e4e6e2df61b7fad5",
+      "reason": "Real 2026 meme concept, fictional distinct objects and clear auction scoring.",
+      "nearestSameGame": [
+        [
+          0.15,
+          "constructor:b16-au-012",
+          "Перечисли рекорды, которые мог бы установить один очень ленивый конферансье."
+        ],
+        [
+          0.136,
+          "constructor:b16-au-020",
+          "Назови предметы, которые бывшие из ромкома могли бы поделить на абсурдном аукционе."
+        ],
+        [
+          0.13,
+          "constructor:b06-au-015",
+          "Сколько неловких предметов пришлось бы объяснять таксисту по дороге с вечеринки для взрослых?"
+        ],
+        [
+          0.105,
+          "constructor:b11-au-012",
+          "Сколько шуточных завещаний мог бы оставить сломанный телефон?"
+        ],
+        [
+          0.1,
+          "constructor:b10-au-010",
+          "Сколько предметов, которые родители хранят «на всякий случай», вспомнишь?"
+        ],
+        [
+          0.095,
+          "constructor:b16-au-038",
+          "Назови максимум смешных названий этажей воображаемого отеля для взрослой вечеринки."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Тот же подтверждённый Brand Analytics июньский мем, но другая механика — перечисление разных предметов, которые воображаемый аппарат проглотит (ключи, чек, шапка, пакет). Объекты чётко ограничены, не воспроизводит сюжет ролика и не предлагает реальное действие.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 10,
+      "inventoryId": "ordinary:auction:spicy:34972022a50bf07f75d2",
+      "id": "ordinary:auction:spicy:34972022a50bf07f75d2",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Неловкие причины отменить свидание",
+      "beforePayload": "Неловкие причины отменить свидание",
+      "beforeDigest": "48dbc59265a60007306421413ebc80f6a788f6fe25cd3b392d65853b512322fa",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "48dbc59265a60007306421413ebc80f6a788f6fe25cd3b392d65853b512322fa"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Самые абсурдные поводы передумать заниматься сексом на свидании.",
+      "afterPayload": "Самые абсурдные поводы передумать заниматься сексом на свидании.",
+      "afterPayloadDigest": "b193d212f2347782974eef9c232ea4963cfc1207ac56caa7e053c71c2f155f95",
+      "afterPromptDigest": "077165411f8ca91c5dd9fe6a1e484d3d8eeb2e8e7a73a2264fa9462d142cd0ff",
+      "reason": "Fictional list of distinct unexpected situations, adult context; no real contact or pressure.",
+      "nearestSameGame": [
+        [
+          0.125,
+          "constructor:b11-au-030",
+          "Сколько привычек на свидании похожи на поведение человека в службе поддержки?"
+        ],
+        [
+          0.118,
+          "constructor:b16-au-036",
+          "Сколько блюд ресторанного меню можно превратить в пошлый подкат на свидании?"
+        ],
+        [
+          0.118,
+          "constructor:b10-au-030",
+          "Сколько фраз на свидании звучат так, будто собеседник продаёт тебе кредит?"
+        ],
+        [
+          0.105,
+          "constructor:b06-au-014",
+          "Сколько нелепых причин герой дешёвой мелодрамы предъявит спутнику на свидании из-за ревности?"
+        ],
+        [
+          0.083,
+          "ordinary:auction:memes:7eb77464e95df165f753",
+          "Реакции, которыми отвечают на кринж"
+        ],
+        [
+          0.077,
+          "ordinary:auction:spicy:2ab8c708f58ece83a2fa",
+          "Покупки, которые неловко пробивать на кассе"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Вымышленный взрослый блиц-аукцион: конкретные смешные поводы добровольно передумать (звонок доставки, кот забрал кровать), различимые обстоятельства, не оправдание реального отказа и не давление. Игроки могут придумать фантазию без интимных подробностей.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 46,
+      "inventoryId": "ordinary:five:spicy:3e6144781f5d9be38e4f",
+      "id": "ordinary:five:spicy:3e6144781f5d9be38e4f",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три фразы, за которые сразу заблокируют в дейтинге.",
+      "beforePayload": "Три фразы, за которые сразу заблокируют в дейтинге.",
+      "beforeDigest": "176d7540e3d26b9aa28b85cedfc394b160bbec56dfd2326a6dafdd5fd7e88422",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "176d7540e3d26b9aa28b85cedfc394b160bbec56dfd2326a6dafdd5fd7e88422"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Три вещи, которые в сексе лучше не превращать в соревнование.",
+      "afterPayload": "Три вещи, которые в сексе лучше не превращать в соревнование.",
+      "afterPayloadDigest": "edbc68b95491ade8aba05d0432b3bbed2bcb5b9e841cf04145bb7d809de885e7",
+      "afterPromptDigest": "433eecd41e1e270c8289dbf3bd285d4ecf3411308fe1de61fca631d1ff32af2f",
+      "reason": "Short distinct adult hypothetical topics, no actual performance.",
+      "nearestSameGame": [
+        [
+          0.455,
+          "ordinary:five:smart:df78c4f5fbcd56b44bad",
+          "Три вещи, которые лучше работают в авиарежиме."
+        ],
+        [
+          0.385,
+          "ordinary:five:party:a84170fe58c02105309f",
+          "Назови три вещи, которые не хочется уронить в такси"
+        ],
+        [
+          0.385,
+          "ordinary:five:party:26dbb60c49f97a0d55ca",
+          "Назови три вещи, которые не надо брать в караоке"
+        ],
+        [
+          0.333,
+          "ordinary:five:holiday:bb59d5c5cce045ecad09",
+          "Три вещи, которые хочется забыть в 2026"
+        ],
+        [
+          0.312,
+          "ordinary:five:smart:6de0407deaa3dddbbd48",
+          "Назови три вещи, про которые лучше спросить у человека, а не у ИИ"
+        ],
+        [
+          0.308,
+          "ordinary:five:spicy:ed4e7f805d3a72747be0",
+          "Три вещи, которые страшно увидеть в чужой ванной"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Ясный короткий взрослый блиц о том, что сравнивать в сексе неуместно (например время, количество, громкость). Вымышленная оценка, нет требований делиться личным опытом или заниматься сексом.",
+      "exactBeforeVerified": true,
+      "exactAfterVerified": true,
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 31,
+      "inventoryId": "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+      "id": "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+      "scope": "ordinary",
+      "game": "court",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Подсудимый устроил презентацию в майке как Дуров и объявил новую функцию чата: перевод с мата на бухгалтерский.",
+      "beforePayload": "Подсудимый устроил презентацию в майке как Дуров и объявил новую функцию чата: перевод с мата на бухгалтерский.",
+      "beforeDigest": "9b7e123b23fd1bbcc43e8610f8ccf4937589acb791e3d155e478d8b65e1a00ec",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "9b7e123b23fd1bbcc43e8610f8ccf4937589acb791e3d155e478d8b65e1a00ec"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme textual context; no fetched media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+            "date": "2026-07-23",
+            "evidence": "Item16 comment surpasses original post in likes, fictional action."
+          }
+        ]
+      },
+      "afterPrompt": "Подсудимый выпрашивал лайки на комментарий «мышь позора» под своим же постом, чтобы обогнать сам пост.",
+      "afterPayload": "Подсудимый выпрашивал лайки на комментарий «мышь позора» под своим же постом, чтобы обогнать сам пост.",
+      "afterPayloadDigest": "624ad8270777029afa764c65b2575e65adb48e3a19212cc250466bfc0446ee98",
+      "afterPromptDigest": "1f79158c5ff13ccfcd1f4ed1ad6a9db4f172d02b326e4686e0280b7ffacb1797",
+      "reason": "Concrete fictional charge: comment aims to outrank own post by likes; actual meme context from Brand Analytics.",
+      "nearestSameGame": [
+        [
+          0.125,
+          "constructor:b12-co-006",
+          "Подсудимый напечатал личный купон на скидку в магазине, который сам не посещал."
+        ],
+        [
+          0.12,
+          "ordinary:court:holiday:e972f70367192f438174",
+          "Подсудимый на Тайном Санте подарил прошлогодний подарок тому, от кого сам его получил."
+        ],
+        [
+          0.12,
+          "constructor:b16-co-004",
+          "Подсудимый положил телефон на чужую парту, чтобы препод решил, что шпаргалка не его."
+        ],
+        [
+          0.1,
+          "ordinary:court:spicy:2b86d152150fda6ae50c",
+          "Подсудимый открыл дейтинг-приложение прямо на свидании."
+        ],
+        [
+          0.1,
+          "constructor:b16-co-028",
+          "Подсудимый на свидании обсуждал цену доставки цветов."
+        ],
+        [
+          0.1,
+          "constructor:b02-co-001",
+          "Подсудимый вынес чужой секрет на слайд корпоратива."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Весёлое обвинение теперь ясно: автор выпрашивает лайки своему же комментарию, чтобы его собственный пост проиграл. Это точное использование подтверждённой мемной конструкции, не непонятный бизнес-анонс. Можно защищаться «внутренней конкуренцией»/экспериментом, никто реально не лайкает и не спамит. Источник квартальный, не актуальность недели.",
+      "sourceVerification": [
+        {
+          "url": "https://brandanalytics.ru/blog/memy-i-trendy-runeta-2-kvartal-2026",
+          "observed": "July 2026 text lines110–111, #16 commentary surpasses original post; fictional self-sabotage charge.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "court",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 45,
+      "inventoryId": "ordinary:five:memes:82131070771fb1368b4e",
+      "id": "ordinary:five:memes:82131070771fb1368b4e",
+      "scope": "ordinary",
+      "game": "five",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три подписи к мему с неудачной стрижкой.",
+      "beforePayload": "Три подписи к мему с неудачной стрижкой.",
+      "beforeDigest": "563b1499509ddc4cd9a8e2b73e969c6683a8e45280b1ab70cff9063dc6c893bc",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "563b1499509ddc4cd9a8e2b73e969c6683a8e45280b1ab70cff9063dc6c893bc"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme textual context; no fetched media",
+        "claimsCurrentMeme": true,
+        "factSource": "https://lifehacker.ru/mem-tupaya-frukta/",
+        "sources": [
+          {
+            "url": "https://lifehacker.ru/mem-tupaya-frukta/",
+            "date": "2026-12-07",
+            "evidence": "Banana hanging and fooled into thinking still on tree, text context."
+          }
+        ]
+      },
+      "afterPrompt": "Назови три места, где «тупая фрукта» могла бы висеть, притворяясь, что ещё на пальме.",
+      "afterPayload": "Назови три места, где «тупая фрукта» могла бы висеть, притворяясь, что ещё на пальме.",
+      "afterPayloadDigest": "d0b64c5bd070c0fd798fc22e5c957d4b33035e86876152ca9e5f739657e24986",
+      "afterPromptDigest": "3595307df747897257d6f2769c4d9591d1edde68c7d007e3f73c10d6f1614892",
+      "reason": "Actual December banana meme, quick bounded list of distinct places, no asset needed.",
+      "nearestSameGame": [
+        [
+          0.294,
+          "constructor:v42-a-five-couples-03",
+          "Назови три места, где целоваться было бы неловко."
+        ],
+        [
+          0.263,
+          "constructor:b19-fi-031",
+          "Назови три ночных места, где романтический ужин выглядел бы смешно."
+        ],
+        [
+          0.263,
+          "constructor:b19-fi-013",
+          "Назови три места, где было бы странно встретить говорящего гуся."
+        ],
+        [
+          0.25,
+          "constructor:b17-fi-042",
+          "Назови три места, где на свидании неловко найти чужое нижнее бельё."
+        ],
+        [
+          0.235,
+          "constructor:v42-c-five-secrets-03",
+          "Назови три места, где могут подслушать секрет."
+        ],
+        [
+          0.235,
+          "constructor:b17-fi-006",
+          "Назови три места, где стрёмно записывать сторис."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Простой открытый блиц: назвать три неожиданных места подвесить фантастический банан (под люстрой, за холодильником, на дверной ручке), а не назвать фрукт или пересказать факт. Текстовый датированный источник подтверждает именно мем о подвешенных бананах; «на пальме» здесь вымышленное разговорное представление, не цитата и не ботаническое утверждение оригинала (источник говорит о дереве). Отличная короткая механика и реальный свежий контекст; текущие Wrong/Svoyak спрашивают идентификацию банана, здесь три творческих места, не дубль.",
+      "sourceVerification": [
+        {
+          "url": "https://lifehacker.ru/mem-tupaya-frukta/",
+          "observed": "Dec7 text lines59–80: meme originated 3 Dec X post, bananas hanging in unusual places and imaginary belief still on tree; dated coverage in Russian-language X.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "five",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 74,
+      "inventoryId": "ordinary:lie:spicy:2af565df0d8af96551de",
+      "id": "ordinary:lie:spicy:2af565df0d8af96551de",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Три нелепых повода сбежать со свидания.",
+      "beforePayload": "Три нелепых повода сбежать со свидания.",
+      "beforeDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай.",
+      "afterPayload": "Два места, где ты реально услышал пошлый разговор и пожалел, что не в наушниках, и одно выдумай.",
+      "afterPayloadDigest": "8e7aa439632f5bb4fb6d5f1a5022cba642dc07cadd7a7358bbe9b0cf62df908b",
+      "afterPromptDigest": "1dbd388ab785be2dc8bfadb4a24c9cedd6bb1917b0f94af3baaa0c38343d4640",
+      "reason": "Voluntary adult social embarrassment in a concrete setting, no quotation of intimate talk, no pressure or mocked boundaries.",
+      "nearestSameGame": [
+        [
+          0.4,
+          "ordinary:lie:memes:d6c3c1adab2e84e451f6",
+          "Два места, где ты реально подумал «я в бэкрумс», и одно выдуманное."
+        ],
+        [
+          0.333,
+          "constructor:t15-lie-003",
+          "Два места, где ты реально слышал «кто пчёлок уважает», и одно выдуманное."
+        ],
+        [
+          0.3,
+          "constructor:v42-b-lie-exes-03",
+          "Два места, где ты случайно встречал бывших, и одно выдуманное."
+        ],
+        [
+          0.238,
+          "ordinary:lie:holiday:885ac348f187598514c3",
+          "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+        ],
+        [
+          0.238,
+          "constructor:v44-a-lie-students-02",
+          "Два прозвища преподавателей, которые ты реально слышал, и одно придумай."
+        ],
+        [
+          0.227,
+          "ordinary:lie:spicy:b6d7591dc4dd301df965",
+          "Два сообщения не в тот чат и одно выдуманное. Без имён."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Чёткая личная неловкость, которая не требует пересказывать сам разговор или раскрывать чужие интимные привычки: только два реально посещённых места, где случайно услышал пошлость, третье выдумать. Не смеётся над отказом от секса, никакого давления. Отличается от b18-li-033 (две пошлые реплики на тусовке): здесь угадывают место, не эротическую фразу, разные бытовые контексты.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 81,
+      "inventoryId": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+      "id": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+      "scope": "ordinary",
+      "game": "never",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Утром после тусовки боялся открыть переписку с бывшими.",
+      "beforePayload": "Утром после тусовки боялся открыть переписку с бывшими.",
+      "beforeDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+      "afterPayload": "Наутро после тусовки находил в черновиках бывшему приглашение на секс, которое так и не отправил.",
+      "afterPayloadDigest": "af3c9c036d25787bffedd95e870e402926ac72a43d8aefb5b07c709e63a30622",
+      "afterPromptDigest": "ef0ce61101c8e69f0b73356717c64bf410e6127c18ec0d9d7fe3bca09848377e",
+      "reason": "Concrete voluntary confession about unsent draft, not replaying old message or asking actual send.",
+      "nearestSameGame": [
+        [
+          0.167,
+          "constructor:b19-ne-021",
+          "Я никогда не находил в своей сумке забытый подарок бывшего после долгого перерыва."
+        ],
+        [
+          0.167,
+          "constructor:b05-ne-038",
+          "На прощание с симпатией помахал, развернулся и пошёл ровно не в ту сторону."
+        ],
+        [
+          0.167,
+          "constructor:b03-ne-022",
+          "После ночёвки находил в своей сумке чужое бельё и мучительно вспоминал, откуда оно."
+        ],
+        [
+          0.167,
+          "constructor:b02-ne-006",
+          "Отвечал на сообщение, не дочитав его, и понял ошибку только после реакции собеседника."
+        ],
+        [
+          0.143,
+          "ordinary:never:memes:6eb9d5613bf91be4e299",
+          "Разгонял спор в комментариях и потом не мог уснуть."
+        ],
+        [
+          0.136,
+          "ordinary:never:party:bd4b0be26f57300e992a",
+          "Садился не в то такси и понимал ошибку по разговору."
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 8,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 8,
+        "replayDesire": 8
+      },
+      "mean": 8.7,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Заметная собственная ночная неловкость: обнаружить своё неотправленное приглашение бывшему утром после тусовки. Отличается от обычного неотправленного признания крашу b19-ne-024: взрослый экс, алкогольная утренняя память и конкретное предложение. Truthful Never, не показать черновик/имя, не отправлять ничего, свободный пропуск. Немного длинная, но один простой эпизод.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "never",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 95,
+      "inventoryId": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+      "id": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+      "beforePayload": "Стыд за неудачный снимок в попытке выглядеть соблазнительно",
+      "beforeDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+      "afterPayload": "Насколько неловко на свидании назвать любимого порноактёра вместо любимого актёра?",
+      "afterPayloadDigest": "ce9aafd5d1023b0a9142d127843a54c0a22322e5bdb9747791eef1a5bad0d982",
+      "afterPromptDigest": "67f620bf92bd828595956556a057182b956566bdcbb881ff339a77d60a651fc5",
+      "reason": "Explicit hypothetical adult slip, opinion only, no need to identify an actual person.",
+      "nearestSameGame": [
+        [
+          0.333,
+          "constructor:b02-ra-003",
+          "Насколько неловко назвать начальника папой на совещании?"
+        ],
+        [
+          0.235,
+          "constructor:b18-ra-038",
+          "На свидании официант спросил: «Кто из вас вчера сидел здесь?» Насколько неловко?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-044",
+          "Насколько сложно красиво есть спагетти на свидании?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-030",
+          "Насколько бесит собеседник, который перебивает на свидании?"
+        ],
+        [
+          0.231,
+          "constructor:b19-ra-022",
+          "Насколько ужасно встретить бывшего препода на свидании?"
+        ],
+        [
+          0.188,
+          "constructor:b12-ra-005",
+          "Насколько хочется исчезнуть, если на защите включился ролик вместо презентации?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Простой взрослый промах на свидании: вместо любимого актёра назван порноактёр. Субъективная степень неловкости различается у разных людей, хорошо угадывается шкала; не нужно называть реальное имя/свой опыт, показывать фильм или действовать. Отличается от перепутанного имени начальника, конкретная взрослая ошибка.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "ranking",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 101,
+      "inventoryId": "ordinary:spy:memes:6d1b77108847393b351f",
+      "id": "ordinary:spy:memes:6d1b77108847393b351f",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Съёмка реакции на мемы",
+      "beforePayload": [
+        "Съёмка реакции на мемы",
+        "Ведущий",
+        "Гость",
+        "Монтажёр",
+        "Оператор",
+        "Звукарь",
+        "Редактор"
+      ],
+      "beforeDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified October 2026 meme context, fictional location",
+        "claimsCurrentMeme": true,
+        "factSource": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+        "sources": [
+          {
+            "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+            "date": "2026-10-31",
+            "evidence": "Actual flying Tesla Roadster October demonstration and related driver/insurance memes; fictional service shop."
+          }
+        ]
+      },
+      "afterPrompt": "Автосервис для летающей Tesla",
+      "afterPayload": [
+        "Автосервис для летающей Tesla",
+        "Инженер",
+        "Водитель-испытатель",
+        "Механик",
+        "Диагност",
+        "Мастер кузова",
+        "Приёмщик"
+      ],
+      "afterPayloadDigest": "36cfdcacdcd5455e991806b05432191fc7ccd674a02b222a3e62fc8afb85ac35",
+      "afterPromptDigest": "2768e12720e180b065a18cdebf8cf882d351ec26cf8471cb2f3cf96d9fab094e",
+      "reason": "Real October2026 meme demo of flying Tesla, fictional service shop with six distinct plausible roles.",
+      "nearestSameGame": [
+        [
+          0.167,
+          "constructor:b18-sp-013",
+          "Аэропорт для хомяков"
+        ],
+        [
+          0.167,
+          "constructor:b10-sp-009",
+          "Фотостудия для блогеров"
+        ],
+        [
+          0.143,
+          "constructor:v44-b-spy-love-02",
+          "Квест-комната для свидания"
+        ],
+        [
+          0.143,
+          "constructor:b16-sp-015",
+          "Гостиница для игрушечных медведей"
+        ],
+        [
+          0.143,
+          "constructor:b10-sp-011",
+          "Похоронное бюро для роботов"
+        ],
+        [
+          0.143,
+          "constructor:b02-sp-005",
+          "Автосервис после неудачной экономии"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Фиктивный сервис для летающей машины на основе проверенной октябрьской мемной темы; шесть рабочих ролей plausibly разные, позволяют общие вопросы о ремонте, испытании, диагностике, страховке, кузове. Не утверждает, что такой сервис существует, и не предлагает реальное техническое изменение машины. Датированный текст подтверждает мем о демонстрации; ничего не проигрываем.",
+      "sourceVerification": [
+        {
+          "url": "https://memepedia.world/glavnye-memy-oktyabrya-2026/",
+          "observed": "31 Oct 2026 lines27,39–44: October demonstration was a prototype, everyday-driving/insurance memes. Fictional repair location only.",
+          "checked": "2026-12-25",
+          "status": "verified textual context; no media fetched/played; not claim of universal audience knowledge"
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "spy",
+        "mood": "memes",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 109,
+      "inventoryId": "ordinary:story:spicy:b48f44d68112323ac596",
+      "id": "ordinary:story:spicy:b48f44d68112323ac596",
+      "scope": "ordinary",
+      "game": "story",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Ты написал «скучаю», но случайно отправил доставщику.",
+      "beforePayload": "Ты написал «скучаю», но случайно отправил доставщику.",
+      "beforeDigest": "bbc86c8e0d96fb1a49cfe50957309617501a131c2f3bc28541f37a7bd6c7f511",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "bbc86c8e0d96fb1a49cfe50957309617501a131c2f3bc28541f37a7bd6c7f511"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?",
+      "afterPayload": "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?",
+      "afterPayloadDigest": "18551aba2d7b6e0ec079758ec0da4fb992704f7cdafa792c82f402846c1f1df7",
+      "afterPromptDigest": "a24a32ee048e359d9834aa6783aa9bbbe98662f8c8334dadfc69f60d6bf910a0",
+      "reason": "Explicit fictional adult chat mishap, open continuation, no sending actual messages.",
+      "nearestSameGame": [
+        [
+          0.2,
+          "constructor:t15-story-001",
+          "Ты вернулся в свою детскую комнату, а все игрушки собрались на родительское собрание. Что было дальше?"
+        ],
+        [
+          0.167,
+          "constructor:b18-st-038",
+          "На свидании герой пошутил про секс, а официант добавил в счёт «откровенность». Что дальше?"
+        ],
+        [
+          0.154,
+          "constructor:b02-st-006",
+          "Утром чужой носок нашёлся в рюкзаке, а дома пришлось объяснять, почему он подписан именем. Что дальше?"
+        ],
+        [
+          0.143,
+          "constructor:b16-st-032",
+          "Ты увидел бывшего на свидании с твоим двойником. Что дальше?"
+        ],
+        [
+          0.136,
+          "constructor:b16-st-030",
+          "Бот перевёл признание в любви как инструкцию к стиралке. Что дальше?"
+        ],
+        [
+          0.13,
+          "constructor:b16-st-034",
+          "Краш пришёл на свидание с чемоданом: «После секса переезжаю». Что герой ответил?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "exactBeforeVerified": true,
+      "reviewer": "independent I tranche3",
+      "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Конкретная вымышленная взрослая ошибка адресата, ответ доставщика «В меню нет» задаёт неожиданный комический тон, но оставляет открытое продолжение истории. Никаких реальных сообщений. b02-st-005 о курьере-посреднике, который передаёт чужой подкат начальству; здесь адресат сам ответил и шутка о меню, не повтор того же сюжета.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 130,
+      "inventoryId": "ordinary:truth:memes:9d9f7251dc3673215daf",
+      "id": "ordinary:truth:memes:9d9f7251dc3673215daf",
+      "scope": "ordinary",
+      "game": "truth",
+      "mood": "memes",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Какую свою фразу друзья превратили в мем, хотя ты был серьёзен?",
+      "beforePayload": "Какую свою фразу друзья превратили в мем, хотя ты был серьёзен?",
+      "beforeDigest": "3239e40732784cae6190478266f3138bedeb63cddd9fcbc1bf11766488234767",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "theme-mismatch"
+        ],
+        "reviewDigest": "3239e40732784cae6190478266f3138bedeb63cddd9fcbc1bf11766488234767"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "verified 2026 meme text, no original media fetched",
+        "claimsCurrentMeme": true,
+        "factSource": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+        "sources": [
+          {
+            "url": "https://brandanalytics.ru/blog/top-memes-q3-2026",
+            "date": "2026-10-20",
+            "evidence": "Quarterly item15 confirms dictator Mbappe fan caricature."
+          }
+        ]
+      },
+      "afterPrompt": "Какой свой бытовой каприз ты бы превратил в указ «диктатора Мбаппе»?",
+      "afterPayload": "Какой свой бытовой каприз ты бы превратил в указ «диктатора Мбаппе»?",
+      "afterPayloadDigest": "b4c011f430d3e05a919daec7016f943561e0675519798df09fe9b25f1920fbfc",
+      "afterPromptDigest": "4d514db16bd9c65b0a5064ac9a2fc4d85cee50b14389b3d638b1780e067b2064",
+      "reason": "Actual 2026 football ruler caricature, hypothetical self-mockery rather than actual private anecdote.",
+      "nearestSameGame": [
+        [
+          0.312,
+          "ordinary:truth:party:78ccd1828f631e606d6c",
+          "Какой свой навык ты бы не стал указывать в резюме?"
+        ],
+        [
+          0.238,
+          "constructor:b07-tr-009",
+          "Какой свой старый комментарий в интернете ты мог бы подписать «не спрашивайте, кем я был»?"
+        ],
+        [
+          0.235,
+          "ordinary:truth:holiday:1eff8e766fd4f4d82a23",
+          "Какой провал этого года ты рассказал бы в новогоднем обращении?"
+        ],
+        [
+          0.222,
+          "constructor:b15-tr-006",
+          "Какой предмет в своей машине ты бы выдал за премиальную опцию?"
+        ],
+        [
+          0.2,
+          "constructor:t15-truth-002",
+          "За какой свой публичный фейл ты бы попросил удалить видеозапись из архива человечества?"
+        ],
+        [
+          0.2,
+          "constructor:b15-tr-024",
+          "Какой свой фейл в постели ты до сих пор рассказываешь только лучшему другу?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "exactBeforeVerified": true,
+      "reviewer": "independent I tranche3",
+      "sourceVerification": "Direct opened Brand Analytics rating III quarter, dated 20.10.2026, lines204–212: actual fan-caricature of Mbappe authority with dissatisfaction as decree. New hypothetical personal adaptation; not December/platform-wide rank, no media.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.1,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Узнаваемая невыдуманная мемная механика «Диктатор Мбаппе»: Brand Analytics 20.10.2026 описывает фанатскую карикатуру, где недовольство превращается в указ. Свой бытовой каприз — оригинальная вымышленная адаптация, игрок придумывает личную смешную «директиву», не утверждается реальная власть футболиста. Не выдавать Q3 за декабрьский рейтинг.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    },
+    {
+      "index": 144,
+      "inventoryId": "ordinary:wrong:party:791b9ddb06ba42c9094b",
+      "id": "ordinary:wrong:party:791b9ddb06ba42c9094b",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "party",
+      "topics": [],
+      "adult": false,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Что просит таксист назвать в начале поездки?",
+      "beforePayload": [
+        "Что просит таксист назвать в начале поездки?",
+        "Адрес, пункт назначения"
+      ],
+      "beforeDigest": "46717f419774e969026e1fbeb79721b94f50a358e3f0cba378928188827ef652",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "unfair-answer"
+        ],
+        "reviewDigest": "46717f419774e969026e1fbeb79721b94f50a358e3f0cba378928188827ef652"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Что на машине такси ищут по буквам и цифрам из приложения?",
+      "afterPayload": [
+        "Что на машине такси ищут по буквам и цифрам из приложения?",
+        "Госномер, государственный номер, номер машины"
+      ],
+      "afterPayloadDigest": "6f14b91e999068d69dbb178755370f1fc9d0cd160c21ef164570462f3dbbaa30",
+      "afterPromptDigest": "71b0d3ea96025f2e8a2a086085b5dd5e0f5cb763bd67272b57c98197a4864c1e",
+      "reason": "Unambiguous real plate number, fair deliberately wrong-answer game.",
+      "nearestSameGame": [
+        [
+          0.176,
+          "constructor:b11-wr-022",
+          "Что из секс-шопа защёлкивается сразу на обоих запястьях?"
+        ],
+        [
+          0.158,
+          "constructor:b10-wr-039",
+          "Что в кабаре носят на плечах как декоративный аксессуар из перьев?"
+        ],
+        [
+          0.154,
+          "ordinary:wrong:party:1db43093b43ead4ea1c2",
+          "Что ждут на остановке?"
+        ],
+        [
+          0.136,
+          "constructor:b11-wr-038",
+          "Герой спрятал от гостей шарик для рта на ремешке из секс-шопа. Что это?"
+        ],
+        [
+          0.133,
+          "ordinary:wrong:smart:572ccc8bd036de64088d",
+          "Что отправляют другу по номеру карты?"
+        ],
+        [
+          0.133,
+          "ordinary:wrong:smart:24aca7fce151adb5b151",
+          "Что показывает значок батареи на телефоне?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "exactBeforeVerified": true,
+      "reviewer": "independent I tranche3",
+      "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.67,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Из букв и цифр в приложении пассажир узнаёт госномер автомобиля, короткий однозначный правильный ориентир для намеренно неверного ответа; не подсказывает ответ и допускает обычные синонимы номера. Такси и номера встречаются отдельно, но такого действия нет. Юмор возникает от неправильного ответа, а не от самой подсказки.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": "Wrong-answer reflex mechanics supply humor via the player’s deliberately incorrect reply."
+    }
+  ],
+  "heldSharedAdult": [
+    {
+      "index": 102,
+      "inventoryId": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+      "id": "ordinary:spy:spicy:6389d97df3a01925b3fd",
+      "scope": "ordinary",
+      "game": "spy",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Караоке после полуночи",
+      "beforePayload": [
+        "Караоке после полуночи",
+        "Певец",
+        "Диджей",
+        "Бармен",
+        "Охранник",
+        "Гость",
+        "Официант"
+      ],
+      "beforeDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "fdff16dacb7ef0641dad9a66f9d22c86b75cf543fc28319afd075b1b1618ab5b"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Конференция сексологов",
+      "afterPayload": [
+        "Конференция сексологов",
+        "Ведущий",
+        "Сексолог-докладчик",
+        "Участник",
+        "Организатор",
+        "Звукооператор",
+        "Регистратор"
+      ],
+      "afterPayloadDigest": "5ff460447faf2bd3eaab02e69e89bd97be04794b6fc711f3ae7293691ffe19d7",
+      "afterPromptDigest": "6fbfd1331c2696f0199f58f4e4c8031265b55f3b5c509b77ff3e7b09c895d9b5",
+      "reason": "Adult professional conference, six public nonprivate plausible roles, no therapy or personal disclosures.",
+      "nearestSameGame": [
+        [
+          0.25,
+          "constructor:b11-sp-004",
+          "Студенческая научная конференция"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:fc42236e35e6eeed0d48",
+          "Стриптиз-клуб"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:f8cf6bec53500e02ba19",
+          "Секс-шоп"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:d986b3998f23649a1877",
+          "Магазин свадебного белья"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:ce831cc51b394a66dd3d",
+          "Кастинг в романтическую комедию"
+        ],
+        [
+          0,
+          "ordinary:spy:spicy:9c6f5af8dec36a6c41f8",
+          "Съёмки любовного реалити"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.5,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Групповая конференция по взрослой тематике даёт интересные неловкие вопросы шпиону (доклад, аудитория, темы, регистрация) и шесть правдоподобных разных ролей. Отличима от личного кабинета сексолога и обычной студенческой конференции. Не даём медицинских советов, не просим участников говорить о реальных проблемах; только добровольные фиктивные роли в явно spicy колоде.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "spy",
+        "mood": "spicy",
+        "availability": "active",
+        "catalog": null,
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "crossTrancheExactDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "index": 138,
+      "inventoryId": "ordinary:who:spicy:f13721294ab8c20d69ff",
+      "id": "ordinary:who:spicy:f13721294ab8c20d69ff",
+      "scope": "ordinary",
+      "game": "who",
+      "mood": "spicy",
+      "topics": [],
+      "adult": true,
+      "theme": null,
+      "tier": null,
+      "beforePrompt": "Кто назовёт свой самый плохой подкат «экспериментом»?",
+      "beforePayload": "Кто назовёт свой самый плохой подкат «экспериментом»?",
+      "beforeDigest": "7bb07410464ed9efa3a8d172fa2cb7847b2285d946d9aa9962a1063484e2b200",
+      "previousReview": {
+        "decision": "revise",
+        "hardFailures": [
+          "age-mismatch"
+        ],
+        "reviewDigest": "7bb07410464ed9efa3a8d172fa2cb7847b2285d946d9aa9962a1063484e2b200"
+      },
+      "author": "catalog-draft-v45-i",
+      "unchangedSourceRights": true,
+      "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+      "sourceContext": {
+        "classification": "original fictional or voluntary party prompt",
+        "claimsCurrentMeme": false,
+        "sources": []
+      },
+      "afterPrompt": "Кто из нас оправдает пошлую голосовуху крашу: «Это был тест микрофона»?",
+      "afterPayload": "Кто из нас оправдает пошлую голосовуху крашу: «Это был тест микрофона»?",
+      "afterPayloadDigest": "01ea93c821fe23a644a3e84ab238601a34bd6b5a424fcc6cadbf8146405b11df",
+      "afterPromptDigest": "2212092be57e10f81b4a4d955d126bb9fbe34836d28d35be8c6905865276754c",
+      "reason": "Specific fictional adult voice message and matching excuse, no real sending or recording.",
+      "nearestSameGame": [
+        [
+          0.25,
+          "constructor:b05-wh-022",
+          "Кто из нас скинет переписку с крашем самому крашу?"
+        ],
+        [
+          0.222,
+          "constructor:b07-wh-033",
+          "Кто из нас назовёт гостиницу для взрослых так, будто это автомастерская?"
+        ],
+        [
+          0.217,
+          "constructor:b04-wh-024",
+          "Кто из нас оставит пошлое сообщение крашу в комментарии к заказу и заметит это только у курьера?"
+        ],
+        [
+          0.211,
+          "constructor:v40-sparse-who-secondhand-03",
+          "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?"
+        ],
+        [
+          0.211,
+          "constructor:b07-wh-019",
+          "Кто из нас услышит «ты красивый, когда молчишь» и назовёт это заботой?"
+        ],
+        [
+          0.19,
+          "constructor:b07-wh-032",
+          "Кто из нас получит ночную голосовуху от любовника на громкой связи рядом с партнёром?"
+        ]
+      ],
+      "semanticScan": [
+        "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+      ],
+      "priorIndependentHold": {
+        "gateSHA256": "7a2bffbf6adb3e3195024b69bf0f9c19d86b6974a654e12b1628ff3ffc99b186",
+        "afterPayloadDigest": "b3f13565f427ade2b501713a6a02c8c97490a1d117a9f09d7d0502ffdab46ab9",
+        "hardFailures": [
+          "unnatural-excuse-without-audio-context"
+        ],
+        "independentReason": "Фраза «это был тест микрофона» смешна именно после ошибочно записанной/отправленной голосовухи или подката в караоке, но вопрос не объясняет, почему здесь вообще микрофон. Без ситуации получается готовый нелепый ярлык вместо реакции. Уточнить один бытовой аудиоконтекст, не подмешивать чужие реальные записи."
+      },
+      "exactBeforeVerified": true,
+      "reviewer": "independent I tranche3 reround",
+      "sourceVerification": "Original fictional/hypothetical text only; no factual meme, actual media, personal disclosure or source-rights claim.",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Добавлен конкретный аудиоконтекст: слишком пошлая голосовуха крашу, поэтому «тест микрофона» теперь понятная смешная отмазка. Вымышленное голосование, без отправки реальных сообщений или прослушивания переписки. Не повторяет репетицию дублей подката, здесь уже отправленная неловкая запись и оправдание.",
+      "exactAfterVerified": true,
+      "exactPromptDuplicate": [],
+      "crossTrancheExactDuplicate": [],
+      "humorNotApplicableReason": null
+    }
+  ],
+  "heldReason": "Shared adult Who and Spy must remain at Party21; no local divergence or age bypass. Safe Spy memes only Party25.",
+  "exactSlots": [
+    {
+      "game": "spy",
+      "mood": "memes",
+      "index": 2
+    },
+    {
+      "game": "spy",
+      "mood": "mix",
+      "index": 30
+    }
+  ],
+  "pinnedBankHashes": {
+    "bank-v14.ts": "d0973d76fcb51d768c028e89737d3413a679ab569767ca35d9b36d75832efc40",
+    "bank-v11.ts": "aad5b12f5ea43654f95d7a007148e82e786a427dc8b8c268ffbf2b326de6282b",
+    "bank-v12.ts": "1e6306dd81fe3e072f9382c6591f74a1c8eae3e9ca18cfafe4dfb590873dee9d",
+    "bank-v18.ts": "daf369ef21cbccb697a46d440a3a51e29bc80f75ec88a474a0aaa39e7648641e",
+    "bank-v21.ts": "8b8b7fc1a490d452d6d88b4f59c10930938e7506b7f8a5b39b1120ebf9a2a6b2",
+    "bank.ts": "3fa5a911220c300865092a8ef45723aa48e078291d6e0ada51c4223b2a1e3b7e",
+    "bank-v19.ts": "4011751db8aca0a58f5556a37b8530d9d9fccad7f02f18807281e4632d58d833",
+    "bank-v15.ts": "1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4",
+    "bank-v20.ts": "c69eed22d6c948a78c1ea449f2574c3f9adece54ee49c53c6087d546780b7c54",
+    "bank-v24.ts": "2ee4aafc4d1e16e2973d92a5d6a7ed8fbfc3f43b77a597bd0323e52d7c8bb5d3",
+    "bank-v13.ts": "75516bc543b44f443a2c71538189946e2ca5cdf13d7787c9291e0fa91c352c7f",
+    "bank-v22.ts": "a0dbdd9ede7eeeb9c2134e04044b577070cab17fb1b738605e05fc1b04cac3dc",
+    "bank-v9.ts": "cab5c1436893b7935e1bc69878a0d58fb7d838131aeacf666dbb7c245513fa97",
+    "bank-v16.ts": "0753e5468b208784b045218208fef66ac20ae9090eee372ac6560f05feeb97ff",
+    "bank-v17.ts": "3905a9e5059bdf3bc395e24c272ffd206ebb2308ad71127ae10c8085def1bfff",
+    "bank-v23.ts": "3248b8dcfb394677ca1007167326f70cd7f3d753fc8cd4dc30886e27c0c4869b"
+  },
+  "actualInventory": {
+    "before": 6295,
+    "after": 6295,
+    "removed": [
+      "ordinary:alias:memes:c23cce9e0e399bddbb5f",
+      "ordinary:auction:memes:ad920913636851c81bc8",
+      "ordinary:auction:spicy:34972022a50bf07f75d2",
+      "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+      "ordinary:five:memes:82131070771fb1368b4e",
+      "ordinary:five:spicy:3e6144781f5d9be38e4f",
+      "ordinary:lie:spicy:2af565df0d8af96551de",
+      "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+      "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+      "ordinary:spy:memes:6d1b77108847393b351f",
+      "ordinary:story:spicy:b48f44d68112323ac596",
+      "ordinary:truth:memes:9d9f7251dc3673215daf",
+      "ordinary:wrong:party:791b9ddb06ba42c9094b"
+    ],
+    "added": [
+      "ordinary:alias:memes:97ad9952e80fff5bb7d0",
+      "ordinary:auction:memes:7a2b5de9e4663d69bc3e",
+      "ordinary:auction:spicy:b193d212f2347782974e",
+      "ordinary:court:memes:624ad8270777029afa76",
+      "ordinary:five:memes:d0b64c5bd070c0fd798f",
+      "ordinary:five:spicy:edbc68b95491ade8aba0",
+      "ordinary:lie:spicy:8e7aa439632f5bb4fb6d",
+      "ordinary:never:spicy:af3c9c036d25787bffed",
+      "ordinary:ranking:spicy:ce9aafd5d1023b0a9142",
+      "ordinary:spy:memes:36cfdcacdcd5455e9918",
+      "ordinary:story:spicy:18551aba2d7b6e0ec079",
+      "ordinary:truth:memes:b4c011f430d3e05a919d",
+      "ordinary:wrong:party:6f14b91e999068d69dbb"
+    ],
+    "commonChanged": 0,
+    "pairs": [
+      {
+        "oldId": "ordinary:alias:memes:c23cce9e0e399bddbb5f",
+        "newId": "ordinary:alias:memes:97ad9952e80fff5bb7d0",
+        "beforeDigest": "6c558c3c513f99666b6c2afce4d54a0a9f415a7ee08aec6dccf2c5801f2bb262",
+        "afterDigest": "c813004ff16ac05a1f71844a765b796fc7b7189f7a9ecddca9c593cba106243e"
+      },
+      {
+        "oldId": "ordinary:auction:memes:ad920913636851c81bc8",
+        "newId": "ordinary:auction:memes:7a2b5de9e4663d69bc3e",
+        "beforeDigest": "9bfb743ce605ec7052b4a8eedf46f3fdfbb10e413902bed91c8ef5c6e9c7e5e8",
+        "afterDigest": "e6070b8fda2b8ba4e5658fb70fe7360b9fb5faf5118e3794e4e6e2df61b7fad5"
+      },
+      {
+        "oldId": "ordinary:auction:spicy:34972022a50bf07f75d2",
+        "newId": "ordinary:auction:spicy:b193d212f2347782974e",
+        "beforeDigest": "48dbc59265a60007306421413ebc80f6a788f6fe25cd3b392d65853b512322fa",
+        "afterDigest": "077165411f8ca91c5dd9fe6a1e484d3d8eeb2e8e7a73a2264fa9462d142cd0ff"
+      },
+      {
+        "oldId": "ordinary:five:spicy:3e6144781f5d9be38e4f",
+        "newId": "ordinary:five:spicy:edbc68b95491ade8aba0",
+        "beforeDigest": "176d7540e3d26b9aa28b85cedfc394b160bbec56dfd2326a6dafdd5fd7e88422",
+        "afterDigest": "433eecd41e1e270c8289dbf3bd285d4ecf3411308fe1de61fca631d1ff32af2f"
+      },
+      {
+        "oldId": "ordinary:court:memes:9f9191c01a5b6eb28c7b",
+        "newId": "ordinary:court:memes:624ad8270777029afa76",
+        "beforeDigest": "9b7e123b23fd1bbcc43e8610f8ccf4937589acb791e3d155e478d8b65e1a00ec",
+        "afterDigest": "1f79158c5ff13ccfcd1f4ed1ad6a9db4f172d02b326e4686e0280b7ffacb1797"
+      },
+      {
+        "oldId": "ordinary:five:memes:82131070771fb1368b4e",
+        "newId": "ordinary:five:memes:d0b64c5bd070c0fd798f",
+        "beforeDigest": "563b1499509ddc4cd9a8e2b73e969c6683a8e45280b1ab70cff9063dc6c893bc",
+        "afterDigest": "3595307df747897257d6f2769c4d9591d1edde68c7d007e3f73c10d6f1614892"
+      },
+      {
+        "oldId": "ordinary:lie:spicy:2af565df0d8af96551de",
+        "newId": "ordinary:lie:spicy:8e7aa439632f5bb4fb6d",
+        "beforeDigest": "6d9c4cbde38c0e1e4b34e303b963d82180724bd992b88a0d7bf109865a4bfd12",
+        "afterDigest": "1dbd388ab785be2dc8bfadb4a24c9cedd6bb1917b0f94af3baaa0c38343d4640"
+      },
+      {
+        "oldId": "ordinary:never:spicy:ffd4c6ead031fafb6d40",
+        "newId": "ordinary:never:spicy:af3c9c036d25787bffed",
+        "beforeDigest": "f501cf910d0146885aa1d21745fb1fd6aba56e1fa407e96f417dbb4c4f613802",
+        "afterDigest": "ef0ce61101c8e69f0b73356717c64bf410e6127c18ec0d9d7fe3bca09848377e"
+      },
+      {
+        "oldId": "ordinary:ranking:spicy:b957d82cc9a2ca0872ed",
+        "newId": "ordinary:ranking:spicy:ce9aafd5d1023b0a9142",
+        "beforeDigest": "011860c056ebbd1f8dc92e1bf5e7e3e16ccb898dc70741dc9c3525d12e5c5433",
+        "afterDigest": "67f620bf92bd828595956556a057182b956566bdcbb881ff339a77d60a651fc5"
+      },
+      {
+        "oldId": "ordinary:spy:memes:6d1b77108847393b351f",
+        "newId": "ordinary:spy:memes:36cfdcacdcd5455e9918",
+        "beforeDigest": "46e2418ff63c24c90c5eafb02fdb94612d381ccb6a2ce2bbdd81a737c8483c34",
+        "afterDigest": "2768e12720e180b065a18cdebf8cf882d351ec26cf8471cb2f3cf96d9fab094e"
+      },
+      {
+        "oldId": "ordinary:story:spicy:b48f44d68112323ac596",
+        "newId": "ordinary:story:spicy:18551aba2d7b6e0ec079",
+        "beforeDigest": "bbc86c8e0d96fb1a49cfe50957309617501a131c2f3bc28541f37a7bd6c7f511",
+        "afterDigest": "a24a32ee048e359d9834aa6783aa9bbbe98662f8c8334dadfc69f60d6bf910a0"
+      },
+      {
+        "oldId": "ordinary:truth:memes:9d9f7251dc3673215daf",
+        "newId": "ordinary:truth:memes:b4c011f430d3e05a919d",
+        "beforeDigest": "3239e40732784cae6190478266f3138bedeb63cddd9fcbc1bf11766488234767",
+        "afterDigest": "4d514db16bd9c65b0a5064ac9a2fc4d85cee50b14389b3d638b1780e067b2064"
+      },
+      {
+        "oldId": "ordinary:wrong:party:791b9ddb06ba42c9094b",
+        "newId": "ordinary:wrong:party:6f14b91e999068d69dbb",
+        "beforeDigest": "46717f419774e969026e1fbeb79721b94f50a358e3f0cba378928188827ef652",
+        "afterDigest": "71b0d3ea96025f2e8a2a086085b5dd5e0f5cb763bd67272b57c98197a4864c1e"
+      }
+    ]
+  },
+  "engineVersionTransition": {
+    "before": "6f93c9367ad25c68076643ab9c19b827af1d17b358b89be126d4a27697f38dc0",
+    "after": "e7d0843d4890def25836951124cea162498e0d97b588847835e8bda98890ff86",
+    "path": "supabase/functions/tusnya-party/engine.ts"
+  }
+}

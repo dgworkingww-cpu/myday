@@ -1,3 +1,4 @@
+import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {ordinaryChangesV43} from "../src/games/editorial-ordinary-v43.ts";
 import {ordinaryChangesV41} from "../src/games/editorial-ordinary-v41.ts";
 import {ordinaryChangesV39} from "../src/games/editorial-ordinary-v39.ts";
@@ -19,7 +20,7 @@ import {trendingDeck,imposterGroups} from '../src/games/trending-data.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const currentV22=(g,m)=>(g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV43.find(x=>x.game===g&&(x.mood===m||m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
+const currentV22=(g,m)=>((g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep)).map(card=>ordinaryChangesV43.find(x=>x.game===g&&(x.mood===m||m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card)).map(card=>ordinaryChangesV45.find(x=>x.game===g&&(x.mood===m||!x.adult&&m==="mix")&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const current21=(g,m)=>currentV22(g,m).map(card=>[...ordinaryChangesV39,...ordinaryChangesV41].find(x=>x.game===g&&(x.mood===m||m==='mix'&&['party','memes','smart'].includes(x.mood))&&JSON.stringify(x.afterPayload)===JSON.stringify(card))?.beforePayload??card);
 const current20=(g,m)=>current21(g,m).map(card=>partyChangesV21.find(r=>r.game===g&&(r.mood===m||m==='mix'&&['party','memes','smart'].includes(r.mood))&&key(r.after)===key(card))?.before??card);
 const current=(g,m)=>current20(g,m).map(card=>partyChangesV20.find(r=>r.game===g&&(r.mood===m||m==='mix'&&['party','memes','smart'].includes(r.mood))&&key(r.after)===key(card))?.before??card);

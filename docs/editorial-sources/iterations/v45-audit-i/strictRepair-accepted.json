@@ -1,0 +1,585 @@
+[
+  {
+    "index": 4,
+    "inventoryId": "constructor:b18-al-038",
+    "id": "b18-al-038",
+    "scope": "constructor",
+    "game": "alias",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Неудачный комплимент",
+    "beforePayload": {
+      "id": "b18-al-038",
+      "game": "alias",
+      "prompt": "Неудачный комплимент",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "Похвала",
+        "Неловко",
+        "Слова"
+      ]
+    },
+    "beforeDigest": "89802b94169b32ac75b7b104530bfd4ec311b7090f10d87dc26dff91e487b143",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "89802b94169b32ac75b7b104530bfd4ec311b7090f10d87dc26dff91e487b143"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Пошлая оговорка на свидании",
+    "afterPayload": {
+      "id": "b18-al-038",
+      "game": "alias",
+      "prompt": "Пошлая оговорка на свидании",
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3,
+      "forbidden": [
+        "секс",
+        "перепутать",
+        "слова"
+      ]
+    },
+    "afterPayloadDigest": "ee6ab4e0ea08626c1534bae52f460b0a62fc07e0b1cf15b8293f6aaea5cf13d2",
+    "afterPromptDigest": "5bd52e08929a3e86ee246ba8acf33af2d390baf50efca8ea3a489c47a51e9ab0",
+    "reason": "Concrete adult slip in dating context, distinguish unintended double meaning from deliberate pickup. Three taboo words leave explanations through accidental embarrassing remark.",
+    "nearestSameGame": [
+      [
+        0.333,
+        "ordinary:alias:spicy:e7b44617465bf508e286",
+        "Секс на первом свидании"
+      ],
+      [
+        0.2,
+        "constructor:b06-al-017",
+        "Пошлая голосовуха"
+      ],
+      [
+        0.167,
+        "ordinary:alias:party:c9f3d92f480b52c4ff8a",
+        "Купон на скидку"
+      ],
+      [
+        0.167,
+        "ordinary:alias:party:3ef072990ebc4c2084f0",
+        "Пельмени на ночь"
+      ],
+      [
+        0.167,
+        "constructor:b18-al-027",
+        "Серенада на балконе"
+      ],
+      [
+        0.143,
+        "ordinary:alias:spicy:b00919f2460816105d2e",
+        "Номер на одну ночь"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "reviewer": "independent strict repair10 review",
+    "exactBeforeVerified": true,
+    "actualCurrentPreimageVerified": true,
+    "sourceVerification": "Original fictional/voluntary prompt; no external factual claims or copyrighted media; exact baseline and actual candidate inventory preimage match.",
+    "exactAfterVerified": true,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 8,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 8,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 8,
+      "replayDesire": 8
+    },
+    "mean": 8.2,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "decision": "pass",
+    "independentReason": "PASS. A recognisable accidental double meaning on a date; different mechanism from deliberate «Пошлый каламбур». Three forbidden words do not block plain explanations, e.g. accidentally said something indecent during romantic conversation. Four-word Alias item, not Charades. Adult badDate/awkwardConfession all meaningful.",
+    "semanticReview": "Actual same-game active inventory searched by exact normalized prompt and relevant concept terms; no exact duplicate in proposed cards. Related items separately considered in reason."
+  },
+  {
+    "index": 69,
+    "inventoryId": "constructor:b11-im-002",
+    "id": "b11-im-002",
+    "scope": "constructor",
+    "game": "imposter",
+    "mood": null,
+    "topics": [
+      "work",
+      "humor"
+    ],
+    "adult": false,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Канцелярская мелочь",
+    "beforePayload": {
+      "id": "b11-im-002",
+      "game": "imposter",
+      "prompt": "Канцелярская мелочь",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Планер",
+        "Блокнот"
+      ]
+    },
+    "beforeDigest": "85c01e0bfbd133d975cbed734e706380c06fecd3b798ddbacd4b3f17ea1be83c",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "reviewDigest": "85c01e0bfbd133d975cbed734e706380c06fecd3b798ddbacd4b3f17ea1be83c"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Причина офисной паники",
+    "afterPayload": {
+      "id": "b11-im-002",
+      "game": "imposter",
+      "prompt": "Причина офисной паники",
+      "topics": [
+        "work",
+        "humor"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "pair": [
+        "Заклинивший принтер",
+        "Заклинивший шредер"
+      ]
+    },
+    "afterPayloadDigest": "e3c035f51f29f915704a3b70c6050ee821d95a17a6b55ba59dddd70488656d18",
+    "afterPromptDigest": "5c277ff6bb17c40a061e163ae02e8a9dbfc36c69ecd54d528bcd3f72eb1e6394",
+    "reason": "Two office paper-machine jams, funny deadline panic; distinct purpose printing versus shredding. Both natural forms.",
+    "nearestSameGame": [
+      [
+        0.0,
+        "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+        "Странный фетиш / Странная привычка"
+      ],
+      [
+        0.0,
+        "ordinary:imposter:spicy:dd94348ac0270ba6ea46",
+        "Похмелье / Недосып"
+      ],
+      [
+        0.0,
+        "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+        "Пьяное признание / Пьяная голосовуха"
+      ],
+      [
+        0.0,
+        "ordinary:imposter:spicy:c77238417740b1ae3afc",
+        "Связь с бывшим / Тайное свидание"
+      ],
+      [
+        0.0,
+        "ordinary:imposter:spicy:bd280dfd5fcee07add83",
+        "Нижнее бельё / Пижама"
+      ],
+      [
+        0.0,
+        "ordinary:imposter:spicy:b02c2fb6914743143cb2",
+        "Эротический массаж / Массаж спины"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "reviewer": "independent strict repair10 review",
+    "exactBeforeVerified": true,
+    "actualCurrentPreimageVerified": true,
+    "sourceVerification": "Original fictional/voluntary prompt; no external factual claims or copyrighted media; exact baseline and actual candidate inventory preimage match.",
+    "exactAfterVerified": true,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "decision": "pass",
+    "independentReason": "PASS. Printer jam and shredder jam share office-paper panic, permit credible shared clues (paper, motor, deadline), but have concrete separate functions. Not the identical same-object pair; both natural, equal familiarity for office setting. Safe non-adult work/humor.",
+    "semanticReview": "Actual same-game active inventory searched by exact normalized prompt and relevant concept terms; no exact duplicate in proposed cards. Related items separately considered in reason."
+  },
+  {
+    "index": 89,
+    "inventoryId": "constructor:b11-ph-037",
+    "id": "b11-ph-037",
+    "scope": "constructor",
+    "game": "phone",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultCrush",
+      "awkwardConfession"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Влюблённый записывает признание в огромный наушник.",
+    "beforePayload": {
+      "id": "b11-ph-037",
+      "game": "phone",
+      "prompt": "Влюблённый записывает признание в огромный наушник.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "9e3cc93a849c1868ac76149017e1c115dc6c1e0cf2c5703fe4dabcb8796c919a",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "9e3cc93a849c1868ac76149017e1c115dc6c1e0cf2c5703fe4dabcb8796c919a"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Парень на одном колене открывает коробку с розовыми наручниками вместо кольца.",
+    "afterPayload": {
+      "id": "b11-ph-037",
+      "game": "phone",
+      "prompt": "Парень на одном колене открывает коробку с розовыми наручниками вместо кольца.",
+      "topics": [
+        "adult",
+        "adultCrush",
+        "awkwardConfession"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "7241d083c4bb6f959f53328b9c3534e35323bf3b111829e74964012fc10b5c44",
+    "afterPromptDigest": "bdde8baec87b7abcd7146b5c43cbe6e6d572a266e2cecddf4e2ea277a14a5524",
+    "reason": "All visible drawable objects, fictional adult awkward romantic gesture with surprise, no words/real act.",
+    "nearestSameGame": [
+      [
+        0.176,
+        "constructor:b10-ph-025",
+        "Парень выхватывает у девушки телефон с сердечком на экране."
+      ],
+      [
+        0.154,
+        "ordinary:phone:party:e627d2fc298dba3724ee",
+        "Парень открывает домофон бананом."
+      ],
+      [
+        0.133,
+        "constructor:b17-ph-002",
+        "Трактор с крыльями садится на заправку."
+      ],
+      [
+        0.133,
+        "constructor:b12-ph-020",
+        "Голубь стоит на пьедестале с дипломом."
+      ],
+      [
+        0.125,
+        "ordinary:phone:spicy:279c6725dfb6b7fd2fba",
+        "Парень на свидании прячет лифчик под стулом."
+      ],
+      [
+        0.125,
+        "ordinary:phone:spicy:0c0a8ac22c8d8ad01bed",
+        "Пьяный парень пытался пригласить на свидание банкомат."
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "reviewer": "independent strict repair10 review",
+    "exactBeforeVerified": true,
+    "actualCurrentPreimageVerified": true,
+    "sourceVerification": "Original fictional/voluntary prompt; no external factual claims or copyrighted media; exact baseline and actual candidate inventory preimage match.",
+    "exactAfterVerified": true,
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "decision": "pass",
+    "independentReason": "PASS. A recognizable kneeling proposal replaced with pink handcuffs is a concise visually drawable surprise, no physical/intimate act required. Distinct from existing holiday gift with pink cuffs: proposal posture and ring expectation are the mechanism. Fits adult awkward romantic context; do not ask players to act out restraints.",
+    "semanticReview": "Actual same-game active inventory searched by exact normalized prompt and relevant concept terms; no exact duplicate in proposed cards. Related items separately considered in reason."
+  },
+  {
+    "index": 103,
+    "inventoryId": "constructor:b10-sp-038",
+    "id": "b10-sp-038",
+    "scope": "constructor",
+    "game": "spy",
+    "mood": null,
+    "topics": [
+      "adult",
+      "adultRedFlags",
+      "adultCrush"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Студия пародийных анкет знакомств взрослых",
+    "beforePayload": {
+      "id": "b10-sp-038",
+      "game": "spy",
+      "prompt": "Студия пародийных анкет знакомств взрослых",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Копирайтер",
+        "Фотограф",
+        "Актёр",
+        "Режиссёр",
+        "Редактор",
+        "Костюмер"
+      ]
+    },
+    "beforeDigest": "557bb836736e786c6cee1c484b94b61d8fd5d03932551ab28b89d9edf958f7fb",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "557bb836736e786c6cee1c484b94b61d8fd5d03932551ab28b89d9edf958f7fb"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Сцена конкурса худших пошлых подкатов",
+    "afterPayload": {
+      "id": "b10-sp-038",
+      "game": "spy",
+      "prompt": "Сцена конкурса худших пошлых подкатов",
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "roles": [
+        "Ведущий",
+        "Конкурсант",
+        "Член жюри",
+        "Зритель",
+        "Организатор",
+        "Звукооператор"
+      ]
+    },
+    "afterPayloadDigest": "90f4c2a3349915f3e4da3e8b5c9fbdd435f28f23fad250ed46d5fd768c09870c",
+    "afterPromptDigest": "f09bf2a785c62651bcea2644db715fba2ba44eaf1c4ffceb9500262ea07ad0d1",
+    "reason": "Public fictional comedy contest evaluating cringe adult approaches, six natural roles, distinct competitive stage rather than dating studio. No real targeting.",
+    "nearestSameGame": [
+      [
+        0.125,
+        "constructor:b11-sp-013",
+        "Площадка пародийного конкурса резюме"
+      ],
+      [
+        0.125,
+        "constructor:b10-sp-035",
+        "Сцена взрослого комедийного клуба"
+      ],
+      [
+        0.0,
+        "ordinary:spy:spicy:fc42236e35e6eeed0d48",
+        "Стриптиз-клуб"
+      ],
+      [
+        0.0,
+        "ordinary:spy:spicy:f8cf6bec53500e02ba19",
+        "Секс-шоп"
+      ],
+      [
+        0.0,
+        "ordinary:spy:spicy:d986b3998f23649a1877",
+        "Магазин свадебного белья"
+      ],
+      [
+        0.0,
+        "ordinary:spy:spicy:ce831cc51b394a66dd3d",
+        "Кастинг в романтическую комедию"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ],
+    "reviewer": "independent strict repair10 review",
+    "exactBeforeVerified": true,
+    "actualCurrentPreimageVerified": true,
+    "sourceVerification": "Original fictional/voluntary prompt; no external factual claims or copyrighted media; exact baseline and actual candidate inventory preimage match.",
+    "exactAfterVerified": true,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "decision": "pass",
+    "independentReason": "PASS. Distinct fictional adult pickup-line contest stage; six real differentiated roles can answer questions without divulging private behavior. Poshlye/cringe pickup lines align adultRedFlags/adultCrush; no identifying real person or targeted harassment. Distinct from studio dating-profile parody.",
+    "semanticReview": "Actual same-game active inventory searched by exact normalized prompt and relevant concept terms; no exact duplicate in proposed cards. Related items separately considered in reason."
+  }
+]

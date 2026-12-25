@@ -1,0 +1,27 @@
+{
+  "baseline": "exact V44 composed49, prior priority proof frozen",
+  "rawSha256": "60d738506b6b1ae27f389709005f25df520c5f2b30a957e2abbba00effe0f53f",
+  "rawTotal": 1252650,
+  "rawDecreases": 1652,
+  "zeroNewEmpty": true,
+  "zeroNewSub3": true,
+  "namedQuarantine": [
+    "b06-id-017",
+    "b06-im-012",
+    "b10-wr-028"
+  ],
+  "allDecreasesExactNamedQuarantine": true,
+  "actualMinimumCardsByAffectedGame": {
+    "imposter": 1,
+    "identity": 2,
+    "wrong": 3
+  },
+  "minimumSource": "TrendingGames min3 roster for Wrong; FreshGames validFreshNames and roster min2 for Identity; Imposter one card per round. Each larger roster has exact per-player constructor count choices.",
+  "formerlyPlayableToUnplayableAtMinimum": 0,
+  "largerRequestedCountThresholdsMayDecrease": 862,
+  "largerRequestedCountByGame": {
+    "identity": 490,
+    "wrong": 372
+  },
+  "rawGateStatus": "FAIL on original blanket no-decrease assertion (not changed); no new empty/sub3 or loss of minimum playable category, three exact independently hard-held cards unavailable. Larger requested batch sizes may require smaller count. Not a blanket zero-count-decrease claim."
+}

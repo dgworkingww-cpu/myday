@@ -1,0 +1,143 @@
+[
+  {
+    "index": 25,
+    "alternative": "a",
+    "mutuallyExclusiveGroup": "one replacement only for constructor:t15-charades-007",
+    "inventoryId": "constructor:t15-charades-007",
+    "id": "t15-charades-007",
+    "scope": "constructor",
+    "game": "charades",
+    "mood": null,
+    "topics": [
+      "adult",
+      "bawdy",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Скрипучая кровать",
+    "beforePayload": {
+      "id": "t15-charades-007",
+      "game": "charades",
+      "prompt": "Скрипучая кровать",
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "reviewDigest": "ac70b5d900007fe01ce761ef64d7927ac06a0feea8f94aabd6cbf07b251b4234"
+    },
+    "afterPrompt": "Бармен без штанов",
+    "afterPayload": {
+      "id": "t15-charades-007",
+      "game": "charades",
+      "prompt": "Бармен без штанов",
+      "topics": [
+        "adult",
+        "bawdy",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 4,
+        "originality": 5,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "566d2993426c128d81aafd032a073c7199e1d2caf071579bffb089a30cdf12f4",
+    "afterPromptDigest": "ee1032b2228f4fb5662ea4d0e5a446de4ca1e1ff24b1fda27429b3549270e4a4",
+    "author": "catalog-draft-v45-i-charades-pool",
+    "reason": "Recognizable nightclub role: mime shaking/pouring an imaginary cocktail, then point to imaginary missing trousers with surprised expression. Fully clothed, no actual removal or display. Bawdy adult comedy comes from the absurd costume failure, afterDark from nightlife bartender.",
+    "semanticScan": [
+      "No active adult charades bartender or missing-trousers role; existing underwear/role combinations are not the same."
+    ],
+    "nearestSameGame": [
+      [
+        0.2,
+        "constructor:b17-ch-014",
+        "Дирижёр без оркестра"
+      ],
+      [
+        0.2,
+        "constructor:b17-ch-010",
+        "Караоке без микрофона"
+      ],
+      [
+        0.2,
+        "constructor:b05-ch-009",
+        "Макияж без касания"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:febce62313a6a1fbcda2",
+        "Защемил молнией пах"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:f35aa1da5f8fc974c061",
+        "Трусы сползли"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:edabcedbf28173a10620",
+        "Застегнуть лифчик"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:ec8068da2224a0c9ab99",
+        "Подкат с отказом"
+      ],
+      [
+        0.0,
+        "ordinary:charades:spicy:d76393ca76010dbf8a26",
+        "Разбитое сердце"
+      ]
+    ],
+    "sourceContext": {
+      "classification": "original fictional solo pantomime",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor stable ID only",
+    "runtimeRule": "≤3 words, fully clothed solo mime, no actual touching/exposure/prop/recording. Audience guesses phrase using performed visual clues, no literal intimate act.",
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 8,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 8.9,
+    "hardFailures": [],
+    "independentReason": "Чёткая роль бармена (встряхнуть воображаемый шейкер, разлить напиток) и смешная видимая неловкость отсутствующих штанов (показывает, что одежда пропала, прикрывает воображаемые штаны, остаётся полностью одетым). Не нужно снимать одежду, оголяться, касаться кого-либо или показывать сексуальное действие. Роль характерна для ночного бара; bawdy — комедия костюма, а не графическое действие. Три слова легко восстановить, в текущем Charades нет бармена и такой комбинации. Уровень5 принимается как добровольная взрослая неловкость, не как требование сексуальной имитации.",
+    "exactBeforeVerified": true,
+    "exactAfterVerified": true
+  }
+]

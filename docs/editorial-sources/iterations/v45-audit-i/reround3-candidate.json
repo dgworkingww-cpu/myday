@@ -1,0 +1,496 @@
+[
+  {
+    "index": 110,
+    "inventoryId": "constructor:b18-st-029",
+    "id": "b18-st-029",
+    "scope": "constructor",
+    "game": "story",
+    "mood": null,
+    "topics": [
+      "adult",
+      "midnight",
+      "afterDark"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "В отеле паре дали пульт с кнопкой «Тише».",
+    "beforePayload": {
+      "id": "b18-st-029",
+      "game": "story",
+      "prompt": "В отеле паре дали пульт с кнопкой «Тише».",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "651062472f697a49b63740dc361a63daa250762c7989355e22e81cdb6d25b650",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "651062472f697a49b63740dc361a63daa250762c7989355e22e81cdb6d25b650"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "После секса в полночь паре принесли кубок «Самый громкий номер». Что дальше?",
+    "afterPayload": {
+      "id": "b18-st-029",
+      "game": "story",
+      "prompt": "После секса в полночь паре принесли кубок «Самый громкий номер». Что дальше?",
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "78201deaa430e08cbcba76aa82afe37346c30757f5c26e77ff1368131812249f",
+    "afterPromptDigest": "310361d49914846e29ab28a5b5f20ec5b289495fc841fc446269ef4d4647b39c",
+    "reason": "Fictional adult consequence directly tied to nighttime sex and absurd hotel award; open narrative, no real disclosure or action.",
+    "nearestSameGame": [
+      [
+        0.19,
+        "ordinary:story:spicy:e9ea8990413083fc2da3",
+        "После секса твой телефон подключился к колонке в соседней комнате. Что он включил?"
+      ],
+      [
+        0.19,
+        "constructor:v44-c-story-provocations-01",
+        "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?"
+      ],
+      [
+        0.19,
+        "constructor:b16-st-026",
+        "Наутро после секса герой вышел к гостям в чужих кружевных трусах. Что сказал?"
+      ],
+      [
+        0.15,
+        "constructor:b16-st-036",
+        "На свидании тебе принесли десерт с надписью «С днём свадьбы». Что дальше?"
+      ],
+      [
+        0.15,
+        "constructor:b16-st-030",
+        "Бот перевёл признание в любви как инструкцию к стиралке. Что дальше?"
+      ],
+      [
+        0.143,
+        "constructor:b16-st-034",
+        "Краш пришёл на свидание с чемоданом: «После секса переезжаю». Что герой ответил?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 113,
+    "inventoryId": "svoyak:47:Осенний интернет:1:3b5d1ae422e3468a676f",
+    "id": "svoyak:47:Осенний интернет:1:3b5d1ae422e3468a676f",
+    "scope": "quiz",
+    "game": "svoyak",
+    "mood": "memes",
+    "topics": [],
+    "adult": false,
+    "theme": "Осенний интернет",
+    "tier": 1,
+    "beforePrompt": "Какую часть тела кота октябрьский анонимный хейтер называл слишком большой?",
+    "beforePayload": {
+      "choices": [
+        "Лапы",
+        "Хвост",
+        "Уши",
+        "Голова"
+      ],
+      "correct": 3,
+      "explanation": "Октябрьская подборка описывает мем с котом и его необычно непримиримым критиком."
+    },
+    "beforeDigest": "4be5aa61c55b28a4400afce7216e11bc831b39be3efc6dc509fe879b3b1b2fee",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "obscure-low-tier"
+      ],
+      "reviewDigest": "4be5aa61c55b28a4400afce7216e11bc831b39be3efc6dc509fe879b3b1b2fee"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "new catalog edition only; exact old slot and source pinned; local/online parity independently verify",
+    "sourceContext": {
+      "classification": "verified 2026 meme text, no original media fetched",
+      "claimsCurrentMeme": true,
+      "factSource": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+      "sources": [
+        {
+          "url": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+          "date": "2026-11-01",
+          "evidence": "Actual direct report: cat owner posted photo and anonymous critic disparaged round head."
+        }
+      ]
+    },
+    "beforeFullRuntimeQuestion": {
+      "prompt": "Какую часть тела кота октябрьский анонимный хейтер называл слишком большой?",
+      "choices": [
+        "Лапы",
+        "Хвост",
+        "Уши",
+        "Голова"
+      ],
+      "correct": 3,
+      "explanation": "Октябрьская подборка описывает мем с котом и его необычно непримиримым критиком.",
+      "reference": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+      "aliases": [
+        "Голова"
+      ]
+    },
+    "afterFullRuntimeQuestion": {
+      "prompt": "Какого питомца хейтер в октябре назвал круглоголовым, а интернет принялся защищать?",
+      "choices": [
+        "Кота",
+        "Собаки",
+        "Попугая",
+        "Хомяка"
+      ],
+      "correct": 0,
+      "explanation": "В октябре 2026 года у фотографии кота возник анонимный критик, который придирался к внешности и круглой голове. Источник: Югорский снегирь.",
+      "reference": "https://www.snegir86.ru/news/news/kotyata_slony_i_pryamougolniki_samye_vajnye_memy_oktyabrya_2026_goda",
+      "aliases": [
+        "Кот",
+        "Кота"
+      ]
+    },
+    "afterPrompt": "Какого питомца хейтер в октябре назвал круглоголовым, а интернет принялся защищать?",
+    "afterPayload": {
+      "choices": [
+        "Кота",
+        "Собаки",
+        "Попугая",
+        "Хомяка"
+      ],
+      "correct": 0,
+      "explanation": "В октябре 2026 года у фотографии кота возник анонимный критик, который придирался к внешности и круглой голове. Источник: Югорский снегирь."
+    },
+    "afterPayloadDigest": "52453a72453319fc057d46fba9430d0e16a619bfc37cdc435b9423076ca0f975",
+    "afterPromptDigest": "d3d484e20e297b0f597e32b163508ced6809e87d91a7247f3ddcba7c8ee242d2",
+    "reason": "Short tier1 recognition cue under 90 characters, exact distinctive criticism and defense, not arbitrary detail.",
+    "nearestSameGame": [
+      [
+        0.125,
+        "svoyak:47:Дом проснулся:3:9ff0011e44804e45f9a4",
+        "Что заводится, а потом затихает в комнате?"
+      ],
+      [
+        0.118,
+        "svoyak:47:Мемный офис:4:114ecda87c4aa0a5cb22",
+        "Вирусное оскуфение в пародиях 2026 касается какого певца?"
+      ],
+      [
+        0.118,
+        "svoyak:47:Интернет-вселенные:1:38c723cb8314d9b0490c",
+        "Какой год интернет в начале 2026 предложил вернуть?"
+      ],
+      [
+        0.118,
+        "svoyak:47:Видео: реальные кадры и иллюстрации:1:56a56c29a3082eca30f1",
+        "В костюме какого животного этот человек размахивает руками?"
+      ],
+      [
+        0.111,
+        "svoyak:47:Осенний вайб:3:204b3e87221941a2f1f2",
+        "Какого геймдизайнера в мемах изображают размышляющим о нелепых вещах?"
+      ],
+      [
+        0.111,
+        "svoyak:47:Мемы года: не просто слова:4:d855c6962ccadbf24de9",
+        "С какого языка автоперевод превратил банан в «тупую фрукту»?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 138,
+    "inventoryId": "ordinary:who:spicy:f13721294ab8c20d69ff",
+    "id": "ordinary:who:spicy:f13721294ab8c20d69ff",
+    "scope": "ordinary",
+    "game": "who",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кто назовёт свой самый плохой подкат «экспериментом»?",
+    "beforePayload": "Кто назовёт свой самый плохой подкат «экспериментом»?",
+    "beforeDigest": "7bb07410464ed9efa3a8d172fa2cb7847b2285d946d9aa9962a1063484e2b200",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "7bb07410464ed9efa3a8d172fa2cb7847b2285d946d9aa9962a1063484e2b200"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Кто из нас оправдает пошлую голосовуху крашу: «Это был тест микрофона»?",
+    "afterPayload": "Кто из нас оправдает пошлую голосовуху крашу: «Это был тест микрофона»?",
+    "afterPayloadDigest": "01ea93c821fe23a644a3e84ab238601a34bd6b5a424fcc6cadbf8146405b11df",
+    "afterPromptDigest": "2212092be57e10f81b4a4d955d126bb9fbe34836d28d35be8c6905865276754c",
+    "reason": "Specific fictional adult voice message and matching excuse, no real sending or recording.",
+    "nearestSameGame": [
+      [
+        0.25,
+        "constructor:b05-wh-022",
+        "Кто из нас скинет переписку с крашем самому крашу?"
+      ],
+      [
+        0.222,
+        "constructor:b07-wh-033",
+        "Кто из нас назовёт гостиницу для взрослых так, будто это автомастерская?"
+      ],
+      [
+        0.217,
+        "constructor:b04-wh-024",
+        "Кто из нас оставит пошлое сообщение крашу в комментарии к заказу и заметит это только у курьера?"
+      ],
+      [
+        0.211,
+        "constructor:v40-sparse-who-secondhand-03",
+        "Кто из нас в автобусе запоёт в наушниках и поймёт это по лицам?"
+      ],
+      [
+        0.211,
+        "constructor:b07-wh-019",
+        "Кто из нас услышит «ты красивый, когда молчишь» и назовёт это заботой?"
+      ],
+      [
+        0.19,
+        "constructor:b07-wh-032",
+        "Кто из нас получит ночную голосовуху от любовника на громкой связи рядом с партнёром?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 139,
+    "inventoryId": "constructor:b15-wh-028",
+    "id": "b15-wh-028",
+    "scope": "constructor",
+    "game": "who",
+    "mood": null,
+    "topics": [
+      "adult",
+      "badDate",
+      "adultRedFlags",
+      "whoAmong"
+    ],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Кто из нас сможет превратить неловкое свидание двух вымышленных персонажей в кулинарное шоу?",
+    "beforePayload": {
+      "id": "b15-wh-028",
+      "game": "who",
+      "prompt": "Кто из нас сможет превратить неловкое свидание двух вымышленных персонажей в кулинарное шоу?",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "beforeDigest": "b4e266b845f04f347850af11074d8e2108702ad8715490f7c716d292e576f025",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "b4e266b845f04f347850af11074d8e2108702ad8715490f7c716d292e576f025"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "local constructor overlay only; unchanged ID and metadata",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "afterPrompt": "Кто из нас на свидании оправдает пошлую шутку: «У тебя нет чувства юмора»?",
+    "afterPayload": {
+      "id": "b15-wh-028",
+      "game": "who",
+      "prompt": "Кто из нас на свидании оправдает пошлую шутку: «У тебя нет чувства юмора»?",
+      "topics": [
+        "adult",
+        "badDate",
+        "adultRedFlags",
+        "whoAmong"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 4,
+        "replay": 5
+      },
+      "editorialScore": 9.3
+    },
+    "afterPayloadDigest": "42bb7ecb87ec37e34f8f2ecbf05853a31956805a5a1308161693114e51a74611",
+    "afterPromptDigest": "b09e2ae5b81b7488c1d8fa541568c92600861b6ba58df546cc5c6ee8a12b2e69",
+    "reason": "Short recognizable fictional adult bad date red flag, under 90 characters, nomination only.",
+    "nearestSameGame": [
+      [
+        0.294,
+        "constructor:b05-wh-038",
+        "Кто из нас на свидании назовёт краша именем бывшего?"
+      ],
+      [
+        0.25,
+        "constructor:b18-wh-025",
+        "Кто из нас выключит уведомления на свидании, чтобы не спалить второй роман?"
+      ],
+      [
+        0.25,
+        "constructor:b05-wh-027",
+        "Кто из нас на свидании расскажет о суперсиле в Excel вместо комплимента?"
+      ],
+      [
+        0.25,
+        "constructor:b04-wh-022",
+        "Кто из нас после провала на свидании всерьёз поблагодарит официанта за поддержку?"
+      ],
+      [
+        0.238,
+        "constructor:b15-wh-026",
+        "Кто из нас быстрее всех изобретёт приличный ответ на неловкую шутку вымышленного собеседника?"
+      ],
+      [
+        0.238,
+        "constructor:b07-wh-050",
+        "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?"
+      ]
+    ],
+    "semanticScan": [
+      "Exact normalized word-set checked against active same-game inventory, nearest concepts listed; independent semantic approval required."
+    ]
+  },
+  {
+    "index": 146,
+    "inventoryId": "ordinary:wrong:spicy:87c67e0aa210c865b734",
+    "id": "ordinary:wrong:spicy:87c67e0aa210c865b734",
+    "scope": "ordinary",
+    "game": "wrong",
+    "mood": "spicy",
+    "topics": [],
+    "adult": true,
+    "theme": null,
+    "tier": null,
+    "beforePrompt": "Как называют приложение, где ищут пару по анкетам?",
+    "beforePayload": [
+      "Как называют приложение, где ищут пару по анкетам?",
+      "Дейтинг, приложение знакомств"
+    ],
+    "beforeDigest": "8a4f9612bdce00d3fde2b0767456bbe2890ef70c5352ea12714ea9606906ea16",
+    "previousReview": {
+      "decision": "revise",
+      "hardFailures": [
+        "age-mismatch"
+      ],
+      "reviewDigest": "8a4f9612bdce00d3fde2b0767456bbe2890ef70c5352ea12714ea9606906ea16"
+    },
+    "author": "catalog-draft-v45-i",
+    "unchangedSourceRights": true,
+    "onlineParity": "separate versioned ordinary bank and compatible online negotiation required",
+    "sourceContext": {
+      "classification": "original fictional or voluntary party prompt",
+      "claimsCurrentMeme": false,
+      "sources": []
+    },
+    "decision": "author-hold",
+    "reason": "Final author hold: no distinctive adult Wrong question with one obvious fair baseline answer without repeating existing card concepts."
+  }
+]
