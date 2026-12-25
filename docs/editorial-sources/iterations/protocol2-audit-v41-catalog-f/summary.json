@@ -1,0 +1,105 @@
+{
+  "base": "V41 composed E10 candidate, actual catalog45 selectors (not production claim)",
+  "catalog": 45,
+  "sampleSha256": "233e67ba0cc06ba06650b51da3e1f4152170ef10253b99aee5be8da599b0c22f",
+  "ledgerSha256": "ef040f2afbd1788c9986eb98b8846dbdcaf8397e245a1790e35d748d87bad404",
+  "counts": {
+    "revise": 42,
+    "pass": 108
+  },
+  "byGame": {
+    "alias": {
+      "revise": 3,
+      "pass": 4
+    },
+    "auction": {
+      "pass": 3,
+      "revise": 4
+    },
+    "caption": {
+      "pass": 6,
+      "revise": 1
+    },
+    "charades": {
+      "pass": 5,
+      "revise": 3
+    },
+    "court": {
+      "pass": 6,
+      "revise": 1
+    },
+    "dare": {
+      "pass": 6,
+      "revise": 1
+    },
+    "five": {
+      "pass": 6,
+      "revise": 1
+    },
+    "flag": {
+      "pass": 7
+    },
+    "identity": {
+      "revise": 3,
+      "pass": 4
+    },
+    "imposter": {
+      "pass": 4,
+      "revise": 3
+    },
+    "lie": {
+      "revise": 2,
+      "pass": 5
+    },
+    "never": {
+      "pass": 6,
+      "revise": 1
+    },
+    "phone": {
+      "pass": 5,
+      "revise": 2
+    },
+    "ranking": {
+      "pass": 7
+    },
+    "spy": {
+      "pass": 5,
+      "revise": 2
+    },
+    "story": {
+      "pass": 6,
+      "revise": 1
+    },
+    "svoyak": {
+      "revise": 4,
+      "pass": 4
+    },
+    "sync": {
+      "pass": 7
+    },
+    "truth": {
+      "pass": 6,
+      "revise": 1
+    },
+    "who": {
+      "pass": 6,
+      "revise": 2
+    },
+    "wrong": {
+      "revise": 7
+    }
+  },
+  "hardStops": {
+    "unplayable-mechanic": 5,
+    "age-mismatch": 4,
+    "unfair-answer": 1,
+    "obvious-answer": 2,
+    "duplicate-concept": 1
+  },
+  "mediaDistinct": 10,
+  "mediaQuestionRows": 11,
+  "factSourcesChecked": 8,
+  "stricterGate": "All applicable independently scored axes must individually be at least 8, not only protocol2 mean.",
+  "protocol2PriorExclusion": "Recursively extracted IDs, exact prompt/digests, stable quiz theme+tier from current editorial iterations, Earlier105A/B/C/D and E150, candidates20/18/12/11 and E rerounds, adult, strict6, V39/V40 additions/replacements and visual candidates. Older 34 text audit retained not individually re-fact-checked and older 33 media inventory retained rows are not approved nor held, so eligible; all selected/rewritten/held from those batches excluded. Deterministic 3 ordinary party/memes/holiday + low-intensity ctor 3 +1 adult where feasible, charades/who extra, 7 distinct Caption assets, 8 quiz low-tier balanced text/media including strict memes. All actual active only.",
+  "limits": "Judgment only; current candidate selector snapshot not production or whole-bank claim. No new runtime or protected media downloaded. 11 media-linked rows: 8 real photo uses of 7 unique files, 3 silent real videos, actual frames inspected and rights direct or exact earlier source proof. 15 source-backed meme rows; no new audio/music fetched. Some media assets repeated under distinct prompts, counted once. No physical device or current latest TikTok broad claim."
+}
