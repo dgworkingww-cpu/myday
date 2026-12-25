@@ -311,13 +311,52 @@ export const activeTopicCatalogV51MOnly=(()=>{
 })();
 
 // V52: combine the independently accepted original growth and M corrections. Historical component snapshots remain pinned.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV52Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV51GrowthB.load(game),import("./editorial-v51-m-accepted-only.ts")]).then(([cards,m])=>{const next=m.reviewV51MAccepted(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V53 independent approved original growth C only; V52 final remains pinned.
+export const activeTopicCatalogV53COnly=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV52Final.load(game),import("./editorial-v53-original-growth-c.ts")]).then(([cards,m])=>{const next=m.addV53GrowthC(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V53 N exact accepted repairs only. Unresolved audit not weighted.
+export const activeTopicCatalogV53NOnly=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV52Final.load(game),import("./editorial-v53-n-accepted-only.ts")]).then(([cards,m])=>{const next=m.reviewV53NAccepted(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V54 content union: independent N repairs, then independent C additions.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV53NOnly.load(game),import("./editorial-v53-original-growth-c.ts")]).then(([cards,m])=>{const next=m.addV53GrowthC(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

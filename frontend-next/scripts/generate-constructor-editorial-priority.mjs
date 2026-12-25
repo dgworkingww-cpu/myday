@@ -792,6 +792,68 @@ for(const batch of m51Ledger.batches){
 if(m51Seen.size!==m51By.size)throw Error('M51 missing exact approved repairs');
 for(const r of m51Ledger.deferred)if(m51Seen.has(r.id))throw Error('M51 deferred row mistakenly weighted');
 
+// V53 original growth C: exact independent approvals only, with prior held rerounds and untouched stable historical cards.
+const growth53CDir='docs/editorial-sources/iterations/v53-original-growth-c/';
+const growth53CLedger=load(growth53CDir+'ledger.json'),growth53CBy=new Map(growth53CLedger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(growth53CLedger.files)){load(growth53CDir+file);if(inputs[growth53CDir+file]!==hash)throw Error('Growth53C exact source mismatch '+file);}
+const growth53CSeen=new Set(),growth53CHistory=new Map();
+ const growth53CFirst=load(growth53CDir+'independent-gate-first.json'),growth53CReround=load(growth53CDir+'independent-gate-reround.json');
+ if(growth53CFirst.authorHeldSha256!==inputs[growth53CDir+'author-held-first.json']||growth53CReround.priorCandidateSha256!==inputs[growth53CDir+'candidate-first.json']||growth53CReround.priorGateSha256!==inputs[growth53CDir+'independent-gate-first.json']||growth53CReround.priorAcceptedSha256!==inputs[growth53CDir+'accepted-first.json']||growth53CFirst.currentInventorySha256!==growth53CReround.currentInventorySha256)throw Error('Growth53C independent prior gate linkage');
+
+for(const batch of growth53CLedger.batches){
+ const raw=load(growth53CDir+batch.candidate),gate=load(growth53CDir+batch.gate),ar=load(growth53CDir+batch.accepted),candidates=Array.isArray(raw)?raw:raw.rows,accepted=Array.isArray(ar)?ar:ar.rows,cb=new Map(candidates.map(r=>[r.id,r])),gb=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cb.size!==batch.candidateCount||gate.rows.length!==batch.gateCount||gb.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[growth53CDir+batch.candidate]||(!Array.isArray(ar)&&(ar.candidateSHA256!==inputs[growth53CDir+batch.candidate]||ar.gateSHA256!==inputs[growth53CDir+batch.gate])))throw Error('Growth53C gate linkage '+batch.batch);
+ for(const g of gate.rows){
+  const c=cb.get(g.id);if(!c||digest(c.payloadProposal)!==c.payloadProposalDigest||g.payloadProposalDigest!==c.payloadProposalDigest||digest([c.prompt,c.payloadProposal,null,null])!==c.prospectivePromptDigest)throw Error('Growth53C author digest '+g.id);
+  if(g.exactCandidate){if(JSON.stringify(g.exactCandidate)!==JSON.stringify(c))throw Error('Growth53C exact first candidate '+g.id);}
+  else if(JSON.stringify(g.payloadProposal)!==JSON.stringify(c.payloadProposal))throw Error('Growth53C candidate payload '+g.id);
+  const old=growth53CHistory.get(g.id);
+  if(old){if(old.decision==='pass'||batch.batch!=='reround'||c.priorHeld.payloadProposalDigest!==old.payloadProposalDigest||JSON.stringify(c.priorHeld.payloadProposal)!==JSON.stringify(old.payloadProposal))throw Error('Growth53C invalid reround '+g.id);}
+  else if(batch.batch==='reround')throw Error('Growth53C missing prior held '+g.id);
+  growth53CHistory.set(g.id,g);
+ }
+ for(const [i,r] of accepted.entries()){
+  const c=cb.get(r.id),g=gb.get(r.id),l=growth53CBy.get(r.id);
+  if(!c||!g||!l||growth53CSeen.has(r.id)||r.scope!=='constructor'||r.topics.length!==(r.adult?2:1)||r.topics.includes('adult')!==r.adult||g.hardFailures.length||l.batch!==batch.batch||l.acceptedIndex!==i||l.proposalDigest!==c.payloadProposalDigest)throw Error('Growth53C exact linkage '+r.id);
+  if(g.exactCandidate){if(JSON.stringify(r)!==JSON.stringify(g.exactCandidate))throw Error('Growth53C exact first accepted '+r.id);}
+  else if(JSON.stringify(g)!==JSON.stringify(r))throw Error('Growth53C exact accepted '+r.id);
+  const s=g.scores10,values=Object.values(s).filter(x=>x!==null),mean=g.mean??g.mean10;
+  if(Object.keys(s).length!==10||values.some(x=>!Number.isFinite(x)||x<8||x>10)||Math.abs(values.reduce((a,b)=>a+b,0)/values.length-mean)>.006||l.score!==mean||mean<8)throw Error('Growth53C invalid score '+r.id);
+  const {quality,...draft}=l.after,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5))),get=(a,b)=>s[a]??s[b];
+  const expected={interest:half((get('mechanicFit','mechanic')+get('replayDesire','replay'))/4),originality:half(s.originality/2),emotionalReaction:half(get('emotionalReaction','reaction')/2),relevance:half((get('categoryFit','category')+s.relevance)/4),naturalness:half(s.naturalness/2)};
+  if(JSON.stringify(draft)!==JSON.stringify(c.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Growth53C runtime payload '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after)||records.has(r.id))throw Error('Growth53C actual runtime mismatch '+r.id);
+  add(row,'pass',mean,[],g.independentReason??g.reason,growth53CDir+batch.gate,gate.rows.indexOf(g));growth53CSeen.add(r.id);
+ }
+}
+if(growth53CSeen.size!==growth53CBy.size||growth53CLedger.afterConstructor-growth53CLedger.beforeConstructor!==growth53CSeen.size||growth53CHistory.size!==30)throw Error('Growth53C exact count');
+for(const [id,g] of growth53CHistory)if(!growth53CSeen.has(id)&&(by.has(id)||growth53CLedger.held[id]!==g.payloadProposalDigest))throw Error('Growth53C held id integrated '+id);
+
+// Exact independently accepted N repairs only; original N audit is archived, not applied as broad weighting.
+const n53Dir='docs/editorial-sources/iterations/v53-n-accepted-only/';
+const n53Ledger=load(n53Dir+'ledger.json'),n53By=new Map(n53Ledger.rows.map(r=>[r.id,r])),n53Seen=new Set();
+for(const [file,hash] of Object.entries(n53Ledger.files)){load(n53Dir+file);if(inputs[n53Dir+file]!==hash)throw Error('N53 source hash '+file);}
+if(n53By.size!==21||n53Ledger.beforeConstructor!==n53Ledger.afterConstructor)throw Error('N53 exact repair scope');
+let n53PriorGate;
+for(const batch of n53Ledger.batches){
+ const raw=load(n53Dir+batch.candidate),gate=load(n53Dir+batch.gate),ar=load(n53Dir+batch.accepted),candidates=Array.isArray(raw)?raw:raw.rows,accepted=ar.rows;
+ if(candidates.length!==batch.candidateCount||accepted.length!==batch.acceptedCount||gate.candidateSHA256!==inputs[n53Dir+batch.candidate]||ar.candidateSHA256!==inputs[n53Dir+batch.candidate]||ar.gateSHA256!==inputs[n53Dir+batch.gate])throw Error('N53 exact batch linkage');
+ if(batch.batch==='reround'&&gate.priorGateSHA256!==n53PriorGate)throw Error('N53 prior gate linkage');
+ for(const [i,r] of accepted.entries()){
+  const l=n53By.get(r.id),g=gate.rows.find(x=>x.id===r.id),c=candidates.find(x=>x.id===r.id);
+  if(!g||!c||g.decision!=='pass'||g.hardFailures.length||Object.values(g.scores10).length!==10||Object.values(g.scores10).filter(x=>x!==null).some(x=>!Number.isFinite(x)||x<8||x>10)||JSON.stringify(g.exactCandidate)!==JSON.stringify(r)||JSON.stringify(c)!==JSON.stringify(r))throw Error('N53 invalid independent outcome');
+  if(r.scope!=='constructor'){const o=n53Ledger.ordinaryRows.find(x=>x.id===r.id);if(l||!o||r.scope!=='ordinary'||r.game!=='lie'||JSON.stringify(o.beforePayload)!==JSON.stringify(r.beforePayload)||JSON.stringify(o.afterPayload)!==JSON.stringify(r.afterPayload)||o.priorDigest!==r.beforePromptDigest||o.runtimeDigest!==r.afterPromptDigest)throw Error('N53 nonconstructor');continue;}
+  const rated=Object.values(g.scores10).filter(x=>x!==null);if(Object.entries(g.scores10).some(([k,x])=>x===null&&k!=='humor')||(rated.length===9&&!(g.scores10.humor===null&&typeof g.reason==='string'&&g.reason.length>40))||!l||n53Seen.has(r.id)||l.batch!==batch.gate||l.acceptedIndex!==i||l.score!==g.mean10||l.score<8||Math.abs(rated.reduce((a,b)=>a+b,0)/rated.length-l.score)>1e-10)throw Error('N53 linkage '+r.id);
+  for(const k of ['id','game','topics','intensity','adult'])if(JSON.stringify(r.beforePayload[k])!==JSON.stringify(r.afterPayload[k]))throw Error('N53 scope changed');
+  if(digest([r.beforePrompt,r.beforePayload,null,null])!==r.beforePromptDigest||digest([r.afterPrompt,r.afterPayload,null,null])!==r.afterPromptDigest||JSON.stringify(l.before)!==JSON.stringify(r.beforePayload)||JSON.stringify(l.after)!==JSON.stringify(r.afterPayload)||l.runtimeDigest!==r.afterPromptDigest||l.priorDigest!==r.beforePromptDigest)throw Error('N53 exact digest');
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after)||records.has(r.id))throw Error('N53 actual runtime or preweighted row');
+  add(row,'pass',l.score,[],g.reason,n53Dir+batch.gate,gate.rows.indexOf(g));n53Seen.add(r.id);
+ }
+ n53PriorGate=inputs[n53Dir+batch.gate];
+}
+if(n53Seen.size!==n53By.size)throw Error('N53 missing exact approved repairs');
+for(const r of n53Ledger.deferred)if(n53Seen.has(r.id))throw Error('N53 deferred row mistakenly weighted');
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

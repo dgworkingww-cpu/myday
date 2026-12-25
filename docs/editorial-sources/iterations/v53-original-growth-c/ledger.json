@@ -1,0 +1,1087 @@
+{
+  "beforeConstructor": 3544,
+  "afterConstructor": 3570,
+  "files": {
+    "candidate-first.json": "5d641754d81b1760d6339bd758f112551aa6466d4f0db0167fdb2817d4d3d066",
+    "independent-gate-first.json": "70ab233df9be5eb4756c49a077ab14f62ec1a89881a646002862735fcb845a58",
+    "accepted-first.json": "ac640e7831a105013fb12dd40e7f95f9e87f3b7d7e200faed0ffe370148ada8e",
+    "author-held-first.json": "4f3487b8d291f6b24bf71cf04b53ff1bcba7251c4a47d75a4f6cfadf2bd90cbc",
+    "candidate-reround.json": "3ef065eb68a0fd128b442c2ca07c8234de7fcd393ba2f335a542f39de99679c5",
+    "independent-gate-reround.json": "7dcf5555fc606c8d1757e15f07f26d2a9e0fdc0334fc0ee6e9cf1788e19ebbeb",
+    "accepted-reround.json": "927399aef2db63b93b9683941f79d31c8d7758004c645f1974bb1c619eea311e",
+    "author-held-reround.json": "6ae711cc28f4f75141fdabe4e2b4d1d0b261d37132769a07413bf7dd157719ae",
+    "pools-before.json": "f8b78ce86419ed8b5b680c8328210a3a6642ddba537d4a651a93d046cc90e868",
+    "previous-priority-proof.json": "22b62af333e9bafdf474b57acfc8491d08f8b5cbce2459f2a69d869e9ea3e2fd"
+  },
+  "batches": [
+    {
+      "batch": "first",
+      "candidate": "candidate-first.json",
+      "gate": "independent-gate-first.json",
+      "accepted": "accepted-first.json",
+      "candidateCount": 30,
+      "gateCount": 30,
+      "acceptedCount": 17
+    },
+    {
+      "batch": "reround",
+      "candidate": "candidate-reround.json",
+      "gate": "independent-gate-reround.json",
+      "accepted": "accepted-reround.json",
+      "candidateCount": 10,
+      "gateCount": 10,
+      "acceptedCount": 9
+    }
+  ],
+  "rows": [
+    {
+      "id": "constructor:v53-growth-c-imposter-greenflags-01",
+      "batch": "first",
+      "acceptedIndex": 0,
+      "score": 9.0,
+      "proposalDigest": "490f3d8e7e76080418b24c674c2f806c15f3d707b0a54ed1ff3d78ed4480f147",
+      "runtimeDigest": "71d7284169bc8975279e16bb25b089a568cf768e654a2cd6e64f772664e7591c",
+      "after": {
+        "id": "v53-growth-c-imposter-greenflags-01",
+        "game": "imposter",
+        "prompt": "Внимание к мелочам",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Помнить день рождения",
+          "Помнить любимое блюдо"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-imposter-greenflags-02",
+      "batch": "first",
+      "acceptedIndex": 1,
+      "score": 9.0,
+      "proposalDigest": "dbd28055c8693978e72a9cc50f1a6649c5450b4dbec4ba40b7d1dbe6c9b336ae",
+      "runtimeDigest": "5713f07b469996fe30ea5ea90d9fc3439ce2db6942203a9302d089e33ca90bbb",
+      "after": {
+        "id": "v53-growth-c-imposter-greenflags-02",
+        "game": "imposter",
+        "prompt": "Забота в дороге",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Проводить до дома",
+          "Встретить у вокзала"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-lie-redflags-02",
+      "batch": "first",
+      "acceptedIndex": 2,
+      "score": 9.0,
+      "proposalDigest": "7149503766ba26dc07e83144dcba10e68b3caf61a789744f8a5e706fa85ac2a0",
+      "runtimeDigest": "1742573738f30e6d0e5c9d79dcfaba11ed5670669ed8daca4d6bf2a73d349eeb",
+      "after": {
+        "id": "v53-growth-c-lie-redflags-02",
+        "game": "lie",
+        "prompt": "Две реальные истории о человеке, который требовал извинений за свой же поступок, и одна выдуманная.",
+        "topics": [
+          "redFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-phone-secrets-02",
+      "batch": "first",
+      "acceptedIndex": 3,
+      "score": 8.8,
+      "proposalDigest": "f3c63b7746f9b844464365d4c0efc5ac996411c88afaa6bd7dc38cbe3996c00c",
+      "runtimeDigest": "cf051707e809deadfea18209eac1554a4b69dbae777e704691ae7fbb70a4ba9a",
+      "after": {
+        "id": "v53-growth-c-phone-secrets-02",
+        "game": "phone",
+        "prompt": "Кот выкапывает секретную коробку из цветочного горшка.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-who-betrayal-01",
+      "batch": "first",
+      "acceptedIndex": 4,
+      "score": 9.0,
+      "proposalDigest": "a44bce9cb7e07559c3cfd70c717924575e747ea0349b12706a03c294a87e3355",
+      "runtimeDigest": "65722e71afa8a61efe2db1a75a33dec8d7feb0940cf14972a90940953c3c3ae9",
+      "after": {
+        "id": "v53-growth-c-who-betrayal-01",
+        "game": "who",
+        "prompt": "Кто из нас первым выдаст тайную командную стратегию ради последней дольки пиццы?",
+        "topics": [
+          "betrayal"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-who-psychology-01",
+      "batch": "first",
+      "acceptedIndex": 5,
+      "score": 9.3,
+      "proposalDigest": "2442dd542a2c9df5aa2434e217312117ef25ff780310c5f7033e210de96559a9",
+      "runtimeDigest": "cff47f07e89b0a5d002b9827eed757095586323cf0203a8031e86562ee836bb9",
+      "after": {
+        "id": "v53-growth-c-who-psychology-01",
+        "game": "who",
+        "prompt": "Кто из нас уверяет, что ему всё равно, а потом помнит каждую мелочь спора годами?",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-lie-nonsense-01",
+      "batch": "first",
+      "acceptedIndex": 6,
+      "score": 9.2,
+      "proposalDigest": "ef5b53cea7cf20462d4895a5b6c8482e4067f06c1fe3009c74b5846591756c04",
+      "runtimeDigest": "3a5379f6336074fbebf585365c464d8b198e9223aae8cee24a1787afd357af9c",
+      "after": {
+        "id": "v53-growth-c-lie-nonsense-01",
+        "game": "lie",
+        "prompt": "Два реальных нелепых названия блюд, которые ты встречал, и одно придуманное.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-alias-opinion-01",
+      "batch": "first",
+      "acceptedIndex": 7,
+      "score": 8.89,
+      "proposalDigest": "25f2f238c2205f968c563d57271c79a1557df015432d305f12ef18d60b8030f0",
+      "runtimeDigest": "dd22aedcb0c581cac351dc938b3bbef6cd874a97c7c4a006b7e591f275d85b73",
+      "after": {
+        "id": "v53-growth-c-alias-opinion-01",
+        "game": "alias",
+        "prompt": "Рецензия",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Отзыв",
+          "Фильм",
+          "Критик"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-identity-opinion-01",
+      "batch": "first",
+      "acceptedIndex": 8,
+      "score": 8.8,
+      "proposalDigest": "c28c236091fc3a420a1527bc960be3b78a0758527c9266683b1ee66f6bab979c",
+      "runtimeDigest": "ec9f8a794f8398dd61c970f81a7e6583fd9c807ef96026d3f1f07594b01ee765",
+      "after": {
+        "id": "v53-growth-c-identity-opinion-01",
+        "game": "identity",
+        "prompt": "Критик уличной еды",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-identity-opinion-02",
+      "batch": "first",
+      "acceptedIndex": 9,
+      "score": 9.11,
+      "proposalDigest": "1484b53756b1e3fc650eace5e09380a8c14f2d11ee2cbe01ca8c648617bea608",
+      "runtimeDigest": "5bf3e0ef298524a195a8fd5f6ee5379e11f8860c12e139a001b8376c6f7a0dec",
+      "after": {
+        "id": "v53-growth-c-identity-opinion-02",
+        "game": "identity",
+        "prompt": "Судья танцевального конкурса",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-imposter-ethics-01",
+      "batch": "first",
+      "acceptedIndex": 10,
+      "score": 9.11,
+      "proposalDigest": "d5f18de97ed89bd42b1054b47440de3dd4f71cf733d9be2621fd5e07acb226bc",
+      "runtimeDigest": "6de8a2a6e3726e2a3601864b10e1a45fd736204ed2811321385ac91f888b76d3",
+      "after": {
+        "id": "v53-growth-c-imposter-ethics-01",
+        "game": "imposter",
+        "prompt": "Поступок с чужой находкой",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "pair": [
+          "Вернуть кошелёк владельцу",
+          "Отнести кошелёк в бюро находок"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-phone-provocations-01",
+      "batch": "first",
+      "acceptedIndex": 11,
+      "score": 9.4,
+      "proposalDigest": "9515c561f79b9cf6746eddf579563948e8a471147cdd5ed39427a3814961b848",
+      "runtimeDigest": "d8566f10d6add039ee9de585ea4cdf1ef802ebb519f2a3adb6f365093b7f600a",
+      "after": {
+        "id": "v53-growth-c-phone-provocations-01",
+        "game": "phone",
+        "prompt": "Кот нажимает все кнопки лифта, пока пёс злится.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-wrong-students-01",
+      "batch": "first",
+      "acceptedIndex": 12,
+      "score": 9.1,
+      "proposalDigest": "2bc4fc870af3198d62dac30c93507d1b606f557e29cb0ec4415f9bdddcfd4b59",
+      "runtimeDigest": "36f18bab493136c6fe0421b7b2a69cfe4bdcc5bb37d44bee3caaf2ce59e7db4a",
+      "after": {
+        "id": "v53-growth-c-wrong-students-01",
+        "game": "wrong",
+        "prompt": "Как называется студенческий документ с оценками за сессию?",
+        "topics": [
+          "students"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "answer": "Зачётка, зачётная книжка",
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-ranking-provocations-01",
+      "batch": "first",
+      "acceptedIndex": 13,
+      "score": 9.1,
+      "proposalDigest": "2f7c2e988260143da8c37f8a8ad87195254736ccee4a5b68b2037c3251245b51",
+      "runtimeDigest": "b3b5c261000fceb4dc6631ecd26abfce14695aec644041291d0ebd6933130769",
+      "after": {
+        "id": "v53-growth-c-ranking-provocations-01",
+        "game": "ranking",
+        "prompt": "Насколько подорвёт тусовку предложение заменить пиццу на гречку без голосования?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-story-opinion-01",
+      "batch": "first",
+      "acceptedIndex": 14,
+      "score": 9.5,
+      "proposalDigest": "3ebb72b41add87ed482819b668bd6d49c18667267b214a31bb2279702179f8d1",
+      "runtimeDigest": "95d926335e45b0017a317d09cc7b3e6473d8356534e2dd7d9695918a03fa22b4",
+      "after": {
+        "id": "v53-growth-c-story-opinion-01",
+        "game": "story",
+        "prompt": "В кафе посетители ставят оценки не еде, а чавканью за соседними столами. Что дальше?",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-auction-nonsense-01",
+      "batch": "first",
+      "acceptedIndex": 15,
+      "score": 9.5,
+      "proposalDigest": "1de84273646988c618214a839807fd4e84e962c040fc13d82896f21f7e55e701",
+      "runtimeDigest": "149cec5263e4dc6e90406dc7a9855284fc4ccdeb9e5d9057c003c76df9e3b095",
+      "after": {
+        "id": "v53-growth-c-auction-nonsense-01",
+        "game": "auction",
+        "prompt": "Названия должностей в офисе, где работают только подушки.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-imposter-parents-01",
+      "batch": "first",
+      "acceptedIndex": 16,
+      "score": 9.11,
+      "proposalDigest": "bb5bd1259636c02964ea35f779956a7faa808cd966488abe5c460e621a3225d3",
+      "runtimeDigest": "6a9fafaeb72b79d2267aa0f063f89d77efd77fb5bb97a1aaebf6c7dbfc27eb5c",
+      "after": {
+        "id": "v53-growth-c-imposter-parents-01",
+        "game": "imposter",
+        "prompt": "Домашняя забота родителей",
+        "topics": [
+          "parents"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "pair": [
+          "Закутать в шарф",
+          "Положить еду с собой"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-phone-secrets-01",
+      "batch": "reround",
+      "acceptedIndex": 0,
+      "score": 8.6,
+      "proposalDigest": "1855de89530873202f6e56842d8ec01a1da9b3006093677da05e2cfd48564c0b",
+      "runtimeDigest": "4ea0ef6aa7ddd4a3a00924cb25478c4fe2df105d761c7b4ceb5cc35dda842d60",
+      "after": {
+        "id": "v53-growth-c-phone-secrets-01",
+        "game": "phone",
+        "prompt": "Медведь читает записку, прячась за газетой.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-lie-nonsense-02",
+      "batch": "reround",
+      "acceptedIndex": 1,
+      "score": 9.4,
+      "proposalDigest": "ee641f6c968e464493b0ab3b3843dbfc93a46c8ff2cbaecdf5954e27f367b541",
+      "runtimeDigest": "d65abd5f75f8f20d4f9b31e2314021c221a5fdeee0461705108c744efa22ed31",
+      "after": {
+        "id": "v53-growth-c-lie-nonsense-02",
+        "game": "lie",
+        "prompt": "Два нелепых предупреждения с упаковок, которые ты видел, и одно придуманное.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-lie-provocations-01",
+      "batch": "reround",
+      "acceptedIndex": 2,
+      "score": 9.4,
+      "proposalDigest": "f51ccc640889d5dd53891801775ca506b0df2cfd9b06b022c4ec32bbc86c2437",
+      "runtimeDigest": "cd5d52de29e9c9fd64d8d6a6603e10f85e01793e2cdb36e56bb3629ceb9d53bb",
+      "after": {
+        "id": "v53-growth-c-lie-provocations-01",
+        "game": "lie",
+        "prompt": "Две фразы, которыми ты реально разжигал спор ради прикола, и одну выдуманную.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-five-love-01",
+      "batch": "reround",
+      "acceptedIndex": 3,
+      "score": 9.4,
+      "proposalDigest": "fd5f1bf34e07426dcb04d8f23db45d0fd6a40ffa8a63bbd8857802b4e49ecdd0",
+      "runtimeDigest": "f4b095e531abd6a57024aaa85b6f133e3a2db4658bb29f23e4c706c5c0a52510",
+      "after": {
+        "id": "v53-growth-c-five-love-01",
+        "game": "five",
+        "prompt": "Три ласковых прозвища для любимого человека, который вечно мёрзнет.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-alias-opinion-02",
+      "batch": "reround",
+      "acceptedIndex": 4,
+      "score": 9.11,
+      "proposalDigest": "0bafb84fe125ee1833130c6ffe6fd7e842e2bf9c8d4fb7ef335a5f5abd828954",
+      "runtimeDigest": "bb92705cb6317fb0ca6c5b3fe7b55aceafe16b4681d8643e43a747e864ecd915",
+      "after": {
+        "id": "v53-growth-c-alias-opinion-02",
+        "game": "alias",
+        "prompt": "Хейтер",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Ненависть",
+          "Критика",
+          "Комментарии"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-identity-provocations-01",
+      "batch": "reround",
+      "acceptedIndex": 5,
+      "score": 9.4,
+      "proposalDigest": "2c332f063ad29ac0bb5e96f0b4dd3eee9101e41479cf7a8ece51f1630636177f",
+      "runtimeDigest": "207cf687533ac5498838a2c8819847ede8329e2770990919d3ed2edb2e03a647",
+      "after": {
+        "id": "v53-growth-c-identity-provocations-01",
+        "game": "identity",
+        "prompt": "Тролль в комментариях",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-auction-ethics-01",
+      "batch": "reround",
+      "acceptedIndex": 6,
+      "score": 9.4,
+      "proposalDigest": "c4993087ead12775c626c2b49e5b6ea4210cab93fde9668a830959eae2100060",
+      "runtimeDigest": "4a2e1571e44cc17ab9b4a796bc42867e0075c2b1c3a643f0e6b80b00e6f4d2e1",
+      "after": {
+        "id": "v53-growth-c-auction-ethics-01",
+        "game": "auction",
+        "prompt": "Отмазки выдуманного героя, который выдал чужую работу за свою.",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-court-opinion-01",
+      "batch": "reround",
+      "acceptedIndex": 7,
+      "score": 9.4,
+      "proposalDigest": "522a6b5fd62e81808acf9876cd1ce149d5d909095afe936b2266a5e6497e01aa",
+      "runtimeDigest": "48e4f3ec00365660dcbdf17a2c2c6f72b8151b3ec6ba9391780862928bec1f34",
+      "after": {
+        "id": "v53-growth-c-court-opinion-01",
+        "game": "court",
+        "prompt": "Подсудимый отбирал у гостей по печенью за каждое «невкусно».",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "constructor:v53-growth-c-ranking-provocations-02",
+      "batch": "reround",
+      "acceptedIndex": 8,
+      "score": 9.4,
+      "proposalDigest": "95549b7353928b90f81026d2024233c4f4d11f05b5c04869e7e4e0210717fda3",
+      "runtimeDigest": "34d0c3cc7526083fd2f97707d9b09e7457998e2d26ca53ab4aa2fb3b070a015b",
+      "after": {
+        "id": "v53-growth-c-ranking-provocations-02",
+        "game": "ranking",
+        "prompt": "Насколько взбесит друг, который специально ставит любимую песню на паузу перед припевом?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "poolBefore": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "poolBeforeExactIntensity": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "held": {
+    "constructor:v53-growth-c-lie-redflags-01": "d1584e3d311514a37b26f46ce973fbf25ea14c4ee088c063549ba6e98cccd6b3",
+    "constructor:v53-growth-c-never-darkhumor-01": "b447bb4e10fe675224637a80b7d2c813a39678a16ca5df78fb284519d34978e9",
+    "constructor:v53-growth-c-lie-provocations-02": "a231d659a0829b41ffc13936e5c2cdd8e090026f94efe5c39303e60854757eaa",
+    "constructor:v53-growth-c-spy-opinion-01": "abd58c61a891db5dd6d80cad5302bcdd1614c57e3f8ea7e371594ee9cb888e89"
+  },
+  "qualityMapping": "Exact independent protocol10 scores mapped to legacy five axes half-up, no self-rating.",
+  "scope": "ONLY 26 independently approved original Growth C cards; no existing card change; all 4 independent-held and 5 original author-held candidates excluded."
+}

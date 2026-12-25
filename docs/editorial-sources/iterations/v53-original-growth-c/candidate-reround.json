@@ -1,0 +1,888 @@
+[
+  {
+    "inventoryId": "constructor:v53-growth-c-phone-secrets-01",
+    "id": "constructor:v53-growth-c-phone-secrets-01",
+    "scope": "constructor",
+    "game": "phone",
+    "topics": [
+      "secrets"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "sampleIndex": 4,
+    "prompt": "Медведь читает записку, прячась за газетой.",
+    "payloadProposal": {
+      "id": "v53-growth-c-phone-secrets-01",
+      "game": "phone",
+      "prompt": "Медведь читает записку, прячась за газетой.",
+      "topics": [
+        "secrets"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "1855de89530873202f6e56842d8ec01a1da9b3006093677da05e2cfd48564c0b",
+    "prospectivePromptDigest": "33b8b05c2daeb73e12d441b4882b7e4430b74fa788f0c4ea6ed2031b6a54646e",
+    "reason": "Both note and newspaper visible, no invisible map or buried object; visual concealment is actual drawing mechanism.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.43037974683544306,
+        "constructor:b10-ph-037",
+        "Дед Мороз прячет секс-игрушку за ёлкой."
+      ],
+      [
+        0.43037974683544306,
+        "constructor:b10-ph-037",
+        "Дед Мороз прячет секс-игрушку за ёлкой."
+      ],
+      [
+        0.4,
+        "constructor:b11-ph-020",
+        "Голубь получает кубок за опоздание."
+      ],
+      [
+        0.39436619718309857,
+        "constructor:b11-ph-010",
+        "Сосед сверлит сыр перфоратором."
+      ],
+      [
+        0.38961038961038963,
+        "constructor:b11-ph-027",
+        "Стриптизёр зацепился трусами за шест."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-phone-secrets-01",
+        "game": "phone",
+        "prompt": "Крот прячет карту сокровищ под ковриком.",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "7fae093728ea8a232dbd36f97dc52d0a1296670ebbc6f12fa92f21c9ee01039c",
+      "prospectivePromptDigest": "94241a0d690a56c77b85b48895d6f65abf4e0fd63d9a50cb84109acca5ba3ea8",
+      "independentReason": "Карта под ковриком либо невидима, либо выглядит как лежащая сверху: невозможно передать одновременно конкретное действие и предмет без дополнительной условности. Уже есть сейф/дневник и другие тайники; слабый рисовальный ход, несмотря на крота."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-lie-nonsense-02",
+    "id": "constructor:v53-growth-c-lie-nonsense-02",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "nonsense"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "sampleIndex": 10,
+    "prompt": "Два нелепых предупреждения с упаковок, которые ты видел, и одно придуманное.",
+    "payloadProposal": {
+      "id": "v53-growth-c-lie-nonsense-02",
+      "game": "lie",
+      "prompt": "Два нелепых предупреждения с упаковок, которые ты видел, и одно придуманное.",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "ee641f6c968e464493b0ab3b3843dbfc93a46c8ff2cbaecdf5954e27f367b541",
+    "prospectivePromptDigest": "c79d43068bff09fa28568bd770bf35dc233ffced6ba724595a289b161f157841",
+    "reason": "Two genuine read warning labels plus one invented; distinct from purchase returns and product names.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.7162162162162162,
+        "constructor:b09-li-002",
+        "Два смешных объявления с работы, которые ты реально видел, и одно придуманное."
+      ],
+      [
+        0.684931506849315,
+        "constructor:v53-growth-c-lie-nonsense-01",
+        "Два реальных нелепых названия блюд, которые ты встречал, и одно придуманное."
+      ],
+      [
+        0.684931506849315,
+        "constructor:v53-growth-c-lie-nonsense-01",
+        "Два реальных нелепых названия блюд, которые ты встречал, и одно придуманное."
+      ],
+      [
+        0.6714285714285714,
+        "constructor:b18-li-006",
+        "Два нелепых заголовка постов, которые ты встречал, и один придуманный."
+      ],
+      [
+        0.6614173228346457,
+        "ordinary:lie:party:a38cc96d6cb13431cd99",
+        "Два совпадения, от которых ты обалдел, и одно выдуманное."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-lie-nonsense-02",
+        "game": "lie",
+        "prompt": "Две реальные нелепые причины возврата товара, которые ты слышал или читал, и одну выдуманную.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "b28f75f64984f65ddd2522ce7e1f2c09f86c33e209ca1b5b51b6a1a33cf5f651",
+      "prospectivePromptDigest": "288bc74099ccf9b70340290b1b354e268e035d0937d4204f68d7372f95aff93a",
+      "independentReason": "b09-li-006 уже предлагает две реальные истории возврата покупок и одну выдуманную. Причина возврата является основной частью той истории, поэтому практически одни и те же ответы; «нелепые причины» мало меняет игровую задачу. Можно заменить сюжетом вне возврата товаров."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-lie-provocations-01",
+    "id": "constructor:v53-growth-c-lie-provocations-01",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "sampleIndex": 11,
+    "prompt": "Две фразы, которыми ты реально разжигал спор ради прикола, и одну выдуманную.",
+    "payloadProposal": {
+      "id": "v53-growth-c-lie-provocations-01",
+      "game": "lie",
+      "prompt": "Две фразы, которыми ты реально разжигал спор ради прикола, и одну выдуманную.",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "f51ccc640889d5dd53891801775ca506b0df2cfd9b06b022c4ec32bbc86c2437",
+    "prospectivePromptDigest": "05ed4377070a05ed21376bbe8974ec9f55f4784e7b9e520deb61962410bed3a0",
+    "reason": "Explicit deliberate harmless verbal provocation, two actual statements and one invented; not mere disagreements.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.6708860759493671,
+        "constructor:b02-li-001",
+        "Две фразы, которые ты реально ляпнул при встрече с бывшими на людях, и одну выдуманную."
+      ],
+      [
+        0.6405228758169934,
+        "constructor:v42-b-lie-exes-01",
+        "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный."
+      ],
+      [
+        0.6405228758169934,
+        "constructor:v42-b-lie-exes-01",
+        "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный."
+      ],
+      [
+        0.6405228758169934,
+        "constructor:v42-b-lie-exes-01",
+        "Два подарка от бывших, которые ты реально оставил или выбросил, и один выдуманный."
+      ],
+      [
+        0.6296296296296297,
+        "constructor:t15-lie-002",
+        "Две рабочие задачи, про которые ты реально сказал «всё понял», хотя не понял, и одну придумай."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-lie-provocations-01",
+        "game": "lie",
+        "prompt": "Два случая, когда ты реально спорил из-за еды, и один выдуманный.",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "12e65d7b4b0e87608e348e920a135ca8d0f4b081d3be855a4ac153c279341d1d",
+      "prospectivePromptDigest": "844a0f4aa3864513435a06a6806d58f7fa1cc10af169257cbe6968d800815f73",
+      "independentReason": "Спор из-за еды может быть обычным обсуждением вкусов, без провокации, и уже есть broad Lie про два реальных спора и один фейк. Нет смешного условия или конкретного поступка-провокации; просто сужение темы до еды."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-five-love-01",
+    "id": "constructor:v53-growth-c-five-love-01",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "love"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "sampleIndex": 13,
+    "prompt": "Три ласковых прозвища для любимого человека, который вечно мёрзнет.",
+    "payloadProposal": {
+      "id": "v53-growth-c-five-love-01",
+      "game": "five",
+      "prompt": "Три ласковых прозвища для любимого человека, который вечно мёрзнет.",
+      "topics": [
+        "love"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "fd5f1bf34e07426dcb04d8f23db45d0fd6a40ffa8a63bbd8857802b4e49ecdd0",
+    "prospectivePromptDigest": "384df5e1e9f3575f0c2620465eb0a7d6ceeda6e09d00387c9c13ca9b9c882ea1",
+    "reason": "Concrete affectionate nicknames, bounded winter habit, multiple instantaneous examples; distinct from romantic dinner.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5607476635514018,
+        "constructor:b17-fi-011",
+        "Три прозвища другу, который всё время лежит."
+      ],
+      [
+        0.5132743362831859,
+        "constructor:v50-growth-a-five-reputation-02",
+        "Три прозвища, после которых захочется сменить ник."
+      ],
+      [
+        0.5132743362831859,
+        "constructor:v50-growth-a-five-reputation-02",
+        "Три прозвища, после которых захочется сменить ник."
+      ],
+      [
+        0.5132743362831859,
+        "constructor:v50-growth-a-five-reputation-02",
+        "Три прозвища, после которых захочется сменить ник."
+      ],
+      [
+        0.5081967213114754,
+        "constructor:b17-fi-012",
+        "Три вещи, которыми можно приятно удивить любимого человека."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-five-love-01",
+        "game": "five",
+        "prompt": "Три неожиданных места для романтического ужина дома.",
+        "topics": [
+          "love"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "0231248072480fd06400c3517db829a5bf5c0a2d8cb53bfd11e79dd830814ca9",
+      "prospectivePromptDigest": "cf40d6233eaffa0c08c7cc52a38ab6aa5a11c2cc0f413b21fd53f8e0c8341f19",
+      "independentReason": "b19-fi-031 уже «Назови три ночных места, где романтический ужин выглядел бы смешно»; дома частично тот же набор ответов кухня, балкон, туалет, шкаф. Перенос в квартиру и снятие ночного времени слишком малое смысловое различие. Не подгонять ради безопасной Love категории."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-alias-opinion-02",
+    "id": "constructor:v53-growth-c-alias-opinion-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "opinion"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "sampleIndex": 15,
+    "prompt": "Хейтер",
+    "payloadProposal": {
+      "id": "v53-growth-c-alias-opinion-02",
+      "game": "alias",
+      "prompt": "Хейтер",
+      "topics": [
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "Ненависть",
+        "Критика",
+        "Комментарии"
+      ]
+    },
+    "payloadProposalDigest": "0bafb84fe125ee1833130c6ffe6fd7e842e2bf9c8d4fb7ef335a5f5abd828954",
+    "prospectivePromptDigest": "d4556ccf528fcf09925044602525f2a4f78f54bc2488d68bde1c0a185ea1f3af",
+    "reason": "Common negative-opinion internet role, distinct from merely reviewer, practical clues via comments and disliked content; no trend claim.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5454545454545454,
+        "ordinary:alias:party:ba55fca81ff19680b13a",
+        "Плеер"
+      ],
+      [
+        0.5,
+        "ordinary:alias:smart:1b906a7c99cde6f85ae7",
+        "Метеорадар"
+      ],
+      [
+        0.5,
+        "ordinary:alias:party:e774b4091426dc6173e1",
+        "Хостел"
+      ],
+      [
+        0.5,
+        "ordinary:alias:party:878ed36c9b4147b2f7d9",
+        "Райдер"
+      ],
+      [
+        0.5,
+        "ordinary:alias:party:83342cec689cc9f4a6b9",
+        "Скутер"
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-alias-opinion-02",
+        "game": "alias",
+        "prompt": "Антипремия",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "Награда",
+          "Худший",
+          "Приз"
+        ]
+      },
+      "payloadProposalDigest": "0790214ebf95a781e1083b4e1f43e8a6bc29c58f48ff3d1f9181088024b1533d",
+      "prospectivePromptDigest": "752b5492a7ca1a84bf3cea3cb6e67f2d2d4dc01bf024f3d1de697dc67261e7f0",
+      "independentReason": "Антипремия редкое абстрактное слово, с запретом награда/худший/приз объяснение склоняет к названию Золотая малина, а не точному общему слову. Для шумной компании слишком словарный target, нет очевидного разграничения допустимых ответов. Не шутка по замыслу."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-spy-opinion-01",
+    "id": "constructor:v53-growth-c-spy-opinion-01",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "opinion"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "sampleIndex": 16,
+    "prompt": "Конкурс рисунков мелом",
+    "payloadProposal": {
+      "id": "v53-growth-c-spy-opinion-01",
+      "game": "spy",
+      "prompt": "Конкурс рисунков мелом",
+      "topics": [
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "roles": [
+        "Художник",
+        "Член жюри",
+        "Ведущий",
+        "Зритель",
+        "Фотограф",
+        "Организатор"
+      ]
+    },
+    "payloadProposalDigest": "abd58c61a891db5dd6d80cad5302bcdd1614c57e3f8ea7e371594ee9cb888e89",
+    "prospectivePromptDigest": "7b88a62938b279686f49fcd5ae87844e69c7d121981215dc0c36aef854a8e89d",
+    "reason": "Street art contest with actual jury/opinion context; visibly distinct from cinemas and cake tastings.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5333333333333333,
+        "constructor:b10-sp-013",
+        "Конкурс стендап-комиков"
+      ],
+      [
+        0.4473684210526316,
+        "constructor:b10-sp-031",
+        "Конкурс эротических костюмов после новогодних курантов"
+      ],
+      [
+        0.4473684210526316,
+        "constructor:b10-sp-031",
+        "Конкурс эротических костюмов после новогодних курантов"
+      ],
+      [
+        0.43636363636363634,
+        "constructor:b16-sp-008",
+        "Комната кулинарного мастер-класса"
+      ],
+      [
+        0.43137254901960786,
+        "ordinary:spy:party:8762de891152d0af733f",
+        "Кофейня с настольным футболом"
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-spy-opinion-01",
+        "game": "spy",
+        "prompt": "Кинопоказ с обсуждением",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "roles": [
+          "Киномеханик",
+          "Зритель",
+          "Модератор",
+          "Кинокритик",
+          "Режиссёр",
+          "Билетёр"
+        ]
+      },
+      "payloadProposalDigest": "4c0bb552c1d624f24d849b120548a8f5148d146f2a13a32c18d03910324f3827",
+      "prospectivePromptDigest": "7487ba7f3ba9ac8452b1714e971cf64efaedd1cbd2278337962d88fd8d1ce5a6",
+      "independentReason": "Уже есть два кинотеатра (party4dd… и holiday962…) и автокинотеатр; три общие роли зритель, киномеханик, билетёр. Модератор/критик/режиссёр добавляют дискуссию, но большинство естественных вопросов «где экран, покупаю билет, сижу в зале» повторит текущий кинотеатр. Для нового Spy места лучше самостоятельная конкретная локация оценки, не вариант одного киносеанса. Не обязано быть комическим."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-identity-provocations-01",
+    "id": "constructor:v53-growth-c-identity-provocations-01",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "sampleIndex": 19,
+    "prompt": "Тролль в комментариях",
+    "payloadProposal": {
+      "id": "v53-growth-c-identity-provocations-01",
+      "game": "identity",
+      "prompt": "Тролль в комментариях",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "2c332f063ad29ac0bb5e96f0b4dd3eee9101e41479cf7a8ece51f1630636177f",
+    "prospectivePromptDigest": "1fe03739cfe84d8c92e2badeb138083fdad80ad9c9170947a04b4198e56a76e6",
+    "reason": "Recognizable distinct deliberate online provoker, explainable via internet and arguments; not generic advertiser.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5263157894736842,
+        "ordinary:identity:memes:504c1739513aeab4334c",
+        "Комментатор катки"
+      ],
+      [
+        0.5238095238095238,
+        "constructor:b16-id-017",
+        "Астроном в планетарии"
+      ],
+      [
+        0.46153846153846156,
+        "ordinary:identity:smart:8a2045706e5e5c31228d",
+        "Бортовой компьютер"
+      ],
+      [
+        0.45454545454545453,
+        "constructor:v43-b-identity-parties-02",
+        "Фейсконтрольщик в клубе"
+      ],
+      [
+        0.45,
+        "constructor:b11-id-001",
+        "Смотритель карусели"
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-identity-provocations-01",
+        "game": "identity",
+        "prompt": "Зазывала на улице",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "bc87f256f1339f3e5e20d0bd235efeb6b28534f522ceee19aa6aaebd80b0af87",
+      "prospectivePromptDigest": "9a7f510864ad6aba6024cb90c31d8e1fc0947482fccbe0f4db27b4ca765a8eb5",
+      "independentReason": "Зазывала привлекает внимание к магазину или мероприятию, но не обязательно провоцирует/конфликтует; в Identity это обычная профессия/роль, выбранная тема «Провокации» не проявляется. Слишком широкое понятие и близкие ответы промоутер/рекламщик."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-auction-ethics-01",
+    "id": "constructor:v53-growth-c-auction-ethics-01",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "ethics"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "sampleIndex": 23,
+    "prompt": "Отмазки выдуманного героя, который выдал чужую работу за свою.",
+    "payloadProposal": {
+      "id": "v53-growth-c-auction-ethics-01",
+      "game": "auction",
+      "prompt": "Отмазки выдуманного героя, который выдал чужую работу за свою.",
+      "topics": [
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "c4993087ead12775c626c2b49e5b6ea4210cab93fde9668a830959eae2100060",
+    "prospectivePromptDigest": "ccc0c41ab8dfd3945559bd11f6d63f0bf521b2c2a072dc656c245a886da603a9",
+    "reason": "Specific fictional ethical misconduct, rapid countable excuses, no advice to commit real wrongdoing.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5396825396825397,
+        "constructor:b10-au-031",
+        "Отмазки Деда Мороза, который после курантов забыл трусы у любовника."
+      ],
+      [
+        0.5396825396825397,
+        "constructor:b10-au-031",
+        "Отмазки Деда Мороза, который после курантов забыл трусы у любовника."
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:auction:party:9d0c21a7105f654b000f",
+        "Отмазки, почему не отвечал на сообщение"
+      ],
+      [
+        0.4065040650406504,
+        "ordinary:auction:party:ed7de9a9c4de632a8c58",
+        "Вещи в карманах, по которым можно восстановить вчерашнюю тусовку."
+      ],
+      [
+        0.39705882352941174,
+        "constructor:b16-au-002",
+        "Назови максимальное число способов выдать стул за гениальный офисный стартап."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-auction-ethics-01",
+        "game": "auction",
+        "prompt": "Аргументы за то, чтобы вернуть другу последний кусок пиццы, который ты обещал оставить.",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "cddc051519ce4bfecc29d4033896094862c871bad2ef1cb01983e55f7ac6e3b1",
+      "prospectivePromptDigest": "e12d8376541e3da00346bb2553bd6d4b7931b07728cbc4e37b9b9e5c52f72f8a",
+      "independentReason": "Вернуть кусок пиццы, который обещал оставить, звучит как будто уже забрал его с чужой тарелки; непонятно точное действие. Список моральных аргументов быстро сводится к «обещал», «он голодный», «по совести» — слабая реиграбельность и мало разных считаемых ответов. Не годится как бодрый аукцион."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-court-opinion-01",
+    "id": "constructor:v53-growth-c-court-opinion-01",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "opinion"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "sampleIndex": 24,
+    "prompt": "Подсудимый отбирал у гостей по печенью за каждое «невкусно».",
+    "payloadProposal": {
+      "id": "v53-growth-c-court-opinion-01",
+      "game": "court",
+      "prompt": "Подсудимый отбирал у гостей по печенью за каждое «невкусно».",
+      "topics": [
+        "opinion"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "522a6b5fd62e81808acf9876cd1ce149d5d909095afe936b2266a5e6497e01aa",
+    "prospectivePromptDigest": "68c19565d7c07b04f936b43c8d88459f70ec814ee080162f26ec47852e27a77e",
+    "reason": "One absurd clear sanction for a negative taste opinion, both sides can argue.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5904761904761905,
+        "constructor:b16-co-027",
+        "Подсудимый требует деньги за каждое чужое «скучаю»."
+      ],
+      [
+        0.5470085470085471,
+        "constructor:b16-co-033",
+        "Подсудимый обещал пошлый стендап, а устроил лекцию о кактусах."
+      ],
+      [
+        0.5242718446601942,
+        "constructor:v37-refill-court-05",
+        "Подсудимый требует премию за покупку аэрогриля."
+      ],
+      [
+        0.5242718446601942,
+        "constructor:v37-refill-court-05",
+        "Подсудимый требует премию за покупку аэрогриля."
+      ],
+      [
+        0.5242718446601942,
+        "constructor:v37-refill-court-05",
+        "Подсудимый требует премию за покупку аэрогриля."
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-court-opinion-01",
+        "game": "court",
+        "prompt": "Подсудимый объявил чай без сахара единственно правильным и создал для остальных отдельное меню.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false
+      },
+      "payloadProposalDigest": "948ddf46f493cb465523288968b3827910835ba0326277b26ddcae5aabca5d0b",
+      "prospectivePromptDigest": "4a8ccee0b52fc88c9ec4605c5fb7c28b617af92d3c74e3910e06b38565cf671c",
+      "independentReason": "Сначала чай без сахара объявляется правильным, потом появляется отдельное меню для остальных, но это не обязательно нарушение/смешное обвинение: зачем меню и что им запретили? Двойная деталь смазывает конфликт, лучше одна ясная абсурдная санкция за сахар. Не принимать без доработки."
+    }
+  },
+  {
+    "inventoryId": "constructor:v53-growth-c-ranking-provocations-02",
+    "id": "constructor:v53-growth-c-ranking-provocations-02",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt, no third-party materials or trend claims; Wrong uses familiar terms, not current events"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "sampleIndex": 26,
+    "prompt": "Насколько взбесит друг, который специально ставит любимую песню на паузу перед припевом?",
+    "payloadProposal": {
+      "id": "v53-growth-c-ranking-provocations-02",
+      "game": "ranking",
+      "prompt": "Насколько взбесит друг, который специально ставит любимую песню на паузу перед припевом?",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "95549b7353928b90f81026d2024233c4f4d11f05b5c04869e7e4e0210717fda3",
+    "prospectivePromptDigest": "9135a32b5c5743d4ab3ad35cc5c15ee68d77fe38c0891d0d4a76c603905ff767",
+    "reason": "Concrete intentional teasing, clear rating scale and recognizable comic timing; no music material.",
+    "author": "v53-growth-c-reround-author-only",
+    "nearestSameGame": [
+      [
+        0.5466666666666666,
+        "ordinary:ranking:party:7ce20e553861ed6d26a8",
+        "Насколько бесит друг, который сам выбрал фильм и заснул до титров?"
+      ],
+      [
+        0.5255474452554745,
+        "ordinary:ranking:party:a8d6386b8d463e8d2574",
+        "Насколько бесит друг, который будит звонком в 8 утра?"
+      ],
+      [
+        0.5174825174825175,
+        "constructor:b19-ra-030",
+        "Насколько бесит собеседник, который перебивает на свидании?"
+      ],
+      [
+        0.49710982658959535,
+        "ordinary:ranking:memes:d19823becfac4ac31b9a",
+        "Насколько бесит друг, который садится в чужое такси и сразу ведёт себя как хозяин машины?"
+      ],
+      [
+        0.4852941176470588,
+        "ordinary:ranking:smart:3e09e4082a6e1bc0fe2c",
+        "Насколько бесит забытый пароль от старого аккаунта?"
+      ]
+    ],
+    "priorHeld": {
+      "payloadProposal": {
+        "id": "v53-growth-c-ranking-provocations-02",
+        "game": "ranking",
+        "prompt": "Насколько бесит друг, который голосует против музыки, но не предлагает ничего взамен?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false
+      },
+      "payloadProposalDigest": "0769bcd57a0fe738f20fda144b64dbe45c5670c027aff1eba16bcb8904f25997",
+      "prospectivePromptDigest": "8825370f369723a7f850e799b5c1de2ce671db51ccd106bf3ea3323fc9def51b",
+      "independentReason": "Обычная раздражающая манера критиковать без альтернативы. Голосовать «против музыки» может значить совсем без музыки либо против конкретного трека; нет смешной детали или намеренного подкола. Ясна шкала, но реакция слабая и близка обычным жалобам на выбор музыки."
+    }
+  }
+]

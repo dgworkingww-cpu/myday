@@ -152,6 +152,10 @@ const tusnyaRelated = file => tusnyaRuntime(file)
       "frontend-next/scripts/v51-growth-b-target-pools.mjs",
       "frontend-next/scripts/v51-m-accepted-pool-compare.mjs",
       "frontend-next/scripts/v52-combined-pool-compare.mjs"].includes(file)
+  || ["frontend-next/scripts/v53-growth-c-pool-compare.mjs",
+      "frontend-next/scripts/v53-growth-c-target-pools.mjs",
+      "frontend-next/scripts/v53-n-accepted-pool-compare.mjs",
+      "frontend-next/scripts/v54-content-pool-compare.mjs"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",
