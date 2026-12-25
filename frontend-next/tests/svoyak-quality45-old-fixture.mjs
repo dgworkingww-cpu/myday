@@ -1,0 +1,6 @@
+import {arenaDeck} from '../../supabase/functions/myday-svoyak/arena.ts';import{parseArenaRules}from '../../supabase/functions/myday-svoyak/rules.ts';import{localDeck}from '../src/games/local-youth.ts';import{newGame}from '../src/games/svoyak.ts';import{createHash}from'node:crypto';
+const h=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');const contexts=['party','memes','smart','adult','holiday','mix'],pack={party:'mix',memes:'stream',smart:'classic',adult:'dark',holiday:'mix',mix:'mix'},mood={party:'party',memes:'stream',smart:'smart',adult:'hot',holiday:'holiday',mix:'mix'};
+let result={server:[],local:[]};
+for(const catalog of [14,...Array.from({length:21},(_,i)=>24+i)])for(const context of contexts)for(const seed of [0,1,123,45678]){const rules={...parseArenaRules({size:3,pack:pack[context],context24:context},180),catalog,variety:true};result.server.push({catalog,context,seed,hash:h([0,1,2].map(n=>arenaDeck(seed,n,rules)))});}
+for(const edition of ['party-inline-2026',...Array.from({length:21},(_,i)=>'party-inline-v'+(12+i))])for(const context of contexts)for(const seed of [0,1,123,45678]){const g=newGame('solo',['Тест'],true,seed,30,edition,mood[context]);result.local.push({edition,context,seed,hash:h(localDeck(g))});}
+console.log(JSON.stringify(result));

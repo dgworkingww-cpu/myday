@@ -1,0 +1,856 @@
+{
+  "protocol": 2,
+  "ok": true,
+  "summary": {
+    "inventory": 6031,
+    "reviewed": 105,
+    "accepted": 78,
+    "revise": 27,
+    "retire": 0,
+    "unreviewedV2": 5926,
+    "required": 0
+  },
+  "issues": [],
+  "results": [
+    {
+      "id": "ordinary:alias:holiday:08f54b4d0b0c2af78369",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:alias:smart:3b9e9079fbea6a6006c6",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-al-016",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-al-014",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-al-025",
+      "pass": false,
+      "mean": 8.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:auction:holiday:c07adbd3ec6f9952c2ab",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:auction:smart:ece479d7127a091f1081",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b10-au-008",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b16-au-015",
+      "pass": false,
+      "mean": 7.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b11-au-034",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v21-capy:party",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v26-camera:spicy",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v21-dogball:party",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v26-christmasdiy:holiday",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "caption:caption-photo-v26-lemur:spicy",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:charades:holiday:1d66400ce5cbebf75d17",
+      "pass": false,
+      "mean": 7.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:charades:smart:2685224771e96258ecd2",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b02-ch-008",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b04-ch-019",
+      "pass": false,
+      "mean": 7.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:charades:spicy:b6f2b7e425f53b6fa19e",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:court:holiday:e3ccd20edef68dbe7223",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:court:smart:f125164a58aec1562245",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-co-012",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-co-029",
+      "pass": false,
+      "mean": 6.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:court:spicy:27f0a388adb69f82d0d1",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:dare:holiday:3232308018b84bbbb4ba",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:dare:smart:9a2adc1f74ff1c56730d",
+      "pass": false,
+      "mean": 6.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b04-da-027",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:t15-dare-004",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-da-024",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:five:holiday:6c2866a5d5f8ccf59b0a",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:five:smart:7d6f7bd6b39687765079",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b17-fi-009",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-fi-015",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-fi-014",
+      "pass": false,
+      "mean": 6.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:flag:holiday:17935becffe744f022e9",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:flag:smart:33250cbf696d64126218",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-fl-029",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-fl-016",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b15-fl-037",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:identity:holiday:db9ad58ce6b6d295bd28",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:identity:smart:dbeeab3c69048ad6345c",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-id-033",
+      "pass": false,
+      "mean": 6.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b16-id-012",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-id-031",
+      "pass": false,
+      "mean": 6.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:imposter:holiday:e3c13272a47e571751fd",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:imposter:smart:111afbe426a3cc2149cc",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b02-im-003",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b16-im-003",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-im-015",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:lie:holiday:40741371580fe23629de",
+      "pass": false,
+      "mean": 6.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:lie:smart:3ccd8895bf8961cb8bc4",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b09-li-036",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b06-li-013",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:lie:spicy:82fbc92b3e9b1cd54969",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:never:holiday:092f6968b7f15cbbbcc9",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:never:smart:571baec56e5a437ad8e0",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b07-ne-011",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-ne-004",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b04-ne-024",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:phone:holiday:0e7769888ddeff431a1a",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:phone:smart:1a3cd14aba1b16704c47",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-ph-029",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b10-ph-030",
+      "pass": false,
+      "mean": 8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:phone:spicy:67ee82674e066685dd64",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:ranking:holiday:c861545804aa7fb8f72a",
+      "pass": true,
+      "mean": 8.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:ranking:smart:bff9f0d56b1f76f75c45",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-ra-018",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b18-ra-013",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-ra-040",
+      "pass": false,
+      "mean": 6.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:spy:holiday:d72c35d85e51ce6bb79a",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:spy:smart:1c8adca57cdb790ef9ce",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-sp-010",
+      "pass": false,
+      "mean": 7.3,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b10-sp-029",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b10-sp-036",
+      "pass": false,
+      "mean": 6.4,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "ordinary:story:holiday:9f4fb3525955fb73079e",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:story:smart:09da1844701435bbaca2",
+      "pass": true,
+      "mean": 9.2,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-st-007",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-st-003",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b16-st-027",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "svoyak:44:Каникулы 2026: что вы искали?:1:d1090f704382cd26bcbc",
+      "pass": false,
+      "mean": 6.222222222222222,
+      "applicable": 9,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:44:Рилсы без пафоса: ноябрь и декабрь:2:e220bd783fc2a44c4318",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "svoyak:44:Новогодний стол: мы переборщили:3:0ecf5f375161ecb86deb",
+      "pass": false,
+      "mean": 7.222222222222222,
+      "applicable": 9,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:44:Каникулы 2026: что вы искали?:4:a860847901effe8e1beb",
+      "pass": false,
+      "mean": 6,
+      "applicable": 9,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "svoyak:44:Гиннесс, вы серьёзно?:5:2a3c3cd38224f3d01170",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:sync:holiday:638cde64e2bf8a8b888e",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:sync:smart:efde631bfbda7f049809",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-sy-031",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b03-sy-017",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b05-sy-040",
+      "pass": true,
+      "mean": 9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:truth:holiday:176d489a1a0cf21c90c4",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:truth:smart:2992016f4ca8b0f642de",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-tr-036",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b15-tr-004",
+      "pass": true,
+      "mean": 8.5,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b04-tr-023",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:who:holiday:ad99d5005fc98fa3d4e8",
+      "pass": true,
+      "mean": 9.1,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:who:smart:e051ad7053ad359ee080",
+      "pass": false,
+      "mean": 7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b17-wh-035",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b07-wh-029",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b19-wh-043",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:wrong:holiday:026f4ef9be85c5343f9b",
+      "pass": true,
+      "mean": 8.7,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "ordinary:wrong:smart:36be4040edc025db0058",
+      "pass": true,
+      "mean": 8.8,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b10-wr-016",
+      "pass": true,
+      "mean": 8.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "pass"
+    },
+    {
+      "id": "constructor:b11-wr-016",
+      "pass": false,
+      "mean": 6.9,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    },
+    {
+      "id": "constructor:b11-wr-025",
+      "pass": false,
+      "mean": 6.6,
+      "applicable": 10,
+      "issues": [],
+      "decision": "revise"
+    }
+  ]
+}

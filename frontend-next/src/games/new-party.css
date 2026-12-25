@@ -5,3 +5,10 @@
 
 /* Explicit input correction, without changing existing card art or layout. */
 .np-root input[aria-invalid=true]{border-color:#ffaeac;box-shadow:0 0 0 1px #ffaeac}.np-root .np-roster-error{margin:0;color:#ffd2ce;font-size:13px;font-weight:650}.np-root .np-deck-count{margin:0;color:#f8dccc;font-size:13px}.np-root .np-dialog h2,.np-root .np-skip-dialog h2{margin:0;line-height:1.2}.np-root .np-dialog p,.np-root .np-skip-dialog p{margin:0}
+
+/* Optional Court evidence: complete decoded photo, no cropping or answer before reveal. */
+.np-evidence-img{display:block;width:100%;height:auto;max-height:35vh;object-fit:contain;background:#24121c;border-radius:15px}
+.np-evidence-img[hidden]{display:none}
+.np-root .np-evidence-fiction{font-size:13px;margin:0;color:#ffdbc8;line-height:1.35}
+.np-evidence-credit{font-size:12px;line-height:1.55;color:#f8dccc;overflow-wrap:anywhere}
+.np-evidence-credit a{color:#ffd096;text-decoration:underline;text-underline-offset:2px}

@@ -66,13 +66,14 @@ test('combined V37 exact 14 accepted current payloads receive independent boost;
  assert.ok(!proof.records.some(r=>r.evidence.some(e=>e.path.endsWith('/protocol2-audit-v37-catalog/review105.json'))));
 });
 test('successor preserves historical selector and only exact 8 ctor replacements +9 new safe cards',async()=>{
- const {topicCatalog}=await import('../src/games/lazy-topic-catalog.ts');
+ const {topicCatalog,activeTopicCatalogV37}=await import('../src/games/lazy-topic-catalog.ts');
+ const v37All=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV37.load(g)))).flat();const v37By=new Map(v37All.map(c=>[c.id,c]));
  const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>topicCatalog.load(g)))).flat();
  const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v37-refill-catalog/ledger.json',import.meta.url),'utf8'));
  assert.equal(previous.length,3202);assert.equal(all.length,3211);
  const delta=new Map(ledger.rows.map(r=>[r.after.id,r]));
  assert.equal(delta.size,17);assert.equal(ledger.rows.filter(r=>r.kind==='replacement').length,8);
- for(const old of previous){const d=delta.get(old.id);if(!d)assert.deepEqual(by.get(old.id),old);else{assert.deepEqual(d.before,old);assert.deepEqual(by.get(old.id),d.after);assert.equal(editorialPriorityFor([old])[old.id],undefined);}}
+ for(const old of previous){const d=delta.get(old.id);if(!d)assert.deepEqual(v37By.get(old.id),old);else{assert.deepEqual(d.before,old);assert.deepEqual(v37By.get(old.id),d.after);assert.equal(editorialPriorityFor([old])[old.id],undefined);}}
  const expected={phone:'secondhand',court:'memes',flag:'chats'};
  for(const game of Object.keys(expected)){
   const added=ledger.rows.filter(r=>r.kind==='new'&&r.after.game===game);assert.equal(added.length,3);
@@ -85,3 +86,31 @@ test('successor preserves historical selector and only exact 8 ctor replacements
  }
  for(const r of ledger.rows)assert.equal(weights[r.after.id],1.2);
 });
+
+ test('V38 exact accepted16, old V37 payload/signature preserved and all unrelated active selector IDs unchanged',async()=>{
+ const {activeTopicCatalogV37,activeTopicCatalogV38}=await import('../src/games/lazy-topic-catalog.ts');
+ const currentV38=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV38.load(g)))).flat();const v38Map=new Map(currentV38.map(c=>[c.id,c]));
+ const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV37.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v38-constructor16/ledger.json',import.meta.url),'utf8'));
+ const changes=new Map(ledger.rows.map(r=>[r.before.id,r]));assert.equal(changes.size,16);assert.equal(previous.length,all.length);assert.equal(ledger.rows.filter(r=>r.kind==='catalog').length,7);assert.equal(ledger.rows.filter(r=>r.kind==='adult').length,9);
+ for(const c of previous){const d=changes.get(c.id);if(!d)assert.deepEqual(v38Map.get(c.id),c);else{assert.deepEqual(c,d.before);assert.deepEqual(v38Map.get(c.id),d.after);assert.deepEqual(by.get(c.id),d.after);assert.equal(weights[c.id],1.2);assert.equal(editorialPriorityFor([c])[c.id],undefined);for(const field of ['id','game','topics','adult','intensity'])assert.deepEqual(d.before[field],d.after[field]);}}
+ for(const d of ledger.rows)assert.ok(proof.records.find(r=>r.id===d.id)?.evidence.some(e=>e.path.endsWith('/v38-constructor16/'+d.kind+'-accepted.json')));
+ });
+ test('exact ordered array review context no longer silently stales independent audit A or B',()=>{
+ for(const [suffix,expected] of [['/v37-constructor-priority/independent-audit105.json',40],['/v38-constructor16/audit-b-review.json',42]]){
+ const matched=proof.records.filter(r=>r.evidence.some(e=>e.path.endsWith(suffix)));assert.equal(matched.length,expected);
+ for(const x of matched){const c=by.get(x.id.slice('constructor:'.length));assert.equal(x.promptDigest,sha(JSON.stringify([c.prompt,c,null,null])));assert.equal(editorialPriorityFor([{...c,topics:[...c.topics].reverse()}])[c.id],c.topics.length<=1?weights[c.id]:undefined);}
+ }
+ });
+
+ test('strict repair6 exact approved current selector; old hard-stop payload cannot inherit new score',async()=>{
+ const {activeTopicCatalogV38}=await import('../src/games/lazy-topic-catalog.ts');
+ const previous=(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>activeTopicCatalogV38.load(g)))).flat();
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v38-strict-repair6/ledger.json',import.meta.url),'utf8'));const changes=new Map(ledger.rows.map(r=>[r.before.id,r]));assert.equal(changes.size,6);assert.equal(previous.length,all.length);assert.equal(ledger.rows.filter(r=>r.kind==='initial').length,4);assert.equal(ledger.rows.filter(r=>r.kind==='revised').length,2);
+ for(const c of previous){const d=changes.get(c.id);if(!d)assert.deepEqual(by.get(c.id),c);else{assert.deepEqual(c,d.before);assert.deepEqual(by.get(c.id),d.after);assert.equal(weights[c.id],1.2);assert.equal(editorialPriorityFor([c])[c.id],undefined);for(const field of ['id','game','topics','adult','intensity'])assert.deepEqual(d.before[field],d.after[field]);}}
+ for(const d of ledger.rows)assert.ok(proof.records.find(r=>r.id===d.id)?.evidence.some(e=>e.path.endsWith('/v38-strict-repair6/'+(d.kind==='initial'?'accepted4.json':'accepted2-revised.json'))));
+ });
+ test('all 380 previously regressed strict topic configurations recover prior capacity with new exact payloads only',()=>{
+ const {cases}=JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v38-strict-repair6/shortage-regression-cases.json',import.meta.url),'utf8'));assert.equal(cases.length,380);
+ for(const {game,topics,audience,intensity,exactIntensity,match,before,removed} of cases){const cards=all.filter(c=>c.game===game),p=spec(game,{topics,mode:topics.length?'selected':'random',audience,adultConsent:audience!=='safe',intensity,exactIntensity,match,editorialPriority:weights});const pool=eligibleCards(cards,p);assert.ok(pool.length>=before,JSON.stringify({game,topics,audience,intensity,exactIntensity,match,before,after:pool.length}));for(const id of removed)assert.ok(pool.some(c=>c.id===id));}
+ });

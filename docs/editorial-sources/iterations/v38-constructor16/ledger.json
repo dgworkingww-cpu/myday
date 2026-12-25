@@ -1,0 +1,946 @@
+{
+  "base": "1641ab5d9a2e2a75e634fa1fb7f027900c1f0f9e",
+  "count": 16,
+  "sourceCounts": {
+    "catalog": 7,
+    "adult": 9
+  },
+  "files": {
+    "catalog-candidate.json": "7f07a446ad1be7e719c3becb9da02da4827ef079d4cb253c3685d9e28cd14b40",
+    "catalog-gate.json": "3d89ec0ad61e218618f1a4c45ce253ed652e51116af79ba2900b59e6b37cd355",
+    "catalog-accepted.json": "cbc8378cee8e8000e6b9509b32c6018cc560d0281138a1548af80417254aba89",
+    "adult-candidate.json": "68aec4ec1d7fc83b831b50202dddcaad5bb490a654b926e2a5bcc28430765129",
+    "adult-gate.json": "1d008ff24911e122646933ee96d0aab138c622b96f60aac5c751559e9e34bab3",
+    "adult-accepted.json": "8b71092db326686046b57e1e0c9eee907b40088c99dea3cfe7dda0405daf3052",
+    "audit-b-sample.json": "91446f0acd245b8fe8ac8d540050f93e71a51f844aa80d6608dc80ada6115c81",
+    "audit-b-review.json": "639e44df06954ce617c932f958a59ee0c0a8d3e8c0c71dfc36dcd65e6eafb26c",
+    "audit-b-check.json": "3e71535dc94ac837568afbbed8989333c010358c0e0665363840fde4c3794a91",
+    "audit-b-summary.json": "c039992e2cab3493dbbf9b3c43e44cec9c632a5bfba3a34ee3b25114bde89dd9"
+  },
+  "rows": [
+    {
+      "id": "constructor:b10-au-008",
+      "kind": "catalog",
+      "before": {
+        "id": "b10-au-008",
+        "game": "auction",
+        "prompt": "Сколько бесполезных товаров можно включить в набор помощи для друга?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-au-008",
+        "game": "auction",
+        "prompt": "Сколько бесполезных вещей привезёшь другу на помощь с ремонтом?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "597fd459a68d89040c0969218d9061a78427a5672c6a67ec6ee8b290f2cff9d0",
+      "runtimeDigest": "4e2cdf867081cf62cae5b5cdd71e8a67e0a7df2593468de300a88f83cc0671d3",
+      "score": 8.6
+    },
+    {
+      "id": "constructor:b16-au-015",
+      "kind": "catalog",
+      "before": {
+        "id": "b16-au-015",
+        "game": "auction",
+        "prompt": "За 20 секунд назови как можно больше городских должностей для говорящей капибары.",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b16-au-015",
+        "game": "auction",
+        "prompt": "Сколько должностей доверишь капибаре в мэрии?",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "f8672dd2c35f64951ae7f490d48bad41dacc800f0e4ae33baee03bf430b7488f",
+      "runtimeDigest": "2afb1017c4c3830d3181214331c251ce0cf63a86f62b7dc17994af7e19fbdbd9",
+      "score": 8.5
+    },
+    {
+      "id": "constructor:b03-fi-014",
+      "kind": "catalog",
+      "before": {
+        "id": "b03-fi-014",
+        "game": "five",
+        "prompt": "Назови три причины случайно отправить сообщение бывшим, когда писал совсем другому человеку.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b03-fi-014",
+        "game": "five",
+        "prompt": "Три сообщения, которые стыдно отправить бывшим.",
+        "topics": [
+          "adult",
+          "adultExes",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "e2fc852b899420009b099e75ddf1060321028176b762b5ca681e87fd89416dd4",
+      "runtimeDigest": "ebaa8c8e717e141698261b786d890f8a3cc0e9f333359fb6357f381f61aed01b",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:b16-id-033",
+      "kind": "catalog",
+      "before": {
+        "id": "b16-id-033",
+        "game": "identity",
+        "prompt": "Комик с дерзким монологом",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b16-id-033",
+        "game": "identity",
+        "prompt": "Ведущий секс-подкаста",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "c5d73b156be5b3632792d6cf72a8ea45266f141e4e86fcb23e885b503803a876",
+      "runtimeDigest": "f38d37574595dcd9e589a7fe2495f6eb0d1ff609cfc983213c7460f946ee0b51",
+      "score": 8.3
+    },
+    {
+      "id": "constructor:b02-im-003",
+      "kind": "catalog",
+      "before": {
+        "id": "b02-im-003",
+        "game": "imposter",
+        "prompt": "Что за этим стоит?",
+        "topics": [
+          "jealousy",
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Любопытство",
+          "Ревность"
+        ]
+      },
+      "after": {
+        "id": "b02-im-003",
+        "game": "imposter",
+        "prompt": "Проверки в отношениях",
+        "topics": [
+          "jealousy",
+          "redFlags"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Проверка телефона",
+          "Проверка геолокации"
+        ]
+      },
+      "priorDigest": "97e8fd662325f182a14ec9ebe31e5315e26c04607379392468671d535470d8fc",
+      "runtimeDigest": "375ede73125df5428a22d544c26d2c295855654246e93b23327d15c1028d8af9",
+      "score": 8.7
+    },
+    {
+      "id": "constructor:b10-ph-030",
+      "kind": "catalog",
+      "before": {
+        "id": "b10-ph-030",
+        "game": "phone",
+        "prompt": "Романтик приходит на свидание с огромным зеркалом.",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b10-ph-030",
+        "game": "phone",
+        "prompt": "Парень тащит матрас в ресторан на свидание.",
+        "topics": [
+          "adult",
+          "badDate",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "563f0fc9c9c256174391ff4cabd057ae3b5afac897026f5eb1c699e7ea0739c0",
+      "runtimeDigest": "2a472200f89fb0125958ca53cb2ac742d77ddb03cfbdceb89a68c049b481a7a8",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:b11-wr-025",
+      "kind": "catalog",
+      "before": {
+        "id": "b11-wr-025",
+        "game": "wrong",
+        "prompt": "Как называют человека у стойки ночного бара, который смешивает коктейли?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Бармен"
+      },
+      "after": {
+        "id": "b11-wr-025",
+        "game": "wrong",
+        "prompt": "Как на тусовочном сленге зовут вечеринку после основной?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "answer": "Афтерпати, afterparty"
+      },
+      "priorDigest": "4eb7db7ba1361c97868a2c26f33e5b7eaa2cf21a429ba15b44ba89070b8bec76",
+      "runtimeDigest": "6ed1866cc05102b43e36684e2c42e96ec8aa80b76da3eb610c216c444fc8e9ab",
+      "score": 8.5
+    },
+    {
+      "id": "constructor:b15-tr-024",
+      "kind": "adult",
+      "before": {
+        "id": "b15-tr-024",
+        "game": "truth",
+        "prompt": "Какой смешной момент лучше всего снимает неловкость, когда вы остаётесь вдвоём?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 3,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "editorial": {
+          "emotional": 3,
+          "category": 4,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 4,
+          "clarity": 4,
+          "replay": 4
+        },
+        "editorialScore": 8.1
+      },
+      "after": {
+        "id": "b15-tr-024",
+        "game": "truth",
+        "prompt": "Какой свой фейл в постели ты до сих пор рассказываешь только лучшему другу?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 3,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "editorial": {
+          "emotional": 3,
+          "category": 4,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 4,
+          "clarity": 4,
+          "replay": 4
+        },
+        "editorialScore": 8.1
+      },
+      "priorDigest": "07bc9c2a1b93debe4fa1de1ae69df0ac52df585f7b7d9579098b16d7b4e23af2",
+      "runtimeDigest": "81e133f28196cefc0d946f04645127b89dbfd17e2ee0a94f2d1d53d8a53e57d5",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:b17-wh-028",
+      "kind": "adult",
+      "before": {
+        "id": "b17-wh-028",
+        "game": "who",
+        "prompt": "Кто зашифрует любовное письмо как рецепт борща и сам забудет ключ?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b17-wh-028",
+        "game": "who",
+        "prompt": "Кто из нас назовёт интимное фото в галерее «показания счётчика»?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "779bdb0d291edbb28eb365c7a369b992975a061af1bab18e462246b36279dc63",
+      "runtimeDigest": "42be864a4282969844ab3fbd6e552b7a6d6d58ad663fa6a6892e922a5e63b020",
+      "score": 9.1
+    },
+    {
+      "id": "constructor:b17-wh-037",
+      "kind": "adult",
+      "before": {
+        "id": "b17-wh-037",
+        "game": "who",
+        "prompt": "Кто напечатает на парных трусах «Экземпляр 1» и «Экземпляр 2»?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b17-wh-037",
+        "game": "who",
+        "prompt": "Кто из нас составит резюме для Tinder и укажет опыт работы языком?",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "5d21b2d7b06b6b54f176932e29f6b6f9cf93088918b87f2018827bc61ae41dc6",
+      "runtimeDigest": "47273579ab6806869e064929f0f86a397e523cd4b49749742546d953b82d2e20",
+      "score": 9.0
+    },
+    {
+      "id": "constructor:b05-fl-033",
+      "kind": "adult",
+      "before": {
+        "id": "b05-fl-033",
+        "game": "flag",
+        "prompt": "Ставит на аватарку фотографию самого нелепого флиртующего персонажа и всерьёз гордится этим.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b05-fl-033",
+        "game": "flag",
+        "prompt": "В постели называет себя «лучшим в регионе» и предлагает поверить на слово.",
+        "topics": [
+          "adult",
+          "uncensored",
+          "noBrakes"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "c29ff9f73b8663ef1761bbff84987e34ac32959fc57580e1eb86d6c687bc6443",
+      "runtimeDigest": "19002c3793ca0b601d0b717a8c863b437560e645dde6b360f3754d774cfbfd90",
+      "score": 9.3
+    },
+    {
+      "id": "constructor:b15-sy-024",
+      "kind": "adult",
+      "before": {
+        "id": "b15-sy-024",
+        "game": "sync",
+        "prompt": "Какой предмет смешнее всего выглядел бы как сувенир из романтической поездки?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 4,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 4,
+          "clarity": 4,
+          "replay": 4
+        },
+        "editorialScore": 8.6,
+        "choices": [
+          "Сувенирный гаечный ключ",
+          "Крохотный глобус",
+          "Кухонный таймер"
+        ]
+      },
+      "after": {
+        "id": "b15-sy-024",
+        "game": "sync",
+        "prompt": "Что хуже случайно достать при родителях партнёра?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 4,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 4,
+          "clarity": 4,
+          "replay": 4
+        },
+        "editorialScore": 8.6,
+        "choices": [
+          "Презерватив",
+          "Смазку",
+          "Наручники"
+        ]
+      },
+      "priorDigest": "61fb5f0dd4c2a30d5c871b8e2dcd8fb4b7c264b372ab2d586949daf624d8d112",
+      "runtimeDigest": "5c52c3d0d761779eabba6941ef0c389ffa3837c8ebdf5b3b4f788ab73678ad67",
+      "score": 9.0
+    },
+    {
+      "id": "constructor:b15-sy-029",
+      "kind": "adult",
+      "before": {
+        "id": "b15-sy-029",
+        "game": "sync",
+        "prompt": "Какое имя лучше подходит ночному клубу для очень усталых людей?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "choices": [
+          "Тихий час",
+          "Пижамный союз",
+          "Подушка VIP"
+        ]
+      },
+      "after": {
+        "id": "b15-sy-029",
+        "game": "sync",
+        "prompt": "Кто хуже всего постучит в дверь после секса в три ночи?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "choices": [
+          "Сосед",
+          "Мама партнёра",
+          "Бывший партнёра"
+        ]
+      },
+      "priorDigest": "1bdaa399345c6307f6a1c3917f884e066851c498965c5dd4bb257d97565f201e",
+      "runtimeDigest": "57214634b164ad83405fbc641b848ee1e35ff2c2a822643f2415501f084226aa",
+      "score": 8.6
+    },
+    {
+      "id": "constructor:b19-ra-026",
+      "kind": "adult",
+      "before": {
+        "id": "b19-ra-026",
+        "game": "ranking",
+        "prompt": "Насколько кринжово вложить любовное письмо в конверт из-под штрафа?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b19-ra-026",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если мама нашла твою секс-игрушку и назвала массажёром?",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "4aaeb3a9e0e6bfe818c71386ef1c331c41740ef91ce930f0d95c90014a737620",
+      "runtimeDigest": "9020de2e59c0f7141e9a35cc888949cbee7cd0c4508e160a84214e1791a3a80d",
+      "score": 9.3
+    },
+    {
+      "id": "constructor:b09-da-018",
+      "kind": "adult",
+      "before": {
+        "id": "b09-da-018",
+        "game": "dare",
+        "prompt": "Придумай три двусмысленных названия для безобидного кухонного инструмента.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-da-018",
+        "game": "dare",
+        "prompt": "Придумай максимально пошлый статус для режима «Не беспокоить».",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "a938ad38a5a196d1b4b366bb28f323bac08f1e976ec4ccdd2f5375c4442683af",
+      "runtimeDigest": "f944ddf78cc516cb968d5bbf49576df3819ccf07c6cd6e4140d7cdc3d7adf287",
+      "score": 8.8
+    },
+    {
+      "id": "constructor:b18-da-024",
+      "kind": "adult",
+      "before": {
+        "id": "b18-da-024",
+        "game": "dare",
+        "prompt": "Придумай три кодовых названия для конверта с личными романтическими записками.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b18-da-024",
+        "game": "dare",
+        "prompt": "Придумай отмазку для персонажа, чьи наручники нашла горничная.",
+        "topics": [
+          "adult",
+          "intimateSecrets",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "0a5eec0d5e5ded98fe1a274b20c98d8fd08cfa87055ac0603dd451d1749a722b",
+      "runtimeDigest": "81822174ec87f71f3406b79e7eb8221e199333492c0350695ada047da44d761b",
+      "score": 8.4
+    }
+  ]
+}

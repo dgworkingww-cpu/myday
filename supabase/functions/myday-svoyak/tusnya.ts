@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality37";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=photos38";
 export const TUSNYA_NEWS = {
- version: "Вопросы по делу · 37",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/ef3285c20e6eb3fa410fe32f91d2c5aa65938acb/frontend-next/public/tusnya/news/quality-v37.jpg",
- caption: "🔥 ТУСНЯ 37 — ВОПРОСЫ ПО ДЕЛУ\n\n• 22 карточки переписаны после независимой проверки, ещё 9 новых заданий вернули три темы: Испанский стыд, Мемы и Переписки.\n• Одобренные вопросы встречаются чаще, слабые реже; 17 подтверждённо проблемных удалены из выдачи конструктора. Чужие темы не подмешиваются.\n• В «Кто из нас», «Я никогда не» и рейтинге исправили повторное нажатие: игроки больше не пропускаются, очки не удваиваются.\n• Все 20 игр продолжаем проверять отдельно. Это очередная порция улучшений, а не конец большой редакторской работы.\n\nСобирай компанию и выбирай настроение!"
+ version: "Фотосуд и быстрые игры · 38",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/a1766a18dc61df45a862cdb674d6dd1204f17435/frontend-next/public/tusnya/news/photos-v38.jpg",
+ caption: "🔥 ТУСНЯ 38 — ФОТОСУД И БЫСТРЫЕ ИГРЫ\n\n• В «Суде компании» шесть новых настоящих фото-улик: защищай вымышленные абсурдные дела. Таймер ждёт фото, при ошибке можно повторить или пропустить без штрафа.\n• Пять быстрых подборок: Разогрев, Компания, Мемы, Новый год и 18+ с согласием. Видно реальное количество доступных вопросов; можно начать короткую партию без долгих настроек.\n• Ещё 22 локальные карточки и три визуальных вопроса «Свояка» прошли строгую независимую проверку. Ролик с ответом на экране и тема с неразборчивым кадром убраны из новых партий, старые комнаты сохранены.\n\nПродолжаем редактуру всех игр. Собирай друзей и проверь новые режимы!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

@@ -1,0 +1,504 @@
+[
+  {
+    "index": 1,
+    "id": "constructor:t15-lie-006",
+    "inventoryId": "constructor:t15-lie-006",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "flirting",
+      "cringe"
+    ],
+    "adult": false,
+    "beforePrompt": "Три самых странных комплимента, которые я получал или только что придумал.",
+    "beforePayload": {
+      "id": "t15-lie-006",
+      "game": "lie",
+      "prompt": "Три самых странных комплимента, которые я получал или только что придумал.",
+      "topics": [
+        "flirting",
+        "cringe"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "5b78332609988462622cac6cf43849552ac9101e1b62e5f1f3b8731c168f3086",
+    "afterPrompt": "Два кринжовых подката, которые ты слышал, и один выдуманный.",
+    "afterPayload": {
+      "id": "t15-lie-006",
+      "game": "lie",
+      "prompt": "Два кринжовых подката, которые ты слышал, и один выдуманный.",
+      "topics": [
+        "flirting",
+        "cringe"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "0968f5f89e603be99658c123e1edd1b27a39e4ec672924be6b0e9007b7f5b174",
+    "afterPromptDigest": "3030761c5b18ebeceae2333f0f55f5967eff88adcd8a4ead2e0f953a45d36639",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37",
+      "reason": "«или только что придумал» не гарантирует ровно две правды и одну ложь; правила должны задать состав.",
+      "hardFailures": [
+        "unplayable-mechanic"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Exactly two heard in real life and one invented; recognizable flirting mishaps, no identification or intimate disclosure.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.7288135593220338,
+        "ordinary:lie:party:eb2181e8a32ba64fb59c",
+        "Два странных предмета, которые тебе подарили, и один выдуманный."
+      ],
+      [
+        0.7213114754098361,
+        "constructor:b18-li-011",
+        "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+      ],
+      [
+        0.6870229007633588,
+        "constructor:b09-li-009",
+        "Два необычных комментария, которые ты написал в интернете, и один выдуманный."
+      ],
+      [
+        0.6788990825688074,
+        "ordinary:lie:memes:96446d5451eb85fd9f51",
+        "Два челленджа, которые ты пробовал, и один придуманный."
+      ],
+      [
+        0.6774193548387096,
+        "constructor:b18-li-006",
+        "Два нелепых заголовка постов, которые ты встречал, и один придуманный."
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scoreMean": 9.1,
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Исправляет точную механическую ошибку: два услышанных подката, один придуманный. Личный кринж без имён, откровенность добровольная.",
+    "independentEvidence": null
+  },
+  {
+    "index": 4,
+    "id": "constructor:t15-five-002",
+    "inventoryId": "constructor:t15-five-002",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "memes",
+      "absurd"
+    ],
+    "adult": false,
+    "beforePrompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+    "beforePayload": {
+      "id": "t15-five-002",
+      "game": "five",
+      "prompt": "Три места, где внезапно появившийся фольговый Дед Мороз напугает сильнее всего.",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "beforeDigest": "a8f451ac0ef4b960a05c685150ca9bfc3017b0acc141efed6e0053a3259f66bf",
+    "afterPrompt": "Три места, где фольговый Дед Мороз будет лишним.",
+    "afterPayload": {
+      "id": "t15-five-002",
+      "game": "five",
+      "prompt": "Три места, где фольговый Дед Мороз будет лишним.",
+      "topics": [
+        "memes",
+        "absurd"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "quality": {
+        "interest": 4,
+        "originality": 4,
+        "emotionalReaction": 5,
+        "relevance": 5,
+        "naturalness": 5
+      }
+    },
+    "afterPayloadDigest": "9a7d4c91da72f26e681f97a9baf7c9b898265d561727d3baef27f8630889f1fd",
+    "afterPromptDigest": "596cd1affc70a14724a0d1061367a4abe972310296379846dca4ccf4f679930e",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37",
+      "reason": "Фольговый Дед Мороз и внезапное появление слишком сложны для пятисекундного списка, убрать нагромождение.",
+      "hardFailures": [
+        "readability-compound"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "source-inspired original prompt, not quoted or factual quiz",
+      "claimsCurrentMeme": false,
+      "factSource": {
+        "url": "https://media.halvacard.ru/entertainment/gugu-gaga-mem",
+        "date": "2026-03-12",
+        "status": "verified dated reporting",
+        "evidence": "January 2026 foiled chocolate Santa figurine used as absurd startling image; March 12 article describes visual gag. No song/media downloaded or claim of current ranking."
+      }
+    },
+    "reason": "Fast three-location list, one visual meme cue, no need to identify the origin; annual source-backed absurd context.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5544554455445545,
+        "ordinary:five:holiday:27abda38d05dea22eaf5",
+        "Три костюма, в которых Дед Мороз не пройдёт фейсконтроль."
+      ],
+      [
+        0.5057471264367817,
+        "constructor:b19-fi-026",
+        "Три места, где прячут подарок для взрослых."
+      ],
+      [
+        0.49382716049382713,
+        "ordinary:five:spicy:c057eaf25643e85d60cc",
+        "Три места, где подкатить — плохая идея."
+      ],
+      [
+        0.46464646464646464,
+        "ordinary:five:party:1bd8eac95f2d1adeb437",
+        "Назови три места, где танцевать будет особенно неловко"
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b19-fi-002",
+        "Три предмета, которыми студент заменит линейку."
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scoreMean": 8.5,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "hardStop": null,
+    "independentReason": "Узнаваемый фольговый персонаж подтверждён, три нелепых места легко назвать за ограниченное время без школьной викторины. Не заявляется свежим декабрьским мемом.",
+    "independentEvidence": {
+      "source": "https://media.halvacard.ru/entertainment/gugu-gaga-mem",
+      "date": "2026-03-12",
+      "status": "source_text",
+      "role": "secondary reporting",
+      "evidence": "Direct article lines 18,23–30,49: viral January 2026 foil chocolate Santa figure used in startling absurd videos; source distinguishes Dec2025 original from Jan2026 circulation. No original media played, lyrics copied, music fetched or rights asserted."
+    }
+  },
+  {
+    "index": 5,
+    "id": "constructor:b09-al-025",
+    "inventoryId": "constructor:b09-al-025",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "adult",
+      "adultJealousy",
+      "adultRedFlags"
+    ],
+    "adult": true,
+    "beforePrompt": "Любовный треугольник",
+    "beforePayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Любовный треугольник",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "трое",
+        "ревность",
+        "отношения"
+      ]
+    },
+    "beforeDigest": "d5eaa9894eaeb9b4218ae0e70a83e93578adc363c44b9645d7bea5520e68e132",
+    "afterPrompt": "Спрятанное обручальное кольцо",
+    "afterPayload": {
+      "id": "b09-al-025",
+      "game": "alias",
+      "prompt": "Спрятанное обручальное кольцо",
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "forbidden": [
+        "Брак",
+        "Палец",
+        "Снять"
+      ]
+    },
+    "afterPayloadDigest": "bc49eeec086ef29c86649fdb87a45fb39dd2c20c5866b127495cd1d847a4c6fe",
+    "afterPromptDigest": "c789c04cf8d00bf113130d5da42c1d5d32adf237cfc8ab85c60a4a3d3fbe5689",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Тот же целевой ответ уже в обычной spicy-колоде; смена запретов не создаёт независимый новый образ.",
+      "hardFailures": [
+        "duplicate-concept"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Concealing a marital symbol during flirtation is a jealousy/red-flag scenario; three helpful taboo clues and no repeated target since previous ring cards concern returns/divorce.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5416666666666666,
+        "constructor:b09-al-022",
+        "Возвращённое кольцо"
+      ],
+      [
+        0.45614035087719296,
+        "constructor:b09-al-024",
+        "Анонимное любовное сообщение"
+      ],
+      [
+        0.4166666666666667,
+        "constructor:b18-al-027",
+        "Серенада на балконе"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b09-al-028",
+        "Кружевное бельё"
+      ],
+      [
+        0.391304347826087,
+        "constructor:b18-al-030",
+        "Признание не туда"
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scoreMean": 8.7,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 8,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "hardStop": null,
+    "independentReason": "Конкретный красный флаг скрытых отношений, взрослый контекст и причина ревности; три запрета оставляют объяснение через украшение, женатого человека, знакомство.",
+    "independentEvidence": null
+  },
+  {
+    "index": 6,
+    "id": "constructor:b16-id-031",
+    "inventoryId": "constructor:b16-id-031",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "adult",
+      "bawdy",
+      "intimateSecrets"
+    ],
+    "adult": true,
+    "beforePrompt": "Модельер винтажного белья",
+    "beforePayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Модельер винтажного белья",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "beforeDigest": "c742254673d1463eb842bddcaf1fade74dd119bf1fafb5166427c3132b069c47",
+    "afterPrompt": "Вибратор",
+    "afterPayload": {
+      "id": "b16-id-031",
+      "game": "identity",
+      "prompt": "Вибратор",
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "intensity": 5,
+      "adult": true,
+      "quality": {
+        "interest": 5,
+        "originality": 5,
+        "emotionalReaction": 4,
+        "relevance": 5,
+        "naturalness": 5
+      },
+      "editorial": {
+        "emotional": 4,
+        "category": 5,
+        "originality": 5,
+        "relevance": 5,
+        "natural": 5,
+        "clarity": 5,
+        "replay": 5
+      },
+      "editorialScore": 9.5
+    },
+    "afterPayloadDigest": "9da768ee4642c3ec6044e5255dacb03892c2103080d3aaa4980f80bbb8994b75",
+    "afterPromptDigest": "921a07e1fe848733ace031417c60c3f3c38a3cf5fb86aa18940ff59298096b25",
+    "previousReview": {
+      "reviewer": "catalog-independent-v37-b",
+      "reason": "Очень узкий модельер именно винтажного белья, большинству не вывести два дополнительных признака честно.",
+      "hardFailures": [
+        "unfair-answer"
+      ],
+      "decision": "revise"
+    },
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no factual/trend claim",
+      "claimsCurrentMeme": false,
+      "factSource": null
+    },
+    "reason": "Short recognizable adult intimate object; yes/no questions classify purpose, batteries, shape, private ownership. No narrow profession.",
+    "author": "v38-strict-pool-repair",
+    "nearestSameGame": [
+      [
+        0.5555555555555556,
+        "constructor:b10-id-006",
+        "Инкассатор"
+      ],
+      [
+        0.5217391304347826,
+        "constructor:b11-id-019",
+        "Ведущий дебатов"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b06-id-003",
+        "Водитель эвакуатора"
+      ],
+      [
+        0.42857142857142855,
+        "ordinary:identity:holiday:f2b4f05826ba423b144b",
+        "Мишура"
+      ],
+      [
+        0.42105263157894735,
+        "constructor:b11-id-020",
+        "Гравировщик"
+      ]
+    ],
+    "decision": "pass",
+    "onlineParity": "local constructor only",
+    "scoreMean": 8.9,
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 9,
+      "mechanicFit": 10,
+      "relevance": 8,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "hardStop": null,
+    "independentReason": "Взрослый интимный предмет, кратко и однозначно узнаётся вопросами да/нет; игра реально содержит предметы наряду с персонажами. Никаких действий/личного раскрытия, возрастное согласие и свободный пропуск сохраняются.",
+    "independentEvidence": {
+      "status": "actual mechanic verified",
+      "evidence": "Current FreshGames.tsx identity rules yes/no and actual active inventory includes ordinary objects: gamepad, intercom-like devices, sex doll and mannequin; object not mechanic violation."
+    }
+  }
+]
