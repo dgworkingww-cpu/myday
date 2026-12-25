@@ -27,7 +27,7 @@ import { RoundRecap, SceneFormat } from "./SvoyakScene";
 
 type Member={name:string;points:number;ready:boolean;own:boolean;stake?:number;roundPoints?:number;correct?:number;streak?:number;best?:number};
 export type OnlineState={code:string;rev:number;now:number;phase:"lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"closed"|"break"|"gift"|"bid"|"race";me:number;host:boolean;reading?:boolean;max:number;picker:number;
- rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;mediaGate?:{key:string;ready:number;total:number;ownReady?:boolean};
+ rules?:ArenaRules;arena?:{round:number;total:number};prices?:number[];players:Member[];themes:string[];seen:number[];finalTheme:string;openAt:number;deadline:number;ownWager:number|null;ownFinal:boolean;mediaSync?:1;mediaGate?:{key:string;ready:number;total:number;ownReady?:boolean;expiresAt?:number};
  clue:null|{partyMod?:{title:string;description:string;targeted:boolean;spent:boolean};partyEffects?:{seat:number;delta:number}[];cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection?:number;value:number;rawPrice?:number;big:boolean;typed?:boolean;twist?:"gift"|"auction"|"free"|"race"|"wild"|"comeback";written?:string|null;ownBid?:number|null;offered?:number;bidMax?:number;outcome?:"right"|"missed"|"timeout"};
  question:null|{prompt:string;dj?:boolean;djUrl?:string;visual?:string;photo?:string;media?:ClueMediaSource;revealMedia?:RevealMedia;alt?:string;credit?:string;source?:string;reference?:string;license?:string;choices?:string[];correct?:number;answer?:string;explanation?:string};
 };
@@ -45,7 +45,7 @@ async function post(action:string,data:Params,signal:AbortSignal){
  if(!p?.supabaseUrl||!p.supabaseAnonKey)throw Error("Онлайн не настроен.");
  const res=await fetch(p.supabaseUrl.replace(/\/+$/,"")+"/functions/v1/myday-svoyak",{
   method:"POST",headers:{apikey:p.supabaseAnonKey,"Content-Type":"application/json"},signal,
-  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?53:undefined,initData:getTelegramInitData()}),
+  body:JSON.stringify({action,...data,app:isTusnya()?"tusnya":"myday",format:"arena",hybridArt:true,partyEdition:true,mediaEdition:true,youthEdition:true,renewEdition:true,partyRoom:true,studioEdition:true,editorialEdition:isTusnya(),editorialRevision:isTusnya()?53:undefined,mediaSyncProtocol:isTusnya()?1:undefined,initData:getTelegramInitData()}),
  });
  const result=await res.json().catch(()=>({})) as Reply;
  if(result.code==="AUTH_REQUIRED"&&isTusnya())result.error="Открой ТУСНЮ через Telegram, чтобы войти в онлайн-комнату.";
@@ -127,8 +127,21 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  const hubMedia44=!!hub&&(room?.rules?.catalog===44||room?.rules?.catalog===45||room?.rules?.catalog===46||room?.rules?.catalog===47||room?.rules?.catalog===48||room?.rules?.catalog===49||room?.rules?.catalog===50||room?.rules?.catalog===51||room?.rules?.catalog===52||room?.rules?.catalog===53)&&!!room.clue;
  const pilot=audible&&(!hub||hubMedia44)?pilotMedia(room?.question):undefined;
  const [pilotReady,setPilotReady]=useState<string|null>(null);
- const mediaGate=hubMedia44?room?.mediaGate:undefined;
- const pilotGate=!pilot||pilotReady===voiceId||mediaGate?.ownReady===true;
+ const mediaGate=room?.mediaGate;
+ const legacyPhotoGate=!!mediaGate&&!!room?.question?.photo&&!pilot;
+ const [photoAttempt,setPhotoAttempt]=useState(0),[photoReady,setPhotoReady]=useState<string|null>(null);
+ const photoKey=room?.mediaSync===1&&voiceId&&room.question?.photo&&!pilot?voiceId+":"+room.question.photo+":"+photoAttempt:null;
+ const currentPhoto=useRef<string|null>(null);currentPhoto.current=photoKey;
+ const pilotGate=legacyPhotoGate?(photoReady===photoKey||mediaGate?.ownReady===true):(!pilot||pilotReady===voiceId||mediaGate?.ownReady===true);
+ const readyLegacyPhoto=(img:HTMLImageElement,key:string|null)=>{
+  if(!key)return;
+  void (typeof img.decode==="function"?img.decode():Promise.resolve()).then(()=>{
+   if(currentPhoto.current===key&&img.isConnected&&img.naturalWidth>0){setPhotoError(false);setPhotoReady(key);}
+  }).catch(()=>{if(currentPhoto.current===key)setPhotoError(true);});
+ };
+ const failLegacyPhoto=(key:string|null)=>{if(!key||currentPhoto.current===key)setPhotoError(true);};
+ useEffect(()=>{if(!legacyPhotoGate||!photoKey||photoReady===photoKey||mediaGate?.ownReady||photoError)return;const timeout=window.setTimeout(()=>{if(currentPhoto.current===photoKey)setPhotoError(true);},12000);return()=>clearTimeout(timeout);},[legacyPhotoGate,photoKey,photoReady,photoError,mediaGate?.ownReady]);
+ const retryLegacyPhoto=()=>{setPhotoReady(null);setPhotoError(false);setPhotoAttempt(n=>n+1);};
  const currentPilot=useRef<string|null>(null),attemptedAck=useRef<string|null>(null);
  const pilotKey=pilot&&voiceId?voiceId+":"+pilot.file:null;currentPilot.current=pilotKey;
  const acknowledgeMedia=()=>{if(mediaGate&&pilotGate&&!mediaGate.ownReady&&room?.clue&&!busy.current){attemptedAck.current=mediaGate.key;void act("media-ready",{cell:room.clue.cell,mediaKey:mediaGate.key,ready:true});}};
@@ -138,10 +151,10 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
  const voice=useQuestionVoice(voiceId,audible&&room?.question?(isTusnya()?tusnyaCluePrompt(room.question.prompt):room.question.prompt):null);
  const readSent=useRef<string|null>(null);
  useEffect(()=>{
-  if(!room?.host||!room.reading||room.question?.media||pilot||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
+  if(!room?.host||!room.reading||mediaGate||room.question?.media||pilot||!voiceId||voice.completed!==voiceId||readSent.current===voiceId)return;
   readSent.current=voiceId;
   void act("read-done",room.clue?{cell:room.clue.cell}:{});
- },[room?.host,room?.reading,voiceId,voice.completed]);
+ },[room?.host,room?.reading,voiceId,voice.completed,mediaGate?.key]);
  useEffect(()=>{setModifierTarget(undefined);setPhotoError(false);artworkDialog.current?.close();},[question,room?.clue?.cell]);
  useEffect(()=>{setWager("0");setWritten("");setBid("");setLeaveConfirm(false);header.current?.focus({preventScroll:true});},[phase,room?.clue?.cell,room?.clue?.window]);
  useEffect(()=>{
@@ -247,7 +260,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
   }))}/>:<div className="online-roster" role="list" aria-label="Табло игроков">
   {room.players.map((p,i)=><div className="game-score" role="listitem" key={i} data-current={p.own}><span>{p.name}{i===0?" · ведущий":""}{p.ready?" ✓":""}{(p.streak??0)>1&&<small className="arena-streak">Серия {p.streak}</small>}</span><strong>{fmt(p.points)}</strong></div>)}
  </div>;
- const readStage=room.reading&&<div className="game-clue-media">{mediaGate&&<><p role="status">Медиа готово у {mediaGate.ready}/{mediaGate.total} игроков</p>{pilotGate&&!mediaGate.ownReady&&!pending&&attemptedAck.current===mediaGate.key&&<button type="button" className="game-ghost" onClick={acknowledgeMedia}>Повторить подтверждение</button>}</>}<p className="game-note">{pilot?"Ведущий открывает общий отсчёт после готовности медиа. Если файл не загрузился, можно повторить или пропустить вопрос.":room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending||!pilotGate||!canOpenMedia} onClick={()=>void act("read-done",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{})}>{pilot||room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
+ const readStage=room.reading&&<div className="game-clue-media">{mediaGate&&<><p role="status">Медиа готово у {mediaGate.ready}/{mediaGate.total} игроков</p>{mediaGate.expiresAt&&<p className="game-note">До пропуска без штрафа: {Math.max(0,Math.ceil((mediaGate.expiresAt-now)/1000))} с</p>}{legacyPhotoGate&&photoError&&<button type="button" className="game-ghost" onClick={retryLegacyPhoto}>Повторить загрузку</button>}{legacyPhotoGate&&room.host&&<button type="button" className="game-plain" disabled={pending} onClick={()=>void act("media-skip",turn?{cell:turn.cell,mediaKey:mediaGate.key}:{})}>Пропустить вопрос</button>}{pilotGate&&!mediaGate.ownReady&&!pending&&attemptedAck.current===mediaGate.key&&<button type="button" className="game-ghost" onClick={acknowledgeMedia}>Повторить подтверждение</button>}</>}{room.mediaSync===1&&mediaGate&&room.host&&voice.status==="unavailable"&&<p className="game-note" role="status">Озвучка не сработала. Прочитай вопрос вслух, дождись готовности медиа у всех и запусти отсчёт или пропусти вопрос.</p>}<p className="game-note">{legacyPhotoGate?"Дождитесь загрузки картинки у всех. Если файл не откроется, вопрос будет пропущен без штрафа.":pilot?"Ведущий открывает общий отсчёт после готовности медиа. Если файл не загрузился, можно повторить или пропустить вопрос.":room.question?.media?"Сначала дослушайте фрагмент. Ведущий запустит отсчёт вручную. Если файл не загрузился, можно начать без него.":"Сначала ведущий читает вопрос."}</p>{room.host&&(!(voice.enabled&&(voice.status==="speaking"||voice.status==="starting")))&&<button type="button" className="game-ghost" disabled={pending||!pilotGate||!canOpenMedia} onClick={()=>void act("read-done",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{})}>{legacyPhotoGate?"Начать отсчёт после фото":pilot||room.question?.media?"Начать отсчёт после фрагмента":"Начать отсчёт"}</button>}</div>;
  const timer=!room.reading&&room.deadline>0?<div className="game-clock" data-low={seconds<=5}><Timer size={15}/>{seconds} с</div>
   :isTusnya()&&["buzz","answer","race","final"].includes(phase??"")?<span className="sv-clock-space" aria-hidden="true"/>:null;
  const closed=phase==="closed";
@@ -320,7 +333,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
    {q.photo&&!pilot&&!photoError&&(photoZoom?
     <figure className="arena-hybrid">
      <button type="button" className="arena-hybrid-zoom" aria-label="Рассмотреть иллюстрацию" onClick={()=>artworkDialog.current?.showModal()}>
-      <img src={photoUrl(q.photo)} alt={photoAlt||"Иллюстрация к загадке"} onError={()=>setPhotoError(true)}/>
+      <img key={photoKey??q.photo} src={photoUrl(q.photo)} alt={photoAlt||"Иллюстрация к загадке"} onLoad={e=>readyLegacyPhoto(e.currentTarget,photoKey)} onError={()=>failLegacyPhoto(photoKey)}/>
       <span aria-hidden="true"><Maximize2 size={16}/> Крупнее</span>
      </button>
      <figcaption>{hybrid?"Архив несуществующих видов":q.photo.startsWith("late/mq-")?"Кадр из фильма":q.photo.startsWith("late/mz26-")?"Иллюстрация мема":"Снято в реальном мире"}
@@ -332,7 +345,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
       </div>
      </dialog>
     </figure>:
-    <figure className="online-photo"><img src={photoUrl(q.photo)} alt={photoAlt||"Фотоподсказка"} onError={()=>setPhotoError(true)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption><MediaCredit credit={q.credit} source={q.source} license={q.license}/></figcaption>}</figure>)}
+    <figure className="online-photo"><img key={photoKey??q.photo} src={photoUrl(q.photo)} alt={photoAlt||"Фотоподсказка"} onLoad={e=>readyLegacyPhoto(e.currentTarget,photoKey)} onError={()=>failLegacyPhoto(photoKey)}/>{(!isTusnya()||phase==="reveal")&&q.credit&&<figcaption><MediaCredit credit={q.credit} source={q.source} license={q.license}/></figcaption>}</figure>)}
 
    {isTusnya()&&q.photo&&photoError&&phase!=="reveal"?<p className="online-alt" role="status">Картинка не загрузилась. Ответ не раскрывается.</p>:(photoError||!q.photo)&&photoAlt&&<p className="online-alt">{photoAlt}</p>}
    {isTusnya()&&!q.photo&&(q.visual||legacyPhoto)&&(legacyPhoto?<CluePhoto key={legacyPhoto} file={legacyPhoto}/>:<p className="online-alt" role="status">Картинка недоступна. Ответ не раскрывается.</p>)}
@@ -346,7 +359,7 @@ export default function Online({onBack,inviteCode,hub}:{onBack:()=>void;inviteCo
     </>:<p className="game-note">{djWaiting?"Диджей включает трек. Ответы появятся, когда он нажмёт старт.":"Слушай трек на телефоне диджея и отвечай."}</p>}
    </div>}
    {q.media&&!pilot&&!(phase==="reveal"&&q.revealMedia)&&<ClueMedia key={q.media.file} source={q.media} mediaRef={cluePlayer} onPlay={()=>voice.hush()} credit={!isTusnya()||phase==="reveal"?q.credit:undefined} sourceUrl={!isTusnya()||phase==="reveal"?q.source:undefined} license={!isTusnya()||phase==="reveal"?q.license:undefined}/>}
-   {pilot&&audible&&<MultimediaClueV16 key={hubMedia44?pilotKey??undefined:undefined} media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading||mediaGate?.ownReady===true} onAnswerReady={ready=>{if(!hubMedia44||currentPilot.current===pilotKey)setPilotReady(prev=>ready?voiceId:prev===voiceId?null:prev);}} onPlaybackStart={voice.hush} allowSkip={room.host&&(!hubMedia44||!!mediaGate&&!!room.reading)} onSkip={()=>{if(!hubMedia44||currentPilot.current===pilotKey)void act("media-skip",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{});}}/> }
+   {pilot&&audible&&<MultimediaClueV16 key={hubMedia44||room.mediaSync===1?pilotKey??undefined:undefined} media={pilot} mediaRef={cluePlayer} opened={room.host&&!room.reading||mediaGate?.ownReady===true} onAnswerReady={ready=>{if(!(hubMedia44||room.mediaSync===1)||currentPilot.current===pilotKey)setPilotReady(prev=>ready?voiceId:prev===voiceId?null:prev);}} onPlaybackStart={voice.hush} allowSkip={room.host&&(!(hubMedia44||room.mediaSync===1)||!!mediaGate&&!!room.reading)} onSkip={()=>{if(!(hubMedia44||room.mediaSync===1)||currentPilot.current===pilotKey)void act("media-skip",turn?{cell:turn.cell,...(mediaGate?{mediaKey:mediaGate.key}:{})}:{});}}/> }
    {readStage}
    {audible&&(!isTusnya()||room.reading||!(phase==="buzz"||phase==="answer"))&&<VoiceControls voice={{...voice,replay:()=>{pauseClue();voice.replay();},toggle:()=>{if(!voice.enabled)pauseClue();voice.toggle();}}} question/>}
    {(phase==="buzz"||phase==="answer")&&<div className="game-buzz-slot">

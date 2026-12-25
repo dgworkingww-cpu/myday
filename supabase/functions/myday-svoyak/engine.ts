@@ -9,8 +9,8 @@ type Phase="lobby"|"board"|"buzz"|"answer"|"reveal"|"wager"|"final"|"end"|"close
 type Player={id:string;name:string;points:number;wager:number|null;final:number|null;correct?:number;streak?:number;best?:number};
 export type Twist="gift"|"auction"|"free"|"race"|"wild"|"comeback";
 type ClueState={cell:number;window:number;winner:number|null;tried:number[];lastName:string|null;selection:number|null;value:number;rawPrice?:number;doubled?:boolean;typed?:boolean;twist?:Twist;bids?:(number|null)[];written?:string|null;outcome?:"right"|"missed"|"timeout";dj?:true;partyMod?:string;partySettled?:true;partyEffects?:{seat:number;delta:number}[]};
-export type Room={app?:"tusnya";phase:Phase;players:Player[];picker:number;seen:number[];clue:ClueState|null;deadline:number;openAt:number;bonus:number;max:number;rules?:Rules & Pick<ArenaRules,"catalog">;reading?:true;arena?:{seed:number;round:number;roundBaseline:number[]}};
-export type Action={type:string;name?:string;cell?:number;window?:number;choice?:number;amount?:number;round?:number;target?:number;text?:string};
+export type Room={app?:"tusnya";phase:Phase;players:Player[];picker:number;seen:number[];clue:ClueState|null;deadline:number;openAt:number;bonus:number;max:number;rules?:Rules & Pick<ArenaRules,"catalog">;reading?:true;mediaSync?:1;mediaWait?:{key:string;ready:number[];expiresAt:number};arena?:{seed:number;round:number;roundBaseline:number[]}};
+export type Action={type:string;name?:string;cell?:number;window?:number;choice?:number;amount?:number;round?:number;target?:number;text?:string;mediaKey?:string;ready?:boolean};
 export const prices=[100,200,300,400];
 export const authSeat=(s:Room,id:string)=>s.players.findIndex(p=>p.id===id);
 export const create=(id:string,name:string,max:number,bonus:number,rules?:Rules,seed?:number):Room=>({
@@ -29,6 +29,25 @@ const soloTwist=(s:Room)=>["gift","auction","comeback"].includes(s.clue?.twist??
 function beforeReading(s:Room,_now:number) {
  if((modOptions(s)?.catalog??0)<6)return;
  s.reading=true;s.openAt=0;s.deadline=0;
+}
+// Only freshly capability-negotiated TUSNYA arena rooms use this gate.
+const MEDIA_WAIT_MS=60_000;
+function mediaEpoch(s:Room,d:Deck):string|undefined {
+ if(s.mediaSync!==1||!s.reading||!s.clue||!s.arena)return;
+ const q=getQuestion(s,d,s.clue.cell),file=q.photo??q.media?.file;
+ // Every pinned photo including legacy hybrid; opaque pilots already have a
+ // playback-complete client acknowledgement. Final/nonopaque playback unchanged.
+ if(!file||(!q.photo&&!/^media\/v16\/m-[a-f0-9]{14}\.(mp3|mp4)$/.test(file)))return;
+ return s.arena.round+":"+s.clue.cell+":"+file;
+}
+function syncMediaWait(s:Room,d:Deck,now:number){
+ if(s.mediaSync!==1)return;
+ const key=mediaEpoch(s,d);
+ if(!key){delete s.mediaWait;return;}
+ if(s.mediaWait?.key!==key)s.mediaWait={key,ready:[],expiresAt:now+MEDIA_WAIT_MS};
+}
+function activeMediaWait(s:Room,d:Deck){
+ const key=mediaEpoch(s,d);return key&&s.mediaWait?.key===key?s.mediaWait:undefined;
 }
 function finishReading(s:Room,now:number) {
  s.reading=undefined;
@@ -75,6 +94,7 @@ function next(s:Room,d:Deck,now:number){
  s.clue=null;s.openAt=0;
 }
 export function normalize(s:Room,d:Deck,now:number):boolean{
+ const media=activeMediaWait(s,d);if(media&&media.expiresAt<=now){s.reading=undefined;reveal(s,d,now,"missed");syncMediaWait(s,d,now);return true;}
  if(!s.deadline||s.deadline>now)return false;
  const when=s.deadline;
  switch(s.phase){
@@ -92,13 +112,14 @@ export function normalize(s:Room,d:Deck,now:number):boolean{
   case "final": finalize(s,d);break;
   default:return false;
  }
+ syncMediaWait(s,d,now);
  if(s.deadline&&s.deadline<=now)normalize(s,d,now);
  return true;
 }
 type Change={room:Room;changed:boolean;error?:string};
 export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Change{
  const s=structuredClone(source); let changed=normalize(s,d,now);
- const out=(error?:string):Change=>({room:s,changed,error});
+ const out=(error?:string):Change=>{if(changed)syncMediaWait(s,d,now);return {room:s,changed,error};};
  let seat=authSeat(s,actor);
  if(s.phase==="closed")return out("Комната закрыта.");
  if(a.type==="join"){
@@ -111,12 +132,21 @@ export function apply(source:Room, actor:string,a:Action,d:Deck,now:number):Chan
  if(a.type==="state")return out();
  if(a.type==="close"&&seat===0){s.phase="closed";s.deadline=0;s.openAt=0;s.reading=undefined;changed=true;return out();}
  if(a.type==="start"&&seat===0&&s.phase==="lobby"&&s.players.length>=2){s.phase="board";if(s.arena)s.arena.roundBaseline=s.players.map(p=>p.points);changed=true;return out();}
- if(s.arena&&["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip"].includes(a.type)&&a.round!==s.arena.round)return out("Раунд уже сменился. Смотри актуальное табло.");
+ if(s.arena&&["pick","buzz","answer","next","round","pass","gift","bid","dj-start","dj-skip","read-done","media-skip","media-ready"].includes(a.type)&&a.round!==s.arena.round)return out("Раунд уже сменился. Смотри актуальное табло.");
+ if(s.mediaSync===1&&a.type==="media-ready"){
+  const gate=activeMediaWait(s,d);if(!gate||a.cell!==s.clue?.cell||a.mediaKey!==gate.key||a.ready!==true)return out("Медиа-вопрос уже сменился.");
+  if(gate.ready.includes(seat))return out();gate.ready.push(seat);changed=true;return out();
+ }
+ if(s.mediaSync===1&&a.type==="media-skip"){
+  const gate=activeMediaWait(s,d);if(seat!==0||!gate||a.cell!==s.clue?.cell||a.mediaKey!==gate.key)return out("Пропустить можно только текущую медиа-подсказку до ответа.");
+  s.reading=undefined;reveal(s,d,now,"missed");changed=true;return out();
+ }
  if(a.type==="media-skip"&&seat===0&&(modOptions(s)?.catalog===25||modOptions(s)?.catalog===26||modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46||modOptions(s)?.catalog===47||modOptions(s)?.catalog===48||modOptions(s)?.catalog===49||modOptions(s)?.catalog===50||modOptions(s)?.catalog===51||modOptions(s)?.catalog===52||modOptions(s)?.catalog===53)&&s.clue&&a.cell===s.clue.cell&&["buzz","answer","race"].includes(s.phase)){
   const q=getQuestion(s,d,s.clue.cell);if((q.photo??q.media?.file)?.startsWith("media/v16/")){s.reading=undefined;reveal(s,d,now,"missed");changed=true;return out();}
  }
  if(s.reading){
   if(a.type==="read-done"&&seat===0&&(s.clue?s.clue.cell===a.cell:s.phase==="final")){
+   const gate=activeMediaWait(s,d);if(gate&&(a.mediaKey!==gate.key||!s.players.every((_,i)=>gate.ready.includes(i))))return out("Дождись готовности всех игроков или пропусти вопрос.");
    finishReading(s,now);changed=true;return out();
   }
   return out("Сначала ведущий дочитает вопрос.");
@@ -223,10 +253,11 @@ export function view(s:Room,d:Deck,actor:string,code:string,rev:number,now:numbe
  const revealed=s.phase==="end"||s.phase==="reveal";
  const resultMedia=predictionReveal(q);
  const partyMod=c?.partyMod?partyById.get(c.partyMod):undefined;
+ const media=activeMediaWait(s,d);
  return {code,rev,now,phase:s.phase,me,host:me===0,max:s.max,picker:s.picker,seen:s.seen,
   players:s.players.map((p,i)=>({name:p.name,points:p.points,correct:p.correct??0,streak:p.streak??0,best:p.best??0,roundPoints:s.arena?p.points-(s.arena.roundBaseline[i]??p.points):undefined,ready:s.phase==="wager"?p.wager!==null:s.phase==="final"?p.final!==null:false,own:i===me,stake:s.phase==="end"?p.wager:undefined})),
   arena:s.arena?{round:s.arena.round+1,total:3}:undefined, prices:s.arena?Array.from({length:5},(_,i)=>priceAt(s,i)):undefined,
-  themes:d.rounds.map(r=>r.name),finalTheme:d.finalTheme??"Умом дурь не понять",rules:s.rules,reading:s.reading,openAt:s.openAt,deadline:s.reading?0:s.deadline,
+  themes:d.rounds.map(r=>r.name),finalTheme:d.finalTheme??"Умом дурь не понять",rules:s.rules,reading:s.reading,openAt:s.openAt,deadline:s.reading?0:s.deadline,...(s.mediaSync===1?{mediaSync:1 as const}:{}),...(media?{mediaGate:{key:media.key,ready:media.ready.length,total:s.players.length,expiresAt:media.expiresAt,...(me>=0?{ownReady:media.ready.includes(me)}:{})}}:{}),
   ownWager:s.players[me]?.wager??null,ownFinal:s.players[me]?.final!==null&&s.players[me]?.final!==undefined,
   clue:c?{partyMod:partyMod?{title:partyMod.title,description:partyMod.description,targeted:targeted.has(partyMod.id),spent:!!c.partySettled}:undefined,partyEffects:c.partyEffects,cell:c.cell,window:c.window,winner:c.winner,tried:c.tried,lastName:c.lastName,value:c.value,rawPrice:c.rawPrice,big:c.doubled??(c.cell===s.bonus),selection:revealed?c.selection:undefined,outcome:revealed?c.outcome:undefined,twist:c.twist,typed:c.typed,written:revealed?c.written:undefined,ownBid:c.bids?.[me],offered:c.bids?.filter(x=>x!==null).length,bidMax:s.phase==="bid"&&me>=0?bidMax(s,me):undefined}:null,
   question:q?{prompt:q.prompt,visual:q.visual,photo:q.photo,media:q.media,...(revealed&&resultMedia?{revealMedia:resultMedia}:{}),dj:!!c?.dj||undefined,djUrl:c?.dj&&me===0&&!revealed?q.djUrl:undefined,alt:resultMedia&&!revealed?undefined:(modOptions(s)?.catalog===27||modOptions(s)?.catalog===28||modOptions(s)?.catalog===29||modOptions(s)?.catalog===30||modOptions(s)?.catalog===31||modOptions(s)?.catalog===32||modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46||modOptions(s)?.catalog===47||modOptions(s)?.catalog===48||modOptions(s)?.catalog===49||modOptions(s)?.catalog===50||modOptions(s)?.catalog===51||modOptions(s)?.catalog===52||modOptions(s)?.catalog===53)&&!revealed&&((q.photo??q.media?.file)?.startsWith("media/v16/")||(modOptions(s)?.catalog===33||modOptions(s)?.catalog===34||modOptions(s)?.catalog===35||modOptions(s)?.catalog===36||modOptions(s)?.catalog===37||modOptions(s)?.catalog===38||modOptions(s)?.catalog===39||modOptions(s)?.catalog===40||modOptions(s)?.catalog===41||modOptions(s)?.catalog===42||modOptions(s)?.catalog===43||modOptions(s)?.catalog===44||modOptions(s)?.catalog===45||modOptions(s)?.catalog===46||modOptions(s)?.catalog===47||modOptions(s)?.catalog===48||modOptions(s)?.catalog===49||modOptions(s)?.catalog===50||modOptions(s)?.catalog===51||modOptions(s)?.catalog===52||modOptions(s)?.catalog===53)&&!!q.photo)?undefined:q.alt,credit:revealed?q.credit:undefined,source:revealed?q.source:undefined,license:revealed?q.license:undefined,reference:revealed?q.reference:undefined,
