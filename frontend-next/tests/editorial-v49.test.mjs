@@ -50,7 +50,7 @@ test('ordinary+constructor current overlap identities remain precisely audited o
   for(const c of all.filter(c=>c.game===game))if(keys.has(ctorKey(c)))collisions.push(game+'|'+ctorKey(c));
  }
  assert.equal(n,1842);
- assert.deepEqual(collisions.sort(),["identity|плаксик","imposter|бекрумс | пустой тц","identity|черемша","alias|хлопушка","alias|презерватив","alias|бенгальский огонь","alias|караоке","alias|любовный треугольник","spy|елочный базар","imposter|апельсин | мандарин"].sort());
+ assert.deepEqual(collisions.sort(),["identity|плаксик","imposter|бекрумс | пустой тц","identity|черемша","alias|хлопушка","alias|бенгальский огонь","alias|караоке","alias|любовный треугольник","spy|елочный базар","imposter|апельсин | мандарин"].sort());
  assert.deepEqual((await restoreAuditedHistoricalOverlaps(collisions)).sort(),['identity|плаксик','imposter|бекрумс | пустой тц','imposter|комплимент | подкат','identity|черемша','alias|хлопушка','alias|кликбейт','alias|презерватив','alias|бенгальский огонь','alias|караоке','alias|любовный треугольник','spy|елочный базар','imposter|апельсин | мандарин','imposter|магазин белья | секс шоп'].sort());
 });
 

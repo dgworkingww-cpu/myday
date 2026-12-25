@@ -111,7 +111,7 @@ class GameGuard extends React.Component<{children:React.ReactNode;onBack:()=>voi
 function Tusnya(){
  const [invite,setInvite]=useState(()=>parseLobbyInvite(new URLSearchParams(location.search).get("invite")));
  const [section,setSection]=useState<Section>(()=>invite?.game??"home"),[askExit,setAskExit]=useState(false),[trendMood,setTrendMood]=useState<Mood>("holiday"),[trendReady,setTrendReady]=useState(false),[catalogFilter,setCatalogFilter]=useState<GameCategory>("all"),[mode,setMode]=useState<GameMode>(()=>invite?"online":"local");
- const [filtersOpen,setFiltersOpen]=useState(false),filterButton=useRef<HTMLButtonElement>(null);
+ const [filtersOpen,setFiltersOpen]=useState(false),filterButton=useRef<HTMLButtonElement>(null),searchInput=useRef<HTMLInputElement>(null),emptyCatalogAction=useRef<HTMLButtonElement>(null),pendingFavoriteFocus=useRef<GameId|"empty"|null>(null),searchFocusedBeforePointer=useRef(false);
  const keepPlaying=useRef<HTMLButtonElement>(null),allGames=useRef<HTMLButtonElement>(null),catalog=useRef<HTMLDivElement>(null),returnToCatalog=useRef(false);
  const shell=useRef<HTMLElement>(null),flight=useRef<()=>void>(()=>{}),pendingArtwork=useRef<ArtworkSnapshot|undefined>(undefined),returnAnchor=useRef<{game:GameId;top:number}|undefined>(undefined);
  const account=telegram?.initDataUnsafe?.user?.id;
@@ -133,7 +133,30 @@ function Tusnya(){
  const rowHasHub=(index:number,columns:number)=>visibleIds.slice(Math.floor(index/columns)*columns,Math.floor(index/columns)*columns+columns).some(hasHubLink);
  const jumpToGames=()=>{const title=catalog.current?.querySelector<HTMLElement>(".tusnya-catalog-title");if(!title)return;title.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});title.focus({preventScroll:true});};
  const updatePrefs=(next:typeof prefs)=>{setPrefs(next);writeCatalogPreferences(next,account);};
- const favorite=(id:GameId)=>{tusnyaHaptic("selection");updatePrefs(catalogFavorite(prefs,id));};
+ const favorite=(id:GameId)=>{
+  // Removing the focused button from a filtered favorites list must not
+  // return keyboard focus to the page body. The next visible card is stable.
+  if(catalogFilter==="favorites"&&prefs.favorites.includes(id)){
+   const index=visibleIds.indexOf(id);
+   pendingFavoriteFocus.current=visibleIds[index+1]??visibleIds[index-1]??"empty";
+  }
+  tusnyaHaptic("selection");updatePrefs(catalogFavorite(prefs,id));
+ };
+ useLayoutEffect(()=>{
+  const target=pendingFavoriteFocus.current;
+  if(target===null)return;
+  pendingFavoriteFocus.current=null;
+  if(target==="empty"){emptyCatalogAction.current?.focus();return;}
+  const tile=catalog.current?.querySelector(`.tusnya-game-tile[data-game="${target}"]`);
+  tile?.closest(".tusnya-game-wrap")?.querySelector<HTMLButtonElement>(".tusnya-tile-favorite")?.focus();
+ },[prefs.favorites]);
+ const clearSearch=(event:React.MouseEvent<HTMLButtonElement>)=>{
+  // Keyboard/assistive activation needs a new focus target; a touch after
+  // dismissing the keyboard must not reopen it merely to clear the filter.
+  const restore=event.detail===0||searchFocusedBeforePointer.current;
+  searchFocusedBeforePointer.current=false;
+  event.preventDefault();setQuery("");if(restore)searchInput.current?.focus();
+ };
  const localGame=section!=="home";
  const stopFlight=()=>{flight.current();flight.current=()=>{};pendingArtwork.current=undefined;};
  const captureScreen=()=>{stopFlight();pendingArtwork.current=captureArtwork(screenArtwork(shell.current));};
@@ -193,13 +216,13 @@ function Tusnya(){
    </details>
    <div className="tusnya-section-heading tusnya-catalog-title" tabIndex={-1}><h2>Выбирай игру</h2><span>20 ИГР</span></div>
    <div className="tusnya-catalog-tools" onKeyDown={e=>{if(filtersOpen&&e.key==="Escape"){e.preventDefault();closeFilters();}}}>
-    <div className="tusnya-catalog-search-row"><label className="tusnya-search"><Search size={20} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Найти игру" aria-label="Найти игру"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Очистить поиск"><X size={18}/></button>}</label>
+    <div className="tusnya-catalog-search-row"><label className="tusnya-search"><Search size={20} aria-hidden="true"/><input ref={searchInput} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Найти игру" aria-label="Найти игру"/>{query&&<button type="button" onPointerDown={()=>{searchFocusedBeforePointer.current=document.activeElement===searchInput.current;}} onPointerCancel={()=>{searchFocusedBeforePointer.current=false;}} onClick={clearSearch} aria-label="Очистить поиск"><X size={18}/></button>}</label>
      <button type="button" ref={filterButton} className="tusnya-filter-disclosure" aria-expanded={filtersOpen} aria-controls="tusnya-more-filters" data-active={!!moreCategory} onClick={()=>setFiltersOpen(v=>!v)}><SlidersHorizontal size={17} aria-hidden="true"/><span>Подборки</span><ChevronDown size={14} aria-hidden="true"/></button></div>
     <div className="tusnya-filter-list tusnya-filter-quick" role="group" aria-label="Быстрые подборки">{([{id:"all",label:"Все игры",icon:Gamepad2},{id:"favorites",label:"Избранное",icon:Heart},onlineCategory] as const).map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>chooseFilter(c.id)}><c.icon size={14} aria-hidden="true"/>{c.label}</button>)}</div>
     <div id="tusnya-more-filters" hidden={!filtersOpen}>{filtersOpen&&<div className="tusnya-filter-list tusnya-filter-more" role="group" aria-label="Другие подборки">{categories.map(c=><button type="button" key={c.id} aria-pressed={catalogFilter===c.id} onClick={()=>chooseFilter(c.id,true)}><c.icon size={14} aria-hidden="true"/>{c.label}</button>)}</div>}</div>
    </div>
    <div className="tusnya-catalog-summary"><p className="tusnya-catalog-status" role="status">{moreCategory&&<><strong>{moreCategory.label}</strong> · </>}Найдено: <b>{visibleIds.length}</b> из 20</p>{(prefs.favorites.length>0||(prefs.autoSort!==false&&prefs.recent.length>0))&&<span><History size={13}/> {prefs.favorites.length>0?"Избранное сверху":"Недавние сверху"}</span>}</div>
-   {visibleIds.length===0?<section className="tusnya-empty"><Heart size={30} aria-hidden="true"/><h3>{query?"Ничего не нашлось":"Здесь пока пусто"}</h3><p>{query?"Попробуй другое название.":"Сохраняй любимые игры сердечком на карточке."}</p><button type="button" onClick={()=>{setCatalogFilter("all");setFiltersOpen(false);setQuery("");}}>Все игры</button></section>:<section data-category={catalogFilter} className="tusnya-catalog-group tusnya-unified" aria-label="Каталог игр"><div className="tusnya-party-grid">
+   {visibleIds.length===0?<section className="tusnya-empty"><Heart size={30} aria-hidden="true"/><h3>{query?"Ничего не нашлось":"Здесь пока пусто"}</h3><p>{query?"Попробуй другое название.":"Сохраняй любимые игры сердечком на карточке."}</p><button type="button" ref={emptyCatalogAction} onClick={()=>{setCatalogFilter("all");setFiltersOpen(false);setQuery("");catalog.current?.querySelector<HTMLElement>(".tusnya-catalog-title")?.focus();}}>Все игры</button></section>:<section data-category={catalogFilter} className="tusnya-catalog-group tusnya-unified" aria-label="Каталог игр"><div className="tusnya-party-grid">
     {visibleIds.map((game,index)=>{
      const x=gameArt[game],liked=prefs.favorites.includes(game),online=isOnline(game)||game==="svoyak"||game==="caption"||game==="phone"||game==="lie";
      return <article className="tusnya-game-wrap" key={game} data-aux-pair={rowHasHub(index,2)} data-aux-triple={rowHasHub(index,3)}><button type="button" className="tusnya-game-tile" aria-label={game==="svoyak"?"Открыть Свояк":"Играть в "+x.name+((game==="caption"||game==="phone"||game==="lie")?". На одном телефоне":online?". Онлайн по коду или на одном телефоне":". На одном телефоне")} data-game={game} onClick={e=>chooseGame(game,e.currentTarget)}>

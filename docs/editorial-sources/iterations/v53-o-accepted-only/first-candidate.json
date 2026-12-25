@@ -1,0 +1,2570 @@
+{
+  "base": "V53 readable source actual catalog53 6443 selectors, staged N25/C26 separately crosschecked",
+  "baseInventorySHA256": "9da8f4c594ba374505f66f6345dfd8bf848c83ca20f701661fe1b4e7cb14dd80",
+  "v52InventorySHA256": "9da8f4c594ba374505f66f6345dfd8bf848c83ca20f701661fe1b4e7cb14dd80",
+  "auditManifestSHA256": "937bf3f6f38a4df8a3eb21f6bad2ae4784fcb4617ed88dde4d5d59911132c381",
+  "auditSHA256": "168216c4c57bd56577ca39a750d34c4e3d63b853f14931deeedea7116bd8c5de",
+  "stagedNAcceptedSHA256": [
+    "95c847840e0e6d180e14e59357777c4f052a242cf752c33f41ec74c5b525cdc4",
+    "e0d88e4b97042d1b951103da6aeb3e8dab58a7246ac23423db0d7170c822a7e7"
+  ],
+  "stagedCInventorySHA256": "b17af71b35e02a991362e9e6c95ed0e89eec9964bbceb7872fc3bd2c45b619ee",
+  "rows": [
+    {
+      "sampleIndex": 7,
+      "id": "ordinary:auction:spicy:ab13cc3725c9ff515286",
+      "auditedId": "ordinary:auction:spicy:ab13cc3725c9ff515286",
+      "scope": "ordinary",
+      "game": "auction",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Неловкие комплименты",
+      "beforePayload": "Неловкие комплименты",
+      "beforePromptDigest": "c20a30d0a5ca0a92d4c8fdcfb952144796946c22d2323cf243c6f32ec0b6275b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Комплименты, которые звучат как отзыв о сексе на маркетплейсе.",
+      "afterPayload": "Комплименты, которые звучат как отзыв о сексе на маркетплейсе.",
+      "afterPromptDigest": "02e66a0dbfe05456ae6dd938650bbf2daa2abe50224bfbc610425e3ca044f570",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete recognizable review format and adult flirting; many distinct fictional lines, no real person rated.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "Generic awkward compliment list, no concrete constraint or distinctly adult context.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5294117647058824,
+          "constructor:b16-au-027",
+          "Перечисли комплименты, которые звучали бы смешно в инструкции по сборке шкафа."
+        ],
+        [
+          0.5084745762711864,
+          "ordinary:auction:smart:cf5f09aa4c75a5faea19",
+          "Признаки, что восторженный отзыв на маркетплейсе написал ИИ."
+        ],
+        [
+          0.48,
+          "ordinary:auction:smart:0128dcfca83daceaa6f7",
+          "Космические объекты, которые знает каждый"
+        ],
+        [
+          0.45901639344262296,
+          "constructor:b11-au-021",
+          "Сколько автозамен, которые испортят любовное сообщение, назовёшь?"
+        ],
+        [
+          0.45454545454545453,
+          "constructor:b10-au-030",
+          "Сколько фраз на свидании звучат так, будто собеседник продаёт тебе кредит?"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration"
+    },
+    {
+      "sampleIndex": 12,
+      "id": "constructor:t15-auction-001",
+      "auditedId": "constructor:t15-auction-001",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Сколько школьных предметов назовёшь?",
+      "beforePayload": {
+        "id": "t15-auction-001",
+        "game": "auction",
+        "prompt": "Сколько школьных предметов назовёшь?",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "2b41a6bce9127f704c1dfc8156546197a7f6c6d808c0665931280124d34d6889",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Самые нелепые отмазки за двойку, которую нужно показать родителям.",
+      "afterPayload": {
+        "id": "t15-auction-001",
+        "game": "auction",
+        "prompt": "Самые нелепые отмазки за двойку, которую нужно показать родителям.",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "4edb9a00d09486df3c150e41c9099a3fc309665d0278c387b0936c47b7f84555",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Childhood family school conflict, open countable fictional excuses, nostalgic not textbook.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "School subjects list is elementary vocabulary, no joke or stakes beyond speed.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.41935483870967744,
+          "constructor:v53-growth-c-auction-ethics-01",
+          "Отмазки выдуманного героя, который выдал чужую работу за свою."
+        ],
+        [
+          0.4186046511627907,
+          "constructor:b11-au-009",
+          "Сколько нелепых названий подойдут вашей команде по доставке пиццы?"
+        ],
+        [
+          0.4098360655737705,
+          "ordinary:auction:smart:d60be3248d59981a868c",
+          "Вещи в комнате, которыми можно подпереть телефон для съёмки"
+        ],
+        [
+          0.4090909090909091,
+          "constructor:v51-growth-b-auction-secrets-01",
+          "Кодовые названия для сюрприза, который обсуждаешь рядом с именинником."
+        ],
+        [
+          0.4065040650406504,
+          "ordinary:auction:smart:f840b0c20f87ae21ea9b",
+          "Вещи, которые можно использовать вместо штатива для телефона"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 13,
+      "id": "constructor:b16-au-013",
+      "auditedId": "constructor:b16-au-013",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "roast",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Сколько причин придумать вымышленному ведущему, чтобы оправдать кривую вывеску своего шоу?",
+      "beforePayload": {
+        "id": "b16-au-013",
+        "game": "auction",
+        "prompt": "Сколько причин придумать вымышленному ведущему, чтобы оправдать кривую вывеску своего шоу?",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "937e616e6a6cdbb4e2c853fbc05b2f02104eebe99cab2c245154d7497f9dd44f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Отмазки друга, который надел свитер наизнанку и уверяет, что так модно.",
+      "afterPayload": {
+        "id": "b16-au-013",
+        "game": "auction",
+        "prompt": "Отмазки друга, который надел свитер наизнанку и уверяет, что так модно.",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "8f40cd296b65435ff9edc587a8ae7b903879851554062e540e68fd6c531195b9",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific fictional stupid fashion confidence to roast; short and many distinct excuses, unlike existing replacement gift objects.",
+      "previousHardStops": [
+        "clarity"
+      ],
+      "priorIndependentReason": "Long, awkward infinitive chain and limited plausible distinct excuses.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.44776119402985076,
+          "constructor:b10-au-031",
+          "Отмазки Деда Мороза, который после курантов забыл трусы у любовника."
+        ],
+        [
+          0.43103448275862066,
+          "ordinary:auction:holiday:f68038e563aa7e1b7aa6",
+          "Фразы, которые нельзя говорить в новогоднем тосте"
+        ],
+        [
+          0.423728813559322,
+          "constructor:b16-au-024",
+          "Отмазки, если друг случайно нашёл твою секс-игрушку"
+        ],
+        [
+          0.39622641509433965,
+          "ordinary:auction:smart:a20b4bb694cdd240a7bb",
+          "Вещи, которые не работают без интернета"
+        ],
+        [
+          0.390625,
+          "constructor:v53-growth-c-auction-ethics-01",
+          "Отмазки выдуманного героя, который выдал чужую работу за свою."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 22,
+      "id": "constructor:b12-co-038",
+      "auditedId": "constructor:b12-co-038",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+      "beforePayload": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "056d120d5e4243b2735aa714b0187a4c9b6bc72ec0ad489740ad3cdaaf5d2bfc",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Подсудимый принёс крашу договор со штрафом за отказ от секса.",
+      "afterPayload": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый принёс крашу договор со штрафом за отказ от секса.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "e8664e17e37f76cfe3b569e0a7e0d32004e36ffe472ca8d3ca2eed6cd923712c",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clear fictional coercive red flag, adult attraction, concise charge; court evaluates rather than requiring any actual agreement or sexual act.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Self-centered photo framing may be rude but not adult-level-four or crush-specific red flag.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5370370370370371,
+          "constructor:b16-co-027",
+          "Подсудимый требует деньги за каждое чужое «скучаю»."
+        ],
+        [
+          0.528,
+          "constructor:v40-sparse-court-redflags-01",
+          "Подсудимый выдаёт партнёру штрафные баллы за долгие ответы в чате."
+        ],
+        [
+          0.5135135135135135,
+          "constructor:b06-co-012",
+          "Подсудимый прислал бывшему договор о возврате любимой кружки с неустойкой за каждый день."
+        ],
+        [
+          0.5034965034965035,
+          "constructor:b12-co-008",
+          "Подсудимый принёс друзьям огромный пакет сладостей, в котором оказалась одна конфета."
+        ],
+        [
+          0.49572649572649574,
+          "constructor:v53-growth-c-court-opinion-01",
+          "Подсудимый отбирал у гостей по печенью за каждое «невкусно»."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 33,
+      "id": "constructor:b07-da-037",
+      "auditedId": "constructor:b07-da-037",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Озвучь вымышленное любовное голосовое, в котором тебя постоянно перебивает будильник.",
+      "beforePayload": {
+        "id": "b07-da-037",
+        "game": "dare",
+        "prompt": "Озвучь вымышленное любовное голосовое, в котором тебя постоянно перебивает будильник.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "31250c0755d47308b6c26470541c8c2e0429f0d6831e41a55a4ea9b1e09bcb2f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Озвучь выдуманную голосовуху крашу: оправдайся, зачем репетировал стоны перед зеркалом. Не отправляй.",
+      "afterPayload": {
+        "id": "b07-da-037",
+        "game": "dare",
+        "prompt": "Озвучь выдуманную голосовуху крашу: оправдайся, зачем репетировал стоны перед зеркалом. Не отправляй.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "dc5e1af33eea3f45b6f8f6c9e94f7faba71916256a73e30867ec5fabd26393a3",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Solo fictional adult chat confession and awkward performance; no actual recording/contact, no forced personal disclosure.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Ordinary romantic voice message with alarm creates mild interruption, not level-four adult confession.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4276729559748428,
+          "constructor:b18-da-030",
+          "Объяви экстренную новость: краш прочитал признание и не ответил."
+        ],
+        [
+          0.3930635838150289,
+          "constructor:b15-da-030",
+          "Запиши воображаемую голосовуху с признанием крашу голосом банковского робота."
+        ],
+        [
+          0.3825136612021858,
+          "constructor:b15-da-024",
+          "Озвучь, как герой оправдывается, когда секс-игрушка завибрировала в его рюкзаке в гостях."
+        ],
+        [
+          0.3756906077348066,
+          "constructor:t15-dare-010",
+          "Разыграй свидание, где оба пытаются вспомнить имя собеседника и ни один не признаётся."
+        ],
+        [
+          0.375,
+          "ordinary:dare:memes:6c1161d3e3fbea9178e8",
+          "Озвучь как ведущий закрытие сезона «Верните 2016»."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 35,
+      "id": "constructor:b15-da-001",
+      "auditedId": "constructor:b15-da-001",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "parties",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Объяви опоздавший чайник главным гостем вечеринки с торжественной речью на 10 секунд.",
+      "beforePayload": {
+        "id": "b15-da-001",
+        "game": "dare",
+        "prompt": "Объяви опоздавший чайник главным гостем вечеринки с торжественной речью на 10 секунд.",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "203e5cb10662d79824af78a29a752584984279cd14d633d316533748265921da",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Объяви опоздавший чайник главным гостем вечеринки, словно он звезда.",
+      "afterPayload": {
+        "id": "b15-da-001",
+        "game": "dare",
+        "prompt": "Объяви опоздавший чайник главным гостем вечеринки, словно он звезда.",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "d4e76d58a37a34f3863cc65897916ff6b63da5cf1d270209f1d18cee9d90f4e5",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Preserves original comic kettle welcome; removes fixed stopwatch conflicting with configurable duration, no actual equipment required.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Hardcoded ten-second performance conflicts with configurable/untimed dare mechanics; kettle personification itself workable.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4492753623188406,
+          "constructor:b07-da-026",
+          "Объяви начало романтического ужина голосом контролёра на железной дороге."
+        ],
+        [
+          0.432,
+          "constructor:b18-da-026",
+          "Продай халат с названием «главный свидетель неловкой ночёвки»."
+        ],
+        [
+          0.42276422764227645,
+          "ordinary:dare:smart:a40c26e6d929215d2322",
+          "Объясни, как работает холодильник, без слов про холод и еду."
+        ],
+        [
+          0.42016806722689076,
+          "ordinary:dare:party:f15ee18db0cbb227ae4d",
+          "Объяви в роли пристава: холодильник арестован за долги."
+        ],
+        [
+          0.4107142857142857,
+          "ordinary:dare:holiday:7412aa7887cc344efb52",
+          "Поздравь всех голосом спортивного комментатора."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 44,
+      "id": "constructor:b15-fl-029",
+      "auditedId": "constructor:b15-fl-029",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Соглашается обсуждать только те взрослые темы, про которые заранее договорились все участники.",
+      "beforePayload": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "Соглашается обсуждать только те взрослые темы, про которые заранее договорились все участники.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "4a4eb45bfd02fa622de6294829e4cf907829f92a04a6c0c73f63948c3487aada",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "В три ночи включает на колонке запись своих стонов, пока гости пытаются заснуть.",
+      "afterPayload": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "В три ночи включает на колонке запись своих стонов, пока гости пытаются заснуть.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "4972cea552f4f0344e53458e3edbd526b86fb8d26002d7f8256f2fb39e692245",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Adult late-night nuisance fictional red flag, no actual audio/recording/request; judge socially awkward behavior.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Consent agreement is a valid boundary but not a level-five adult humorous red-flag situation.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4492753623188406,
+          "constructor:b04-fl-002",
+          "Не включает музыку громче, когда пассажир пытается поговорить."
+        ],
+        [
+          0.4161073825503356,
+          "constructor:b04-fl-017",
+          "На стадии флирта ревнует к знакомому, который просто помог донести пакет."
+        ],
+        [
+          0.4,
+          "ordinary:flag:holiday:91b7ea1477c556eb5362",
+          "В качестве тоста включает голосовуху из 2016-го."
+        ],
+        [
+          0.4,
+          "constructor:v42-a-flag-exes-03",
+          "С бывшими делит подписку на кино, но фильмы смотрят строго по отдельности."
+        ],
+        [
+          0.39751552795031053,
+          "constructor:b04-fl-028",
+          "Вместо нормального вопроса на свидании просит зачитать свой личный тост в его честь."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 58,
+      "id": "constructor:b11-im-021",
+      "auditedId": "constructor:b11-im-021",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Признаться на расстоянии",
+      "beforePayload": {
+        "id": "b11-im-021",
+        "game": "imposter",
+        "prompt": "Признаться на расстоянии",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Любовное письмо",
+          "Романтическое голосовое"
+        ]
+      },
+      "beforePromptDigest": "e2e422d3cf5fa4b86488714ef9ddb664b59d21b3f6930188ec1fae3747a3266d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Интимное признание не в тот чат",
+      "afterPayload": {
+        "id": "b11-im-021",
+        "game": "imposter",
+        "prompt": "Интимное признание не в тот чат",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Интимное признание в семейном чате",
+          "Интимное признание в рабочем чате"
+        ]
+      },
+      "afterPromptDigest": "910e200c47e99ffc8b47fb13529a745dd3112855c6763794786b09c280754ace",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two distinct accidental adult chat confession audiences; overlapping clue space with family versus colleagues distinguishable, never send real message.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Love letter and romantic voice note are ordinary romance, not adult-level-four confession.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6037735849056604,
+          "constructor:b16-im-029",
+          "Интимное общение ночью"
+        ],
+        [
+          0.5581395348837209,
+          "constructor:b16-im-030",
+          "Не в тот чат"
+        ],
+        [
+          0.5538461538461539,
+          "ordinary:imposter:spicy:c7850ff6e8f35c009dea",
+          "Пьяное признание / Пьяная голосовуха"
+        ],
+        [
+          0.5106382978723404,
+          "constructor:b16-im-016",
+          "Символ признания"
+        ],
+        [
+          0.4897959183673469,
+          "constructor:v53-growth-c-imposter-greenflags-01",
+          "Внимание к мелочам"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 60,
+      "id": "constructor:b16-im-031",
+      "auditedId": "constructor:b16-im-031",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Витрина белья",
+      "beforePayload": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Витрина белья",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Боди",
+          "Корсет"
+        ]
+      },
+      "beforePromptDigest": "0fa804775c9cf2ddf622f45191aa55486f6dc2dc57a7adeab33ab75b120ca124",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Интимные секреты под кроватью",
+      "afterPayload": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Интимные секреты под кроватью",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Спрятанный вибратор",
+          "Спрятанный эротический дневник"
+        ]
+      },
+      "afterPromptDigest": "dae269f5638525faffb874d884eecffc9f74e72b5f72fb8f76f557ce1654aa6f",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two different hidden adult personal objects, one device and one written item, fair indirect clues; no actual property or secret disclosure.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Two clothing items are distinguishable but ordinary vocabulary, no level-five intimate secret.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5714285714285714,
+          "constructor:b16-im-027",
+          "Интимный намёк крашу"
+        ],
+        [
+          0.5490196078431373,
+          "constructor:b16-im-029",
+          "Интимное общение ночью"
+        ],
+        [
+          0.4888888888888889,
+          "constructor:b11-im-034",
+          "Интимная покупка"
+        ],
+        [
+          0.4745762711864407,
+          "constructor:b11-im-038",
+          "Тайные аксессуары для взрослых"
+        ],
+        [
+          0.45614035087719296,
+          "constructor:b16-im-025",
+          "Секреты в вымышленном романе"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 64,
+      "id": "ordinary:lie:party:cd6cf42b104a9ec77511",
+      "auditedId": "ordinary:lie:party:cd6cf42b104a9ec77511",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "История, почему я опоздал на важную встречу.",
+      "beforePayload": "История, почему я опоздал на важную встречу.",
+      "beforePromptDigest": "ce411d02ab60b3544671a1f7c622d413e6b96f0eb43fc95adf33a970a1ef29c3",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два нелепых оправдания опоздания, которые ты реально слышал, и одно выдуманное.",
+      "afterPayload": "Два нелепых оправдания опоздания, которые ты реально слышал, и одно выдуманное.",
+      "afterPromptDigest": "701ce1870c5e21621aefcecc065de529b9e39e91f892a7a6da7d75aeb98bb74a",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit two real heard excuses and invented third; familiar party anecdotes, no personal details needed.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Single late-meeting anecdote, no explicit two truths/one lie.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.7361111111111112,
+          "ordinary:lie:holiday:885ac348f187598514c3",
+          "Два новогодних обещания, которые ты реально нарушал, и одно выдуманное."
+        ],
+        [
+          0.7176470588235294,
+          "constructor:b09-li-036",
+          "Два нелепых места для первого свидания, которые тебе действительно предлагали, и одно выдуманное."
+        ],
+        [
+          0.7152317880794702,
+          "constructor:b18-li-022",
+          "Два неловких сообщения, которые ты реально отправлял крашу, и одно выдуманное."
+        ],
+        [
+          0.7151515151515152,
+          "constructor:b09-li-032",
+          "Два смешных имени для романтического контакта, которые ты реально слышал, и одно выдуманное."
+        ],
+        [
+          0.697986577181208,
+          "constructor:v53-growth-c-lie-nonsense-01",
+          "Два реальных нелепых названия блюд, которые ты встречал, и одно придуманное."
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration"
+    },
+    {
+      "sampleIndex": 70,
+      "id": "constructor:b18-li-021",
+      "auditedId": "constructor:b18-li-021",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Две странные покупки, которые неловко показать, и одна выдумка.",
+      "beforePayload": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Две странные покупки, которые неловко показать, и одна выдумка.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "278b7592f41df7da06a98e5ce45609ca38064cf6a9183ae8c9dc1570996fc2b8",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две неловкие оговорки о сексе, которые ты слышал за обычным столом, и одну выдуманную. Без имён.",
+      "afterPayload": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Две неловкие оговорки о сексе, которые ты слышал за обычным столом, и одну выдуманную. Без имён.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "a378fa8968ed88a23f02901d7cc7e9e8f4d2bf9400016e1e05a571d7ff5da45d",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Distinct bawdy accidental remarks rather than N sex-shop purchase anecdotes; voluntary heard situations without actual identities.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Unspecified awkward purchases can be entirely nonadult; no actual bawdy subject.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.788235294117647,
+          "ordinary:lie:spicy:875bfec26c7e4eef1c47",
+          "Две неловкие истории из секс-шопа, которые ты слышал, и одну выдуманную. Без имён."
+        ],
+        [
+          0.6951219512195121,
+          "constructor:b18-li-038",
+          "Две неловкие фразы про секс, которые ты слышал на свидании, и одну выдумай."
+        ],
+        [
+          0.6703296703296703,
+          "constructor:t15-lie-009",
+          "Две реальные неловкие фразы, которые ты слышал во время близости, и одна выдуманная. Без имён."
+        ],
+        [
+          0.5987261146496815,
+          "constructor:b18-li-011",
+          "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+        ],
+        [
+          0.5925925925925926,
+          "ordinary:lie:holiday:e40504f250453adf6046",
+          "Два блюда, которые ты реально ел за новогодним столом, и одно выдуманное."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 75,
+      "id": "constructor:b03-ne-013",
+      "auditedId": "constructor:b03-ne-013",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Использовал романтический стикер в деловом сообщении и заметил это слишком поздно.",
+      "beforePayload": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Использовал романтический стикер в деловом сообщении и заметил это слишком поздно.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "2891da9113f811e8115a01e0f3f3c4f0c8ade34d37405e915900f1fba0f9323d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Я никогда не пытался исправить «секс» на «кекс», отправив сообщение не туда.",
+      "afterPayload": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Я никогда не пытался исправить «секс» на «кекс», отправив сообщение не туда.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "92c5b416de0c9797a38310cc655c54c05555cc79d06ac378c012dfcd51e23827",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific awkward adult chat mishap, wordplay, voluntary self-report; no actual message requested.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Romantic sticker in office likely tame, high adult chat confession not established.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6142857142857143,
+          "constructor:b19-ne-044",
+          "Я никогда не пытался красиво снять куртку на свидании и не запутывался."
+        ],
+        [
+          0.5548387096774193,
+          "constructor:b15-ne-008",
+          "Я никогда не пытался выйти с вечеринки незаметно, но попадал в самый центр общего фото."
+        ],
+        [
+          0.547945205479452,
+          "constructor:b19-ne-010",
+          "Я никогда не принимал чужой пакет с едой на вечеринке за собственный подарок."
+        ],
+        [
+          0.54421768707483,
+          "constructor:b15-ne-005",
+          "Я никогда не кивал на занятии, пока пытался понять, на какой мы вообще странице."
+        ],
+        [
+          0.5256410256410257,
+          "constructor:v47-growth-a-never-roast-02",
+          "Я никогда не просил человека говорить покороче, отправив ему голосовое на четыре минуты."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 83,
+      "id": "constructor:b06-ph-001",
+      "auditedId": "constructor:b06-ph-001",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "family",
+        "childhood"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Маленький мальчик принёс на урок банку с жабой и объяснил, что это его домашний психолог.",
+      "beforePayload": {
+        "id": "b06-ph-001",
+        "game": "phone",
+        "prompt": "Маленький мальчик принёс на урок банку с жабой и объяснил, что это его домашний психолог.",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "beforePromptDigest": "915896488d2933a34dc60a2adf23a8dbc0901a930739fed74fa0e3ccdbd2254a",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Мама в панике вытряхивает жабу из школьного рюкзака.",
+      "afterPayload": {
+        "id": "b06-ph-001",
+        "game": "phone",
+        "prompt": "Мама в панике вытряхивает жабу из школьного рюкзака.",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "afterPromptDigest": "f771806608c69fa17d6b013c184aabed9eb27bf36293f16559ec569d7cc52ff0",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Single visible childhood/family scene, no invisible frog profession or multi-step narrative.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Second half explains invisible professional identity; drawing cannot distinguish frog as psychologist from frog brought to class.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.46153846153846156,
+          "constructor:v53-growth-c-phone-secrets-02",
+          "Кот выкапывает секретную коробку из цветочного горшка."
+        ],
+        [
+          0.4482758620689655,
+          "constructor:b03-ph-011",
+          "Мама раскрывает коробку из секс-шопа прямо на семейной фотографии."
+        ],
+        [
+          0.44660194174757284,
+          "constructor:t15-phone-001",
+          "В зале суда чайник требует жилплощадь у холодильника."
+        ],
+        [
+          0.4444444444444444,
+          "ordinary:phone:party:119fc224ba3ba7b32837",
+          "Повар упаковывает целый арбуз в коробку от пиццы."
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b10-ph-010",
+          "Мама выгуливает огромную сумку."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 84,
+      "id": "constructor:t15-phone-001",
+      "auditedId": "constructor:t15-phone-001",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "absurd",
+        "nonsense"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "В зале суда чайник требует жилплощадь у холодильника.",
+      "beforePayload": {
+        "id": "t15-phone-001",
+        "game": "phone",
+        "prompt": "В зале суда чайник требует жилплощадь у холодильника.",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "38b29db02909e1cc8e4a04867a9e645d9cf874010125d18af500b0e564416915",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Чайник боксирует с холодильником на ринге.",
+      "afterPayload": {
+        "id": "t15-phone-001",
+        "game": "phone",
+        "prompt": "Чайник боксирует с холодильником на ринге.",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "dc15446d2f0cf5761aa29b474563e5be17741b57700682acfa9d699b9e33bac9",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two recognizable household objects, ring and boxing gloves/pose; one absurd drawable frame.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Abstract demand for living space cannot be rendered unambiguously with visible objects alone.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5,
+          "ordinary:phone:holiday:fe092e245212043e4df9",
+          "Два пельменя танцуют вокруг ёлки в холодильнике."
+        ],
+        [
+          0.48936170212765956,
+          "constructor:b11-ph-009",
+          "Человек фотографирует своё селфи в зеркальном чайнике."
+        ],
+        [
+          0.4523809523809524,
+          "ordinary:phone:holiday:ef4b9a4514c31fa00f87",
+          "Мужик на горке катается верхом на мандарине."
+        ],
+        [
+          0.4222222222222222,
+          "constructor:b11-ph-026",
+          "Комедийный изменщик прячет два одинаковых подарка."
+        ],
+        [
+          0.4146341463414634,
+          "constructor:b12-ph-014",
+          "Двое бывших разделяют холодильные магниты."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 89,
+      "id": "constructor:b12-ra-031",
+      "auditedId": "constructor:b12-ra-031",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark",
+        "newYear"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Насколько неловко встретить первое января у краша и понять, что у тебя с собой только костюм Деда Мороза?",
+      "beforePayload": {
+        "id": "b12-ra-031",
+        "game": "ranking",
+        "prompt": "Насколько неловко встретить первое января у краша и понять, что у тебя с собой только костюм Деда Мороза?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "e78c4e94eb73e336dad808df92025916f050f5df8f9f52d8110804f124bfd83f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Насколько кринжово, если после курантов краш достаёт вместо презерватива конфету с ёлки?",
+      "afterPayload": {
+        "id": "b12-ra-031",
+        "game": "ranking",
+        "prompt": "Насколько кринжово, если после курантов краш достаёт вместо презерватива конфету с ёлки?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "146a9c881e1d2c692f7732c9aec9e089a34cb401152dcdfc2eb7269c03042a3b",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit adult intimacy mishap after midnight New Year, one short fictional rating scale, no sexual act required.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Holiday costume at crush's home may be mild awkwardness, no level-five adult implication.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5662650602409639,
+          "constructor:b18-ra-026",
+          "Насколько кринжово, если на свадебном торте вместо фигурок стоят две секс-игрушки?"
+        ],
+        [
+          0.4970414201183432,
+          "constructor:v43-a-ranking-exes-03",
+          "Насколько кринжово узнать, что бывший до сих пор записал тебя как экстренный контакт?"
+        ],
+        [
+          0.49162011173184356,
+          "constructor:t15-ranking-004",
+          "Насколько неловко принести пошлый подарок на свидание, которое оказалось встречей с родителями?"
+        ],
+        [
+          0.49079754601226994,
+          "constructor:b12-ra-005",
+          "Насколько хочется исчезнуть, если на защите включился ролик вместо презентации?"
+        ],
+        [
+          0.49032258064516127,
+          "constructor:v43-a-ranking-exes-01",
+          "Насколько неловко, если общий друг зовёт бывшего на твой день рождения?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 98,
+      "id": "constructor:b16-sp-003",
+      "auditedId": "constructor:b16-sp-003",
+      "scope": "constructor",
+      "game": "spy",
+      "mood": null,
+      "topics": [
+        "cars",
+        "stupid"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Автокинотеатр",
+      "beforePayload": {
+        "id": "b16-sp-003",
+        "game": "spy",
+        "prompt": "Автокинотеатр",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "roles": [
+          "Киномеханик",
+          "Кассир",
+          "Парковщик",
+          "Водитель",
+          "Охранник",
+          "Буфетчик"
+        ]
+      },
+      "beforePromptDigest": "d2e5373ca820192e2f4eb2fc03c57c518c33c361cab8fe912f853e5f3cd753d6",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Автомойка, где машины моют зубными щётками",
+      "afterPayload": {
+        "id": "b16-sp-003",
+        "game": "spy",
+        "prompt": "Автомойка, где машины моют зубными щётками",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "roles": [
+          "Мойщик",
+          "Владелец",
+          "Клиент",
+          "Кассир",
+          "Механик оборудования",
+          "Поставщик химии"
+        ]
+      },
+      "afterPromptDigest": "fc015cd6a5bc3619b0a626c9e282885bfd9998a40c3f698b285ea27e6dd0afd8",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clear car venue with visibly absurd central method rather than arbitrary slogan; six distinct plausible location roles, no physical action.",
+      "previousHardStops": [
+        "category"
+      ],
+      "priorIndependentReason": "Drive-in cinema fits cars but not specifically foolishness; same generic venue questions do not support tag.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5135135135135135,
+          "constructor:b06-sp-003",
+          "Автомойка, где забыли закрыть окно"
+        ],
+        [
+          0.45161290322580644,
+          "constructor:b11-sp-033",
+          "Почтовая стойка взрослого бала с любовными записками"
+        ],
+        [
+          0.4117647058823529,
+          "constructor:b16-sp-007",
+          "Выставка старых мобильников"
+        ],
+        [
+          0.41025641025641024,
+          "constructor:b18-sp-030",
+          "Театр, где читают провальные переписки"
+        ],
+        [
+          0.39436619718309857,
+          "constructor:b16-sp-035",
+          "Кондитерская с пошлыми тортами"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 107,
+      "id": "svoyak:53:Геймерская тусовка: Roblox и Mario:3:7e3133e8ecd2c95c3e10",
+      "auditedId": "svoyak:53:Геймерская тусовка: Roblox и Mario:3:7e3133e8ecd2c95c3e10",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какой предмет помогает оседлать свинью в Minecraft?",
+      "beforePayload": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "beforePromptDigest": "5183709a8403d3c0b63c2614b7d3684d330b385ddadecbab5280e7ca5d116440",
+      "beforeMedia": null,
+      "beforeSource": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+      "beforeLicense": null,
+      "afterPrompt": "Что нужно закрепить на свинье в Minecraft, чтобы сесть на неё?",
+      "afterPayload": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "afterPromptDigest": "03b2607d6614a04493f62dd41e5e77eb1a9126036c7e53b1c2881335ee4292b0",
+      "afterMedia": null,
+      "afterSource": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+      "afterLicense": null,
+      "authorReason": "Remove shared answer root «оседлать»; exact tier3 choices/answer/explanation and official source remain. Text-only game fact, no soundtrack or external media.",
+      "previousHardStops": [
+        "answer-giveaway"
+      ],
+      "priorIndependentReason": "Stem uses оседлать, which directly echoes седло; tier recognition becomes word-root retrieval despite fact being correct.",
+      "sourceEvidence": {
+        "role": "official Mojang primary text source, directly verified today; no media",
+        "url": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "checkedAt": "2026-12-25",
+        "evidence": "Official Minecraft mobs page lines 550–553 explicitly identifies saddle as equipment enabling pig mount. Additional official 2025 update confirms pig saddle removal. Existing source/answer/options/tier unchanged.",
+        "corroboratingURL": "https://www.minecraft.net/en-us/article/craftable-saddles-and-fresh-music"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.46153846153846156,
+          "svoyak:53:Зум ломает мозг:3:a046e4c883c97f91f31e",
+          "Что на макрофото похоже на прозрачные кубики из Minecraft?"
+        ],
+        [
+          0.43410852713178294,
+          "svoyak:53:Размер немного вышел из чата:1:50067137ecda82ab5ea8",
+          "Что готовят на фестивале в Сеймуре, чтобы накормить толпу одним блюдом?"
+        ],
+        [
+          0.43243243243243246,
+          "svoyak:53:Улица, ты серьёзно?:1:ae23b24b8155f2115cbe",
+          "Что напоминает заднее сиденье этого чуда с колёсами?"
+        ],
+        [
+          0.423728813559322,
+          "svoyak:53:Природа сломала физику:3:e1632686be635d348053",
+          "Это не лут из Minecraft. Какой зверь оставляет такие кубики?"
+        ],
+        [
+          0.40540540540540543,
+          "svoyak:53:Интернет-абсурд 2026: от осени к декабрю:3:b91fca62d7aaa1375b6e",
+          "Что делает снежный барс с мордой кошки Мэй-Мэй в ноябрьском меме, чтобы привлечь внимание?"
+        ]
+      ],
+      "futureVersion": "future catalog54+ only; preserve exact old board53 and MyDay, same choices/correct/tier/source; no media",
+      "catalog": 53,
+      "theme": "Геймерская тусовка: Roblox и Mario",
+      "tier": 3,
+      "beforeRuntimeQuestion": {
+        "prompt": "Какой предмет помогает оседлать свинью в Minecraft?",
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом.",
+        "reference": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "source": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "aliases": [
+          "Седло"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestion": {
+        "prompt": "Что нужно закрепить на свинье в Minecraft, чтобы сесть на неё?",
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом.",
+        "reference": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "source": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "aliases": [
+          "Седло"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestionDigest": "aa54b386743f6bda1b10f8686b3f6b456b4c17bf541e84fb52650deaf7c73619"
+    },
+    {
+      "sampleIndex": 113,
+      "id": "constructor:b05-sy-035",
+      "auditedId": "constructor:b05-sy-035",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "topics": [
+        "adult",
+        "doNotTell",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кому хуже всего рассказать неловкую ночную историю?",
+      "beforePayload": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "Кому хуже всего рассказать неловкую ночную историю?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Соседке",
+          "Случайному таксисту",
+          "Знакомому мастеру"
+        ]
+      },
+      "beforePromptDigest": "909a89fd9d3ed1f30669a5a51f897ab12e80758b3ef126c3e9240d989fc583b7",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "В три ночи история про секс случайно ушла в чат. В какой страшнее всего?",
+      "afterPayload": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "В три ночи история про секс случайно ушла в чат. В какой страшнее всего?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Семейный",
+          "Рабочий",
+          "Чат с бывшими"
+        ]
+      },
+      "afterPromptDigest": "f513b27c289be6567e26626c2b631f96270dd290b8fac8fd1a4e4f73d15fe667",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit after-midnight confidential adult mishap, three distinct imagined recipient audiences, no real sharing.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Unspecified night anecdote could be completely harmless; choices arbitrary for level-five confidential adult.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5072463768115942,
+          "constructor:b02-sy-010",
+          "На коробке из секс-шопа крупно напечатали твоё имя. Что смешнее всего?"
+        ],
+        [
+          0.43902439024390244,
+          "constructor:b10-sy-022",
+          "Какой скриншот случайно выдаст роман героя на стороне?"
+        ],
+        [
+          0.43333333333333335,
+          "constructor:v40-sparse-sync-exes-02",
+          "Что неловче случайно ляпнуть при встрече с бывшими?"
+        ],
+        [
+          0.4297520661157025,
+          "ordinary:sync:spicy:d80ec1f2313276ca2caa",
+          "Мама случайно нашла твоё странное бельё. Что скажешь?"
+        ],
+        [
+          0.42748091603053434,
+          "constructor:b15-sy-025",
+          "Что быстрее разоблачит изменщика, случайно показавшего телефон?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 115,
+      "id": "constructor:b08-sy-009",
+      "auditedId": "constructor:b08-sy-009",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "topics": [
+        "friendship",
+        "humor"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что чаще всего компания забывает взять с собой?",
+      "beforePayload": {
+        "id": "b08-sy-009",
+        "game": "sync",
+        "prompt": "Что чаще всего компания забывает взять с собой?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Зарядку",
+          "Пакет",
+          "Ключ"
+        ]
+      },
+      "beforePromptDigest": "ae117c88f2b0b323bb52478998b24ef02939aed79607bac1db6c1996c2a4c46d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Друг забыл имя именинника, а тост уже начался. Как спасаем?",
+      "afterPayload": {
+        "id": "b08-sy-009",
+        "game": "sync",
+        "prompt": "Друг забыл имя именинника, а тост уже начался. Как спасаем?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Скажем «За легенду!»",
+          "Подскажем шёпотом",
+          "Сделаем вид, что микрофон сломался"
+        ]
+      },
+      "afterPromptDigest": "84e1ab52748b76b086ae7c52d0b8fdc40b0e9db74227932ebc4a4518838df2b4",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific friends party embarrassment, three plausible distinct team rescue choices.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "Generic forget-items prompt, choices weakly differentiated, little reaction.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.43103448275862066,
+          "constructor:b02-sy-002",
+          "Друг говорит, что его ревность зашкаливает. Какой совет первым?"
+        ],
+        [
+          0.423728813559322,
+          "constructor:v50-growth-a-sync-cheating-02",
+          "Подруга узнала об измене из чужого сторис. Что ей сейчас нужнее?"
+        ],
+        [
+          0.4077669902912621,
+          "ordinary:sync:spicy:880fc53bbe91cc411f87",
+          "Бывшие за соседним столом. Как спасаешь свидание?"
+        ],
+        [
+          0.3958333333333333,
+          "constructor:b08-sy-005",
+          "Друг паркуется десятый раз. Как поддержим?"
+        ],
+        [
+          0.39080459770114945,
+          "ordinary:sync:party:f3cf7d01b6cdd8548464",
+          "Все забыли имя нового знакомого."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 123,
+      "id": "constructor:b02-tr-012",
+      "auditedId": "constructor:b02-tr-012",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultCheating",
+        "doNotTell",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Какая отмазка в истории про двойное свидание настолько тупая, что её можно продавать как комедию?",
+      "beforePayload": {
+        "id": "b02-tr-012",
+        "game": "truth",
+        "prompt": "Какая отмазка в истории про двойное свидание настолько тупая, что её можно продавать как комедию?",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "doNotTell",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "d825124e0a9cbed115b2f652212f612fdbbd484e319c0b6f88d8501e18a350dc",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Какую ебанутую отмазку придумает изменщик, если его партнёр и любовник встретились в одном такси?",
+      "afterPayload": {
+        "id": "b02-tr-012",
+        "game": "truth",
+        "prompt": "Какую ебанутую отмазку придумает изменщик, если его партнёр и любовник встретились в одном такси?",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "doNotTell",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "e5e7a54b31e9dd368ad0e713ed404c595f74e1f81905fda4597ec05826a78b56",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clearly fictional adult affair/confidential exposure, uncensored tone, open funny excuse; no real person named or actual confession.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Double date could simply be social arrangement; no clear cheating or level-five secret.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4714285714285714,
+          "constructor:b03-tr-015",
+          "Какую самую тупую отмазку изменщика ты слышал?"
+        ],
+        [
+          0.46808510638297873,
+          "constructor:b04-tr-028",
+          "Какую самую дурацкую улику измены ты видел у ревнивого человека, который вообразил целый роман?"
+        ],
+        [
+          0.4648648648648649,
+          "constructor:b07-tr-046",
+          "Какую глупую отмазку ты придумал после полуночи, чтобы не признаться, что приехал ради секса?"
+        ],
+        [
+          0.430939226519337,
+          "constructor:b07-tr-039",
+          "Какую нелепую отмазку ты придумал бы себе, узнав, что бывший уже переспал с кем-то новым?"
+        ],
+        [
+          0.40476190476190477,
+          "constructor:b07-tr-014",
+          "Какую безобидную привычку симпатии ты считаешь необъяснимо очаровательной?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    },
+    {
+      "sampleIndex": 137,
+      "id": "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+      "auditedId": "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Как называют телефон из прошлого с кнопками?",
+      "beforePayload": [
+        "Как называют телефон из прошлого с кнопками?",
+        "Кнопочный телефон"
+      ],
+      "beforePromptDigest": "1b05707cefa8d4aad42ac82641b470facb04da0d7362afb21ce77abfaedd56e3",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "На каком старом мобильнике для одной буквы в SMS часто нажимали одну клавишу несколько раз?",
+      "afterPayload": [
+        "На каком старом мобильнике для одной буквы в SMS часто нажимали одну клавишу несколько раз?",
+        "Кнопочный телефон"
+      ],
+      "afterPromptDigest": "999cb8c01d126043961df2b44b499c4ece4e3da11fc4ac7e321177d497febc59",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Recognizable multi-tap keypad phone generation, removes answer roots phone/buttons; exact existing conventional answer unchanged. No current device claim.",
+      "previousHardStops": [
+        "answer-giveaway"
+      ],
+      "priorIndependentReason": "Stem contains phone/buttons and answer repeats both directly, no meaningful reflex surprise.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.3493975903614458,
+          "constructor:b10-wr-038",
+          "Краш хвалится сексом с двумя бывшими и ещё коллегой. Сколько партнёров назвал?"
+        ],
+        [
+          0.3468208092485549,
+          "constructor:b06-wr-012",
+          "На свидании бывший хвастается, что продержался в постели 60 секунд. Сколько это минут?"
+        ],
+        [
+          0.3409090909090909,
+          "constructor:b10-wr-027",
+          "Как называют нарушение обещанной верности, когда романтический чат скрывают от партнёра?"
+        ],
+        [
+          0.3333333333333333,
+          "constructor:b11-wr-021",
+          "Какую кнопку нажмёшь, если интимное фото улетело не в тот чат?"
+        ],
+        [
+          0.3333333333333333,
+          "constructor:b11-wr-017",
+          "Каким животным считается крокодил: рептилией или птицей?"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration"
+    },
+    {
+      "sampleIndex": 138,
+      "id": "ordinary:wrong:smart:eb32de656f93731ac627",
+      "auditedId": "ordinary:wrong:smart:eb32de656f93731ac627",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Что делает кнопка «Без звука» на телефоне?",
+      "beforePayload": [
+        "Что делает кнопка «Без звука» на телефоне?",
+        "Отключает звук"
+      ],
+      "beforePromptDigest": "5ef40f5be876cb252457994611c4949a76b55e1becdf99d12ef8b89653c9e998",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Что делает переключатель с перечёркнутым динамиком на смартфоне?",
+      "afterPayload": [
+        "Что делает переключатель с перечёркнутым динамиком на смартфоне?",
+        "Отключает звук"
+      ],
+      "afterPromptDigest": "0b532385288f120462dc1cc389bb0df53cb9fd21ab28e8f572a12826728fbf5a",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Recognizable mute-symbol reflex without writing the answer in the button label; existing conventional action answer unchanged.",
+      "previousHardStops": [
+        "answer-giveaway"
+      ],
+      "priorIndependentReason": "Button label is the correct answer nearly verbatim; wrong-answer task loses challenge.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.417910447761194,
+          "ordinary:wrong:memes:d447656d813ed41a4a07",
+          "Что ищет человек, который хочет выбраться из бесконечных комнат бекрумса?"
+        ],
+        [
+          0.4117647058823529,
+          "constructor:b06-wr-007",
+          "Что банкомат выдаёт при снятии наличных?"
+        ],
+        [
+          0.40707964601769914,
+          "ordinary:wrong:holiday:bd22f74868305f314280",
+          "Как называют обмен подарками с секретным дарителем?"
+        ],
+        [
+          0.40336134453781514,
+          "ordinary:wrong:holiday:80b3e2b11224ef2b62a0",
+          "Как называется речь перед тем, как чокнуться за Новый год?"
+        ],
+        [
+          0.39669421487603307,
+          "constructor:b10-wr-019",
+          "Что обычно кладут под ёлку в ночь с 31 декабря на 1 января?"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration"
+    },
+    {
+      "sampleIndex": 148,
+      "id": "constructor:b06-ph-017",
+      "auditedId": "constructor:b06-ph-017",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Голосовое с фразой про страсть попало в заявку на ремонт сантехники, и мастер приехал с шампанским.",
+      "beforePayload": {
+        "id": "b06-ph-017",
+        "game": "phone",
+        "prompt": "Голосовое с фразой про страсть попало в заявку на ремонт сантехники, и мастер приехал с шампанским.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "083bcaa9468c4e7d27afd8bfa3db5fede660abaed0fbfac8e7aa7c611e1774e1",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "На рабочем проекторе открыт чат с картинкой вибратора.",
+      "afterPayload": {
+        "id": "b06-ph-017",
+        "game": "phone",
+        "prompt": "На рабочем проекторе открыт чат с картинкой вибратора.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "dda65e8b91dba55684462e6af2e1f86b05f7482b960736dcfc5b362aa9478311",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "One drawable adult-chat embarrassment: projected bubbles and unmistakable adult object, office audience can be shown; no actual private content.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Long multi-event message content and repair destination cannot be drawn unambiguously in single frame.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4369747899159664,
+          "constructor:b02-ph-007",
+          "В рабочем чате фото кружевных трусов, коллеги закрывают лица руками."
+        ],
+        [
+          0.42,
+          "ordinary:phone:smart:ba09967b442c85bce752",
+          "Кот работает курьером и сверяется с навигатором."
+        ],
+        [
+          0.4172661870503597,
+          "constructor:b06-ph-003",
+          "Водитель проехал автомойку с открытым люком и потом продавал себя как мокрый кабриолет."
+        ],
+        [
+          0.40816326530612246,
+          "ordinary:phone:spicy:7e92c951afeeec522b80",
+          "Мама нашла презерватив рядом с банкой огурцов."
+        ],
+        [
+          0.40425531914893614,
+          "constructor:b03-ph-002",
+          "Восемь друзей делят одну картошку вилками."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved"
+    }
+  ],
+  "held": [
+    {
+      "sampleIndex": 1,
+      "id": "ordinary:alias:party:ba55fca81ff19680b13a",
+      "reason": "Not prioritized: ordinary alias vocabulary low value but no hard mechanic issue; no quota.",
+      "priorReason": "Generic outdated device word without distinctive party hook or modern contrast.",
+      "hardFailures": [
+        "filler"
+      ]
+    },
+    {
+      "sampleIndex": 4,
+      "id": "constructor:b02-al-007",
+      "reason": "Alias adult intimate-secret intersection needs recognizable short term rather than underwear vocabulary; hold.",
+      "priorReason": "Ordinary garment rather than level-four intimate secret or bawdy scenario.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 16,
+      "id": "ordinary:charades:memes:31de0b9139426bcc511b",
+      "reason": "Not selected in targeted author batch; no forced reclassification; original audit unresolved.",
+      "priorReason": "NPC broad abstract role, no distinct reproducible action identifies exact answer.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 18,
+      "id": "constructor:b03-ch-017",
+      "reason": "No fair three-word adult/noBrakes/afterDark mime found that is distinct from existing striptease prompts; hold.",
+      "priorReason": "Matress squeak relies on prohibited audio, not uniquely visible; weak adult intensity-five cue.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 20,
+      "id": "constructor:b17-ch-005",
+      "reason": "Machine greed and invisible cash-object mime remain ambiguous; do not force.",
+      "priorReason": "Greed is abstract, mime of cash machine cannot convey precise adjective.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 51,
+      "id": "ordinary:identity:smart:82a47804e25c20761b2d",
+      "reason": "Not selected in targeted author batch; no forced reclassification; original audit unresolved.",
+      "priorReason": "Profession ambiguously overlaps editor/director, unclear adjudication for exact role.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 53,
+      "id": "constructor:b11-id-027",
+      "reason": "Identity adult role would depend on contrived occupation cues; hold.",
+      "priorReason": "Label printing is ordinary production job even with adult store; role too contrived for level five.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 55,
+      "id": "constructor:b11-id-034",
+      "reason": "Identity role not intrinsically adult secret without hidden relationship or arbitrary label.",
+      "priorReason": "Choreographer role closely overlaps burlesque performer and lacks confidential adult secret.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 56,
+      "id": "constructor:b16-id-035",
+      "reason": "Identity purchaser not inherently secret; no robust replacement within exact intersection.",
+      "priorReason": "Ordinary purchaser role, private activity not necessarily secret or level-five; generic and repetitive.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 59,
+      "id": "ordinary:imposter:smart:f8e6f4dae9cdb5056533",
+      "reason": "Not selected in targeted author batch; no forced reclassification; original audit unresolved.",
+      "priorReason": "Paid and honest reviews can coexist, so alternatives are not mutually distinct.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 66,
+      "id": "ordinary:lie:memes:ebcfcf8f7cd35f117823",
+      "reason": "N25 already contains a nearby actual meme-use Lie mechanic; avoid repeated motif and protected song content.",
+      "priorReason": "Three hypothetical locations all can be fabricated; no two actual and one lie. No song reproduced.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 69,
+      "id": "constructor:b09-li-038",
+      "reason": "No strong specific adultCrush red-flag anecdote distinct from N consent/redflag set; hold.",
+      "priorReason": "Generic red-flag jokes without adult-specific subject; level-four label unearned.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 79,
+      "id": "constructor:b11-ph-028",
+      "reason": "Secret crush/red-flag relationship is not visually distinguishable in a short one-frame drawing.",
+      "priorReason": "Person kissing own mirror is generic narcissism, not adult-level-four or particular red flag.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 95,
+      "id": "constructor:b11-sp-030",
+      "reason": "Bad date is an event, not deducible Spy physical location; avoid arbitrary role label.",
+      "priorReason": "Ordinary couples photo studio despite adult label; roles lack bad-date/actual adult specificity.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 105,
+      "id": "constructor:b12-st-038",
+      "reason": "Adult coercion redflag story would repeat O22/N40 entitlement theme; hold.",
+      "priorReason": "Narcissistic mirror date is mild generic romance; no adult red flag at level four.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 106,
+      "id": "svoyak:53:Музыкальный 2026: камбэки и фанаты:4:d53abcfec8bbbc1c1cd5",
+      "reason": "Official chart confirms answer but fixed foreign album-title options require niche memorization; no alternate clue raises genuine party quality without changing approved answer/difficulty. Hold.",
+      "priorReason": "Catalog-like foreign album title list tests chart memorization, not inferable fun youth question even though official answer confirmed.",
+      "hardFailures": [
+        "obscure-factual"
+      ]
+    },
+    {
+      "sampleIndex": 108,
+      "id": "svoyak:53:Технологии, которые уже вокруг:4:62e426c38b8785686ee3",
+      "reason": "Official technical Spotify feature label remains obscure with same fixed answer; no fair party clue without answer giveaway. Hold.",
+      "priorReason": "Impenetrable English feature-label memorization with long explanatory stem; source confirms but weak party challenge.",
+      "hardFailures": [
+        "obscure-factual"
+      ]
+    },
+    {
+      "sampleIndex": 130,
+      "id": "constructor:b04-wh-028",
+      "reason": "Voting actual friends as coercive red-flag actors risks personal accusation; no strong distinct fictional framing yet.",
+      "priorReason": "Recognizing an unusual pickup line isn't adult red flag and can be ordinary flirting.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 135,
+      "id": "constructor:b06-wr-014",
+      "reason": "Adult dirty-humor Wrong obvious alternatives repeat existing approved flatulence/sex-toy reflexes; hold.",
+      "priorReason": "Ordinary clothing location, not level-five dirty humor; generic anatomy reflex.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 139,
+      "id": "constructor:b11-wr-033",
+      "reason": "Emoji kiss remains tame in strict adult chat; explicit alternative would duplicate existing intimate photo reflex. Hold.",
+      "priorReason": "Emoji kiss is ordinary flirting; weak adult-level-four chat content.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 143,
+      "id": "ordinary:auction:smart:0128dcfca83daceaa6f7",
+      "reason": "Not selected in targeted author batch; no forced reclassification; original audit unresolved.",
+      "priorReason": "Generic elementary astronomical objects, no specific party twist.",
+      "hardFailures": [
+        "filler"
+      ]
+    },
+    {
+      "sampleIndex": 144,
+      "id": "constructor:b12-ch-022",
+      "reason": "Adult static garment mime is visually ambiguous; avoid contrived compound.",
+      "priorReason": "Static obscure garment and hanger difficult to communicate via body mime, weak adult context.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 145,
+      "id": "constructor:b12-ph-039",
+      "reason": "Comic adult object/bar scene too near existing Phone gags; no strong distinct one-frame alternative.",
+      "priorReason": "Giant carrot costume is ordinary absurdity; no dirty humor or adult midnight specificity.",
+      "hardFailures": [
+        "age-category"
+      ]
+    },
+    {
+      "sampleIndex": 146,
+      "id": "constructor:b05-ch-040",
+      "reason": "Silent mime cannot convey exact former relationship/redflag intersection reliably.",
+      "priorReason": "Abstract dramatic divorce not distinguishable from ordinary breakup without words/props, adult specificity weak.",
+      "hardFailures": [
+        "mechanic"
+      ]
+    },
+    {
+      "sampleIndex": 147,
+      "id": "constructor:b12-ph-034",
+      "reason": "Former relationship and jealousy are invisible in short image; no forced reclassification.",
+      "priorReason": "Visible tug-of-war but former relationship cannot be inferred, insufficient adult-level-four jealousy.",
+      "hardFailures": [
+        "age-category"
+      ]
+    }
+  ]
+}

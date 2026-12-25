@@ -1,3 +1,4 @@
+import {reviewOrdinaryV55P} from "../src/games/editorial-ordinary-v55-p.ts";
 import {reviewOrdinaryV47K,ordinaryChangesV47K} from "../src/games/editorial-ordinary-v47-k.ts";
 import {reviewOrdinaryV45,ordinaryChangesV45} from "../src/games/editorial-ordinary-v45.ts";
 import {reviewOrdinaryV44} from "../src/games/editorial-ordinary-v44.ts";
@@ -48,7 +49,7 @@ import {newPartyDeck} from '../src/games/new-party-data.ts';
 const moods=['party','memes','smart','spicy','holiday'];
 const get=(g,m)=>g==='spy'?moodSpyPlaces(m):['five','alias','lie'].includes(g)?moodPrompts(g,m):['imposter','phone','wrong'].includes(g)?trendingDeck({imposter:imposterGroups,phone:phoneGroups,wrong:wrongGroups}[g],m,()=>.99):['sync','identity'].includes(g)?freshDeck({sync:syncGroups,identity:identityGroups}[g],m,()=>.99):newPartyDeck(g,m);
 test('all 209 exact changed stock cards reached from actual public deck entry points; no duplicate cards inside any mood',()=>{
- let total=0;for(const [g,by] of Object.entries(remainingStockRevisions)){const hits=new Set();for(const m of moods){const c=get(g,m),serialized=c.map(x=>JSON.stringify(x));assert.equal(new Set(serialized).size,c.length,g+' '+m);for(const [old,replacement] of Object.entries(by)){const [effective]=reviewOrdinaryV47K(g,m,reviewOrdinaryV45(g,m,reviewOrdinaryV44(g,m,reviewOrdinaryV42(g,m,reviewOrdinaryV39(g,m,reviewLatestStock(g,m,[replacement]))))));if(serialized.includes(JSON.stringify(effective)))hits.add(old);assert.ok(!serialized.includes(old),g+' '+old);}}
+ let total=0;for(const [g,by] of Object.entries(remainingStockRevisions)){const hits=new Set();for(const m of moods){const c=get(g,m),serialized=c.map(x=>JSON.stringify(x));assert.equal(new Set(serialized).size,c.length,g+' '+m);for(const [old,replacement] of Object.entries(by)){const [effective]=reviewOrdinaryV55P(g,m,reviewOrdinaryV47K(g,m,reviewOrdinaryV45(g,m,reviewOrdinaryV44(g,m,reviewOrdinaryV42(g,m,reviewOrdinaryV39(g,m,reviewLatestStock(g,m,[replacement])))))));if(serialized.includes(JSON.stringify(effective)))hits.add(old);assert.ok(!serialized.includes(old),g+' '+old);}}
  assert.equal(hits.size,Object.keys(by).length,g);total+=hits.size;const clean=[...get(g,'party'),...get(g,'memes'),...get(g,'smart')];assert.deepEqual(get(g,'mix').map(x=>JSON.stringify(x)).sort(),clean.map(x=>JSON.stringify(x)).sort());}
  assert.equal(total,209);
 });

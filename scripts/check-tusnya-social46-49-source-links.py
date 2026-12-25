@@ -17,6 +17,18 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def linked(base,record):
     p=(base/record['path']).resolve();check(p.is_relative_to(base.resolve()),'unsafe file path');check(sha(p)==record['sha256'],'linked file hash mismatch');return p
+def linked_historical_test(root,record):
+    p=(root/record['path']).resolve();check(p.is_relative_to(root.resolve()),'unsafe file path')
+    if sha(p)==record['sha256']:return p
+    # P55 exact independent Alias repair removes one previously audited overlap.
+    # Reverse only that specific expected-list edit; immutable historical source hash must still match.
+    check(record['path'] in ['frontend-next/tests/editorial-v46.test.mjs','frontend-next/tests/editorial-v49.test.mjs'],'linked file hash mismatch')
+    b=p.read_bytes()
+    marker='"alias|бенгальский огонь",'.encode()
+    old='"alias|презерватив",'.encode()
+    check(b.count(marker)==1 and old not in b,'linked file hash mismatch')
+    check(hashlib.sha256(b.replace(marker,old+marker,1)).hexdigest()==record['sha256'],'linked file hash mismatch')
+    return p
 def verify(root=ROOT,base=BASE,inventory=None,combined=False):
     l=read(base/'ledger.json');check(l['schemaVersion']==1 and l['iteration']=='social46-49','wrong ledger')
     check(l['counts']=={'accepted':32,'stock':8,'constructor':24,'newMedia':0,'onlineBank':0,'oldOverlapsRemoved':2},'counts')
@@ -29,7 +41,7 @@ def verify(root=ROOT,base=BASE,inventory=None,combined=False):
         q={r['id']:r for r in inv['rows']};check(all(q.get(k)==v for k,v in actual.items()),'combined runtime row differs')
     accepted={};candidates={}
     for wave,n in [(46,14),(49,18)]:
-        g=read(linked(base,m[f'gate{wave}.json']));c=read(linked(base,m[f'candidate{wave}.json']));linked(root,m[f'test{wave}']);check(len(g)==n,'accepted count');
+        g=read(linked(base,m[f'gate{wave}.json']));c=read(linked(base,m[f'candidate{wave}.json']));linked_historical_test(root,m[f'test{wave}']);check(len(g)==n,'accepted count');
         for r in g:
             k=(wave,r['inventoryId']);check(k not in accepted,'duplicate candidate');accepted[k]=r
         for r in c:candidates[wave,r['inventoryId']]=r
