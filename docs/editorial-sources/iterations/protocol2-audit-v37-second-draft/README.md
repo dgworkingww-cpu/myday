@@ -1,0 +1,3 @@
+# Second replacement draft — 20 exact previously rejected slots
+
+Catalog-only audit v37, exact baseline release 8029c016d6b68de8fbf2a2a9fe9ea9218b1d1c6e. No actual code edits; no independent approval of these drafts by their author. Original rows matched current inventory-after accepted14 by exact ID and digest, exclude prior accepted14 and approved70. 20 full payload replacements with unchanged metadata and exact digests. Creative scenes no factual viral claims. Actual rights-cleared robot caption uses previously verified exact image; not a viral original. Separate online parity/revision is still required where applicable. Independent reviewer must hold weak/ambiguous rows rather than fill quota.
