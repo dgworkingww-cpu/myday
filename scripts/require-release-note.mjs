@@ -131,6 +131,17 @@ const tusnyaRelated = file => tusnyaRuntime(file)
       "frontend-next/scripts/v44-final-pool-compare.mjs",
       "frontend-next/scripts/v44-sparse-pool-compare.mjs"].includes(file)
   || ["frontend-next/scripts/v45-audit-i-pool-compare.mjs"].includes(file)
+  || ["frontend-next/public/svoyak/media/v16/catalog50-credits.json",
+      "frontend-next/public/svoyak/media/v16/m-0e4f3ad75cee5d.webp",
+      "frontend-next/public/svoyak/media/v16/m-0ea2861f47becb.webp",
+      "frontend-next/public/svoyak/media/v16/m-1ac0f2ba6ea140.webp",
+      "frontend-next/public/svoyak/media/v16/m-3552ef9dfc82ba.webp",
+      "frontend-next/public/svoyak/media/v16/m-5950ed23f4c909.webp",
+      "frontend-next/public/svoyak/media/v16/m-98f1c5b93164a9.webp",
+      "frontend-next/public/svoyak/media/v16/m-a9601fa99882e6.webp",
+      "frontend-next/public/svoyak/media/v16/m-b1d2acabb08d9a.webp",
+      "frontend-next/public/svoyak/media/v16/m-cd98f28ff8dcfb.webp",
+      "frontend-next/public/svoyak/media/v16/m-d1dc78d1278df7.webp"].includes(file)
   || file.startsWith("frontend-next/tests/")
   || ["frontend-next/src/tusnya-main.tsx", "frontend-next/src/tusnya.css", "frontend-next/src/tusnya-holiday.css"].includes(file)
   || ["frontend-next/scripts/content-audit-v2.mjs", "frontend-next/scripts/quality-inventory.mjs",

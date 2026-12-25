@@ -1,0 +1,205 @@
+{
+  "acceptedSourceSHA256": "8358d74fce117b176c270b696b91f12ef18c890fef9847fabad425ff5ec32f53",
+  "sources": [
+    {
+      "sampleIndex": 3,
+      "id": "ordinary:alias:spicy:b69cc4108f6daa7f6b76",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Похмелье",
+      "beforePayload": {
+        "word": "Похмелье",
+        "forbidden": [
+          "утро",
+          "голова",
+          "алкоголь"
+        ]
+      },
+      "beforePromptDigest": "d8eafbe3fcb2edd7cd882c84ab99954e7ff27c798c49d960abd5e198aa86d454",
+      "afterPrompt": "Секс по дружбе",
+      "afterPayload": {
+        "word": "Секс по дружбе",
+        "forbidden": [
+          "Отношения",
+          "Постель",
+          "Пара"
+        ]
+      },
+      "afterPromptDigest": "7f78e43ff10555c0f49a33b8b5282ca088a31c2ea38d1add54cb187ae572b6fc",
+      "authorReason": "Explain concept through lack of commitment, familiar partner or arrangement; no real disclosures.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Знакомое взрослое понятие, объяснимо без трёх запретов через отсутствие обязательств и знакомого человека. Не требует откровенного рассказа о себе.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "alias",
+        "mood": "spicy",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 23,
+      "id": "ordinary:charades:memes:8680e871bd726961e767",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "memes",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Бабуин улыбается",
+      "beforePayload": "Бабуин улыбается",
+      "beforePromptDigest": "a8c3cef2137f0e57dab4330ab034b37fd98cb14c6ecbc2a4c72e1b2396cd604d",
+      "afterPrompt": "Подвесить банан",
+      "afterPayload": "Подвесить банан",
+      "afterPromptDigest": "75579b470782ad5702f2526ecc32833e1fec3f154d430c65fc87ed9095d58aae",
+      "authorReason": "Dec6 2026 meme action from actual published source; gesture peel/shape then hang, no actual copyrighted visual reproduction.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "unfair-mime"
+      ],
+      "source": {
+        "url": "https://memepedia.world/tupaya-frukta/",
+        "checkedAt": "2026-12-25",
+        "role": "verified actual 2026 trend context",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 8,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.8,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два слова, видимая последовательность рук: сформировать банан и подвесить хвостик. Это реальный жест из декабрьского мема, не абстрактное название эмоции. Другие игры спрашивают фрукт или придумывают места подвеса; здесь пантомима.",
+      "sourceVerification": [
+        {
+          "url": "https://memepedia.world/tupaya-frukta/",
+          "checked": "2026-12-25",
+          "status": "verified textual provenance, no media imported or played",
+          "observed": "Published 8 Dec 2026; lines38–46 explicitly describe 6 Dec X post and subsequent Russian-language hanging banana meme. Not measured universal teen popularity."
+        }
+      ],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "charades",
+        "mood": "memes",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": false
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    },
+    {
+      "sampleIndex": 95,
+      "id": "ordinary:ranking:spicy:a53fce33fe1ed9896d4b",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Уровень кринжа романтической подписи",
+      "beforePayload": "Уровень кринжа романтической подписи",
+      "beforePromptDigest": "043d22a99df04869bbd68c1aa8c6c9189d1b31d6d3aa4b363732753f524d4aae",
+      "afterPrompt": "Насколько кринжово кинуть нюдс, а потом спросить: «Открывается?»",
+      "afterPayload": "Насколько кринжово кинуть нюдс, а потом спросить: «Открывается?»",
+      "afterPromptDigest": "0c6f777bd54c9ce4466d1ffe63f057f6257f4a40254480ded6b70ad195f53d08",
+      "authorReason": "Concrete rating scenario in hypothetical adult mode; no actual sharing, compare attitudes to timing and tech anxiety.",
+      "reviewBefore": "revise",
+      "previousHardStops": [
+        "age-mismatch"
+      ],
+      "source": {
+        "url": "https://www.jackboxgames.com/blog/the-science-of-creating-a-quiplash-prompt",
+        "checkedAt": "2026-12-25",
+        "role": "mechanic inspiration only, original fictional content",
+        "mediaRights": "none required, no media material used"
+      },
+      "status": "prospective author only, independent gate pending",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Точный бытовой комический контраст между эротическим жестом и сухой техподдержкой. Хорошее самостоятельное шкалирование, гипотетика, не просит присылать фото.",
+      "sourceVerification": [],
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "ranking",
+        "mood": "spicy",
+        "availability": "active",
+        "topics": [],
+        "intensity": null,
+        "adult": true
+      },
+      "exactActiveBaselineVerified": true,
+      "exactAfterHashesVerified": true,
+      "exactPromptDuplicate": false,
+      "reviewer": "independent QA"
+    }
+  ],
+  "scope": "Local-only Alias, Crocodile, Ranking; safe meme participates in existing clean Mix, adult prompts strictly spicy. No server or pinned online changes.",
+  "media": "Text only; December meme source verified, no external material imported."
+}
