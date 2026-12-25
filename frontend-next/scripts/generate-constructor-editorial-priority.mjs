@@ -643,6 +643,30 @@ for(const [i,r] of auditK.entries()){
  add(row,r.decision,v.mean,r.hardFailures,r.reason,auditKDir+'audit-k-protocol2-adapter.json',i);
 }
 
+
+// V48 independently accepted NEW strict single-topic (plus compulsory adult umbrella) cards.
+const growth48Dir='docs/editorial-sources/iterations/v48-original-growth/';
+const growth48Ledger=load(growth48Dir+'ledger.json'),growth48By=new Map(growth48Ledger.rows.map(r=>[r.id,r]));
+for(const [file,hash] of Object.entries(growth48Ledger.files)){load(growth48Dir+file);if(inputs[growth48Dir+file]!==hash)throw Error('Growth48 exact source mismatch '+file);}
+const growth48Seen=new Set(),growth48All=new Map();
+for(const batch of growth48Ledger.batches){
+ const raw=load(growth48Dir+batch.candidate),candidates=Array.isArray(raw)?raw:raw.rows,gate=load(growth48Dir+batch.gate),accepted=load(growth48Dir+batch.accepted),cb=new Map(candidates.map(r=>[r.id,r])),gb=new Map(gate.rows.filter(r=>r.decision==='pass').map(r=>[r.id,r]));
+ if(cb.size!==batch.candidateCount||gb.size!==batch.acceptedCount||accepted.length!==batch.acceptedCount||(gate.candidateSha256??gate.candidateSHA256)!==inputs[growth48Dir+batch.candidate])throw Error('Growth48 gate linkage '+batch.batch);
+ for(const c of candidates){if(digest(c.payloadProposal)!==c.payloadProposalDigest)throw Error('Growth48 author digest '+c.id);const r=gate.rows.find(x=>x.id===c.id);if(!r||r.payloadProposalDigest!==c.payloadProposalDigest||JSON.stringify(r.payloadProposal)!==JSON.stringify(c.payloadProposal))throw Error('Growth48 gate exact preimage '+c.id);const earlier=growth48All.get(c.id)??[];if(c.priorHold&&!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.priorHold.candidatePayloadDigest))throw Error('Growth48 missing prior held preimage '+c.id);if(c.priorReroundHold&&!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.priorReroundHold.candidatePayloadDigest))throw Error('Growth48 missing prior reround preimage '+c.id);if(c.priorHeldPayloadDigest&&(digest(c.priorHeldPayload)!==c.priorHeldPayloadDigest||!earlier.some(x=>x.decision!=='pass'&&x.payloadProposalDigest===c.priorHeldPayloadDigest)))throw Error('Growth48 missing prior held preimage '+c.id);growth48All.set(c.id,earlier.concat(r));}
+ for(const [i,r] of accepted.entries()){
+  const c=cb.get(r.id),g=gb.get(r.id),l=growth48By.get(r.id);
+  if(!c||!g||!l||growth48Seen.has(r.id)||JSON.stringify(g)!==JSON.stringify(r)||r.scope!=='constructor'||r.topics.length!==(r.adult?2:1)||r.topics.includes('adult')!==r.adult||r.decision!=='pass'||r.hardFailures.length||r.mean<8||l.score!==r.mean||l.batch!==batch.batch||l.acceptedIndex!==i||l.proposalDigest!==r.payloadProposalDigest)throw Error('Growth48 independent gate mismatch '+r.id);
+  const values=Object.values(r.scores10).filter(x=>x!==null);if(Object.keys(r.scores10).length!==10||values.some(x=>!Number.isFinite(x)||x<8||x>10)||Math.abs(values.reduce((a,b)=>a+b,0)/values.length-r.mean)>.006)throw Error('Growth48 invalid score '+r.id);
+  const {quality,...draft}=l.after,s=r.scores10,half=n=>Math.min(5,Math.max(1,Math.floor(n+.5)));
+  const expected={interest:half((s.mechanicFit+s.replayDesire)/4),originality:half(s.originality/2),emotionalReaction:half(s.emotionalReaction/2),relevance:half((s.categoryFit+s.relevance)/4),naturalness:half(s.naturalness/2)};
+  if(digest(r.payloadProposal)!==r.payloadProposalDigest||JSON.stringify(draft)!==JSON.stringify(r.payloadProposal)||JSON.stringify(c.payloadProposal)!==JSON.stringify(r.payloadProposal)||JSON.stringify(quality)!==JSON.stringify(expected)||digest([l.after.prompt,l.after,null,null])!==l.runtimeDigest)throw Error('Growth48 payload mismatch '+r.id);
+  const row=exact(r.id,l.runtimeDigest);if(!row||JSON.stringify(row.payload)!==JSON.stringify(l.after))throw Error('Growth48 runtime mismatch '+r.id);
+  add(row,'pass',r.mean,[],r.independentReason,growth48Dir+batch.accepted,i);growth48Seen.add(r.id);
+ }
+}
+if(growth48Seen.size!==growth48By.size||growth48Ledger.afterConstructor-growth48Ledger.beforeConstructor!==growth48Seen.size)throw Error('Growth48 exact count');
+for(const [id,versions] of growth48All)if(!growth48Seen.has(id)&&by.has(id))throw Error('Growth48 held id integrated '+id);
+
 const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const totals={pass:rows.filter(r=>r.weight===1.2).length,revise:rows.filter(r=>r.weight===.55).length,hardStop:rows.filter(r=>r.weight===0).length,unreviewed:by.size-rows.length};
 const data=rows.map(({payload,weight})=>[payload.id,JSON.stringify(payload),weight]);

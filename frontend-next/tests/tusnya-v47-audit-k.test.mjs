@@ -2,14 +2,14 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {activeTopicCatalogV46Final,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {activeTopicCatalogV46Final,activeTopicCatalogV47Final} from '../src/games/lazy-topic-catalog.ts';
 import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
 import {eligibleCards,GAME_IDS,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
 import {checkLedgerV2} from '../scripts/quality-review-v2.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/v47-audit-k/'+n,import.meta.url)));
 const ledger=read('ledger.json'),prior=read('previous-priority-proof.json'),oldWeight=Object.fromEntries(prior.records.map(x=>[x.id.slice(12),x.weight]));
 const all=async cat=>(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>cat.load(g)))).flat();
-const before=await all(activeTopicCatalogV46Final),after=await all(activeTopicCatalog),by=new Map(after.map(c=>[c.id,c])),weights=editorialPriorityFor(after),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
+const before=await all(activeTopicCatalogV46Final),after=await all(activeTopicCatalogV47Final),by=new Map(after.map(c=>[c.id,c])),weights=editorialPriorityFor(after),changes=new Map(ledger.rows.map(r=>[r.after.id,r]));
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 test('K exact seven constructor changes only preserve 3416 IDs and payload scope, nine nonconstructor accepted excluded',()=>{
  assert.equal(before.length,3416);assert.equal(after.length,3416);assert.equal(changes.size,7);assert.equal(ledger.nonConstructorAcceptedExcluded.length,9);validateCatalog(after);

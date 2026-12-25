@@ -1,0 +1,1261 @@
+{
+  "schemaVersion": 1,
+  "currentBaselineInventorySHA256": "97417b8365fdb96f00d24dc2d91714cf00db82916d2b184494dea71b6d37aa77",
+  "beforeConstructor": 3416,
+  "afterConstructor": 3459,
+  "batches": [
+    {
+      "batch": "a",
+      "candidate": "candidate-a.json",
+      "gate": "independent-gate-a.json",
+      "accepted": "accepted-a.json",
+      "candidateCount": 26,
+      "acceptedCount": 18
+    },
+    {
+      "batch": "b",
+      "candidate": "candidate-b.json",
+      "gate": "independent-gate-b.json",
+      "accepted": "accepted-b.json",
+      "candidateCount": 25,
+      "acceptedCount": 14
+    },
+    {
+      "batch": "reround",
+      "candidate": "candidate-reround.json",
+      "gate": "independent-gate-reround.json",
+      "accepted": "accepted-reround.json",
+      "candidateCount": 12,
+      "acceptedCount": 11
+    }
+  ],
+  "files": {
+    "candidate-a.json": "219a871f7e5d9bde32d49bf906fe23cd4736582caab6d2625c1d2924553da94d",
+    "independent-gate-a.json": "80e3d3ca4971cc01dab85d18164453b1a8753635574ce341fc5afcce575ff4dd",
+    "accepted-a.json": "19a6aa179f41758cdf5100f7afa1688894d417f441b63c10d72487b220d62e6d",
+    "candidate-b.json": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "independent-gate-b.json": "a2a59ad3b332e07884675112f1cc333e2e57854f3edce489a1ecb7831be0a35c",
+    "accepted-b.json": "d07f8bedfa873850626c26315ba7cd0649bc653dc672a9bb4a6c3f736c5c499c",
+    "candidate-reround.json": "490aa2c3396d5f9006a730199c9ad7b9090086e29a91af33f712d559df358141",
+    "independent-gate-reround.json": "6253b8740305edfdf15fec3095a42c78e4521aa652573521cd805ced4b7f67b8",
+    "accepted-reround.json": "f3927b8a1d8d4dc55ee6c8ad20893b68626424170029b0897f19d51e7aa0cec2",
+    "pools-before.json": "83f12182dd938cb0a5e43e18a821f18a0ad85ec17118171ec68ce80c0614910c",
+    "previous-priority-proof.json": "6d6580bd1c2f823cb36b615f108232c60c5670eb6af78f902916aca457930702"
+  },
+  "rows": [
+    {
+      "id": "constructor:v47-growth-a-alias-secrets-01",
+      "batch": "a",
+      "acceptedIndex": 0,
+      "proposalDigest": "0604ba3aa529ec96c1cef678ba54972086b1773e5d1e85e8331372106c7f29f7",
+      "score": 9.0,
+      "after": {
+        "id": "v47-growth-a-alias-secrets-01",
+        "game": "alias",
+        "prompt": "Заначка",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "forbidden": [
+          "деньги",
+          "прятать",
+          "тайник"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "af33c4a21f1262cdfed0fdd2bef531e7e584e0499cac9680916dd17f151455b1"
+    },
+    {
+      "id": "constructor:v47-growth-a-alias-secrets-02",
+      "batch": "a",
+      "acceptedIndex": 1,
+      "proposalDigest": "c1e72d9780262684cb77dc34d2120510cab958ef2ee5a2549fa0e9dafe5c2ea9",
+      "score": 8.5,
+      "after": {
+        "id": "v47-growth-a-alias-secrets-02",
+        "game": "alias",
+        "prompt": "Анонимное письмо",
+        "topics": [
+          "secrets"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "forbidden": [
+          "имя",
+          "отправитель",
+          "конверт"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "117264829a81ce4bfb6799f517669a4a3ab5b80c9ff5746e7e568993bedff235"
+    },
+    {
+      "id": "constructor:v47-growth-a-auction-provocations-01",
+      "batch": "a",
+      "acceptedIndex": 2,
+      "proposalDigest": "72413bca9fc293147b606b397e2eb4bc6560b70f1ce53490edfc92f545d361c7",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-auction-provocations-01",
+        "game": "auction",
+        "prompt": "Сколько доводов за запрет голосовых длиннее минуты придумаешь?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "83b891a3b239f7224d4f461fe0eca2d005a4773ba3bcf2f91f13d0332cb0c850"
+    },
+    {
+      "id": "constructor:v47-growth-a-auction-provocations-02",
+      "batch": "a",
+      "acceptedIndex": 3,
+      "proposalDigest": "3d82b660651c46dcca32cec4f6dbb4375f8fa0662d0344b18eb831b83081baa7",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-auction-provocations-02",
+        "game": "auction",
+        "prompt": "Сколько аргументов за борщ на завтрак придумаешь?",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c96a55360e870b9ed88fdd41633f9c75baa26904823e9afbe8ec39239f9f5d77"
+    },
+    {
+      "id": "constructor:v47-growth-a-charades-greenflags-01",
+      "batch": "a",
+      "acceptedIndex": 4,
+      "proposalDigest": "74fbc54ab54739d7ae820bca8af5bf04feac34499c2d203b5f174905c7b756e3",
+      "score": 8.5,
+      "after": {
+        "id": "v47-growth-a-charades-greenflags-01",
+        "game": "charades",
+        "prompt": "Укрывает спящего пледом",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "3d8a159149823c4681417a48eaf25b264362a5b4048f2c2e67630a999490145c"
+    },
+    {
+      "id": "constructor:v47-growth-a-court-exes-01",
+      "batch": "a",
+      "acceptedIndex": 5,
+      "proposalDigest": "ded938fe0a04c85a331d21fdc5315a8b8a45990de9d5a999d81b4dba2d536a26",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-court-exes-01",
+        "game": "court",
+        "prompt": "Подсудимый потребовал от бывшего вернуть все подаренные букеты в свежем виде.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "788f4b9ca5ee855f2793ccd5322cb0ec40726f7fb41176339cbbc7f78be3f4bc"
+    },
+    {
+      "id": "constructor:v47-growth-a-dare-cheating-02",
+      "batch": "a",
+      "acceptedIndex": 6,
+      "proposalDigest": "685be578d0551c69d8647c2124a0201d3fc45dcda1ad47927a3a7655ad014b78",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-dare-cheating-02",
+        "game": "dare",
+        "prompt": "Сыграй адвоката выдуманного изменщика, который назвал любовную записку рекламой.",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9e7846067b84f85fe6dddb311bc409d11e7b87dc91fd8c22af08c97366a004ae"
+    },
+    {
+      "id": "constructor:v47-growth-a-five-nonsense-01",
+      "batch": "a",
+      "acceptedIndex": 7,
+      "proposalDigest": "a3edc4cb821fc4ea263d3e777c40329a32dcd9f9e102cd37f9c3115fd5300cba",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-five-nonsense-01",
+        "game": "five",
+        "prompt": "Три блюда для таракана в дорогом ресторане.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ddce5c5268f450b97968bb45343cbf4ff69b68b420a7af5b22114e0e3b840695"
+    },
+    {
+      "id": "constructor:v47-growth-a-flag-psychology-01",
+      "batch": "a",
+      "acceptedIndex": 8,
+      "proposalDigest": "1533deb80aa5795b8c9ba01a6c9025375889d245fccd8f579f79e046f2e90b5b",
+      "score": 9.3,
+      "after": {
+        "id": "v47-growth-a-flag-psychology-01",
+        "game": "flag",
+        "prompt": "Проигрывает в настолку и решает, что все специально объединились против него.",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "559b0a51acaf77ce61a53f7c43a751752c9b43d177a057d27a9fb4900d36f8e2"
+    },
+    {
+      "id": "constructor:v47-growth-a-flag-psychology-02",
+      "batch": "a",
+      "acceptedIndex": 9,
+      "proposalDigest": "6f03bec1f01154a9c0a7d77fdb2085b09fc7cc03037ea25e0cdb04161ce9db0e",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-flag-psychology-02",
+        "game": "flag",
+        "prompt": "Хвалит тебя только при других, а наедине обесценивает успех.",
+        "topics": [
+          "psychology"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "41a466057f129a319b8280fe827ac31192ffad1650ea32a702923d83bb443ed0"
+    },
+    {
+      "id": "constructor:v47-growth-a-identity-nonsense-01",
+      "batch": "a",
+      "acceptedIndex": 10,
+      "proposalDigest": "005fef713cce34033f1d1674bc27a42c34b5154aa14cde7ecaf4d8016b5965dd",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-identity-nonsense-01",
+        "game": "identity",
+        "prompt": "Оживший домофон",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b1e8d6de6920eaf648926ad98c4ee51e9fbed0684049dc0af9af081ad3fb64d7"
+    },
+    {
+      "id": "constructor:v47-growth-a-lie-greenflags-01",
+      "batch": "a",
+      "acceptedIndex": 11,
+      "proposalDigest": "72a6ed60a2dcf0ba44257f09cfdbc0cd2a290ec5a729844ac37e0796da1b6079",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-lie-greenflags-01",
+        "game": "lie",
+        "prompt": "Два реальных случая, когда тебя выручили без просьбы, и один выдуманный.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "33d76f5cfc776f29b727de72b319581905aa98113f46cedc4ac0e6655203cc74"
+    },
+    {
+      "id": "constructor:v47-growth-a-lie-greenflags-02",
+      "batch": "a",
+      "acceptedIndex": 12,
+      "proposalDigest": "37008df123c94078cb9171cb1b6360bd6a652faaecb8c1526f8597553947857f",
+      "score": 8.7,
+      "after": {
+        "id": "v47-growth-a-lie-greenflags-02",
+        "game": "lie",
+        "prompt": "Два реальных подарка, которыми ты угадал чужое желание, и один придуманный.",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e73756b574f0d50640ca7b7a0b4f00d3bbfbf21f6c2d35e6e7937e69478cb25e"
+    },
+    {
+      "id": "constructor:v47-growth-a-never-roast-01",
+      "batch": "a",
+      "acceptedIndex": 13,
+      "proposalDigest": "3e72f248c4f72a5381debe227712e07f7e60d5524c2c41ae5a3fccd6487ab17b",
+      "score": 9.1,
+      "after": {
+        "id": "v47-growth-a-never-roast-01",
+        "game": "never",
+        "prompt": "Я никогда не высмеивал чужой дешёвый заказ, а потом не просил ссылку.",
+        "topics": [
+          "roast"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "91b0a666eb7c48ef341f16ae9573f665f4d465a4d1d9e38a88cea96845d6279e"
+    },
+    {
+      "id": "constructor:v47-growth-a-never-roast-02",
+      "batch": "a",
+      "acceptedIndex": 14,
+      "proposalDigest": "f787b0e32e5bcfa336b1881774ec196a2868e2535509810fb1bace95932466e3",
+      "score": 9.5,
+      "after": {
+        "id": "v47-growth-a-never-roast-02",
+        "game": "never",
+        "prompt": "Я никогда не просил человека говорить покороче, отправив ему голосовое на четыре минуты.",
+        "topics": [
+          "roast"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ba7761c56e583d71c913212657d39889e73dec6a755aa6ff394566bf94fa8538"
+    },
+    {
+      "id": "constructor:v47-growth-a-phone-opinion-01",
+      "batch": "a",
+      "acceptedIndex": 15,
+      "proposalDigest": "284213a3b0fc80c204277f0238af4063b9f46dde38653bf504c63008e69da3d3",
+      "score": 9.3,
+      "after": {
+        "id": "v47-growth-a-phone-opinion-01",
+        "game": "phone",
+        "prompt": "Судья ставит ноль танцующему кактусу.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ae8c543e7145234f33f772eeb7e056631b07d555b6f527c44845a73300d41b8a"
+    },
+    {
+      "id": "constructor:v47-growth-a-phone-opinion-02",
+      "batch": "a",
+      "acceptedIndex": 16,
+      "proposalDigest": "31657204c6b6966a5f49b18b5e64a3c20a8936c22dd6bfac54b7041daa2ba458",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-phone-opinion-02",
+        "game": "phone",
+        "prompt": "Хомяк ставит дизлайк собственному портрету.",
+        "topics": [
+          "opinion"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "b54fc8b4de34b2c04689d3931c46046767f34eca21f08718ee45200dbbbf8ced"
+    },
+    {
+      "id": "constructor:v47-growth-a-ranking-jealousy-01",
+      "batch": "a",
+      "acceptedIndex": 17,
+      "proposalDigest": "f8753bc5093406f9a450390baaf4e649419e0010f02de9a07a6750285e53fe5d",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-ranking-jealousy-01",
+        "game": "ranking",
+        "prompt": "Насколько нелепо ревновать партнёра к массажному креслу?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "f0f0bf00bfd5a9a2d17805557c856f866084cd5bccb3687f6abb2cc6db75b8ae"
+    },
+    {
+      "id": "constructor:v47-growth-b-spy-provocations-01",
+      "batch": "b",
+      "acceptedIndex": 0,
+      "proposalDigest": "5da164802b8458afed5c20d310bd51b62398de53a4377c0aa6d39e9636a3e080",
+      "score": 8.5,
+      "after": {
+        "id": "v47-growth-b-spy-provocations-01",
+        "game": "spy",
+        "prompt": "Студия скандального ток-шоу",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "roles": [
+          "Ведущий",
+          "Гость",
+          "Редактор",
+          "Продюсер",
+          "Оператор",
+          "Зритель"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "ca74ea0599edf889fff31693d6fbd87651fcee6454c37eb46c308e0a742adf13"
+    },
+    {
+      "id": "constructor:v47-growth-b-story-ethics-01",
+      "batch": "b",
+      "acceptedIndex": 1,
+      "proposalDigest": "1eb0e2ebbb12cd69a4f506c34d9a31126e22263a8e6e51515aa4f0d3e02b09a0",
+      "score": 9.1,
+      "after": {
+        "id": "v47-growth-b-story-ethics-01",
+        "game": "story",
+        "prompt": "Ты случайно получил приз за тост друга. Зал аплодирует. Что скажешь?",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2b5d1c02eafd1b21b26b3a5c560f1422b8f15a89ae490a3b560f88829dfca996"
+    },
+    {
+      "id": "constructor:v47-growth-b-story-ethics-02",
+      "batch": "b",
+      "acceptedIndex": 2,
+      "proposalDigest": "48c903fd8bcccd6f7859282d32c233bc4a86757676792e09ce094eabce2a69a3",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-story-ethics-02",
+        "game": "story",
+        "prompt": "В доставке перепутали заказы: тебе достался праздничный стол, соседу — один лимон. Что дальше?",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "1c02d0555008ac5e95cdc27808206de062a71aae74b49140b1287f3b43eaee4f"
+    },
+    {
+      "id": "constructor:v47-growth-b-sync-nonsense-01",
+      "batch": "b",
+      "acceptedIndex": 3,
+      "proposalDigest": "2cc4fd2fac797dddbe754579e47087107c9ed05efa0f935bb87b477a5c667a3b",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-sync-nonsense-01",
+        "game": "sync",
+        "prompt": "Где лучше открыть ночной клуб для комаров?",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "В старом аквариуме",
+          "Под уличным фонарём",
+          "В кабинке дачного туалета"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "705eb9a53a9a04138f67d2d989f783d27730d5b722d9b17828f577b941af00aa"
+    },
+    {
+      "id": "constructor:v47-growth-b-truth-parties-02",
+      "batch": "b",
+      "acceptedIndex": 4,
+      "proposalDigest": "a2fa6aad4652be728741c648b1e006557cc667032cd56118c556893b6e18e12d",
+      "score": 9.1,
+      "after": {
+        "id": "v47-growth-b-truth-parties-02",
+        "game": "truth",
+        "prompt": "Какой неловкий момент вечеринки спасла случайная шутка?",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "4e34c2297f9daf54c2460a76f4a0cc5b015e05dac8cdfc723656962e9e917cf4"
+    },
+    {
+      "id": "constructor:v47-growth-b-who-ethics-01",
+      "batch": "b",
+      "acceptedIndex": 5,
+      "proposalDigest": "6b4d4d5a3b3fe801375fc4fb26f83876051e43454424c15ed66c10e8cf0eae97",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-who-ethics-01",
+        "game": "who",
+        "prompt": "Кто из нас вернёт незаслуженную медаль, даже успев украсить ею аватарку?",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0142aad47ab224490b4a21ee6eb935b13fb3641a78e8d44d4e5ccdce0c66e232"
+    },
+    {
+      "id": "constructor:v47-growth-b-who-ethics-02",
+      "batch": "b",
+      "acceptedIndex": 6,
+      "proposalDigest": "05671262497ca04ced8102355662afff01d6f5b1343e8d5bc386262bbc97c6c5",
+      "score": 9.3,
+      "after": {
+        "id": "v47-growth-b-who-ethics-02",
+        "game": "who",
+        "prompt": "Кто из нас сдержит обещание не спойлерить даже за шаурму?",
+        "topics": [
+          "ethics"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "777db429cdff58d284d5c1b18475e92a6dbb9e72a1bd1093a1d85fc2b6866cc0"
+    },
+    {
+      "id": "constructor:v47-growth-b-ranking-donottell-01",
+      "batch": "b",
+      "acceptedIndex": 7,
+      "proposalDigest": "066a027fb0b40dfa4405a7bb2bda22f862dd5187ff6b1d357577f32b61ad482d",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-ranking-donottell-01",
+        "game": "ranking",
+        "prompt": "Насколько неловко, если ведущий свадьбы принял записку про секс за текст тоста?",
+        "topics": [
+          "adult",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "af04b30d5e0fdbf72db12695813197f9a1dbf7d189e20ef87312a1a2d2916df5"
+    },
+    {
+      "id": "constructor:v47-growth-b-lie-adultcheating-02",
+      "batch": "b",
+      "acceptedIndex": 8,
+      "proposalDigest": "6087812cc696d73c3efbbc8cd6a7d83af975d521adb117d020051fac643716f7",
+      "score": 9.1,
+      "after": {
+        "id": "v47-growth-b-lie-adultcheating-02",
+        "game": "lie",
+        "prompt": "Два реально слышанных нелепых оправдания измены и одно выдуманное. Без имён.",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "97e02dfdb26b6dd291d3acd725a033f67b452e4ba99498a220b6a964dc882904"
+    },
+    {
+      "id": "constructor:v47-growth-b-wrong-adultcheating-02",
+      "batch": "b",
+      "acceptedIndex": 9,
+      "proposalDigest": "3e6bfcec69c315e33510b6e62b8dcb2d1502e0375f03c62a395794c8c88e4a5e",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-b-wrong-adultcheating-02",
+        "game": "wrong",
+        "prompt": "Что вешают на дверь номера, чтобы не тревожить женатого героя с любовницей?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "answer": "Табличка «Не беспокоить»",
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "2dd872c95fc436c9a066cc77f47dfda15bb3a816306b26cebaabc256801a6741"
+    },
+    {
+      "id": "constructor:v47-growth-b-auction-adultcheating-01",
+      "batch": "b",
+      "acceptedIndex": 10,
+      "proposalDigest": "4d9090f0844d33ffbb7ce72bbeb40bb7e7f1eb45e5128b892f6792266bc7948e",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-auction-adultcheating-01",
+        "game": "auction",
+        "prompt": "Сколько смешных названий сериалов про женатого любовника придумаешь?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e0a5a3dfd4e3de6adad6bce4cfaafbef77d923a4198dd36b82c2092aea7ded5c"
+    },
+    {
+      "id": "constructor:v47-growth-b-charades-socialmedia-01",
+      "batch": "b",
+      "acceptedIndex": 11,
+      "proposalDigest": "a400795135a7a0942e98ff0ce68c59ed544267d4aa3271d50e7a586471074261",
+      "score": 8.7,
+      "after": {
+        "id": "v47-growth-b-charades-socialmedia-01",
+        "game": "charades",
+        "prompt": "Снимает распаковку",
+        "topics": [
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "87db86ebde57024e3b6f261657f81c6f20e6d8486ee97e5378e625575c914703"
+    },
+    {
+      "id": "constructor:v47-growth-b-charades-socialmedia-02",
+      "batch": "b",
+      "acceptedIndex": 12,
+      "proposalDigest": "df4e2c118d3db59baebac0392fcc1d74979c84433e57799c3ca19e655cee4f0e",
+      "score": 8.8,
+      "after": {
+        "id": "v47-growth-b-charades-socialmedia-02",
+        "game": "charades",
+        "prompt": "Селфи с котом",
+        "topics": [
+          "socialMedia"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9a6abc0d9cd16e5cbcf024770c45d60d6509219af214a7ce2242f72c2ebead78"
+    },
+    {
+      "id": "constructor:v47-growth-b-alias-friendship-02",
+      "batch": "b",
+      "acceptedIndex": 13,
+      "proposalDigest": "903802564f6fbe4c8dbddacd50278235f78cf55269a634310238d426f8ecf8d0",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-b-alias-friendship-02",
+        "game": "alias",
+        "prompt": "Дружеский подкол",
+        "topics": [
+          "friendship"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "forbidden": [
+          "шутка",
+          "обидеть",
+          "друг"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "f3c09c7669d83850b3806775aeb21e93dfcd38baba0ead6eb968bbf60a10b990"
+    },
+    {
+      "id": "constructor:v47-growth-a-charades-greenflags-02",
+      "batch": "reround",
+      "acceptedIndex": 0,
+      "proposalDigest": "7abb1b63344ecb23afa0ea7ab3f29327c9b9e234280696e4e7bd3a2bb6f81839",
+      "score": 8.8,
+      "after": {
+        "id": "v47-growth-a-charades-greenflags-02",
+        "game": "charades",
+        "prompt": "Уступает место бабушке",
+        "topics": [
+          "greenFlags"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "82e55b31545912669bb77436f3599d352adb8367aafec4de7a5f1280a64a72f3"
+    },
+    {
+      "id": "constructor:v47-growth-a-court-exes-02",
+      "batch": "reround",
+      "acceptedIndex": 1,
+      "proposalDigest": "e2fa8661571b89e85e950104a0c6f9fc19a5829e14104a54e3d5514e1d4e64f2",
+      "score": 9.5,
+      "after": {
+        "id": "v47-growth-a-court-exes-02",
+        "game": "court",
+        "prompt": "Подсудимый после расставания вписал свою фамилию в паспорт кота бывшей.",
+        "topics": [
+          "exes"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "c48f48e460d91ff0ec4093aa7a48378b609e65d6fe7b9a46e98e6dfc384bee41"
+    },
+    {
+      "id": "constructor:v47-growth-a-dare-cheating-01",
+      "batch": "reround",
+      "acceptedIndex": 2,
+      "proposalDigest": "c64a29f3e592fbc75ff3965d5f2d4b16487d7e97c81e074f830bb9387be16572",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-dare-cheating-01",
+        "game": "dare",
+        "prompt": "Сыграй тамаду: на свадьбу явились все любовницы жениха.",
+        "topics": [
+          "cheating"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "9e4a2ddadb8dbe58d60fa5f7da698551cdf71c4ed006d2d9fdb68d70e97207e9"
+    },
+    {
+      "id": "constructor:v47-growth-a-five-nonsense-02",
+      "batch": "reround",
+      "acceptedIndex": 3,
+      "proposalDigest": "9de2476cb0bc8a971f3148b51f49ba574db3d6d5fb7fc837fface5539f74ce4d",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-five-nonsense-02",
+        "game": "five",
+        "prompt": "Три вещи, которые пылесос купил бы на зарплату.",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "e7c01ef684336f883d636b471734f3ffaf1fb60364d4dd2a4bd73479eb38b0f9"
+    },
+    {
+      "id": "constructor:v47-growth-a-identity-nonsense-02",
+      "batch": "reround",
+      "acceptedIndex": 4,
+      "proposalDigest": "6bd09b70d989051407d4526a9abdb6a49950e75e71d6aa58cb0d1b3a6796ad43",
+      "score": 8.9,
+      "after": {
+        "id": "v47-growth-a-identity-nonsense-02",
+        "game": "identity",
+        "prompt": "Курица-бухгалтер",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "accdd01da54804e44f502dad0d8aba992903552e395c02936c972611bb57c89e"
+    },
+    {
+      "id": "constructor:v47-growth-a-imposter-jealousy-01",
+      "batch": "reround",
+      "acceptedIndex": 5,
+      "proposalDigest": "e56faaa9ed845b9cfd145336f01d71977524218ea5949668b5b5f65dce94d4c7",
+      "score": 8.7,
+      "after": {
+        "id": "v47-growth-a-imposter-jealousy-01",
+        "game": "imposter",
+        "prompt": "Ревность к знакомым партнёра",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "pair": [
+          "Ревность к коллеге",
+          "Ревность к тренеру"
+        ],
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "6021a06fa8c29554cb8903f004f8a9ef61280a3deb0bb55c343e009774420354"
+    },
+    {
+      "id": "constructor:v47-growth-a-ranking-jealousy-02",
+      "batch": "reround",
+      "acceptedIndex": 6,
+      "proposalDigest": "31aea6aa5672906b06799a7a3f5230ae58e32f7e6bb81cc0e28ebf99a05a4f93",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-a-ranking-jealousy-02",
+        "game": "ranking",
+        "prompt": "Насколько странно ревновать, если партнёр назвал робот-пылесос именем бывшего?",
+        "topics": [
+          "jealousy"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "aaf82a425e0f1f9e127ee83ef79bffe4cf7335201c2e199e281698e4109c81de"
+    },
+    {
+      "id": "constructor:v47-growth-b-spy-provocations-02",
+      "batch": "reround",
+      "acceptedIndex": 7,
+      "proposalDigest": "ddff93dd31492a1c4bc49f24715ab56bb799c7134a89acbb9a3777a7bc076bb0",
+      "score": 9.3,
+      "after": {
+        "id": "v47-growth-b-spy-provocations-02",
+        "game": "spy",
+        "prompt": "Слушания о запрете шаурмы",
+        "topics": [
+          "provocations"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "roles": [
+          "Председатель",
+          "Житель",
+          "Владелец киоска",
+          "Депутат",
+          "Журналист",
+          "Секретарь"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "a24de9aeadae5e8ea31446e3eceabb30cd141507cfd442b9cbddebfcfb8f73c2"
+    },
+    {
+      "id": "constructor:v47-growth-b-sync-nonsense-02",
+      "batch": "reround",
+      "acceptedIndex": 8,
+      "proposalDigest": "dad60cb0a5d911aaf09dad0b1d2acabd7a345a4412e03d3e0b2b7e81d55d5149",
+      "score": 9.4,
+      "after": {
+        "id": "v47-growth-b-sync-nonsense-02",
+        "game": "sync",
+        "prompt": "Чем призраку лучше заплатить за проезд?",
+        "topics": [
+          "nonsense"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "choices": [
+          "Испугом водителя",
+          "Гробовыми накоплениями",
+          "Обещанием не пугать кондуктора"
+        ],
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "0f5ee706599ad84a7e6bea5aaf61a65a9157b9a8d496da15be3e2158d1f6f764"
+    },
+    {
+      "id": "constructor:v47-growth-b-truth-parties-01",
+      "batch": "reround",
+      "acceptedIndex": 9,
+      "proposalDigest": "f00f0a32c8a3bae18adce19c8bfe244d973f666c7582744a34fcd4ff9c082833",
+      "score": 9.3,
+      "after": {
+        "id": "v47-growth-b-truth-parties-01",
+        "game": "truth",
+        "prompt": "Какое блюдо ты притащил на тусовку и вынужден был доедать в одиночку?",
+        "topics": [
+          "parties"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "61d92a3351af7c65052ea34c1b85298530436fc465ce568f57a93838c8d737a4"
+    },
+    {
+      "id": "constructor:v47-growth-b-auction-adultcheating-02",
+      "batch": "reround",
+      "acceptedIndex": 10,
+      "proposalDigest": "b7ca9b30e9d6b74300d0685aacc5457b53a9fb22689f59cce3fa09d20c959a8c",
+      "score": 9.5,
+      "after": {
+        "id": "v47-growth-b-auction-adultcheating-02",
+        "game": "auction",
+        "prompt": "Сколько едких реплик придумаешь для жены, заставшей мужа с любовницей?",
+        "topics": [
+          "adult",
+          "adultCheating"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "runtimeDigest": "06797c8ffff1babcc3016b0f95e60e75a31025dc984c948faba37c9c51341258"
+    }
+  ],
+  "uniqueHeld": [
+    {
+      "id": "constructor:v47-growth-a-imposter-jealousy-02",
+      "versions": [
+        {
+          "batch": "a",
+          "digest": "96fd881c3d5f97b4709f9d4e20e0e3f5fb246d7cb1c3e7301aa5da2e05014f24",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-wrong-students-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "74970a9d9b6a41690bb3939f60caff7b6cf74067cb8ed16ec3d3d3d3b49cc30c",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-wrong-students-02",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "ec95e516354f2770e35b3459b0b8feb70389b832904a06e87eef840cc644483b",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-imposter-adultcheating-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "cc5255f7e9f3b9bd46f3e8eaf235ac1707bf75d9bdaa0970970c01f8b7e0f47d",
+          "decision": "hold"
+        },
+        {
+          "batch": "reround",
+          "digest": "00c82d4175df20d52a2258d0bbe1e5dd34228993c23657ffd935957d93f9f694",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-imposter-adultcheating-02",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "3be57da30b94bd3db2d2b61ac46a3eac6909c980acecd6f8da3a5d05ee295503",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-lie-adultcheating-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "cd02e3bf37ceb4827a444360a415b8e7d97de1cdcc1d12cb71c629ca247cfe8f",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-wrong-adultcheating-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "1627693295ebe04262bb4bdf7b62fe15d1a18af7ab5e8700884f76fdd321a0ac",
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "id": "constructor:v47-growth-b-alias-friendship-01",
+      "versions": [
+        {
+          "batch": "b",
+          "digest": "093542a13ae3e54aa179c866111969b3b9fc4c25b22565020906ba4f59ba888e",
+          "decision": "hold"
+        }
+      ]
+    }
+  ],
+  "qualityMapping": "Exact independent protocol10 scores mapped half-up to legacy 5-axis; no self-rating. Only actual payloads weighted."
+}

@@ -1,0 +1,1034 @@
+[
+  {
+    "inventoryId": "constructor:v47-growth-a-charades-greenflags-02",
+    "id": "constructor:v47-growth-a-charades-greenflags-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "greenFlags"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Уступает место бабушке",
+    "payloadProposal": {
+      "id": "v47-growth-a-charades-greenflags-02",
+      "game": "charades",
+      "prompt": "Уступает место бабушке",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "7abb1b63344ecb23afa0ea7ab3f29327c9b9e234280696e4e7bd3a2bb6f81839",
+    "priorHeldPrompt": "Помогает нести сумки",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-charades-greenflags-02",
+      "game": "charades",
+      "prompt": "Помогает нести сумки",
+      "topics": [
+        "greenFlags"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "fb743e7d34ea21137475f806705dd9684c8412d30d8729a27da2d9768cf4820c",
+    "priorIndependentReason": "Обычное бытовое действие, без конкретной особенности, которая отличает помощь от человека, просто несущего сумки. Для короткого крокодила можно придумать более выразительный заботливый жест.",
+    "reason": "Visible scene with actor indicating seat, standing up and miming an elderly character; care is inherent unlike simply carrying bags.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.5238095238095238,
+        "constructor:t15-charades-006",
+        "Лифчик вместо букета"
+      ],
+      [
+        0.47619047619047616,
+        "constructor:b09-ch-017",
+        "Пират меняет команду"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:charades:party:484fc7a091d204393089",
+        "Считать мелочь"
+      ],
+      [
+        0.42857142857142855,
+        "constructor:b12-ch-032",
+        "Стирает пошлый текст"
+      ],
+      [
+        0.42105263157894735,
+        "ordinary:charades:holiday:c68573f5f5a9a34ad041",
+        "Уснуть за столом"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-court-exes-02",
+    "id": "constructor:v47-growth-a-court-exes-02",
+    "scope": "constructor",
+    "game": "court",
+    "topics": [
+      "exes"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Подсудимый после расставания вписал свою фамилию в паспорт кота бывшей.",
+    "payloadProposal": {
+      "id": "v47-growth-a-court-exes-02",
+      "game": "court",
+      "prompt": "Подсудимый после расставания вписал свою фамилию в паспорт кота бывшей.",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "e2fa8661571b89e85e950104a0c6f9fc19a5829e14104a54e3d5514e1d4e64f2",
+    "priorHeldPrompt": "Подсудимый выставил бывшей счёт за все сериалы, которые пришлось смотреть вдвоём.",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-court-exes-02",
+      "game": "court",
+      "prompt": "Подсудимый выставил бывшей счёт за все сериалы, которые пришлось смотреть вдвоём.",
+      "topics": [
+        "exes"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "79982aa8d3898e0b34b3a6b0c7f125d30dca0b1d0954da3e52c2c7ff296d8c9d",
+    "priorIndependentReason": "Уже есть ordinary:court:spicy:5017dd4fa6810a10189a с буквальным выставлением бывшей счёта за совместное время/ночёвку и моральный ущерб. Новый предмет счёта, но та же конструкция и панч. Нужен другой конфликт с бывшими.",
+    "reason": "Fictional petty breakup dispute, not another invoice/shared-property demand.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.5283018867924528,
+        "constructor:b09-co-031",
+        "Подсудимый заказал после вечеринки такси и описал свои тапочки как двух ночных пассажиров."
+      ],
+      [
+        0.4838709677419355,
+        "constructor:b16-co-032",
+        "Подсудимый кот остался жить попеременно у обоих бывших."
+      ],
+      [
+        0.4755244755244755,
+        "constructor:b09-co-013",
+        "Подсудимый привёл на собеседование свою коллекцию кружек как рекомендации."
+      ],
+      [
+        0.4722222222222222,
+        "constructor:v37-refill-court-08",
+        "Подсудимый с аватаркой котёнка-рыцаря охраняет свою пиццу от всей компании."
+      ],
+      [
+        0.4628099173553719,
+        "constructor:b16-co-036",
+        "Подсудимый оценивал свидания по шкале хруста шаурмы."
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-dare-cheating-01",
+    "id": "constructor:v47-growth-a-dare-cheating-01",
+    "scope": "constructor",
+    "game": "dare",
+    "topics": [
+      "cheating"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prompt": "Сыграй тамаду: на свадьбу явились все любовницы жениха.",
+    "payloadProposal": {
+      "id": "v47-growth-a-dare-cheating-01",
+      "game": "dare",
+      "prompt": "Сыграй тамаду: на свадьбу явились все любовницы жениха.",
+      "topics": [
+        "cheating"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "c64a29f3e592fbc75ff3965d5f2d4b16487d7e97c81e074f830bb9387be16572",
+    "priorHeldPrompt": "Сыграй ведущего новостей: у выдуманного изменщика оба свидания назначены на один стол.",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-dare-cheating-01",
+      "game": "dare",
+      "prompt": "Сыграй ведущего новостей: у выдуманного изменщика оба свидания назначены на один стол.",
+      "topics": [
+        "cheating"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "c9141e98755aa026852a73ffd00d9aac3e90ac603be3c4e18f274c4247dcb176",
+    "priorIndependentReason": "Точный близкий сюжет b03-da-022: два одновременно забронированных столика на свидание; также b07-da-018 два календаря свиданий. «Назначены на один стол» звучит не по-русски. Новостная роль не делает конфликт новым.",
+    "reason": "Solo fictional toast under an absurd interruption; no real contact, invitation or exposure.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.42748091603053434,
+        "constructor:v47-growth-a-dare-cheating-02",
+        "Сыграй адвоката выдуманного изменщика, который назвал любовную записку рекламой."
+      ],
+      [
+        0.423728813559322,
+        "ordinary:dare:spicy:dd7ded77ba7d0d33c156",
+        "Сыграй человека, которому на кассе поликлиники выпал чек секс-шопа."
+      ],
+      [
+        0.39344262295081966,
+        "ordinary:dare:spicy:d0c7ff7cbb5f079f1b92",
+        "Сыграй таксиста, у которого пассажир вслух репетирует признание бывшим."
+      ],
+      [
+        0.3925233644859813,
+        "ordinary:dare:holiday:0d4dff26f83b49d4658d",
+        "Сыграй курьера, который в полночь всё ещё ищет квартиру."
+      ],
+      [
+        0.39097744360902253,
+        "constructor:b03-da-009",
+        "Сыграй ведущего семейного Нового года, которому отказали все самодельные гирлянды."
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-five-nonsense-02",
+    "id": "constructor:v47-growth-a-five-nonsense-02",
+    "scope": "constructor",
+    "game": "five",
+    "topics": [
+      "nonsense"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Три вещи, которые пылесос купил бы на зарплату.",
+    "payloadProposal": {
+      "id": "v47-growth-a-five-nonsense-02",
+      "game": "five",
+      "prompt": "Три вещи, которые пылесос купил бы на зарплату.",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "9de2476cb0bc8a971f3148b51f49ba574db3d6d5fb7fc837fface5539f74ce4d",
+    "priorHeldPrompt": "Три повода, по которым облако обиделось на прогноз погоды.",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-five-nonsense-02",
+      "game": "five",
+      "prompt": "Три повода, по которым облако обиделось на прогноз погоды.",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "720544fd29f5300c15514121dbdabd9e430dfb34c571800063adcef3430145ce",
+    "priorIndependentReason": "Причина обиды облака именно на прогноз потребует разрабатывать три отдельные истории, а не мгновенно назвать знакомые предметы/действия. Отличная задумка для более медленного аукциона, но перегруз пяти секунд.",
+    "reason": "Fast category of objects, any three distinct funny answers; no narrative puzzle.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.6170212765957447,
+        "ordinary:five:party:02d7238e712f7ac96b54",
+        "Назови три вещи, которые улетят с тебя на танцполе."
+      ],
+      [
+        0.6153846153846154,
+        "ordinary:five:smart:6f0d5d5a01c17d606f38",
+        "Три вещи, которые холодильник должен напоминать."
+      ],
+      [
+        0.5833333333333334,
+        "constructor:v40-sparse-five-friendship-01",
+        "Три вещи, которые друг берёт со словами «верну завтра»."
+      ],
+      [
+        0.5542168674698795,
+        "ordinary:five:holiday:bb59d5c5cce045ecad09",
+        "Три вещи, которые хочется забыть в 2026"
+      ],
+      [
+        0.5531914893617021,
+        "constructor:b17-fi-001",
+        "Назови три вещи, которыми прикрывают сон на работе."
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-identity-nonsense-02",
+    "id": "constructor:v47-growth-a-identity-nonsense-02",
+    "scope": "constructor",
+    "game": "identity",
+    "topics": [
+      "nonsense"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Курица-бухгалтер",
+    "payloadProposal": {
+      "id": "v47-growth-a-identity-nonsense-02",
+      "game": "identity",
+      "prompt": "Курица-бухгалтер",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "6bd09b70d989051407d4526a9abdb6a49950e75e71d6aa58cb0d1b3a6796ad43",
+    "priorHeldPrompt": "Капризный банкомат",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-identity-nonsense-02",
+      "game": "identity",
+      "prompt": "Капризный банкомат",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "299956508f757d37d4fb628696ee4fca7c15c151e30e87b58d43116d36c57ea7",
+    "priorIndependentReason": "«Капризный» — субъективная метафора обычного ломающегося банкомата, а не отдельный угадываемый персонаж. Не ясно, почему ответ «банкомат» недостаточен и как объективно выяснить капризность. Слабое nonsense.",
+    "reason": "Two objectively distinct everyday concepts: chicken and accountant; yes/no clues via animal, eggs, books, arithmetic.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.5161290322580645,
+        "constructor:b06-id-015",
+        "Ревнивый ухажёр"
+      ],
+      [
+        0.4666666666666667,
+        "constructor:b16-id-019",
+        "Женатый ухажёр"
+      ],
+      [
+        0.45714285714285713,
+        "ordinary:identity:party:7d1705873e972ed48952",
+        "Официант на банкете"
+      ],
+      [
+        0.41025641025641024,
+        "constructor:b16-id-032",
+        "Ревнивый бывший партнёр"
+      ],
+      [
+        0.4,
+        "constructor:b11-id-030",
+        "Пикапер на танцполе"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-imposter-jealousy-01",
+    "id": "constructor:v47-growth-a-imposter-jealousy-01",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prompt": "Ревность к знакомым партнёра",
+    "payloadProposal": {
+      "id": "v47-growth-a-imposter-jealousy-01",
+      "game": "imposter",
+      "prompt": "Ревность к знакомым партнёра",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "pair": [
+        "Ревность к коллеге",
+        "Ревность к тренеру"
+      ]
+    },
+    "payloadProposalDigest": "e56faaa9ed845b9cfd145336f01d71977524218ea5949668b5b5f65dce94d4c7",
+    "priorHeldPrompt": "Ревность к чужому вниманию",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-imposter-jealousy-01",
+      "game": "imposter",
+      "prompt": "Ревность к чужому вниманию",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "pair": [
+        "Комплимент партнёру",
+        "Подарок партнёру"
+      ]
+    },
+    "priorHeldPayloadDigest": "b5328c575112b6d7fa5af1e521b25a3934d4442ac016f8bce6c33ef84c5432e8",
+    "priorIndependentReason": "Пара «Комплимент партнёру / Подарок партнёру» не задаёт, что действие совершил третий человек или есть основание ревности. Это знаки внимания вообще; категория в заголовке навязана. Пара «Флирт/Вежливость» в старом банке уже про подобный знак внимания.",
+    "reason": "Each phrase states jealousy and a distinct comparable person; fair shared clue space, differentiators work and sport.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.45161290322580644,
+        "ordinary:imposter:spicy:4ee388a49b7458854e15",
+        "Свидание вслепую / Знакомство в баре"
+      ],
+      [
+        0.44,
+        "ordinary:imposter:spicy:1aa7fdebe76a6b6479be",
+        "Отель / Гостевая комната"
+      ],
+      [
+        0.4090909090909091,
+        "constructor:b11-im-036",
+        "Ночная романтика"
+      ],
+      [
+        0.4067796610169492,
+        "constructor:b16-im-034",
+        "Сомнительная тактика знакомства"
+      ],
+      [
+        0.4,
+        "ordinary:imposter:holiday:621b2f4bde45eccd22a6",
+        "Снеговик / Ледяная скульптура"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-a-ranking-jealousy-02",
+    "id": "constructor:v47-growth-a-ranking-jealousy-02",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "jealousy"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prompt": "Насколько странно ревновать, если партнёр назвал робот-пылесос именем бывшего?",
+    "payloadProposal": {
+      "id": "v47-growth-a-ranking-jealousy-02",
+      "game": "ranking",
+      "prompt": "Насколько странно ревновать, если партнёр назвал робот-пылесос именем бывшего?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "31aea6aa5672906b06799a7a3f5230ae58e32f7e6bb81cc0e28ebf99a05a4f93",
+    "priorHeldPrompt": "Насколько странно обижаться, что партнёр выбрал имя для робота-пылесоса в честь бывшего?",
+    "priorHeldPayload": {
+      "id": "v47-growth-a-ranking-jealousy-02",
+      "game": "ranking",
+      "prompt": "Насколько странно обижаться, что партнёр выбрал имя для робота-пылесоса в честь бывшего?",
+      "topics": [
+        "jealousy"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "b2bd95def9f9a6326acabb5aeb5d9042684fb267ec68a348054873dee01f27fc",
+    "priorIndependentReason": "Шутка с пылесосом и именем бывшего сильная, но «выбрал имя ... в честь» канцелярское и длиннее необходимого. Лучше «Насколько странно ревновать, если партнёр назвал робот-пылесос именем бывшего?» — это лишь совет автору, не одобренная замена.",
+    "reason": "Uses reviewer suggested concise rewrite of same original strong joke.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.5673758865248227,
+        "constructor:b19-ra-019",
+        "Насколько страшно признаться, что потерял конспект перед экзаменом?"
+      ],
+      [
+        0.549618320610687,
+        "constructor:v47-growth-a-ranking-jealousy-01",
+        "Насколько нелепо ревновать партнёра к массажному креслу?"
+      ],
+      [
+        0.5476190476190477,
+        "constructor:b18-ra-032",
+        "Насколько кринжово ревновать, если бывший рассказал новому партнёру вашу любимую пошлую шутку?"
+      ],
+      [
+        0.5324675324675324,
+        "constructor:b12-ra-029",
+        "Насколько странно, если симпатия отправляет комплимент в формате кассового чека?"
+      ],
+      [
+        0.5283018867924528,
+        "constructor:b18-ra-023",
+        "Насколько абсурдно ревновать партнёра к инструктору по вождению за похвалу парковки?"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-spy-provocations-02",
+    "id": "constructor:v47-growth-b-spy-provocations-02",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prompt": "Слушания о запрете шаурмы",
+    "payloadProposal": {
+      "id": "v47-growth-b-spy-provocations-02",
+      "game": "spy",
+      "prompt": "Слушания о запрете шаурмы",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "roles": [
+        "Председатель",
+        "Житель",
+        "Владелец киоска",
+        "Депутат",
+        "Журналист",
+        "Секретарь"
+      ]
+    },
+    "payloadProposalDigest": "ddff93dd31492a1c4bc49f24715ab56bb799c7134a89acbb9a3777a7bc076bb0",
+    "priorHeldPrompt": "Площадка баттла комиков",
+    "priorHeldPayload": {
+      "id": "v47-growth-b-spy-provocations-02",
+      "game": "spy",
+      "prompt": "Площадка баттла комиков",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "roles": [
+        "Комик",
+        "Ведущий",
+        "Член жюри",
+        "Звукорежиссёр",
+        "Зритель",
+        "Организатор"
+      ]
+    },
+    "priorHeldPayloadDigest": "514de10909a32d53e6a39a10f564062fa911ceeb82fadc4fe18f37ea973bb92b",
+    "priorIndependentReason": "В существующем Spy b10-sp-013 уже конкурс стендап-комиков, почти те же роли и вопросы (комик, жюри, ведущий, организатор). Баттл комиков не создаёт достаточно новой локации, а провокация не обязательна.",
+    "reason": "Unusual but immediately imaginable argumentative hearing, six ordinary roles with different knowledge; parody not actual news.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.4489795918367347,
+        "constructor:b16-sp-012",
+        "Станция проката костюмов"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b18-sp-007",
+        "Соревнования по сборке пазлов"
+      ],
+      [
+        0.4444444444444444,
+        "constructor:b16-sp-023",
+        "Прослушивание для мелодрамы о ревности"
+      ],
+      [
+        0.4230769230769231,
+        "constructor:v47-growth-b-spy-provocations-01",
+        "Студия скандального ток-шоу"
+      ],
+      [
+        0.41935483870967744,
+        "constructor:b18-sp-006",
+        "Студия съёмки товара для маркетплейса"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-sync-nonsense-02",
+    "id": "constructor:v47-growth-b-sync-nonsense-02",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "nonsense"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Чем призраку лучше заплатить за проезд?",
+    "payloadProposal": {
+      "id": "v47-growth-b-sync-nonsense-02",
+      "game": "sync",
+      "prompt": "Чем призраку лучше заплатить за проезд?",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Испугом водителя",
+        "Гробовыми накоплениями",
+        "Обещанием не пугать кондуктора"
+      ]
+    },
+    "payloadProposalDigest": "dad60cb0a5d911aaf09dad0b1d2acabd7a345a4412e03d3e0b2b7e81d55d5149",
+    "priorHeldPrompt": "Кого нанять охранником в магазине для привидений?",
+    "priorHeldPayload": {
+      "id": "v47-growth-b-sync-nonsense-02",
+      "game": "sync",
+      "prompt": "Кого нанять охранником в магазине для привидений?",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "Робота-пылесоса",
+        "Злой будильник",
+        "Огромного плюшевого медведя"
+      ]
+    },
+    "priorHeldPayloadDigest": "f9c2fba61f7ecce12b99897b15d275b5c7acac161bdd8849cf8b059b60b3e076",
+    "priorIndependentReason": "Магазин привидений и случайные предметы выглядят произвольным набором. Выборы не имеют конкретной смешной связи с охраной магазина призраков, реакцию тяжело предсказать.",
+    "reason": "Same fictional impossible concrete problem, three plausible ghost-related comic choices with different logic.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.47058823529411764,
+        "constructor:b08-sy-007",
+        "Что страшнее записать случайно?"
+      ],
+      [
+        0.4444444444444444,
+        "ordinary:sync:spicy:9910bcc0dd7a41ae211f",
+        "Что страшнее сказать после поцелуя?"
+      ],
+      [
+        0.43037974683544306,
+        "constructor:b04-sy-022",
+        "Как смешнее закончить провальное свидание?"
+      ],
+      [
+        0.42857142857142855,
+        "constructor:b05-sy-028",
+        "Что неприятнее случайно обнаружить на свидании?"
+      ],
+      [
+        0.4235294117647059,
+        "constructor:b10-sy-007",
+        "Как лучше ответить на слишком длинное голосовое?"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-truth-parties-01",
+    "id": "constructor:v47-growth-b-truth-parties-01",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    "poolBeforeExactIntensity": [
+      1,
+      3,
+      0,
+      0,
+      0
+    ],
+    "prompt": "Какое блюдо ты притащил на тусовку и вынужден был доедать в одиночку?",
+    "payloadProposal": {
+      "id": "v47-growth-b-truth-parties-01",
+      "game": "truth",
+      "prompt": "Какое блюдо ты притащил на тусовку и вынужден был доедать в одиночку?",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "f00f0a32c8a3bae18adce19c8bfe244d973f666c7582744a34fcd4ff9c082833",
+    "priorHeldPrompt": "Какой предмет ты однажды взял на тусовку зря?",
+    "priorHeldPayload": {
+      "id": "v47-growth-b-truth-parties-01",
+      "game": "truth",
+      "prompt": "Какой предмет ты однажды взял на тусовку зря?",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "priorHeldPayloadDigest": "125bc98e0b44b15da4c1390dfa096d81372c2860b2a589878a5473d55d8c2cf0",
+    "priorIndependentReason": "Вопрос понятен, но «предмет взял зря» слишком общий и нейтральный; нужен конкретный неловкий контекст, иначе обычный список вещей.",
+    "reason": "Concrete harmless awkward party story, self-directed punch and voluntary answer.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.4806201550387597,
+        "constructor:b19-tr-006",
+        "Какое блюдо на Новый год ты ешь только из уважения к традиции?"
+      ],
+      [
+        0.46774193548387094,
+        "ordinary:truth:smart:ccb1bd5dd95b8981ab47",
+        "Какое правило мира ты отменил бы, если бы получил админку?"
+      ],
+      [
+        0.4496124031007752,
+        "constructor:v42-a-truth-jealousy-01",
+        "Как ты проверил ревнивую догадку и понял, что сам всё придумал?"
+      ],
+      [
+        0.4492753623188406,
+        "ordinary:truth:party:7ec89d2ac0a4868b14f4",
+        "Какое блюдо ты тайком доедал, хотя перед этим назвал его отвратительным?"
+      ],
+      [
+        0.448,
+        "ordinary:truth:party:155243dc28018f69f1e2",
+        "Что ты приносил на встречу в надежде, что никто не заметит?"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-imposter-adultcheating-01",
+    "id": "constructor:v47-growth-b-imposter-adultcheating-01",
+    "scope": "constructor",
+    "game": "imposter",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "prompt": "Тайный роман в браке",
+    "payloadProposal": {
+      "id": "v47-growth-b-imposter-adultcheating-01",
+      "game": "imposter",
+      "prompt": "Тайный роман в браке",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "pair": [
+        "Женатый с любовницей-коллегой",
+        "Женатый с любовницей-соседкой"
+      ]
+    },
+    "payloadProposalDigest": "00c82d4175df20d52a2258d0bbe1e5dd34228993c23657ffd935957d93f9f694",
+    "priorHeldPrompt": "Следы вымышленной измены после ночёвки",
+    "priorHeldPayload": {
+      "id": "v47-growth-b-imposter-adultcheating-01",
+      "game": "imposter",
+      "prompt": "Следы вымышленной измены после ночёвки",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "pair": [
+        "Помада на рубашке",
+        "Запах чужих духов"
+      ]
+    },
+    "priorHeldPayloadDigest": "cc5255f7e9f3b9bd46f3e8eaf235ac1707bf75d9bdaa0970970c01f8b7e0f47d",
+    "priorIndependentReason": "В Imposter видны только слова пары. Помада на рубашке и запах чужих духов могут иметь невинный контекст, а точный adultCheating держится на скрытом заголовке. Уже есть обычная пара «След помады на воротнике / Засос на шее» — почти тот же мотив следа интимного контакта.",
+    "reason": "Each visible phrase explicitly states being married and a distinct affair partner; similar social context, clear occupation/neighborhood distinction.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.5555555555555556,
+        "constructor:b16-im-022",
+        "Романтика в чате"
+      ],
+      [
+        0.5454545454545454,
+        "constructor:b11-im-039",
+        "Скрытый роман"
+      ],
+      [
+        0.4888888888888889,
+        "constructor:b11-im-015",
+        "Тонкий романтический жест"
+      ],
+      [
+        0.46153846153846156,
+        "ordinary:imposter:spicy:f3d23dfe1edb4f511d81",
+        "Странный фетиш / Странная привычка"
+      ],
+      [
+        0.45,
+        "constructor:b16-im-027",
+        "Интимный намёк крашу"
+      ]
+    ]
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-auction-adultcheating-02",
+    "id": "constructor:v47-growth-b-auction-adultcheating-02",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "prompt": "Сколько едких реплик придумаешь для жены, заставшей мужа с любовницей?",
+    "payloadProposal": {
+      "id": "v47-growth-b-auction-adultcheating-02",
+      "game": "auction",
+      "prompt": "Сколько едких реплик придумаешь для жены, заставшей мужа с любовницей?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "b7ca9b30e9d6b74300d0685aacc5457b53a9fb22689f59cce3fa09d20c959a8c",
+    "priorHeldPrompt": "Сколько провальных реплик любовника на семейном юбилее придумаешь?",
+    "priorHeldPayload": {
+      "id": "v47-growth-b-auction-adultcheating-02",
+      "game": "auction",
+      "prompt": "Сколько провальных реплик любовника на семейном юбилее придумаешь?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "priorHeldPayloadDigest": "63fe2814b609cf39fcbb730f9bf099ee4105bd5ceb15581ef645ccf6a69afc4e",
+    "priorIndependentReason": "Провальные вымышленные реплики любовника на семейном юбилее — удачная счётная импровизация, но неизвестно, чей юбилей и состоит ли кто-то в других отношениях. Как и в #13, романтический партнёр или любовник не обязательно означает измену. Для строго adultCheating нужна конкретная жена/муж или скрытие романа за спиной партнёра.",
+    "reason": "Countable fictional one-liners from the betrayed character, strict betrayal context; no actual secret/exposure.",
+    "author": "v47-growth-reround-author",
+    "nearestSameGame": [
+      [
+        0.4857142857142857,
+        "constructor:b16-au-008",
+        "Сколько шуточных должностей можно придумать для команды, идущей за пиццей?"
+      ],
+      [
+        0.4788732394366197,
+        "constructor:b10-au-035",
+        "Сколько неприличных вторых смыслов можно придумать для слов «ремонт кровати»?"
+      ],
+      [
+        0.47761194029850745,
+        "constructor:v40-sparse-auction-secondhand-03",
+        "Сколько отмазок придумаешь, если пришёл на праздник на сутки раньше?"
+      ],
+      [
+        0.4755244755244755,
+        "constructor:b11-au-029",
+        "Сколько оправданий придумаешь, если курьер вслух прочитал заказ из секс-шопа?"
+      ],
+      [
+        0.4714285714285714,
+        "constructor:v40-sparse-auction-secondhand-01",
+        "Сколько отмазок придумаешь, если на собеседовании назвал начальника папой?"
+      ]
+    ]
+  }
+]

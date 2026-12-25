@@ -12,7 +12,7 @@ const weights=editorialPriorityFor(all),by=new Map(all.map(c=>[c.id,c]));
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const spec=(game,more={})=>({game,count:1,topics:[],mode:'random',intensity:5,audience:'safe',adultConsent:false,seed:'v37',...more});
 test('exact source ledger and generated weights, stale payloads neutral and all unreviewed content intact',()=>{
- assert.equal(all.length,3416);assert.equal(Object.keys(weights).length,proof.records.length);
+ assert.equal(all.length,3459);assert.equal(Object.keys(weights).length,proof.records.length);
  assert.equal(sha(readFileSync(new URL('../src/games/editorial-priority-data-v37.ts',import.meta.url))),proof.generatedSHA256);
  for(const [path,digest] of Object.entries(proof.inputs))assert.equal(sha(readFileSync(new URL('../../'+path,import.meta.url))),digest,path);
  for(const r of proof.records){
