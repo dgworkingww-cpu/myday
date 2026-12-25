@@ -1,0 +1,110 @@
+{
+  "base": "V48 frozen actual catalog51 6358 selectors",
+  "catalog": 51,
+  "sampleSha256": "a352fd66d694d90416480a7ab61289ad0661500354bcec3a9aecba4099f41c52",
+  "ledgerSha256": "18ca07cc27119fcbc1cbf9b5ad39ed50104af60a19aa785bc010fe9d6dca4085",
+  "counts": {
+    "revise": 38,
+    "pass": 112
+  },
+  "byGame": {
+    "alias": {
+      "revise": 3,
+      "pass": 4
+    },
+    "auction": {
+      "pass": 7
+    },
+    "charades": {
+      "pass": 3,
+      "revise": 6
+    },
+    "court": {
+      "pass": 6,
+      "revise": 1
+    },
+    "dare": {
+      "pass": 6,
+      "revise": 1
+    },
+    "five": {
+      "pass": 4,
+      "revise": 3
+    },
+    "flag": {
+      "pass": 7
+    },
+    "identity": {
+      "revise": 5,
+      "pass": 2
+    },
+    "imposter": {
+      "pass": 6,
+      "revise": 1
+    },
+    "lie": {
+      "revise": 2,
+      "pass": 6
+    },
+    "never": {
+      "pass": 6,
+      "revise": 1
+    },
+    "phone": {
+      "pass": 8,
+      "revise": 4
+    },
+    "ranking": {
+      "pass": 5,
+      "revise": 2
+    },
+    "spy": {
+      "pass": 6,
+      "revise": 1
+    },
+    "story": {
+      "revise": 1,
+      "pass": 6
+    },
+    "svoyak": {
+      "revise": 3,
+      "pass": 5
+    },
+    "sync": {
+      "pass": 7
+    },
+    "truth": {
+      "pass": 6,
+      "revise": 1
+    },
+    "who": {
+      "pass": 7,
+      "revise": 1
+    },
+    "wrong": {
+      "pass": 5,
+      "revise": 2
+    }
+  },
+  "adult": {
+    "pass": 29,
+    "revise": 21
+  },
+  "hardStops": {
+    "filler": 4,
+    "category": 22,
+    "mechanic": 6,
+    "clarity": 1,
+    "difficulty": 1,
+    "media": 2,
+    "answer-leak": 2
+  },
+  "mediaDistinctSelected": 4,
+  "visualDecodedInspected": 2,
+  "audioNotPlayed": 2,
+  "factSourcesChecked": 7,
+  "trendSourceRows": 11,
+  "strictGate": "Every applicable axis >=8, mean >=8 and no hard stop. Manual editorial judgment, not human party playtesting.",
+  "selection": "Prior A–L IDs, payload digests, stable quiz slots excluded; all exact active previously unreviewed 150; 20 mechanics; adult/safe party and low-tier mix, not uniform random. No remaining previously unaudited Caption mood/scene under exclusion rules, extra slots transferred to under-reviewed games; weight-zero quarantine excluded.",
+  "limits": "Source text verified, no external protected music/footage downloaded or played. One real video, one original AI rebus and two documented nonmusic recordings (decoded and spectral proxy only; no physical audition). No new originals; two audio quality holds. No runtime edits/deploy."
+}
