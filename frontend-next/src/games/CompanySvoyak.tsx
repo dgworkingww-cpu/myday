@@ -54,9 +54,11 @@ function ScopedCompanySvoyak({onBack,storageKey}:{onBack:()=>void;storageKey:str
  async function attach(q:PackQuestion,file:File){
   if(!authorized||!q.media||busyAttachment||bulkBusy)return;attachmentAbort.current?.abort();const controller=new AbortController();attachmentAbort.current=controller;const token=++attachmentEpoch.current;setBusyAttachment(q.id);setMessage("");
   const others=Object.entries(attachments).reduce((n,[id,a])=>n+(id===q.id?0:a.file.size),0);
-  setAttachments(a=>Object.fromEntries(Object.entries(a).filter(([id])=>id!==q.id)));
+  // A replacement is committed only after decoding succeeds. Until then the old
+  // validated file remains available; clearing consent aborts and drops both.
+  const hadPrevious=matchingAttachment(attachments[q.id],q.media);
   try{const item=await inspectAttachment(file,q.media,authorized,others,controller.signal);if(token===attachmentEpoch.current)setAttachments(a=>({...a,[q.id]:item}));}
-  catch(e){if(token===attachmentEpoch.current)setMessage(e instanceof Error?e.message:"Файл не открывается.");}
+  catch(e){if(token===attachmentEpoch.current)setMessage((e instanceof Error?e.message:"Файл не открывается.")+(hadPrevious?" Предыдущий файл сохранён.":""));}
   finally{if(token===attachmentEpoch.current){attachmentAbort.current=null;setBusyAttachment(null);}}
  }
  function selectBulk(files:File[]){

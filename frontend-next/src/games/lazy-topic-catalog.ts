@@ -233,13 +233,26 @@ export const activeTopicCatalogV46Final=(()=>{
 })();
 
 // V47 audit-K exact local replacements; V46 final selector stays fixed. Held J omitted.
-export const activeTopicCatalog=(()=>{
+export const activeTopicCatalogV47Final=(()=>{
  const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
  function peek(game:TopicGame){return cache.get(game);}
  async function load(game:TopicGame){
   const found=cache.get(game);if(found)return found;
   let task=pending.get(game);
   if(!task){task=Promise.all([activeTopicCatalogV46Final.load(game),import("./editorial-v47-audit-k.ts")]).then(([cards,m])=>{const next=m.reviewV47AuditK(cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
+  return task;
+ }
+ return {peek,load};
+})();
+
+// V48 independent exact new category additions, V47 final pinned.
+export const activeTopicCatalog=(()=>{
+ const cache=new Map<TopicGame,readonly TopicCard[]>(),pending=new Map<TopicGame,Promise<readonly TopicCard[]>>();
+ function peek(game:TopicGame){return cache.get(game);}
+ async function load(game:TopicGame){
+  const found=cache.get(game);if(found)return found;
+  let task=pending.get(game);
+  if(!task){task=Promise.all([activeTopicCatalogV47Final.load(game),import("./editorial-v48-original-growth.ts")]).then(([cards,m])=>{const next=m.addV48Growth(game,cards);validateCatalog(next);cache.set(game,next);return next;}).finally(()=>pending.delete(game));pending.set(game,task);}
   return task;
  }
  return {peek,load};

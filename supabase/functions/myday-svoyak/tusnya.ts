@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=fair47";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=company48";
 export const TUSNYA_NEWS = {
- version: "Честная игра · 47",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/fbdd2ba8fc4e5cb2b4106228694def2c85a9161a/frontend-next/public/tusnya/news/fair-v47.jpg",
- caption: "🔥 ТУСНЯ 47 — ЧЕСТНАЯ ИГРА\n\n• 15 карточек переработаны. В Свояке исправлены три вопроса: убраны подсказки в картинке или формулировке и неоднозначный ответ.\n• В новых визуальных партиях мем-баттла используется фото без случайно попавшего в кадр автомобильного номера. Старые комнаты остаются совместимыми.\n• В «На одной волне» обновлена одна обычная ситуация локально и онлайн. Слабые карточки из редких сочетаний тем убраны: при нехватке заданий приложение предложит изменить настройки, а не подмешает другие темы.\n\nСобирай компанию и жми играть!"
+ version: "Больше заданий для компании · 48",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/c8f9eb7f6cabb0ae9b4221ac6003a48d79cb2ddd/frontend-next/public/tusnya/news/company-v48.jpg",
+ caption: "🔥 ТУСНЯ 48 — БОЛЬШЕ ЗАДАНИЙ ДЛЯ КОМПАНИИ\n\n• 43 новых коротких задания для 19 локальных игровых механик, из них 5 для добровольного взрослого режима.\n• Пополнены 24 редкие тематические подборки, 23 из них теперь содержат не меньше трёх заданий при проверенных настройках. Старые вопросы не дублировались.\n• Исправлена замена своих аудио и видео в локальной викторине: повреждённый новый файл больше не удалит уже работающий. Личные файлы остаются на устройстве.\n\nСобирай компанию и выбирай новые темы!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

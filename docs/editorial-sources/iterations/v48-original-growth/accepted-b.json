@@ -1,0 +1,1489 @@
+[
+  {
+    "inventoryId": "constructor:v47-growth-b-spy-provocations-01",
+    "id": "constructor:v47-growth-b-spy-provocations-01",
+    "scope": "constructor",
+    "game": "spy",
+    "topics": [
+      "provocations"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Студия скандального ток-шоу",
+    "payloadProposal": {
+      "id": "v47-growth-b-spy-provocations-01",
+      "game": "spy",
+      "prompt": "Студия скандального ток-шоу",
+      "topics": [
+        "provocations"
+      ],
+      "intensity": 3,
+      "adult": false,
+      "roles": [
+        "Ведущий",
+        "Гость",
+        "Редактор",
+        "Продюсер",
+        "Оператор",
+        "Зритель"
+      ]
+    },
+    "payloadProposalDigest": "5da164802b8458afed5c20d310bd51b62398de53a4377c0aa6d39e9636a3e080",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "reason": "Recognizable common studio, six distinct plausible roles and social conflict.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.6296296296296297,
+        "ordinary:spy:memes:d214d282951585d053c7",
+        "Студия смешного YouTube-шоу"
+      ],
+      [
+        0.5555555555555556,
+        "constructor:v42-b-spy-couples-02",
+        "Дегустация свадебного торта"
+      ],
+      [
+        0.5555555555555556,
+        "constructor:v42-b-spy-couples-02",
+        "Дегустация свадебного торта"
+      ],
+      [
+        0.5106382978723404,
+        "constructor:b18-sp-037",
+        "Гримёрка ночного шоу"
+      ],
+      [
+        0.5070422535211268,
+        "constructor:b11-sp-030",
+        "Студия комедийного фотосета для взрослых пар"
+      ]
+    ],
+    "sampleIndex": 0,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.5,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Скандальное ток-шоу даёт явный конфликт и понятные шесть ролей с разными перспективами. В банке уже есть студия смешного YouTube-шоу, но это не тот же формат: участники публично спорят, а не снимают комедию.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "spy",
+      "topics": [
+        "provocations"
+      ],
+      "adult": false,
+      "intensity": 3,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-story-ethics-01",
+    "id": "constructor:v47-growth-b-story-ethics-01",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "ethics"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Ты случайно получил приз за тост друга. Зал аплодирует. Что скажешь?",
+    "payloadProposal": {
+      "id": "v47-growth-b-story-ethics-01",
+      "game": "story",
+      "prompt": "Ты случайно получил приз за тост друга. Зал аплодирует. Что скажешь?",
+      "topics": [
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "1eb0e2ebbb12cd69a4f506c34d9a31126e22263a8e6e51515aa4f0d3e02b09a0",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "reason": "One funny moral dilemma with expandable continuation.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.49295774647887325,
+        "ordinary:story:spicy:b48f44d68112323ac596",
+        "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?"
+      ],
+      [
+        0.49295774647887325,
+        "ordinary:story:spicy:18551aba2d7b6e0ec079",
+        "Ты случайно написал доставщику «Хочу секса», а тот ответил: «В меню нет». Что дальше?"
+      ],
+      [
+        0.44,
+        "constructor:v44-c-story-provocations-01",
+        "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?"
+      ],
+      [
+        0.44,
+        "constructor:v44-c-story-provocations-01",
+        "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?"
+      ],
+      [
+        0.4148148148148148,
+        "constructor:b18-st-001",
+        "Стажёр принял звонок от директора и назвал его «папой». Как он выкрутится?"
+      ]
+    ],
+    "sampleIndex": 2,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Знакомое случайное публичное признание чужой заслуги, но важен именно выбор признаться или забрать награду. Отличается от v42-b-story-secondhand-01, где случайно вышел тёзка; здесь реальный кредит друга и моральная развязка. Одно действие легко продолжить.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "topics": [
+        "ethics"
+      ],
+      "adult": false,
+      "intensity": 3,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-story-ethics-02",
+    "id": "constructor:v47-growth-b-story-ethics-02",
+    "scope": "constructor",
+    "game": "story",
+    "topics": [
+      "ethics"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "В доставке перепутали заказы: тебе достался праздничный стол, соседу — один лимон. Что дальше?",
+    "payloadProposal": {
+      "id": "v47-growth-b-story-ethics-02",
+      "game": "story",
+      "prompt": "В доставке перепутали заказы: тебе достался праздничный стол, соседу — один лимон. Что дальше?",
+      "topics": [
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "48c903fd8bcccd6f7859282d32c233bc4a86757676792e09ce094eabce2a69a3",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "reason": "Specific fictional moral dilemma and visual contrast, no action instruction.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.47058823529411764,
+        "constructor:v42-b-story-secondhand-02",
+        "Герой громко рассказал анекдот про начальника. Начальник стоял за спиной. Что дальше?"
+      ],
+      [
+        0.47058823529411764,
+        "constructor:v42-b-story-secondhand-02",
+        "Герой громко рассказал анекдот про начальника. Начальник стоял за спиной. Что дальше?"
+      ],
+      [
+        0.4508670520231214,
+        "constructor:v44-c-story-provocations-01",
+        "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?"
+      ],
+      [
+        0.4508670520231214,
+        "constructor:v44-c-story-provocations-01",
+        "В общем чате появился опрос «Кто здесь самый душный?». Его создал самый душный. Что дальше?"
+      ],
+      [
+        0.4430379746835443,
+        "constructor:b16-st-022",
+        "Ты попросил бота флиртовать. Он пригласил краша к тебе домой. Что дальше?"
+      ]
+    ],
+    "sampleIndex": 3,
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Чёткая выдуманная дилемма чужого заказа и абсурдный контраст лимона с праздничным столом. Много разных продолжений, не требует реального присвоения чужого.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "story",
+      "topics": [
+        "ethics"
+      ],
+      "adult": false,
+      "intensity": 3,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-sync-nonsense-01",
+    "id": "constructor:v47-growth-b-sync-nonsense-01",
+    "scope": "constructor",
+    "game": "sync",
+    "topics": [
+      "nonsense"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Где лучше открыть ночной клуб для комаров?",
+    "payloadProposal": {
+      "id": "v47-growth-b-sync-nonsense-01",
+      "game": "sync",
+      "prompt": "Где лучше открыть ночной клуб для комаров?",
+      "topics": [
+        "nonsense"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "choices": [
+        "В старом аквариуме",
+        "Под уличным фонарём",
+        "В кабинке дачного туалета"
+      ]
+    },
+    "payloadProposalDigest": "2cc4fd2fac797dddbe754579e47087107c9ed05efa0f935bb87b477a5c667a3b",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "reason": "Three distinct absurd venues, all imaginable.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.4772727272727273,
+        "constructor:b10-sy-007",
+        "Как лучше ответить на слишком длинное голосовое?"
+      ],
+      [
+        0.4470588235294118,
+        "constructor:b04-sy-014",
+        "Где хуже встретить бывшего в домашних штанах?"
+      ],
+      [
+        0.4044943820224719,
+        "constructor:b15-sy-024",
+        "Что хуже случайно достать при родителях партнёра?"
+      ],
+      [
+        0.4,
+        "ordinary:sync:holiday:d611a70f904156b5ac2e",
+        "Кто лучше проведёт корпоратив?"
+      ],
+      [
+        0.4,
+        "constructor:v43-b-sync-secrets-02",
+        "Куда страшнее случайно отправить голосовуху с секретом?"
+      ]
+    ],
+    "sampleIndex": 4,
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Абсурдно, но все три места можно смешно обосновать: вода, свет, дачный туалет. Синхронизация по предпочтению, а не один правильный ответ.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "sync",
+      "topics": [
+        "nonsense"
+      ],
+      "adult": false,
+      "intensity": 2,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-truth-parties-02",
+    "id": "constructor:v47-growth-b-truth-parties-02",
+    "scope": "constructor",
+    "game": "truth",
+    "topics": [
+      "parties"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Какой неловкий момент вечеринки спасла случайная шутка?",
+    "payloadProposal": {
+      "id": "v47-growth-b-truth-parties-02",
+      "game": "truth",
+      "prompt": "Какой неловкий момент вечеринки спасла случайная шутка?",
+      "topics": [
+        "parties"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "a2fa6aad4652be728741c648b1e006557cc667032cd56118c556893b6e18e12d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    "poolBeforeExactIntensity": [
+      1,
+      3,
+      0,
+      0,
+      0
+    ],
+    "reason": "Invites concrete story and laughs, voluntary disclosure.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.49635036496350365,
+        "constructor:b15-tr-008",
+        "Какой безобидный момент вечеринки ты бы восстановил только по показаниям свидетелей?"
+      ],
+      [
+        0.4375,
+        "constructor:b19-tr-002",
+        "Какой предмет в зачётке выглядит у тебя как случайно открытый уровень игры?"
+      ],
+      [
+        0.4339622641509434,
+        "constructor:v44-c-truth-exes-01",
+        "Какой комплимент бывшего сейчас звучит смешнее всего?"
+      ],
+      [
+        0.4339622641509434,
+        "constructor:v44-c-truth-exes-01",
+        "Какой комплимент бывшего сейчас звучит смешнее всего?"
+      ],
+      [
+        0.4251968503937008,
+        "constructor:b07-tr-007",
+        "Какую нелепую вещь ты возишь в машине на случай, которого никогда не будет?"
+      ]
+    ],
+    "sampleIndex": 7,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Участник вспоминает конкретную неловкую сцену и спасительную шутку; не то же, что общее воспоминание после вечеринки. Достаточно коротко и естественно, без принуждения.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "truth",
+      "topics": [
+        "parties"
+      ],
+      "adult": false,
+      "intensity": 2,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-who-ethics-01",
+    "id": "constructor:v47-growth-b-who-ethics-01",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "ethics"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас вернёт незаслуженную медаль, даже успев украсить ею аватарку?",
+    "payloadProposal": {
+      "id": "v47-growth-b-who-ethics-01",
+      "game": "who",
+      "prompt": "Кто из нас вернёт незаслуженную медаль, даже успев украсить ею аватарку?",
+      "topics": [
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "6b4d4d5a3b3fe801375fc4fb26f83876051e43454424c15ed66c10e8cf0eae97",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "reason": "Funny concrete moral choice, imaginary vote.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.5100671140939598,
+        "constructor:b05-wh-002",
+        "Кто из нас может заблудиться на прямой дороге и успеть подружиться с охранником?"
+      ],
+      [
+        0.5032258064516129,
+        "constructor:b07-wh-010",
+        "Кто из нас сможет незаметно придумать сюрприз для компании и сохранить его до встречи?"
+      ],
+      [
+        0.4900662251655629,
+        "constructor:b07-wh-047",
+        "Кто из нас напишет «наша встреча состоялась успешно», будто закрывает рабочую задачу?"
+      ],
+      [
+        0.46153846153846156,
+        "constructor:b07-wh-036",
+        "Кто из нас в ночном баре сравнит собственную сексуальность с запахом нового автомобиля?"
+      ],
+      [
+        0.45517241379310347,
+        "constructor:b15-wh-010",
+        "Кто из нас умеет интонацией родителя превратить «на улице дождь» в сводку МЧС?"
+      ]
+    ],
+    "sampleIndex": 8,
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Незаслуженная медаль уже на аватарке создаёт конкретную неудобную этическую дилемму. Персональный выбор компании не требует обвинения реального человека.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "ethics"
+      ],
+      "adult": false,
+      "intensity": 3,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-who-ethics-02",
+    "id": "constructor:v47-growth-b-who-ethics-02",
+    "scope": "constructor",
+    "game": "who",
+    "topics": [
+      "ethics"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Кто из нас сдержит обещание не спойлерить даже за шаурму?",
+    "payloadProposal": {
+      "id": "v47-growth-b-who-ethics-02",
+      "game": "who",
+      "prompt": "Кто из нас сдержит обещание не спойлерить даже за шаурму?",
+      "topics": [
+        "ethics"
+      ],
+      "intensity": 3,
+      "adult": false
+    },
+    "payloadProposalDigest": "05671262497ca04ced8102355662afff01d6f5b1343e8d5bc386262bbc97c6c5",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "reason": "Low-stakes promise and silly bribe, no real accusation.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.5203252032520326,
+        "constructor:b05-wh-008",
+        "Кто из нас явится к бабушке с контейнерами, уже мысленно забрав ужин?"
+      ],
+      [
+        0.5072463768115942,
+        "constructor:b04-wh-018",
+        "Кто из нас станет спрашивать в интимном магазине, есть ли скидка за возвратную тару?"
+      ],
+      [
+        0.5068493150684932,
+        "constructor:b04-wh-025",
+        "Кто из нас придумает название для презервативов, которым никто не доверит даже пакет молока?"
+      ],
+      [
+        0.5,
+        "constructor:b04-wh-014",
+        "Кто из нас встретит бывшего в самом нелепом домашнем костюме?"
+      ],
+      [
+        0.49333333333333335,
+        "constructor:b07-wh-044",
+        "Кто из нас придумает приличное объяснение крайне подозрительной ночной фотографии ног в тапках?"
+      ]
+    ],
+    "sampleIndex": 9,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 10,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.3,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Понятное моральное обещание и комичная цена в виде шаурмы — отлично для мгновенного выбора друга. Не требует реального спойлера.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "who",
+      "topics": [
+        "ethics"
+      ],
+      "adult": false,
+      "intensity": 3,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-ranking-donottell-01",
+    "id": "constructor:v47-growth-b-ranking-donottell-01",
+    "scope": "constructor",
+    "game": "ranking",
+    "topics": [
+      "adult",
+      "doNotTell"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Насколько неловко, если ведущий свадьбы принял записку про секс за текст тоста?",
+    "payloadProposal": {
+      "id": "v47-growth-b-ranking-donottell-01",
+      "game": "ranking",
+      "prompt": "Насколько неловко, если ведущий свадьбы принял записку про секс за текст тоста?",
+      "topics": [
+        "adult",
+        "doNotTell"
+      ],
+      "intensity": 5,
+      "adult": true
+    },
+    "payloadProposalDigest": "066a027fb0b40dfa4405a7bb2bda22f862dd5187ff6b1d357577f32b61ad482d",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "reason": "Fictional intimate mistake, clear adult intensity and no actual details requested.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.5205479452054794,
+        "constructor:v43-a-ranking-exes-01",
+        "Насколько неловко, если общий друг зовёт бывшего на твой день рождения?"
+      ],
+      [
+        0.5205479452054794,
+        "constructor:v43-a-ranking-exes-01",
+        "Насколько неловко, если общий друг зовёт бывшего на твой день рождения?"
+      ],
+      [
+        0.5153374233128835,
+        "ordinary:ranking:smart:bff9f0d56b1f76f75c45",
+        "Насколько нормально, если после свидания тебе прислали таблицу Excel с баллами за флирт?"
+      ],
+      [
+        0.5125,
+        "constructor:v43-a-ranking-exes-03",
+        "Насколько кринжово узнать, что бывший до сих пор записал тебя как экстренный контакт?"
+      ],
+      [
+        0.5125,
+        "constructor:v43-a-ranking-exes-03",
+        "Насколько кринжово узнать, что бывший до сих пор записал тебя как экстренный контакт?"
+      ]
+    ],
+    "sampleIndex": 14,
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Свадебный ведущий и случайная интимная записка дают конкретную неловкость, явная взрослость и секретность. По шкале можно оценивать реакцию на публичную оговорку; без имён и реальных данных.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "ranking",
+      "topics": [
+        "adult",
+        "doNotTell"
+      ],
+      "adult": true,
+      "intensity": 5,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-lie-adultcheating-02",
+    "id": "constructor:v47-growth-b-lie-adultcheating-02",
+    "scope": "constructor",
+    "game": "lie",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Два реально слышанных нелепых оправдания измены и одно выдуманное. Без имён.",
+    "payloadProposal": {
+      "id": "v47-growth-b-lie-adultcheating-02",
+      "game": "lie",
+      "prompt": "Два реально слышанных нелепых оправдания измены и одно выдуманное. Без имён.",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "6087812cc696d73c3efbbc8cd6a7d83af975d521adb117d020051fac643716f7",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    "reason": "Two truths/one lie, adult relationship context, no exposing anyone or actual disclosure.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.6428571428571429,
+        "ordinary:lie:spicy:dc02c30dd521d0c48945",
+        "Два нелепых свидания и одно выдуманное."
+      ],
+      [
+        0.6242038216560509,
+        "ordinary:lie:holiday:204a1d9ad9b8435e796b",
+        "Два реально странных поздравления с Новым годом, которые ты слышал, и одно выдуманное."
+      ],
+      [
+        0.6176470588235294,
+        "b18-li-026",
+        "Два реально встреченных пошлых каламбура в меню и один выдумай."
+      ],
+      [
+        0.6013071895424836,
+        "constructor:b18-li-016",
+        "Два реальных смешных сообщения не по адресу и одно придуманное. Без чужих данных."
+      ],
+      [
+        0.5882352941176471,
+        "constructor:v40-sparse-lie-parties-01",
+        "Два реальных странных тоста и один выдуманный."
+      ]
+    ],
+    "sampleIndex": 16,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 9,
+      "clarity": 9,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 9,
+      "replayDesire": 9
+    },
+    "mean": 9.1,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Два реально слышанных нелепых оправдания и одно выдуманное — ясный цикл; можно брать общие рассказы без личного опыта, имён и частных деталей. Отличается от b06-li-012 оправданий бывших на свидании: здесь явно оправдание измены.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "lie",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "adult": true,
+      "intensity": 4,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-wrong-adultcheating-02",
+    "id": "constructor:v47-growth-b-wrong-adultcheating-02",
+    "scope": "constructor",
+    "game": "wrong",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Что вешают на дверь номера, чтобы не тревожить женатого героя с любовницей?",
+    "payloadProposal": {
+      "id": "v47-growth-b-wrong-adultcheating-02",
+      "game": "wrong",
+      "prompt": "Что вешают на дверь номера, чтобы не тревожить женатого героя с любовницей?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true,
+      "answer": "Табличка «Не беспокоить»"
+    },
+    "payloadProposalDigest": "3e6bfcec69c315e33510b6e62b8dcb2d1502e0375f03c62a395794c8c88e4a5e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    "reason": "One recognizable object in fictional adult affair; no real action required.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.5233644859813084,
+        "ordinary:wrong:holiday:4e6846c5f6d629f3109c",
+        "Что вешают на ёлку, чтобы она сияла?"
+      ],
+      [
+        0.4666666666666667,
+        "ordinary:wrong:smart:25ebde49ece2cfd3ef9d",
+        "Что сканируют телефоном, чтобы открыть меню кафе?"
+      ],
+      [
+        0.423728813559322,
+        "constructor:b02-wr-005",
+        "Как называют мастера, который чинит автомобили?"
+      ],
+      [
+        0.4153846153846154,
+        "ordinary:wrong:memes:ecdbde44ac2c584ba009",
+        "Что надевают на уши, чтобы ехать в автобусе как мемный кот?"
+      ],
+      [
+        0.4036697247706422,
+        "ordinary:wrong:memes:4d2a9299c82f3097fafb",
+        "Что нажимают, чтобы поделиться рилсом?"
+      ]
+    ],
+    "sampleIndex": 18,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Коротко узнаваемая табличка гостиничного номера, выдуманное тайное свидание прямо задаёт adultCheating. «Не беспокоить», «табличка» или устное близкое обозначение понятно судье; нет ответа дословно.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "wrong",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "adult": true,
+      "intensity": 4,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-auction-adultcheating-01",
+    "id": "constructor:v47-growth-b-auction-adultcheating-01",
+    "scope": "constructor",
+    "game": "auction",
+    "topics": [
+      "adult",
+      "adultCheating"
+    ],
+    "adult": true,
+    "availability": "new-proposed",
+    "prompt": "Сколько смешных названий сериалов про женатого любовника придумаешь?",
+    "payloadProposal": {
+      "id": "v47-growth-b-auction-adultcheating-01",
+      "game": "auction",
+      "prompt": "Сколько смешных названий сериалов про женатого любовника придумаешь?",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "intensity": 4,
+      "adult": true
+    },
+    "payloadProposalDigest": "4d9090f0844d33ffbb7ce72bbeb40bb7e7f1eb45e5128b892f6792266bc7948e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "reason": "Countable fictional titles; specify adult affair through concept.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.688,
+        "constructor:b16-au-021",
+        "Сколько смешных названий для секс-шопа в общаге придумаешь?"
+      ],
+      [
+        0.6470588235294118,
+        "constructor:b10-au-007",
+        "Сколько самых неудачных названий для общего семейного чата придумаешь?"
+      ],
+      [
+        0.6363636363636364,
+        "constructor:b10-au-023",
+        "Сколько двусмысленных названий для магазина сантехники придумаешь?"
+      ],
+      [
+        0.6166666666666667,
+        "constructor:b06-au-013",
+        "Сколько пошлых названий отеля для свиданий придумаешь?"
+      ],
+      [
+        0.6111111111111112,
+        "constructor:b11-au-016",
+        "Сколько смешных поводов для разговора с человеком, который нравится, придумаешь?"
+      ]
+    ],
+    "sampleIndex": 19,
+    "decision": "pass",
+    "scores10": {
+      "originality": 9,
+      "humor": 9,
+      "clarity": 10,
+      "emotionalReaction": 9,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 9,
+      "discussionPotential": 9,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.4,
+    "minApplicable": 9,
+    "hardFailures": [],
+    "independentReason": "Конкретная новая тема для счётных названий сериалов, явно женатый любовник и два-три лёгких смешных ответа без реальных сведений.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "auction",
+      "topics": [
+        "adult",
+        "adultCheating"
+      ],
+      "adult": true,
+      "intensity": 4,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-charades-socialmedia-01",
+    "id": "constructor:v47-growth-b-charades-socialmedia-01",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "socialMedia"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Снимает распаковку",
+    "payloadProposal": {
+      "id": "v47-growth-b-charades-socialmedia-01",
+      "game": "charades",
+      "prompt": "Снимает распаковку",
+      "topics": [
+        "socialMedia"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "a400795135a7a0942e98ff0ce68c59ed544267d4aa3271d50e7a586471074261",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      3,
+      3,
+      3,
+      3
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    "reason": "Visible one-frame performance with imaginary package and camera, social-media format.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.5263157894736842,
+        "ordinary:charades:holiday:f8816ebc83dd0f6ddcff",
+        "Снеговик ест морковь"
+      ],
+      [
+        0.4864864864864865,
+        "ordinary:charades:holiday:c78dc95299d1c8d30d4c",
+        "Распаковать подарок"
+      ],
+      [
+        0.4864864864864865,
+        "constructor:b12-ch-011",
+        "Скелет на дискотеке"
+      ],
+      [
+        0.48484848484848486,
+        "ordinary:charades:memes:09e90aafc51c8bb2d1ac",
+        "Барс тянет лапу"
+      ],
+      [
+        0.47058823529411764,
+        "ordinary:charades:party:cc06e16581b02c111606",
+        "Поднимать штангу"
+      ]
+    ],
+    "sampleIndex": 21,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 9,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 9,
+      "replayDesire": 8
+    },
+    "mean": 8.7,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Съёмка плюс распаковка — два различимых видимых жеста, не просто распаковать подарок. Современный узнаваемый формат, не нужно реальное устройство.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "socialMedia"
+      ],
+      "adult": false,
+      "intensity": 2,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-charades-socialmedia-02",
+    "id": "constructor:v47-growth-b-charades-socialmedia-02",
+    "scope": "constructor",
+    "game": "charades",
+    "topics": [
+      "socialMedia"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Селфи с котом",
+    "payloadProposal": {
+      "id": "v47-growth-b-charades-socialmedia-02",
+      "game": "charades",
+      "prompt": "Селфи с котом",
+      "topics": [
+        "socialMedia"
+      ],
+      "intensity": 2,
+      "adult": false
+    },
+    "payloadProposalDigest": "df4e2c118d3db59baebac0392fcc1d74979c84433e57799c3ca19e655cee4f0e",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      0,
+      3,
+      3,
+      3,
+      3
+    ],
+    "poolBeforeExactIntensity": [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    "reason": "Three words, clear camera gesture and animal, no actual pet required.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.6206896551724138,
+        "constructor:b09-ch-010",
+        "Селфи на паспорт"
+      ],
+      [
+        0.6206896551724138,
+        "constructor:b03-ch-019",
+        "Поцелуй с икотой"
+      ],
+      [
+        0.6,
+        "constructor:b09-ch-036",
+        "Свидание с икотой"
+      ],
+      [
+        0.5833333333333334,
+        "constructor:b12-ch-009",
+        "Селфи снизу"
+      ],
+      [
+        0.5517241379310345,
+        "constructor:b05-ch-032",
+        "Бывший с букетом"
+      ]
+    ],
+    "sampleIndex": 22,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 9,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.8,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Селфи и кот узнаваются жестами камеры и кошачьих ушей, а вместе создают смешной сюжет. Отличается от одиночного «Селфи снизу» или «Селфи на паспорт», животное добавляет смысл, не нужен реальный кот.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "charades",
+      "topics": [
+        "socialMedia"
+      ],
+      "adult": false,
+      "intensity": 2,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  },
+  {
+    "inventoryId": "constructor:v47-growth-b-alias-friendship-02",
+    "id": "constructor:v47-growth-b-alias-friendship-02",
+    "scope": "constructor",
+    "game": "alias",
+    "topics": [
+      "friendship"
+    ],
+    "adult": false,
+    "availability": "new-proposed",
+    "prompt": "Дружеский подкол",
+    "payloadProposal": {
+      "id": "v47-growth-b-alias-friendship-02",
+      "game": "alias",
+      "prompt": "Дружеский подкол",
+      "topics": [
+        "friendship"
+      ],
+      "intensity": 2,
+      "adult": false,
+      "forbidden": [
+        "шутка",
+        "обидеть",
+        "друг"
+      ]
+    },
+    "payloadProposalDigest": "903802564f6fbe4c8dbddacd50278235f78cf55269a634310238d426f8ecf8d0",
+    "sourceContext": {
+      "classification": "original fictional or voluntary social prompt; no media or trend claim; Wrong uses common answer not current factual trivia"
+    },
+    "poolBefore": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "poolBeforeExactIntensity": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "reason": "Recognizable social humor within company; three meaningful taboos.",
+    "author": "v47-original-growth-author",
+    "nearestSameGame": [
+      [
+        0.625,
+        "ordinary:alias:party:a7ebc21d95b63c84ccf2",
+        "Диджейский пульт"
+      ],
+      [
+        0.5517241379310345,
+        "ordinary:alias:party:55a09f85710d8a06130d",
+        "Шведский стол"
+      ],
+      [
+        0.5,
+        "constructor:b06-al-004",
+        "Академический отпуск"
+      ],
+      [
+        0.48484848484848486,
+        "ordinary:alias:holiday:d0ffd93fe23b10debeb4",
+        "Бенгальский огонь"
+      ],
+      [
+        0.48484848484848486,
+        "constructor:b09-al-006",
+        "Бенгальский огонь"
+      ]
+    ],
+    "sampleIndex": 24,
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": 8,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 9,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 8
+    },
+    "mean": 8.9,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Конкретный дружеский подкол отличается от формальной прожарки; запреты «шутка/обидеть/друг» оставляют аналоги вроде стёба над близкими, что вызывает смешные объяснения. Никакого действительного оскорбления участника не требуется.",
+    "reviewer": "independent-editor-growth-b",
+    "reviewedAt": "2026-12-25",
+    "candidateSHA256": "e0fa8c69198da6daa0002e529864f54e63b186f68126869728cb2bcba421fe41",
+    "exactPayloadHashVerified": true,
+    "exactCurrentPromptDuplicates": [],
+    "exactCrossBatchPromptDuplicates": [],
+    "reviewContext": {
+      "scope": "constructor",
+      "game": "alias",
+      "topics": [
+        "friendship"
+      ],
+      "adult": false,
+      "intensity": 2,
+      "availability": "new-proposed"
+    },
+    "mediaOrFactClaim": "none; common response vocabulary only, no protected media or current trend assertion"
+  }
+]
